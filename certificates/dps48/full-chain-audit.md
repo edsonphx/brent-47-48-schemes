@@ -45,3 +45,7 @@ executed in this driver. The proof-level use of those archived identities
 must be distinguished from an end-to-end reconstruction from raw tensor
 data. No new conjectural geometric hypothesis is introduced by the
 irreducibility argument.
+
+## Final manuscript status
+
+See [AUDIT.md](AUDIT.md) and [final-proof.tex](final-proof.tex) for the final proof and completed replay. The older conditional criterion is superseded. The actual logs are now tracked in [audit-receipts.zip](audit-receipts.zip).

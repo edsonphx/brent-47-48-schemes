@@ -6,7 +6,7 @@
       "name": "Soares de Souza, Edson"
     }
   ],
-  "description": "Manuscript, coefficient data and exact verification scripts for marked binary Brent points and the ordered rational DPS48 point, including local dimensions on restricted loci, tangent computations, and an all-orders dimension criterion.",
+  "description": "Manuscript, coefficient data and exact verification scripts for marked binary Brent points and the ordered rational DPS48 point, including exact characteristic-zero local dimension 151 and smoothness at DPS48 by an all-orders computer-assisted proof.",
   "keywords": [
     "Brent equations",
     "matrix multiplication",

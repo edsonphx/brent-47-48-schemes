@@ -1,11 +1,11 @@
-# DPS48: all-orders local-dimension criterion
+# DPS48: exact local dimension 151
 
 ## Graph and marked coordinates
 
 The marked rational point has 2304 coordinates and 4096 Brent equations.
-The exact tangent dimension is 151. The finite certificates in this repository
-give local Krull dimension between 143 and 151. The prime-containment argument
-in the manuscript gives equality if the all-orders family and arc are established.
+Its exact local Krull and tangent dimensions are both 151 in characteristic zero.
+See the [final manuscript proof](final-proof.tex) and [full-chain audit](AUDIT.md).
+The graph calculations below are an independent part of the proof.
 
 Set
 \[
@@ -67,56 +67,27 @@ above are used instead.
 
 ## Residual closure and ordered transfer
 
-On the donor cyclic open, if the three normalized slices \(a,b,c\)
-commute, checking that \(b^2w,bcw,c^2w\) are in
-\(\operatorname{span}(w,aw,a^2w)\) for a cyclic vector \(w\)
-suffices for the corresponding matrix identities. An invertible odd
-transfer propagates them to the other grade. A complete deterministic
-test can use denominator clearing, an injective mixed-radix exponent
-map and an integer evaluation base exceeding twice a proven coefficient
-height bound. Reduction modulo that base proves that a nonzero
-polynomial with bounded coefficients cannot evaluate to zero.
+The actual relative anchor has ruling parameter u=1. The 172-pivot ring is
+regular of dimension ten, and its rank-four receiver divisor has dimension
+nine. The compatible source dominates that divisor. The exact spectral
+identities give Qe=0 for g=he, and the unit minor of order 84 forces g=0.
+The irreducible image closure C strictly contains the eight-dimensional
+compatible image B, whose direct boundary contains the DPS48 mark. Ordered
+etale spectral recovery preserves the resulting core dimension nine, and
+the formal ambient reduction adjoins 142 free variables.
 
-For the compatible receiver-rank divisor in the regular relative pivot
-ring, the omitted equations satisfy \(g=h_0e\) if the compatible
-source is dense in \(h_0=0\). The nine reference groups must give regular
-linear identities \(Qe=0\). A nonzero minor of order 84 at a rational
-anchor then gives a unit in the local ring and proves all-orders
-vanishing. Modular nonzero minors can certify nonvanishing; modular
-zero samples cannot establish the requisite generic zero identities.
-The needed full-field donor inputs and divided residual-pullback
-matrices are not included in this revision.
-
-Over the generic compatible source, the rank normal can be lifted
-to the arc parameter if this residual closure holds. Simple spectral
-projectors of the two commuting aggregates then reconstruct rank-one
-summands over a formal power series ring after a field extension.
-Invertible paired factor bases identify the receiver flattening rank
-with the first-mode column rank of the eight actual factors. The
-coefficient binding to the original ordered core, the common-total
-descent, and preservation of the 32 exterior terms are indispensable.
-The two hypotheses of the manuscript's prime-containment theorem
-cannot be inferred solely from the graph calculation.
+The historical derivations retain the scope of their incremental checks.
+The [final proof](final-proof.tex) supersedes the intermediate conditional
+formulations.
 
 ## Verification
 
-For the detailed mathematical derivations, see [spectral residual closure](residual-closure.md), [anchor and normal calculations](anchor.md), and [generic-to-marked transfer](marked-transfer.md). The [verification scope](verification.md) records the exact replay results and remaining certificate obligations.
+Read [AUDIT.md](AUDIT.md) for the full-chain replay. All twenty stages
+returned exit code zero, including the three generic donor determinants.
+The twelve separate input archives are pinned in [ARCHIVES.sha256](ARCHIVES.sha256).
+The [audit receipt](AUDIT_RECEIPT.sha256) and [log archive](audit-receipts.zip)
+record the completed run. The graph-only independent entry point remains
+`python3 certificates/dps48/verify_graph.py`.
 
-
-`python3 certificates/dps48/verify_graph.py`
-
-The checker uses SymPy exact arithmetic for the graph equation and inverse,
-nonzero discriminant witness, graph derivative, even and odd reflected-frame
-identities, regular marked base, and the regular graph matrix.
-
-The remaining mathematical proof data for an unconditional dimension-151
-certificate are the integrated eight-parameter core family and 142 ambient
-directions with their differential rank, full coefficient binding and source
-dominance, exact donor determinants, the nine-group residual system and the
-ordered spectral transport. This supplement does not represent a completed
-replay of those data. It makes no assertion about global irreducibility,
-global smoothness or the existence of a rational 47-term algorithm.
-
-## Consolidated replay and irreducible image
-
-See [full-chain-audit.md](full-chain-audit.md) and [AUDIT_RECEIPT.sha256](AUDIT_RECEIPT.sha256). All twenty specified computational stages passed. The manuscript includes the regular-local-ring proof of irreducibility of the relative image closure. The receipt does not regenerate every historical cache.
+This is a computer-assisted proof, not a proof-assistant formalization or
+a claim of global smoothness or a rational 47-term algorithm.

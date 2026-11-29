@@ -1,0 +1,10 @@
+997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d agent_5_cycle_195_four_slot_correction.zip
+a419214755e1f9ebbcaae5a2942ea21ac19dc8366037c7c9625364cda99cd487 cycle195i_dim150.zip
+dd4d399b6545e620e2fad15ae4ee96560aefc6bcf207789710d999be58b51a08 C738-C740-certificate.zip
+PASS original four-slot/195-I odd jet inputs 23
+PASS original four-slot division inputs 71
+PASS relative evaluator correction input and donor adjugate binding
+PASS 195-I, cross, odd-boundary rank-operator input
+PASS generic source/graph, four corrections, adjugate, and actual spectral anchor cross-bindings
+PASS original four-slot provenance records 12
+PASS historical bindings

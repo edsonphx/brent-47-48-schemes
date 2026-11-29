@@ -1,0 +1,248 @@
+\section{Exact local dimension at DPS48}
+
+\begin{theorem}\label{thm:exact-dps48}
+At the original ordered rational DPS48 point \(p\),
+\[
+ \dim_p\Brent_{48,\Q}=\dim_\Q T_p\Brent_{48,\Q}=151.
+\]
+The local ring is regular and the scheme is smooth over \(\Q\) at \(p\).
+The conclusion transfers to the accurate presentation by
+Proposition~\ref{prop:accurate}.
+\end{theorem}
+
+We give a computer-assisted algebraic proof. The exact certificate lemmas
+used below are recorded in the accompanying full-chain archive; its stages,
+input hashes and execution receipts are indexed by
+\texttt{certificates/dps48/AUDIT\_RECEIPT.sha256}. All polynomial zero tests
+are over characteristic zero (including denominator-cleared integer
+encodings); reduction modulo a prime is used only to certify nonvanishing
+of minors or units. In particular, the conclusion does not follow from the
+finite jet of Proposition~\ref{prop:jets}.
+
+\paragraph{Reduction to the normalized core.}
+Let \(W\) denote the five-base normalized ordered sixteen-term core scheme,
+with two marked factor anchors per term, and let \(w\) be its marked point.
+We use the following exact reduction from the ambient certificate:
+\[
+ \widehat{\mathcal O}_{\Brent_{48,\Q},p}
+ \simeq \widehat{\mathcal O}_{W,w}[[t_1,\ldots,t_{142}]],
+ \qquad \dim_\Q T_w W=9.                         \tag{A}
+\]
+Here is the argument for the reduction. The six-base source with 352
+free anchored core-factor coordinates and 141 symmetry coordinates
+has injective differential of rank 499 in the ordered ambient space.
+The exact 4096-coordinate tensor identity expresses the Brent residual
+on the source as the moving embedding of the 512 core residuals, for
+arbitrary core tuples, with the 32 exterior terms fixed before the
+symmetry action. Choose formal ambient coordinates \((s,n)\) in which
+that source is \(n=0\), with 1805 normal coordinates. After undoing the
+symmetry and projecting away from the moving embedded core tensor space,
+the projected residual has the form \(D(s,n)n\). Its normal differential
+has rank 1805 at the mark; hence a unit square submatrix of \(D\) puts
+every normal coordinate in the completed Brent ideal. On the source the
+remaining equations are exactly the core equations, by the left inverse
+of the tensor embedding. The 512 exact sixth-line transport identities
+integrate formally in characteristic zero with unit denominators; they
+identify the six-base core with the five-base core and one free formal
+parameter. The marked base change has determinant \(-2\). This proves
+(A), including the 141 symmetry parameters. The six-base core Jacobian
+has rank 348 on 358 variables, so the five-base tangent dimension is nine.
+Equivalently the ambient Jacobian rank is \(1805+348=2153\).
+
+\paragraph{Compatible aggregates and their marked image.}
+Work first with the two aggregates of eight terms in the core. In a graded
+slice basis let the prescribed total be \((H,T_1)\), the graph shift be
+\(E=YT_1\), and \(M=H-E\). Write \(J=\left(\begin{smallmatrix}0&-A\\1&0\end{smallmatrix}\right)\),
+\(V_f=\operatorname{diag}(V_eJ,V_oJ)\). The certified vertex relation is
+\(V_f R=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
+operator is \(X=M_0 M_1^{-1}\), with common separable quartic in the two
+parity blocks. Put \(Q(x)=x^2+c_g x-A\), \(P(x)=p_0+p_1x\), and
+\(L_u=Q(-X)(Q+uP)(-X)^{-1}\). The root-free receiving slices are
+\[
+ H_{\rm rec,e}=R_e+L_u A_eM_e,\qquad
+ H_{\rm rec,o}=R_o+L_u A_oM_o/q_o .                \tag{B}
+\]
+The two trace-free even coordinates and the ruling parameter \(u\)
+are related by the determinant cubic. The scalar \(q_o\) and odd mixing
+are the boundary map plus the four-slot correction, with correction
+proportional to \(c_g a+m+Ab\).
+
+The receiving-family certificate proves full compatibility of (B) over
+the generic six-dimensional graph base, not just equality at an anchor.
+We recall the algebraic content of that certificate. The alternating
+pairing and cofactor congruences identify the even-pencil determinant
+and give the affine inverse in the two-root coordinates. The determinant
+coefficient at degree four cancels by the common donor quartic. The
+homogeneous cubic specialization is projectively smooth (the three
+singularity charts have unit Groebner ideal), so the generic cubic is
+geometrically integral. The graph fiber is a double cover with squarefree
+quartic, hence geometrically integral. For the odd cross commutators the
+donor division identity, the degree-two ruling reduction and the first
+jet at the graph diagonal give the homogeneous coefficient constraints
+of the 160-column operator. Its checked nonzero minors force the cross
+remainders to vanish. For the odd--odd commutator, reduce the two
+numerators by the same leading monomial of the receiving cubic. The
+root-swap, centralizer, trace and donor-only boundary identities give
+rank 445 in the 448-dimensional coefficient space; the leading evaluation
+on the donor-only line and the two ruling identities give the remaining
+three ranks. The ruling identities follow from degree-two and degree-four
+numerators with zeros, respectively double zeros, at the two roots of
+\(Q\). The four exact odd diagonal first-jet identities supply the double
+zeros. The resulting homogeneous operator has rank 448 (minor 462
+modulo 1013 and 436 modulo 1019). Hence all these remainders vanish
+identically. The complementary donor slices are compatible because the
+normalized perturbations lie in its commutative algebra. This proves
+the nonlinear compatible-pair lemma used here. The full-field graph
+bindings, corrected donor inverse, cofactor and division identities,
+odd first-jet identities and actual operator inputs are checked by the
+\texttt{nonlinear-polynomial}, \texttt{nonlinear-rank}, \texttt{division},
+\texttt{provenance}, \texttt{source-bridge}, \texttt{source-donor} and
+\texttt{reference} stages and their proof files. None of these ranks is
+used to infer an unverified polynomial zero.
+
+Let \(B\) be the irreducible closure of the absolute compatible image,
+including the five common moduli as output coordinates. The source has
+dimension eight (six graph-base parameters, one ruling parameter and
+one point on the geometrically integral cubic). At the actual rational
+anchor \((A,T,t,r,v,k)=(3,5,2,3,2,-1)\), \(u=1\), the five-modulus
+minor is \(10152765/32444416\), or 1664 modulo 3943. At fixed reference
+base the three vertical derivatives have an exact nonzero minor 2206
+modulo 3943. The common-total frame is unique, since the original total
+first-mode flattening has row rank eight (marked minor \(-1/65536\)).
+Undoing the reference frame is a constant invertible output change on
+these vertical columns. Together with the base outputs this gives the
+block-triangular rank-eight minor 3794 modulo 3943. Thus \(\dim B=8\).
+The receiver first-mode rank is at most four throughout \(B\).
+
+We check directly that \(w\) belongs to \(B\). At \(u=0\) take
+\(A_e=J^{-1}(V_e^{-1}-I)\). The two identities for the graph matrix
+\(B_g\), namely \((B_g)_{01}=A(B_g)_{10}\) and
+\((B_g)_{00}-(B_g)_{11}=c_g(B_g)_{10}\), give zero trace and
+\(c_g a+m+Ab=0\), so the four-slot correction disappears. The even
+mixing satisfies \(V_eJA_e=I-V_e\). Write
+\(V_o=\operatorname{adj}(N_v)/\ell_v\); the odd displacement has
+\(\delta N=I-N_v\), \(q_o=1/\ell_v\), and
+\[
+ V_oJA_o=\operatorname{adj}(I-N_v)/\ell_v-(q_o-1)V_o
+         =q_o(I-V_o).
+\]
+Thus \(V_fH_{\rm rec}=H\) in both grades. The even-pencil determinants
+of \(H\) agree by five exact evaluations in the degree-four pencil
+variable with the base variables formal, so this point lies on the
+boundary cubic. Primitivity at \(u=0\) and integrality of the generic
+cubic put this point in the closure of the generic receiving family.
+Undoing the physical frame gives the original common-gauged aggregates
+\[
+ (H,Y^{-1}H),\qquad (0,T_1-Y^{-1}H).
+\]
+The marked reciprocal graph has \(L=vY\) regular with determinant one
+at \(v=0\); hence \(Y^{-1}=vL^{-1}\) is regular and zero there. After
+undoing the other mode gauges this specializes to the original marked
+pair. This proves \(w\in B\) without requiring the singular generic
+frame itself to extend to the mark. The \texttt{direct} stage checks all
+256 boundary entries and the full-field original-source and marked
+chart bindings.
+
+\paragraph{Relative closure.}
+The relative chart uses a fixed reference graph point and a moving
+point with the same five moduli. At the above \(u=1\) anchor each
+aggregate has 88 smooth spectral coordinates: 32 for an even reference,
+32 for a simple odd normalized generator and 24 for the six remaining
+slices in their four-dimensional graded centralizer spaces. There are
+six base variables and 176 pair coordinates. Impose the selected 172
+actual total equations, whose Jacobian minor is 2776 modulo 3943. The
+resulting local ring \(R_{\rm rel}\) is regular of dimension ten. Let
+\(h\) be the receiver Schur entry, normalized by its nonzero derivative
+on the supplied rational normal (2831 modulo 3943). The rank-four
+reference minor is a unit. Thus \(h\) is a regular parameter. The
+compatible source has nine independent derivatives into the divisor
+\(h=0\) at this same anchor: six base derivatives and the three vertical
+columns above. Its graph and cubic partials are units. The formal inverse
+theorem identifies the completed source and divisor local rings. Since
+the full nonlinear compatible source solves all total equations, the
+84 omitted residuals satisfy \(g=he\); the exact normal, with zero
+derivative of all 512 total entries, gives \(e(q)=0\).
+
+For completeness, the local residual argument uses the nine target
+pencils, including the divided moving references. The target word rank
+three and commutations are full-field identities. Their normalized
+common quadric has two free scalar coefficients. Over an etale
+square-root extension the two commuting operators defining the
+invariant graph have four joint eigenspaces of rank four. Their
+invariant graphs, rank two in each, form a smooth open of
+\(\prod_{j=1}^{4}\operatorname{Gr}(2,4)\), of dimension sixteen. Adding
+the two scalar coefficients gives dimension eighteen. The Riccati
+product identity proves all 64 spectral equations, and the coefficients
+and graph are regularly recovered from the transfer variables. The 46
+selected equations cut out a relative smooth eighteen-dimensional germ;
+the invariant-graph map has invertible relative differential. Hence all
+spectral equations belong to the selected ideal in the local ring, by
+formal inverse and faithful flatness. This is an ideal membership
+statement, not merely a Jacobian rank statement.
+
+Lift the graph coordinates from the divisor into the completed physical
+ring, using lifts whose derivatives on the normal differ by one. The
+annihilating moving frames then have receiver reference slices divisible
+by \(h\); after division the reference matrices are units. In the four
+alternate-mode charts divide the four vanishing columns by \(h\), a
+common right normalization that cancels in the ratios. The source
+frames and all nine reference ratios are regular in this same completed
+ring. The universal block commutator identities applied to the actual
+total \(\widetilde T=T+he\), followed by the spectral ideal membership,
+give a regular system \(Q_{\rm res}e=0\) after the indicated divisions
+and cancellations. At the anchor its coefficient map is the stack of
+\(H-J_{\rm sp}[:,I]J_{\rm sp}[S,I]^{-1}H[S,:]\) for the nine groups,
+where \(S,I\) select the 46 spectral pivots. The independently
+reconstructed 48,384 entries have an 84-square minor 1785 modulo 3943.
+Thus the minor is a unit in the completed local ring, whence \(e=0\)
+and \(g=0\) there and in \(R_{\rm rel}\). The parameter \(h\) remains
+nonzero. The full-field donor and graph word identities, regular
+reference construction, universal Riccati and block identities, and
+actual-anchor minors are the content of the \texttt{relative-source},
+\texttt{relative-anchor}, \texttt{relative-spectral},
+\texttt{generic-targets}, \texttt{donor-words} and \texttt{residual}
+stages. In particular the dominance and residual minors are taken at
+one and the same physical \(u=1\) point.
+
+\paragraph{Irreducible image and strict inclusion.}
+Since \(R_{\rm rel}\) is a regular local ring it is an integral domain.
+There is a unique irreducible component of the relative pivot scheme
+through the anchor. Choose an irreducible open neighbourhood \(U\) of
+that point in this component, where the full omitted equations vanish
+and the frame denominators are units. Undo the physical frame and retain
+the five moduli to obtain a morphism \(\phi\) to the absolute aggregate
+space. Its image closure \(C=\overline{\phi(U)}\) is irreducible. The
+compatible divisor projects dominantly onto the absolute compatible
+source: the graph and cubic are geometrically integral on the generic
+open and the source projection is smooth at the actual anchor. The
+common-total frame identity, and its uniqueness by the rank-eight total,
+identify this divisor image with a dense subset of \(B\). Therefore
+\(B\subset C\). A receiver minor of order five is nonzero on the relative
+component, since its quotient by the unit rank-four minor is a nonzero
+Schur coordinate. Invertible mode changes preserve this rank condition.
+All such minors vanish on \(B\), so \(B\subsetneq C\). Irreducibility is
+essential here: the strict inclusion gives \(\dim C\geq9\), and
+\(w\in B\subset C\). No rational parametrization of \(C\) is required.
+
+\paragraph{Ordered recovery and conclusion.}
+The aggregate commutator numerators vanish on \(C\). At \(w\) the two
+references and simple-spectrum discriminants are units. On the ordered
+finite etale root cover, the rank-one projectors are
+\[
+ \Pi_i=\prod_{j\ne i}\frac{G-\lambda_j I}{\lambda_i-\lambda_j}.
+\]
+Multiplication by the reference gives the paired rank-one matrices;
+the two unit anchors per term recover the ordered factors regularly.
+The 16 projectors and 32 anchors match the original ordered core, and
+this local etale recovery preserves Krull dimension. Thus the marked
+core local dimension is at least nine. By (A) it is at most nine;
+its local ring is regular. Finally (A) gives
+\(\dim_p\Brent_{48,\Q}=142+9=151\). Equality with the tangent dimension
+proves regularity and smoothness over the perfect field \(\Q\).
+This proves the theorem. \(\square\)
+
+The complete arithmetic replay of the certificate chain returned exit
+code zero for all twenty stages. The proof is computer-assisted, not a
+proof-assistant formalization or a claim of external peer review. The
+input archives, their individual proofs and the execution logs are part
+of the separate full-chain certificate package.
