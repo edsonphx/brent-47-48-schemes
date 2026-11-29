@@ -1,0 +1,7 @@
+{
+  "title": "Exact Local Dimension of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Selected Decomposition Points",
+  "upload_type": "software",
+  "creators": [{"name": "Soares de Souza, Edson"}],
+  "description": "Manuscript, coefficient data and exact verification scripts for five marked binary Brent points and the ordered rational DPS48 point. The C750 supplement documents the exact local dimension 151 argument and its historical dependencies.",
+  "keywords": ["Brent equations", "matrix multiplication", "local dimension", "DPS48"]
+}

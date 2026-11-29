@@ -15,14 +15,14 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\title[Local geometry of 47- and 48-term schemes]{Exact local and arithmetic geometry of 47- and 48-term schemes for \(4\times4\) matrix multiplication}
+\title[Local geometry of 47- and 48-term schemes]{Exact Local Dimension of the Brent Varieties \(V(4,4,4\mid47)\) and \(V(4,4,4\mid48)\) at Selected Decomposition Points}
 \author{Edson Soares de Souza}
-\date{23 November 2026. Reviewer draft.}
+\date{29 November 2026.}
 \subjclass[2020]{Primary 68W30, 14B10; Secondary 15A69, 13H05}
 \keywords{Brent equations, tensor rank, matrix multiplication, characteristic two, Hensel lifting, rational deformations}
 \begin{document}
 \begin{abstract}
-We study two ways to obtain a 47-product algorithm for rational matrix multiplication of size four. In characteristic two, five inequivalent ordered decompositions have smooth open symmetry orbits of dimension 139. At each representative the integral local ring has characteristic two, excluding even ramified lifts. The result transports to the public binary schemes explicitly matched to these orbits by Tomar. In characteristic zero, we construct four rational surfaces through the 48-term Dumas--Pernet--Sedoglavic point. Each symmetry-saturated closure has dimension 143 and excludes zero summands and two-factor collisions. At the base point each of four twelve-summand restrictions is smooth of dimension 25. For the unrestricted local ring we certify a polynomial-ring Hilbert function through degree six using a simultaneous ten-parameter rational jet. The certified bounds on its Krull dimension are 143 and 151. At DPS48 and at \(D(2)\), the smallest support of a sixth transverse tangent outside the designated core is exactly 16 summands, over the rationals and over \(\F_3\). Over the rationals the same threshold holds on a nonempty open part of the parameter curve. The 21 tabulated rational schemes represent four equivalence classes, all realized on the first surface up to symmetry.
+We study two ways to obtain a 47-product algorithm for rational matrix multiplication of size four. In characteristic two, five inequivalent ordered decompositions have smooth open symmetry orbits of dimension 139. At each representative the integral local ring has characteristic two, excluding even ramified lifts. The result transports to the public binary schemes explicitly matched to these orbits by Tomar. In characteristic zero, we construct four rational surfaces through the 48-term Dumas--Pernet--Sedoglavic point. Each symmetry-saturated closure has dimension 143 and excludes zero summands and two-factor collisions. At the base point each of four twelve-summand restrictions is smooth of dimension 25. For the unrestricted local ring we certify a polynomial-ring Hilbert function through degree six using a simultaneous ten-parameter rational jet. At the original ordered rational DPS48 point the local Krull dimension and tangent dimension are both 151, and the scheme is smooth there. At DPS48 and at \(D(2)\), the smallest support of a sixth transverse tangent outside the designated core is exactly 16 summands, over the rationals and over \(\F_3\). Over the rationals the same threshold holds on a nonempty open part of the parameter curve. The 21 tabulated rational schemes represent four equivalence classes, all realized on the first surface up to symmetry.
 \end{abstract}
 \maketitle
 \markboth{Local geometry of 47- and 48-term schemes}{Local geometry of 47- and 48-term schemes}
@@ -32,7 +32,7 @@ A bilinear algorithm for multiplying two \(4\times4\) matrices makes one scalar 
 
 Theorems~\ref{thm:rigid} and~\ref{thm:ramified} settle the first question at five specified binary orbits. A first-order failure to lift modulo four obstructs ordinary binary lifting. Excluding a ramified lift requires an additional argument about the local ring, where the integer \(2\) itself turns out to vanish. Corollary~\ref{cor:catalogue} explains how the result covers the public tables classified by Tomar.
 
-For the second question, we start from the rational scheme DPS48~\cite{dps}. We construct four families through it and exclude a shortening on each of their affine symmetry-saturated closures (Theorem~\ref{thm:surfaces}). The distinction between a family and the full solution space matters here. Proposition~\ref{prop:dimensions} determines the local dimension on the four restricted problems and gives bounds for the ambient point. Proposition~\ref{prop:jets} describes the unrestricted ring through degree six, where all 151 tangent directions coexist.
+For the second question, we start from the rational scheme DPS48~\cite{dps}. We construct four families through it and exclude a shortening on each of their affine symmetry-saturated closures (Theorem~\ref{thm:surfaces}). The distinction between a family and the full solution space matters here. Proposition~\ref{prop:dimensions} determines the local dimension on the four restricted problems. Theorem~\ref{thm:exact-dps48} determines the unrestricted local dimension at DPS48. Proposition~\ref{prop:jets} describes the unrestricted ring through degree six, where all 151 tangent directions coexist.
 
 Our companion paper proves an exact local dimension at the recursive \(49\)-term Strassen-square point~\cite{strassensquare}. That point has a tangent space larger than its local dimension, so quadratic obstructions are essential to the dimension proof. Here the \(47\)-term local dimension follows from the orbit, and the \(48\)-term results concern rational families and support restrictions. For DPS48, the degrees zero through six of the rational local ring instead agree with a polynomial ring.
 
@@ -253,7 +253,7 @@ In the integer-scaled coordinates of the archive the target is \(16T\), equivale
 Choose 141 independent orbit generators and apply their group actions, with separate formal parameters, to \(P\) in the degree-six truncated ring on all 151 variables. For a vertex direction use \(I+zE_{ab}\); a term scaling uses the unit \(1+z\) and its inverse. These operations preserve the identity. The resulting map from \(A/\mathfrak m^7\) to the truncated polynomial ring induces an isomorphism on cotangent spaces by independence of its 151 derivatives. It is surjective: lift generators of the target maximal ideal modulo its square, then lift products successively through degree six. Conversely 151 lifts of a cotangent basis of \(A\) generate \(A/\mathfrak m^7\) as a \(\Q\)-algebra by the same argument. Thus the two finite-dimensional algebras admit surjections in both directions and are isomorphic. The argument applies over \(\F_3\) too: the factor scale 16 is a unit, and the verifier selects the ten integral transverse vectors by independence modulo the 141 orbit directions in that field. Counting degree-\(d\) monomials gives \(\binom{150+d}{d}\).
 \end{proof}
 
-The number \(\binom{9+d}{d}\) of coefficients to solve for grows from \(715\) at degree four to \(2002\) at degree five, \(5005\) at degree six, and \(11440\) at degree seven. There is no known obstruction at degree seven. An equation of order seven or higher is invisible in this quotient. For example, imposing \(z_1^7=0\) in a power series ring leaves its sixth-order quotient unchanged and lowers its Krull dimension by one. An exact dimension of 151 for \(A\) would follow from a simultaneous all-orders lift with invertible tangent map, or from a 151-dimensional algebraic family through \(p\).
+The number \(\binom{9+d}{d}\) of coefficients to solve for grows from \(715\) at degree four to \(2002\) at degree five, \(5005\) at degree six, and \(11440\) at degree seven. The finite quotient alone does not determine the Krull dimension. An equation of order seven or higher is invisible in this quotient. For example, imposing \(z_1^7=0\) in a power series ring leaves its sixth-order quotient unchanged and lowers its Krull dimension by one. Theorem~\ref{thm:exact-dps48} proves the exact dimension by a generic compatible arc.
 
 \subsection*{Minimum external support for an additional tangent}
 Fix \(t_0\in\{1/4,2\}\) and let \(p=D(t_0)\) over \(k=\F_3\) or \(\Q\), in the ordering of~\cite[Appendix A]{lwh}. Let \(C=I_1\cup I_2\cup I_3\cup I_4\) be the core, and let \(E=\{1,\ldots,48\}\setminus C\). Put \(K_C=\{v\in K_p:v_s=0\ (s\in E)\}\) and \(d=D'(t_0)\). Define the external support of \(v\) as \(\{s\in E:v_s\ne0\}\), where \(v_s\) is the triple of variations in summand \(s\). All core summands may vary.
@@ -298,7 +298,7 @@ To prove attainment, the archive gives an affine polynomial vector \(w(t)=w_0+tw
 The support result is a first-order statement. Over \(\Q\) the generic statement leaves at most finitely many exceptional parameters. Whether the threshold holds at every nonzero parameter remains open. Agarwal's replacement radius measures changes to complete rank-one summands in exact decompositions~\cite{agarwal}.
 
 \subsection*{Why the restricted charts do not superpose}
-For two exact deformations of the same base point \(P\), the trilinear Brent expression shows that their additive superposition is exact precisely when the mixed residual vanishes. With three or more parameters, pairwise checks suffice if at most two deformations modify each summand, because the cubic term involving three distinct parameters is then absent. At \(D(2)\) we checked the six pairs of stored core curves by exact rational evaluation. At parameter \(1\) on both curves, the two individual identities hold, while the additive superposition fails for every pair. Thus additive superposition in the stored factor coordinates cannot produce a joint family of these curves. A second test rules out a more general sequential strategy. At the parameter value \(1\) on each chart, for each of the three other stored supports, the restricted Jacobian has rank \(552\) modulo \(101\). A nonzero minor modulo \(101\) gives the same lower bound over \(\Q\), and \(24\) independent rescalings give the matching upper bound in \(576\) variables. Hence at a generic point on each chart the restricted Brent scheme has tangent dimension \(24\). The \(24\)-dimensional scaling orbit through that point supplies the matching local dimension lower bound. The point is smooth in the restricted scheme, and its scaling orbit is locally open. In a regular joint parametrization with a second parameter supported on one of those sets, an independent derivative at \(D(2)\) would remain independent on a nonempty open part of the first curve, contradicting this rank. A joint construction may move additional terms. This explains the compatibility with Proposition~\ref{prop:jets}. For two tangent vectors \(v,w\), the unrestricted mixed coefficient asks whether \(J_p b=-[xy]F(p+xv+yw)\) has a solution in all 2304 coordinates. Adding the stored curves imposes \(b=0\) for their mixed coefficient. Sequential deformation imposes a different constraint, fixing the complement of its prescribed support along the first curve. The unrestricted jet can use corrections outside that support at later orders. The rational jet is computed at DPS48, equivalent to \(D(1/4)\). The off-diagonal support test uses the charts anchored at \(D(2)\). Smoothness of the ambient DPS48 germ remains open; the calculation identifies no obstruction through degree six.
+For two exact deformations of the same base point \(P\), the trilinear Brent expression shows that their additive superposition is exact precisely when the mixed residual vanishes. With three or more parameters, pairwise checks suffice if at most two deformations modify each summand, because the cubic term involving three distinct parameters is then absent. At \(D(2)\) we checked the six pairs of stored core curves by exact rational evaluation. At parameter \(1\) on both curves, the two individual identities hold, while the additive superposition fails for every pair. Thus additive superposition in the stored factor coordinates cannot produce a joint family of these curves. A second test rules out a more general sequential strategy. At the parameter value \(1\) on each chart, for each of the three other stored supports, the restricted Jacobian has rank \(552\) modulo \(101\). A nonzero minor modulo \(101\) gives the same lower bound over \(\Q\), and \(24\) independent rescalings give the matching upper bound in \(576\) variables. Hence at a generic point on each chart the restricted Brent scheme has tangent dimension \(24\). The \(24\)-dimensional scaling orbit through that point supplies the matching local dimension lower bound. The point is smooth in the restricted scheme, and its scaling orbit is locally open. In a regular joint parametrization with a second parameter supported on one of those sets, an independent derivative at \(D(2)\) would remain independent on a nonempty open part of the first curve, contradicting this rank. A joint construction may move additional terms. This explains the compatibility with Proposition~\ref{prop:jets}. For two tangent vectors \(v,w\), the unrestricted mixed coefficient asks whether \(J_p b=-[xy]F(p+xv+yw)\) has a solution in all 2304 coordinates. Adding the stored curves imposes \(b=0\) for their mixed coefficient. Sequential deformation imposes a different constraint, fixing the complement of its prescribed support along the first curve. The unrestricted jet can use corrections outside that support at later orders. The rational jet is computed at DPS48, equivalent to \(D(1/4)\). The off-diagonal support test uses the charts anchored at \(D(2)\). These finite-order checks are separate from the proof of smoothness in Theorem~\ref{thm:exact-dps48}.
 
 \subsection*{Four equivalence classes on the first surface}
 Here equivalence allows rational vertex basis changes, factor rescalings, permutations of terms and the dihedral symmetries of the three modes. A connected orbit in the ordered space keeps the term order and mode labels fixed.
@@ -329,6 +329,56 @@ For the first row, the certificate supplies for each table a cyclic mode order, 
 \end{proof}
 
 All 21 reductions modulo three have Jacobian rank 2153 and orbit differential rank 141. A finite rational grid on the chart curves and a bounded discrete walk produced no 47-term rational identity. The boundary conclusion on the full chart closures is proved separately in Theorem~\ref{thm:surfaces}.
+\section{Exact local dimension at the ordered DPS48 point}
+\begin{theorem}\label{thm:exact-dps48}
+At the original ordered rational DPS48 point \(p\), the Brent scheme
+\(\Brent_{48,\Q}\) has local dimension and tangent dimension 151 and is smooth.
+The same local conclusion holds at the accurate presentation via the explicit
+equivalence of Proposition~\ref{prop:accurate}.
+\end{theorem}
+
+\begin{proof}
+We use the exact identities and ordered transport of the C750 certificate,
+with the historical dependencies listed there. The C195-I compatible core
+family has eight marked parameters. The corrected C200/C201 binding gives
+five base coordinates and three internal velocities, with internal minor
+\(1/4\). Adding the 141 symmetry parameters and the sixth-line transport
+gives a formal solution through \(p\) with differential of rank 150.
+The induced map on completed local rings surjects onto the 150-variable
+power series ring. Its prime kernel on the affine Brent coordinate ring
+defines an irreducible closure \(B\) through \(p\) of dimension at least 150.
+The designated receiver has first-mode rank at most four on \(B\).
+
+The C750 full-field coordinate bridge identifies the generic compatible
+source with this marked family. The relative source dominates the marked
+core source and has dense image in the regular receiver-rank divisor
+\(h=0\) of the ten-dimensional pivot germ. Here \(h\) is the receiver rank
+normal. Each of the 84 omitted residuals \(g_i\) therefore lies in \((h)\).
+The exact donor determinant identities and nine compatible reference
+groups of C738--C740 give a regular linear system for the quotients
+\(g_i/h\). The exact source and ambient binding is checked at the C741
+anchor. A unit minor of order 84 makes all the quotients vanish. Reduction
+at the chosen primes certifies the nonvanishing of the minor. The generic
+zero identities are checked by exact characteristic-zero arithmetic.
+
+At the generic point of the divisor, set the rank normal equal to the
+formal arc parameter while keeping the reference total fixed. Ordered
+spectral recovery on the simple-spectrum open lifts the core terms and
+keeps the other 32 terms fixed. The resulting ordered Brent arc reduces
+to the generic point of \(B\). A receiver minor of order five vanishes on
+\(B\) and has nonzero image on the arc. Thus the prime of the arc is
+strictly contained in the prime of \(B\). Its closure contains \(p\)
+and has dimension at least 151. The exact Jacobian rank 2153 in 2304
+coordinates gives the matching upper bound on embedding dimension.
+Equality gives regularity, hence smoothness over \(\Q\).
+\end{proof}
+
+The full coordinate substitutions, historical hypotheses, ordered factor
+binding and replay instructions are in the C750 certificate supplement.
+Li, Wang and Hu~\cite[\S5.2.1, v2]{lwh} predicted the dimension and
+smoothness numerically by deflation. The argument here uses exact
+compatible families and prime containment.
+
 \section{Comparison with prior results}
 \begin{center}
 \small
@@ -340,7 +390,7 @@ Tomar~\cite{tomar} & Five binary 47-term representatives & Bounded complete-summ
 Kauers--Moosbauer~\cite{km} & Binary flip-graph tables & First Hensel failures at scale.\\
 Li--Wang--Hu~\cite{lwh} & DPS48 & Tangent and orbit computation, deflation evidence, and exact one-parameter family.\\
 Agarwal~\cite{agarwal} & \(D(t)\) and a twelve-term replacement & Bounded-subset rigidity and exact transport of completion charts.\\
-This work & Binary points and DPS48 & Open binary orbits, ramified obstruction, a rational sixth jet, exact dimensions on restricted loci, and boundary exclusions on four surfaces.\\
+This work & Binary points and DPS48 & Open binary orbits, ramified obstruction, a rational sixth jet, exact dimensions on restricted loci, boundary exclusions on four surfaces, and exact local dimension at DPS48.\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -352,6 +402,11 @@ The manuscript, coefficient files and checkers are maintained together:
 \end{center} The earlier version of the paper is archived at \url{https://doi.org/10.5281/zenodo.24458306}. To reproduce this revision, use the source and data from the same Git commit as the PDF. Run \texttt{bash reproduce.sh} in that checkout with Python, NumPy and SymPy installed. The replay checks the frozen file hashes and compares its output byte for byte with \texttt{results.jsonl}.
 
 For a short independent entry point on the binary part, run \texttt{python3 binary\_crosscheck.py}. It reads the coefficients, constructs the equations row by row, and computes both binary ranks with integer bit operations, without importing the primary verifier or its witnesses. For Proposition~\ref{prop:jets} and the restricted Jacobian minors, run \texttt{python3 dps48\_local.py}. The optional reconstruction script uses FLINT to regenerate the four higher-degree arrays from the quadratic data and compares every coefficient. The original parity witnesses, equivalences, surface identities and boundary checks have separate verifiers listed in the README. The orbit census in Corollary~\ref{cor:catalogue} is cited from Tomar; the local-ring implications are proved here.
+
+The C750 supplement in \texttt{certificates/c750} gives the exact-dimension
+proof chain and replay entry points. The main replay checks the previous
+certificates, including the Jacobian. Use the separately archived C750
+bundle for the full-field identities and marked transfer.
 
 \subsection*{AI-assisted research statement}
 An OpenAI model assisted with the literature search, the design and implementation of the certificate calculations, and the drafting and revision of this manuscript. The accompanying archive contains the input data, exact witnesses and verification scripts for the computational claims.
