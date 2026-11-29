@@ -29,3 +29,7 @@ The binary and mixed-characteristic results retain their original scope.
 ## Independent upstream regeneration
 
 The additional raw-source replay is documented in [upstream-audit.md](upstream-audit.md). All 32 cofactor coefficients, 128 resolvent quotient products, 64 reduced resolvents, nine trace parts and 32 independent linearized cross entries passed. The original trace selector was regenerated exactly, and 135 downstream input comparisons passed. The publication bundle includes the additional receipt and replay scripts.
+
+## Integral corollary
+
+The [integral coordinate certificate](integral-local-coordinates.md) gives the nonzero original Jacobian minor modulo three. The characteristic-zero theorem then implies a formal power series completion over the 3-adic integers and a smooth 151-dimensional special fiber. The six-entry supplement manifest and the minor were checked in a fresh extraction. This additional deduction does not change the twenty-stage historical audit or replace its characteristic-zero proof.
