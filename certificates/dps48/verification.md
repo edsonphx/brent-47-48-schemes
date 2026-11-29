@@ -65,6 +65,10 @@ Do not disable assertions. The public offline replay checks the original
 certificates and does not establish all the all-orders hypotheses. The local
 graph verifier checks characteristic-zero rational identities directly.
 
+## Additional composition audit
+
+See [composition of the all-orders argument](composition.md) for the boundary identities, precise geometric implication, further exact verification record, and the hashes of the four recovered supplements. The full composition is still being checked; the unconditional manuscript claims are unchanged.
+
 ## Remaining certificate obligations
 
 The full coefficient-construction provenance, complete reflected receiving
