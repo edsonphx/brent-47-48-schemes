@@ -57,3 +57,7 @@ For the collision search, the displayed score is the sum of the two smallest nor
 - [Arai–Ichikawa–Hukushima on plus transitions](https://arxiv.org/abs/2312.16960)
 
 `inputs.json` and `scan-inputs.json` specify the provenance and scaling conventions of the frozen coefficients. An alternative encoding is composed as \(L_{\rm alt}L_{\rm cob},R_{\rm alt}R_{\rm cob},P_{\rm cob}P_{\rm alt}\), and the resulting 48-term tensor is checked directly. In the chart JSON, polynomial coefficients are listed in ascending degree, and the 12 moving terms are stored as 16 times their true factor vectors after dividing by the provided common polynomial denominator. The last factor is in direct output order. All files are read without pickling.
+
+## Consolidated DPS48 replay
+
+The [full-chain audit](certificates/dps48/full-chain-audit.md) records 20/20 completed stages and exit code 0, with the [63-entry receipt](certificates/dps48/AUDIT_RECEIPT.sha256), [pinned archive hashes](certificates/dps48/ARCHIVES.sha256) and [checkpointed runner](certificates/dps48/verify_full_chain.sh). The accompanying binary data and log bundles are separate from the checkout. This records the scope of the computational audit rather than claiming formal verification of every historical proof dependency.

@@ -116,3 +116,7 @@ dominance, exact donor determinants, the nine-group residual system and the
 ordered spectral transport. This supplement does not represent a completed
 replay of those data. It makes no assertion about global irreducibility,
 global smoothness or the existence of a rational 47-term algorithm.
+
+## Consolidated replay and irreducible image
+
+See [full-chain-audit.md](full-chain-audit.md) and [AUDIT_RECEIPT.sha256](AUDIT_RECEIPT.sha256). All twenty specified computational stages passed. The manuscript includes the regular-local-ring proof of irreducibility of the relative image closure. The receipt does not regenerate every historical cache.
