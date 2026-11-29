@@ -62,3 +62,8 @@ For the collision search, the displayed score is the sum of the two smallest nor
 ## Consolidated DPS48 replay
 
 Run `bash certificates/dps48/verify_full_chain.sh /path/to/archives /path/to/new-audit 3`. The complete certificate bundle `DPS48_full_chain_certificate.zip` has SHA-256 `6d3919131c00f40ddbc6fb9dfc8c368c3df245d50f4b6bd65a9743b763d21988`. Its twelve mathematical input ZIPs are distributed separately from this Git checkout. The actual [log archive](certificates/dps48/audit-receipts.zip), [63-entry audit receipt](certificates/dps48/AUDIT_RECEIPT.sha256) and [checkpointed runner](certificates/dps48/verify_full_chain.sh) are tracked. See [AUDIT.md](certificates/dps48/AUDIT.md) for the procedure and scope.
+
+
+## Independent upstream regeneration
+
+See [upstream-audit.md](certificates/dps48/upstream-audit.md) for the additional exact regeneration of the original donor resolvent and trace selector, all linearized cross identities and source bindings. The separate publication bundle includes both audit receipts and all thirteen input archives; its receipt-check mode passed.

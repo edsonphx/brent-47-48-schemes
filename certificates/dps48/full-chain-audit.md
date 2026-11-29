@@ -49,3 +49,8 @@ irreducibility argument.
 ## Final manuscript status
 
 See [AUDIT.md](AUDIT.md) and [final-proof.tex](final-proof.tex) for the final proof and completed replay. The older conditional criterion is superseded. The actual logs are now tracked in [audit-receipts.zip](audit-receipts.zip).
+
+
+## Independent upstream regeneration
+
+The additional raw-source replay is documented in [upstream-audit.md](upstream-audit.md). All 32 cofactor coefficients, 128 resolvent quotient products, 64 reduced resolvents, nine trace parts and 32 independent linearized cross entries passed. The original trace selector was regenerated exactly, and 135 downstream input comparisons passed. The publication bundle includes the additional receipt and replay scripts.

@@ -24,3 +24,8 @@ input ZIPs are separate from the Git checkout. The short checkout replay
 and graph-only verifier remain independent checks of the earlier certificates.
 No proof-assistant verification or external peer review is claimed.
 The binary and mixed-characteristic results retain their original scope.
+
+
+## Independent upstream regeneration
+
+The additional raw-source replay is documented in [upstream-audit.md](upstream-audit.md). All 32 cofactor coefficients, 128 resolvent quotient products, 64 reduced resolvents, nine trace parts and 32 independent linearized cross entries passed. The original trace selector was regenerated exactly, and 135 downstream input comparisons passed. The publication bundle includes the additional receipt and replay scripts.

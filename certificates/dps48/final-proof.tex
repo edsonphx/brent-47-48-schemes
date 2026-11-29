@@ -83,7 +83,7 @@ of the 160-column operator. Its checked nonzero minors force the cross
 remainders to vanish. For the odd--odd commutator, reduce the two
 numerators by the same leading monomial of the receiving cubic. The
 root-swap, centralizer, trace and donor-only boundary identities give
-rank 445 in the 448-dimensional coefficient space; the leading evaluation
+rank 445 in the 448-dimensional coefficient space; the leading homogeneous evaluation at infinity
 on the donor-only line and the two ruling identities give the remaining
 three ranks. The ruling identities follow from degree-two and degree-four
 numerators with zeros, respectively double zeros, at the two roots of
@@ -246,3 +246,10 @@ code zero for all twenty stages. The proof is computer-assisted, not a
 proof-assistant formalization or a claim of external peer review. The
 input archives, their individual proofs and the execution logs are part
 of the separate full-chain certificate package.
+
+The separate upstream regeneration additionally verifies all 32 cofactor
+coefficients, 128 resolvent-product quotients, 64 reduced resolvent entries,
+nine trace contributions and the final trace selector, together with all
+32 independent linearized cross equations (the others follow by parity).
+The exact input bindings and replay scope are recorded in
+\texttt{certificates/dps48/upstream-audit.md}.

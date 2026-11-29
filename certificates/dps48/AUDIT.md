@@ -49,3 +49,8 @@ an assertion of independent external peer review. Earlier notes describing
 conditional intermediate steps are retained as historical records; their
 remaining obligations are resolved by the full chain described in the
 revised proof.
+
+
+## Independent upstream regeneration
+
+The additional raw-source replay is documented in [upstream-audit.md](upstream-audit.md). All 32 cofactor coefficients, 128 resolvent quotient products, 64 reduced resolvents, nine trace parts and 32 independent linearized cross entries passed. The original trace selector was regenerated exactly, and 135 downstream input comparisons passed. The publication bundle includes the additional receipt and replay scripts.
