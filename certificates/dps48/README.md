@@ -100,6 +100,9 @@ cannot be inferred solely from the graph calculation.
 
 ## Verification
 
+For the detailed mathematical derivations, see [spectral residual closure](residual-closure.md), [anchor and normal calculations](anchor.md), and [generic-to-marked transfer](marked-transfer.md). The [verification scope](verification.md) records the exact replay results and remaining certificate obligations.
+
+
 `python3 certificates/dps48/verify_graph.py`
 
 The checker uses SymPy exact arithmetic for the graph equation and inverse,
