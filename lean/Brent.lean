@@ -161,3 +161,5 @@ import Brent.Paper2.Archive.Ambient.ScaledSymmetryIdeal
 import Brent.Paper2.Archive.Ambient.AmbientFormalQuotient
 
 import Brent.Paper2.Archive.QRingTransportFactors
+
+import Brent.Paper2.Archive.QRingResidualTransport
