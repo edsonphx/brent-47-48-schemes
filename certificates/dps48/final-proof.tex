@@ -19,6 +19,46 @@ encodings); reduction modulo a prime is used only to certify nonvanishing
 of minors or units. In particular, the conclusion does not follow from the
 finite jet of Proposition~\ref{prop:jets}.
 
+\subsection{Algebraic mechanism and reduction}
+A unit test at a rational marked point \(q\) is a test in its
+residue field \(\Q\). If a rational determinant has nonzero
+reduction modulo a prime \(\ell\) at which its input denominators
+are nonzero, the rational determinant is nonzero. If this is the
+residue of a regular matrix over a local ring with residue field
+\(\Q\), its determinant is a unit in that ring and its completion.
+This applies also to the denominator-cleared witnesses below.
+It is not an inference of a polynomial identity from a modular zero.
+
+\begin{residuallemma}\label{lem:residual-closure}
+Let \(R\) be a local ring, \(h\in R\) a nonzerodivisor,
+and \(g\in R^n\) a column with entries in \((h)\). Write \(g=he\).
+Suppose that for finitely many groups there are columns
+\(f_j\in R^{m_j}\), matrices \(H_j\in R^{m_j\times n}\),
+row selections \(S_j\), and matrices \(L_j\) such that
+\[
+ f_j=s_j H_j e,\qquad f_j=L_j f_j[S_j],
+ \qquad s_j\in\{1,h\}.
+\]
+Define
+\[
+ Q_{\rm res}=\begin{pmatrix}
+ H_1-L_1H_1[S_1,:]\\ \vdots\\ H_N-L_NH_N[S_N,:]
+ \end{pmatrix}.
+\]
+If the residue of \(Q_{\rm res}\) has column rank \(n\), then
+\(e=g=0\) in \(R^n\).
+\end{residuallemma}
+\begin{proof}
+Substitution gives
+\(s_j(H_j-L_jH_j[S_j,:])e=0\).
+Cancel \(s_j\), a nonzerodivisor, and stack the equations.
+Select \(n\) rows with nonzero residue determinant. Their square
+submatrix has unit determinant over \(R\); multiplication by its
+inverse gives \(e=0\), hence \(g=0\). No truncation is involved.
+Regularity is needed in our application to construct \(R,h\)
+and the divisibility, not for the linear algebra of this lemma.
+\end{proof}
+
 \paragraph{Reduction to the normalized core.}
 Let \(W\) denote the five-base normalized ordered sixteen-term core scheme,
 with two marked factor anchors per term, and let \(w\) be its marked point.
@@ -48,6 +88,38 @@ parameter. The marked base change has determinant \(-2\). This proves
 (A), including the 141 symmetry parameters. The six-base core Jacobian
 has rank 348 on 358 variables, so the five-base tangent dimension is nine.
 Equivalently the ambient Jacobian rank is \(1805+348=2153\).
+
+The core consists of the designated sixteen ordered summands whose
+three factors lie in moving eight-dimensional spans. The other 32
+summands are determined by the exterior base formulas. Two nonzero
+factor entries per core term are normalized by the term scalings,
+leaving \(16\cdot3\cdot8-32=352\) coordinates. The term
+\emph{sixth-line transport} denotes integration of the sixth base
+direction by the certified formal transport equations: in the
+transported coordinates the 512 core equations are independent of
+that direction. It is an equivalence of completed equation rings,
+not a tangent-space dimension subtraction.
+
+\[
+\begin{gathered}
+ \text{ordered ambient space }(2304\text{ coordinates})\\
+ \Big\downarrow\ {\scriptstyle 1805\text{ unit normal equations}}\\
+ \text{source }(6+352+141=499\text{ coordinates})\\
+ \Big\downarrow\ {\scriptstyle \text{split off }141\text{ symmetry parameters}}\\
+ \text{six-base anchored core }(358\text{ coordinates})\\
+ \Big\downarrow\ {\scriptstyle \text{split off the sixth base direction}}\\
+ W\ (357\text{ coordinates},\ \text{tangent dimension }9)\\
+ \Big\downarrow\ {\scriptstyle \text{combine the two ordered octets}}\\
+ \text{two graded eight-term aggregates}\\
+ \Big\downarrow\ {\scriptstyle \text{relative pivot ring and divisor}}\\
+ B\subsetneq C,\qquad \dim B=8,\quad \dim C\geq9 .
+\end{gathered}
+\]
+The last two arrows describe the image construction, not
+isomorphisms of the indicated ambient spaces. Ordered recovery
+at the marked point is finite etale locally on the simple-spectrum
+open, as explained below. Restoring the 142 split-off parameters
+then transfers the core dimension to the original ordered point.
 
 \paragraph{Compatible aggregates and their marked image.}
 Work first with the two aggregates of eight terms in the core. In a graded
