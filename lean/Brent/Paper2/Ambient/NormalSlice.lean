@@ -30,7 +30,6 @@ theorem ker_restrict :
   unfold Closure.equationsIdeal normal
   congr 1
   ext f
-  simp [Set.mem_image,Set.mem_range]
   constructor
   · rintro ⟨x,⟨i,rfl⟩,rfl⟩
     exact ⟨i,rfl⟩
