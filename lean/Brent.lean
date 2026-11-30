@@ -21,3 +21,4 @@ import Brent.Paper2.ActualGraph
 import Brent.Paper2.CoefficientClosure
 import Brent.Paper2.MarkedGraph
 import Brent.Paper2.GraphQuartic
+import Brent.Paper2.Graph.DoubleCover
