@@ -94,3 +94,7 @@ import Brent.Paper2.Spectral.RelativeMovingRank101
 import Brent.Paper2.Residual.ActualAnchorRank84
 
 import Brent.Paper2.Residual.ActualAnchorVertical
+
+import Brent.Paper2.Nonlinear.SkewProduct
+import Brent.Paper2.Nonlinear.DonorInverse
+import Brent.Paper2.Nonlinear.RulingEuclid
