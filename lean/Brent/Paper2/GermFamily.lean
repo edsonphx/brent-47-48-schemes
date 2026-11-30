@@ -9,6 +9,7 @@ open scoped BigOperators
 
 namespace Brent.Paper2.GermFamily
 
+section Parameters
 variable (k : Type) [Field k] (n : Nat)
 
 /-- The germ of the n-dimensional parameter space. -/
@@ -115,6 +116,8 @@ theorem germJet_germScalar (e : Fin n → k) (j : Fin n) :
 
 end GermMatrix
 
+
+end Parameters
 
 section GeneralFamily
 

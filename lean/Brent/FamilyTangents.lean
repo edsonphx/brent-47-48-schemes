@@ -11,9 +11,19 @@ namespace Jets
 
 variable {R : Type} [CommRing R]
 
-def constant (R : Type*) [CommRing R] : R →+* DualNumber R := TrivSqZeroExt.inlHom R R
+def constant (R : Type*) [CommRing R] : R →+* DualNumber R where
+  toFun r := ⟨r,0⟩
+  map_one' := rfl
+  map_zero' := rfl
+  map_add' x y := by ext <;> simp
+  map_mul' x y := by ext <;> simp
 
-def forget (R : Type*) [CommRing R] : DualNumber R →+* R := TrivSqZeroExt.fstHom R R
+def forget (R : Type*) [CommRing R] : DualNumber R →+* R where
+  toFun x := x.fst
+  map_one' := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+  map_mul' _ _ := rfl
 
 /-- A unit over the dual numbers with prescribed first derivative. -/
 def scalarJet (a : R) : (DualNumber R)ˣ :=
