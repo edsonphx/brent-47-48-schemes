@@ -186,3 +186,6 @@ import Brent.Paper2.Nonlinear.ParityFactors
 import Brent.Paper2.Nonlinear.OrderedFactorTheorem
 
 import Brent.Paper2.Nonlinear.CommonGaugeBinding
+
+import Brent.Paper2.Spectral.RiccatiExact
+import Brent.Paper2.Residual.QuadricAnchor
