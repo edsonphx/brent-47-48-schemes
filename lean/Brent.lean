@@ -227,3 +227,7 @@ import Brent.Paper2.Spectral.TransferFromGraph
 import Brent.Paper2.Spectral.ActualGraphAnchor
 
 import Brent.Paper2.Spectral.CanonicalTargetIdentities
+
+import Brent.Paper2.Spectral.ProjectorTransport
+import Brent.Paper2.Spectral.JointGraphCoordinates
+import Brent.Paper2.Spectral.CanonicalQuadricPlane
