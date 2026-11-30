@@ -28,8 +28,8 @@ def prod (eta : Rat) (p q : PB) : PB :=
 def difference (p q : PB) : PB := fun i j => minus (p i j) (q i j)
 
 def traceBlock (p : PB) : Rat × Rat :=
-  (tracePair (p 0 0)).1 + (tracePair (p 1 1)).1,
-  (tracePair (p 0 0)).2 + (tracePair (p 1 1)).2
+  ((tracePair (p 0 0)).1 + (tracePair (p 1 1)).1,
+   (tracePair (p 0 0)).2 + (tracePair (p 1 1)).2)
 
 def S0 (g : Fin 9) : PB :=
   pblock (liftM (-(group g).b)) (scale (kappa g)⁻¹ (graphUm g))
