@@ -177,3 +177,6 @@ import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.EvenBoundaryDet
 
 import Brent.Paper2.Nonlinear.ReceivingMap
+
+import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.BoundaryPlane
