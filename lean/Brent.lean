@@ -85,3 +85,6 @@ import Brent.Paper2.Spectral.Marked.PhysicalMinorRational
 import Brent.Paper2.CoreData.RelativeGrading
 
 import Brent.Paper2.CoreData.RelativeRankNormal
+
+import Brent.Paper2.Spectral.RelativeMoving101
+import Brent.Paper2.Spectral.TransferJacobian
