@@ -120,3 +120,5 @@ import Brent.Paper2.Nonlinear.OddJetRank
 
 import Brent.Paper2.Nonlinear.RulingDegree
 import Brent.Paper2.Nonlinear.CommutatorIdentities
+
+import Brent.Paper2.Nonlinear.PhysicalAnchorBinding

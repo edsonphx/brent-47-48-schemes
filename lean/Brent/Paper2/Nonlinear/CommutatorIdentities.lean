@@ -21,7 +21,7 @@ theorem root_swap (Hl Hm Jl Jm N q r : S)
   have hleft : Hm*Jl*Hl*Jm*N*Jl*Hm=q*r*N*Jl*Hm := by
     calc
       _ = Hm*(Jl*Hl)*Jm*N*Jl*Hm := by noncomm_ring
-      _ = q*(Hm*Jm)*N*Jl*Hm := by rw [h1,(hq Hm).eq]; noncomm_ring
+      _ = q*(Hm*Jm)*N*Jl*Hm := by rw [h1,← (hq Hm).eq]; noncomm_ring
       _ = _ := by rw [h3]
   have hright : Hm*Jl*N*Jm*Hl*Jl*Hm=q*r*Hm*Jl*N := by
     calc
