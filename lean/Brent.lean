@@ -172,3 +172,6 @@ import Brent.Paper2.Archive.SeriesCurry
 import Brent.Paper2.Archive.SixthLine.Flow
 
 import Brent.Paper2.Archive.SixthLine.ResidualBinding
+
+import Brent.Paper2.Nonlinear.OriginalTotal
+import Brent.Paper2.Nonlinear.EvenBoundaryDet
