@@ -254,3 +254,11 @@ import Brent.Paper2.Spectral.FormalGraphRecovery
 import Brent.Paper2.Residual.PhysicalGroupPullback
 import Brent.Paper2.Residual.PhysicalCoefficientMark
 import Brent.Paper2.Residual.ClosureFromGraphFamilies
+
+import Brent.Paper2.Spectral.FormalTargetPlane
+import Brent.Paper2.Spectral.TargetSpanRebase
+import Brent.Paper2.Spectral.LowerCanonicalTarget
+import Brent.Paper2.Spectral.TargetSpanDescent
+import Brent.Paper2.Spectral.FormalTargetData
+import Brent.Paper2.Spectral.FixedTargetFamily
+import Brent.Paper2.Spectral.FixedTransferFamily
