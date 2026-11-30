@@ -189,3 +189,6 @@ import Brent.Paper2.Nonlinear.CommonGaugeBinding
 
 import Brent.Paper2.Spectral.RiccatiExact
 import Brent.Paper2.Residual.QuadricAnchor
+
+import Brent.Paper2.Nonlinear.CubicSourceBinding
+import Brent.Paper2.Spectral.RelativeIdeal
