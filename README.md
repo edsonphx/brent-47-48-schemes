@@ -71,3 +71,8 @@ See [upstream-audit.md](certificates/dps48/upstream-audit.md) for the additional
 ## Integral local coordinates
 
 Run `python3 certificates/dps48/verify_integral_chart.py` for the explicit Jacobian minor modulo three. The [integral corollary](certificates/dps48/integral-corollary.tex) follows from the characteristic-zero theorem and this minor, not from the finite jet.
+
+
+## Consolidated publication version
+
+The [compiled 23-page manuscript](paper.pdf) and editable [LaTeX source](paper.tex) now include the integral corollary. See [the definitive publication package](certificates/dps48/publication.md) for the consolidated offline bundle hash, 240-entry outer manifest, build instructions and verification scope.

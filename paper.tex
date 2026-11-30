@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,tabularx}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact Local Dimension of the Brent Varieties V(4,4,4|47) and V(4,4,4|48) at Selected Decomposition Points},pdfauthor={Edson Soares de Souza},pdfsubject={Local and arithmetic geometry of marked matrix multiplication schemes},pdfkeywords={Brent equations, tensor rank, DPS48, local dimension}}
 \usepackage{microtype}
 \setlength{\emergencystretch}{1em}
 \newcommand{\F}{\mathbb F}
@@ -357,17 +358,22 @@ The manuscript, coefficient files and checkers are maintained together:
 For a short independent entry point on the binary part, run \texttt{python3 binary\_crosscheck.py}. It reads the coefficients, constructs the equations row by row, and computes both binary ranks with integer bit operations, without importing the primary verifier or its witnesses. For Proposition~\ref{prop:jets} and the restricted Jacobian minors, run \texttt{python3 dps48\_local.py}. The optional reconstruction script uses FLINT to regenerate the four higher-degree arrays from the quadratic data and compares every coefficient. The original parity witnesses, equivalences, surface identities and boundary checks have separate verifiers listed in the README. The orbit census in Corollary~\ref{cor:catalogue} is cited from Tomar; the local-ring implications are proved here.
 
 The all-orders certificate is indexed by
-\texttt{certificates/dps48/ARCHIVES.sha256}. The separate full-chain
-archive contains the twelve input ZIPs and the original execution logs.
-Run \texttt{bash certificates/dps48/verify\_full\_chain.sh} with the
-input-archive directory and a new output directory. The twenty stages
-verify the nonlinear compatibility, actual relative anchor, nine
-reference groups, ordered recovery, and unrestricted ambient reduction.
-The completed run returned exit code zero, with hashes in
-\texttt{AUDIT\_RECEIPT.sha256}. The ordinary checkout replay and the
-separate graph checker remain shorter independent checks. The independent
-upstream regeneration and combined publication receipt are described in
-\texttt{certificates/dps48/upstream-audit.md}.
+\path{certificates/dps48/ARCHIVES.sha256}. The consolidated offline
+publication bundle includes the twelve input ZIPs, the original coefficient
+archive, the arithmetic and upstream execution receipts, the integral
+coordinate supplement, and the final selective audit. From the extracted
+bundle, run \texttt{bash verify\_definitive.sh --check} to verify its
+manifest and the recorded receipts, or run the same script with a new
+output directory and a job count to replay the characteristic-zero chain
+and the integral coordinate check. The twenty-stage arithmetic replay
+returned exit code zero; the original upstream coefficient regeneration
+also passed independently. The integral verifier reconstructs the original
+Jacobian and checks its unit minor at three. The final audit rechecked
+selected decisive stages; it is not an external review. The ordinary
+checkout replay and graph checker remain separate shorter checks.
+The integral corollary uses the characteristic-zero theorem, not a finite
+jet as a proof of that theorem. The publication manifest and instructions
+are supplied with the offline bundle.
 
 \subsection*{AI-assisted research statement}
 An OpenAI model assisted with the literature search, the design and implementation of the certificate calculations, and the drafting and revision of this manuscript. The accompanying archive contains the input data, exact witnesses and verification scripts for the certified computations, with the scope of the all-orders construction stated separately.
