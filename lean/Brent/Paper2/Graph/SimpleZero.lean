@@ -17,7 +17,7 @@ theorem no_reduced_square (q p r : Polynomial K)
   intro h
   have hp0 : p.eval 0 = 0 := by
     have he := congrArg (Polynomial.eval (0 : K)) h
-    simp at he
+    simp only [Polynomial.eval_pow, Polynomial.eval_mul, Polynomial.eval_X, zero_mul] at he
     exact pow_eq_zero he
   have hpX : X ∣ p := by
     rw [Polynomial.X_dvd_iff, Polynomial.coeff_zero_eq_eval_zero]
@@ -30,7 +30,7 @@ theorem no_reduced_square (q p r : Polynomial K)
   have h' := mul_left_cancel₀ (Polynomial.X_ne_zero (R := K)) hcancel
   have hr0 : r.eval 0 = 0 := by
     have he := congrArg (Polynomial.eval (0 : K)) h'
-    simp at he
+    simp only [Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_pow, zero_mul] at he
     exact pow_eq_zero ((mul_eq_zero.mp he.symm).resolve_left hq)
   obtain ⟨u,v,huv⟩ := hc
   have hz := congrArg (Polynomial.eval (0 : K)) huv

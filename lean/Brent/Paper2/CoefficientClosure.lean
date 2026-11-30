@@ -1,7 +1,5 @@
-import Brent.Paper2.RelativeClosure
-import Brent.Paper2.PolyCertificate
-import Brent.Paper2.GraphAlgebra
-import Mathlib
+import Brent.Paper2.Closure
+import Mathlib.Tactic
 
 /-! The homogeneous coefficient operators in the compatibility proof
 are linear systems over the actual function field. This file proves

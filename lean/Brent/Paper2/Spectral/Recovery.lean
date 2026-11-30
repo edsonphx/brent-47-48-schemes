@@ -1,4 +1,3 @@
-import Brent.Paper2.Spectral.BlockDilation
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic
 

@@ -1,7 +1,5 @@
-import Brent.Paper2.Data
-import Brent.Paper2.Closure
+import Brent.Paper2.Data.Base
 import Brent.Paper2.PrimeImages
-import Brent.Paper2.Spectral.Recovery
 
 /-! Definitions for the actual normalized core and aggregate chart.
 The concrete coefficient tables must be imported from the pinned

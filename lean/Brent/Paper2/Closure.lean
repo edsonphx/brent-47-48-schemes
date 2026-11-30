@@ -1,5 +1,5 @@
-import Brent.Paper2.Formal.SmoothPoint
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Tactic
 
 /-! Exact ideal elimination and divided residual closure.

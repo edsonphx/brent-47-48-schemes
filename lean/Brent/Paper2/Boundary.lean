@@ -1,4 +1,4 @@
-import Brent.Paper2.Spectral.BlockDilation
+import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Notation
 import Mathlib.Tactic
 

@@ -1,6 +1,6 @@
-import Brent.Paper2.GraphAlgebra
-import Brent.Paper2.Boundary
-import Mathlib
+import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic
 
 /-! Port of the explicit scalar graph formulas from
 certificates/dps48/verify_graph.py and marked-transfer.md.

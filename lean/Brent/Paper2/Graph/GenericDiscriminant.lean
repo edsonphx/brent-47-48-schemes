@@ -20,13 +20,11 @@ noncomputable def discriminantPolynomial (A T c : K) : Polynomial K :=
 theorem discriminant_eval (A T c z : K) :
     (discriminantPolynomial A T c).eval z = ActualGraph.delta A T z c := by
   simp [discriminantPolynomial,remainingFactor,ActualGraph.delta,
-    ActualGraph.pencil,div_eq_mul_inv]
-  ring
+    ActualGraph.pencil,div_eq_mul_inv] <;> ring
 
 theorem remainingFactor_at_zero (A T c : K) :
     (remainingFactor A T c).eval 0 = 32*A*c*T/ActualGraph.κbase A T := by
-  simp [remainingFactor,div_eq_mul_inv]
-  ring
+  simp [remainingFactor,div_eq_mul_inv] <;> ring
 
 theorem remainingFactor_nonzero (A T c : K) (h32 : (32 : K)≠0)
     (hA : A≠0) (hT : T≠0) (hc : c≠0)

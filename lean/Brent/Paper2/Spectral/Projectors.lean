@@ -1,5 +1,5 @@
 import Brent.Paper2.Spectral.Recovery
-import Mathlib
+import Mathlib.Tactic
 
 /-! Ordered Lagrange projectors and uniqueness of anchored rank-one
 terms. The diagonalizing frame is explicit input. Existence of the

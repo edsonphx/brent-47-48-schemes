@@ -1,6 +1,5 @@
 import Brent.Paper2.Closure
-import Brent.Paper2.GraphAlgebra
-import Mathlib
+import Mathlib.Tactic
 
 /-! Assemble spectral equations and transfer the resulting residual
 vanishing back to the physical ring. All assumptions here are explicit

@@ -1,5 +1,5 @@
-import Brent.Paper2.Spectral.Recovery
-import Mathlib
+import Mathlib.Data.Matrix.Basic
+import Mathlib.Tactic
 
 /-! The split affine chart for the four joint eigenspaces.
 Each input and output eigenspace has rank two. The chart describes
