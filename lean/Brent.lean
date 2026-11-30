@@ -216,3 +216,6 @@ import Brent.Paper2.Residual.RationalGraphAnchor
 
 import Brent.Paper2.Spectral.GraphOperators
 import Brent.Paper2.Spectral.QuadricPlane
+
+import Brent.Paper2.Spectral.JointProjectors
+import Brent.Paper2.Spectral.CoefficientDescent
