@@ -1,8 +1,8 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Exact Local Dimensions of Five Binary 47-Term Orbits and the Rational DPS48 Point in the Brent Varieties},pdfauthor={Edson Soares de Souza},pdfsubject={Local and arithmetic geometry of marked matrix multiplication schemes},pdfkeywords={Brent equations, tensor rank, DPS48, local dimension}}
+\hypersetup{pdftitle={Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point},pdfauthor={Edson Soares de Souza},pdfsubject={Local and arithmetic geometry of marked matrix multiplication schemes},pdfkeywords={Brent equations, tensor rank, DPS48, local dimension}}
 \usepackage{microtype}
 \setlength{\emergencystretch}{1em}
 \newcommand{\F}{\mathbb F}
@@ -17,7 +17,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem*{residuallemma}{Residual closure lemma}
-\title[Local geometry of 47- and 48-term schemes]{Exact Local Dimensions of Five Binary 47-Term Orbits and the Rational DPS48 Point in the Brent Varieties}
+\title[Local geometry of 47- and 48-term schemes]{Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point}
 \author{Edson Soares de Souza}
 \date{29 November 2026.}
 \subjclass[2020]{Primary 68W30, 14B10; Secondary 15A69, 13H05}
@@ -372,10 +372,11 @@ also passed independently. The integral verifier reconstructs the original
 Jacobian and checks its unit minor at three. The final audit rechecked
 selected decisive stages; it is not an external review. The ordinary
 checkout replay and graph checker remain separate shorter checks.
-A separate arithmetic implementation for the stored residual minor is
+A separate arithmetic implementation for the marked residual matrix and minor is
 described in \path{certificates/dps48/independent-residual-audit.md}.
-It is an additional limited check, not a verification of the full
-symbolic input chain or an external review.
+It reconstructs all 48,384 marked coefficients modulo 3943 and
+checks the selected determinant independently. It is not a verification
+of the full symbolic input chain or an external review.
 The integral corollary uses the characteristic-zero theorem, not a finite
 jet as a proof of that theorem. The publication manifest and instructions
 are supplied with the offline bundle.
