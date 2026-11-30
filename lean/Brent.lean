@@ -244,3 +244,13 @@ import Brent.Paper2.Spectral.IntertwinerFormalCoordinates
 import Brent.Paper2.Spectral.BlockCoefficientMap
 import Brent.Paper2.Spectral.MovingGraphChart
 import Brent.Paper2.Spectral.ActualMovingGraph
+
+import Brent.Paper2.Spectral.QuadricOperatorFamily
+import Brent.Paper2.Spectral.FormalJointProjectors
+import Brent.Paper2.Spectral.FormalSpectralRoots
+import Brent.Paper2.Spectral.FormalQuadricGraph
+import Brent.Paper2.Spectral.FormalQuadricMark
+import Brent.Paper2.Spectral.FormalGraphRecovery
+import Brent.Paper2.Residual.PhysicalGroupPullback
+import Brent.Paper2.Residual.PhysicalCoefficientMark
+import Brent.Paper2.Residual.ClosureFromGraphFamilies
