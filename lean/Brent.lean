@@ -17,3 +17,5 @@ import Brent.Paper2.Spectral.InvariantGraph
 import Brent.Paper2.GraphAlgebra
 import Brent.Paper2.Spectral.Projectors
 import Brent.Paper2.RelativeClosure
+import Brent.Paper2.ActualGraph
+import Brent.Paper2.CoefficientClosure
