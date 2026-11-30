@@ -170,3 +170,5 @@ import Brent.Paper2.Archive.AnchorNormalization
 import Brent.Paper2.Archive.SeriesCurry
 
 import Brent.Paper2.Archive.SixthLine.Flow
+
+import Brent.Paper2.Archive.SixthLine.ResidualBinding
