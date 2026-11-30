@@ -122,3 +122,5 @@ import Brent.Paper2.Nonlinear.RulingDegree
 import Brent.Paper2.Nonlinear.CommutatorIdentities
 
 import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
+
+import Brent.Paper2.Nonlinear.Pairing
