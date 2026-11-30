@@ -104,3 +104,5 @@ import Brent.Paper2.Archive.TransportRestore
 import Brent.Paper2.Archive.Transport.ActualFlow
 
 import Brent.Paper2.Archive.SectionBinding.Certified
+
+import Brent.Paper2.Archive.NormalizedBaseMap
