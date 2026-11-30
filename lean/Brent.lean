@@ -117,3 +117,6 @@ import Brent.Paper2.Nonlinear.RankSpecialization
 import Brent.Paper2.Nonlinear.VertexRational
 
 import Brent.Paper2.Nonlinear.OddJetRank
+
+import Brent.Paper2.Nonlinear.RulingDegree
+import Brent.Paper2.Nonlinear.CommutatorIdentities
