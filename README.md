@@ -27,13 +27,13 @@ python3 -m pip install numpy sympy
 bash verify.sh
 ```
 
-This runs the offline checkout checks and verifies the frozen results. The full all-orders replay uses the original separately distributed certificate archives, pinned in [ARCHIVES.sha256](verification/certificates/dps48/ARCHIVES.sha256):
+This runs the offline checkout checks, compares the recorded results and verifies the unit Jacobian minor at the DPS48 reduction modulo three. The full characteristic-zero replay requires the 12 external certificate archives pinned in [ARCHIVES.sha256](verification/certificates/dps48/ARCHIVES.sha256). With those archives available, run
 
 ```sh
 bash verification/certificates/dps48/verify_full_chain.sh ARCHIVE_DIR OUTPUT_DIR 3
 ```
 
-Use a fresh output directory for a fresh replay. Python 3.11+, C++17, GMP and OpenMP are required for the full chain. The original recorded replay passed all 20 stages; its [receipt and logs](verification/certificates/dps48/audit-receipts.zip) are preserved. The paper describes the exact scope of the independent marked calculation and the remaining review limitations.
+Use a fresh output directory for a fresh replay. Python 3.11+, C++17, GMP and OpenMP are required for the full chain. The checkout includes the [receipt and logs](verification/certificates/dps48/audit-receipts.zip) for all 20 recorded stages. The 12 input archives are required to rerun those stages. The paper describes the scope of the independent marked calculation.
 
 | Path | Contents |
 | --- | --- |

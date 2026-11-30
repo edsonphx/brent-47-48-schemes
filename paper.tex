@@ -24,7 +24,7 @@
 \keywords{Brent equations, tensor rank, matrix multiplication, characteristic two, Hensel lifting, rational deformations}
 \begin{document}
 \begin{abstract}
-We study two ways to obtain a 47-product algorithm for rational matrix multiplication of size four. In characteristic two, five inequivalent ordered decompositions have smooth open symmetry orbits of dimension 139. At each representative the integral local ring has characteristic two, excluding even ramified lifts. The result transports to the public binary schemes explicitly matched to these orbits by Tomar. In characteristic zero, we construct four rational surfaces through the 48-term Dumas--Pernet--Sedoglavic point. Each symmetry-saturated closure has dimension 143 and excludes zero summands and two-factor collisions. At the base point each of four twelve-summand restrictions is smooth of dimension 25. For the unrestricted local ring we certify a polynomial-ring Hilbert function through degree six using a simultaneous ten-parameter rational jet. The unrestricted local Krull dimension and tangent dimension at the original ordered rational DPS48 point are both 151; the scheme is smooth there by an exact all-orders computer-assisted proof. The integral completion at the reduction modulo three is a formal power series ring in 151 variables over the 3-adic integers, so the special fiber is also smooth of dimension 151. At DPS48 and at \(D(2)\), the smallest support of a sixth transverse tangent outside the designated core is exactly 16 summands, over the rationals and over \(\F_3\). Over the rationals the same threshold holds on a nonempty open part of the parameter curve. The 21 tabulated rational schemes represent four equivalence classes, all realized on the first surface up to symmetry.
+The ordered Brent scheme for \(4\times4\) matrix multiplication has local dimension \(139\) at each of five specified binary \(47\)-term decompositions. Their characteristic-two symmetry orbits are smooth and open. The integral local ring at each representative has characteristic two, which excludes mixed-characteristic lifts even over ramified discrete valuation rings. At the original ordered rational \(48\)-term Dumas--Pernet--Sedoglavic point, the local Krull dimension and tangent dimension are both \(151\). The proof constructs a strict inclusion of irreducible aggregate image closures by exact computer-assisted algebra, giving a lower bound that matches the Brent Jacobian bound. The rational point is therefore smooth. At its reduction modulo three, the completed integral local ring is \(\Z_3[[x_1,\ldots,x_{151}]]\), and the special fiber is smooth of local dimension \(151\).
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -35,7 +35,9 @@ A bilinear algorithm for multiplying two \(4\times4\) matrices makes one scalar 
 
 Theorems~\ref{thm:rigid} and~\ref{thm:ramified} settle the first question at five specified binary orbits. A first-order failure to lift modulo four obstructs ordinary binary lifting. Excluding a ramified lift requires an additional argument about the local ring, where the integer \(2\) itself turns out to vanish. Corollary~\ref{cor:catalogue} explains how the result covers the public tables classified by Tomar.
 
-For the second question, we start from the rational scheme DPS48~\cite{dps}. We construct four families through it and exclude a shortening on each of their affine symmetry-saturated closures (Theorem~\ref{thm:surfaces}). The distinction between a family and the full solution space matters here. Proposition~\ref{prop:dimensions} determines the local dimension on the four restricted problems. Theorem~\ref{thm:exact-dps48} proves equality of the unrestricted local and tangent dimensions at DPS48 in characteristic zero. Proposition~\ref{prop:jets} describes the unrestricted ring through degree six, where all 151 tangent directions coexist.
+For the second question, we start from the rational scheme DPS48~\cite{dps}. Theorem~\ref{thm:exact-dps48} proves that the unrestricted local and tangent dimensions at DPS48 are both \(151\) over \(\Q\). Corollary~\ref{cor:dps48-integral} gives the completed integral local ring at the reduction modulo three. We also construct four rational surfaces through DPS48 and exclude zero summands and two-factor collisions on each affine symmetry-saturated closure (Theorem~\ref{thm:surfaces}). Each closure has dimension \(143\), and each of the four twelve-summand restrictions is smooth of dimension \(25\) at DPS48 (Proposition~\ref{prop:dimensions}).
+
+Proposition~\ref{prop:jets} certifies the unrestricted Hilbert function through degree six using a simultaneous ten-parameter rational jet. For the sixth transverse tangent in Theorem~\ref{thm:external}, the minimum support outside the designated core is \(16\) summands at DPS48 and \(D(2)\), over both \(\Q\) and \(\F_3\). Over \(\Q\) this threshold also holds on a nonempty open subset of the parameter curve. The \(21\) rational presentations in the scan give four symmetry classes, each represented on the first rational surface.
 
 Our companion paper proves an exact local dimension at the recursive \(49\)-term Strassen-square point~\cite{strassensquare}. That point has a tangent space larger than its local dimension, so quadratic obstructions are essential to the dimension proof. Here the 47-term local dimension follows from the orbit in characteristic two. At DPS48 the local dimension equals the tangent dimension by the all-orders argument below; the rational families, support restrictions and sixth-order jet give additional, separate information.
 
@@ -1137,18 +1139,40 @@ through the anchor. Choose an irreducible open neighbourhood \(U\) of
 that point in this component, where the full omitted equations vanish
 and the frame denominators are units. Undo the physical frame and retain
 the five moduli to obtain a morphism \(\phi\) to the absolute aggregate
-space. Its image closure \(C=\overline{\phi(U)}\) is irreducible. The
-compatible divisor projects dominantly onto the absolute compatible
-source: the graph and cubic are geometrically integral on the generic
-open and the source projection is smooth at the actual anchor. The
-common-total frame identity, and its uniqueness by the rank-eight total,
-identify this divisor image with a dense subset of \(B\). Therefore
-\(B\subset C\). A receiver minor of order five is nonzero on the relative
-component, since its quotient by the unit rank-four minor is a nonzero
-Schur coordinate. Invertible mode changes preserve this rank condition.
-All such minors vanish on \(B\), so \(B\subsetneq C\). Irreducibility is
-essential here: the strict inclusion gives \(\dim C\geq9\), and
-\(w\in B\subset C\). No rational parametrization of \(C\) is required.
+space. Its image closure \(C=\overline{\phi(U)}\) is irreducible.
+Let \(\mathcal P_\gamma\) denote the physical compatible pair at the
+moving graph point \(\gamma\). In the relative \(\beta\) frame the
+source maps to \(K_\beta^{-1}K_\gamma\mathcal P_\gamma\), with the
+slice changes \(K_\beta,K_\gamma\) defined in
+Appendix~\ref{app:arithmetic}. Applying \(K_\beta\) to this pair
+gives \(K_\gamma\mathcal P_\gamma\), the canonical pair for the
+absolute compatible source at the same five moduli. Both frames send
+their prescribed totals to \((H,N)\). The total flattening has row
+rank eight, so it determines the common-total slice change uniquely.
+Transport from this common frame to the absolute aggregate coordinates
+therefore gives the pair used to define \(B\).
+The compatible source maps dominantly to the divisor \(h=0\) by the
+formal isomorphism at the anchor. It also projects dominantly to the
+absolute compatible source, by smoothness of that projection at the
+anchor and generic geometric integrality of the graph and cubic.
+Consequently the divisor image under \(\phi\) has closure \(B\), giving
+\(B\subset C\).
+
+In the relative frame, append row \(0\) and column \(2\) to the
+ordered pivot lists \(I\) and \(J_*\) of \(D_{\rm rec}\). The resulting
+determinant factors as
+\[
+ \det D_{\rm rec}[(I,0),(J_*,2)]
+ = \det D_{\rm rec}[I,J_*]\, S_{\rm rec}[0,2].
+\]
+The first factor is a unit at the anchor, and the second is a nonzero
+rational multiple of the regular parameter \(h\). The receiver
+therefore has first-mode rank at least five on a nonempty open of
+\(U\). The invertible slice and mode changes in \(\phi\) preserve that
+rank. All order-five receiver minors vanish on \(B\), so
+\(B\subsetneq C\). Since \(B\) and \(C\) are irreducible and
+\(\dim B=8\), the strict inclusion gives \(\dim C\geq9\).
+The boundary specialization proved above gives \(w\in B\subset C\).
 
 \paragraph{Ordered recovery and conclusion.}
 The aggregate commutator numerators vanish on \(C\). At \(w\) the two
@@ -1201,7 +1225,7 @@ many odd primes.
 \end{corollary}
 
 \noindent\emph{Proof.}
-The verifier \texttt{certificates/dps48/verify\_integral\_chart.py}
+The verifier \path{verification/certificates/dps48/verify_integral_chart.py}
 reconstructs the constant tensor and the original \(4096\) by \(2304\)
 Jacobian from the pinned \texttt{inputs.npz}. It selects \(2153\)
 equations and the same number of dependent coordinates with minor
@@ -1278,11 +1302,12 @@ bibliography. Compile it twice with pdfLaTeX or use \texttt{make paper}.
 \paragraph{Checkout verification.}
 From the repository root, run \texttt{bash verify.sh} with Python,
 NumPy and SymPy installed. The script checks the SHA-256 manifest,
-runs the graph identities and the original offline checks, and compares
-the recorded JSON lines with the new output. The original coefficient
-files and replay programs are in \texttt{verification/}; their relative
-paths are preserved. For a short binary check, run
-\path{python3 verification/binary_crosscheck.py}. For the sixth-order
+runs the graph identities, the integral chart check at three and the
+original offline checks, and compares the recorded JSON lines with the
+new output. The original coefficient files and replay programs are in
+\texttt{verification/}, with their relative paths preserved. For a short
+binary check, run \texttt{python3} \path{verification/binary_crosscheck.py}.
+For the sixth-order
 rational jet and restricted Jacobian minors, run the
 \texttt{dps48\_local.py} program from the verification directory.
 The optional \texttt{regenerate\_dps48\_jets.py} uses FLINT to
@@ -1296,10 +1321,12 @@ and \texttt{scan-inputs.json} in the same directory.
 The twelve input archives are identified by the exact digests in
 \path{verification/certificates/dps48/ARCHIVES.sha256}.
 With these original archives in an input directory, run
-\begin{center}
-\small\path{bash verification/certificates/dps48/verify_full_chain.sh}\\
-\texttt{ARCHIVE\_DIR NEW\_OUTPUT\_DIR 3}.
-\end{center}
+{\small
+\begin{verbatim}
+bash verification/certificates/dps48/verify_full_chain.sh \
+  ARCHIVE_DIR NEW_OUTPUT_DIR 3
+\end{verbatim}
+}
 The runner requires Python 3.11 or newer, NumPy, SymPy, a C++17
 compiler, GMP, OpenMP, Bash and sha256sum. A new output directory
 gives a fresh extraction; resumption checks the input, command and
@@ -1309,9 +1336,10 @@ manifest entries across the twelve archives were independently checked.
 The complete unedited logs, exits and checkpoint receipt are in
 \path{verification/certificates/dps48/audit-receipts.zip}.
 Extract this ZIP and run \texttt{sha256sum -c AUDIT\_RECEIPT.sha256}
-within the extracted directory. The source archives themselves are
-distributed separately in the original offline certificate package,
-not in the Git checkout.
+within the extracted directory. The twelve source archives are external
+to the Git checkout. The receipt records the original replay. A fresh
+replay requires the separately preserved certificate package and the
+matching input hashes.
 
 The original consolidated full-chain certificate ZIP is named
 \path{DPS48_full_chain_certificate.zip}, with SHA-256
@@ -1328,11 +1356,10 @@ The original definitive publication snapshot is
 \begin{center}\footnotesize\texttt{ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992}.\end{center}
 Its manuscript predates the expanded exposition here.
 Its receipt-check mode, \texttt{bash verify\_definitive.sh --check},
-passed; the original expensive arithmetic chain and upstream
-receipt are preserved. The separate integral chart verifier
-\texttt{verify\_integral\_chart.py} reconstructs the original
-Jacobian minor at three. The integral corollary uses the
-characteristic-zero theorem, not a finite jet as a substitute.
+passed; the original arithmetic chain and upstream receipt are
+preserved. The integral chart check can also be run on its own with
+\texttt{python3} \path{verification/certificates/dps48/verify_integral_chart.py}.
+The integral corollary uses the characteristic-zero theorem.
 
 \paragraph{Independent marked residual calculation.}
 Extract \path{DPS48_actual_anchor_relative_closure.zip}

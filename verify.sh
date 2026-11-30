@@ -10,5 +10,6 @@ for line in Path("SHA256SUMS.txt").read_text().splitlines():
         raise SystemExit("SHA-256 mismatch for " + filename)
 PY
 python3 verification/certificates/dps48/verify_graph.py
+python3 verification/certificates/dps48/verify_integral_chart.py
 cd verification
 bash reproduce.sh
