@@ -8,6 +8,7 @@ through units; no inverse of a vanishing series is introduced. -/
 namespace Brent.Paper2.Nonlinear.RegularAt
 open scoped BigOperators
 variable {R F : Type*} [CommRing R] [Field F]
+local instance : DecidableEq F := Classical.decEq F
 
 structure Context (R F : Type*) [CommRing R] [Field F] where
   emb : R →+* F
@@ -57,10 +58,10 @@ theorem pow {x : F} {a : Rat} (hx : At C x a) (n : Nat) :
 theorem inv {x : F} {a : Rat} (hx : At C x a) (ha : a≠0) :
     At C x⁻¹ a⁻¹ := by
   obtain ⟨r,hr,hm⟩ := hx
-  let u := (C.unit r (hm ▸ ha)).unit
-  have hu : (u : R)=r := (C.unit r (hm ▸ ha)).unit_spec
-  have he : C.emb (u : R)=x := hu ▸ hr
-  have hq : C.mark (u : R)=a := hu ▸ hm
+  let u := (C.unit r (hm.symm ▸ ha)).unit
+  have hu : (u : R)=r := (C.unit r (hm.symm ▸ ha)).unit_spec
+  have he : C.emb (u : R)=x := by rw [hu,hr]
+  have hq : C.mark (u : R)=a := by rw [hu,hm]
   refine ⟨↑u⁻¹,?_,?_⟩
   · have h := congrArg C.emb (Units.mul_inv u)
     rw [map_mul,he,map_one] at h
