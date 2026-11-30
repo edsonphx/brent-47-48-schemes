@@ -37,3 +37,6 @@ import Brent.Paper2.Spectral.PairedImage
 
 import Brent.Paper2.Spectral.AdicRoot
 import Brent.Paper2.Geometry.Specialization
+
+import Brent.Paper2.Spectral.Marked.RootLift0
+import Brent.Paper2.Spectral.Marked.RootLift1
