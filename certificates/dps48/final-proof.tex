@@ -180,15 +180,68 @@ by the short public verifier \texttt{verify\_graph.py}.
 In a graded slice basis write the prescribed total as
 \((H,T_1)\), with four slices in each block. The four upper
 slices \(H\) are specified by the rational polynomial table
-\texttt{source160.json}; the four lower slices \(T_1\) are the
-common-gauged lower tensor of the normalized core. Their exact
-binding to the original source is part of the \texttt{direct}
-and \texttt{source-bridge} stages. The graph shift is
+\texttt{source160.json}. To read this table, interpret each
+pair \((m,d)\) as the monomial with exponent tuple \(m\)
+and rational coefficient \(d\), in the variable order
+\((A,T,s,r)\). Write \(P_k\) for the \(8\times8\) matrix
+in the row-major list \texttt{polynomial\_T0[k]} and \(D\)
+for the polynomial \texttt{den}. For \(k=0,1,2,3\), extract
+rows \(0,\ldots,3\) and columns \(4\lfloor k/2\rfloor,
+\ldots,4\lfloor k/2\rfloor+3\) of \(P_k/D\).
+Evaluate once at \((A,T,s,r)\) and once at
+\((A,T,-s,-r)\) to form the two row-grade blocks of \(H_k\).
+For the odd slices multiply each extracted block on the
+right by \(\operatorname{diag}(1,1,-1,-1)\); the other
+two blocks are zero.
+
+The four lower slices \(T_1\) are the common-gauged lower
+tensor of the normalized core. Let \(K_0=A+T^2\).
+In the same graded basis, their allowed entries are the
+following rows, repeated in both row grades:
+\[
+ \frac14\begin{pmatrix}
+ 1&0&-(A-T)/(c(A+1))&T(T+1)/(cK_0)\\
+ 0&1&A(T+1)/(cK_0)&T(A+1)(A-T)/(cK_0^2)\\
+ 1&0&(A+T)/(c(A+1))&-T(T-1)/(cK_0)\\
+ 0&1&A(T-1)/(cK_0)&T(A+1)(A+T)/(cK_0^2)
+ \end{pmatrix}.
+\]
+For slice \(k\) place its row entries at
+\((i,i+4\lfloor k/2\rfloor\bmod8)\), using the column
+of the displayed table indexed by \(i\bmod4\), with zeros
+elsewhere. The exact binding of these tensors to the original
+source is part of the \texttt{direct} and
+\texttt{source-bridge} stages. The graph shift is
 \(E=YT_1\) (matrix multiplication on the four slice labels),
 and \(M=H-E\). The polynomial tables, rather than numerical
 samples of the slices, are the inputs to the compatibility
 certificate. Write \(J=\left(\begin{smallmatrix}0&-A\\1&0\end{smallmatrix}\right)\),
-\(V_f=\operatorname{diag}(V_eJ,V_oJ)\). The certified vertex relation is
+\(V_f=\operatorname{diag}(V_eJ,V_oJ)\). More explicitly, let
+\[
+ B_g=Q_0Y_e^{-1},\quad
+ B_o=(Q_0\circ D_0)(Y_e\circ D_0)^{-1},
+ \qquad \tau=\operatorname{tr}B_g,\quad \delta=\det B_g.
+\]
+Set
+\[
+\begin{aligned}
+ d_v&=4\delta(z+1)^2-\tau^2z(z+2),\\
+ \alpha_v&=-2\delta(z+1)(z+2)/d_v,\quad
+ \beta_v=\tau z(z+2)/d_v,\\
+ V_e&=(1+\alpha_v)I+\beta_v B_g,\\
+ N_v&=(1+\alpha_v+\tau\beta_v)I-(z+1)\beta_v B_o,\\
+ \ell_v&=1+2\alpha_v+z\tau\beta_v/(z+1),\qquad
+ V_o=\operatorname{adj}(N_v)/\ell_v .
+\end{aligned}
+\]
+The reflected graph point has coordinates
+\[
+ z'=-z-2,\qquad y'=-(z+2)(\delta y-\tau)/(\delta z).
+\]
+If \(E_{\rm refl}=Y(z',y')T_1\), the reflected physical
+reference \(R\) is obtained by applying \(J^{-1}\) separately
+to the even and odd slice pairs of \(H-E_{\rm refl}\).
+The certified vertex relation is
 \(V_f R=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
 operator is \(X=M_0 M_1^{-1}\), with common separable quartic in the two
 parity blocks. Put \(Q(x)=x^2+c_g x-A\), \(P(x)=p_0+p_1x\), and
@@ -611,7 +664,8 @@ not an assumption of higher-order vanishing.
 
 Apply the relative spectral ideal membership to each group
 by substitution of its regular target and transfer variables.
-The residual closure lemma now gives the identity
+Substitution and cancellation, as in the residual closure lemma, give
+the identity
 \begin{equation}\tag{D}
  \boxed{Q_{\rm res}e=0\quad\text{in }R^{576}},
  \qquad
@@ -635,15 +689,20 @@ Faithful flatness gives \(g=0\) in \(R_{\rm rel}\);
 the parameter \(h\) remains nonzero.
 
 For an additional arithmetic check, the separate
-\texttt{independent\_residual\_minor.py} reads the archived
-matrix, checks the fixed row and column selections, and computes
-the integer determinant by fraction-free Bareiss elimination,
-without importing the original rank or elimination code.
-This gives 1785 modulo 3943; duplicating a selected row gives
-zero. This independent implementation checks the stored minor,
-not the reconstruction of its 48,384 entries, the full-field
-source identities, or the regularity of the reference lifts.
-It is not an external referee's verification.
+\texttt{independent\_residual\_rebuild.py} reconstructs the nine
+marked reference groups, transfer Jacobians, error coefficients
+and residual blocks from the archived rational inputs,
+without importing the original generator or rank code.
+All 48,384 entries agree modulo 3943.
+The separate \texttt{independent\_residual\_minor.py}
+checks the fixed row and column selections and computes the
+integer determinant by fraction-free Bareiss elimination,
+giving 1785 modulo 3943; duplicating a selected row gives zero.
+These independent implementations check the marked coefficient
+map and minor, not the full-field source identities, regeneration
+of the rational reference inputs from the Brent tensor, or the
+existence of the regular lifts. They are not an external
+referee's verification.
 
 \paragraph{Certificate dependency table.}
 The following checklist identifies the premises of the residual
@@ -690,7 +749,8 @@ cancellations.\\
 Full column rank of \(Q_{\rm res}(q)\) &
 \texttt{relative-spectral}: \texttt{audit9.py},
 \texttt{rank\_stack.py}; 84-minor 1785 modulo 3943.
-The additional Bareiss checker verifies the stored minor.\\
+The additional reconstruction checks all entries at the mark;
+the Bareiss checker verifies the stored minor.\\
 Marked image and ordered transfer &
 \texttt{direct}, \texttt{boundary-map}, \texttt{ordered}:
 boundary and original-source bindings, simple-spectrum and
@@ -741,8 +801,8 @@ proves regularity and smoothness over the perfect field \(\Q\).
 This proves the theorem. \(\square\)
 
 The complete recorded arithmetic replay of the certificate chain returned exit
-code zero for all twenty stages. The added stored-minor check is a separate,
-narrower replay documented in \texttt{independent-residual-audit.md}. The proof is computer-assisted, not a
+code zero for all twenty stages. The added marked reconstruction and minor check are separate,
+narrower replays documented in \texttt{independent-residual-audit.md}. The proof is computer-assisted, not a
 proof-assistant formalization or a claim of external peer review. The
 input archives, their individual proofs and the execution logs are part
 of the separate full-chain certificate package.
