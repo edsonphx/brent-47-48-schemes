@@ -88,3 +88,5 @@ import Brent.Paper2.CoreData.RelativeRankNormal
 
 import Brent.Paper2.Spectral.RelativeMoving101
 import Brent.Paper2.Spectral.TransferJacobian
+
+import Brent.Paper2.Spectral.RelativeMovingRank101
