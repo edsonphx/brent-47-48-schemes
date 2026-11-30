@@ -472,29 +472,236 @@ mark; existence of a regular \(L_{\rm sp}\) comes from
 the graph argument, not the numerical formula.
 
 \subsection{The exact residual system}
-Lift the graph coordinates from the divisor into the completed physical
-ring, using lifts whose derivatives on the normal differ by one. The
-annihilating moving frames then have receiver reference slices divisible
-by \(h\); after division the reference matrices are units. In the four
-alternate-mode charts divide the four vanishing columns by \(h\), a
-common right normalization that cancels in the ratios. The source
-frames and all nine reference ratios are regular in this same completed
-ring. The universal block commutator identities applied to the actual
-total \(\widetilde T=T+he\), followed by the spectral ideal membership,
-give a regular system \(Q_{\rm res}e=0\) after the indicated divisions
-and cancellations. At the anchor its coefficient map is the stack of
-\(H-J_{\rm sp}[:,I]J_{\rm sp}[S,I]^{-1}H[S,:]\) for the nine groups,
-where \(S,I\) select the 46 spectral pivots. The independently
-reconstructed 48,384 entries have an 84-square minor 1785 modulo 3943.
-Thus the minor is a unit in the completed local ring, whence \(e=0\)
-and \(g=0\) there and in \(R_{\rm rel}\). The parameter \(h\) remains
-nonzero. The full-field donor and graph word identities, regular
-reference construction, universal Riccati and block identities, and
-actual-anchor minors are the content of the \texttt{relative-source},
-\texttt{relative-anchor}, \texttt{relative-spectral},
-\texttt{generic-targets}, \texttt{donor-words} and \texttt{residual}
-stages. In particular the dominance and residual minors are taken at
-one and the same physical \(u=1\) point.
+Write \(R=\widehat R_{\rm rel}\), using the same \(h\) and
+the same column \(e=g/h\in R^{84}\) in every group.
+Here is the construction of the divided references in this ring.
+Let \(\beta\) be the reference graph point and \(\gamma\) the
+moving graph point over the same five moduli. In the notation of
+the source certificate write \(E_\beta=P_\beta N\), where \(N\)
+depends only on the five moduli and \(P_\beta\) is the invertible
+four-slice graph coefficient frame. Write \(L_\beta=V_f(\beta)\)
+for the vertex-to-physical slice change, and similarly for
+\(\gamma\). The compensated receiver in the \(\beta\) frame has
+upper and lower blocks
+\[
+ ((P_\gamma-P_\beta)Z_*,\ L_\beta^{-1}P_\beta Z_*),
+ \qquad Z_*=P_\gamma^{-1}L_\gamma H'_\gamma.
+\]
+The four-row slice frame
+\[
+ W_\beta(\gamma)=[I,\ (I-P_\gamma P_\beta^{-1})L_\beta]
+\]
+annihilates this receiver and sends the prescribed total to
+\(H-E_\gamma\). These statements follow by matrix multiplication;
+the input common-modulus plane identities identify the actual
+frames (see the \texttt{source-bridge} and \texttt{relative-source}
+stages). This is the compensation that keeps the total fixed.
+
+The source/divisor formal isomorphism identifies the moving graph
+coordinate in \(R/(h)\). Choose its first lift to have normal
+derivative zero, subtracting a suitable scalar times \(h\);
+the second lift is the first plus \(h\). The other graph coordinate
+is solved by the unit graph partial derivative, keeping the five
+moduli fixed. The two lifted frames have donor target pencils
+and annihilate the receiver on the divisor. Thus their four
+receiver slices are divisible by \(h\). After division, the
+reference matrices have exactly the two marked normal inputs
+in \texttt{moving\_exact\_input.txt}; they are units by the
+marked tests. In an alternate mode the same four-row annihilator
+is a column kernel. If it is written \([I,J_*]\), multiply the
+slices on the right by
+\(\left(\begin{smallmatrix}I&0\\J_*^{\mathsf T}&I\end{smallmatrix}\right)\)
+and divide the four vanishing columns by \(h\). The regularized
+reference has unit determinant at the mark. This common right
+normalization cancels in the ratios over the fraction field and
+leaves the target ratios unchanged. The two intrinsic graded
+pencils have rank-eight decompositions over the etale splitting
+field, even off the full total zero locus; invertibility of the
+alternate reference implies that the corresponding ratios commute.
+Consequently their regular extensions commute in the domain \(R\).
+The exact anchor values and normal derivatives for these
+constructions are checked by \texttt{verify\_frame.py},
+\texttt{verify\_normal.py} and the nine-group reference replay.
+
+We now derive the regular linear system rather than assume it.
+For a group let \(Y_i\) be the four prescribed target slices and
+\(Y_i+hE_i(e)\) the actual total slices; \(E_i\) is the linear
+map inserting the 84 omitted entries, applying the mode
+permutation and taking the four reference combinations.
+The actual reference is \(\widetilde Y_0=Y_0+hE_0(e)\).
+If \(a_1=a,a_2=b,a_3=c\), exact normalization gives
+\[
+ \widetilde a_i=a_i+h\delta_i(e),\qquad
+ \delta_i(v)=(E_i(v)-a_iE_0(v))\widetilde Y_0^{-1}.
+\]
+In particular, the perturbation formula contains the actual
+inverse, not its first-order approximation.
+
+Write \(F_i,G_i\) for the commuting normalized ratios of the
+individual aggregates, \(B_i=F_i-G_i\),
+\(X=B_1B_2^{-1}\), \(Z=B_3B_2^{-1}\).
+With the original receiver reference \(R_0\), put
+\(U=R_0\widetilde Y_0^{-1}\), \(V=I-U\).
+Conjugate the two diagonal commuting pencils using
+\(\left(\begin{smallmatrix}U&I\\V&-I\end{smallmatrix}\right)\),
+whose inverse is
+\(\left(\begin{smallmatrix}I&I\\V&-U\end{smallmatrix}\right)\).
+After normalizing the complementary block by \(B_2\), put
+\[
+\begin{aligned}
+ C_*&=B_2(VF_2U-UG_2V),\\
+ D_*&=B_2(VF_2+UG_2)B_2^{-1}.
+\end{aligned}
+\]
+The relevant blocks of the vanishing commutators give
+\begin{equation}\tag{C}
+\begin{aligned}
+ [\widetilde a,\widetilde c]+[X,Z]C_*
+   -X[\widetilde b,\widetilde c]+Z[\widetilde b,\widetilde a]&=0,\\
+ [\widetilde a,Z]+[X,\widetilde c]+[X,Z]D_*
+   +Z\widetilde bX-X\widetilde bZ&=0.
+\end{aligned}
+\end{equation}
+The conjugation and elimination formulas are free associative
+algebra identities checked by \texttt{verify\_universal.py}.
+They apply off the full total zero locus because the
+176-coordinate chart consists of individually commuting pencils.
+
+To see the full dependence on \(e\), define linear maps in
+a test column \(v\in R^{84}\), with
+\(u_v=\delta_1(v),\,v_b=\delta_2(v),\,w_v=\delta_3(v)\)
+(and \(u_e,w_e\) denoting the corresponding values at \(e\)):
+\[
+\begin{aligned}
+ N_e(v)={}&-[u_v,c+h w_e]-[a,w_v]\\
+ &+X\big([v_b,c+h w_e]+[b,w_v]\big)\\
+ &-Z\big([v_b,a+h u_e]+[b,u_v]\big),\\
+ D_e(v)={}&[u_v,Z]+[X,w_v]+Zv_bX-Xv_bZ .
+\end{aligned}
+\]
+The coefficients of \(N_e\) may depend on the actual
+column \(e\). Expanding (C), and using the prescribed
+target commutations, gives the exact equalities
+\[
+ f_1 C_*=hN_e(e),\qquad
+ f_2+f_1D_*=-hD_e(e).
+\]
+The quadratic terms in \(h\) are included in \(N_e\).
+For an ordinary or alternate-mode group \(C_*\) is a unit;
+set \(K(v)=N_e(v)C_*^{-1}\). Then
+\[
+ (f_1,f_2)=h\big(K(e),-K(e)D_*-D_e(e)\big).
+\]
+For either moving donor group \(U\) is divisible by \(h\),
+so \(C_*=h\overline C\) with \(\overline C\) regular.
+Its residue is the divided anchor coefficient and is a unit.
+Set \(K(v)=N_e(v)\overline C^{-1}\).
+Cancel the nonzerodivisor \(h\) to obtain
+\[
+ (f_1,f_2)=\big(K(e),-K(e)D_*-hD_e(e)\big).
+\]
+Packing the indicated 32 entries in each grade defines
+\(H_j\in R^{64\times84}\) from these linear maps and gives
+\(f_j=s_j H_j e\), with \(s_j=h\) in the seven ordinary
+or alternate groups and \(s_j=1\) in the two moving groups.
+All inverted matrices are units in the same completed ring,
+as established by the divided-reference construction.
+The fact \(e(q)=0\) is the exact normal-velocity check,
+not an assumption of higher-order vanishing.
+
+Apply the relative spectral ideal membership to each group
+by substitution of its regular target and transfer variables.
+The residual closure lemma now gives the identity
+\begin{equation}\tag{D}
+ \boxed{Q_{\rm res}e=0\quad\text{in }R^{576}},
+ \qquad
+ Q_{\rm res}=
+ \begin{pmatrix}H_1-L_1H_1[S_1,:]\\ \vdots\\H_9-L_9H_9[S_9,:]\end{pmatrix}.
+\end{equation}
+In particular (D) is a symbolic identity in the completed
+physical ring. It is not an equality tested at the anchor.
+Its marked coefficient map, computed only after the identity
+has been established, is the stack of
+\[
+ H_j(q)-J_j[:,I_j]J_j[S_j,I_j]^{-1}H_j(q)[S_j,:],
+\]
+where \(S_j,I_j\) are the 46 spectral pivots.
+The reconstruction in \texttt{audit9.py} checks all
+\(576\cdot84=48,384\) entries against the stored matrix modulo
+3943. The selected 84-square minor is 1785 modulo 3943.
+It is therefore a unit by the local-ring unit criterion,
+and the residual closure lemma yields \(e=g=0\) over \(R\).
+Faithful flatness gives \(g=0\) in \(R_{\rm rel}\);
+the parameter \(h\) remains nonzero.
+
+For an additional arithmetic check, the separate
+\texttt{independent\_residual\_minor.py} reads the archived
+matrix, checks the fixed row and column selections, and computes
+the integer determinant by fraction-free Bareiss elimination,
+without importing the original rank or elimination code.
+This gives 1785 modulo 3943; duplicating a selected row gives
+zero. This independent implementation checks the stored minor,
+not the reconstruction of its 48,384 entries, the full-field
+source identities, or the regularity of the reference lifts.
+It is not an external referee's verification.
+
+\paragraph{Certificate dependency table.}
+The following checklist identifies the premises of the residual
+closure lemma and the subsequent dimension transfer. Stage names
+are literal identifiers in \texttt{verify\_full\_chain.sh};
+the file paths within those stages are relative to the
+corresponding input archive. The numerical tests are distinguished
+from the symbolic or geometric arguments above.
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.26\textwidth}X@{}}
+\toprule
+Premise & Evidence and role\\
+\midrule
+Ambient equivalence (A) &
+\texttt{ambient}, \texttt{graph}, \texttt{marked}: exact source
+tensor identity, unit normal elimination and sixth-line transport.\\
+Compatible nonlinear source &
+\texttt{nonlinear-polynomial}, \texttt{nonlinear-rank},
+\texttt{division}, \texttt{provenance}, \texttt{source-bridge},
+\texttt{source-donor}, \texttt{reference}: full-field
+coefficient identities and nonvanishing tests, used in (B).\\
+Regular \(R\), parameter \(h\), \(g=he\) &
+\texttt{relative-source}, \texttt{relative-anchor},
+\texttt{relative-spectral}: regenerated source, actual
+pencil and normal checks, pivot 2776, vertical minor 2206,
+Schur derivative 2831, all modulo 3943. Divisibility follows
+by formal inverse from compatible source dominance.\\
+Regular divided references &
+\texttt{relative-spectral}: \texttt{verify\_frame.py},
+\texttt{verify\_normal.py}, exact divided anchor values;
+the construction by lifts and division in \(R\) is above.\\
+Relative ideal membership &
+\texttt{generic-targets}, \texttt{donor-words},
+\texttt{residual}, \texttt{relative-anchor},
+\texttt{relative-spectral}: target identities, Riccati
+identity, common-quadric and graph trace checks, unit
+46-minors. The graph/formal inverse argument proves membership.\\
+Exact \(f_j=s_jH_je\) &
+\texttt{relative-anchor}: \texttt{verify\_universal.py}
+checks the free-word block elimination and full error expansion
+in (C); the regular reference construction permits the
+cancellations.\\
+Full column rank of \(Q_{\rm res}(q)\) &
+\texttt{relative-spectral}: \texttt{audit9.py},
+\texttt{rank\_stack.py}; 84-minor 1785 modulo 3943.
+The additional Bareiss checker verifies the stored minor.\\
+Marked image and ordered transfer &
+\texttt{direct}, \texttt{boundary-map}, \texttt{ordered}:
+boundary and original-source bindings, simple-spectrum and
+ordered rank-one recovery; the strict inclusion argument follows.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+In particular, the relative-source differentiation and all
+residual minors refer to one and the same physical \(u=1\)
+anchor. A finite jet or a nonzero modular rank alone does not
+establish the hypotheses of the residual closure lemma.
 
 \paragraph{Irreducible image and strict inclusion.}
 Since \(R_{\rm rel}\) is a regular local ring it is an integral domain.
@@ -533,8 +740,9 @@ its local ring is regular. Finally (A) gives
 proves regularity and smoothness over the perfect field \(\Q\).
 This proves the theorem. \(\square\)
 
-The complete arithmetic replay of the certificate chain returned exit
-code zero for all twenty stages. The proof is computer-assisted, not a
+The complete recorded arithmetic replay of the certificate chain returned exit
+code zero for all twenty stages. The added stored-minor check is a separate,
+narrower replay documented in \texttt{independent-residual-audit.md}. The proof is computer-assisted, not a
 proof-assistant formalization or a claim of external peer review. The
 input archives, their individual proofs and the execution logs are part
 of the separate full-chain certificate package.
