@@ -124,3 +124,7 @@ import Brent.Paper2.Nonlinear.CommutatorIdentities
 import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
 
 import Brent.Paper2.Nonlinear.Pairing
+
+import Brent.Paper2.Nonlinear.NormalizedPairing
+import Brent.Paper2.Nonlinear.AffineReferenceInverse
+import Brent.Paper2.Nonlinear.RankWitnessCubic
