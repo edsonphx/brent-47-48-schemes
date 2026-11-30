@@ -352,23 +352,126 @@ the full nonlinear compatible source solves all total equations, the
 84 omitted residuals satisfy \(g=he\); the exact normal, with zero
 derivative of all 512 total entries, gives \(e(q)=0\).
 
-For completeness, the local residual argument uses the nine target
-pencils, including the divided moving references. The target word rank
-three and commutations are full-field identities. Their normalized
-common quadric has two free scalar coefficients. Over an etale
-square-root extension the two commuting operators defining the
-invariant graph have four joint eigenspaces of rank four. Their
-invariant graphs, rank two in each, form a smooth open of
-\(\prod_{j=1}^{4}\operatorname{Gr}(2,4)\), of dimension sixteen. Adding
-the two scalar coefficients gives dimension eighteen. The Riccati
-product identity proves all 64 spectral equations, and the coefficients
-and graph are regularly recovered from the transfer variables. The 46
-selected equations cut out a relative smooth eighteen-dimensional germ;
-the invariant-graph map has invertible relative differential. Hence all
-spectral equations belong to the selected ideal in the local ring, by
-formal inverse and faithful flatness. This is an ideal membership
-statement, not merely a Jacobian rank statement.
+\subsection{All-orders spectral ideal membership}
+The nine target pencils are the graph-shift (EE), two moving
+donor references, the upper (H), the reflected donor, and two
+choices in each of the other two tensor modes. Their order is
+that of the nine names in \texttt{rank\_stack.npz}. Each consists
+of four slice combinations, the first an invertible reference.
+Normalize the other three by right multiplication by its inverse
+and call the resulting matrices \(a,b,c\) in this subsection.
+These letters are local pencil variables, not the receiving
+parameters of (B). The grade involution is
+\(\Gamma=\operatorname{diag}(I_4,-I_4)\);
+\(a\) is even and \(b,c\) are odd. The full-field target identities
+state that \(a,b,c\) commute, \(\operatorname{tr}(a\Gamma)=0\), and
+\[
+ \dim\operatorname{span}(I,a,c^2,bc,b^2,a^2)=3,
+\]
+with a unit rank-three pivot at the mark. For an odd \(X\) and
+even \(Z\), the spectral column \(f\) consists of the 32 allowed
+entries of each of
+\[
+ f_1=[X,Z],\qquad
+ f_2=[a,Z]+[X,c]+ZbX-XbZ.
+\]
+These have 64 independent transfer coordinates before imposing
+the equations.
 
+The normalized common quadric at the mark is
+\[
+\begin{aligned}
+ a^2+\alpha_1a+\alpha_0I+\eta c^2+\xi bc+\zeta b^2&=0,\\
+ X^2+\eta Z^2+\xi Z+\zeta I&=0.
+\end{aligned}
+\]
+The target-only coefficient system has rank three in the five
+unknown coefficients and a unit three-minor, hence a relative
+affine plane of solutions. The combined target and transfer
+coefficient system has a unit five-minor at the mark.
+Put \(d=\xi/(2\eta)\), \(\kappa=\eta d^2-\zeta\),
+\(\chi=\alpha_1^2/4-\alpha_0\), and adjoin
+\(\epsilon^2=-\eta\). Set
+\[
+ U_\pm=a+\alpha_1I/2\pm\epsilon(c+db),\qquad
+ S_0=\begin{pmatrix}-b&U_-/\kappa\\-U_+&b\end{pmatrix},
+ \quad J_0=\begin{pmatrix}0&\Gamma\\-\kappa\Gamma&0\end{pmatrix}.
+\]
+The target quadric gives \(U_-U_+=\chi I+\kappa b^2\).
+Direct block multiplication gives
+\(S_0^2=-(\chi/\kappa)I,\ J_0^2=-\kappa I\) and
+\([S_0,J_0]=0\). The traces of \(S_0,J_0,S_0J_0\) vanish
+by the target parity and grade-trace identity. Over the etale
+extension adjoining the indicated nonzero roots, the four
+joint projectors therefore have trace and rank four.
+At the mark the graph of \(T_g=X+\epsilon(Z+dI)\)
+is invariant under both operators. The exact graph-restriction
+trace checks give rank two in each joint eigenspace.
+The open set of graphs in the product of four
+\(\operatorname{Gr}(2,4)\) has relative dimension \(16\);
+with the two quadric parameters this gives \(18\).
+
+Here is the all-orders implication, including the Riccati
+identity. Invariance of a graph \(T_g\) gives
+\[
+ T_g\Gamma T_g=-\kappa\Gamma,\qquad
+ T_g U_-T_g-\kappa(T_g b+bT_g)+\kappa U_+=0 .
+\]
+Set \(W_g=\kappa T_g^{-1}\),
+\(X=(T_g+W_g)/2\),
+\(Z=(T_g-W_g)/(2\epsilon)-dI\).
+The first equation gives \(W_g=-\Gamma T_g\Gamma\),
+hence the required parity. Since \(T_gW_g=W_gT_g=\kappa I\),
+we have \(f_1=0\) and the transfer quadric. For a central
+indeterminate \(t_*\), put \(H_*=b+t_*I\) and
+\(\mathcal L_*=U_-T_g-\kappa b-W_g bT_g+W_gU_+\).
+The second graph identity implies \(\mathcal L_*=0\).
+Direct free-word expansion gives
+\[
+\begin{aligned}
+ &(U_--W_gH_*)(U_+-T_gH_*)-(\chi+\kappa t_*^2)I\\
+ &\quad=U_-U_+-\kappa b^2-\chi I+W_g[U_+,b]\\
+ &\qquad-\mathcal L_* H_*+t_*(W_gT_g-\kappa I)H_*=0 .
+\end{aligned}
+\]
+Both factors have unit leading matrices in the Laurent ring
+at infinity, so the reverse product is the same scalar.
+Writing \(P_*=a-XH_*,\,Q_*=c-ZH_*\), the factors are
+\(P_*+\alpha_1I/2\pm\epsilon(Q_*-dt_*I)\).
+They commute, hence \([P_*,Q_*]=0\). Expansion using the
+target commutations and \(f_1=0\) gives
+\([P_*,Q_*]=-f_2H_*\); since \(H_*\) is a Laurent unit,
+\(f_2=0\). This identity is checked symbolically by
+\texttt{verify\_riccati.py}, without truncating any parameter.
+
+The five-row coefficient solve recovers the two free quadric
+parameters regularly from the transfer variables; the graph
+itself is recovered by \(T_g=X+\epsilon(Z+dI)\) on the
+chosen etale branch. Thus the graph family has a regular left
+inverse. The 46 selected spectral equations have a unit
+Jacobian minor in the 64 transfer coordinates at the mark.
+The relative pivot germ is smooth of relative dimension
+\(64-46=18\), and the map into it from the smooth
+18-dimensional graph family has invertible relative
+differential. The formal inverse theorem and faithful
+flatness give the identity
+\[
+ f=L_{\rm sp}f[S]
+\]
+in the relative local ring, also when the target variables
+move. This is ideal membership, not just a rank test.
+For the Jacobian \(J_{\rm sp}\) with target fixed and the
+selected columns \(I_{\rm sp}\), differentiation at the mark
+forces
+\[
+ L_{\rm sp}(q)=J_{\rm sp}[:,I_{\rm sp}]
+          J_{\rm sp}[S,I_{\rm sp}]^{-1}.
+\]
+This formula determines the coefficient matrix only at the
+mark; existence of a regular \(L_{\rm sp}\) comes from
+the graph argument, not the numerical formula.
+
+\subsection{The exact residual system}
 Lift the graph coordinates from the divisor into the completed physical
 ring, using lifts whose derivatives on the normal differ by one. The
 annihilating moving frames then have receiver reference slices divisible
