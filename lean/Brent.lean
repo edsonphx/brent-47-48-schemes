@@ -83,3 +83,5 @@ import Brent.Paper2.Residual.AugmentedRank
 import Brent.Paper2.Spectral.Marked.PhysicalMinorRational
 
 import Brent.Paper2.CoreData.RelativeGrading
+
+import Brent.Paper2.CoreData.RelativeRankNormal
