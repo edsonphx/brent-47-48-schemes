@@ -115,3 +115,5 @@ import Brent.Paper2.Nonlinear.SkewDet
 import Brent.Paper2.Nonlinear.RankSpecialization
 
 import Brent.Paper2.Nonlinear.VertexRational
+
+import Brent.Paper2.Nonlinear.OddJetRank
