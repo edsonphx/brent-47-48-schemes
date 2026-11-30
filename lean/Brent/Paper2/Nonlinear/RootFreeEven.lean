@@ -45,13 +45,16 @@ theorem weight_constant (a b l m : K) (h : l≠m) :
 theorem even_one_numerator (x : M8 (K:=K)) (a b l m : K) (h : l≠m) :
     leftWeight a b l m • shift x m+rightWeight a b l m • shift x l=
       b • x-a • (1 : M8) := by
-  rw [← weight_sum a b l m h]
-  have hh := weight_linear a b l m h
+  have hh : leftWeight a b l m*m+rightWeight a b l m*l= -a := by
+    simpa [mul_comm] using weight_linear a b l m h
   unfold shift
-  simp only [smul_add,smul_smul,add_smul]
-  rw [show leftWeight a b l m*m+rightWeight a b l m*l= -a by
-    simpa [mul_comm] using hh]
-  abel
+  simp only [smul_add,smul_smul]
+  calc
+    _ = (leftWeight a b l m+rightWeight a b l m) • x+
+        (leftWeight a b l m*m+rightWeight a b l m*l) • (1 : M8) := by
+      simp only [add_smul]
+      abel
+    _ = _ := by rw [weight_sum a b l m h,hh,neg_smul,sub_eq_add_neg]
 
 theorem even_zero_numerator (x : M8 (K:=K)) (a b l m : K) (h : l≠m) :
     (-m*leftWeight a b l m) • shift x m+
@@ -84,7 +87,7 @@ theorem S_factor (s : Source K) (v : Input K) (l m : K)
 theorem mn_roots (s : Source K) (v : Input K) (l m : K)
     (hs : l+m= -cg s.base.physical-v.u*(ruling s.base (gauge s.base)) 1)
     (hp : l*m=v.u*(ruling s.base (gauge s.base)) 0-s.base.A) :
-    mn s v=v.a*(l+m)+v.b*l*m := by rw [hs,hp]; rfl
+    mn s v=v.a*(l+m)+v.b*(l*m) := by rw [hs,hp]; rfl
 
 theorem S_times_shift_inverse (s : Source K) (v : Input K) (l m : K)
     (hS : S s v=shift (X s.base) l*shift (X s.base) m)
@@ -163,7 +166,7 @@ theorem receiving_zero_roots (s : Source K) (v : Input K) (l m : K)
       (v.a • X s.base+mn s v • (1 : M8))*D s.base.physical 1 := by
     rw [Matrix.add_mul,Matrix.smul_mul,Matrix.smul_mul,donor_zero _ hd,Matrix.one_mul]
   simp only [receiving,cache_eq,if_true,L]
-  rw [hD,mn_roots s v l m hs hp,← hn,← mul_assoc (Q s.base*inv (S s v)),
+  rw [hD,mn_roots s v l m hs hp,← mul_assoc v.b l m,← hn,← mul_assoc (Q s.base*inv (S s v)),
     mul_assoc (Q s.base),inverse_split s v l m _ _ hS hl hm]
   simp only [Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,Matrix.smul_mul,resolvent]
   abel
