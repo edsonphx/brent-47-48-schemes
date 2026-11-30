@@ -273,12 +273,16 @@ evaluated at \(l=m\) gives the Bezoutian formula
  Z(l)=\frac{Q(m)}{S(m)}
  \frac{C_0(l)S(m)-S(l)C_0(m)}{l-m}.
 \]
-The quotient is bilinear. Its two coefficient rows are independent
-on the generic open. Also the multiplier relation in (E8) imposes
-precisely the linear plane \(m=a(-c_g-up_1)+b(up_0-A)\) on the
-three trace-free coefficients of (B). This can be checked by
-substitution in the two coefficient rows, using \(S(\lambda)=
-S(\mu)=0\). No equality of two unrelated deformations is assumed.
+The quotient is bilinear. For \(x=\lambda,\mu\), the two
+perturbations evaluate to \(Z(x)=C_0(x)Q(m)/(x-m)\) and
+\(W(x)=h_*(x)Z(x)\). The two root values thus give independent
+directions of the two-root plane on the open where
+\(C_0(\lambda)C_0(\mu)(h_*(\mu)-h_*(\lambda))\ne0\).
+Interpolation in the pencil parameter identifies this plane
+with the two-root chart (E3); in the original coefficient
+coordinates its equation is \(m=a(-c_g-up_1)+b(up_0-A)\).
+The plane comparison is a calculation with the actual root
+values, not an identification of unrelated deformations.
 
 For a donor polynomial \(V_*(m)\) the signed first determinant
 derivative at \(R_l\) in direction \(V_*(-X)M_1\) is, by (E7),
@@ -291,7 +295,7 @@ The identity \(\sum_i a(m_i)/f'(m_i)=0\) for polynomials \(a\)
 of degree at most two follows by the leading coefficient in
 Lagrange interpolation. Hence \(d_l(Q/(l-m))=0\).
 The graph tangent gives \(d_l(T(l))=0\); (E8) at \(u=0\)
-then gives \(d_l(Q T_1/(Q(l-m)))=0\), and thus \(d_l(Z(l))=0\).
+then gives \(d_l(T_1(m)/(l-m))=0\), and thus \(d_l(Z(l))=0\).
 Differentiating this last equality in \(l\), keeping \(u\) fixed,
 and applying the same Lagrange identity to the \(C_0\)-part yields
 \(d_l(Z_1)=a_0 S(l)\). The scalar \(a_0\) is constant in \(l\):
@@ -421,9 +425,7 @@ Extracting the linear and cubic terms of the determinant then gives
 \(a_c=\gamma'\Delta^2D_*(\lambda,\lambda)/f(\lambda)\) and
 \(b_c=\gamma'\Delta^2D_*(\mu,\mu)/f(\mu)\), and the first two
 relations of (E11). The last is the graph scalar identity
-\(l_2 f(\mu)D_*(\mu,\mu)=l_1 f(\lambda)D_*(\lambda,\lambda)
- f(\mu)/f(\lambda)\) with the common factors cancelled, or,
-more simply, \(D_*(\mu,\mu)l_2=D_*(\lambda,\lambda)l_1\).
+\(D_*(\mu,\mu)l_2=D_*(\lambda,\lambda)l_1\).
 It is checked by the degree-two graph congruence of the arithmetic
 appendix.
 
