@@ -1,0 +1,232 @@
+import Brent.Paper2.Residual.RelativePairChart
+import Brent.Paper2.Geometry.ActualReceiverMinor
+
+/-! Include the actual receiver five-minor as the 173rd coordinate.
+Its augmented minor proves that the receiver-rank divisor is a
+regular parameter of the actual relative pivot chart. No rational
+arc or arbitrary transverse tangent is substituted for it. -/
+namespace Brent.Paper2.Residual.RelativeAugmentedChart
+open scoped BigOperators
+open MvPowerSeries Brent.Formal
+open Archive.AmbientChart.SeriesJets
+open RelativePairChart (Mat pair packedTotal dual)
+open Geometry.ActualReceiverMinor
+
+variable {R : Type*} [CommRing R]
+def receiver (f : Rat →+* R) (x : Fin 176 → R) :
+    Matrix (Fin 8) (Fin 64) R :=
+  fun i j => pair f x 0 i (Fin.ofNat 8 (j.val/8)) (Fin.ofNat 8 j.val)
+
+def receiverMinor (f : Rat →+* R) (x : Fin 176 → R) : R :=
+  minor (receiver f x)
+
+theorem map_receiver {S : Type*} [CommRing S]
+    (f : Rat →+* R) (h : R →+* S) (x : Fin 176 → R) :
+    (receiver f x).map h=receiver (h.comp f) (h ∘ x) := by
+  ext i j
+  exact congrFun (congrFun (RelativePairChart.map_pair f h x 0 i)
+    (Fin.ofNat 8 (j.val/8))) (Fin.ofNat 8 j.val)
+
+theorem map_minor {S : Type*} [CommRing S]
+    (f : Rat →+* R) (h : R →+* S) (x : Fin 176 → R) :
+    h (receiverMinor f x)=receiverMinor (h.comp f) (h ∘ x) := by
+  rw [receiverMinor,minor,RingHom.map_det,RingHom.mapMatrix_apply]
+  change ((receiver f x).map h).submatrix rows cols |>.det=_
+  rw [map_receiver]
+  rfl
+
+theorem minor_zero : receiverMinor (RingHom.id Rat) 0=0 := by
+  have h : receiver (RingHom.id Rat) 0=RationalAnchor.flatten (RationalAnchor.T 0) := by
+    ext i j
+    simp [receiver,RationalAnchor.flatten,RelativePairChart.pair_zero]
+  rw [receiverMinor,h]
+  decide
+
+abbrev Free := Fin 6 ⊕ Fin 3
+abbrev Aug := Fin 173
+abbrev Vars := Free ⊕ Aug
+abbrev PS := MvPowerSeries Vars Rat
+
+def augCol (i : Aug) : Fin 176 := ⟨i.val,by omega⟩
+def pairVar (j : Fin 176) : Vars :=
+  if h : j.val<173 then Sum.inr ⟨j.val,h⟩
+  else Sum.inl (Sum.inr ⟨j.val-173,by have := j.isLt; omega⟩)
+
+theorem pairVar_aug (j : Aug) (l : Fin 176) :
+    pairVar l=Sum.inr j ↔ l=augCol j := by
+  unfold pairVar
+  split
+  · simp [augCol,Fin.ext_iff]
+  · rename_i h
+    simp only [Sum.inl_ne_inr,false_iff]
+    intro he
+    have hh := congrArg Fin.val he
+    simp [augCol] at hh
+    omega
+
+noncomputable def x (j : Fin 176) : PS := X (pairVar j)
+noncomputable def total : Fin 256 → PS := packedTotal C x
+noncomputable def h : PS := receiverMinor C x
+
+theorem mark_h : constantCoeff h=0 := by
+  rw [h,map_minor]
+  have hf : constantCoeff.comp (C : Rat →+* PS)=RingHom.id Rat := by ext q; simp
+  have hx : constantCoeff ∘ x=0 := by funext i; simp [x]
+  rw [hf,hx,minor_zero]
+
+theorem total_mark (i : Fin 256) :
+    constantCoeff (total i)=packedTotal (RingHom.id Rat) 0 i := by
+  rw [total,RelativePairChart.map_total]
+  congr 1
+  · ext q; simp
+  · funext j; simp [x]
+
+/-- Last row is the actual receiver five-minor, rather than a
+Schur expression with an implicit inverse. At the marked rank-four
+receiver its derivative is det(pivot) times the Schur derivative. -/
+def derivative : Matrix Aug Aug Rat :=
+  fun i j => if hi : i.val<172 then
+    RationalAnchor.physicalJac (ActualAnchor.selected ⟨i.val,hi⟩) (augCol j)
+  else (receiverMinor (Brent.Jets.constant Rat) (dual (augCol j))).snd
+
+local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+def scaledAugmented : Matrix Aug Aug (ZMod 3943) :=
+  fun i j => if i.val<172 then ActualAnchor.augmentedMinor i j
+    else ActualAnchor.schurPivot.det*ActualAnchor.augmentedMinor i j
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem derivative_binding : ∀ i j : Aug,
+    RationalReduction.good (p:=3943) (derivative i j) ∧
+      RationalReduction.red (p:=3943) (derivative i j)=scaledAugmented i j := by decide
+
+theorem scaled_unit : scaledAugmented.det≠0 := by
+  let d : Aug → ZMod 3943 := fun i =>
+    if i.val<172 then 1 else ActualAnchor.schurPivot.det
+  have hd : ∀ i, d i≠0 := by
+    intro i
+    unfold d
+    split
+    · exact one_ne_zero
+    · rw [ActualAnchor.schur_minor]
+      decide
+  have hm : scaledAugmented=Matrix.diagonal d*ActualAnchor.augmentedMinor := by
+    ext i j
+    simp [scaledAugmented,d,Matrix.diagonal_mul]
+    split <;> simp
+  rw [hm,Matrix.det_mul,Matrix.det_diagonal]
+  exact mul_ne_zero (Finset.prod_ne_zero_iff.mpr (fun i _ => hd i))
+    ActualAnchor.augmented_minor_ne_zero
+
+theorem derivative_unit : IsUnit derivative.det :=
+  (RationalReduction.det_nonzero_of_binding derivative scaledAugmented
+    derivative_binding scaled_unit).isUnit
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem dual_total_binding : ∀ i j : Aug, ∀ hi : i.val<172,
+    (packedTotal (Brent.Jets.constant Rat) (dual (augCol j))
+      (ActualAnchor.selected ⟨i.val,hi⟩)).snd=
+        RationalAnchor.physicalJac (ActualAnchor.selected ⟨i.val,hi⟩) (augCol j) := by decide
+
+theorem jet_vars (j : Aug) :
+    jet (Sum.inr j : Vars) ∘ x=dual (augCol j) := by
+  funext l
+  ext
+  · simp [x,dual]
+  · simp [x,dual,first_X,eq_comm,pairVar_aug]
+
+theorem jet_const (j : Aug) :
+    (jet (Sum.inr j : Vars)).comp (C : Rat →+* PS)=Brent.Jets.constant Rat := by
+  ext q
+  exact jet_C _ q
+
+theorem total_first (i j : Aug) (hi : i.val<172) :
+    first (Sum.inr j : Vars) (total (ActualAnchor.selected ⟨i.val,hi⟩))=
+      derivative i j := by
+  have hh := RelativePairChart.map_total C (jet (Sum.inr j : Vars)) x
+    (ActualAnchor.selected ⟨i.val,hi⟩)
+  rw [jet_const,jet_vars] at hh
+  unfold derivative
+  rw [dif_pos hi]
+  exact (congrArg (fun v : DualNumber Rat => v.snd) hh).trans
+    (dual_total_binding i j hi)
+
+theorem h_first (i j : Aug) (hi : ¬i.val<172) :
+    first (Sum.inr j : Vars) h=derivative i j := by
+  have hh := map_minor C (jet (Sum.inr j : Vars)) x
+  rw [jet_const,jet_vars] at hh
+  unfold derivative
+  rw [dif_neg hi]
+  exact congrArg (fun v : DualNumber Rat => v.snd) hh
+
+/-- A varying base total has only the six base variables. The
+augmented coordinate inverse is therefore controlled by the actual
+173-square rational derivative, independently of its base jets. -/
+noncomputable def coordinates (target : Fin 256 → PS) : Vars → PS :=
+  Sum.elim (fun j => X (Sum.inl j))
+    (fun i => if hi : i.val<172 then
+      total (ActualAnchor.selected ⟨i.val,hi⟩)-
+        target (ActualAnchor.selected ⟨i.val,hi⟩)
+      else h)
+
+theorem coordinates_mark (target : Fin 256 → PS)
+    (ht : ∀ i, constantCoeff (target i)=packedTotal (RingHom.id Rat) 0 i) :
+    ∀ i, constantCoeff (coordinates target i)=0 := by
+  intro i
+  cases i with
+  | inl i => simp [coordinates]
+  | inr i =>
+    by_cases hi : i.val<172
+    · simp [coordinates,hi,total_mark,ht]
+    · simp [coordinates,hi,mark_h]
+
+theorem normal_linear (target : Fin 256 → PS)
+    (ht : ∀ i j, first (Sum.inr j : Vars) (target i)=0)
+    (i j : Aug) :
+    linPart (coordinates target) (Sum.inr i) (Sum.inr j)=derivative i j := by
+  change first (Sum.inr j : Vars) (coordinates target (Sum.inr i))=_
+  by_cases hi : i.val<172
+  · simp only [coordinates,Sum.elim_inr,dif_pos hi,first,map_sub]
+    rw [show coeff (Finsupp.single (Sum.inr j : Vars) 1)
+      (target (ActualAnchor.selected ⟨i.val,hi⟩))=0 from ht _ _,sub_zero]
+    exact total_first i j hi
+  · simp only [coordinates,Sum.elim_inr,dif_neg hi]
+    exact h_first i j hi
+
+theorem linear_unit (target : Fin 256 → PS)
+    (ht : ∀ i j, first (Sum.inr j : Vars) (target i)=0) :
+    IsUnit (linPart (coordinates target)) := by
+  apply Matrix.mulVec_injective_iff_isUnit.mp
+  intro u v huv
+  apply sub_eq_zero.mp
+  let w := u-v
+  have hw : (linPart (coordinates target)).mulVec w=0 := by
+    rw [show w=u-v from rfl,Matrix.mulVec_sub,huv,sub_self]
+  have hfree (i : Free) : w (Sum.inl i)=0 := by
+    have hh := congrFun hw (Sum.inl i)
+    simpa [coordinates,linPart,Matrix.mulVec,dotProduct,coeff_X,
+      Finsupp.single_left_inj one_ne_zero,eq_comm] using hh
+  have hn : derivative.mulVec (fun j => w (Sum.inr j))=0 := by
+    funext i
+    have hh := congrFun hw (Sum.inr i)
+    simpa [Matrix.mulVec,dotProduct,Fintype.sum_sum_type,hfree,
+      normal_linear target ht] using hh
+  have hn' := Closure.mulVec_zero_of_unit_det derivative derivative_unit _ hn
+  funext i
+  cases i with
+  | inl i => exact hfree i
+  | inr i => exact congrFun hn' i
+
+noncomputable def chart (target : Fin 256 → PS)
+    (hm : ∀ i, constantCoeff (target i)=packedTotal (RingHom.id Rat) 0 i)
+    (ht : ∀ i j, first (Sum.inr j : Vars) (target i)=0) : PS ≃+* PS :=
+  RingEquiv.ofBijective
+    (substAlgHom (hasSubst_of_constantCoeff_zero (coordinates_mark target hm))).toRingHom
+    (subst_bijective (coordinates_mark target hm) (linear_unit target ht))
+
+theorem chart_X (target : Fin 256 → PS) (hm ht) (i : Vars) :
+    chart target hm ht (X i)=coordinates target i :=
+  substAlgHom_X _ i
+
+end Brent.Paper2.Residual.RelativeAugmentedChart
