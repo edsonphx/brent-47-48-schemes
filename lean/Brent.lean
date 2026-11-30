@@ -43,3 +43,6 @@ import Brent.Paper2.Spectral.Marked.RootLift1
 
 import Brent.Paper2.Spectral.Marked.FrameLift0
 import Brent.Paper2.Spectral.Marked.FrameLift1
+
+import Brent.Paper2.Residual.Pullback
+import Brent.Paper2.Residual.MixedStack
