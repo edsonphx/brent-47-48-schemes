@@ -17,6 +17,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem*{residuallemma}{Residual closure lemma}
+\newtheorem*{pencillemma}{Off-shell pencil lemma}
 \title[Local geometry of 47- and 48-term schemes]{Exact Local Dimensions of the Brent Varieties \(V(4,4,4\mid47)\) and \(V(4,4,4\mid48)\) at Binary Decompositions and the DPS48 Point}
 \author{Edson Soares de Souza}
 \date{30 November 2026.}
@@ -932,13 +933,53 @@ slices on the right by
 and divide the four vanishing columns by \(h\). The regularized
 reference has unit determinant at the mark. This common right
 normalization cancels in the ratios over the fraction field and
-leaves the target ratios unchanged. The two intrinsic graded
-pencils have rank-eight decompositions over the etale splitting
-field, even off the full total zero locus; invertibility of the
-alternate reference implies that the corresponding ratios commute.
-Consequently their regular extensions commute in the domain \(R\).
-The exact anchor values and normal derivatives for these
-constructions are checked by \texttt{verify\_frame.py},
+leaves the target ratios unchanged. The following lemma gives
+commutation in the alternate modes on the relative pivot scheme.
+
+\begin{pencillemma}
+Let \(K=\operatorname{Frac}(R)\). For either individual aggregate
+in chart \textup{(F2)}, permute the tensor modes and take any four
+linear combinations of the resulting slices over \(K\). If the
+reference slice is invertible over \(K\), the three right-normalized
+ratios commute. A common invertible right normalization of the slices
+leaves these ratios unchanged.
+\end{pencillemma}
+\begin{proof}
+In \textup{(F2)} the original slices, after the fixed shear, have the
+form \(T_i=p_i(G)T_4\). The discriminant of \(G\) is a unit at the
+anchor, so its eight eigenvalues \(\lambda_j\) are distinct over a
+splitting field \(L/K\). Choose an eigenbasis \(P\). With \(v_j\)
+the \(j\)-th column of \(P\) and \(w_j^{\mathsf T}\) the \(j\)-th
+row of \(P^{-1}T_4\), one has
+\[
+ T_i=\sum_{j=1}^8 p_i(\lambda_j)v_j w_j^{\mathsf T}.
+\]
+Thus the aggregate tensor is a sum of eight simple tensors with
+first-mode factors \((p_i(\lambda_j))_i\). Its rank is eight, since
+the invertible slice \(T_4\) cannot be a sum of fewer than eight
+rank-one matrices. Undoing the shear applies
+an invertible linear map to these factors. After any mode permutation
+and any linear combinations of slices, the resulting four matrices
+have the form \(Y_i=A D_i B^{\mathsf T}\) over \(L\), where \(A,B\)
+are the common \(8\times8\) factor matrices of the two matrix modes
+and \(D_i\) is diagonal. Invertibility of \(Y_0\) implies invertibility
+of \(A,B^{\mathsf T}\) and \(D_0\), by multiplicativity of the
+determinant. Hence
+\[
+ Y_iY_0^{-1}=A D_iD_0^{-1}A^{-1},
+\]
+and the ratios commute over \(L\) and therefore over \(K\). For a
+common right factor \(S\in\mathrm{GL}_8(K)\),
+\((Y_iS)(Y_0S)^{-1}=Y_iY_0^{-1}\). Only the individual chart
+and reference conditions were used.
+\end{proof}
+
+The column transformation and division by \(h\) above constitute
+such a common right factor over \(K\). A unit determinant of the
+regularized reference implies invertibility of the original reference
+over \(K\). The regular extensions of the ratios then commute over
+\(R\), since \(R\) embeds into \(K\). The exact anchor values and
+normal derivatives for these constructions are checked by \texttt{verify\_frame.py},
 \texttt{verify\_normal.py} and the nine-group reference replay.
 
 We now derive the regular linear system rather than assume it.
@@ -982,8 +1023,9 @@ The relevant blocks of the vanishing commutators give
 \end{equation}
 The conjugation and elimination formulas are free associative
 algebra identities checked by \texttt{verify\_universal.py}.
-They apply off the full total zero locus because the
-176-coordinate chart consists of individually commuting pencils.
+They apply on the relative pivot scheme by the individual
+commutations in \textup{(F2)} and the off-shell pencil lemma
+for the alternate modes.
 
 To see the full dependence on \(e\), define linear maps in
 a test column \(v\in R^{84}\), with
@@ -1376,15 +1418,21 @@ marked reconstruction. They are independent implementations of
 the marked arithmetic, not independent regeneration of every
 input from the Brent tensor or external review of the proof.
 
-The structural arguments in Section~6 and the appendices state
-the mathematical identities and unit conditions required by
-the all-orders proof. Large sparse coefficient tables remain
-part of the data package. The expanded direct tests have not
-all been rerun using a second implementation; no Lean
-formalization or external peer review is claimed for this
-manuscript. Historical notes from the development are preserved
-in the repository's Git history, rather than distributed as
-separate mathematical documents.
+\paragraph{Scope of independent verification.}
+The arithmetic binding in reduction \textup{(A)} uses the original
+pipeline for the sparse incidence data, the rank-\(1805\) normal
+elimination and the 512 coefficient identities for the sixth-line
+transport. In the compatible source \textup{(B)}, the full-field
+identities for the 160- and 448-column maps use the original
+pipeline. The upstream replay above regenerates the listed
+inputs and identities. The independent residual calculation
+starts from the supplied rational anchor data, reconstructs
+the marked \(576\times84\) map and checks its selected minor.
+It leaves the upstream construction from the Brent tensor and
+the full-field checks of \textup{(A)} and \textup{(B)} to their
+respective certificate stages. This manuscript makes no claim of
+completed Lean formalization or external peer review. Historical
+notes are preserved in the repository's Git history.
 
 \subsection*{AI-assisted research statement}
 An OpenAI model assisted with the literature search, the design and implementation of the certificate calculations, and the drafting and revision of this manuscript. The accompanying archive contains the input data, exact witnesses and verification scripts for the certified computations, with the scope of the all-orders construction stated separately.
