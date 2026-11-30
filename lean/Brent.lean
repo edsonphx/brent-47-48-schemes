@@ -138,3 +138,6 @@ import Brent.Paper2.Archive.Ambient.ResidualSound
 import Brent.Paper2.Archive.Ambient.ForwardLift
 
 import Brent.Paper2.Archive.Ambient.CatalogueBinding
+
+import Brent.Paper2.Archive.Ambient.SourceRank
+import Brent.Paper2.Archive.Ambient.ProjectedRank
