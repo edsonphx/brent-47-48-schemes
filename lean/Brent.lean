@@ -19,3 +19,5 @@ import Brent.Paper2.Spectral.Projectors
 import Brent.Paper2.RelativeClosure
 import Brent.Paper2.ActualGraph
 import Brent.Paper2.CoefficientClosure
+import Brent.Paper2.MarkedGraph
+import Brent.Paper2.GraphQuartic
