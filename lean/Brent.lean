@@ -213,3 +213,6 @@ import Brent.Paper2.Residual.RationalAnchorPhysical
 import Brent.Paper2.Residual.ActualRelativeClosure
 
 import Brent.Paper2.Residual.RationalGraphAnchor
+
+import Brent.Paper2.Spectral.GraphOperators
+import Brent.Paper2.Spectral.QuadricPlane
