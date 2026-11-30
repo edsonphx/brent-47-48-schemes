@@ -24,3 +24,7 @@ import Brent.Paper2.GraphQuartic
 import Brent.Paper2.Graph.DoubleCover
 import Brent.Paper2.CoreData.Chart
 import Brent.Paper2.Spectral.Marked.Bindings
+
+import Brent.Paper2.Spectral.UnitAnchors
+import Brent.Paper2.Spectral.Marked.Recover0
+import Brent.Paper2.Spectral.Marked.Recover1
