@@ -157,3 +157,5 @@ import Brent.Paper2.Archive.Ambient.SymmetrySourceJet
 
 import Brent.Paper2.Archive.Ambient.CoordinateInverse
 import Brent.Paper2.Archive.Ambient.ScaledSymmetryIdeal
+
+import Brent.Paper2.Archive.Ambient.AmbientFormalQuotient

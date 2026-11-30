@@ -60,6 +60,7 @@ theorem extended_mark (s : Fin 48) (m : Fin 3) (i : Fin 16) :
 
 theorem extended_normal (l : Normal) (s : Fin 48) (m : Fin 3) (i : Fin 16) :
     first (Sum.inr l : Params) (extended s m i)=complement l (slot s m i) := by
+  simp only [extended,first,map_add,map_sum]
   change first (Sum.inr l : Params) (source s m i)+
     (∑ j : Normal, first (Sum.inr l : Params)
       (C (complement j (slot s m i))*X (Sum.inr j)))=_

@@ -36,6 +36,7 @@ theorem residual_normal (l : Normal) (i : Large) :
       factorVariation (normalRows l) 0 i.1*
       factorVariation (normalRows l) 1 i.2.1*
       factorVariation (normalRows l) 2 i.2.2 := by
+  simp only [F,first,map_sub,map_sum]
   change (∑ s : Fin 48,first (Sum.inr l : Params)
       (extended s 0 i.1*extended s 1 i.2.1*extended s 2 i.2.2))-
       first (Sum.inr l : Params) (value (tensorEntry i.1 i.2.1 i.2.2))=_
@@ -66,6 +67,7 @@ theorem embed_mark (i : Large) (e : Equation) :
 
 theorem first_projection (j l : Normal) :
     first (Sum.inr l : Params) (projection j)=normalQ (normalRows l) (normalCols j) := by
+  simp only [projection,first,map_sub,map_sum]
   change first (Sum.inr l : Params) (F (selectedEquation j))-
     (∑ e : Equation,first (Sum.inr l : Params)
       (embedTensor v (selectedEquation j) e*F (pivotTensor e)))=_

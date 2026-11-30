@@ -77,9 +77,10 @@ theorem undo_rescale (d : Dec R) (a b : Fin 48 → Rˣ) :
     (d.rescale a b).rescale (fun s => (a s)⁻¹) (fun s => (b s)⁻¹)=d := by
   apply Brent.Decomposition.eq_of_components <;> funext s x <;>
     simp [Brent.Decomposition.rescale,← mul_assoc]
-  calc
-    _ = ((a s).val*↑((a s)⁻¹))*((b s).val*↑((b s)⁻¹))*d.w s x := by ring
-    _ = _ := by simp
+  all_goals
+    calc
+      _ = ((a s).val*↑((a s)⁻¹))*((b s).val*↑((b s)⁻¹))*d.w s x := by ring
+      _ = _ := by simp
 
 theorem solves_iff_acted (d : Dec R) (P Q T : (Matrix (Fin 4) (Fin 4) R)ˣ)
     (a b : Fin 48 → Rˣ) :
@@ -105,10 +106,10 @@ theorem zero_iff_normalized (r u : R) (h : u*r=1) (d : Dec R) :
     (∀ i, error r d i=0) ↔ (scaleOutput u d).Solves := by
   constructor
   · intro hz a b c
-    rw [scaled_entry,← sub_eq_zero]
+    rw [scaled_entry]
     have he := hz (a,b,c)
     unfold error at he
-    rw [sub_eq_zero.mp he,← mul_assoc,h,one_mul,sub_self]
+    rw [sub_eq_zero.mp he,← mul_assoc,h,one_mul]
   · intro hs i
     unfold error
     apply sub_eq_zero.mpr
