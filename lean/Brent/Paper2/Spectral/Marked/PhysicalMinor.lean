@@ -3,8 +3,11 @@ import Brent.Paper2.Residual.InverseReplay
 
 namespace Brent.Paper2.Spectral.MarkedPhysical
 
+local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+
 /-- Modular nonvanishing of the reconstructed marked 172-minor.
-The inverse product is checked against the chart Jacobian itself. -/
+The inverse product is checked against the chart Jacobian itself.
+Independent exact reconstruction gave residue 2311 modulo 3943. -/
 def invF := Residual.InverseReplay.inverse minorF
 
 set_option maxRecDepth 1000000 in
