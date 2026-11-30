@@ -69,3 +69,5 @@ import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Ambient.MarkedTensorMap
 
 import Brent.Paper2.Ambient.FixedCoreEquations
+
+import Brent.Paper2.Geometry.DPS48FinalComposition

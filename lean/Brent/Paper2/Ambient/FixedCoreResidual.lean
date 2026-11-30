@@ -76,8 +76,13 @@ theorem residual_identity (f : Rat →+* R) (x : Tuple R) (e : Large) :
       termEntry (liftTuple f (markedTuple f)) s e) (by
         intro s hs
         simp [termEntry,liftTuple,replace_exterior,hs])]
-  simp only [embedded_term,coreTensor_sum,Matrix.mulVec,dotProduct,Pi.sub_apply,Finset.mul_sum,
-    mul_sub,Finset.sum_sub_distrib,Finset.sum_mul]
-  rw [Finset.sum_comm,Finset.sum_comm (s:=Finset.univ) (t:=Finset.univ)]
+  let M := tensorMap (E0.map f) (E1.map f) (E2.map f)
+  have h : (∑ j : Fin 16, M.mulVec (coreTerm x j) -
+      M.mulVec (coreTerm (markedTuple f) j)) =
+      M.mulVec (coreTensor x-coreTensor (markedTuple f)) := by
+    change (∑ j : Fin 16, M.mulVecLin (coreTerm x j) -
+      M.mulVecLin (coreTerm (markedTuple f) j)) = M.mulVecLin _
+    rw [coreTensor_sum,coreTensor_sum,map_sub,map_sum,map_sum,Finset.sum_sub_distrib]
+  simpa only [embedded_term,M,Finset.sum_apply,Pi.sub_apply] using congrFun h e
 
 end Brent.Paper2.Ambient.MarkedEmbedding
