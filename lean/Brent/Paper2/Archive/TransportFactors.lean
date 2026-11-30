@@ -41,37 +41,72 @@ theorem tensor_initial (z : Factors K) (a : Slot → K)
   rw [PowerSeries.coeff_zero_eq_constantCoeff_apply]
   simp [tensor,h]
 
+noncomputable def term (z : Factors K) (s : Fin 16) (e : Equation) : Series K :=
+  z (s,0,e.1)*z (s,1,e.2.1)*z (s,2,e.2.2)
+
+theorem term_derivative (d : Data) (f : Rat →+* K) (x : Base K)
+    (z : Factors K) (hz : ∀ s, (z s).derivativeFun=factorField d f x z s)
+    (s : Fin 16) (e : Equation) :
+    (term z s e).derivativeFun =
+      ∑ m : Fin 3, ∑ j : Fin 8,
+        velocity d f x (modeIdx e m j)*term z s (replaceMode e m j) := by
+  classical
+  let a := z (s,0,e.1)
+  let b := z (s,1,e.2.1)
+  let c := z (s,2,e.2.2)
+  let A := fun j : Fin 8 => velocity d f x (modeIdx e 0 j)*z (s,0,j)
+  let B := fun j : Fin 8 => velocity d f x (modeIdx e 1 j)*z (s,1,j)
+  let C := fun j : Fin 8 => velocity d f x (modeIdx e 2 j)*z (s,2,j)
+  have ha : a.derivativeFun=∑ j, A j := hz (s,0,e.1)
+  have hb : b.derivativeFun=∑ j, B j := hz (s,1,e.2.1)
+  have hc : c.derivativeFun=∑ j, C j := hz (s,2,e.2.2)
+  have hA : (∑ j : Fin 8, velocity d f x (modeIdx e 0 j)*
+        term z s (replaceMode e 0 j))=(∑ j, A j)*b*c := by
+    rw [Finset.sum_mul,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    change velocity d f x (modeIdx e 0 j)*(z (s,0,j)*b*c)=A j*b*c
+    dsimp [A]
+    ring
+  have hB : (∑ j : Fin 8, velocity d f x (modeIdx e 1 j)*
+        term z s (replaceMode e 1 j))=a*(∑ j, B j)*c := by
+    rw [Finset.mul_sum,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro j _
+    change velocity d f x (modeIdx e 1 j)*(a*z (s,1,j)*c)=a*B j*c
+    dsimp [B]
+    ring
+  have hC : (∑ j : Fin 8, velocity d f x (modeIdx e 2 j)*
+        term z s (replaceMode e 2 j))=a*b*(∑ j, C j) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    change velocity d f x (modeIdx e 2 j)*(a*b*z (s,2,j))=a*b*C j
+    dsimp [C]
+    ring
+  change (a*b*c).derivativeFun=_
+  rw [Fin.sum_univ_three,hA,hB,hC]
+  simp only [PowerSeries.derivativeFun_mul,smul_eq_mul,ha,hb,hc]
+  ring
+
 theorem factor_tensor_derivative (d : Data) (f : Rat →+* K) (x : Base K)
     (z : Factors K) (hz : ∀ s, (z s).derivativeFun=factorField d f x z s)
     (e : Equation) :
     (tensor z e).derivativeFun=tensorField d f x (tensor z) e := by
   classical
-  change (PowerSeries.derivative K) (∑ s : Fin 16,
-    z (s,0,e.1)*z (s,1,e.2.1)*z (s,2,e.2.2))=_
+  change (PowerSeries.derivative K) (∑ s : Fin 16, term z s e)=_
   rw [map_sum]
-  change (∑ s : Fin 16,
-    (z (s,0,e.1)*z (s,1,e.2.1)*z (s,2,e.2.2)).derivativeFun)=_
-  simp only [PowerSeries.derivativeFun_mul,smul_eq_mul,hz,factorField]
-  unfold tensorField tensor
-  -- First expand the three mode sums, then exchange the term and
-  -- mode-index sums. The remaining identities are scalar ring laws.
-  rw [Fin.sum_univ_succ]
-  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
-  simp only [modeIdx,modeCoord,replaceMode]
-  simp only [Fin.reduceFinMk,Fin.val_zero,Fin.val_one]
-  simp only [Finset.mul_sum,Finset.sum_mul,Finset.sum_add_distrib]
-  conv_rhs =>
-    congr
-    · rw [Finset.sum_comm]
-    · congr <;> rw [Finset.sum_comm]
-  simp only [Finset.sum_add_distrib]
-  congr 1 <;> {
-    apply Finset.sum_congr rfl
-    intro s _
-    apply Finset.sum_congr rfl
-    intro j _
-    ring
-  }
+  change (∑ s : Fin 16, (term z s e).derivativeFun)=_
+  simp_rw [term_derivative d f x z hz]
+  rw [Finset.sum_comm]
+  unfold tensorField
+  apply Finset.sum_congr rfl
+  intro m _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [Finset.mul_sum]
+  rfl
 
 theorem transport_tuple (d : Data) (f : Rat →+* K)
     (x : Base K) (cert : ∀ e, check (transportError d e)=true)
