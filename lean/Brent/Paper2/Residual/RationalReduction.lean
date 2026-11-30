@@ -45,9 +45,13 @@ theorem cleared_rat (M : Matrix (Fin n) (Fin n) Rat) :
   change ((M i j).num : Rat)/((M i j).den : Rat)=M i j at hq
   simp only [Matrix.map_apply,cleared,Int.castRingHom_apply,Int.cast_mul,
     Int.cast_natCast,Matrix.smul_apply,smul_eq_mul]
-  rw [← hq]
-  field_simp [hd]
-  linear_combination ((M i j).num : Rat)*hp
+  have hq' : M i j * ((M i j).den : Rat) = ((M i j).num : Rat) :=
+    (eq_div_iff hd).mp hq.symm
+  apply mul_right_cancel₀ hd
+  calc
+    _ = ((M i j).num : Rat)*(denominator M : Rat) := by rw [mul_assoc,hp]
+    _ = (denominator M : Rat)*(M i j*((M i j).den : Rat)) := by rw [hq']; ring
+    _ = _ := by ring
 
 theorem cleared_mod (M : Matrix (Fin n) (Fin n) Rat)
     (h : ∀ i j, good (p:=p) (M i j)) :

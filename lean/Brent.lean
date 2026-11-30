@@ -211,3 +211,5 @@ import Brent.Paper2.Residual.RationalNormal
 import Brent.Paper2.Residual.RationalAnchorPhysical
 
 import Brent.Paper2.Residual.ActualRelativeClosure
+
+import Brent.Paper2.Residual.RationalGraphAnchor
