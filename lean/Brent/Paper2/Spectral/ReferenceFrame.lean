@@ -42,8 +42,11 @@ theorem reference_rows (B Ref : (Matrix I I R)ˣ) (w : I → Rˣ)
       (B : Matrix I I R)*Matrix.diagonal (fun i => (w i : R))*C) :
     (↑B⁻¹ : Matrix I I R)*(Ref : Matrix I I R) =
       Matrix.diagonal (fun i => (w i : R))*C := by
-  rw [h,← mul_assoc (↑B⁻¹ : Matrix I I R) (B : Matrix I I R)]
-  simp
+  rw [h]
+  calc
+    _ = ((↑B⁻¹ : Matrix I I R)*(B : Matrix I I R))*
+        Matrix.diagonal (fun i => (w i : R))*C := by noncomm_ring
+    _ = _ := by simp
 
 theorem projector_reference_factor (B Ref : (Matrix I I R)ˣ)
     (w : I → Rˣ) (C : Matrix I I R)

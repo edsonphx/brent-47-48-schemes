@@ -28,3 +28,6 @@ import Brent.Paper2.Spectral.Marked.Bindings
 import Brent.Paper2.Spectral.UnitAnchors
 import Brent.Paper2.Spectral.Marked.Recover0
 import Brent.Paper2.Spectral.Marked.Recover1
+
+import Brent.Paper2.Spectral.RootPolynomial
+import Brent.Paper2.Spectral.Eigenframe

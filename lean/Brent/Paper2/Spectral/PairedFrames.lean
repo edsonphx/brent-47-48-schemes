@@ -50,7 +50,7 @@ theorem flatten_entry (A : Matrix J I R) (B C : Matrix I I R)
 theorem recover_factor_matrix (A : Matrix J I R)
     (B C L D : Matrix I I R) (hB : L*B=1) (hC : C*D=1) :
     flatten A B C * pairDual L D = A := by
-  rw [flatten,mul_assoc,pair_right_inverse B C L D hB hC,Matrix.mul_one]
+  rw [flatten,Matrix.mul_assoc,pair_right_inverse B C L D hB hC,Matrix.mul_one]
 
 /-- A common first-mode linear map kills the flattening exactly when it
 kills the ordered first factors. This is a split, ring-valued rank test. -/
@@ -60,8 +60,12 @@ theorem left_annihilator_iff {K : Type*} [Fintype J]
     X * flatten A B C = 0 ↔ X*A=0 := by
   constructor
   · intro h
-    rw [← recover_factor_matrix A B C L D hB hC,← mul_assoc,h,Matrix.zero_mul]
+    calc
+      X*A = X*(flatten A B C * pairDual L D) := by
+        rw [recover_factor_matrix A B C L D hB hC]
+      _ = (X*flatten A B C)*pairDual L D := by rw [Matrix.mul_assoc]
+      _ = 0 := by rw [h,Matrix.zero_mul]
   · intro h
-    rw [flatten,← mul_assoc,h,Matrix.zero_mul]
+    rw [flatten,← Matrix.mul_assoc,h,Matrix.zero_mul]
 
 end Brent.Paper2.Spectral.PairedFrames
