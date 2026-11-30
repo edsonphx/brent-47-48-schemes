@@ -76,3 +76,8 @@ Run `python3 certificates/dps48/verify_integral_chart.py` for the explicit Jacob
 ## Consolidated publication version
 
 The [compiled 23-page manuscript](paper.pdf) and editable [LaTeX source](paper.tex) now include the integral corollary. See [the definitive publication package](certificates/dps48/publication.md) for the consolidated offline bundle hash, 240-entry outer manifest, build instructions and verification scope.
+
+### Mathematical proof appendices
+
+The manuscript now includes the [nonlinear compatibility proof](certificates/dps48/nonlinear-proof-appendix.tex) and [explicit arithmetic and local-ring constructions](certificates/dps48/arithmetic-proof-appendix.tex). These appendices specify the algebraic identities, coefficient operators, incidence and transport maps, and selected residual minor independently of the choice of implementation. The large sparse coefficient tables remain part of the published data package. The expanded exposition is not a new independent replay of every archived polynomial calculation.
+
