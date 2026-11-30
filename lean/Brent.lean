@@ -34,3 +34,6 @@ import Brent.Paper2.Spectral.Eigenframe
 
 import Brent.Paper2.Spectral.HenselStep
 import Brent.Paper2.Spectral.PairedImage
+
+import Brent.Paper2.Spectral.AdicRoot
+import Brent.Paper2.Geometry.Specialization
