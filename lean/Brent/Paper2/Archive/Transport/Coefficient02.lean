@@ -1,0 +1,9 @@
+import Brent.Paper2.Archive.Transport.Data
+namespace Brent.Paper2.Archive.ActualTransport
+open SparseRat TransportCheck
+def coeffIndex02 (i : Fin 18) : Idx := ⟨36+i.val,by omega⟩
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem coefficientBlock02 : ∀ i : Fin 18,
+    check (coefficientError actual (coeffIndex02 i))=true := by decide
+end Brent.Paper2.Archive.ActualTransport
