@@ -121,10 +121,73 @@ at the marked point is finite etale locally on the simple-spectrum
 open, as explained below. Restoring the 142 split-off parameters
 then transfers the core dimension to the original ordered point.
 
-\paragraph{Compatible aggregates and their marked image.}
-Work first with the two aggregates of eight terms in the core. In a graded
-slice basis let the prescribed total be \((H,T_1)\), the graph shift be
-\(E=YT_1\), and \(M=H-E\). Write \(J=\left(\begin{smallmatrix}0&-A\\1&0\end{smallmatrix}\right)\),
+\subsection{The compatible image and the relative ring}
+Work with the two aggregates of eight terms in the core.
+An aggregate is the sum of the eight rank-one tensors in one
+ordered octet; it is represented by eight \(8\times8\) matrix
+slices in the first mode. An even slice preserves the two
+four-dimensional grades, and an odd slice exchanges them.
+The receiver is the octet to which the deformation transfers
+slices; the donor is its complementary octet, obtained by
+subtracting the receiver from the prescribed total.
+
+The five common moduli may be represented by
+\((A,T,s,r,c)\), with \(s=tr\); equivalently on the
+coordinate open the original five base coordinates are
+\[
+ \left(\frac{2A}{1+A},\frac{A(1+tr^2)}{1+A},
+       c,r,\frac{2ATt}{1+A}\right).
+\]
+The six-dimensional graph base adds \(z,y\) subject to one
+equation. To specify it, write
+\[
+\begin{gathered}
+ q_0=(A+T)^2,\quad K=(A+1)(A+T^2),\\
+ F(z)=((T+1)z+2T)((T+1)z+2),\\
+ g_1=q_0^2zF(z)-4TKq_0zy(z+2),\\
+ g_0=4TKq_0zy(z+2)-16AT^2Ky^2(z+2),\qquad
+ cg_1+g_0=0 .
+\end{gathered}
+\]
+Here \(c\) is a base modulus, distinct from the donor coefficient
+\(c_g\) below. At the marked reciprocal chart use
+\(z=-2+v^2k,\ y=(z+1)/v\), cancel the factors of \(v\) in the
+graph equation, and take the regular chart at \(v=0\).
+The two grade blocks of the graph matrix \(Y\) are
+\[
+\begin{gathered}
+ P_0=\begin{pmatrix}
+ (A-T)(c-1)/(2T)&(A+T^2)(T+1)/(2T(A+1))\\
+ c(T+1)/(2T)&0
+ \end{pmatrix},\\
+ Q_0=\frac{2}{q_0}
+ \begin{pmatrix}
+ A(A-T)&-A(A+T^2)(T+1)/(A+1)\\
+ A(T+1)&(A-T)(A+T^2)/(A+1)
+ \end{pmatrix},\\
+ Y_e=zP_0+yQ_0,\qquad
+ Y_o=\frac{Y_e\circ D_0}{z+1},\\
+ D_0=\begin{pmatrix}
+ (A+T)/(A-T)&-(T-1)/(T+1)\\
+ -(T-1)/(T+1)&(A+T)/(A-T)
+ \end{pmatrix},
+\end{gathered}
+\]
+where \(\circ\) is entrywise multiplication. These formulas,
+the graph relation and the regular reciprocal chart are checked
+by the short public verifier \texttt{verify\_graph.py}.
+
+In a graded slice basis write the prescribed total as
+\((H,T_1)\), with four slices in each block. The four upper
+slices \(H\) are specified by the rational polynomial table
+\texttt{source160.json}; the four lower slices \(T_1\) are the
+common-gauged lower tensor of the normalized core. Their exact
+binding to the original source is part of the \texttt{direct}
+and \texttt{source-bridge} stages. The graph shift is
+\(E=YT_1\) (matrix multiplication on the four slice labels),
+and \(M=H-E\). The polynomial tables, rather than numerical
+samples of the slices, are the inputs to the compatibility
+certificate. Write \(J=\left(\begin{smallmatrix}0&-A\\1&0\end{smallmatrix}\right)\),
 \(V_f=\operatorname{diag}(V_eJ,V_oJ)\). The certified vertex relation is
 \(V_f R=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
 operator is \(X=M_0 M_1^{-1}\), with common separable quartic in the two
@@ -134,10 +197,51 @@ parity blocks. Put \(Q(x)=x^2+c_g x-A\), \(P(x)=p_0+p_1x\), and
  H_{\rm rec,e}=R_e+L_u A_eM_e,\qquad
  H_{\rm rec,o}=R_o+L_u A_oM_o/q_o .                \tag{B}
 \]
-The two trace-free even coordinates and the ruling parameter \(u\)
-are related by the determinant cubic. The scalar \(q_o\) and odd mixing
-are the boundary map plus the four-slot correction, with correction
-proportional to \(c_g a+m+Ab\).
+In (B) the ruling parameter \(u\) indexes the quadratic
+\(Q+uP\); it is not the divisor parameter \(h\) introduced later.
+Use the trace-free even coefficient matrix
+\(A_e=\left(\begin{smallmatrix}a&m\\ b&-a\end{smallmatrix}\right)\),
+where
+\[
+ m=a(-c_g-up_1)+b(up_0-A),\qquad
+ S_u=Q(-X)+u(p_0I-p_1X).
+\]
+For clarity the four receiving slices in (B) are
+\[
+\begin{aligned}
+ H_0'&=R_0+L_u(aM_0+mM_1),\\
+ H_1'&=R_1+L_u(bM_0-aM_1),\\
+ H_2'&=R_2+L_u(w_1M_2+w_2M_3)/q_o,\\
+ H_3'&=R_3+L_u(w_3M_2-w_1M_3)/q_o .
+\end{aligned}
+\]
+Here \((w_0,w_1,w_2,w_3)=(a,m,b)\mathcal M\),
+\(q_o=1+w_0\), and
+\[
+ \mathcal M=\mathcal M_{\partial}
+      +(c_g,1,A)^{\mathsf T}(0,\eta_1,\eta_2,\eta_3).
+\]
+The boundary mixing matrix \(\mathcal M_{\partial}\) is given
+by the even-to-odd reflected frame; the three \(\eta_i\) are the
+rational four-slot correction specified by the archived weighted
+skew and adjugate polynomials. Thus the correction is multiplied
+by \(c_ga+m+Ab=u(p_0b-p_1a)\).
+Write \(D_u=S_uR_1+Q(-X)(bM_0-aM_1)\). The determinant cubic is
+\[
+ \det (D_u)_+-\det (D_u)_-=0,
+\]
+where the subscripts mean the two \(4\times4\) grade blocks
+and the determinants are taken after restricting to each block.
+The coefficients \(p_0,p_1\) come from the remainder of the
+common donor characteristic quartic modulo \(Q\), divided in
+the quadratic algebra by the certified ruling linear form.
+The routines \texttt{graph\_regenerate.py} (graph, source, donor,
+mapstage) and \texttt{eta\_regenerate.py} specify the coefficient
+operations, including the boundary mixing matrix and this
+division. The receiver and complementary donor in the physical
+chart are respectively \((0,H')\) and \((M,E'-H')\), where
+\(E'=\operatorname{diag}(V_eJ,V_oJ)^{-1}E\). Their total is
+\((M,E')\), independent of \((u,a,b)\).
 
 The receiving-family certificate proves full compatibility of (B) over
 the generic six-dimensional graph base, not just equality at an anchor.
@@ -223,10 +327,23 @@ aggregate has 88 smooth spectral coordinates: 32 for an even reference,
 slices in their four-dimensional graded centralizer spaces. There are
 six base variables and 176 pair coordinates. Impose the selected 172
 actual total equations, whose Jacobian minor is 2776 modulo 3943. The
-resulting local ring \(R_{\rm rel}\) is regular of dimension ten. Let
-\(h\) be the receiver Schur entry, normalized by its nonzero derivative
-on the supplied rational normal (2831 modulo 3943). The rank-four
-reference minor is a unit. Thus \(h\) is a regular parameter. The
+resulting local ring \(R_{\rm rel}\) is regular of dimension ten. Only 256 of the 512 total entries are independent packed
+graded coordinates; the other 256 are structural zeros. The 172
+selected and 84 omitted equations partition these packed coordinates.
+Concretely, let \(D_{\rm rec}\) be the \(8\times64\) first-mode
+flattening of the receiver. Use zero-based indices
+\(I=(4,5,6,7)\), \(J_*=(0,1,4,5)\), and form
+\[
+ S_{\rm rec}=D_{\rm rec}
+  -D_{\rm rec}[:,J_*]D_{\rm rec}[I,J_*]^{-1}D_{\rm rec}[I,:].
+\]
+The rank-four reference minor is 1629 modulo 3943, so its
+determinant is a unit. Let \(h\) be \(S_{\rm rec}[0,2]\) divided
+by its exact nonzero derivative on the supplied rational normal
+(the derivative before rescaling is 2831 modulo 3943).
+Thus \(h\) is a regular parameter of the completion of
+\(R_{\rm rel}\). It vanishes on the compatible receiver and
+is not identically zero on the pivot germ. The
 compatible source has nine independent derivatives into the divisor
 \(h=0\) at this same anchor: six base derivatives and the three vertical
 columns above. Its graph and cubic partials are units. The formal inverse
