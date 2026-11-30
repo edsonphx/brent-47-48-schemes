@@ -130,7 +130,7 @@ def cleared (s x : Factored) : Poly :=
 def valid (s x : Factored) : Bool :=
   s.denominator.isEmpty &&
     x.denominator.all (fun i =>
-      x.denominator.count i ≤ (s.numerator++x.numerator).count i)
+      decide (x.denominator.count i ≤ (s.numerator++x.numerator).count i))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
