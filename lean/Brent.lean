@@ -22,3 +22,4 @@ import Brent.Paper2.CoefficientClosure
 import Brent.Paper2.MarkedGraph
 import Brent.Paper2.GraphQuartic
 import Brent.Paper2.Graph.DoubleCover
+import Brent.Paper2.CoreData.Chart
