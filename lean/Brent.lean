@@ -159,3 +159,5 @@ import Brent.Paper2.Archive.Ambient.CoordinateInverse
 import Brent.Paper2.Archive.Ambient.ScaledSymmetryIdeal
 
 import Brent.Paper2.Archive.Ambient.AmbientFormalQuotient
+
+import Brent.Paper2.Archive.QRingTransportFactors
