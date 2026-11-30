@@ -575,6 +575,159 @@ gave the same determinant residue. This is an arithmetic
 check of the unit in the residual closure lemma; the
 proof of (D) precedes it.
 
+\subsection{Construction of the ambient incidence and transport maps}
+\label{app:ambient-data}
+
+Here are the data conventions for the independent ambient
+reduction of Section~6. In the ambient source archive the
+following paths are relative to the \texttt{cycle120} directory.
+All indices are zero-based. A rational entry is a pair of sparse
+polynomials in six variables \(t_0,\ldots,t_5\), each polynomial
+being a list of exponent-vector/coefficient pairs. The marked
+values are \(t_i=1\). Denominators must be nonzero there.
+
+For each vertex \(m=0,1,2\), the two incidence files with stem
+\texttt{full\_lift\_inputs/line-incidence-}\(m\) specify a
+constant \(4\times4\) basis \(B_m\), normalized-coordinate
+indices, constant coordinates, and a triangular list of
+substitutions \((j,a,b)\) meaning \(x_j=b/a\). The two indices
+not in that list, in increasing order, receive \(t_{2m}\) and
+\(t_{2m+1}\); the list is then evaluated in reverse order.
+A monomial in this list is encoded by its nonzero index/exponent
+pairs and a coefficient. Fill the indicated normalized
+coordinates of the sixteen four-vectors (eight on each side);
+fill the other coordinates with the specified constants or zero.
+Multiply the first eight vectors by \(B_m\) and the second
+eight by \(B_m^{-\mathsf T}\).
+The \texttt{groups} list in \texttt{full-constraints.json}
+identifies the line labels. For its next group with first label
+\((i,s)\), use the next unused vector on side \(s\) at vertex
+\((i\bmod3+s)\bmod3\), assigning that vector to all labels
+in the group. The 96 specified incidences are precisely
+scalar products of the resulting vectors and covectors;
+each must vanish identically by (F1).
+
+Write \(p_{qm}\) for the three marked factor vectors of term
+\(q\). Use the sparse ordered marked tensor in the input
+\texttt{scan-inputs.npz}. If \(q\) is exterior to the core,
+form its factors as follows. The line labels are
+\((3q+m,0),(3q+m,1)\); interchange the two vectors in
+mode 2, and take their outer product \(L R^{\mathsf T}\).
+For the first nonzero coordinate \((i,j)\) of \(p_{qm}\),
+multiply this product by the constant
+\[
+ c_{qm}=\frac{p_{qm,4i+j}}{L_i(1)R_j(1)}.
+\]
+In mode 2 also multiply by the rational exterior weight
+\(w_q(t)\) in \texttt{external-certificate.json}.
+Denote the resulting factors by \(a_{qm}(t)\). The exterior
+weights specify exactly the 32 non-core indices. Their
+marked values and those of all the constructed factors
+are checked against the ordered input.
+
+For \(m=0,1,2\) the same certificate supplies eight sparse
+columns of a \(16\times8\) matrix \(E_m(t)\), with identity
+submatrix on the eight rows in the \texttt{pivots} list of
+\texttt{transport\_inputs/core-358-Q.json}. Let \(L_m\) be
+projection to those rows, so \(L_mE_m=I_8\).
+If the integer scale of the sparse ordered input is \(s\),
+the prescribed matrix multiplication tensor has entries
+\(\mathcal M_{4i+k,4k+j,4i+j}=s\), and zero elsewhere.
+Set
+\[
+ B(t)=\mathcal M-\sum_{q\ {\rm exterior}}
+       a_{q0}(t)\otimes a_{q1}(t)\otimes a_{q2}(t),
+ \qquad T(t)=(L_0\otimes L_1\otimes L_2)B(t).
+\]
+The exact ambient identity to check is
+\[
+ B(t)=(E_0(t)\otimes E_1(t)\otimes E_2(t))T(t).
+ \tag{F3}
+\]
+In particular \(T(t)\) is independently specified without
+an elimination program; its 512 coordinates agree with
+the \texttt{tensor} list of the core file. The test of (F3)
+can be made by checking, in each flattening, that every
+non-pivot row is the indicated \(E_m\)-linear combination
+of pivot rows, and comparing the pivot subtensor to the
+core file. The three projections commute, proving (F3)
+from those tests.
+
+For each of the 16 remaining terms introduce three
+eight-vectors \(u_{qm}\), fixing the first nonzero marked
+coordinate in modes 0 and 1. This gives \(16(24-2)=352\)
+free coordinates. Its full ambient factor is \(E_m u_{qm}\).
+Adjoin a local 141-dimensional symmetry chart as in
+Section~6. By (F3), before the symmetry action the full
+residual is exactly
+\[
+ (E_0\otimes E_1\otimes E_2)
+ \left(\sum_{q\ {\rm core}}u_{q0}\otimes u_{q1}\otimes u_{q2}
+           -T(t)\right).
+\]
+The same formula after applying the invertible symmetry
+action proves the restriction identity for arbitrary tuples,
+not just decompositions.
+
+For clarity the matrices whose ranks enter the elimination
+are obtained by ordinary differentiation of these formulas.
+The six-base columns differentiate the exterior factors
+and \(E_m u_{qm}\); the 352 core columns are the corresponding
+embedded coordinate vectors; the 141 symmetry columns
+are independent generators of the marked symmetry action.
+The resulting matrix has 499 columns. For the normal rank
+apply \(I-E_0L_0\otimes E_1L_1\otimes E_2L_2\) (where
+the identity is on the full tensor space and the subtraction
+is of the entire tensor product of projections) to the
+marked ambient Brent Jacobian. Its rank is 1805. For the
+six-base core Jacobian the columns are \(-\partial_i T\)
+and the 352 anchored rank-one factor derivatives, in
+term, mode, and coordinate order. The core file records
+the 348 row and dependent-column selections and ten
+free columns; invert the selected minor, solve the ten
+kernel columns, and check them on all 512 rows. This
+establishes both the lower and upper rank 348.
+
+Finally let \(\widetilde T=s_*(t)T(t)\) with the scaling
+polynomial in \texttt{core-transport-pade.json}. Its rational
+\texttt{coefficients} list defines \(3\) matrices \(A_m\)
+and \(5\) functions \(b_i\) (\(i\ne2\)): entries
+\(64m+8r+j\) are \((A_m)_{rj}\), and entries \(192+i\)
+are \(b_i\), with unspecified entries zero. The 512
+identities to verify, one for each tensor index, are
+\[
+ \partial_2\widetilde T
+ =\sum_{m=0}^2 A_m\cdot_m\widetilde T
+     +\sum_{i\ne2}b_i\partial_i\widetilde T .
+ \tag{F4}
+\]
+Here \(A_m\cdot_m\) acts on the \(m\)-th tensor factor.
+Take the least common multiple of the denominators and
+multiply each identity by it; its marked value is \(-8\)
+in the recorded normalization. The equalities are finite
+polynomial tests (F1). Along \(t_2=1+h\) solve
+\(dt_i/dh=-b_i(t)\) and \(dG_m/dh=A_m(t)G_m\) with
+\(G_m(0)=I_8\). Successive formal coefficients are determined
+by dividing by the next positive integer. Equation (F4)
+and uniqueness of this formal recursion give
+\[
+ \widetilde T(t(h))=(G_0\otimes G_1\otimes G_2)
+                  \widetilde T(t(0)).
+\]
+The \(G_m\) are units, and so is the scaling. Normalize
+the first two factor anchors by the corresponding unit
+rescalings, moving the inverse product to the third factor.
+This gives inverse formal maps on arbitrary anchored core
+tuples. The base map has identity initial values and
+\(t_2=1+h\); it is invertible formally. Thus the transport
+adjoins a free formal variable, including for the
+nonreduced local ring. The remaining five-base section
+and its rationalized coordinate change are checked by
+the section factor identities and the marked determinant
+\(-2\). The earlier bound \(151\) now follows from the
+core rank alone, without the nonlinear compatibility
+lemma.
+
 \subsection{What is checked by arithmetic and what is proved structurally}
 
 The normal elimination, transport of the sixth line,
