@@ -48,8 +48,7 @@ theorem boundary_receiving_independent (b : GraphBase K) (eta eta' : Fin 3 → K
     (a d : K) (h : Fin 4) :
     receiving ⟨b,eta⟩ ⟨0,a,d⟩ h=receiving ⟨b,eta'⟩ ⟨0,a,d⟩ h := by
   unfold receiving qo
-  simp only [boundary_oddMix b eta eta']
-  rfl
+  simp only [boundary_oddMix b eta eta'] <;> rfl
 
 theorem actual_boundary_independent (b : GraphBase K) (a d : K) (h : Fin 4) :
     receiving (EtaArchive.actualSource b) ⟨0,a,d⟩ h=receiving ⟨b,fun _ => 0⟩ ⟨0,a,d⟩ h :=

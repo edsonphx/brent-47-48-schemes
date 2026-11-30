@@ -203,3 +203,5 @@ import Brent.Paper2.Residual.CertifiedInverse
 import Brent.Paper2.Nonlinear.RootFreeEven
 
 import Brent.Paper2.Nonlinear.ReceiverRank
+
+import Brent.Paper2.Geometry.ActualReceiverMinor
