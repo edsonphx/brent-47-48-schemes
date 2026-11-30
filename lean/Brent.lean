@@ -40,3 +40,6 @@ import Brent.Paper2.Geometry.Specialization
 
 import Brent.Paper2.Spectral.Marked.RootLift0
 import Brent.Paper2.Spectral.Marked.RootLift1
+
+import Brent.Paper2.Spectral.Marked.FrameLift0
+import Brent.Paper2.Spectral.Marked.FrameLift1
