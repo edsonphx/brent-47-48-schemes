@@ -18,7 +18,7 @@ The manuscript gives the binary lifting obstruction (including ramified lifts), 
 make paper
 ```
 
-The [Actions workflow](https://github.com/edsonphx/brent-47-48-schemes/actions/workflows/verify.yml) builds the current PDF as a manuscript artifact. An older PDF is not presented as the current revision.
+The [Actions workflow](https://github.com/edsonphx/brent-47-48-schemes/actions/workflows/verify.yml) builds the manuscript and publishes the matching `paper.pdf` on `main` after a successful build. The PDF is also available as a workflow artifact.
 
 ## Verification
 
