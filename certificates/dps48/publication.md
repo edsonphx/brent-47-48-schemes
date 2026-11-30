@@ -41,3 +41,7 @@ duplicate of every ordinary checkout-wide finite-jet and surface certificate.
 Those other files remain in the Git checkout. The full chain is a
 computer-assisted proof, not a proof-assistant formalization or an assertion
 of external peer review.
+
+## Editorial title update
+
+The Git manuscript and PDF now use the title *Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point*. The offline ZIP and its manifest identified above are preserved as the preceding publication snapshot, with the former title. The mathematical content and certificates are unchanged.

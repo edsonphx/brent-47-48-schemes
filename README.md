@@ -1,4 +1,4 @@
-# Exact Local Dimension of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Selected Decomposition Points
+# Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point
 
 This is an offline research package for the ordered Brent scheme of \(4\times4\) matrix multiplication. It includes an editable LaTeX manuscript, coefficient and change-of-basis certificates, exact rational curves, and field audits. The [Strassen² companion paper](https://doi.org/10.5281/zenodo.24449376) studies the recursive 49-term point.
 
