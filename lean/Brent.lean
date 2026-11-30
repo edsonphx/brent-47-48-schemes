@@ -184,3 +184,5 @@ import Brent.Paper2.Nonlinear.BoundaryPlane
 import Brent.Paper2.Nonlinear.ParityFactors
 
 import Brent.Paper2.Nonlinear.OrderedFactorTheorem
+
+import Brent.Paper2.Nonlinear.CommonGaugeBinding
