@@ -312,38 +312,23 @@ chart are respectively \((0,H')\) and \((M,E'-H')\), where
 \(E'=\operatorname{diag}(V_eJ,V_oJ)^{-1}E\). Their total is
 \((M,E')\), independent of \((u,a,b)\).
 
-The receiving-family certificate proves full compatibility of (B) over
-the generic six-dimensional graph base, not just equality at an anchor.
-We recall the algebraic content of that certificate. The alternating
-pairing and cofactor congruences identify the even-pencil determinant
-and give the affine inverse in the two-root coordinates. The determinant
-coefficient at degree four cancels by the common donor quartic. The
-homogeneous cubic specialization is projectively smooth (the three
-singularity charts have unit Groebner ideal), so the generic cubic is
-geometrically integral. The graph fiber is a double cover with squarefree
-quartic, hence geometrically integral. For the odd cross commutators the
-donor division identity, the degree-two ruling reduction and the first
-jet at the graph diagonal give the homogeneous coefficient constraints
-of the 160-column operator. Its checked nonzero minors force the cross
-remainders to vanish. For the odd--odd commutator, reduce the two
-numerators by the same leading monomial of the receiving cubic. The
-root-swap, centralizer, trace and donor-only boundary identities give
-rank 445 in the 448-dimensional coefficient space; the leading homogeneous evaluation at infinity
-on the donor-only line and the two ruling identities give the remaining
-three ranks. The ruling identities follow from degree-two and degree-four
-numerators with zeros, respectively double zeros, at the two roots of
-\(Q\). The four exact odd diagonal first-jet identities supply the double
-zeros. The resulting homogeneous operator has rank 448 (minor 462
-modulo 1013 and 436 modulo 1019). Hence all these remainders vanish
-identically. The complementary donor slices are compatible because the
-normalized perturbations lie in its commutative algebra. This proves
-the nonlinear compatible-pair lemma used here. The full-field graph
-bindings, corrected donor inverse, cofactor and division identities,
-odd first-jet identities and actual operator inputs are checked by the
-\texttt{nonlinear-polynomial}, \texttt{nonlinear-rank}, \texttt{division},
-\texttt{provenance}, \texttt{source-bridge}, \texttt{source-donor} and
-\texttt{reference} stages and their proof files. None of these ranks is
-used to infer an unverified polynomial zero.
+The nonlinear compatibility statement used below is the
+following. On the generic six-dimensional graph base, let the
+parameters \(u,a,b\) satisfy the determinant cubic displayed
+above. Then, on the open where the reference matrices are
+invertible, both the receiver and its complementary donor
+have pairwise commuting normalized slices. The receiver
+even generator has matching characteristic polynomials in
+its two grades, and the generic cubic is geometrically
+integral. In particular this is a two-dimensional family of
+compatible pairs over the graph field, not a family of jets.
+Appendix~\ref{app:nonlinear-proof} gives the algebraic argument:
+alternating pairing and cofactor multiplicity, even determinant
+divisibility, cross commutators, and odd--odd closure. It
+specifies the linear maps on 160 and 448 coefficients used
+in the two latter steps. Appendix~\ref{app:arithmetic}
+states the exact arithmetic claims separately from their
+mathematical consequences.
 
 Let \(B\) be the irreducible closure of the absolute compatible image,
 including the five common moduli as output coordinates. The source has
