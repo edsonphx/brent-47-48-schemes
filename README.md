@@ -1,4 +1,4 @@
-# Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point
+# Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point
 
 This paper studies the ordered Brent schemes for 4×4 matrix multiplication.
 
@@ -45,4 +45,4 @@ Earlier research notes are preserved in the [pre-cleanup archive branch](https:/
 
 ## Citation
 
-Edson Soares de Souza. *Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point*. 2026. Cite this Git revision and the [earlier Zenodo record](https://doi.org/10.5281/zenodo.24458306). Companion paper: [Strassen square](https://github.com/edsonphx/brent-strassen-square).
+Edson Soares de Souza. *Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point*. 2026. Cite this Git revision and the [earlier Zenodo record](https://doi.org/10.5281/zenodo.24458306). Companion paper: [Strassen square](https://github.com/edsonphx/brent-strassen-square).
