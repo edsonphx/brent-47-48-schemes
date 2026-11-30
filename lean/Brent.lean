@@ -262,3 +262,9 @@ import Brent.Paper2.Spectral.TargetSpanDescent
 import Brent.Paper2.Spectral.FormalTargetData
 import Brent.Paper2.Spectral.FixedTargetFamily
 import Brent.Paper2.Spectral.FixedTransferFamily
+
+import Brent.Paper2.Nonlinear.RegularAt
+import Brent.Paper2.Residual.RelativePairChart
+import Brent.Paper2.Residual.RelativeAugmentedChart
+import Brent.Paper2.Residual.RelativePivotHull
+import Brent.Paper2.Residual.RelativeTarget
