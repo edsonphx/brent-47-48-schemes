@@ -1,54 +1,87 @@
-import Brent.Paper2.PackedTrace
+import Brent.Paper2.Rank.AT47.Steps
+import Brent.Paper2.Rank.AT47.Pivots
+import Brent.Paper2.Rank.AT47.Cover
+import Brent.Paper2.Rank.AT47.Order
+import Brent.Paper2.Rank.KM47.Steps
+import Brent.Paper2.Rank.KM47.Pivots
+import Brent.Paper2.Rank.KM47.Cover
+import Brent.Paper2.Rank.KM47.Order
+import Brent.Paper2.Rank.C3.Steps
+import Brent.Paper2.Rank.C3.Pivots
+import Brent.Paper2.Rank.C3.Cover
+import Brent.Paper2.Rank.C3.Order
+import Brent.Paper2.Rank.C4.Steps
+import Brent.Paper2.Rank.C4.Pivots
+import Brent.Paper2.Rank.C4.Cover
+import Brent.Paper2.Rank.C4.Order
+import Brent.Paper2.Rank.C5.Steps
+import Brent.Paper2.Rank.C5.Pivots
+import Brent.Paper2.Rank.C5.Cover
+import Brent.Paper2.Rank.C5.Order
+import Brent.Paper2.Rank.Gamma47B.Steps
+import Brent.Paper2.Rank.Gamma47B.Pivots
+import Brent.Paper2.Rank.Gamma47B.Cover
+import Brent.Paper2.Rank.Gamma47B.Order
+import Brent.Paper2.Rank.DPS48.Steps
+import Brent.Paper2.Rank.DPS48.Pivots
+import Brent.Paper2.Rank.DPS48.Cover
+import Brent.Paper2.Rank.DPS48.Order
 import Brent.Paper2.TensorChecks
 
-/-! Actual rank goals. The reductions are deliberately ordinary decide,
-not native_decide. The first compilation pass may need smaller chunks or
-explicit packed witnesses instead of recomputing the trace generator.
-No claim of a successful Lean run is made in this writing branch. -/
 namespace Brent.Paper2
 open Brent.PackedRank
 
-set_option maxRecDepth 1000000
-set_option maxHeartbeats 0
-
-def binaryOriginal (p : BinaryPoint) (i : Fin 2256) : SparseRow.Row :=
-  sparseJacobianColumn (binaryInt p) ((variableNumber 47).symm i)
-
-def dpsOriginal (i : Fin 2304) : SparseRow.Row :=
-  sparseJacobianColumn dps48Int ((variableNumber 48).symm i)
-
-def binaryTrace (p : BinaryPoint) : Trace 2256 4096 2117 :=
-  build 2 (binaryOriginal p)
-
-def dpsTrace : Trace 2304 4096 2153 := build 3 dpsOriginal
-
 private theorem binary_steps (p : BinaryPoint) :
     ∀ i, checkStep 2 (binaryOriginal p) (binaryTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact at47_step_checked
+  | exact km47_step_checked
+  | exact c3_step_checked
+  | exact c4_step_checked
+  | exact c5_step_checked
+  | exact gamma47B_step_checked
 
 private theorem binary_pivots (p : BinaryPoint) :
     ∀ i, checkPivot 2 (binaryTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact at47_pivots_checked
+  | exact km47_pivots_checked
+  | exact c3_pivots_checked
+  | exact c4_pivots_checked
+  | exact c5_pivots_checked
+  | exact gamma47B_pivots_checked
 
 private theorem binary_cover (p : BinaryPoint) :
     ∀ i, checkCover (binaryTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact at47_cover_checked
+  | exact km47_cover_checked
+  | exact c3_cover_checked
+  | exact c4_cover_checked
+  | exact c5_cover_checked
+  | exact gamma47B_cover_checked
 
 private theorem binary_order (p : BinaryPoint) :
     ∀ i, checkOrder (binaryTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact at47_order_checked
+  | exact km47_order_checked
+  | exact c3_order_checked
+  | exact c4_order_checked
+  | exact c5_order_checked
+  | exact gamma47B_order_checked
 
 private theorem dps_steps :
-    ∀ i, checkStep 3 dpsOriginal dpsTrace i = true := by decide
+    ∀ i, checkStep 3 dpsOriginal dpsTrace i = true := dps48_step_checked
 
 private theorem dps_pivots :
-    ∀ i, checkPivot 3 dpsTrace i = true := by decide
+    ∀ i, checkPivot 3 dpsTrace i = true := dps48_pivots_checked
 
 private theorem dps_cover :
-    ∀ i, checkCover dpsTrace i = true := by decide
+    ∀ i, checkCover dpsTrace i = true := dps48_cover_checked
 
 private theorem dps_order :
-    ∀ i, checkOrder dpsTrace i = true := by decide
+    ∀ i, checkOrder dpsTrace i = true := dps48_order_checked
 
 theorem binary_jacobian_rank (p : BinaryPoint) :
     Module.finrank (ZMod 2) (Submodule.span (ZMod 2) (Set.range
