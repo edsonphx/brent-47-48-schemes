@@ -221,3 +221,5 @@ import Brent.Paper2.Spectral.JointProjectors
 import Brent.Paper2.Spectral.CoefficientDescent
 
 import Brent.Paper2.Spectral.GraphFamilyMembership
+
+import Brent.Paper2.Spectral.TransferFromGraph
