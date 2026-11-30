@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Data.Matrix.Notation
@@ -77,7 +78,7 @@ def projector (H J : M 8) (g : Fin 2) : M 16 :=
   -- The leading monic degree-four divided difference.
   let C4 : M 16 := ∑ i : Fin 4, L^i.val*R^(3-i.val)
   cache ((C4+∑ k : Fin 3,
-    (ap.charpoly.coeff (k.val+1)) •
+    (SmallDet.coeff ap (k.val+1)) •
       (∑ i : Fin 3, if i.val≤k.val then
         L^i.val*R^(k.val-i.val) else 0))*kron 1 (block J (other g)).transpose)
 
@@ -117,8 +118,8 @@ def pointRow (S : Sample) (i : Fin 48) (j : Fin 160) : F :=
   else if ch=1 then m*S.Q t e else 0
 
 def rulingRow (o g : Fin 2) (i : Fin 16) (j : Fin 160) : F :=
-  if j.val=i.val then (block (leftRef o).r g).det
-  else if j.val=96+i.val then -(block (rightRef o).r g).det else 0
+  if j.val=i.val then SmallDet.det4 (block (leftRef o).r g)
+  else if j.val=96+i.val then -SmallDet.det4 (block (rightRef o).r g) else 0
 
 def diagonalRow (o : Fin 2) (i : Fin 32) (j : Fin 160) : F :=
   if i.val/16=j.val/80 ∧ i.val%16=j.val%16 then

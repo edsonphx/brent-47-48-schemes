@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
 
 /-! The actual 448-column odd--odd coefficient operator. The seven
@@ -105,10 +106,10 @@ def rulingRow (quadratic : Bool) (i : Fin 32) (j : Fin 448) : F :=
   let b := rightRef.r
   if g≠j.val/224 ∨ col≠Fin.ofNat 4 j.val then 0
   else if ch=0 ∧ k=(if quadratic then 2 else 5) then
-    (if quadratic then 1 else 1+p*ell)*(block a g).det*
+    (if quadratic then 1 else 1+p*ell)*SmallDet.det4 (block a g)*
       block (a.transpose*Om) g row t
   else if ch=1 ∧ k=(if quadratic then 4 else 5) then
-    -((if quadratic then 1 else 1+p*mu)*(block b g).det*
+    -((if quadratic then 1 else 1+p*mu)*SmallDet.det4 (block b g)*
       block (b.transpose*Om) g row t)
   else 0
 

@@ -110,3 +110,6 @@ import Brent.Paper2.Archive.NormalizedBaseMap
 import Brent.Paper2.Nonlinear.OddRulingRank
 
 import Brent.Paper2.Nonlinear.CrossRank
+
+import Brent.Paper2.Nonlinear.SkewDet
+import Brent.Paper2.Nonlinear.RankSpecialization
