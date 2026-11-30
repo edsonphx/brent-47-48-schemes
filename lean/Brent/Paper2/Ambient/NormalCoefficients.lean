@@ -32,7 +32,7 @@ theorem combination_of_mem (n : ν → R) (x : R)
     rintro _ ⟨j,rfl⟩
     change ∃ c : ν → R, n j=∑ i, c i*n i
     refine ⟨Pi.single j 1,?_⟩
-    simp [Pi.single_apply]
+    simp [Pi.single_apply,Finset.sum_ite_eq']
   exact hle hx
 
 end Span
