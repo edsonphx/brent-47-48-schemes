@@ -39,7 +39,7 @@ theorem exists_frame (G : Matrix I I (Series σ k))
       (d i) hred hλ (omitted_eval_isUnit λ hsep i).unit_spec hdiag
   have hPe : ∀ i, G*P i=λ i • P i := by
     intro i
-    rw [← Algebra.smul_def]
+    rw [Algebra.smul_def]
     exact operator_eigen G λ i (d i) hann
   have hunit : IsUnit (Eigenframe.basis P Bmark) :=
     Eigenframe.basis_isUnit_of_reduction constantCoeff
