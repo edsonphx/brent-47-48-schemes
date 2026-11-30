@@ -180,3 +180,5 @@ import Brent.Paper2.Nonlinear.ReceivingMap
 
 import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.BoundaryPlane
+
+import Brent.Paper2.Nonlinear.ParityFactors
