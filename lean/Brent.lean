@@ -59,3 +59,9 @@ import Brent.Paper2.Ambient.TransportODE
 import Brent.Paper2.Ambient.RationalCausality
 import Brent.Paper2.Graph.RelativeFormalLift
 import Brent.Paper2.Geometry.LocalDimensionTransfer
+
+import Brent.Paper2.CoreData.RankAuditRaw
+import Brent.Paper2.CoreData.RankAuditCandidate
+import Brent.Paper2.Spectral.Marked.Rank0
+import Brent.Paper2.Spectral.Marked.Rank1
+import Brent.Paper2.Geometry.SchurWitness
