@@ -1,4 +1,4 @@
-import Mathlib.Data.MvPolynomial.Basic
+import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Tactic
 
 /-! A small exact polynomial-certificate kernel. Coefficients are arbitrary

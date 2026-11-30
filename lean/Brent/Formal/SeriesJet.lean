@@ -1,6 +1,6 @@
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Data.Finsupp.Antidiagonal
-import Mathlib.Algebra.DualNumber
+import Mathlib.Data.Matrix.DualNumber
 
 namespace Brent.Formal
 open MvPowerSeries Finsupp

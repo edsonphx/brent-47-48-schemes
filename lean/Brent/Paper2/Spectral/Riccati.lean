@@ -133,9 +133,16 @@ theorem affine_graph_commute (T W X Z α β d : A)
       _ = T*T-T*W+W*T-W*W := by noncomm_ring
       _ = T*T+T*W-W*T-W*W := by rw [hTW.eq]; noncomm_ring
       _ = _ := by noncomm_ring
-  have h2 : Commute (α*(T+W)) (β*(T-W)) :=
-    ((hα β).mul_right (hα (T-W))).mul_left
-      (((hβ (T+W)).symm).mul_right h1)
+  have h2 : Commute (α*(T+W)) (β*(T-W)) := by
+    show α*(T+W)*(β*(T-W)) = β*(T-W)*(α*(T+W))
+    calc
+      _ = α*((T+W)*β)*(T-W) := by noncomm_ring
+      _ = α*(β*(T+W))*(T-W) := by rw [(hβ (T+W)).eq]
+      _ = (α*β)*((T+W)*(T-W)) := by noncomm_ring
+      _ = (β*α)*((T-W)*(T+W)) := by rw [(hα β).eq,h1.eq]
+      _ = β*(α*(T-W))*(T+W) := by noncomm_ring
+      _ = β*((T-W)*α)*(T+W) := by rw [(hα (T-W)).eq]
+      _ = _ := by noncomm_ring
   exact (h2.sub_right (hd (α*(T+W))).symm).eq
 
 end Ring

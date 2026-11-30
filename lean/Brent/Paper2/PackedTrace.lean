@@ -45,8 +45,8 @@ structure Trace (n width rank : Nat) where
 
 def checkStep {n w r : Nat} (p : Nat) (original : Fin n → SparseRow.Row)
     (t : Trace n w r) (i : Fin n) : Bool :=
-  decide (t.reduced i).Valid &&
-  (t.operations i).all (fun a => decide (a.1 < i)) &&
+  (decide (t.reduced i).Valid &&
+  (t.operations i).all (fun a => decide (a.1 < i))) &&
   decide (replay p t.reduced (pack p (original i)) (t.operations i) = t.reduced i)
 
 def checkPivot {n w r : Nat} (p : Nat) (t : Trace n w r) (i : Fin r) : Bool :=
