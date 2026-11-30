@@ -240,3 +240,7 @@ import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.MarkedProjectorTrace
 import Brent.Paper2.Spectral.IntertwinerFormalCoordinates
+
+import Brent.Paper2.Spectral.BlockCoefficientMap
+import Brent.Paper2.Spectral.MovingGraphChart
+import Brent.Paper2.Spectral.ActualMovingGraph
