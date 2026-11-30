@@ -46,3 +46,7 @@ import Brent.Paper2.Spectral.Marked.FrameLift1
 
 import Brent.Paper2.Residual.Pullback
 import Brent.Paper2.Residual.MixedStack
+
+import Brent.Paper2.Residual.Close84
+import Brent.Paper2.Graph.RelativeDerivative
+import Brent.Paper2.Graph.MarkedBaseJacobian
