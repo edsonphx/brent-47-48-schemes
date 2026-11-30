@@ -73,3 +73,5 @@ import Brent.Paper2.Ambient.FixedCoreEquations
 import Brent.Paper2.Geometry.DPS48FinalComposition
 
 import Brent.Paper2.Orbit.DPS48Lower
+
+import Brent.Paper2.CoreData.AnchoredTangentRank
