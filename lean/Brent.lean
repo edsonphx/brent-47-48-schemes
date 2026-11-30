@@ -182,3 +182,5 @@ import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.BoundaryPlane
 
 import Brent.Paper2.Nonlinear.ParityFactors
+
+import Brent.Paper2.Nonlinear.OrderedFactorTheorem
