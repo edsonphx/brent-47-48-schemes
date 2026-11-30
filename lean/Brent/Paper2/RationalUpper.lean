@@ -1,4 +1,4 @@
-import Brent.Paper2.RankChecks
+import Brent.Paper2.Rank.DPS
 import Brent.EmbeddingDimension
 import Brent.Census.Minors
 

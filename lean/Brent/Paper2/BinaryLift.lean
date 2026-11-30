@@ -1,74 +1,74 @@
-import Brent.Paper2.RankChecks
+import Brent.Paper2.BinaryLift.AT47.Steps
+import Brent.Paper2.BinaryLift.AT47.Pivot
+import Brent.Paper2.BinaryLift.AT47.Cover
+import Brent.Paper2.BinaryLift.AT47.Order
+import Brent.Paper2.BinaryLift.KM47.Steps
+import Brent.Paper2.BinaryLift.KM47.Pivot
+import Brent.Paper2.BinaryLift.KM47.Cover
+import Brent.Paper2.BinaryLift.KM47.Order
+import Brent.Paper2.BinaryLift.C3.Steps
+import Brent.Paper2.BinaryLift.C3.Pivot
+import Brent.Paper2.BinaryLift.C3.Cover
+import Brent.Paper2.BinaryLift.C3.Order
+import Brent.Paper2.BinaryLift.C4.Steps
+import Brent.Paper2.BinaryLift.C4.Pivot
+import Brent.Paper2.BinaryLift.C4.Cover
+import Brent.Paper2.BinaryLift.C4.Order
+import Brent.Paper2.BinaryLift.C5.Steps
+import Brent.Paper2.BinaryLift.C5.Pivot
+import Brent.Paper2.BinaryLift.C5.Cover
+import Brent.Paper2.BinaryLift.C5.Order
+import Brent.Paper2.BinaryLift.Gamma47B.Steps
+import Brent.Paper2.BinaryLift.Gamma47B.Pivot
+import Brent.Paper2.BinaryLift.Gamma47B.Cover
+import Brent.Paper2.BinaryLift.Gamma47B.Order
+import Brent.Paper2.Rank.Binary
 import Brent.EmbeddingDimension
 
-/-! The characteristic-two obstruction is attached to the original binary
-tables. Its augmented column is F(p)/2, not an arbitrary nonzero vector.
-The certificate is for non-membership in the actual Jacobian image.
-The all-ramified local-ring consequence is a separate step. -/
 namespace Brent.Paper2
 open Brent.PackedRank
+
 open scoped BigOperators
-
-set_option maxRecDepth 1000000
-set_option maxHeartbeats 0
-
-def residualInt (p : BinaryPoint) (e : EquationIndex Vertex) : Int :=
-  (binaryInt p).entry e.1 e.2.1 e.2.2 -
-    matrixMultiplicationEntry Int e.1 e.2.1 e.2.2
-
-def halfResidual (p : BinaryPoint) (e : EquationIndex Vertex) : Int :=
-  residualInt p e / 2
-
-theorem residual_even (p : BinaryPoint) (e : EquationIndex Vertex) :
-    (2 : Int) ∣ residualInt p e := by
-  apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp
-  have h := binary_solves p e.1 e.2.1 e.2.2
-  change ((binaryInt p).map (Int.castRingHom (ZMod 2))).entry _ _ _ = _ at h
-  rw [Decomposition.entry_map] at h
-  unfold residualInt
-  push_cast
-  rw [h]
-  unfold matrixMultiplicationEntry
-  split_ifs <;> simp
-
-theorem residual_twice (p : BinaryPoint) (e : EquationIndex Vertex) :
-    residualInt p e = 2 * halfResidual p e := by
-  unfold halfResidual
-  obtain ⟨a,ha⟩ := residual_even p e
-  rw [ha]
-  omega
-
-def residualRow (p : BinaryPoint) : SparseRow.Row :=
-  SparseRow.ofIndexed (fun i : Fin 4096 => (i.val,halfResidual p (equationNumber.symm i)))
-
-theorem residualRow_coeff (p : BinaryPoint) (e : EquationIndex Vertex) :
-    SparseRow.coefficient (equationNumber e).val (residualRow p) =
-      halfResidual p e := by
-  rw [residualRow,SparseRow.coefficient_ofIndexed]
-  simp only [Fin.val_inj]
-  simp
-
-def augmentedOriginal (p : BinaryPoint) (i : Fin 2257) : SparseRow.Row :=
-  if h : i.val < 2256 then binaryOriginal p ⟨i.val,h⟩ else residualRow p
-
-def augmentedTrace (p : BinaryPoint) : Trace 2257 4096 2118 :=
-  build 2 (augmentedOriginal p)
 
 private theorem aug_steps (p : BinaryPoint) :
     ∀ i, checkStep 2 (augmentedOriginal p) (augmentedTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact aug_at47_steps
+  | exact aug_km47_steps
+  | exact aug_c3_steps
+  | exact aug_c4_steps
+  | exact aug_c5_steps
+  | exact aug_gamma47B_steps
 
 private theorem aug_pivot (p : BinaryPoint) :
     ∀ i, checkPivot 2 (augmentedTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact aug_at47_pivot
+  | exact aug_km47_pivot
+  | exact aug_c3_pivot
+  | exact aug_c4_pivot
+  | exact aug_c5_pivot
+  | exact aug_gamma47B_pivot
 
 private theorem aug_cover (p : BinaryPoint) :
     ∀ i, checkCover (augmentedTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact aug_at47_cover
+  | exact aug_km47_cover
+  | exact aug_c3_cover
+  | exact aug_c4_cover
+  | exact aug_c5_cover
+  | exact aug_gamma47B_cover
 
 private theorem aug_order (p : BinaryPoint) :
     ∀ i, checkOrder (augmentedTrace p) i = true := by
-  cases p <;> decide
+  cases p <;> first
+  | exact aug_at47_order
+  | exact aug_km47_order
+  | exact aug_c3_order
+  | exact aug_c4_order
+  | exact aug_c5_order
+  | exact aug_gamma47B_order
 
 def jacobianImage (p : BinaryPoint) :
     Submodule (ZMod 2) (EquationIndex Vertex → ZMod 2) :=
