@@ -1,0 +1,37 @@
+import Brent.Paper2.CoreData.RankAudit
+
+namespace Brent.Paper2.ActualCore.RankAudit
+open Brent.PackedRank
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+theorem raw_steps : ∀ i : Fin 384,
+    checkStep 3 (original raw) rawTrace i = true := by decide
+
+theorem raw_pivots : ∀ i : Fin 350,
+    checkPivot 3 rawTrace i = true := by decide
+
+theorem raw_cover : ∀ i : Fin 384,
+    checkCover rawTrace i = true := by decide
+
+theorem raw_order : ∀ i : Fin 349,
+    checkOrder rawTrace i = true := by decide
+
+theorem raw_rank_mod3 :
+    Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range
+      (fun c : Fin 384 => fun e : Fin 512 =>
+        (jacEntry raw c e : ZMod 3)))) = 350 := by
+  have h := rank_of_checks (p:=3) (by decide) (Equiv.refl (Fin 512))
+    (original raw) rawTrace raw_steps raw_pivots
+    raw_cover (order_of_checks _ raw_order)
+  have he : (fun c : Fin 384 => SparseRow.decode (K:=ZMod 3)
+      (fun e : Fin 512 => ((Equiv.refl (Fin 512)) e).val)
+        (original raw c)) =
+      fun c e => (jacEntry raw c e : ZMod 3) := by
+    funext c e
+    simp [SparseRow.decode,original_entry]
+  rw [he] at h
+  exact h
+
+end Brent.Paper2.ActualCore.RankAudit
