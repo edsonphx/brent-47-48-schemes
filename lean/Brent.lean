@@ -197,3 +197,5 @@ import Brent.Paper2.Nonlinear.EtaArchive
 
 import Brent.Paper2.Residual.GraphAnchor
 import Brent.Paper2.Geometry.CommonTotalFrame
+
+import Brent.Paper2.Residual.CertifiedInverse

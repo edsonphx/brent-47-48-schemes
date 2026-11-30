@@ -1,10 +1,10 @@
 import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.VertexData
-import Brent.Paper2.Residual.InverseReplay
+import Brent.Paper2.Residual.CertifiedInverse
 
 /-! Root-free graph gauge from the original graph_regenerate.py.
-The inverse evaluator is only an arithmetic device; proofs of
-generic identities require the corresponding inverse equations. -/
+The inverse evaluator uses a checked Gaussian fast path and an
+adjugate fallback; its generic left/right inverse laws are proved. -/
 namespace Brent.Paper2.Nonlinear.Receiving
 open PhysicalSource
 open scoped BigOperators
@@ -14,9 +14,33 @@ def cache {n m : Nat} (a : Matrix (Fin n) (Fin m) K) :
     Matrix (Fin n) (Fin m) K :=
   let v := Array.ofFn fun i : Fin n => Array.ofFn fun j : Fin m => a i j
   fun i j => (v.getD i.val #[]).getD j.val 0
+theorem cache_eq {n m : Nat} (a : Matrix (Fin n) (Fin m) K) :
+    cache a = a := by
+  ext i j
+  simp [cache,Array.getD,Fin.isLt]
+
 def inv {n : Nat} (a : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
-  let v := Residual.InverseReplay.inverseArray (cache a)
-  fun i j => (v.getD i.val #[]).getD j.val 0
+  Residual.InverseReplay.certified (cache a)
+
+theorem inv_left {n : Nat} (a : Matrix (Fin n) (Fin n) K) (h : a.det≠0) :
+    inv a*a=1 := by
+  rw [inv,cache_eq]
+  exact Residual.InverseReplay.certified_left a h
+
+theorem inv_right {n : Nat} (a : Matrix (Fin n) (Fin n) K) (h : a.det≠0) :
+    a*inv a=1 := by
+  rw [inv,cache_eq]
+  exact Residual.InverseReplay.certified_right a h
+
+theorem inv_of_left {n : Nat} (a b : Matrix (Fin n) (Fin n) K) (h : b*a=1) :
+    inv a=b := by
+  rw [inv,cache_eq]
+  exact Residual.InverseReplay.certified_of_left a b h
+
+theorem inv_of_right {n : Nat} (a b : Matrix (Fin n) (Fin n) K) (h : a*b=1) :
+    inv a=b := by
+  rw [inv,cache_eq]
+  exact Residual.InverseReplay.certified_of_right a b h
 def adj (a : M2 (K:=K)) : M2 (K:=K) := !![a 1 1,-a 0 1;-a 1 0,a 0 0]
 def det (a : M2 (K:=K)) : K := a 0 0*a 1 1-a 0 1*a 1 0
 def tr (a : M2 (K:=K)) : K := a 0 0+a 1 1
