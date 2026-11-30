@@ -52,3 +52,10 @@ import Brent.Paper2.Graph.RelativeDerivative
 import Brent.Paper2.Graph.MarkedBaseJacobian
 
 import Brent.Paper2.Residual.GroupBinding
+
+import Brent.Paper2.Ambient.NormalJacobian
+import Brent.Paper2.Ambient.SliceIdeal
+import Brent.Paper2.Ambient.TransportODE
+import Brent.Paper2.Ambient.RationalCausality
+import Brent.Paper2.Graph.RelativeFormalLift
+import Brent.Paper2.Geometry.LocalDimensionTransfer
