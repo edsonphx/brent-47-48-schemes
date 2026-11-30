@@ -23,3 +23,4 @@ import Brent.Paper2.MarkedGraph
 import Brent.Paper2.GraphQuartic
 import Brent.Paper2.Graph.DoubleCover
 import Brent.Paper2.CoreData.Chart
+import Brent.Paper2.Spectral.Marked.Bindings
