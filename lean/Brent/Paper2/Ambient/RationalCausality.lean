@@ -38,7 +38,7 @@ theorem inv_close {n : Nat} {x y : PowerSeries K}
   have hc : constantCoeff x=constantCoeff y := by
     simpa [← PowerSeries.coeff_zero_eq_constantCoeff_apply] using h 0 (by omega)
   by_cases hx : constantCoeff x=0
-  · rw [PowerSeries.inv_eq_zero.mpr hx,PowerSeries.inv_eq_zero.mpr (hc ▸ hx)]
+  · rw [PowerSeries.inv_eq_zero.mpr hx,PowerSeries.inv_eq_zero.mpr (hc.symm.trans hx)]
     intro m hm; rfl
   have hy : constantCoeff y≠0 := fun he => hx (hc.trans he)
   have hdiff : x⁻¹-y⁻¹=x⁻¹*(y-x)*y⁻¹ := by
