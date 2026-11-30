@@ -225,3 +225,5 @@ import Brent.Paper2.Spectral.GraphFamilyMembership
 import Brent.Paper2.Spectral.TransferFromGraph
 
 import Brent.Paper2.Spectral.ActualGraphAnchor
+
+import Brent.Paper2.Spectral.CanonicalTargetIdentities
