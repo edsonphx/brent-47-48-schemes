@@ -1,0 +1,54 @@
+import Brent.Paper2.Nonlinear.RulingParameters
+
+/-! Root-free receiving map (B) and the actual cubic. The correction
+is a parameter until the full-field slot binding is established. -/
+namespace Brent.Paper2.Nonlinear.Receiving
+open PhysicalSource
+open scoped BigOperators
+variable {K : Type*} [Field K] [DecidableEq K]
+structure Input (K : Type*) where
+  u : K
+  a : K
+  b : K
+structure Source (K : Type*) where
+  base : GraphBase K
+  eta : Fin 3 → K
+def S (s : Source K) (v : Input K) : M8 :=
+  let p := ruling s.base (gauge s.base)
+  cache (Q s.base+v.u • (p 0 • (1 : M8)-p 1 • X s.base))
+def L (s : Source K) (v : Input K) : M8 := cache (Q s.base*inv (S s v))
+def mn (s : Source K) (v : Input K) : K :=
+  let p := ruling s.base (gauge s.base)
+  v.a*(-cg s.base.physical-v.u*p 1)+v.b*(v.u*p 0-s.base.A)
+def oddMix (s : Source K) (v : Input K) : Fin 4 → K :=
+  let mp := mixing s.base (gauge s.base) s.eta
+  fun j => v.a*mp 0 j+mn s v*mp 1 j+v.b*mp 2 j
+def qo (s : Source K) (v : Input K) : K := 1+oddMix s v 0
+def receiving (s : Source K) (v : Input K) (h : Fin 4) : M8 :=
+  let b := s.base.physical
+  let r := R b h
+  let l := L s v
+  let w := oddMix s v
+  cache (r+if h=0 then l*(v.a • D b 0+mn s v • D b 1)
+    else if h=1 then l*(v.b • D b 0-v.a • D b 1)
+    else if h=2 then (qo s v)⁻¹ • (l*(w 1 • D b 2+w 2 • D b 3))
+    else (qo s v)⁻¹ • (l*(w 3 • D b 2-w 1 • D b 3)))
+def cubicMatrix (s : Source K) (v : Input K) : M8 :=
+  cache (S s v*R s.base.physical 1+Q s.base*(v.b • D s.base.physical 0-v.a • D s.base.physical 1))
+def cubic (s : Source K) (v : Input K) : K :=
+  let a := cubicMatrix s v
+  SmallDet.det4 (block a 0)-SmallDet.det4 (block a 1)
+def aggregate (s : Source K) (v : Input K) (g : Fin 2) (h : Fin 8) : M8 :=
+  let k := Fin.ofNat 4 h.val
+  if g=0 then if h.val<4 then 0 else receiving s v k
+  else if h.val<4 then D s.base.physical k
+  else shiftInPhysical s.base (gauge s.base) k-receiving s v k
+def total (s : Source K) (h : Fin 8) : M8 :=
+  let k := Fin.ofNat 4 h.val
+  if h.val<4 then D s.base.physical k else shiftInPhysical s.base (gauge s.base) k
+theorem total_identity (s : Source K) (v : Input K) (h : Fin 8) :
+    aggregate s v 0 h+aggregate s v 1 h=total s h := by
+  by_cases hh : h.val<4 <;> simp [aggregate,total,hh] <;> abel
+def sliceChange (t : Fin 8 → M8 (K:=K)) (h : Fin 8) : M8 :=
+  if h=6 then t 6+3 • t 7 else t h
+end Brent.Paper2.Nonlinear.Receiving

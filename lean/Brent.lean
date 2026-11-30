@@ -175,3 +175,5 @@ import Brent.Paper2.Archive.SixthLine.ResidualBinding
 
 import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.EvenBoundaryDet
+
+import Brent.Paper2.Nonlinear.ReceivingMap
