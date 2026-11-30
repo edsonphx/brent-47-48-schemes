@@ -31,3 +31,6 @@ import Brent.Paper2.Spectral.Marked.Recover1
 
 import Brent.Paper2.Spectral.RootPolynomial
 import Brent.Paper2.Spectral.Eigenframe
+
+import Brent.Paper2.Spectral.HenselStep
+import Brent.Paper2.Spectral.PairedImage
