@@ -27,6 +27,11 @@ def normalEntry (j : Fin 2304) (k : Fin 4096) : Rat :=
   factorVariation j 0 (i 0)*factorVariation j 1 (i 1)*factorVariation j 2 (i 2)-
     projectedFactor j 0 (i 0)*projectedFactor j 1 (i 1)*projectedFactor j 2 (i 2)
 
+def normalInt (j : Fin 2304) (k : Fin 4096) : Int :=
+  let i := tensorIndex k
+  red (factorVariation j 0 (i 0))*red (factorVariation j 1 (i 1))*red (factorVariation j 2 (i 2))-
+    red (projectedFactor j 0 (i 0))*red (projectedFactor j 1 (i 1))*red (projectedFactor j 2 (i 2))
+
 def normalRow (j : Fin 2304) : Brent.SparseRow.Row :=
   let v := Array.ofFn fun m : Fin 3 => Array.ofFn fun i : Fin 16 => red (factorVariation j m i)
   let p := Array.ofFn fun m : Fin 3 => Array.ofFn fun i : Fin 16 => red (projectedFactor j m i)
@@ -34,7 +39,7 @@ def normalRow (j : Fin 2304) : Brent.SparseRow.Row :=
   Brent.SparseRow.ofIndexed fun k : Fin 4096 =>
     let i := tensorIndex k
     (k.val,(get v 0 (i 0)*get v 1 (i 1)*get v 2 (i 2)-
-      get p 0 (i 0)*get p 1 (i 1)*get p 2 (i 2))%3)
+      get p 0 (i 0)*get p 1 (i 1)*get p 2 (i 2)))
 
 def normalTrace : Trace 2304 4096 1805 := build 3 normalRow
 

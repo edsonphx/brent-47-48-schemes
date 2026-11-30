@@ -6,8 +6,8 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem source_den_units : ∀ j : Fin 499, ∀ k : Fin 2304,
-    (sourceEntry j k).den%3≠0 := by decide
+theorem source_integral : ∀ j : Fin 499, ∀ k : Fin 2304,
+    (sourceEntry j k).den=1 := by decide
 
 theorem source_steps : ∀ i : Fin 499, checkStep 3 sourceRow sourceTrace i=true := by decide
 theorem source_pivots : ∀ i : Fin 499, checkPivot 3 sourceTrace i=true := by decide

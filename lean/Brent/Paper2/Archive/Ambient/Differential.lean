@@ -46,7 +46,7 @@ def coreDerivative (j : Fin 352) (s : Fin 48) (m : Fin 3) (i : Fin 16) : Rat :=
 def symIndex (j : Fin 141) : Nat :=
   if j.val<111 then j.val else if j.val<126 then j.val+1 else j.val+2
 
-def at (s : Fin 48) (m : Fin 3) (a b : Nat) : Rat :=
+def factorAt (s : Fin 48) (m : Fin 3) (a b : Nat) : Rat :=
   sparseMark s m (Fin.ofNat 16 (4*a+b))
 
 def symDerivative (j : Fin 141) (s : Fin 48) (m : Fin 3) (k : Fin 16) : Rat :=
@@ -63,14 +63,14 @@ def symDerivative (j : Fin 141) (s : Fin 48) (m : Fin 3) (k : Fin 16) : Rat :=
     let x := (n-96)/4%4
     let y := (n-96)%4
     if g=0 then
-      if m=0 ∧ a=y then at s 0 x b
-      else if m=2 ∧ a=x then -at s 2 y b else 0
+      if m=0 ∧ a=y then factorAt s 0 x b
+      else if m=2 ∧ a=x then -factorAt s 2 y b else 0
     else if g=1 then
-      if m=0 ∧ b=x then -at s 0 a y
-      else if m=1 ∧ a=y then at s 1 x b else 0
+      if m=0 ∧ b=x then -factorAt s 0 a y
+      else if m=1 ∧ a=y then factorAt s 1 x b else 0
     else
-      if m=1 ∧ b=x then -at s 1 a y
-      else if m=2 ∧ b=y then at s 2 a x else 0
+      if m=1 ∧ b=x then -factorAt s 1 a y
+      else if m=2 ∧ b=y then factorAt s 2 a x else 0
 
 def sourceEntry (j : Fin 499) (k : Fin 2304) : Rat :=
   let s := Fin.ofNat 48 (k.val/48)
@@ -80,9 +80,9 @@ def sourceEntry (j : Fin 499) (k : Fin 2304) : Rat :=
   else if j.val<147 then lineDerivative (Fin.ofNat 6 (j.val-141)) s m i
   else coreDerivative (Fin.ofNat 352 (j.val-147)) s m i
 
-/-- In F3 every nonzero denominator is its own inverse. Use
-integer rows, with a separate unit-denominator certificate. -/
-def red (x : Rat) : Int := (x.num*(x.den : Int))%3
+/-- All actual marked entries are integers. Their denominator-one
+certificate is checked separately before characteristic-zero transfer. -/
+def red (x : Rat) : Int := x.num
 
 def sourceRow (j : Fin 499) : Brent.SparseRow.Row :=
   Brent.SparseRow.ofIndexed fun k : Fin 2304 => (k.val,red (sourceEntry j k))
