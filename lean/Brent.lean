@@ -163,3 +163,6 @@ import Brent.Paper2.Archive.Ambient.AmbientFormalQuotient
 import Brent.Paper2.Archive.QRingTransportFactors
 
 import Brent.Paper2.Archive.QRingResidualTransport
+
+import Brent.Paper2.Archive.ActualOffshellTransport
+import Brent.Paper2.Archive.AnchorNormalization
