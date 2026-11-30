@@ -7,7 +7,22 @@ on:
 permissions:
   contents: read
 jobs:
-  verify-and-build:
+  manuscript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended cm-super
+      - name: Build manuscript
+        run: latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manuscript
+          path: paper.pdf
+          if-no-files-found: error
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -18,20 +33,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: |
-          python -m pip install numpy sympy
-          sudo apt-get update
-          # T1 Computer Modern needs scalable Type 1 fonts for microtype.
-          sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended cm-super
-      - name: Verify graph identities
-        run: python certificates/dps48/verify_graph.py
-      - name: Replay existing certificates
-        run: bash reproduce.sh
-      - name: Build manuscript
-        run: latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex
-      - uses: actions/upload-artifact@v4
-        with:
-          name: manuscript
-          path: paper.pdf
-          if-no-files-found: error
+      - run: python -m pip install numpy sympy
+      - run: bash verify.sh
