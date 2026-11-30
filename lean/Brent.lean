@@ -146,3 +146,5 @@ import Brent.Paper2.Archive.Ambient.IntegerRank
 import Brent.Paper2.Archive.Ambient.ReverseLift
 
 import Brent.Paper2.Archive.Ambient.NormalComplement
+
+import Brent.Paper2.Archive.Ambient.NormalJets
