@@ -13,3 +13,7 @@ import Brent.Paper2.PrimeImages
 import Brent.Paper2.Integral
 import Brent.Paper2.Core
 import Brent.Paper2.Main
+import Brent.Paper2.Spectral.InvariantGraph
+import Brent.Paper2.GraphAlgebra
+import Brent.Paper2.Spectral.Projectors
+import Brent.Paper2.RelativeClosure
