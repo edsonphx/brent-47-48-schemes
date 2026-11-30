@@ -194,3 +194,6 @@ import Brent.Paper2.Nonlinear.CubicSourceBinding
 import Brent.Paper2.Spectral.RelativeIdeal
 
 import Brent.Paper2.Nonlinear.EtaArchive
+
+import Brent.Paper2.Residual.GraphAnchor
+import Brent.Paper2.Geometry.CommonTotalFrame

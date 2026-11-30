@@ -14,13 +14,12 @@ theorem reverse_linear (k : Aˣ) (T W Um Up b : A)
   have h : (k : A)*(Up*W-T*b*W+T*Um-(k : A)*b)=0 := by
     calc
       _ = T*(Um*T-W*b*T+W*Up-(k : A)*b)*W := by
-        have hc := (hk T).eq
-        have hw := (hk W).eq
-        have hu := (hk Um).eq
-        have hb := (hk b).eq
         calc
-          _ = (T*W)*Up*W-T*(k : A)*b*W+T*Um*(T*W)-(T*W)*b*(T*W) := by
-            rw [hTW,hc]
+          _ = (T*W)*Up*W-(T*W)*b*(T*W)+(T*Um)*(T*W)-T*(k : A)*b*W := by
+            rw [hTW,← (hk (T*Um)).eq,← (hk T).eq]
+            have hb : (k : A)*b*(k : A)=(k : A)*(k : A)*b := by
+              rw [mul_assoc,← (hk b).eq,← mul_assoc]
+            rw [hb]
             noncomm_ring
           _ = _ := by noncomm_ring
       _ = 0 := by rw [hL,sub_self,mul_zero,zero_mul]
