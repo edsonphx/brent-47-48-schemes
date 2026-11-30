@@ -5,7 +5,8 @@ import Mathlib.Tactic
 /-! Explicit linearization of the two spectral equations.
 Independent of the historical row/column numbering. -/
 namespace Brent.Paper2.Spectral.TransferJacobian
-open NormalizedTotal
+open Brent.Paper2.Residual
+open Brent.Paper2.Residual.NormalizedTotal
 
 variable {R : Type*} [CommRing R]
 abbrev I := Fin 8

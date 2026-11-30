@@ -92,3 +92,5 @@ import Brent.Paper2.Spectral.TransferJacobian
 import Brent.Paper2.Spectral.RelativeMovingRank101
 
 import Brent.Paper2.Residual.ActualAnchorRank84
+
+import Brent.Paper2.Residual.ActualAnchorVertical
