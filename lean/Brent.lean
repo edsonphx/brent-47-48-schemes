@@ -108,3 +108,5 @@ import Brent.Paper2.Archive.SectionBinding.Certified
 import Brent.Paper2.Archive.NormalizedBaseMap
 
 import Brent.Paper2.Nonlinear.OddRulingRank
+
+import Brent.Paper2.Nonlinear.CrossRank

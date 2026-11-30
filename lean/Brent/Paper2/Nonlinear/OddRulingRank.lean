@@ -9,7 +9,7 @@ injectivity of this specialized coefficient operator only. -/
 namespace Brent.Paper2.Nonlinear.OddRuling
 local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
 
-def leftInverse : M 448 := inv minor
+def leftInverse : M 448 := inv (cache minor)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

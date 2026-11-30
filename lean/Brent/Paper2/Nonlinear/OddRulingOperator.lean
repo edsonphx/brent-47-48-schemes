@@ -123,6 +123,6 @@ def operatorEntry (i : Fin 1504) (j : Fin 448) : F :=
   else rulingRow true (Fin.ofNat 32 (i.val-1472)) j
 
 def operator : Matrix (Fin 1504) (Fin 448) F := operatorEntry
-def minor : M 448 := cache (operator.submatrix selected id)
+def minor : M 448 := operator.submatrix selected id
 
 end Brent.Paper2.Nonlinear.OddRuling
