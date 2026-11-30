@@ -235,3 +235,8 @@ import Brent.Paper2.Spectral.CanonicalQuadricPlane
 import Brent.Paper2.Spectral.GraphComplement
 import Brent.Paper2.Spectral.MarkedJointOperators
 import Brent.Paper2.Spectral.InvariantProjectors
+
+import Brent.Paper2.Spectral.MarkedGraphSplit
+import Brent.Paper2.Spectral.IntertwinerDimension
+import Brent.Paper2.Spectral.MarkedProjectorTrace
+import Brent.Paper2.Spectral.IntertwinerFormalCoordinates
