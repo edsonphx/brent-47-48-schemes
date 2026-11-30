@@ -29,7 +29,7 @@ residue of a regular matrix over a local ring with residue field
 This applies also to the denominator-cleared witnesses below.
 It is not an inference of a polynomial identity from a modular zero.
 
-\begin{residuallemma}\label{lem:residual-closure}
+\begin{residuallemma}
 Let \(R\) be a local ring, \(h\in R\) a nonzerodivisor,
 and \(g\in R^n\) a column with entries in \((h)\). Write \(g=he\).
 Suppose that for finitely many groups there are columns
@@ -285,9 +285,25 @@ Write \(D_u=S_uR_1+Q(-X)(bM_0-aM_1)\). The determinant cubic is
 \]
 where the subscripts mean the two \(4\times4\) grade blocks
 and the determinants are taken after restricting to each block.
-The coefficients \(p_0,p_1\) come from the remainder of the
-common donor characteristic quartic modulo \(Q\), divided in
-the quadratic algebra by the certified ruling linear form.
+For completeness, put \(\omega=4ATy/q_0-z\). The donor
+coefficient in \(Q\) is
+\[
+ c_g=\frac{(A-T)^2(\omega+z)^2(z+2)
+     -A(T+1)^2\omega^2(z+2)-4ATz}
+     {\omega(A-T)(T+1)(\omega+z)(z+2)} .
+\]
+Let \(f_D(x)=\det(xI+X_+)\) be the common donor characteristic
+quartic. The coefficients \(p_0,p_1\) are defined by
+\((p_0+p_1x)(b_0+b_1x)\equiv f_D(x)\pmod{Q(x)}\).
+Here \(b_0=G_{11}\), \(b_1=-G_{10}\) (zero-based indices),
+where \(G\) is the two-by-two graph tangent coefficient
+matrix denoted \texttt{tg} in \texttt{graph\_regenerate.py}.
+Equivalently, solve the two-by-two system with coefficient
+matrix
+\(\left(\begin{smallmatrix}b_0&Ab_1\\b_1&b_0-c_gb_1\end{smallmatrix}\right)\)
+and right-hand side the two remainder coefficients of \(f_D\).
+The determinant of this coefficient matrix is nonzero on
+the chosen open.
 The routines \texttt{graph\_regenerate.py} (graph, source, donor,
 mapstage) and \texttt{eta\_regenerate.py} specify the coefficient
 operations, including the boundary mixing matrix and this
@@ -711,12 +727,16 @@ are literal identifiers in \texttt{verify\_full\_chain.sh};
 the file paths within those stages are relative to the
 corresponding input archive. The numerical tests are distinguished
 from the symbolic or geometric arguments above.
-\begin{center}
-\small
-\begin{tabularx}{\textwidth}{@{}p{.26\textwidth}X@{}}
+\begingroup\small
+\begin{longtable}{@{}p{.25\textwidth}p{.69\textwidth}@{}}
 \toprule
 Premise & Evidence and role\\
 \midrule
+\endfirsthead
+\toprule
+Premise & Evidence and role (continued)\\
+\midrule
+\endhead
 Ambient equivalence (A) &
 \texttt{ambient}, \texttt{graph}, \texttt{marked}: exact source
 tensor identity, unit normal elimination and sixth-line transport.\\
@@ -756,8 +776,8 @@ Marked image and ordered transfer &
 boundary and original-source bindings, simple-spectrum and
 ordered rank-one recovery; the strict inclusion argument follows.\\
 \bottomrule
-\end{tabularx}
-\end{center}
+\end{longtable}
+\endgroup
 In particular, the relative-source differentiation and all
 residual minors refer to one and the same physical \(u=1\)
 anchor. A finite jet or a nonzero modular rank alone does not
@@ -801,8 +821,8 @@ proves regularity and smoothness over the perfect field \(\Q\).
 This proves the theorem. \(\square\)
 
 The complete recorded arithmetic replay of the certificate chain returned exit
-code zero for all twenty stages. The added marked reconstruction and minor check are separate,
-narrower replays documented in \texttt{independent-residual-audit.md}. The proof is computer-assisted, not a
+code zero for all twenty stages. The added marked reconstruction and minor check
+are separate, narrower replays documented in \texttt{independent-residual-audit.md}. The proof is computer-assisted, not a
 proof-assistant formalization or a claim of external peer review. The
 input archives, their individual proofs and the execution logs are part
 of the separate full-chain certificate package.
