@@ -34,4 +34,11 @@ theorem candidate_rank_mod3 :
   rw [he] at h
   exact h
 
+/-- The repaired actual mark has the certified fixed-target modular rank. -/
+theorem corrected_rank_mod3 :
+    Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range
+      (fun c : Fin 384 => fun e : Fin 512 =>
+        (jacEntry (fun s m i => (ActualCore.markFactor (s,m,i)).num) c e : ZMod 3)))) = 348 :=
+  candidate_rank_mod3
+
 end Brent.Paper2.ActualCore.RankAudit

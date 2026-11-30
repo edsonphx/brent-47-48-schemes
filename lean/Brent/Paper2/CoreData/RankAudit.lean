@@ -2,11 +2,12 @@ import Brent.Paper2.Spectral.Marked.Bind01
 import Brent.Paper2.PackedTrace
 
 /-! Fixed-target differential of the unanchored 16-term, 8×8×8
-ordered core. This audit distinguishes the current raw table from
-the two-entry candidate mark. It does not modify the generic section.
+ordered core. The legacy table is reconstructed from the repaired
+table by reversing the two-entry transposition. The candidate name
+now denotes the corrected actual Lean mark.
 
 The mark factors in both cases are integers. A modular rank 350
-for the raw table is incompatible with a rational rank 348 for
+for the legacy table is incompatible with a rational rank 348 for
 that same fixed-target differential. -/
 namespace Brent.Paper2.ActualCore.RankAudit
 open Brent.PackedRank
@@ -17,20 +18,20 @@ def slot (c : Fin 384) : Core.FactorSlot :=
   (Fin.ofNat 16 (c.val/24),mode ((c.val/8)%3),Fin.ofNat 8 c.val)
 
 def raw (s : Fin 16) (m : Mode) (i : Fin 8) : Int :=
-  (ActualCore.markFactor (s,m,i)).num
+  (MarkedSpectral.legacyMarkFactor (s,m,i)).num
 
 def candidate (s : Fin 16) (m : Mode) (i : Fin 8) : Int :=
-  (MarkedSpectral.candidateMarkFactor (s,m,i)).num
+  (ActualCore.markFactor (s,m,i)).num
 
 theorem raw_integer : ∀ s : Fin 16, ∀ i : Fin 8,
-    (raw s .u i : Rat)=ActualCore.markFactor (s,.u,i) ∧
-    (raw s .v i : Rat)=ActualCore.markFactor (s,.v,i) ∧
-    (raw s .w i : Rat)=ActualCore.markFactor (s,.w,i) := by decide
+    (raw s .u i : Rat)=MarkedSpectral.legacyMarkFactor (s,.u,i) ∧
+    (raw s .v i : Rat)=MarkedSpectral.legacyMarkFactor (s,.v,i) ∧
+    (raw s .w i : Rat)=MarkedSpectral.legacyMarkFactor (s,.w,i) := by decide
 
 theorem candidate_integer : ∀ s : Fin 16, ∀ i : Fin 8,
-    (candidate s .u i : Rat)=MarkedSpectral.candidateMarkFactor (s,.u,i) ∧
-    (candidate s .v i : Rat)=MarkedSpectral.candidateMarkFactor (s,.v,i) ∧
-    (candidate s .w i : Rat)=MarkedSpectral.candidateMarkFactor (s,.w,i) := by decide
+    (candidate s .u i : Rat)=ActualCore.markFactor (s,.u,i) ∧
+    (candidate s .v i : Rat)=ActualCore.markFactor (s,.v,i) ∧
+    (candidate s .w i : Rat)=ActualCore.markFactor (s,.w,i) := by decide
 
 def equation (e : Fin 512) : Fin 8 × Fin 8 × Fin 8 :=
   (Fin.ofNat 8 (e.val/64),Fin.ofNat 8 (e.val/8),Fin.ofNat 8 e.val)

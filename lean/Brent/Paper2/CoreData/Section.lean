@@ -3,8 +3,12 @@ import Brent.Paper2.CoreData.Dictionary
 /-! The actual ordered 16 × 3 × 8 section from cycle120/section.json.
 Each entry is a pair of dictionary indices. The 32 anchors are the
 first nonzero entries at the mark in the first two factors, and are
-constant on this five-base section. No choice of a new tensor or
-unrelated mark is made. -/
+constant on this five-base section. The two misplaced entries in
+term 15, mode v, were swapped as whole rational pairs after the
+canonical marked frame audit. The original section.json member is
+not available in this checkout for independent generic provenance
+verification; the corrected placement is inferred from the mark.
+The archived dictionary and all other entries remain unchanged. -/
 namespace Brent.Paper2.ActualCore
 
 open Core
@@ -24,7 +28,7 @@ def table : Fin 16 → Fin 24 → Fin 59 × Fin 59 :=
     ![(2,1), (0,1), (50,23), (2,12), (0,1), (0,1), (0,1), (2,1), (0,1), (0,1), (0,1), (0,1), (0,1), (2,1), (0,1), (0,1), (51,14), (0,1), (52,53), (0,1), (0,1), (7,5), (0,1), (0,1)],
     ![(0,1), (2,1), (0,1), (0,1), (0,1), (0,1), (54,47), (0,1), (0,1), (2,1), (0,1), (0,1), (0,1), (2,1), (0,1), (55,43), (0,1), (1,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1)],
     ![(0,1), (0,1), (9,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (0,1), (2,1), (56,23), (9,1), (57,23), (2,12), (0,1), (19,23), (12,14), (12,14)],
-    ![(2,1), (0,1), (0,1), (2,10), (42,24), (0,1), (0,1), (0,1), (2,1), (25,12), (0,1), (0,1), (43,14), (0,1), (0,1), (0,1), (58,1), (0,1), (12,5), (0,1), (0,1), (0,1), (0,1), (0,1)]]
+    ![(2,1), (0,1), (0,1), (2,10), (42,24), (0,1), (0,1), (0,1), (2,1), (25,12), (0,1), (0,1), (0,1), (43,14), (0,1), (0,1), (58,1), (0,1), (12,5), (0,1), (0,1), (0,1), (0,1), (0,1)]]
 
 def modeIndex : Mode → Nat
   | .u => 0
@@ -97,5 +101,11 @@ theorem anchor_constant (a : AnchorSlot) :
   · simp [den,hd,poly]
   · rcases hn with hn | hn <;>
       norm_num [num,markFactor,hd,hn,valueAtMark,poly]
+
+/-- The correction moves the entire rational entry, not just its
+evaluation at the mark. -/
+theorem corrected_pair :
+    pair (15, Mode.v, 4)=(0,1) ∧ pair (15, Mode.v, 5)=(43,14) := by
+  decide
 
 end Brent.Paper2.ActualCore

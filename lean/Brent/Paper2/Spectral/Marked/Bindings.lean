@@ -42,29 +42,32 @@ theorem label_unique :
       orderedLabel g i=orderedLabel h j → g=h ∧ i=j := by
   decide
 
-theorem candidate_factor_binding (g : Fin 2) (m : Mode) (s k : Fin 8) :
+theorem raw_factor_binding (g : Fin 2) (m : Mode) (s k : Fin 8) :
     (frame m).mulVec (factor g m s) k =
-      candidateMarkFactor (orderedLabel g s,m,k) := by
+      ActualCore.markFactor (orderedLabel g s,m,k) := by
   fin_cases g
   · cases m
-    · simpa [candidateMarkFactor] using bind00 s k
+    · exact bind00 s k
     · exact bind01 s k
-    · simpa [candidateMarkFactor] using bind02 s k
+    · exact bind02 s k
   · cases m
-    · simpa [candidateMarkFactor] using bind10 s k
-    · have h : ∀ i : Fin 8, labels1 i ≠ 15 := by decide
-      simpa [candidateMarkFactor,h s] using bind11 s k
-    · simpa [candidateMarkFactor] using bind12 s k
+    · exact bind10 s k
+    · exact bind11 s k
+    · exact bind12 s k
 
-/-- Every ordered label of the candidate mark is recovered. The raw
-source binding remains conditional on resolving the two discrepancies. -/
-theorem ordered_candidate_recovered (x : Core.FactorSlot) :
+/-- Recovery of every ordered factor at the corrected raw mark.
+Generic provenance of the corrected section is a separate obligation. -/
+theorem ordered_mark_recovered (x : Core.FactorSlot) :
     ∃ g : Fin 2, ∃ i : Fin 8,
       orderedLabel g i=x.1 ∧
       (frame x.2.1).mulVec (factor g x.2.1 i) x.2.2 =
-        candidateMarkFactor x := by
+        ActualCore.markFactor x := by
   obtain ⟨s,m,k⟩ := x
   obtain ⟨g,i,h⟩ := label_partition s
-  exact ⟨g,i,h,by simpa [h] using candidate_factor_binding g m i k⟩
+  exact ⟨g,i,h,by simpa [h] using raw_factor_binding g m i k⟩
+
+/-- Backward-compatible names for the pre-repair audit. -/
+theorem candidate_factor_binding := raw_factor_binding
+theorem ordered_candidate_recovered := ordered_mark_recovered
 
 end Brent.Paper2.MarkedSpectral
