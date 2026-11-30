@@ -77,3 +77,7 @@ import Brent.Paper2.Orbit.DPS48Lower
 import Brent.Paper2.CoreData.AnchoredTangentRank
 
 import Brent.Paper2.Spectral.Marked.PhysicalMinor
+
+import Brent.Paper2.CoreData.RelativeAnchorTarget
+import Brent.Paper2.Residual.AugmentedRank
+import Brent.Paper2.Spectral.Marked.PhysicalMinorRational
