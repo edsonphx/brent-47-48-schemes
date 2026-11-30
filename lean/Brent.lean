@@ -130,3 +130,5 @@ import Brent.Paper2.Nonlinear.AffineReferenceInverse
 import Brent.Paper2.Nonlinear.RankWitnessCubic
 
 import Brent.Paper2.Archive.Ambient.Outer
+
+import Brent.Paper2.Archive.Ambient.Embedding
