@@ -5,10 +5,10 @@ Each entry is a pair of dictionary indices. The 32 anchors are the
 first nonzero entries at the mark in the first two factors, and are
 constant on this five-base section. The two misplaced entries in
 term 15, mode v, were swapped as whole rational pairs after the
-canonical marked frame audit. The original section.json member is
-not available in this checkout for independent generic provenance
-verification; the corrected placement is inferred from the mark.
-The archived dictionary and all other entries remain unchanged. -/
+canonical marked frame audit. The original section.json member was recovered and its SHA-256
+(a22763a78bae7881d0207c7e74cf10b0e85656c16b3d3e3944255ec2cfcfbd4c)
+verified. Specializing its sixth raw variable to one gives matching
+canonical dictionary and table fingerprints, including corrected term 15. -/
 namespace Brent.Paper2.ActualCore
 
 open Core
