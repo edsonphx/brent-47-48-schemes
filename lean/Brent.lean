@@ -65,3 +65,5 @@ import Brent.Paper2.CoreData.RankAuditCandidate
 import Brent.Paper2.Spectral.Marked.Rank0
 import Brent.Paper2.Spectral.Marked.Rank1
 import Brent.Paper2.Geometry.SchurWitness
+
+import Brent.Paper2.Ambient.MarkedTensorMap
