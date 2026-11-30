@@ -1,0 +1,18 @@
+import Brent.Paper2.Spectral.Marked.PhysicalPivots
+import Brent.Paper2.Residual.InverseReplay
+
+namespace Brent.Paper2.Spectral.MarkedPhysical
+
+/-- Modular nonvanishing of the reconstructed marked 172-minor.
+The inverse product is checked against the chart Jacobian itself. -/
+def invF := Residual.InverseReplay.inverse minorF
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem inverse_entries : ∀ i j : Fin 172,
+    (invF*minorF) i j=(1 : Matrix (Fin 172) (Fin 172) (ZMod 3943)) i j := by decide
+
+theorem minor_nonzero_mod3943 : minorF.det≠0 :=
+  Residual.InverseReplay.det_nonzero minorF (Matrix.ext inverse_entries)
+
+end Brent.Paper2.Spectral.MarkedPhysical
