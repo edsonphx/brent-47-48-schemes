@@ -150,3 +150,5 @@ import Brent.Paper2.Archive.Ambient.NormalComplement
 import Brent.Paper2.Archive.Ambient.NormalJets
 
 import Brent.Paper2.Archive.Ambient.FormalElimination
+
+import Brent.Paper2.Archive.Ambient.SourceJets
