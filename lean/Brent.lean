@@ -207,3 +207,5 @@ import Brent.Paper2.Nonlinear.ReceiverRank
 import Brent.Paper2.Geometry.ActualReceiverMinor
 
 import Brent.Paper2.Residual.RationalNormal
+
+import Brent.Paper2.Residual.RationalAnchorPhysical
