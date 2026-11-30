@@ -304,10 +304,11 @@ matrix
 and right-hand side the two remainder coefficients of \(f_D\).
 The determinant of this coefficient matrix is nonzero on
 the chosen open.
-The routines \texttt{graph\_regenerate.py} (graph, source, donor,
-mapstage) and \texttt{eta\_regenerate.py} specify the coefficient
-operations, including the boundary mixing matrix and this
-division. The receiver and complementary donor in the physical
+The explicit boundary mixing and correction formulas in
+Appendix~\ref{app:nonlinear-proof} specify the coefficient
+operations. The coefficient data and the division tests are
+described in Appendix~\ref{app:arithmetic}; the programs are
+implementations of these operations. The receiver and complementary donor in the physical
 chart are respectively \((0,H')\) and \((M,E'-H')\), where
 \(E'=\operatorname{diag}(V_eJ,V_oJ)^{-1}E\). Their total is
 \((M,E')\), independent of \((u,a,b)\).
@@ -405,12 +406,15 @@ theorem identifies the completed source and divisor local rings. Since
 the full nonlinear compatible source solves all total equations, the
 84 omitted residuals satisfy \(g=he\); the exact normal, with zero
 derivative of all 512 total entries, gives \(e(q)=0\).
+Appendix~\ref{app:arithmetic} describes the local chart,
+the common-total compensation, and the dimension-nine
+divisor identification in detail.
 
 \subsection{All-orders spectral ideal membership}
 The nine target pencils are the graph-shift (EE), two moving
 donor references, the upper (H), the reflected donor, and two
-choices in each of the other two tensor modes. Their order is
-that of the nine names in \texttt{rank\_stack.npz}. Each consists
+choices in each of the other two tensor modes. Their order and construction are specified in
+Appendix~\ref{app:arithmetic}. Each consists
 of four slice combinations, the first an invertible reference.
 Normalize the other three by right multiplication by its inverse
 and call the resulting matrices \(a,b,c\) in this subsection.
@@ -501,8 +505,32 @@ target commutations and \(f_1=0\) gives
 The five-row coefficient solve recovers the two free quadric
 parameters regularly from the transfer variables; the graph
 itself is recovered by \(T_g=X+\epsilon(Z+dI)\) on the
-chosen etale branch. Thus the graph family has a regular left
-inverse. The 46 selected spectral equations have a unit
+chosen etale branch. Here is the recovery of the sixteen
+remaining coordinates, also for moving target parameters.
+Work over the completed parameter ring after the finite
+etale residue-field extension. Denote the four joint
+projectors by \(P_i\) and their marked values by \(P_i^0\).
+The operator
+\[
+ D=\sum_{i=1}^4 P_i P_i^0
+\]
+is a unit, since its constant term is the identity, and
+\(P_iD=DP_i^0\). For each marked four-dimensional eigenspace,
+choose a complement \(V_i\) to its marked two-dimensional
+intersection \(W_i\) with the graph. Every nearby invariant
+eight-plane pulls back under \(D^{-1}\) to a direct sum of
+four planes which project isomorphically onto the \(W_i\).
+Each such plane is uniquely the graph of a map
+\(W_i\to V_i\), with four scalar coordinates. Conversely
+four arbitrary nearby maps give a direct sum plane, and its
+image under \(D\) projects isomorphically onto the first
+eight coordinates (the marked graph has this property).
+Inverting that projection recovers \(T_g\).
+All inversions just used have unit determinants at the mark.
+These operations recover the sixteen coordinates regularly,
+in addition to the two quadric parameters. In particular
+the left inverse exists as a local map, not only as a set
+map on field-valued points. The 46 selected spectral equations have a unit
 Jacobian minor in the 64 transfer coordinates at the mark.
 The relative pivot germ is smooth of relative dimension
 \(64-46=18\), and the map into it from the smooth
