@@ -134,3 +134,5 @@ import Brent.Paper2.Archive.Ambient.Outer
 import Brent.Paper2.Archive.Ambient.Embedding
 
 import Brent.Paper2.Archive.Ambient.ResidualSound
+
+import Brent.Paper2.Archive.Ambient.ForwardLift
