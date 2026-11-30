@@ -219,3 +219,5 @@ import Brent.Paper2.Spectral.QuadricPlane
 
 import Brent.Paper2.Spectral.JointProjectors
 import Brent.Paper2.Spectral.CoefficientDescent
+
+import Brent.Paper2.Spectral.GraphFamilyMembership
