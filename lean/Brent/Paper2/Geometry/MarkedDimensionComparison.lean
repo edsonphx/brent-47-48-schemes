@@ -56,9 +56,12 @@ theorem dim_le (f : A →+* S)
   have hbound : (IsLocalRing.maximalIdeal S).height ≤ (s.image f).card := by
     apply Ideal.height_le_card_of_mem_minimalPrimes_span_finset
     rwa [← hspan]
+  have hcards : ((s.image f).card : ℕ∞) ≤ (s.card : ℕ∞) := by
+    exact_mod_cast Finset.card_image_le (s:=s) (f:=f)
+  have hh := hbound.trans hcards
+  rw [hcard] at hh
   rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim,
     ← IsLocalRing.maximalIdeal_height_eq_ringKrullDim]
-  exact WithBot.coe_le_coe.mpr (hbound.trans (by exact_mod_cast
-    (Finset.card_image_le (s:=s) (f:=f))).trans_eq hcard)
+  exact WithBot.coe_le_coe.mpr hh
 
 end Brent.Paper2.Geometry.MarkedDimensionComparison
