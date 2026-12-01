@@ -28,16 +28,14 @@ def beta (h d z : K) := (z+2)*(4*d*(z+1)^2-h*h*z*z)/delta h d z
 
 theorem scalar_constant (h d z : K) (hu : delta h d z≠0) :
     (1+av h d z)*alpha h d z-d*bv h d z*beta h d z=fb h d z := by
-  unfold av bv alpha beta fb eb ll e
-  field_simp [hu]
-  ring
+  simp only [alpha,beta,fb,eb,ll,e,av,bv]
+  field_simp [hu] <;> ring
 
 theorem scalar_linear (h d z : K) (hu : delta h d z≠0) :
     (1+av h d z)*beta h d z+bv h d z*alpha h d z+
       h*bv h d z*beta h d z= -fa h d z := by
-  unfold av bv alpha beta fa ea ll e
-  field_simp [hu]
-  ring
+  simp only [alpha,beta,fa,ea,ll,e,av,bv]
+  field_simp [hu] <;> ring
 
 theorem square2 (B : M2 (K:=K)) :
     B*B=tr B • B-det B • (1 : M2) := by
