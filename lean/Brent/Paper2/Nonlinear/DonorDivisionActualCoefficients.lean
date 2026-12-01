@@ -99,9 +99,9 @@ theorem weighted_scaled (p : Base K) (hr : p.r≠0)
   simp only [mix_smul,Matrix.mul_smul,← smul_add,smul_smul]
   rw [cleared_weighted,zScale_binding p hr]
   congr 1
-  have hc := xN_cgDen p
+  have hc : cgDen p= -xN p := by rw [xN_cgDen,neg_neg]
   unfold aScale eScale
-  rw [← neg_eq_iff_eq_neg.mp hc]
+  rw [hc]
   field_simp [hx,he]
   ring
 
