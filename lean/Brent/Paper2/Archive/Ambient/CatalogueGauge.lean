@@ -41,9 +41,9 @@ theorem rotate_target (a b c : Fin 4 × Fin 4) :
   congr 1
   constructor
   · intro h
-    exact ⟨h.2.2.symm,h.1.symm,h.2.1⟩
+    exact ⟨h.2.2,h.1.symm,h.2.1.symm⟩
   · intro h
-    exact ⟨h.2.1.symm,h.2.2,h.1.symm⟩
+    exact ⟨h.2.1.symm,h.2.2.symm,h.1⟩
 
 theorem rotate_solves_iff (d : Dec R) : (rotate d).Solves ↔ d.Solves := by
   constructor
