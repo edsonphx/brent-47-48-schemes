@@ -205,12 +205,13 @@ theorem intoField_injective : Function.Injective intoField := by
   intro x y h
   obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective x
   obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective y
+  have hmem : a-b ∈ Cideal := by
+    change Cmap (a-b)=0
+    rw [map_sub]
+    exact sub_eq_zero.mpr h
   apply sub_eq_zero.mp
   rw [← map_sub]
-  apply Ideal.Quotient.eq_zero_iff_mem.mpr
-  change Cmap (a-b)=0
-  rw [map_sub]
-  exact sub_eq_zero.mpr h
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
 
 theorem entry_field (g : Fin 2) (k i j : Fin 8) :
     intoField (entry g k i j)=AbsoluteTransverseImage.Centries (g,k,i,j) := by
@@ -233,8 +234,10 @@ theorem relative_full (g : Fin 2) :
       AbsoluteTransverseImage.emb) := by
   ext k j
   unfold relative relativeEntries RelativeActualTensor.pair
-  rw [RelativePairChart.map_pair]
-  rfl
+  have h := RelativePairChart.map_pair MvPowerSeries.C RelativeTarget.solution
+    RelativeAugmentedChart.x g k
+  exact congrArg (fun M => AbsoluteTransverseImage.emb
+    (M (colPair j).1 (colPair j).2)) h
 
 theorem middle_commutes (g : Fin 2) (i j : Fin 8) :
     Commute (middle g i) (middle g j) := by
@@ -279,9 +282,9 @@ theorem slice_field (g : Fin 2) (k : Fin 8) :
     rfl
   have hmix : W*relative g=full (fun k => middle g k*refField g) := by
     rw [hrel,← full_linear]
-    congr 1
+    apply congrArg full
     funext k
-    exact (linear_mul _ _ _).symm
+    exact (linear_mul _ _ _)
   have hcanon : full (fun k => (slice g k).map intoField)=
       full (fun k => left*middle g k*(refField g*right)) := by
     calc
@@ -322,7 +325,7 @@ theorem ref_field_nonzero (hr : ActualPhysicalClosure.ReceivingCompatible) (g : 
     ((ref g).map intoField).det≠0 := by
   intro hz
   have h : intoField (ref g).det=0 := by
-    rw [RingHom.map_det,RingHom.mapMatrix_apply]
+    rw [RingHom.map_det]
     exact hz
   have hzero : (ref g).det=0 :=
     intoField_injective (by simpa using h)
