@@ -203,4 +203,21 @@ theorem actual_pullback (e : Fin 84 → Hull)
       parameter • PhysicalGroupPullback.errorMap g W k e :=
   physical_pullback difference difference_graded difference_packed e he g W k
 
+/-- Exact full-tensor closure, including the coordinates that are
+not stored in the packed residual vector. -/
+theorem total_of_residual_zero (h : RelativeDivisor.residual=0) :
+    ∀ k : I, pair 0 k+pair 1 k=target k := by
+  have hz : ∀ j : Fin 84, RelativeDivisor.residual j =
+      parameter*(0 : Fin 84 → Hull) j := by
+    intro j
+    rw [h]
+    simp
+  have hd := tensor_identity difference difference_graded difference_packed
+    (0 : Fin 84 → Hull) hz
+  intro k
+  apply sub_eq_zero.mp
+  change difference k=0
+  rw [hd]
+  simp [omittedTensor]
+
 end Brent.Paper2.Residual.RelativeActualTensor

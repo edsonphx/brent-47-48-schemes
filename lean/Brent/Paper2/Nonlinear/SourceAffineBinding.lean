@@ -44,25 +44,22 @@ theorem zWeight_flip (b : Base K) : zWeight (flip b)=zWeight b := by
 
 theorem rec0 (b : Base K) (u : UnitOpen b) :
     receiver b 0=(recDen b)⁻¹ • (rec b*p0 b*col b) := by
-  have h := SourceEvenDet.recv_factor b u 1
-  ext i j
-  have he := congrArg (fun M : M4 => M i j) h
-  change receiver b 0 i j=_
-  simp [receiver,pair,SourceEvenDet.recvRaw,recDen,rec,p0,col,
-    Matrix.smul_apply,Matrix.diagonal_mul,Matrix.mul_diagonal,smul_eq_mul] at he ⊢
-  field_simp [u.A,SourceEvenDet.recvDen_ne b u] at he ⊢
-  linear_combination he
+  have h : receiver b 0=SourceEvenDet.recvRaw b 1 := by
+    simp [receiver,pair,SourceEvenDet.recvRaw]
+  rw [h,SourceEvenDet.recv_factor b u 1]
+  simp only [recDen,rec,p0,col,Matrix.mul_smul,Matrix.smul_mul,smul_smul]
+  congr 1
+  field_simp [u.A,SourceEvenDet.recvDen_ne b u]
 
 theorem rec1 (b : Base K) (u : UnitOpen b) :
     receiver b 1=(recDen b)⁻¹ • (rec b*p1 b*col b) := by
-  have h := SourceEvenDet.recv_factor b u 0
-  ext i j
-  have he := congrArg (fun M : M4 => M i j) h
-  simp [receiver,pair,SourceEvenDet.recvRaw,recDen,rec,p1,col,
-    Matrix.smul_apply,Matrix.neg_apply,Matrix.diagonal_mul,Matrix.mul_diagonal,
-    smul_eq_mul] at he ⊢
-  field_simp [u.A,SourceEvenDet.recvDen_ne b u] at he ⊢
-  linear_combination -he
+  have h : receiver b 1=(-b.A⁻¹) • SourceEvenDet.recvRaw b 0 := by
+    simp [receiver,pair,SourceEvenDet.recvRaw]
+  rw [h,SourceEvenDet.recv_factor b u 0]
+  simp only [recDen,rec,p1,col,Matrix.mul_neg,Matrix.neg_mul,smul_neg,
+    smul_smul,← neg_smul]
+  congr 1
+  field_simp [u.A,SourceEvenDet.recvDen_ne b u]
 
 theorem raw_pencil (b : Base K) (u : UnitOpen b) (x : K) :
     receiver b 0+x • receiver b 1=
