@@ -178,9 +178,14 @@ local macro "regular_scalar" : tactic =>
 
 theorem w_regular :
     Fixed direction movingBase.physical.w Receiving.anchorBase.physical.w := by
+  have hA := A_regular direction hn
+  have hT := T_regular direction hn
   have hz := z_regular direction hn
   have hy := y_regular direction hn
-  unfold Receiving.GraphBase.physical OriginalTotal.physicalBase
+  change Fixed direction (4*movingBase.A*movingBase.T*movingBase.y/
+      (movingBase.A+movingBase.T)^2-movingBase.z)
+    (4*Receiving.anchorBase.A*Receiving.anchorBase.T*Receiving.anchorBase.y/
+      (Receiving.anchorBase.A+Receiving.anchorBase.T)^2-Receiving.anchorBase.z)
   regular_scalar
 
 theorem c_regular : Fixed direction movingBase.c Receiving.anchorBase.c := by
