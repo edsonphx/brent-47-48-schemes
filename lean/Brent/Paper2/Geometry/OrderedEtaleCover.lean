@@ -129,6 +129,7 @@ structure Tower {k A : Type} [Field k] [CommRing A] [Algebra k A]
   roots : Fin n → B
   root_eq : ∀ i,p.eval₂ base (roots i)=0
   root_mark : ∀ i,residue (roots i)=μ i
+  strict_comap : StrictMono (PrimeSpectrum.comap base.toRingHom)
   dim_eq : ringKrullDim (Localization.AtPrime (mark residue))=
     ringKrullDim (Localization.AtPrime (mark ρ))
 
@@ -147,7 +148,9 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
   induction n with
   | zero =>
     exact ⟨⟨A,inferInstance,inferInstance,AlgHom.id k A,ρ,by ext; rfl,
-      Fin.elim0,fun i => Fin.elim0 i,fun i => Fin.elim0 i,rfl⟩⟩
+      Fin.elim0,fun i => Fin.elim0 i,fun i => Fin.elim0 i,?_,rfl⟩⟩
+    intro x y h
+    simpa using h
   | succ n ih =>
     let μ' : Fin n → k := μ ∘ Fin.castSucc
     obtain ⟨t⟩ := ih μ' (fun i => hm i.castSucc)
@@ -165,7 +168,7 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
     let λ : Fin (n+1) → AdjoinRoot q :=
       Fin.lastCases (AdjoinRoot.root q) (f ∘ t.roots)
     refine ⟨⟨AdjoinRoot q,inferInstance,inferInstance,f.comp t.base,r,?_,
-      λ,?_,?_,(root_local_dimension t.residue q hq m hz).trans t.dim_eq⟩⟩
+      λ,?_,?_,?_,(root_local_dimension t.residue q hq m hz).trans t.dim_eq⟩⟩
     · ext x
       change r (f (t.base x))=ρ x
       rw [hf]
@@ -186,6 +189,13 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
         change r (f (t.roots j))=μ j.castSucc
         rw [hf]
         exact t.root_mark j
+    · letI : Module.Free t.B (AdjoinRoot q) := hq.free_adjoinRoot
+      letI : Module.Finite t.B (AdjoinRoot q) := hq.finite_adjoinRoot
+      intro x y h
+      rw [show (f.comp t.base).toRingHom=f.toRingHom.comp t.base.toRingHom from rfl,
+        PrimeSpectrum.comap_comp_apply,PrimeSpectrum.comap_comp_apply]
+      apply t.strict_comap
+      exact contraction_strict (A:=t.B) (S:=AdjoinRoot q) h
 
 end TowerConstruction
 end Brent.Paper2.Geometry.OrderedEtaleCover
