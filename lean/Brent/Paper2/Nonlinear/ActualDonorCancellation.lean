@@ -164,7 +164,7 @@ theorem right_cancellation (b : GraphBase K) (u : GraphReflection.GraphOpen b)
 operator. This identity is independent of the ruling coordinates. -/
 theorem Q_X_commute (b : GraphBase K) : Q b*X b=X b*Q b := by
   simp only [Q,cache_eq,Matrix.sub_mul,Matrix.mul_sub,Matrix.smul_mul,
-    Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one]
+    Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one,mul_assoc]
   module
 
 /-- The second cancellation identity of C195-I: multiply the actual
@@ -248,7 +248,8 @@ theorem weighted_left (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     mixLeft_scalar]
   rw [show (m-l)*((m*Ea b-Ec b)/(m-l))=m*Ea b-Ec b by
     field_simp [hΔ],mul_inv_cancel₀ hΔ,one_smul,hres,Q_V b u hd href hr he]
-  rw [Matrix.mul_add,Matrix.mul_assoc,← Lrow_X b u.physical hd]
+  rw [Matrix.mul_sub,Matrix.mul_add,← mul_assoc (Lrow b 1) (X b),
+    ← Lrow_X b u.physical hd]
   abel
 
 def rulingD (p x : K) : K := 1+p*x
