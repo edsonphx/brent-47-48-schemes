@@ -266,4 +266,58 @@ theorem transformed_binding (b : GraphBase K) (u : GraphOpen b)
     rw [← hW' 0,← hW' 1] <;>
     simp only [smul_smul] <;> module
 
+/-- The constant point of the first-order path is the actual graph
+diagonal, not the distinct rational zero section. -/
+def diagonalInput (b : GraphBase K) : Input K := ⟨0,0,b.A⁻¹⟩
+
+theorem diagonal_mn (b : GraphBase K) (u : GraphOpen b) :
+    mn (EtaArchive.actualSource b) (diagonalInput b) = -1 := by
+  simp [mn,diagonalInput,EtaArchive.actualSource,u.physical.A]
+
+theorem diagonal_mix (b : GraphBase K) (j : Fin 4) :
+    oddMix (EtaArchive.actualSource b) (diagonalInput b) j =
+      b.A⁻¹*boundaryRow b (gauge b) 2 j := by
+  rw [ActualOddElimination.mix_entry]
+  simp [diagonalInput]
+
+theorem diagonal_qo (b : GraphBase K) (u : GraphOpen b) :
+    qo (EtaArchive.actualSource b) (diagonalInput b)=q0 b := by
+  unfold qo
+  rw [diagonal_mix]
+  exact qo0_binding b u
+
+/-- The four coefficients after the actual odd denominator has
+been inverted. The eta correction cancels at u=0. -/
+theorem diagonal_odd_weights (b : GraphBase K) (u : GraphOpen b) :
+    (q0 b)⁻¹*oddMix (EtaArchive.actualSource b) (diagonalInput b) 1=0 ∧
+    (q0 b)⁻¹*oddMix (EtaArchive.actualSource b) (diagonalInput b) 2= -1 ∧
+    (q0 b)⁻¹*oddMix (EtaArchive.actualSource b) (diagonalInput b) 3=b.A⁻¹ := by
+  simp only [diagonal_mix,boundary_b b u]
+  simp [q0] <;>
+    field_simp [u.physical.A,lv_ne b u] <;> ring
+
+/-- Constant-term identification of the physical first-order path
+with the actual root-free receiving family. -/
+theorem receiving_diagonal (b : GraphBase K) (u : GraphOpen b)
+    (hQ : (Q b).det≠0) (h : Fin 4) :
+    receiving (EtaArchive.actualSource b) (diagonalInput b) h=
+      R b.physical h+ActualDonorCompatibility.extra b h := by
+  have hL : L (EtaArchive.actualSource b) (diagonalInput b)=1 :=
+    boundary_L (EtaArchive.actualSource b) 0 b.A⁻¹ hQ
+  obtain ⟨h1,h2,h3⟩ := diagonal_odd_weights b u
+  fin_cases h <;>
+    simp [receiving,cache_eq,hL,diagonalInput,diagonal_mn b u,
+      diagonal_qo b u,ActualDonorCompatibility.extra,smul_add,smul_smul,
+      h1,h2,h3,neg_smul,sub_eq_add_neg]
+
+/-- The base value of the differentiated vertex transform is
+exactly the original graded graph shift, in both parity blocks. -/
+theorem transformed_diagonal (b : GraphBase K) (u : GraphOpen b)
+    (hQ : (Q b).det≠0) (h : Fin 4) :
+    mix2 (ActualDonorCompatibility.Vpair b h*(gauge b).J)
+      (receiving (EtaArchive.actualSource b) (diagonalInput b)) h=
+      OriginalTotal.shiftFromPhysical b.physical h := by
+  simp_rw [receiving_diagonal b u hQ]
+  exact ActualDonorCompatibility.vertex_binding b u h
+
 end Brent.Paper2.Nonlinear.Receiving.FirstJetPath
