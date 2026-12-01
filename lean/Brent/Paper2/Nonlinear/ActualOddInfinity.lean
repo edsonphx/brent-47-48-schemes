@@ -56,17 +56,17 @@ theorem leading_binding (s : Source K) (v : Input K) (l m c d : K)
     (hq : combined s l m c d 0=0) :
     leading s v l m c d h=
       leadingNorm s v l m c d h*D s.base.physical 1 := by
-  rw [leadingNorm,mul_assoc,donorMix_binding _ _ _ hd]
-  fin_cases h <;>
-    simp only [leading,oddCoefficient,oddIndex,Fin.isValue,
-      show (1 : Fin 2)≠0 by decide,if_true,if_false,smul_add,smul_sub,
-      smul_smul,← Matrix.mul_smul,Matrix.mul_add,Matrix.mul_sub,
-      ← add_smul,← sub_smul,combined]
-  all_goals
-    have hz : c*mixLeft s l m 0+d*mixRight s l m 0=0 := hq
-    -- Only the receiving baseline term cancels; both donor slots remain.
-    simp only [← add_smul, hz,zero_smul,zero_add]
-    module
+  have hsplit :
+      leading s v l m c d h=
+        combined s l m c d 0 • R s.base.physical (oddIndex h)+
+        L s v*(donorMix s (combined s l m c d) h*D s.base.physical 1) := by
+    rw [donorMix_binding _ _ _ hd]
+    fin_cases h <;>
+      simp only [leading,oddCoefficient,oddIndex,Fin.isValue,
+        show (1 : Fin 2)≠0 by decide,if_true,if_false,combined,
+        smul_add,smul_sub,smul_smul,Matrix.mul_add,Matrix.mul_sub,
+        Matrix.mul_smul] <;> module
+  rw [hsplit,hq,zero_smul,zero_add,leadingNorm,mul_assoc]
 
 theorem normalized_commutes (s : Source K) (v : Input K)
     (u : UnitOpen s.base.physical) (hδ : DonorAlgebra.delta s.base.physical≠0)
@@ -197,16 +197,14 @@ theorem comm_top (A B C : Fin 3 → M8 (K:=K)) (c d : K) (i j : Fin 8) :
       lin C c d*lin B c d*lin A c d) i j=
         top (commCoeff A B C i j) c d := by
   rw [Matrix.sub_apply,triple_top,triple_top]
-  simp [top,commCoeff,ActualCubic.difference]
-  ring
+  simp [top,commCoeff,ActualCubic.difference] <;> ring
 
 theorem top_reduce (n q : CubicReduction.Coeff K) (c d : K)
     (hq : top q c d=0) :
     top (CubicReduction.reduce n q) c d=top n c d := by
   have h : top (CubicReduction.reduce n q) c d=
       top n c d-(n.ccd/q.ccd)*top q c d := by
-    simp [top,CubicReduction.reduce,CubicReduction.subtractMultiple]
-    ring
+    simp [top,CubicReduction.reduce,CubicReduction.subtractMultiple] <;> ring
   rw [h,hq,mul_zero,sub_zero]
 
 /-- On a projective direction of the cubic, the donor-only leading
@@ -257,8 +255,7 @@ theorem left_top_row (n : CubicReduction.Coeff K) (c d : K)
 theorem right_top_row (n : CubicReduction.Coeff K) (c d : K)
     (hm : n.ccd=0) (ho : n.ccc=0) :
     top n c d=n.ddd*d^3+n.cdd*c*d^2 := by
-  simp [top,hm,ho]
-  ring
+  simp [top,hm,ho] <;> ring
 
 
 end Brent.Paper2.Nonlinear.Receiving.ActualOddInfinity
