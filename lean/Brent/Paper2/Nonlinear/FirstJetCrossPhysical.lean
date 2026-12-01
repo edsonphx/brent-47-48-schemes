@@ -11,7 +11,7 @@ open CubicBalance DonorDivisionWords DonorDivisionPolynomial
 open FirstJetSlots FirstJetCoefficient FirstJetPhysical
 open FirstJetCrossPolynomial FirstJetNormalizedDiagonal
 open FirstJetResolvent (Wstar Wnumer fullStar fullStar_block
-  donor_blockAt scale_ne scale0_nonzero)
+  donor_blockAt scale_ne)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def colGauge (p : Base K) (i j : Fin 4) : K :=
@@ -237,7 +237,7 @@ theorem residual_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
             entry_ratio p u.physical (oddIndex h) j hj]
           field_simp [hi,hj] <;> ring
     _ = _ := by
-      rw [hO,hE,hE,hE,hE]
+      simp only [hO,hE]
       unfold crossPolynomial
       ring
 
@@ -285,6 +285,7 @@ theorem cross_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
     (hm : traceM b.physical≠0) (he : EtaDivisionData.etaDen b.physical≠0) :
     CrossJet b t (referenceDot b t) (evenNormDot b t) := by
+  unfold CrossJet
   intro h g
   ext i j
   have hres := residual_zero b u t ht hs hr htd hc hm he h g i j
