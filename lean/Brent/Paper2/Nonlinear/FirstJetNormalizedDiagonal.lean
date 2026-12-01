@@ -159,8 +159,7 @@ theorem commutatorDotAt_diagonal_flip (b : GraphBase K) (t : K)
     commutatorDotAt b t Rdot 1 i i= -commutatorDotAt b t Rdot 0 i i := by
   simp only [commutatorDotAt,Matrix.add_apply,Matrix.sub_apply,Ndiag,
     Matrix.mul_diagonal,Matrix.diagonal_mul]
-  norm_num
-  ring
+  norm_num <;> ring
 
 /-- The linearized cross equations in the original paired diagonal
 graph frame. V is the derivative of the normalized even generator,
@@ -196,7 +195,7 @@ theorem paired_derivative_centralizes {S : Type*} [Ring S]
           rw [hp,hq,hr,hs,hab.eq,hac.eq]
           simp
     _ = u*(c*b-b*c)+(b*c-c*b)*u := by noncomm_ring
-    _ = 0 := by rw [hbc.eq,sub_self,sub_self,mul_zero,zero_mul,add_zero]
+    _ = 0 := by simp only [hbc.eq,sub_self,mul_zero,zero_mul,add_zero]
 
 theorem diagonal_commutes (a b : Fin 4 → K) :
     Commute (Matrix.diagonal a) (Matrix.diagonal b) := by
