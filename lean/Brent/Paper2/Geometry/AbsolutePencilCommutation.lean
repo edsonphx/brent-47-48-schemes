@@ -23,12 +23,13 @@ def slicesOf (T : Full (R:=E)) : Fin 8 → Mat E :=
 
 theorem full_slicesOf (T : Full (R:=E)) : full (slicesOf T)=T := by
   ext k j
-  exact congrArg (T k) (pairCol_colPair j)
+  change T k (pairCol (colPair j))=T k j
+  rw [pairCol_colPair]
 
 theorem slicesOf_full (T : Fin 8 → Mat E) : slicesOf (full T)=T := by
   funext k i j
-  have h := colPair_pairCol (i,j)
-  exact congrArg (fun p : Fin 8 × Fin 8 => T k p.1 p.2) h
+  change T k (colPair (pairCol (i,j))).1 (colPair (pairCol (i,j))).2=T k i j
+  rw [colPair_pairCol]
 
 theorem full_injective : Function.Injective (full (R:=E)) :=
   Function.LeftInverse.injective slicesOf_full
@@ -210,6 +211,7 @@ theorem intoField_injective : Function.Injective intoField := by
     rw [map_sub]
     exact sub_eq_zero.mpr h
   apply sub_eq_zero.mp
+  change Ideal.Quotient.mk Cideal a-Ideal.Quotient.mk Cideal b=0
   rw [← map_sub]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
 
