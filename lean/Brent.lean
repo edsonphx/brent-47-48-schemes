@@ -408,3 +408,9 @@ import Brent.Paper2.Residual.ActualReceiverAffine
 import Brent.Paper2.Residual.ActualReceiverRemainder
 
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
+
+import Brent.Paper2.Geometry.AbsoluteJointCover
+import Brent.Paper2.Geometry.AbsolutePencilCommutation
+import Brent.Paper2.Geometry.AbsoluteOrderedRecovery
+import Brent.Paper2.Geometry.AbsoluteAnchoredFactors
+import Brent.Paper2.Geometry.AbsoluteCoreRecovery
