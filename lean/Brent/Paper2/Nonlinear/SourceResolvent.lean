@@ -101,4 +101,58 @@ theorem root_resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
   rw [resolvent,h,mul_assoc,inv_right _ hs,mul_one,
     root_resolvent b u hd x hx href]
 
+/-- The alternating pairing binds the actual resolvent throughout
+the regular domain, not just at the two unperturbed graph roots. -/
+theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
+    (hd : (D b.physical 1).det ≠ 0) (x : K)
+    (href : ((refR b x).transpose * Om b.physical).det ≠ 0)
+    (hs : (shift (X b) x).det ≠ 0) :
+    resolvent b x=refU b x := by
+  let A := (refR b x).transpose * Om b.physical
+  have hc : shift (X b) x*Q b=Q b*shift (X b) x := by
+    simp only [shift,Q,cache_eq,Matrix.add_mul,Matrix.mul_add,
+      Matrix.sub_mul,Matrix.mul_sub,Matrix.mul_smul,Matrix.smul_mul,
+      Matrix.one_mul,Matrix.mul_one,smul_smul]
+    module
+  have he : A*resolvent b x=weightedZ b := by
+    unfold A
+    rw [reference_linear b u hd x]
+    unfold resolvent
+    calc
+      _ = ((R b.physical 1).transpose*Om b.physical)*
+        (shift (X b) x*Q b)*inv (shift (X b) x)*D b.physical 1 := by noncomm_ring
+      _ = ((R b.physical 1).transpose*Om b.physical)*
+        Q b*(shift (X b) x*inv (shift (X b) x))*D b.physical 1 := by
+          rw [hc]
+          noncomm_ring
+      _ = _ := by rw [inv_right _ hs,mul_one,weightedZ,cache_eq]
+  unfold refU
+  rw [cache_eq,cache_eq]
+  change resolvent b x=inv A*weightedZ b
+  rw [← he,← mul_assoc,inv_left A href,one_mul]
+
+/-- The two actual even pencils, in the root coordinates used by
+the cross-commutator certificate. -/
+theorem receiving_pencils (s : Source K) (v : Input K) (l m : K)
+    (u : UnitOpen s.base.physical) (hne : l≠m)
+    (hs : l+m= -cg s.base.physical-v.u*(ruling s.base (gauge s.base)) 1)
+    (hp : l*m=v.u*(ruling s.base (gauge s.base)) 0-s.base.A)
+    (hd : (D s.base.physical 1).det≠0)
+    (hl : (shift (X s.base) l).det≠0)
+    (hm : (shift (X s.base) m).det≠0)
+    (hRl : ((refR s.base l).transpose*Om s.base.physical).det≠0)
+    (hRm : ((refR s.base m).transpose*Om s.base.physical).det≠0) :
+    receiving s v 0+l • receiving s v 1=
+      refR s.base l+(v.a+v.b*l) • refU s.base l ∧
+    receiving s v 0+m • receiving s v 1=
+      refR s.base m+(v.a+v.b*m) • refU s.base m := by
+  rw [receiving_zero_roots s v l m hne hs hp hd hl hm,
+    receiving_one_roots s v l m hne hs hp hd hl hm,
+    resolvent_binding s.base u hd l hRl hl,
+    resolvent_binding s.base u hd m hRm hm]
+  constructor <;> ext i j <;>
+    simp [refR,cache_eq,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,
+      Receiving.leftWeight,Receiving.rightWeight] <;>
+    field_simp [sub_ne_zero.mpr hne] <;> ring
+
 end Brent.Paper2.Nonlinear.PhysicalReference
