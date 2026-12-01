@@ -172,15 +172,18 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
       exact DFunLike.congr_fun t.residue_base x
     · intro i
       refine Fin.lastCases ?_ (fun j => ?_) i
-      · change p.eval₂ (f.comp t.base).toRingHom (AdjoinRoot.root q)=0
+      · simp only [λ,Fin.lastCases_last]
+        change p.eval₂ (f.comp t.base).toRingHom (AdjoinRoot.root q)=0
         rw [← Polynomial.eval₂_map]
         exact AdjoinRoot.eval₂_root q
-      · change p.eval₂ (f.comp t.base).toRingHom (f (t.roots j))=0
+      · simp only [λ,Fin.lastCases_castSucc,Function.comp_apply]
+        change p.eval₂ (f.comp t.base).toRingHom (f (t.roots j))=0
         rw [← Polynomial.hom_eval₂, t.root_eq, map_zero]
     · intro i
       refine Fin.lastCases ?_ (fun j => ?_) i
-      · exact rootMark_root t.residue q m hz
-      · change r (f (t.roots j))=μ j.castSucc
+      · simpa only [λ,Fin.lastCases_last] using rootMark_root t.residue q m hz
+      · simp only [λ,Fin.lastCases_castSucc,Function.comp_apply]
+        change r (f (t.roots j))=μ j.castSucc
         rw [hf]
         exact t.root_mark j
 
