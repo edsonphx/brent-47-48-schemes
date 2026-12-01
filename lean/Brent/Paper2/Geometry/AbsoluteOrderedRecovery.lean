@@ -24,10 +24,10 @@ theorem scalar_mark (q : Rat) : c.residue (scalar c q)=q := by
 
 def S (g : Fin 2) (k : Fin 8) : M c.R := (slice g k).map c.f
 def G (g : Fin 2) : M c.R := (generator g).map c.f
-def V (g : Fin 2) : (M c.R)ˣ := (reference_unit hr c g).unit
+def V (g : Fin 2) : (M c.R)ˣ := (AbsoluteJointCover.reference_unit hr c g).unit
 
 theorem V_val (g : Fin 2) : (V c g : M c.R)=(ref g).map c.f :=
-  (reference_unit hr c g).unit_spec
+  (AbsoluteJointCover.reference_unit hr c g).unit_spec
 
 def markedV (g : Fin 2) : (M Rat)ˣ := if g=0 then refUnit0 else refUnit1
 
@@ -43,7 +43,9 @@ theorem unit_inv_map {R T : Type*} [CommRing R] [CommRing T]
     (f : R →+* T) (u : (M R)ˣ) (v : (M T)ˣ)
     (h : (u : M R).map f=(v : M T)) :
     (↑u⁻¹ : M R).map f=(↑v⁻¹ : M T) := by
-  have hu : Units.map (RingHom.mapMatrix f).toMonoidHom u=v := Units.ext h
+  have hu : Units.map (RingHom.mapMatrix f).toMonoidHom u=v := by
+    apply Units.ext
+    exact h
   exact congrArg (fun z : (M T)ˣ => (↑z⁻¹ : M T)) hu
 
 theorem Vinv_mark (g : Fin 2) :
@@ -65,7 +67,7 @@ theorem normalized_commutes (g : Fin 2) (k : Fin 8) :
     Commute (G c g) (S c g k*(↑(V c g)⁻¹ : M c.R)) := by
   let d := ((ref g).map c.f).det
   let J := (↑(V c g)⁻¹ : M c.R)
-  have hd : IsUnit d := Matrix.isUnit_iff_isUnit_det.mp (reference_unit hr c g)
+  have hd : IsUnit d := Matrix.isUnit_iff_isUnit_det.mp (AbsoluteJointCover.reference_unit hr c g)
   have hJ : ((ref g).map c.f).adjugate=d • J := by
     calc
       _ = (((ref g).map c.f).adjugate*((ref g).map c.f))*J := by
@@ -191,7 +193,8 @@ theorem raw_factor_entry (g : Fin 2) (k i j : Fin 8) :
       rawFirst c g k s*rawSecond c g i s*rawThird c g s j := by
   change rawSlice c g k i j=_
   rw [raw_factor]
-  exact Spectral.diagonal_factor_expansion _ _ _ i j
+  exact Spectral.diagonal_factor_expansion (rawSecond c g) (rawThird c g)
+    (rawFirst c g k) i j
 
 end
 end Brent.Paper2.Geometry.AbsoluteOrderedRecovery
