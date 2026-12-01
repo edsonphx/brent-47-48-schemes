@@ -273,3 +273,10 @@ import Brent.Paper2.Geometry.AnchoredRecovery
 import Brent.Paper2.Geometry.MarkedLocalPullback
 import Brent.Paper2.Geometry.OrderedFamilyComposition
 import Brent.Paper2.Geometry.LocalImageComposition
+
+import Brent.Paper2.Geometry.RationalClosedPoint
+import Brent.Paper2.Geometry.AffinePrimeImage
+import Brent.Paper2.Geometry.AbsoluteAggregates
+import Brent.Paper2.Geometry.OrderedEtaleCover
+import Brent.Paper2.Geometry.LocalSpectralRecovery
+import Brent.Paper2.Geometry.CoreAggregatePullback
