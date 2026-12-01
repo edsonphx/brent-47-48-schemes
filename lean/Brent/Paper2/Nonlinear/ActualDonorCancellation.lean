@@ -307,4 +307,63 @@ theorem rulingF_binding (b : GraphBase K) (u : GraphReflection.GraphOpen b)
   simp only [rulingF,smul_add,smul_smul,← Matrix.mul_smul,smul_sub,ha,hb,
     hmob,mul_comm (rulingD p l) b.A]
 
+
+/-- The moving roots are exchanged by the graph ruling Mobius map.
+This uses the actual two coefficients of the ruling vector, not
+a new independently chosen ratio. We keep u*p0 explicit because
+the archived first-jet velocity is normalized by p0. -/
+theorem actual_ruling_roots (b : GraphBase K) (v : Input K) (l m : K)
+    (h0 : ruling b (gauge b) 0≠0)
+    (hs : l+m= -cg b.physical-v.u*ruling b (gauge b) 1)
+    (hp : l*m=v.u*ruling b (gauge b) 0-b.A) :
+    let p := PhysicalReference.rulingRatio b
+    let t := v.u*ruling b (gauge b) 0
+    rulingD p l*m=rulingN b p l ∧
+    rulingD p m*l=rulingN b p m ∧
+    qscalar b l= -t*rulingD p l ∧
+    qscalar b m= -t*rulingD p m := by
+  dsimp only
+  let p0 := ruling b (gauge b) 0
+  let p1 := ruling b (gauge b) 1
+  have hratio : PhysicalReference.rulingRatio b*p0=p1 := by
+    change p1/p0*p0=p1
+    exact div_mul_cancel₀ _ h0
+  have hprod : l*m=v.u*p0-b.A := hp
+  have hsum : l+m= -cg b.physical-v.u*p1 := hs
+  refine ⟨?_,?_,?_,?_⟩
+  · unfold rulingD rulingN
+    linear_combination hsum+PhysicalReference.rulingRatio b*hprod-
+      v.u*hratio
+  · unfold rulingD rulingN
+    linear_combination hsum+PhysicalReference.rulingRatio b*hprod-
+      v.u*hratio
+  · unfold qscalar rulingD
+    linear_combination l*hsum-hprod+v.u*l*hratio
+  · unfold qscalar rulingD
+    linear_combination m*hsum-hprod+v.u*m*hratio
+
+/-- The exceptional pole of the Mobius map cannot be a root
+when its graph discriminant is nonzero. This is an exact unit
+condition rather than an assumption that the root samples lift. -/
+theorem rulingD_ne (b : GraphBase K) (p l m : K)
+    (hmob : rulingD p l*m=rulingN b p l)
+    (hn : p*cg b.physical+b.A*p^2-1≠0) :
+    rulingD p l≠0 := by
+  intro hz
+  have hm := hmob
+  rw [hz,zero_mul] at hm
+  unfold rulingD at hz
+  unfold rulingN at hm
+  apply hn
+  linear_combination p*hm+hz
+
+/-- The two odd affine coefficients are exchanged by swapping the
+ruling roots. Both charts use the same actual eta correction. -/
+theorem mix_swap (s : Source K) (l m : K) (hne : l≠m) :
+    mixLeft s m l=mixRight s l m := by
+  funext j
+  unfold mixLeft mixRight
+  field_simp [sub_ne_zero.mpr hne,sub_ne_zero.mpr hne.symm]
+  ring
+
 end Brent.Paper2.Nonlinear.Receiving.ActualDonorCancellation
