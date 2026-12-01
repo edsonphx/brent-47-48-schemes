@@ -1,5 +1,4 @@
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
-import Brent.Paper2.Residual.ActualRulingBinding
 import Brent.Paper2.Geometry.AbsoluteCommonTotal
 
 /-! The actual normalized odd receiving slice is cyclic over the
@@ -14,7 +13,7 @@ namespace Brent.Paper2.Residual.ActualReceiverCyclic
 open scoped BigOperators
 open Nonlinear Receiving RegularAt
 open RelativeSourceSubstitution (K ctx)
-open RelativeSpectralCoordinates
+open RelativeSpectralCoordinates (krylov rowBasis det_unit_of_regular krylov_regular rowBasis_regular Graded graded_mul recovered recovered_slice)
 open ActualReceiverRemainder (M value iRef iRef_nonzero)
 open ActualReceiverBlockCertificate (blockNumerator commute_of_block)
 open ActualReceiverAffine (cubic)
