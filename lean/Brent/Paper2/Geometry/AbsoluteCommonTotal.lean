@@ -134,33 +134,21 @@ open AbsoluteMarkedSpectra (A entry)
 open AbsolutePencilCommutation (intoField intoField_injective entry_field)
 
 theorem base_field (i : Core.Base) :
-    intoField (AbsoluteCoreRecovery.base i)=Cbase i := by
-  simp [AbsoluteCoreRecovery.base,AbsoluteCoreRecovery.q,intoField,Cmap,
-    AbsoluteAggregates.evaluation,AbsoluteAggregates.outputs]
+    intoField (AbsoluteCoreRecovery.base i)=Cbase i :=
+  AbsoluteCoreRecovery.base_field i
 
 theorem eval_field (p : MvPolynomial Core.Base Rat) :
     intoField (MvPolynomial.eval₂Hom (algebraMap Rat A)
-      AbsoluteCoreRecovery.base p)=ev p := by
-  have h : intoField.comp (MvPolynomial.eval₂Hom (algebraMap Rat A)
-      AbsoluteCoreRecovery.base)=ev := by
-    apply MvPolynomial.ringHom_ext
-    · intro r
-      simp only [RingHom.comp_apply,MvPolynomial.eval₂Hom_C,ev]
-      change Cmap (MvPolynomial.C r)=_
-      simp
-    · intro i
-      simp only [RingHom.comp_apply,MvPolynomial.eval₂Hom_X,ev]
-      exact base_field i
-  exact DFunLike.congr_fun h p
+      AbsoluteCoreRecovery.base p)=ev p :=
+  AbsoluteCoreRecovery.polynomial_field p
 
 /-- Discharges the precise TotalIdentity used by the marked-core
 pullback. There is no additional source, spectral, total or rank
 hypothesis. Injectivity is that of the actual prime image quotient. -/
 theorem totalIdentity (hr : ActualPhysicalClosure.ReceivingCompatible) :
     AbsoluteCoreRecovery.TotalIdentity := by
+  apply AbsoluteCoreRecovery.total_iff_field.mpr
   intro e
-  apply intoField_injective
-  rw [map_mul,map_add,eval_field,eval_field,entry_field,entry_field]
   exact cleared_field hr e
 
 /-- Nine-dimensional lower bound in the original five-base marked
