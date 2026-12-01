@@ -30,7 +30,7 @@ theorem kron_action (a b x : M R 4) :
     (kron a b.transpose).mulVec (vec x)=vec (a*x*b) := by
   funext i
   fin_cases i <;>
-    simp [kron,vec,Matrix.mulVec,Matrix.dotProduct,Matrix.mul_apply,
+    simp [kron,vec,Matrix.mulVec,dotProduct,Matrix.mul_apply,
       Matrix.transpose_apply,Fin.sum_univ_succ] <;> ring
 
 theorem left_action (a x : M R 4) :
@@ -46,15 +46,16 @@ theorem left_pow_action (a x : M R 4) (n : Nat) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ,← Matrix.mulVec_mulVec,left_action,ih,pow_succ,mul_assoc]
+    rw [pow_succ,← Matrix.mulVec_mulVec,left_action,ih]
+    simp only [pow_succ,mul_assoc]
 
 theorem right_pow_action (b x : M R 4) (n : Nat) :
     ((kron (1 : M R 4) b.transpose)^n).mulVec (vec x)=vec (x*b^n) := by
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ,← Matrix.mulVec_mulVec,right_action,ih,pow_succ']
-    rw [mul_assoc]
+    rw [pow_succ,← Matrix.mulVec_mulVec,right_action,ih]
+    simp only [pow_succ',mul_assoc]
 
 /-- Telescoping divided differences for a quartic, in the same order
 as the executable cross projector. -/
@@ -86,7 +87,7 @@ theorem dd_bracket (a b x : M R 4) :
   simp [dd,quartic,SmallDet.coeff,Fin.sum_univ_succ,
     Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_add,Matrix.add_mul,
     Matrix.smul_mul,Matrix.mul_smul,smul_sub,smul_add,
-    pow_succ,sub_eq_add_neg]
+    pow_succ,sub_eq_add_neg,mul_assoc]
   module
 
 theorem dd_annihilates (a b x : M R 4) (h : a.charpoly=b.charpoly) :
@@ -113,7 +114,7 @@ theorem projector_annihilates (h j : M R 8) (g : Fin 2)
       (z : Fin 16 → R) :
       (∑ i,f i).mulVec z=∑ i,(f i).mulVec z := by
     classical
-    exact map_sum (Matrix.mulVecLin z) f Finset.univ
+    exact Matrix.sum_mulVec Finset.univ f z
   unfold projector
   rw [← Matrix.mulVec_mulVec,right_action,he]
   change (((∑ i : Fin 4,(kron a 1)^i.val*(kron 1 b.transpose)^(3-i.val))+
