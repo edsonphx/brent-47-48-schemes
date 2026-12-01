@@ -293,3 +293,6 @@ import Brent.Paper2.Geometry.AbsoluteDivisorBinding
 import Brent.Paper2.Geometry.AbsoluteDivisorSpecialization
 import Brent.Paper2.Geometry.AbsoluteRankSeparation
 import Brent.Paper2.Archive.Ambient.CatalogueGauge
+
+import Brent.Paper2.Geometry.AbsoluteImageDimension
+import Brent.Paper2.Geometry.CatalogueSparseEquiv
