@@ -7,7 +7,7 @@ the actual nonlinear receiving source. Invert the ruling matrix by
 a scalar two-by-two determinant, without reducing the nested
 certified matrix inverse or the archived odd correction. -/
 namespace Brent.Paper2.Nonlinear.Receiving.RulingClosed
-open PhysicalSource GraphReflection GraphTangentClosed
+open PhysicalSource GraphReflection DonorDivisionBoundary GraphTangentClosed
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
