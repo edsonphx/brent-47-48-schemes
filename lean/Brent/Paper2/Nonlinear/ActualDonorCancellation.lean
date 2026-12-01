@@ -159,4 +159,151 @@ theorem right_cancellation (b : GraphBase K) (u : GraphReflection.GraphOpen b)
   rw [← donor_factor b u hd href hr he l h,Matrix.mul_smul,
     ←mul_assoc,multiplier_shift_right _ v l m hS hl hm]
 
+
+/-- The normalized donor polynomial commutes with the original donor
+operator. This identity is independent of the ruling coordinates. -/
+theorem Q_X_commute (b : GraphBase K) : Q b*X b=X b*Q b := by
+  simp only [Q,cache_eq,Matrix.sub_mul,Matrix.mul_sub,Matrix.smul_mul,
+    Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one]
+  module
+
+/-- The second cancellation identity of C195-I: multiply the actual
+affine quotient by Q before taking any inverse or specialization.
+The resulting numerator is affine in the other ruling root. -/
+theorem Q_V (b : GraphBase K) (u : GraphReflection.GraphOpen b)
+    (hd : (D b.physical 1).det≠0)
+    (href : (Lrow b 1).det≠0) (hr : b.physical.r≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0) (x : K) (h : Fin 2) :
+    Q b*V b x h=
+      X b*(x • Ba b h-Bc b h)+(x+cg b.physical) • Bc b h-b.A • Ba b h := by
+  have hdiv : Q b*E b h=X b*Ba b h+Bc b h :=
+    actual_division b u hd href hr he h
+  calc
+    _ = x • (Q b*E b h)+Q b*Ba b h+
+        cg b.physical • (Q b*E b h)-X b*(Q b*E b h) := by
+      simp only [V,Matrix.mul_add,Matrix.mul_sub,Matrix.mul_smul,
+        ← mul_assoc,Q_X_commute b]
+      simp only [mul_assoc]
+    _ = _ := by
+      rw [hdiv]
+      simp only [Q,cache_eq,Matrix.mul_add,Matrix.add_mul,
+        Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
+        Matrix.one_mul,add_smul,smul_add,mul_assoc]
+      module
+
+def Ea (b : GraphBase K) : K := boundaryRow b (gauge b) 0 0
+def Ec (b : GraphBase K) : K := boundaryRow b (gauge b) 2 0
+
+theorem mixLeft_scalar (b : GraphBase K) (l m : K) :
+    mixLeft (EtaArchive.actualSource b) l m 0=(m*Ea b-Ec b)/(m-l) := by
+  have hz : boundaryRow b (gauge b) 1 0=0 := rfl
+  simp [mixLeft,mixing,hz,Ea,Ec]
+
+theorem Lrow_X (b : GraphBase K) (u : UnitOpen b.physical)
+    (hd : (D b.physical 1).det≠0) : Lrow b 0=Lrow b 1*X b := by
+  simpa only [Lrow,PhysicalReference.refR,cache_eq,zero_smul,add_zero,shift]
+    using PhysicalReference.reference_linear b u hd 0
+
+theorem Lfull_affine (b : GraphBase K) (x : K) :
+    ActualAffineInverse.Lfull b x=Lrow b 0+x • Lrow b 1 := by
+  simp only [ActualAffineInverse.Lfull,PhysicalReference.refR,cache_eq,
+    Matrix.transpose_add,Matrix.transpose_smul,Matrix.add_mul,Matrix.smul_mul,Lrow]
+
+/-- Weighted coefficient of the actual odd numerator, not of an
+independently fitted pencil. Multiplication by the alternating
+reference removes the entire remaining matrix resolvent. -/
+theorem weighted_left (b : GraphBase K) (u : GraphReflection.GraphOpen b)
+    (v : Input K) (l m : K) (h : Fin 2)
+    (hd : (D b.physical 1).det≠0)
+    (href : (Lrow b 1).det≠0) (hr : b.physical.r≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hS : S (EtaArchive.actualSource b) v=shift (X b) l*shift (X b) m)
+    (hl : (shift (X b) l).det≠0) (hm : (shift (X b) m).det≠0)
+    (hne : l≠m) :
+    (m-l) • (ActualAffineInverse.Lfull b l*
+      oddCoefficient (EtaArchive.actualSource b) v
+        (mixLeft (EtaArchive.actualSource b) l m) h)=
+      (m*Ea b-Ec b) • (ActualAffineInverse.Lfull b l*
+        R b.physical (oddIndex h))+
+      Lrow b 0*(m • Ba b h-Bc b h)+
+      Lrow b 1*((m+cg b.physical) • Bc b h-b.A • Ba b h) := by
+  have hΔ : m-l≠0 := sub_ne_zero.mpr hne.symm
+  have hcomm : shift (X b) l*Q b=Q b*shift (X b) l := by
+    simp only [shift,Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,
+      Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one,Q_X_commute b]
+  have hres : ActualAffineInverse.Lfull b l*
+      (Q b*inv (shift (X b) l)*V b m h)=Lrow b 1*(Q b*V b m h) := by
+    rw [ActualAffineInverse.Lfull,PhysicalReference.reference_linear b u.physical hd l]
+    change (Lrow b 1*shift (X b) l)*_ = _
+    calc
+      _ = Lrow b 1*(shift (X b) l*Q b)*inv (shift (X b) l)*V b m h := by
+        noncomm_ring
+      _ = Lrow b 1*Q b*(shift (X b) l*inv (shift (X b) l))*V b m h := by
+        rw [hcomm]
+        noncomm_ring
+      _ = _ := by rw [inv_right _ hl,mul_one,mul_assoc]
+  unfold oddCoefficient
+  rw [← tf_fullMix, left_cancellation b u v l m h hd href hr he hS hl hm]
+  simp only [Matrix.mul_add,Matrix.mul_smul,smul_add,smul_smul,
+    mixLeft_scalar]
+  rw [show (m-l)*((m*Ea b-Ec b)/(m-l))=m*Ea b-Ec b by
+    field_simp [hΔ],mul_inv_cancel₀ hΔ,one_smul,hres,Q_V b u hd href hr he]
+  rw [Matrix.mul_add,Matrix.mul_assoc,← Lrow_X b u.physical hd]
+  abel
+
+def rulingD (p x : K) : K := 1+p*x
+def rulingN (b : GraphBase K) (p x : K) : K := -(x+cg b.physical+b.A*p)
+
+/-- The pole-cleared coefficient F_h(x) of C195-I, with all matrix
+factors fixed by the physical source. There are no inverses in x. -/
+def rulingF (b : GraphBase K) (p x : K) (h : Fin 2) : M8 :=
+  ((p*cg b.physical+b.A*p^2-1)*Ec b) •
+    ((Lrow b 0+x • Lrow b 1)*R b.physical (oddIndex h))+
+  Lrow b 0*(rulingN b p x • Ba b h-rulingD p x • Bc b h)+
+  Lrow b 1*((rulingN b p x+cg b.physical*rulingD p x) • Bc b h-
+    (b.A*rulingD p x) • Ba b h)
+
+/-- Exact affine degree bound needed for the pure cubic and pure
+quadratic odd coefficient identities. No evaluation tests. -/
+theorem rulingF_affine (b : GraphBase K) (p x : K) (h : Fin 2) :
+    rulingF b p x h=rulingF b p 0 h+x • (rulingF b p 1 h-rulingF b p 0 h) := by
+  simp only [rulingF,rulingN,rulingD,Matrix.mul_add,Matrix.add_mul,
+    Matrix.mul_sub,Matrix.mul_smul,Matrix.smul_mul,smul_add,smul_sub,
+    smul_smul,add_smul,sub_smul,zero_mul,mul_zero,add_zero,mul_one,
+    zero_smul,one_smul]
+  module
+
+/-- The affine numerator is exactly e(x)L_x T_h(x) in the original
+receiving map. The scalar ruling relation is the existing C190
+graph identity, not an extra fitted odd coefficient. -/
+theorem rulingF_binding (b : GraphBase K) (u : GraphReflection.GraphOpen b)
+    (v : Input K) (p l m : K) (h : Fin 2)
+    (hd : (D b.physical 1).det≠0)
+    (href : (Lrow b 1).det≠0) (hr : b.physical.r≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hS : S (EtaArchive.actualSource b) v=shift (X b) l*shift (X b) m)
+    (hl : (shift (X b) l).det≠0) (hm : (shift (X b) m).det≠0)
+    (hne : l≠m) (hp : Ea b+p*Ec b=0)
+    (hmob : rulingD p l*m=rulingN b p l) :
+    (rulingN b p l-l*rulingD p l) •
+      (ActualAffineInverse.Lfull b l*
+        oddCoefficient (EtaArchive.actualSource b) v
+          (mixLeft (EtaArchive.actualSource b) l m) h)=rulingF b p l h := by
+  have hs : rulingN b p l-l*rulingD p l=rulingD p l*(m-l) := by
+    rw [← hmob]
+    ring
+  rw [hs,← smul_smul,weighted_left b u v l m h hd href hr he hS hl hm hne,
+    Lfull_affine]
+  have ha : rulingD p l*(m*Ea b-Ec b)=
+      (p*cg b.physical+b.A*p^2-1)*Ec b := by
+    rw [show Ea b= -p*Ec b by linear_combination hp]
+    calc
+      _ = -(rulingD p l*m)*p*Ec b-rulingD p l*Ec b := by ring
+      _ = _ := by rw [hmob]; unfold rulingN rulingD; ring
+  have hb : rulingD p l*(m+cg b.physical)=
+      rulingN b p l+cg b.physical*rulingD p l := by
+    rw [mul_add,hmob,mul_comm (rulingD p l) (cg b.physical)]
+  simp only [rulingF,smul_add,smul_smul,← Matrix.mul_smul,smul_sub,ha,hb,
+    hmob,mul_comm (rulingD p l) b.A]
+
 end Brent.Paper2.Nonlinear.Receiving.ActualDonorCancellation
