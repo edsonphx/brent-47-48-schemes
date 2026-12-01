@@ -400,6 +400,8 @@ theorem graph_root_velocity (b : GraphBase K) (p l m dl : K)
   have hv : dl= -rulingD p l/(l-m) := by
     apply (eq_div_iff hd).mpr
     linear_combination hjet
-  exact ⟨hv,hv ▸ div_ne_zero (neg_ne_zero.mpr hD) hd⟩
+  refine ⟨hv,?_⟩
+  rw [hv]
+  exact div_ne_zero (neg_ne_zero.mpr hD) hd
 
 end Brent.Paper2.Nonlinear.Receiving.ActualDonorCancellation
