@@ -100,7 +100,7 @@ def zNumer (b : Base K) : M4 :=
   (b.A*cgDen b) • gram (p1 b) (rd b) (DonorPolynomial.P b 1)
 
 def tiny (b : Base K) : M4 :=
-  SkewProduct.skew ![-4*b.A*(b.A+1)*k b*b.s*b.r,
+  SkewProduct.skew ![-4*(b.A+1)*k b*b.s*b.r,
     2*b.s*(b.T*b.r+1),-2*b.r*(b.A*b.s+b.T),
     -2*b.r*(b.A+b.T*b.s),-2*b.A*b.r*(b.T+b.r),b.r]
 
