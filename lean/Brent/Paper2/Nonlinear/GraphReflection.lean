@@ -12,12 +12,12 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def denB (p : Base K) : K := (p.A+p.T)^2*p.w*(p.w+p.z)
 def BN (p : Base K) : M2 :=
-  !![-L p*(p.w+p.z),
+  !![-PhysicalSource.L p*(p.w+p.z),
       -p.A*(p.A-p.T)*(p.T+1)*(p.z+2)*p.w*(p.w+p.z);
       -(p.A-p.T)*(p.T+1)*(p.z+2)*p.w*(p.w+p.z),
       -p.A*((p.T+1)^2*p.w*(p.z+2)-4*p.T)*p.w]
 def ON (p : Base K) : M2 :=
-  !![-(L p+4*p.A*p.T*p.w*(p.z+2))*(p.w+p.z),
+  !![-(PhysicalSource.L p+4*p.A*p.T*p.w*(p.z+2))*(p.w+p.z),
       p.A*(p.T-1)*(p.z+2)*(p.A+p.T)*p.w*(p.w+p.z);
       (p.T-1)*(p.z+2)*(p.A+p.T)*p.w*(p.w+p.z),
       -p.A*((p.T-1)^2*p.w*(p.z+2)-4*p.T*(p.z+1)^2)*p.w]
@@ -119,7 +119,7 @@ theorem BN_binding (p : Base K) (u : UnitOpen p) (hp : p.A+p.T≠0) :
   fin_cases i <;> fin_cases j <;>
     simp [denB,BN,physicalY,graphC,MarkedGraph.rawQ,ActualGraph.q,
       Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_two,
-      L,G,G0,k] <;>
+      PhysicalSource.L,G,G0,k] <;>
     field_simp [u.A,u.T,u.A1,u.w,u.wz,u.z,u.G,hp] <;> ring
 
 set_option maxHeartbeats 0 in
@@ -132,7 +132,7 @@ theorem ON_binding (p : Base K) (u : UnitOpen p)
   fin_cases i <;> fin_cases j <;>
     simp [denB,ON,physicalY,graphC,had,MarkedGraph.had,MarkedGraph.rawQ,
       ActualGraph.q,Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,
-      Fin.sum_univ_two,L,G,G0,k] <;>
+      Fin.sum_univ_two,PhysicalSource.L,G,G0,k] <;>
     field_simp [u.A,u.T,u.A1,u.w,u.wz,u.z,u.z1,u.G,hp,hm,ht] <;> ring
 
 theorem gaugeB_binding (b : GraphBase K) (u : GraphOpen b) :
@@ -233,7 +233,7 @@ theorem even_reflection (p : Base K) (u : UnitOpen p) :
     simp [VN,F,hn,dn,BN,tr,det,Epair,EprimePair,E,Eprime,Eraw,pair,
       reflectScale,columnSign,Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,
       Matrix.smul_apply,Matrix.one_apply,Fin.sum_univ_two,smul_eq_mul,Fin.ofNat,
-      L,G,G0,k,f,W] <;>
+      PhysicalSource.L,G,G0,k,f,W] <;>
     field_simp [u.A,u.T,u.A1,u.k,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;> ring
 
 /-- All eight odd reflection entries, including the corrected Eraw(3,3).
@@ -246,7 +246,7 @@ theorem odd_reflection (p : Base K) (u : UnitOpen p) :
   fin_cases i <;> fin_cases j <;>
     simp [NN,lvN,F,hn,dn,BN,ON,tr,det,adj,Epair,EprimePair,E,Eprime,Eraw,pair,
       reflectScale,columnSign,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply,
-      Matrix.one_apply,Fin.sum_univ_two,smul_eq_mul,Fin.ofNat,L,G,G0,k,f,W] <;>
+      Matrix.one_apply,Fin.sum_univ_two,smul_eq_mul,Fin.ofNat,PhysicalSource.L,G,G0,k,f,W] <;>
     field_simp [u.A,u.T,u.A1,u.k,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;> ring
 
 theorem actual_reflection (b : GraphBase K) (u : GraphOpen b) (e : Fin 2) :
