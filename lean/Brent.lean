@@ -428,3 +428,9 @@ import Brent.Paper2.Residual.ActualRulingClosed
 import Brent.Paper2.Geometry.ActualJacobianKernelData
 import Brent.Paper2.Geometry.ActualJacobianRank
 import Brent.Paper2.Geometry.MarkedCoreFrameBridge
+
+import Brent.Paper2.Geometry.MovingCoreFrameAnchors
+import Brent.Paper2.Geometry.ActualCoreDimension
+import Brent.Paper2.Residual.ActualReceiverCyclic
+import Brent.Paper2.Residual.ActualRulingBinding
+import Brent.Paper2.Residual.RulingSquareReconciliation
