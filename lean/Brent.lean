@@ -419,3 +419,8 @@ import Brent.Paper2.Geometry.AbsoluteCommonCover
 import Brent.Paper2.Geometry.AbsoluteTotalRegular
 import Brent.Paper2.Geometry.AbsoluteRawTotal
 import Brent.Paper2.Geometry.AbsoluteCommonTotal
+
+import Brent.Paper2.Nonlinear.GraphTangentClosed
+import Brent.Paper2.Geometry.AbsoluteRecoveredFactors
+import Brent.Paper2.Geometry.AbsolutePencilBinding
+import Brent.Paper2.Geometry.AbsoluteFullTotal
