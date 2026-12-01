@@ -332,10 +332,10 @@ theorem actual_ruling_roots (b : GraphBase K) (v : Input K) (l m : K)
   have hsum : l+m= -cg b.physical-v.u*p1 := hs
   refine ⟨?_,?_,?_,?_⟩
   · unfold rulingD rulingN
-    linear_combination hsum+PhysicalReference.rulingRatio b*hprod-
+    linear_combination hsum+PhysicalReference.rulingRatio b*hprod+
       v.u*hratio
   · unfold rulingD rulingN
-    linear_combination hsum+PhysicalReference.rulingRatio b*hprod-
+    linear_combination hsum+PhysicalReference.rulingRatio b*hprod+
       v.u*hratio
   · unfold qscalar rulingD
     linear_combination l*hsum-hprod+v.u*l*hratio
@@ -355,7 +355,7 @@ theorem rulingD_ne (b : GraphBase K) (p l m : K)
   unfold rulingD at hz
   unfold rulingN at hm
   apply hn
-  linear_combination p*hm+hz
+  linear_combination p*hm-hz
 
 /-- The two odd affine coefficients are exchanged by swapping the
 ruling roots. Both charts use the same actual eta correction. -/
@@ -363,7 +363,6 @@ theorem mix_swap (s : Source K) (l m : K) (hne : l≠m) :
     mixLeft s m l=mixRight s l m := by
   funext j
   unfold mixLeft mixRight
-  field_simp [sub_ne_zero.mpr hne,sub_ne_zero.mpr hne.symm]
-  ring
+  field_simp [sub_ne_zero.mpr hne,sub_ne_zero.mpr hne.symm] <;> ring
 
 end Brent.Paper2.Nonlinear.Receiving.ActualDonorCancellation
