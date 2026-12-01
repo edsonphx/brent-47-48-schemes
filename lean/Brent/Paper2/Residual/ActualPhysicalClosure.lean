@@ -1,6 +1,7 @@
 import Brent.Paper2.Residual.ActualTargetSpanDescent
 import Brent.Paper2.Residual.RelativeChartAssembly
 import Brent.Paper2.Residual.RelativeVerticalRank
+import Brent.Paper2.Nonlinear.ActualDonorCompatibility
 
 /-! Actual rank-84 assembly. All physical-group matrices, marks,
 block equations, gradings, target commutators and target word spans
@@ -108,6 +109,48 @@ theorem actual_total (hc : AggregateCompatible) :
     (K:=L) (σ:=RelativeSpectralAmbient.Source) s
     (fun e he _ => charts P hP s hs e he)
   exact ⟨h.1,h.2.1,h.2.2,RelativeDivisor.transverse_nonzero⟩
+
+/-- The complementary donor half of source compatibility is supplied by
+Agent 1's actual physical donor theorem. The receiver half is not assumed
+for this theorem. -/
+theorem actual_donor_compatible (i j : Fin 8) :
+    Commute
+      (Nonlinear.Receiving.aggregate RelativeReceivingRoot.actualSource
+        RelativeReceivingRoot.actualInput 1 i *
+        Nonlinear.Receiving.inv (RelativeCommuteTransport.oldReference 1))
+      (Nonlinear.Receiving.aggregate RelativeReceivingRoot.actualSource
+        RelativeReceivingRoot.actualInput 1 j *
+        Nonlinear.Receiving.inv (RelativeCommuteTransport.oldReference 1)) := by
+  exact Nonlinear.Receiving.ActualDonorCompatibility.complementary_commute
+    RelativeReceivingRoot.actualSource RelativeReceivingRoot.actualInput
+    (ActualReflectedTarget.graphOpen RelativeGraphSource.movingBase
+      RelativeGraphSource.moving_marked)
+    ActualDonorWordSpan.delta_nonzero RelativeActualPair.S_det_nonzero i j
+
+/-- Only the actual receiving aggregate commutator remains upstream. -/
+def ReceivingCompatible : Prop :=
+  ∀ (i j : Fin 8),
+    Commute
+      (Nonlinear.Receiving.aggregate RelativeReceivingRoot.actualSource
+        RelativeReceivingRoot.actualInput 0 i *
+        Nonlinear.Receiving.inv (RelativeCommuteTransport.oldReference 0))
+      (Nonlinear.Receiving.aggregate RelativeReceivingRoot.actualSource
+        RelativeReceivingRoot.actualInput 0 j *
+        Nonlinear.Receiving.inv (RelativeCommuteTransport.oldReference 0))
+
+theorem aggregate_compatible_of_receiving (hr : ReceivingCompatible) :
+    AggregateCompatible := by
+  intro g i j
+  fin_cases g
+  · exact hr i j
+  · exact actual_donor_compatible i j
+
+theorem actual_total_of_receiving (hr : ReceivingCompatible) :
+    RelativeDivisor.residual=0 ∧ RelativeParameter.parameter≠0 ∧
+      (∀ i : Fin 256, RelativeTarget.solution (RelativeAugmentedChart.total i)=
+        RelativeTarget.solution (RelativeTarget.target i)) ∧
+      RelativeTarget.solution RelativeAugmentedChart.h≠0 :=
+  actual_total (aggregate_compatible_of_receiving hr)
 
 end
 end Brent.Paper2.Residual.ActualPhysicalClosure
