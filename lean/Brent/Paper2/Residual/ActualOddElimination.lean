@@ -32,20 +32,36 @@ theorem correction_weight (s : Source K) (v : Input K) :
   unfold mn direction p
   ring
 
+theorem mix_entry (b : GraphBase K) (v : Input K) (j : Fin 4) :
+    oddMix (EtaArchive.actualSource b) v j=
+      v.a*boundaryRow b (gauge b) 0 j+
+      v.b*boundaryRow b (gauge b) 2 j+
+      (v.u*direction (EtaArchive.actualSource b) v)*
+        (![0,EtaArchive.correction b 0,EtaArchive.correction b 1,
+          EtaArchive.correction b 2] : Fin 4 → K) j := by
+  have h := correction_weight (EtaArchive.actualSource b) v
+  have hzero : boundaryRow b (gauge b) 1 j=0 := by
+    simp only [boundaryRow,if_pos rfl,Pi.zero_apply]
+  change v.a*(boundaryRow b (gauge b) 0 j+
+      cg b.physical*(_ : K))+mn (EtaArchive.actualSource b) v*
+        (boundaryRow b (gauge b) 1 j+1*(_ : K))+
+      v.b*(boundaryRow b (gauge b) 2 j+b.A*(_ : K))=_
+  rw [hzero,zero_add,one_mul]
+  change cg b.physical*v.a+mn (EtaArchive.actualSource b) v+
+    b.A*v.b=v.u*direction (EtaArchive.actualSource b) v at h
+  linear_combination
+    ((![0,EtaArchive.correction b 0,EtaArchive.correction b 1,
+      EtaArchive.correction b 2] : Fin 4 → K) j)*h
+
 theorem oddMix_boundary (b : GraphBase K) (v : Input K) :
     oddMixMatrix (EtaArchive.actualSource b) v=
       v.a • boundaryMatrix b 0+v.b • boundaryMatrix b 2+
         (v.u*direction (EtaArchive.actualSource b) v) • etaMatrix b := by
-  have h := correction_weight (EtaArchive.actualSource b) v
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [oddMixMatrix,oddMix,mixing,xi,boundaryMatrix,etaMatrix,
-      EtaArchive.actualSource,Matrix.add_apply,Matrix.smul_apply,
-      smul_eq_mul,boundaryRow] at h ⊢ <;>
-    first | ring | linear_combination h * EtaArchive.correction b 0 |
-      linear_combination h * EtaArchive.correction b 1 |
-      linear_combination h * EtaArchive.correction b 2 |
-      linear_combination -h * EtaArchive.correction b 0
+    simp only [oddMixMatrix,boundaryMatrix,etaMatrix,Matrix.add_apply,
+      Matrix.smul_apply,smul_eq_mul,Matrix.cons_val_zero,Matrix.cons_val_one,
+      Matrix.head_cons,Matrix.head_fin_const,mix_entry] <;> ring
 
 theorem fullMix_add (b : GraphBase K) (M N : M2) (h : Fin 2) :
     fullMix b (M+N) h=fullMix b M h+fullMix b N h := by
@@ -75,8 +91,8 @@ theorem cleared_odd (b : GraphBase K) (v : Input K) (h : Fin 2)
         (v.a • B b 0 h+v.b • B b 2 h)+
       v.u • ((v.b • X b-v.a • (1 : M8))*
         (p b 0 • B b 0 h+p b 1 • B b 2 h)) := by
-  rw [numerator,Matrix.mul_add,Matrix.mul_add,Matrix.mul_smul,
-    Matrix.mul_smul,Matrix.mul_smul]
+  rw [numerator]
+  simp only [Matrix.mul_add,Matrix.mul_smul]
   have hD : Q b*E b h=X b*B b 0 h+B b 2 h :=
     actual_division b u hd hl hr he h
   rw [hD]
@@ -117,7 +133,11 @@ theorem odd_eliminated (b : GraphBase K) (v : Input K) (h : Fin 2)
 theorem qo_boundary (s : Source K) (v : Input K) :
     qo s v=1+v.a*boundaryRow s.base (gauge s.base) 0 0+
       v.b*boundaryRow s.base (gauge s.base) 2 0 := by
-  simp [qo,oddMix,mixing,xi,boundaryRow]
+  have hzero : boundaryRow s.base (gauge s.base) 1 0=0 := by
+    simp only [boundaryRow,if_pos rfl,Pi.zero_apply]
+  simp only [qo,oddMix,mixing,xi,Matrix.cons_val_zero,Matrix.cons_val_one,
+    Matrix.cons_val_succ,Matrix.head_cons,Matrix.head_fin_const,mul_zero,
+    add_zero,hzero]
   ring
 
 theorem odd_slice (b : GraphBase K) (v : Input K) (h : Fin 2)
