@@ -33,7 +33,7 @@ theorem coeffP_actual (b : GraphBase K) (u : UnitOpen b.physical)
   have hd := donorRefUnit b u hδ
   have hx : E*B=A := by
     have h := congrArg (fun M : M8 => block M 0)
-      (PhysicalReference.donor_zero b hd)
+      (Brent.Paper2.Nonlinear.Receiving.donor_zero b hd)
     rw [block_mul _ _ (even_X b hd),
       (block_donor p 1 (by decide)).1,(block_donor p 0 (by decide)).1] at h
     exact h
@@ -87,8 +87,8 @@ theorem coeffP_actual (b : GraphBase K) (u : UnitOpen b.physical)
     rw [← h1,h2,hBd,map_mul]
     ring
   have hc := congrArg (fun q : Polynomial K => q.coeff i.val) hp
-  rw [polynomialP_coeff,Polynomial.coeff_C_mul,
-    ← SmallDet.coeff_eq] at hc
+  rw [polynomialP_coeff,Polynomial.coeff_C_mul] at hc
+  rw [SmallDet.coeff_eq]
   exact hc
 
 theorem remainder_actual0 (b : GraphBase K) (u : UnitOpen b.physical)
@@ -181,7 +181,8 @@ theorem boundary_ruling (b : GraphBase K) (u : GraphOpen b)
     apply mul_left_cancel₀ hc
     linear_combination hs'
   have hm : t*(t-cg p*e)-b.A*e*e≠0 := by
-    simpa [rulingMatrix,t,e,← Matrix.det_fin_two] using hM
+    rw [Matrix.det_fin_two] at hM
+    simpa [rulingMatrix,t,e] using hM
   have hp : d*c=n*a := by
     apply mul_left_cancel₀ hm
     linear_combination -hz
