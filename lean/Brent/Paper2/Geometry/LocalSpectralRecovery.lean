@@ -80,6 +80,25 @@ theorem split_charpoly (hp : p.Monic) (hd : p.natDegree=n)
   · exact separation t hμ
   · exact root_eval t
 
+/-- Strict contractions survive localization of the root tower.
+This is essential: equality of dimensions alone does not suffice to
+transfer chains through the recovered ordered factors. -/
+theorem strict_base_comap :
+    StrictMono (PrimeSpectrum.comap (base t)) := by
+  have hloc : StrictMono (PrimeSpectrum.comap (algebraMap t.B (Local t))) := by
+    apply Monotone.strictMono_of_injective
+    · intro x y h
+      exact Ideal.comap_mono h
+    · intro x y h
+      apply PrimeSpectrum.ext
+      have h' := congrArg PrimeSpectrum.asIdeal h
+      simp only [PrimeSpectrum.comap_asIdeal] at h'
+      have hh := congrArg (Ideal.map (algebraMap t.B (Local t))) h'
+      simpa only [IsLocalization.map_comap] using hh
+  intro x y h
+  rw [base,PrimeSpectrum.comap_comp_apply,PrimeSpectrum.comap_comp_apply]
+  exact t.strict_comap (hloc h)
+
 end Tower
 
 section Frame
