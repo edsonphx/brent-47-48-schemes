@@ -469,3 +469,10 @@ import Brent.Paper2.Nonlinear.Worker06
 import Brent.Paper2.Nonlinear.Worker08
 import Brent.Paper2.Nonlinear.Worker09
 import Brent.Paper2.Nonlinear.Worker10
+import Brent.Paper2.Nonlinear.Worker11
+import Brent.Paper2.Nonlinear.Worker12
+import Brent.Paper2.Nonlinear.Worker14
+import Brent.Paper2.Nonlinear.Worker15
+import Brent.Paper2.Nonlinear.Worker16
+import Brent.Paper2.Nonlinear.Worker17
+import Brent.Paper2.Nonlinear.ActualPureCubic
