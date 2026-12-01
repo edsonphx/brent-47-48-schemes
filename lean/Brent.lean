@@ -414,3 +414,8 @@ import Brent.Paper2.Geometry.AbsolutePencilCommutation
 import Brent.Paper2.Geometry.AbsoluteOrderedRecovery
 import Brent.Paper2.Geometry.AbsoluteAnchoredFactors
 import Brent.Paper2.Geometry.AbsoluteCoreRecovery
+
+import Brent.Paper2.Geometry.AbsoluteCommonCover
+import Brent.Paper2.Geometry.AbsoluteTotalRegular
+import Brent.Paper2.Geometry.AbsoluteRawTotal
+import Brent.Paper2.Geometry.AbsoluteCommonTotal
