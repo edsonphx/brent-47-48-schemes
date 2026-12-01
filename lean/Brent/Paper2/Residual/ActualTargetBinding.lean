@@ -89,11 +89,18 @@ def sourceW (g : Fin 9) : Matrix (Fin 4) I Source :=
 
 def sectionIndex (g : Fin 9) : Fin 2 := if g=2 then 1 else 0
 
+theorem graphSection_C (s : RelativeDivisor.CompatibleSource) (v : Fin 2) (q : Rat) :
+    graphSection s v (C q)=C q := by
+  change (substAlgHom (hasSubst_of_constantCoeff_zero
+    (RelativeSourceSections.sectionVar_mark s (velocity v)))) (C q)=C q
+  exact (substAlgHom (hasSubst_of_constantCoeff_zero
+    (RelativeSourceSections.sectionVar_mark s (velocity v)))).commutes q
+
 theorem W_section (s : RelativeDivisor.CompatibleSource) (g : Fin 9) :
     (sourceW g).map (graphSection s (sectionIndex g))=W s g := by
   fin_cases g <;>
     simp [sourceW,sectionIndex,W,RelativeMovingFrames.physicalFrame,fixed,
-      Matrix.map_map,RelativeSourceSections.graphSection,RelativeSourceSections.section_C]
+      Matrix.map_map,graphSection_C]
 
 def sourceY (g : Fin 9) (k : Fin 4) : M Source :=
   ∑ l : I,sourceW g k l •
@@ -160,11 +167,12 @@ def sourceY_unit (P : PType) (s : RelativeDivisor.CompatibleSource)
     (e : Fin 84 → Hull)
     (he : ∀ i, RelativeDivisor.residual i=RelativeParameter.parameter*e i)
     (g : Fin 9) : IsUnit (sourceY g 0) := by
-  apply RelativeReferenceLift.reference_unit
-  rw [sourceY_mark P s hs e he]
+  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply isUnit_iff_constantCoeff.mpr
+  rw [← RingHom.map_det,sourceY_mark P s hs e he]
   have h := Matrix.ext (fun i j => (RationalAnchor.reference_inverses g i j).1)
-  exact isUnit_of_mul_isUnit_right (show IsUnit
-    ((RationalAnchor.group g).Yinv*(RationalAnchor.group g).Y 0) by rw [h]; exact isUnit_one)
+  exact Matrix.isUnit_iff_isUnit_det.mp (isUnit_of_mul_isUnit_right (show IsUnit
+    ((RationalAnchor.group g).Yinv*(RationalAnchor.group g).Y 0) by rw [h]; exact isUnit_one))
 
 def sourceA (P : PType) (s : RelativeDivisor.CompatibleSource)
     (hs : s.a=RelativeSourceSubstitution.a P)
