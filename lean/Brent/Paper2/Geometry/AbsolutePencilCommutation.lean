@@ -277,25 +277,26 @@ theorem slice_field (g : Fin 2) (k : Fin 8) :
     funext k
     rw [ActualAggregateCommutation.pair_pol,Matrix.map_mul]
     rfl
-  have hcanon : full (fun k => (slice g k).map intoField)=
-      full (fun k => left*middle g k*(refField g*right)) := by
-    rw [hf,raw_tensorColumns,Cphysical,undoReceiver,undo_matrix,unchange_matrix,
-      tensorColumns_mul,full_sandwich]
-    have hmix : W*relative g=full (fun k => middle g k*refField g) := by
-      rw [hrel,← full_linear]
-      congr 1
-      funext k
-      exact linear_mul _ _ _
-        |>.symm
-    rw [show (frameInv0.map (algebraMap Rat K)*
-        (OriginalFrames.frame0 v*(undoMatrix b*(unchangeMatrix*relative g))))=
-        W*relative g by simp [W,mul_assoc]]
-    rw [hmix]
-    simp only [left,right,Matrix.transpose_mul,Matrix.transpose_transpose]
-    rw [← full_sandwich]
+  have hmix : W*relative g=full (fun k => middle g k*refField g) := by
+    rw [hrel,← full_linear]
     congr 1
     funext k
-    simp only [mul_assoc]
+    exact (linear_mul _ _ _).symm
+  have hcanon : full (fun k => (slice g k).map intoField)=
+      full (fun k => left*middle g k*(refField g*right)) := by
+    calc
+      _ = _ := hf
+      _ = (W*relative g)*tensorColumns left.transpose right := by
+        rw [raw_tensorColumns,Cphysical,undoReceiver,undo_matrix,unchange_matrix]
+        simp only [W,left,right,Matrix.transpose_mul,Matrix.transpose_transpose,
+          ← tensorColumns_mul,← mul_assoc]
+      _ = full (fun k => middle g k*refField g)*tensorColumns left.transpose right := by
+        rw [hmix]
+      _ = _ := by
+        rw [← full_sandwich]
+        congr 1
+        funext k
+        simp only [mul_assoc]
   exact congrFun (full_injective hcanon) k
 
 def refMiddle (g : Fin 2) : Mat K :=
@@ -331,21 +332,21 @@ theorem ref_field_nonzero (hr : ActualPhysicalClosure.ReceivingCompatible) (g : 
 theorem raw_commutes (hr : ActualPhysicalClosure.ReceivingCompatible)
     (g : Fin 2) (k : Fin 8) :
     Commute (num g*(ref g).adjugate) (slice g k*(ref g).adjugate) := by
-  have hX : Commute (numMiddle g) (refMiddle g) := by
-    fin_cases g <;> simp only [numMiddle,refMiddle,Fin.reduceEq,if_true,if_false] <;>
-      exact ((middle_commutes _ _ _).add_right
-        (Receiving.DonorCompatibility.commute_smul _ _ _ (middle_commutes _ _ _))).add_left
-        ((Receiving.DonorCompatibility.commute_smul _ _ _ (middle_commutes _ _ _)).add_right
-          (Receiving.DonorCompatibility.commute_smul _ _ _
-            (Receiving.DonorCompatibility.commute_smul _ _ _ (middle_commutes _ _ _))))
-  have hY : Commute (middle g k) (refMiddle g) := by
+  have hRef (i : Fin 8) : Commute (middle g i) (refMiddle g) := by
     fin_cases g <;> simp only [refMiddle,Fin.reduceEq,if_true,if_false] <;>
       exact (middle_commutes _ _ _).add_right
         (Receiving.DonorCompatibility.commute_smul _ _ _ (middle_commutes _ _ _))
-  have hXY : Commute (numMiddle g) (middle g k) := by
+  have hNum (i : Fin 8) : Commute (middle g i) (numMiddle g) := by
     fin_cases g <;> simp only [numMiddle,Fin.reduceEq,if_true,if_false] <;>
-      exact ((middle_commutes _ _ _).add_right
-        (Receiving.DonorCompatibility.commute_smul _ _ _ (middle_commutes _ _ _))).symm
+      exact (middle_commutes _ _ _).add_right
+        (Receiving.DonorCompatibility.commute_smul _ _ _ (middle_commutes _ _ _))
+  have hX : Commute (numMiddle g) (refMiddle g) := by
+    apply Commute.symm
+    fin_cases g <;> simp only [numMiddle,Fin.reduceEq,if_true,if_false] <;>
+      exact (hRef _).symm.add_right
+        (Receiving.DonorCompatibility.commute_smul _ _ _ (hRef _).symm)
+  have hY := hRef k
+  have hXY := (hNum k).symm
   have hd := ref_field_nonzero hr g
   rw [ref_field] at hd
   have h := sandwich_adjugates left (refField g*right)
