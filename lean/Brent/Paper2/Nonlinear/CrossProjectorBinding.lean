@@ -131,4 +131,134 @@ theorem projector_annihilates (h j : M R 8) (g : Fin 2)
   have hv := congrArg vec hz
   simpa [dd,Fin.sum_univ_succ,Matrix.zero_mulVec,hstep] using hv
 
+
+/-- Block extraction over the coordinate ring itself, where inverses
+and field-only block lemmas cannot be used. -/
+def blockAt8 (a : M R 8) (g h : Fin 2) : M R 4 :=
+  fun i j => a (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
+
+def Even8 (a : M R 8) : Prop :=
+  ∀ i j : Fin 8, i.val/4≠j.val/4 → a i j=0
+
+def offBlock (a : M R 8) (g : Fin 2) : M R 4 := blockAt8 a g (other g)
+
+theorem even8_mul {a b : M R 8} (ha : Even8 a) (hb : Even8 b) :
+    Even8 (a*b) := by
+  intro i j hij
+  rw [Matrix.mul_apply]
+  apply Finset.sum_eq_zero
+  intro k _
+  by_cases hik : i.val/4=k.val/4
+  · have hkj : k.val/4≠j.val/4 := fun h => hij (hik.trans h)
+    rw [hb k j hkj,mul_zero]
+  · rw [ha i k hik,zero_mul]
+
+theorem blockAt8_left (a b : M R 8) (ha : Even8 a) (g h : Fin 2) :
+    blockAt8 (a*b) g h=block a g*blockAt8 b g h := by
+  ext i j
+  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
+    norm_num [blockAt8,block,Matrix.mul_apply,Fin.sum_univ_succ,
+      Fin.ofNat,ha]
+
+theorem blockAt8_right (a b : M R 8) (hb : Even8 b) (g h : Fin 2) :
+    blockAt8 (a*b) g h=blockAt8 a g h*block b h := by
+  ext i j
+  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
+    norm_num [blockAt8,block,Matrix.mul_apply,Fin.sum_univ_succ,
+      Fin.ofNat,hb]
+
+@[simp] theorem blockAt8_add (a b : M R 8) (g h : Fin 2) :
+    blockAt8 (a+b) g h=blockAt8 a g h+blockAt8 b g h := rfl
+@[simp] theorem blockAt8_sub (a b : M R 8) (g h : Fin 2) :
+    blockAt8 (a-b) g h=blockAt8 a g h-blockAt8 b g h := rfl
+@[simp] theorem blockAt8_smul (c : R) (a : M R 8) (g h : Fin 2) :
+    blockAt8 (c • a) g h=c • blockAt8 a g h := rfl
+
+theorem scalar_central (c : R) (a : M R 8) :
+    Commute (c • (1 : M R 8)) a := by
+  show (c • (1 : M R 8))*a=a*(c • (1 : M R 8))
+  rw [Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one]
+
+/-- C195-F root swap with the two scalar affine-inverse identities.
+No cubic coefficient vanishing and no commutation of odd slices
+is assumed. This is valid over the quotient coordinate ring. -/
+theorem full_root_swap (hl hm jl jm n : M R 8) (q r : R)
+    (h1 : jl*hl=q • (1 : M R 8)) (h2 : hl*jl=q • (1 : M R 8))
+    (h3 : hm*jm=r • (1 : M R 8)) (h4 : jm*hm=r • (1 : M R 8)) :
+    (hm*jl)*CommutatorIdentities.cross hl jm n*(jl*hm)=
+      -(q*r) • CommutatorIdentities.cross hm jl n := by
+  have h := CommutatorIdentities.root_swap hl hm jl jm n
+    (q • (1 : M R 8)) (r • (1 : M R 8))
+    (scalar_central q) (scalar_central r) h1 h2 h3 h4
+  simpa only [Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,
+    Matrix.mul_one,smul_smul,neg_smul] using h
+
+/-- First group of sixteen rows in the archived cross operator.
+The two remainders here are the actual cross numerators in the
+cubic quotient (subtracting a multiple of the cubic is immaterial).
+This is the exact matrix-to-Kronecker binding of the swap equation. -/
+theorem swap_row (a : Data R) (g : Fin 2) (c d : R) (el em : M R 8)
+    (hh : Even8 (H a.right d)) (hj : Even8 (J a.left c))
+    (hs : (H a.right d*J a.left c)*em*(J a.left c*H a.right d)=
+      -(q a.left c*q a.right d) • el) :
+    (sample a g c d).q • vec (offBlock el g)+
+      (sample a g c d).K.mulVec (vec (offBlock em g))=0 := by
+  have he := congrArg (fun M : M R 8 => offBlock M g) hs
+  unfold offBlock at he
+  rw [blockAt8_right _ _ (even8_mul hj hh),
+    blockAt8_left _ _ (even8_mul hh hj),blockAt8_smul] at he
+  change (q a.left c*q a.right d) • vec (offBlock el g)+
+    (kron (block (H a.right d*J a.left c) g)
+      (block (J a.left c*H a.right d) (other g)).transpose).mulVec
+        (vec (offBlock em g))=0
+  rw [kron_action,offBlock,he,vec_smul,neg_smul,add_neg_cancel]
+
+/-- The divided-difference projector annihilates the actual
+full-matrix cross numerator. The only spectral premise is common
+even characteristic polynomial, as in C191. -/
+theorem projector_cross (h j n : M R 8) (g : Fin 2)
+    (hh : Even8 h) (hj : Even8 j)
+    (hc : (block (h*j) g).charpoly=(block (h*j) (other g)).charpoly) :
+    (projector h j g).mulVec
+      (vec (offBlock (CommutatorIdentities.cross h j n) g))=0 := by
+  apply projector_annihilates h j g _ (offBlock (n*j) g) hc
+  have he := congrArg (fun M : M R 8 => offBlock M g)
+    (CommutatorIdentities.cross_normalized h j n)
+  unfold offBlock CommutatorIdentities.bracket at he
+  rw [blockAt8_right _ _ hj,blockAt8_sub,
+    blockAt8_left _ _ (even8_mul hh hj),
+    blockAt8_right _ _ (even8_mul hh hj)] at he
+  exact he
+
+/-- All 48 interior cross rows follow from the actual matrix
+numerators, the affine-inverse identities and even characteristic
+equality. This theorem does not use any rank witness. -/
+theorem interior_constraints (a : Data R) (g : Fin 2) (c d : R)
+    (n el em : M R 8)
+    (hHl : Even8 (H a.left c)) (hHm : Even8 (H a.right d))
+    (hJl : Even8 (J a.left c)) (hJm : Even8 (J a.right d))
+    (h1 : J a.left c*H a.left c=q a.left c • (1 : M R 8))
+    (h2 : H a.left c*J a.left c=q a.left c • (1 : M R 8))
+    (h3 : H a.right d*J a.right d=q a.right d • (1 : M R 8))
+    (h4 : J a.right d*H a.right d=q a.right d • (1 : M R 8))
+    (hcl : (block (H a.right d*J a.left c) g).charpoly=
+      (block (H a.right d*J a.left c) (other g)).charpoly)
+    (hcm : (block (H a.left c*J a.right d) g).charpoly=
+      (block (H a.left c*J a.right d) (other g)).charpoly)
+    (hel : el=CommutatorIdentities.cross (H a.right d) (J a.left c) n)
+    (hem : em=CommutatorIdentities.cross (H a.left c) (J a.right d) n) :
+    (sample a g c d).q • vec (offBlock el g)+
+        (sample a g c d).K.mulVec (vec (offBlock em g))=0 ∧
+      (sample a g c d).P.mulVec (vec (offBlock el g))=0 ∧
+      (sample a g c d).Q.mulVec (vec (offBlock em g))=0 := by
+  constructor
+  · apply swap_row a g c d el em hHm hJl
+    rw [hel,hem]
+    exact full_root_swap _ _ _ _ _ _ _ h1 h2 h3 h4
+  · constructor
+    · rw [hel]
+      exact projector_cross _ _ n g hHm hJl hcl
+    · rw [hem]
+      exact projector_cross _ _ n g hHl hJm hcm
+
 end Brent.Paper2.Nonlinear.CrossProjectorBinding
