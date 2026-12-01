@@ -178,12 +178,11 @@ generic rational zero section. This is a scalar unit certificate
 at the original rank-84 rational graph point, not a new family
 assumption. -/
 theorem zero_derivative : (pBar.map rho).derivative.eval zeroInput.b≠0 := by
-  open GenericCubicLocal in
-  have hE : RegularAt.MatAt ctx (ZeroSection.evenCorrection b)
+  have hE : RegularAt.MatAt GenericCubicLocal.ctx (ZeroSection.evenCorrection b)
       (ZeroSection.evenCorrection Receiving.anchorBase) := by
-    obtain ⟨_,_,hV,_,_,_,_,_,_,_⟩ := gauge_regular
-    exact RegularAt.matrix_mul ctx inverseVertex_regular
-      (RegularAt.matrix_sub ctx (RegularAt.matrix_one ctx) hV)
+    obtain ⟨_,_,hV,_,_,_,_,_,_,_⟩ := GenericCubicLocal.gauge_regular
+    exact RegularAt.matrix_mul GenericCubicLocal.ctx inverseVertex_regular
+      (RegularAt.matrix_sub GenericCubicLocal.ctx (RegularAt.matrix_one GenericCubicLocal.ctx) hV)
   have ha : RegularAt.At GenericCubicLocal.ctx zeroInput.a
       (ZeroSection.input Receiving.anchorBase).a := hE 0 0
   have hb : RegularAt.At GenericCubicLocal.ctx zeroInput.b
