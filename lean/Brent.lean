@@ -425,3 +425,6 @@ import Brent.Paper2.Geometry.AbsoluteRecoveredFactors
 import Brent.Paper2.Geometry.AbsolutePencilBinding
 import Brent.Paper2.Geometry.AbsoluteFullTotal
 import Brent.Paper2.Residual.ActualRulingClosed
+import Brent.Paper2.Geometry.ActualJacobianKernelData
+import Brent.Paper2.Geometry.ActualJacobianRank
+import Brent.Paper2.Geometry.MarkedCoreFrameBridge
