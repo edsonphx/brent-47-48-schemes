@@ -122,9 +122,12 @@ theorem rank_le_of_raw (A T s r c : E) (U : Full (R:=E))
         noncomm_ring
       _ = U := by
         rw [Units.inv_mul,Units.mul_inv,one_mul,mul_one,Matrix.mul_assoc,hWi,mul_one]
-  rw [← hrec]
-  exact (Matrix.rank_mul_le_left _ _).trans
-    ((Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_right _ _))
+  calc
+    U.rank = ((↑L⁻¹ : Matrix (Fin 8) (Fin 8) E)*raw A T s r c U*
+      (↑R⁻¹ : Matrix (Fin 64) (Fin 64) E)*Wi).rank := congrArg Matrix.rank hrec.symm
+    _ ≤ (raw A T s r c U).rank :=
+      (Matrix.rank_mul_le_left _ _).trans
+        ((Matrix.rank_mul_le_left _ _).trans (Matrix.rank_mul_le_right _ _))
 
 end Linear
 
