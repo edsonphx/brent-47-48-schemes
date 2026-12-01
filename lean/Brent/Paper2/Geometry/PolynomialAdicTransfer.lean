@@ -112,7 +112,7 @@ theorem seriesMap_surjective (hf : Function.Surjective f) :
   obtain ⟨a,rfl⟩ := AdicCompletion.mk_surjective (J f) A b
   have hd (n : Nat) : a.val (n+1)-a.val n∈J f^n := by
     apply Ideal.Quotient.eq.mp
-    exact AdicCompletion.Ideal.mk_eq_mk (by omega : n≤n+1) a
+    exact AdicCompletion.Ideal.mk_eq_mk (J f) (by omega : n≤n+1) a
   have hl (n : Nat) : ∃ p : P σ, p∈MvPolynomial.idealOfVars σ Rat^n ∧
       f p=a.val (n+1)-a.val n := by
     have h := hd n
