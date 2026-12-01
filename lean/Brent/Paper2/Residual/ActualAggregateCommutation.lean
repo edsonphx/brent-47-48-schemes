@@ -104,10 +104,12 @@ theorem poly_comm (J : M Hull) (a b : I → Hull) :
 
 theorem pol_comm (l : Fin 2) (i j : I) : Commute (pol l i) (pol l j) := by
   show pol l i*pol l j=pol l j*pol l i
-  simp only [pol,Finset.sum_mul,Matrix.mul_sum,Matrix.smul_mul]
+  conv_lhs => rw [pol]
+  conv_rhs => rw [show pol l i=∑ a : Fin 4, coeff l i a • gen l^(2*a.val+parity i) from rfl]
+  simp only [Finset.sum_mul,Matrix.mul_sum,Matrix.smul_mul,Matrix.mul_smul]
   apply Finset.sum_congr rfl
   intro a _
-  rw [(pow_comm_pol l j (2*a.val+parity i)).eq,Matrix.mul_smul]
+  rw [(pow_comm_pol l j (2*a.val+parity i)).eq]
 
 theorem poly_pol_comm (l : Fin 2) (a : I → Hull) (j : I) :
     Commute (poly (gen l) a) (pol l j) := by
