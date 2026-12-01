@@ -87,6 +87,7 @@ theorem physical_W (p : Base K) (u : UnitOpen p) (t : K)
     p.s*p.r^2*Wtotal p h i at hz
   unfold deltaW
   rw [Wstar_entry,Wstar_entry,donDen_flip,scale_flip]
+  simp only [neg_mul_neg]
   have hf : rowCol (flip p) i=rowCol p i := rfl
   have hc : cgDen (flip p)=cgDen p := rfl
   rw [hf,hc]
