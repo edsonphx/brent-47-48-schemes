@@ -10,7 +10,7 @@ open RelativePivotHull (Hull)
 open RelativeActualTensor (pair target difference)
 open RelativePhysicalError (combine permute)
 open ActualGroupFrames (W W_mark W_moving W_alternate)
-open RelativeMovingFrames (physicalFrame physicalReceiver regularReference regularReference_binding)
+open RelativeMovingFrames (physicalFrame physicalReceiver regularReference regularReference_binding upperSelect)
 open RelativeReferenceLift
 open RelativeNormal (hullJet hullJet_fst)
 open RationalAnchor (I mode moving group)
