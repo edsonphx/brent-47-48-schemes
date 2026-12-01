@@ -434,3 +434,14 @@ import Brent.Paper2.Geometry.ActualCoreDimension
 import Brent.Paper2.Residual.ActualReceiverCyclic
 import Brent.Paper2.Residual.ActualRulingBinding
 import Brent.Paper2.Residual.RulingSquareReconciliation
+
+import Brent.Paper2.Geometry.MovingCoreFrameData
+import Brent.Paper2.Geometry.MovingCoreFrameCleared
+import Brent.Paper2.Geometry.MovingCoreFrameChecks
+import Brent.Paper2.Geometry.MovingCoreFrameAlgebra
+import Brent.Paper2.Geometry.PolynomialAdicTransfer
+import Brent.Paper2.Geometry.MovingCoreBase
+import Brent.Paper2.Geometry.MovingCoreNormalization
+import Brent.Paper2.Geometry.MovingCoreSlice
+import Brent.Paper2.Geometry.MovingCoreSliceInverse
+import Brent.Paper2.Geometry.MovingCoreDimensionTransfer
