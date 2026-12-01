@@ -117,17 +117,52 @@ def cubic (a : Data R) (c d : R) : R :=
   split_ifs <;> simp [SmallDet.c1,SmallDet.c2,SmallDet.c3,SmallDet.principal2,
     SmallDet.det3,Matrix.submatrix_apply,Matrix.map_apply]
 
+private theorem map_matrix_add (f : R →+* S) {n : Nat} (a b : M R n) :
+    (a+b).map f=a.map f+b.map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.add_apply]
+
+private theorem map_matrix_sub (f : R →+* S) {n : Nat} (a b : M R n) :
+    (a-b).map f=a.map f-b.map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.sub_apply]
+
+private theorem map_matrix_sum (f : R →+* S) {n : Nat} {ι : Type*}
+    [Fintype ι] (a : ι → M R n) :
+    (∑ i,a i).map f=∑ i,(a i).map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.sum_apply]
+
+private theorem map_matrix_smul (f : R →+* S) {n : Nat} (c : R) (a : M R n) :
+    (c • a).map f=f c • a.map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul]
+
+private theorem map_matrix_transpose (f : R →+* S) {n : Nat} (a : M R n) :
+    a.transpose.map f=(a.map f).transpose := rfl
+
+private theorem map_matrix_one (f : R →+* S) {n : Nat} :
+    (1 : M R n).map f=1 := by
+  ext i j
+  by_cases h : i=j <;> simp [Matrix.map_apply,Matrix.one_apply,h]
+
+private theorem map_matrix_zero (f : R →+* S) {n : Nat} :
+    (0 : M R n).map f=0 := by
+  ext i j
+  simp [Matrix.map_apply]
+
 @[simp] theorem map_projector (f : R →+* S) (h j : M R 8) (g : Fin 2) :
     (projector h j g).map f=projector (h.map f) (j.map f) g := by
   -- Use the matrix ring homomorphism so powers and finite sums map
   -- without expanding the 16-by-16 matrix products.
   unfold projector
-  simp [Matrix.map_mul,Matrix.map_add,Matrix.map_pow,Matrix.map_sum,
-    Matrix.map_smul,Matrix.map_transpose,apply_ite]
+  simp [Matrix.map_mul,Matrix.map_pow,apply_ite,
+    map_matrix_add, map_matrix_sum, map_matrix_smul, map_matrix_transpose,
+    map_matrix_one, map_matrix_zero]
 
 theorem sample_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R) :
     CrossCoefficient.mapSample f (sample a g c d)=sample (a.map f) g (f c) (f d) := by
-  simp [CrossCoefficient.mapSample,sample,Data.map,Matrix.map_mul,Matrix.map_transpose]
+  simp [CrossCoefficient.mapSample,sample,Data.map,Matrix.map_mul,map_matrix_transpose]
 
 theorem data_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R) :
     CrossCoefficient.mapData f (coefficientData a g c d)=
@@ -142,7 +177,7 @@ theorem row_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R)
 
 theorem cubic_map (f : R →+* S) (a : Data R) (c d : R) :
     f (cubic a c d)=cubic (a.map f) (f c) (f d) := by
-  simp [cubic,Data.map,Matrix.map_sub]
+  simp [cubic,Data.map,map_matrix_sub]
 
 def polyRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
     MvPolynomial (Fin 2) R := row (a.map C) g (X 0) (X 1) i k
@@ -159,18 +194,26 @@ theorem eval_polyRow (f : R →+* S) (a : Data R) (g : Fin 2) (c d : S)
     (i : Fin 96) (k : Fin 160) :
     eval ![c,d] (MvPolynomial.map f (polyRow a g i k))=
       row (a.map f) g c d i k := by
-  rw [← eval₂_map]
+  rw [eval_map]
   change eval₂Hom f ![c,d] (polyRow a g i k)=_
   rw [polyRow,row_map,map_map_data]
-  simp [eval₂Hom_C,eval₂Hom_X']
+  have hf : (eval₂Hom f (![c,d] : Fin 2 → S)).comp C=f := by
+    ext x
+    exact eval₂Hom_C f _ x
+  rw [hf]
+  simp
 
 theorem eval_polyCubic (f : R →+* S) (a : Data R) (c d : S) :
     eval ![c,d] (MvPolynomial.map f (polyCubic a))=
       cubic (a.map f) c d := by
-  rw [← eval₂_map]
+  rw [eval_map]
   change eval₂Hom f ![c,d] (polyCubic a)=_
   rw [polyCubic,cubic_map,map_map_data]
-  simp [eval₂Hom_C,eval₂Hom_X']
+  have hf : (eval₂Hom f (![c,d] : Fin 2 → S)).comp C=f := by
+    ext x
+    exact eval₂Hom_C f _ x
+  rw [hf]
+  simp
 
 open CrossRuling (F)
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
