@@ -79,6 +79,49 @@ theorem adic_le_mark :
   rintro _ ⟨i,rfl⟩
   exact marked_variables i
 
+theorem mark_presentation :
+    mark.comp presentation=MvPolynomial.eval (fun _ : Vars => (0 : Rat)) := by
+  apply MvPolynomial.ringHom_ext
+  · intro a
+    simp [mark,presentation,scalar,rawMark_poly]
+  · intro i
+    simpa only [RingHom.comp_apply,MvPolynomial.eval_X] using marked_variables i
+
+theorem polynomial_origin_ideal (p : MvPolynomial Vars Rat)
+    (hp : MvPolynomial.eval (fun _ : Vars => (0 : Rat)) p=0) :
+    p∈MvPolynomial.idealOfVars Vars Rat := by
+  let ev := MvPolynomial.eval (fun _ : Vars => (0 : Rat))
+  have h : ∀ q : MvPolynomial Vars Rat,
+      q-C (ev q)∈MvPolynomial.idealOfVars Vars Rat := by
+    intro q
+    induction q using MvPolynomial.induction_on with
+    | C a => simp [ev]
+    | add p q hp hq =>
+      rw [map_add,map_add,show p+q-(C (ev p)+C (ev q))=
+        (p-C (ev p))+(q-C (ev q)) by ring]
+      exact Ideal.add_mem _ hp hq
+    | mul_X p i hp =>
+      have hX : X i∈MvPolynomial.idealOfVars Vars Rat :=
+        Ideal.subset_span ⟨i,rfl⟩
+      have hz : ev (p*X i)=0 := by simp [ev]
+      rw [hz,map_zero,sub_zero]
+      exact Ideal.mul_mem_left _ _ hX
+  have hh := h p
+  change ev p=0 at hp
+  simpa [hp] using hh
+
+/-- The completion ideal is precisely the distinguished maximal ideal,
+not an ideal at an unrelated affine point. -/
+theorem adic_eq_mark :
+    PolynomialAdicTransfer.J presentation=RingHom.ker mark := by
+  apply le_antisymm adic_le_mark
+  intro a ha
+  obtain ⟨p,rfl⟩ := presentation_surjective a
+  have hp : MvPolynomial.eval (fun _ : Vars => (0 : Rat)) p=0 := by
+    rw [←mark_presentation]
+    exact ha
+  exact Ideal.mem_map_of_mem presentation (polynomial_origin_ideal p hp)
+
 abbrev Completed := PolynomialAdicTransfer.completion presentation
 abbrev S := MvPowerSeries Vars Rat
 
