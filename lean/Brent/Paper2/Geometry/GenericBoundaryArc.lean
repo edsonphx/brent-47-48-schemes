@@ -19,6 +19,10 @@ open RelativeReceivingRoot (offset slope cubicPolynomial map_cubicPolynomial cub
 open MvPowerSeries
 noncomputable section
 local instance : DecidableEq F := Classical.decEq F
+local instance : Fact (Irreducible GenericCubicLocal.genericPolynomial) :=
+  ⟨GenericCubicLocal.generic_irreducible⟩
+local instance : CharZero Component :=
+  CharZero.of_injective coefficient coefficient.injective
 
 abbrev GraphP := MvPolynomial (Fin 6) Rat
 abbrev Series := MvPowerSeries (Fin 2) F
