@@ -313,3 +313,24 @@ import Brent.Paper2.Residual.ActualAggregateCommutation
 import Brent.Paper2.Residual.ActualGroupGrading
 import Brent.Paper2.Residual.ActualTargetBinding
 import Brent.Paper2.Residual.ActualTargetPencils
+
+import Brent.Paper2.Residual.RelativeJetArithmetic
+import Brent.Paper2.Residual.RelativeVerticalFirstRow
+import Brent.Paper2.Residual.RelativeFixedGraphJets
+import Brent.Paper2.Residual.RelativeFixedRuling
+import Brent.Paper2.Residual.RelativeEvenDerivative
+import Brent.Paper2.Residual.RelativeFixedFrame
+import Brent.Paper2.Residual.RelativeVerticalRank
+import Brent.Paper2.Nonlinear.DonorPolynomial
+import Brent.Paper2.Nonlinear.DonorAlgebra
+import Brent.Paper2.Nonlinear.GraphReflection
+import Brent.Paper2.Nonlinear.ActualDonorCompatibility
+import Brent.Paper2.Nonlinear.DonorWordSpan
+import Brent.Paper2.Residual.ActualDonorWordSpan
+import Brent.Paper2.Residual.ActualTargetWordAlgebra
+import Brent.Paper2.Residual.ActualCanonicalAlgebra
+import Brent.Paper2.Residual.ActualAlternateTargets
+import Brent.Paper2.Residual.ActualReflectedTarget
+import Brent.Paper2.Residual.ActualTargetAlgebra
+import Brent.Paper2.Residual.ActualTargetSpanDescent
+import Brent.Paper2.Residual.ActualPhysicalClosure
