@@ -53,7 +53,10 @@ theorem reference_inverse_left (b : GraphBase K) (x : K)
 -- The source checks below identify the characteristic-zero anchor input.
 -- They do not assert generic vanishing from the anchor.
 theorem anchor_physical : anchorBase.physical = PhysicalSource.anchor := by
-  decide
+  change PhysicalSource.Base.mk (3 : Rat) 5 6 3 (-6)
+    (4*3*5*(-5/2)/(3+5)^2-(-6)) =
+      PhysicalSource.Base.mk (3 : Rat) 5 6 3 (-6) (117/32)
+  congr 1 <;> decide
 
 theorem anchor_X : Receiving.X anchorBase = PhysicalSource.X := by
   unfold Receiving.X PhysicalSource.X
@@ -63,7 +66,6 @@ theorem anchor_X : Receiving.X anchorBase = PhysicalSource.X := by
 theorem anchor_Q : Receiving.Q anchorBase = PhysicalSource.weighted := by
   unfold Receiving.Q PhysicalSource.weighted
   rw [cache_eq, anchor_X, anchor_physical]
-  rfl
 
 theorem weightedZ_anchor : weightedZ anchorBase = PhysicalSource.Z := by
   unfold weightedZ PhysicalSource.Z
