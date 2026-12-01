@@ -103,14 +103,18 @@ theorem exists_cover : Nonempty (Cover hr) := by
   · intro g
     fin_cases g
     · exact hu₀
-    · simpa only [U,λ,Fin.reduceEq,if_false,hG₁f] using hd₁
+    · change (↑B₁⁻¹ : M R)*(generator 1).map f*(B₁ : M R)=
+          Matrix.diagonal (roots t₁)
+      rw [← hG₁f]
+      exact hd₁
   · intro x y h
     change PrimeSpectrum.comap ((base t₁).comp t₀.base.toRingHom) x <
       PrimeSpectrum.comap ((base t₁).comp t₀.base.toRingHom) y
     rw [PrimeSpectrum.comap_comp_apply,PrimeSpectrum.comap_comp_apply]
     exact t₀.strict_comap (strict_base_comap t₁ h)
   · change (9 : WithBot ℕ∞) ≤ ringKrullDim (Local t₁)
-    rw [Local,t₁.dim_eq]
+    have hdim : ringKrullDim (Local t₁)=ringKrullDim (Local t₀) := t₁.dim_eq
+    rw [hdim]
     exact hdim₀
 
 /-- Both exact unit references lift to the same cover. -/
