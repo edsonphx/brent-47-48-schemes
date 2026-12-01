@@ -40,7 +40,7 @@ receiver-rank equation. -/
 theorem coordinates_normal (s : CompatibleSource) (j : Aug) :
     subst s.a (coordinates RelativeTarget.target (Sum.inr j))=0 := by
   by_cases hj : j.val<172
-  · simpa [coordinates,hj] using s.totals ⟨j.val,hj⟩
+  · simpa [coordinates,hj] using s.totals (ActualAnchor.selected ⟨j.val,hj⟩)
   · simpa [coordinates,hj] using s.rankFour
 
 noncomputable def b (s : CompatibleSource) : Vars → Source :=
