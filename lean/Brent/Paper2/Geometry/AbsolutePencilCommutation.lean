@@ -284,7 +284,7 @@ theorem slice_field (g : Fin 2) (k : Fin 8) :
     rw [hrel,← full_linear]
     apply congrArg full
     funext k
-    exact (linear_mul _ _ _)
+    exact (linear_mul _ _ _).symm
   have hcanon : full (fun k => (slice g k).map intoField)=
       full (fun k => left*middle g k*(refField g*right)) := by
     calc
