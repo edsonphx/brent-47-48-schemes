@@ -260,4 +260,169 @@ theorem actual_inverse (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
   rw [Matrix.mul_smul,actual_left b u x c hd hc hr hR hL,
     smul_smul,inv_mul_cancel₀ hq,one_smul]
 
+
+/-- The mixed coefficient of the Pfaffian inverse identity. This
+is a full alternating-matrix identity, before any specialization. -/
+theorem pfAdj_mixed (G Z : M4 (K:=K))
+    (hG : G.transpose= -G) (hZ : Z.transpose= -Z) :
+    G*PfaffianAdjugate.adj (entries Z)+
+      Z*PfaffianAdjugate.adj (entries G)=mixed G Z • (1 : M4) := by
+  have h := PfaffianAdjugate.pencil_inverse (entries G) (entries Z) (1 : K)
+  rw [← skew_of_transpose G hG,← skew_of_transpose Z hZ] at h
+  simp only [one_smul] at h
+  have hpf : SkewProduct.pf (fun i => entries G i+1*entries Z i)=
+      pf G+mixed G Z+pf Z := by
+    simp [SkewProduct.pf,pf,entries,mixed]
+    ring
+  rw [hpf] at h
+  have hg := PfaffianAdjugate.left (entries G)
+  have hz := PfaffianAdjugate.left (entries Z)
+  rw [← skew_of_transpose G hG] at hg
+  rw [← skew_of_transpose Z hZ] at hz
+  calc
+    _ = (G+Z)*(PfaffianAdjugate.adj (entries G)+
+        PfaffianAdjugate.adj (entries Z))-
+        G*PfaffianAdjugate.adj (entries G)-
+        Z*PfaffianAdjugate.adj (entries Z) := by noncomm_ring
+    _ = _ := by
+      rw [h,hg,hz]
+      change (pf G+mixed G Z+pf Z) • (1 : M4)-
+        pf G • (1 : M4)-pf Z • (1 : M4)=_
+      module
+
+/-- Exact Pfaffian numerator of the constant affine inverse
+coefficient, in either actual parity block. -/
+theorem pfAdj_J0 (b : GraphBase K) (x : K)
+    (hR : (refR b x).det≠0) (g : Fin 2) :
+    pf (block (Gfull b x) g) • block (refJ0 b x) g=
+      PfaffianAdjugate.adj (entries (block (Gfull b x) g))*
+        block (Lfull b x) g := by
+  let G := block (Gfull b x) g
+  let L := block (Lfull b x) g
+  let R := block (refR b x) g
+  let Ri := block (refJ0 b x) g
+  have hG : G=L*R := block_mul _ _ (L_even b x) g
+  have hR' : R*Ri=1 := block_right_inv _ (reference_even b x) hR g
+  have hs : G.transpose= -G := by
+    dsimp [G]
+    rw [← block_transpose,G_skew]
+    rfl
+  have ha := PfaffianAdjugate.right (entries G)
+  rw [← skew_of_transpose G hs] at ha
+  change PfaffianAdjugate.adj (entries G)*G=pf G • (1 : M4) at ha
+  change pf G • Ri=PfaffianAdjugate.adj (entries G)*L
+  calc
+    _ = (PfaffianAdjugate.adj (entries G)*G)*Ri := by
+      rw [ha,Matrix.smul_mul,one_mul]
+    _ = (PfaffianAdjugate.adj (entries G)*L)*(R*Ri) := by
+      rw [hG]
+      noncomm_ring
+    _ = _ := by rw [hR',mul_one]
+
+/-- The scalar coefficient in the affine inverse is the normalized
+mixed Pfaffian in either actual parity block. -/
+theorem refS_pf_block (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0)
+    (hL : (Lfull b x).det≠0) (g : Fin 2) :
+    refS b x=mixed (block (Gfull b x) g) (block (weightedZ b) g)/
+      pf (block (Gfull b x) g) := by
+  have h0 := (actual_block b u x hd hc hr hR hL 0).2
+  have h : refS b x=mixed (block (Gfull b x) 0)
+      (block (weightedZ b) 0)/pf (block (Gfull b x) 0) := by
+    change Matrix.trace (block (refA b x) 0)/2=_
+    rw [h0]
+    ring
+  fin_cases g
+  · exact h
+  · rw [← pfG_common b u x,← mixed_common b u hd hc hr x]
+    exact h
+
+/-- Exact Pfaffian numerator of the linear affine inverse
+coefficient. Unlike division by U, this proof requires no extra
+unit condition on the weighted alternating matrix Z. -/
+theorem pfAdj_J1 (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0)
+    (hL : (Lfull b x).det≠0) (g : Fin 2) :
+    pf (block (Gfull b x) g) • block (refJ1 b x) g=
+      PfaffianAdjugate.adj (entries (block (weightedZ b) g))*
+        block (Lfull b x) g := by
+  let G := block (Gfull b x) g
+  let Z := block (weightedZ b) g
+  let L := block (Lfull b x) g
+  let R := block (refR b x) g
+  let Ri := block (refJ0 b x) g
+  let U := block (refU b x) g
+  let A := block (refA b x) g
+  let J := block (refJ1 b x) g
+  let Li := block (inv (Lfull b x)) g
+  have hG : G=L*R := block_mul _ _ (L_even b x) g
+  have hU : L*U=Z := by
+    have h := congrArg (fun M : M8 => block M g) (reference_pairing b x hL)
+    change block (Lfull b x*refU b x) g=Z at h
+    rwa [block_mul _ _ (L_even b x)] at h
+  have hRi : R*Ri=1 := block_right_inv _ (reference_even b x) hR g
+  have hRi' : Ri*R=1 := block_left_inv _ (reference_even b x) hR g
+  have hLi : Li*L=1 := block_left_inv _ (L_even b x) hL g
+  have hA : A=U*Ri := by
+    dsimp [A,refA]
+    rw [cache_eq,block_mul]
+    rw [refU,cache_eq,cache_eq]
+    exact even_mul (even_inv (L_even b x) hL) (Z_even b u hd)
+  have hJ : J=Ri*(refS b x • (1 : M4)-A) := by
+    dsimp [J,refJ1]
+    rw [cache_eq,block_mul _ _ (even_inv (reference_even b x) hR),
+      block_sub,block_smul,block_one]
+    rfl
+  have hGs : G.transpose= -G := by
+    dsimp [G]
+    rw [← block_transpose,G_skew]
+    rfl
+  have hZs : Z.transpose= -Z := Z_block_skew b u hd hc hr g
+  have h0 : pf G • Ri=PfaffianAdjugate.adj (entries G)*L :=
+    pfAdj_J0 b x hR g
+  have hS : pf G*refS b x=mixed G Z := by
+    rw [refS_pf_block b u x hd hc hr hR hL g]
+    change pf G*(mixed G Z/pf G)=mixed G Z
+    field_simp [pfG_ne b x hR hL g]
+  have hleft : G*(pf G • J)=
+      (mixed G Z) • L-Z*(PfaffianAdjugate.adj (entries G)*L) := by
+    calc
+      _ = pf G • (L*(R*Ri)*(refS b x • (1 : M4)-A)) := by
+        rw [hG,hJ,Matrix.mul_smul]
+        congr 1
+        noncomm_ring
+      _ = pf G • (refS b x • L-Z*Ri) := by
+        rw [hRi,mul_one,Matrix.mul_sub,Matrix.mul_smul,mul_one,hA,
+          ← mul_assoc,hU]
+      _ = _ := by
+        rw [smul_sub,smul_smul,hS,← Matrix.mul_smul,h0]
+  have heq : G*(pf G • J)=G*(PfaffianAdjugate.adj (entries Z)*L) := by
+    rw [hleft,← mul_assoc Z,← mul_assoc G]
+    have h := congrArg (fun M : M4 => M*L) (pfAdj_mixed G Z hGs hZs)
+    rw [Matrix.add_mul,Matrix.smul_mul,one_mul] at h
+    exact (eq_sub_of_add_eq h).symm
+  have hGI : (Ri*Li)*G=1 := by
+    rw [hG]
+    calc
+      _ = Ri*(Li*L)*R := by noncomm_ring
+      _ = _ := by rw [hLi,mul_one,hRi']
+  have h := congrArg (fun M : M4 => (Ri*Li)*M) heq
+  simpa only [← mul_assoc,hGI,one_mul] using h
+
+/-- C195-I inverse formula with the original physical gauge on the
+right, including both constant and linear coefficients. -/
+theorem pfAdj_affine (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0)
+    (hL : (Lfull b x).det≠0) (g : Fin 2) :
+    pf (block (Gfull b x) g) • block (refJ0 b x+c • refJ1 b x) g=
+      (PfaffianAdjugate.adj (entries (block (Gfull b x) g))+
+        c • PfaffianAdjugate.adj (entries (block (weightedZ b) g)))*
+          block (Lfull b x) g := by
+  rw [block_add,block_smul,smul_add,smul_comm (pf (block (Gfull b x) g)) c,
+    pfAdj_J0 b x hR g,pfAdj_J1 b u x hd hc hr hR hL g,
+    Matrix.add_mul,Matrix.smul_mul]
+
 end Brent.Paper2.Nonlinear.Receiving.ActualAffineInverse
