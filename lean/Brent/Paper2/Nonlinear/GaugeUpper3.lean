@@ -14,7 +14,7 @@ theorem upper_binding3 (A T s r c z w : K) (u : GaugeOpen A T s r c)
   have hrs : r*s+1≠0 := by simpa [mul_comm,add_comm] using u.sr1
   have hsr' : s*r+1≠0 := by simpa [add_comm] using u.sr1
   fin_cases i <;> fin_cases j <;>
-    simp [gaugedUpper,diagonalG,diagonalC,upperSign,pencil,parityA,parityB,parityC,
+    simp [gaugedUpper,diagonalG,diagonalC,sign,pencil,parityA,parityB,parityC,
       parityA0,parityB0,parityC0,graph_d A T s r c u,graph_e A T s r c u,
       graph_n A T s r c u,graphModuli,upper,graded,H,Hpoly,H0,H1,flip,flipT,
       sourceDen,PhysicalSource.k,oddSign,columnSign,Fin.sum_univ_succ] <;>

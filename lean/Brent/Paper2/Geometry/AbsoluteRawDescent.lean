@@ -2,10 +2,8 @@ import Brent.Paper2.Geometry.AbsoluteGraphDescent
 import Brent.Paper2.Nonlinear.CommonGaugeBinding
 import Brent.Paper2.Nonlinear.OrderedFactorTheorem
 
-/-! Raw-coordinate descent. The odd pencil sign is a diagonal
-operator on the 64 column coordinates of the first-mode flattening.
-It is not asserted to be an independent change of the second and third
-tensor modes. This distinction matters for ordered spectral recovery. -/
+/-! Raw-coordinate descent. The common sign conjugation separates into two diagonal mode changes.
+In particular this is not a slice-dependent sign operation. -/
 namespace Brent.Paper2.Geometry.AbsoluteRawDescent
 open scoped BigOperators
 open Nonlinear OriginalFrames OriginalTotal
@@ -25,34 +23,25 @@ theorem pairCol_colPair : ∀ j : Fin 64, pairCol (colPair j)=j := by decide
 def columnEquiv : Fin 64 ≃ Fin 8 × Fin 8 :=
   ⟨colPair,pairCol,pairCol_colPair,colPair_pairCol⟩
 
-/-- On a graded slice, the upper right sign is determined by the
-column alone. This same multiplier works on the lower diagonal
-support, even though the lower gauge was written with two signs. -/
-def twist (i j : Fin 8) : K :=
-  if (i.val/4+j.val/4)%2=0 then 1 else PhysicalSource.columnSign (Fin.ofNat 4 j.val)
+def leftScale (A T s r : K) (i : Fin 8) : K :=
+  sign i / diagonalG A T s r i
 
-theorem twist_sq (i j : Fin 8) : (twist (K:=K) i j)^2=1 := by
-  unfold twist PhysicalSource.columnSign
-  split_ifs <;> ring
-
-theorem twist_on_grade (h : Fin 4) (i j : Fin 8)
-    (hg : (i.val/4+j.val/4)%2=h.val/2) :
-    twist (K:=K) i j=upperSign h j := by
-  unfold twist upperSign
-  rw [hg]
-  have hh : h.val/2=0 ↔ h.val<2 := by omega
-  rw [hh]
-
-theorem twist_on_lower (h : Fin 4) (i j : Fin 8)
-    (hg : j.val=(i.val+4*(h.val/2))%8) :
-    twist (K:=K) i j=sign i*sign j := by
-  fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [twist,sign,PhysicalSource.columnSign,Fin.ofNat] at hg ⊢
+def rightScale (A T s r c : K) (j : Fin 8) : K :=
+  diagonalG A T s r j * diagonalC c j * sign j
 
 def weight (A T s r c : K) (j : Fin 64) : K :=
   let ij := colPair j
   (diagonalG A T s r ij.2*diagonalC c ij.2)/
-    diagonalG A T s r ij.1*twist ij.1 ij.2
+    diagonalG A T s r ij.1*sign ij.1*sign ij.2
+
+theorem weight_pair (A T s r c : K) (i j : Fin 8) :
+    weight A T s r c (pairCol (i,j)) =
+      leftScale A T s r i * rightScale A T s r c j := by
+  unfold weight
+  rw [colPair_pairCol]
+  unfold leftScale rightScale
+  simp only [div_eq_mul_inv]
+  ring
 
 def ungauge (A T s r c : K) (F : Full (R:=K)) : Full (R:=K) :=
   F*Matrix.diagonal (weight A T s r c)

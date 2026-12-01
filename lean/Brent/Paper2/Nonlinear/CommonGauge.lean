@@ -1,9 +1,7 @@
 import Brent.Paper2.Nonlinear.OrderedFactorTheorem
 import Brent.Paper2.Nonlinear.OriginalTotal
 
-/-! Exact diagonal gauges in verify_marked_base.py. The upper
-pencil uses the additional odd right sign; the lower pencil uses
-the two-sided fixed sign. All comparisons retain c as an independent
+/-! Exact diagonal gauges in verify_marked_base.py. Both pencils use the same two-sided fixed sign conjugation. All comparisons retain c as an independent
 fifth modulus, not as a sample on the graph curve. -/
 namespace Brent.Paper2.Nonlinear.OriginalTotal
 open scoped BigOperators
@@ -15,13 +13,14 @@ def diagonalG (A T s r : K) (i : Fin 8) : K :=
 def diagonalC (c : K) (i : Fin 8) : K :=
   if i.val%4<2 then 1 else c
 def sign (i : Fin 8) : K := if i.val<6 then 1 else -1
+/-- Legacy slice sign, retained solely for the regression audit. -/
 def upperSign (h : Fin 4) (j : Fin 8) : K :=
   if h.val<2 then 1 else PhysicalSource.columnSign (Fin.ofNat 4 j.val)
 
 def gaugedUpper (A T s r c : K) (h : Fin 4) : M8 :=
   fun i j => diagonalG A T s r i *
     pencil (graphModuli A T s r c) 0 h i j /
-    (diagonalG A T s r j*diagonalC c j)*upperSign h j
+    (diagonalG A T s r j*diagonalC c j)*sign i*sign j
 
 def gaugedLower (A T s r c : K) (h : Fin 4) : M8 :=
   fun i j => diagonalG A T s r i *
