@@ -131,8 +131,8 @@ theorem quadraticAxis_coeff (b : GraphBase K) (v : Input K) (l m : K) (i j : Fin
       (oddOddCoeff (EtaArchive.actualSource b) v l m i j).cc := by
   simp only [quadraticAxis,oddOddCoeff,commCoeff,ActualCubic.difference,
     tripleCoeff,oddAffine,inverseAffine,T,oddIndex,Fin.isValue,
-    Matrix.cons_val_zero,Matrix.cons_val_succ,if_true,if_false,
-    Matrix.add_apply,Matrix.sub_apply]
+    Matrix.cons_val_zero,Matrix.cons_val_succ,show (1 : Fin 2)≠0 by decide,
+    if_true,if_false,Matrix.add_apply,Matrix.sub_apply]
   ring
 
 def K3 (b : GraphBase K) (p x : K) : M8 :=
@@ -405,14 +405,19 @@ theorem degree_k2 (b : GraphBase K) (p : K) : DegreeLE (k2Poly b p) 4 := by
   · apply degree_sub
     · exact degree_mul (degree_mul (hF 0) hG) (hF 1)
     · exact degree_mul (degree_mul (hF 1) hG) (hF 0)
-  · apply degree_smul _ (degree_e b p)
-    apply degree_sub
-    · apply degree_sub
-      · apply degree_add
-        · exact degree_mul (degree_mul (hF 0) hZ) (hS 1)
-        · exact degree_mul (degree_mul (hS 0) hZ) (hF 1)
-      · exact degree_mul (degree_mul (hF 1) hZ) (hS 0)
-    · exact degree_mul (degree_mul (hS 1) hZ) (hF 0)
+  · have hmid : DegreeLE
+        (fPoly b p 0*(padj (PhysicalReference.weightedZ b)).map Polynomial.C*gsPoly b 1+
+         gsPoly b 0*(padj (PhysicalReference.weightedZ b)).map Polynomial.C*fPoly b p 1-
+         fPoly b p 1*(padj (PhysicalReference.weightedZ b)).map Polynomial.C*gsPoly b 0-
+         gsPoly b 1*(padj (PhysicalReference.weightedZ b)).map Polynomial.C*fPoly b p 0) 2 := by
+      apply degree_sub
+      · apply degree_sub
+        · apply degree_add
+          · exact degree_mul (degree_mul (hF 0) hZ) (hS 1)
+          · exact degree_mul (degree_mul (hS 0) hZ) (hF 1)
+        · exact degree_mul (degree_mul (hF 1) hZ) (hS 0)
+      · exact degree_mul (degree_mul (hS 1) hZ) (hF 0)
+    exact degree_smul hmid (degree_e b p)
 
 /-- Once the actual graph-boundary zero is supplied at the two
 distinct roots, the pure cubic numerator is a common matrix times Q. -/
