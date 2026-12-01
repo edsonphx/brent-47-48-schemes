@@ -143,6 +143,7 @@ theorem cache {j : Fin 3} {n m : Nat} {A : Matrix (Fin n) (Fin m) K}
 variable (direction : Fin 3) (hn : direction≠0)
 include hn
 
+omit hn in
 theorem ref_fixed (i : Fin 6) :
     Fixed direction (ctx.emb (referenceSeries i)) (RelativeTarget.baseMark i) := by
   let h : At ctx (ctx.emb (referenceSeries i)) (RelativeTarget.baseMark i) :=
@@ -230,8 +231,8 @@ theorem donor_regular (h : Fin 4) :
       simp [g,hgrade,a,b,hd] at hh ⊢
     all_goals first
       | exact sub hh.1 hh.2
-      | exact sub hh.1 (zero)
-  · exact zero
+      | exact sub hh.1 (zero direction)
+  · exact zero direction
 
 theorem shift_regular (h : Fin 4) :
     MatAt direction (OriginalTotal.shiftFromPhysical movingBase.physical h)
@@ -246,8 +247,8 @@ theorem shift_regular (h : Fin 4) :
     unfold PhysicalSource.diag
     by_cases hgrade : i.val<4 <;> by_cases hd : a=b <;>
       simp [g,hgrade,a,b,hd] at hh ⊢
-    all_goals first | exact hh | exact zero
-  · exact zero
+    all_goals first | exact hh | exact zero direction
+  · exact zero direction
 
 abbrev M2 := Matrix (Fin 2) (Fin 2)
 theorem rawP_regular :
@@ -298,8 +299,8 @@ theorem gauge_regular : GaugeAt direction (Receiving.gauge movingBase)
   let Y₀ := Receiving.cache (b₀.z • MarkedGraph.rawP b₀.A b₀.T b₀.c+b₀.y • Q₀)
   have hQ : MatAt direction Q Q₀ := rawQ_regular direction hn
   have hY : MatAt direction Y Y₀ :=
-    cache (matrix_add (matrix_smul z_regular direction hn rawP_regular direction hn)
-      (matrix_smul y_regular direction hn hQ))
+    cache (matrix_add (matrix_smul (z_regular direction hn) (rawP_regular direction hn))
+      (matrix_smul (y_regular direction hn) hQ))
   have hYi : MatAt direction (Receiving.inv Y) (Receiving.inv Y₀) :=
     matrix_inv hY (by decide)
   let B := Receiving.cache (Q*Receiving.inv Y)
@@ -329,8 +330,8 @@ theorem gauge_regular : GaugeAt direction (Receiving.gauge movingBase)
   have hV : MatAt direction
       (Receiving.cache ((1+av) • (1 : M2 K)+bv • B))
       (Receiving.cache ((1+av₀) • (1 : M2 Rat)+bv₀ • B₀)) :=
-    cache (matrix_add (matrix_smul (add (one) ha)
-      (matrix_one)) (matrix_smul hb hB))
+    cache (matrix_add (matrix_smul (add (one direction) ha)
+      (matrix_one direction)) (matrix_smul hb hB))
   let Had := MarkedGraph.had movingBase.A movingBase.T
   let Had₀ := MarkedGraph.had b₀.A b₀.T
   have hHad : MatAt direction Had Had₀ := had_regular direction hn
@@ -352,7 +353,7 @@ theorem gauge_regular : GaugeAt direction (Receiving.gauge movingBase)
   let N := Receiving.cache ((1+av+h*bv) • (1 : M2 K)-((movingBase.z+1)*bv) • Bo)
   let N₀ := Receiving.cache ((1+av₀+h₀*bv₀) • (1 : M2 Rat)-((b₀.z+1)*bv₀) • Bo₀)
   have hN : MatAt direction N N₀ := cache (matrix_sub
-    (matrix_smul hcoef (matrix_one)) (matrix_smul hcoef' hBo))
+    (matrix_smul hcoef (matrix_one direction)) (matrix_smul hcoef' hBo))
   have hAdj : MatAt direction (Receiving.adj N) (Receiving.adj N₀) := by
     intro i j
     fin_cases i <;> fin_cases j <;> simp only [Receiving.adj,
@@ -429,7 +430,7 @@ theorem receiver_regular (h : Fin 4) :
     by_cases hgrade : i.val<4 <;> by_cases hd : a=b <;>
       simp only [g,hgrade,if_true,if_false,a,b,hd] at hh he ⊢ <;>
       split <;> regular_scalar
-  · exact zero
+  · exact zero direction
 
 theorem cg_regular :
     Fixed direction (PhysicalSource.cg movingBase.physical)
@@ -477,7 +478,7 @@ theorem tg_regular :
     (Receiving.cache (Receiving.inv (g.V*g.J)*(fb • (1 : M2 K)-fa • g.B)))
     (Receiving.cache (Receiving.inv (g₀.V*g₀.J)*(fb₀ • (1 : M2 Rat)-fa₀ • g₀.B)))
   exact cache (matrix_mul hi
-    (matrix_sub (matrix_smul hfb (matrix_one)) (matrix_smul hfa hB)))
+    (matrix_sub (matrix_smul hfb (matrix_one direction)) (matrix_smul hfa hB)))
 
 end
 end Brent.Paper2.Residual.RelativeFixedGraphJets
