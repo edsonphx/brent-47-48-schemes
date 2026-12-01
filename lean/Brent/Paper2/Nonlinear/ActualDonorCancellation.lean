@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.ActualDonorDivision
 import Brent.Paper2.Nonlinear.ActualNumerators
+import Brent.Paper2.Nonlinear.ActualRulingRatio
 
 /-! Donor cancellation in the actual two-root receiving chart
 (C195-G, equations (2) and (3)). No coefficient fit and no sampled
@@ -364,5 +365,41 @@ theorem mix_swap (s : Source K) (l m : K) (hne : l≠m) :
   funext j
   unfold mixLeft mixRight
   field_simp [sub_ne_zero.mpr hne,sub_ne_zero.mpr hne.symm] <;> ring
+
+
+/-- The scalar in the actual pole-cleared coefficient is the ratio of
+the original ruling vector, not an independent fitting parameter. -/
+theorem actual_boundary_ratio (b : GraphBase K)
+    (u : GraphReflection.GraphOpen b)
+    (hδ : DonorAlgebra.delta b.physical≠0)
+    (hM : (ActualRulingRatio.rulingMatrix b).det≠0)
+    (h0 : ruling b (gauge b) 0≠0) :
+    Ea b+PhysicalReference.rulingRatio b*Ec b=0 := by
+  have h := ActualRulingRatio.boundary_ruling b u hδ hM
+  have hp : PhysicalReference.rulingRatio b*ruling b (gauge b) 0=
+      ruling b (gauge b) 1 := by
+    change ruling b (gauge b) 1/ruling b (gauge b) 0*
+      ruling b (gauge b) 0=_
+    exact div_mul_cancel₀ _ h0
+  apply mul_right_cancel₀ h0
+  rw [add_mul, mul_right_comm (PhysicalReference.rulingRatio b),hp,zero_mul]
+  simpa only [Ea,Ec,mul_comm (ruling b (gauge b) 1)] using h
+
+/-- At a graph root the velocity in the normalized ruling parameter
+cannot vanish. The simple-root derivative coefficient is l-m,
+not an independently assumed nonzero scalar. -/
+theorem graph_root_velocity (b : GraphBase K) (p l m dl : K)
+    (hs : l+m= -cg b.physical)
+    (hne : l≠m) (hD : rulingD p l≠0)
+    (hjet : (2*l+cg b.physical)*dl+rulingD p l=0) :
+    dl= -rulingD p l/(l-m) ∧ dl≠0 := by
+  have hd : l-m≠0 := sub_ne_zero.mpr hne
+  have hfactor : 2*l+cg b.physical=l-m := by
+    linear_combination hs
+  rw [hfactor] at hjet
+  have hv : dl= -rulingD p l/(l-m) := by
+    apply (eq_div_iff hd).mpr
+    linear_combination hjet
+  exact ⟨hv,hv ▸ div_ne_zero (neg_ne_zero.mpr hD) hd⟩
 
 end Brent.Paper2.Nonlinear.Receiving.ActualDonorCancellation
