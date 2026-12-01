@@ -105,7 +105,7 @@ theorem cross_of_scaled_middle (i j : Fin 4) (J : M) (q : K)
     ext a b
     apply mul_left_cancel₀ (mul_ne_zero (scalar_nonzero i)
       (mul_ne_zero hq (scalar_nonzero j)))
-    exact congrFun (congrFun h'' a) b
+    simpa only [Matrix.smul_apply,smul_eq_mul] using congrFun (congrFun h'' a) b
   have he := congrArg (fun M : M => inv left*M) hc
   simpa only [← mul_assoc,inv_left _ left_nonzero,one_mul] using he
 
