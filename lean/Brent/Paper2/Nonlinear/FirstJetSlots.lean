@@ -207,7 +207,8 @@ theorem Wsum_slots (p : Base K) (h i : Fin 4) :
   rw [Wsum_linear]
   have h0:=Zsum_slots p 0 h i
   have h1:=Zsum_slots p 1 h i
-  simp only [wslot,mul_sub,Finset.sum_sub_distrib,← Finset.mul_sum]
+  simp only [Fin.sum_univ_succ] at h0 h1
+  simp [wslot,Fin.sum_univ_succ]
   linear_combination (ratioD p*(p.w+p.z))*h1-
     (ratioN p*p.A*p.w)*h0
 
