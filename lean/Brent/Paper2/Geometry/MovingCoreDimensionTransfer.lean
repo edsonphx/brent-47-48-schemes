@@ -18,8 +18,10 @@ abbrev SLData := Archive.ActualTransport.actual
 
 theorem raw_den_mark (e : Equation) :
     constantCoeff (rawEval rawContext (ActualCore.targetDen e))≠0 := by
-  rw [raw_eval,←RingHom.comp_apply,←RingHom.comp_apply,polySeries_mark]
-  rw [ActualCore.eval_liftBase]
+  rw [raw_eval]
+  change ((constantCoeff : S →+* Rat).comp polySeries)
+    (Core.liftBase ActualCore.data (ActualCore.targetDen e))≠0
+  rw [polySeries_mark,ActualCore.eval_liftBase]
   exact ActualCore.targetDen_unit e
 
 theorem raw_aggregate_completed (e : Equation) :
@@ -35,7 +37,7 @@ theorem raw_aggregate_completed (e : Equation) :
     rw [raw_eval]
     have h' := sub_eq_zero.mp hz
     simpa [RingHom.comp_apply,ActualCore.data,aggregate,rawTuple,
-      MarkedCoreFrameBridge.rawMode] using h'
+      MarkedCoreFrameBridge.rawMode,map_mul,map_sum] using h'
   have hs := congrArg toCompletion (raw_total_binding rawContext e)
   simp only [map_mul] at hs
   have hu : IsUnit (rawEval rawContext (ActualCore.targetDen e)) :=
@@ -104,7 +106,7 @@ theorem initial_target_fraction (e : Equation) :
   have h : D*(N*Brent.Paper2.Ambient.QSeriesRational.unitInv D)=N := by
     rw [mul_left_comm,Brent.Paper2.Ambient.QSeriesRational.mul_unitInv _ (Archive.SixthLine.target_units e),mul_one]
   have he := congrArg PowerSeries.constantCoeff h
-  simp only [map_mul] at he
+  rw [map_mul] at he
   change PowerSeries.constantCoeff D *
     PowerSeries.constantCoeff (N*Brent.Paper2.Ambient.QSeriesRational.unitInv D)=
       PowerSeries.constantCoeff N at he
@@ -129,11 +131,11 @@ theorem forward_target (e : Equation) :
 theorem completed_initial_residual (e : Equation) :
     toCompletion (forward (PowerSeries.C
       (Archive.SixthLine.initialResidual Archive.SixthLine.flow.x e)))=0 := by
-  unfold Archive.SixthLine.initialResidual
-  simp only [map_sub,map_sum,map_mul,forward_initialCore,forward_target]
-  change toCompletion (aggregate normalizedTuple e)-
-    toCompletion (aggregate (normSection rawContext) e)=0
-  rw [normalized_aggregate_completed,sub_self]
+  have h : forward (PowerSeries.C (Archive.SixthLine.initialResidual Archive.SixthLine.flow.x e))=
+      aggregate normalizedTuple e-aggregate (normSection rawContext) e := by
+    unfold Archive.SixthLine.initialResidual
+    simp only [map_sub,map_sum,map_mul,forward_initialCore,forward_target,aggregate]
+  rw [h,map_sub,normalized_aggregate_completed,sub_self]
 
 abbrev SliceIdeal : Ideal Z := Closure.equationsIdeal
   (fun e => PowerSeries.C (Archive.SixthLine.initialResidual Archive.SixthLine.flow.x e))
