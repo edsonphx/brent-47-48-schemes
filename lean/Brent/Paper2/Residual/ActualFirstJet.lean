@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.FirstJetPhysical
+import Brent.Paper2.Nonlinear.FirstJetPath
 import Brent.Paper2.Residual.ActualOddElimination
 import Brent.Paper2.Residual.ActualRulingBinding
 
@@ -97,6 +97,32 @@ theorem actual_first_jet (i : Fin 4) :
     (ne_of_regular r_regular (by decide))
     ratioD_ne traceCommon_ne traceM_ne
     ActualOddElimination.etaDen_nonzero i
+
+theorem actual_Q_nonzero : (Q b).det≠0 :=
+  (Matrix.isUnit_iff_isUnit_det.mp
+    (RelativeSpectralCoordinates.det_unit_of_regular ctx
+      RelativeReceivingRoot.Q_regular (by decide))).ne_zero
+
+/-- The original fixed-graph odd slice derivative, with the
+actual normalized ruling and actual archived eta correction. -/
+theorem actual_transformed_binding (h : Fin 2) :
+    EtaDivisionData.etaDen p • FirstJetPath.transformedDot b
+      (PhysicalReference.rulingRatio b) h=
+        FirstJetNormalizedDiagonal.oddDot b (PhysicalReference.rulingRatio b) h :=
+  FirstJetPath.transformed_binding b graph_open
+    RelativeActualPair.donor_det_nonzero
+    (ne_of_regular r_regular (by decide))
+    ActualOddElimination.Lrow_nonzero actual_Q_nonzero
+    ActualOddElimination.etaDen_nonzero _ h
+
+/-- All four diagonal entries of the scaled normalized odd
+commutator derivative. The derivative of the normalizer is
+arbitrary: cancellation has been checked algebraically. -/
+theorem actual_diagonal_zero (Rdot : Fin 2 → M4 (K:=K)) (i : Fin 4) :
+    FirstJetNormalizedDiagonal.commutatorDot b
+      (PhysicalReference.rulingRatio b) Rdot i i=0 := by
+  rw [FirstJetNormalizedDiagonal.commutator_diagonal_binding,
+    actual_first_jet,zero_mul]
 
 end
 end Brent.Paper2.Residual.ActualFirstJet
