@@ -20,7 +20,7 @@ theorem physical_flat :
       (upperTensor referenceBase-graphMatrix referenceBase*lowerTensor referenceBase)
       (lowerGraph referenceBase*lowerTensor referenceBase)) := by
   unfold physicalTotal
-  rw [← slice_change,← stack_halves]
+  rw [← slice_change,← stack_halves (Receiving.total RelativeTargetBinding.referenceSource)]
   rw [upper_total _ reference_shift,lower_total _ reference_shift]
   rfl
 
