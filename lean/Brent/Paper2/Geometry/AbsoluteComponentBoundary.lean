@@ -168,7 +168,7 @@ def backPoly : P →+* G :=
 theorem backPoly_V : backPoly V=backV := by simp [backPoly,V,backValues]
 
 def backLoc : Away →+* G :=
-  IsLocalization.Away.lift V (isUnit_iff_ne_zero.mpr (backPoly_V ▸ backV_ne))
+  IsLocalization.Away.lift V (isUnit_iff_ne_zero.mpr (by rw [backPoly_V]; exact backV_ne))
 
 theorem backLoc_loc (p : P) : backLoc (loc p)=backPoly p :=
   IsLocalization.Away.lift_eq _ _ _
@@ -180,6 +180,7 @@ theorem backLoc_k : backLoc kLoc=(x 4+2)/backV^2 := by
 theorem backLoc_vi : backLoc viLoc=backV⁻¹ := by
   have h := congrArg backLoc vLoc_mul_viLoc
   rw [map_mul,map_one,backLoc_v] at h
+  rw [← one_div]
   apply (eq_div_iff backV_ne).mpr
   simpa [div_eq_mul_inv,mul_comm] using h
 
@@ -235,7 +236,7 @@ theorem reciprocalEval_V : reciprocalEval V=AbsoluteBoundary.v := reciprocalEval
 
 def boundaryLoc : Away →+* K :=
   IsLocalization.Away.lift V
-    (isUnit_iff_ne_zero.mpr (reciprocalEval_V ▸ AbsoluteBoundary.v_ne))
+    (isUnit_iff_ne_zero.mpr (by rw [reciprocalEval_V]; exact AbsoluteBoundary.v_ne))
 
 theorem boundaryLoc_injective : Function.Injective boundaryLoc := by
   apply IsLocalization.lift_injective_iff.mpr
@@ -256,6 +257,7 @@ theorem boundaryLoc_k : boundaryLoc kLoc=AbsoluteBoundary.k := by
 theorem boundaryLoc_vi : boundaryLoc viLoc=AbsoluteBoundary.v⁻¹ := by
   have h := congrArg boundaryLoc vLoc_mul_viLoc
   rw [map_mul,map_one,boundaryLoc_v] at h
+  rw [← one_div]
   apply (eq_div_iff AbsoluteBoundary.v_ne).mpr
   simpa [div_eq_mul_inv,mul_comm] using h
 
