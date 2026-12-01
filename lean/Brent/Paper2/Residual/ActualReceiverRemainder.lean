@@ -70,33 +70,32 @@ theorem numerator_zero (i j : Fin 4)
   ext a b
   exact eval_dvd _ (h a b)
 
-theorem cross_of_numerator (i j : Fin 4)
-    (h : (numerator i j).map ev=0) :
+theorem cross_of_scaled_middle (i j : Fin 4) (J : M) (q : K)
+    (hq : q≠0) (hJ : J=q • inv ((N 1).map ev))
+    (h' : ((N i).map ev)*J*((N j).map ev)=
+      ((N j).map ev)*J*((N i).map ev)) :
     value i*inv iRef*value j=value j*inv iRef*value i := by
-  have h' : ((N i).map ev)*((N 1).map ev).adjugate*((N j).map ev)=
-      ((N j).map ev)*((N 1).map ev).adjugate*((N i).map ev) := by
-    apply sub_eq_zero.mp
-    simpa only [numerator,Matrix.map_mul,Matrix.map_sub,Matrix.adjugate_map] using h
-  rw [adj_eq_scaled _ ref_nonzero,ref_inverse,N_value,N_value] at h'
+  rw [hJ,ref_inverse] at h'
+  simp only [N_value] at h'
   simp only [Matrix.mul_smul,Matrix.smul_mul,smul_smul] at h'
-  have h'' : (scalar i*(((N 1).map ev).det*scalar j)) •
+  have h'' : (scalar i*(q*scalar j)) •
       (left*(value i*inv iRef*value j))=
-      (scalar i*(((N 1).map ev).det*scalar j)) •
+      (scalar i*(q*scalar j)) •
       (left*(value j*inv iRef*value i)) := by
     calc
-      _ = (scalar i*(((N 1).map ev).det*scalar j)) •
+      _ = (scalar i*(q*scalar j)) •
         ((left*value i)*(inv iRef*inv left)*(left*value j)) := by
           congr 1
           calc
             _ = left*(value i*inv iRef*(inv left*left)*value j) := by
               rw [inv_left _ left_nonzero,mul_one]
             _ = _ := by noncomm_ring
-      _ = (scalar j*(((N 1).map ev).det*scalar i)) •
+      _ = (scalar j*(q*scalar i)) •
         ((left*value j)*(inv iRef*inv left)*(left*value i)) := by
           simpa only [mul_assoc] using h'
       _ = _ := by
-        rw [show scalar j*(((N 1).map ev).det*scalar i)=
-          scalar i*(((N 1).map ev).det*scalar j) by ring]
+        rw [show scalar j*(q*scalar i)=
+          scalar i*(q*scalar j) by ring]
         congr 1
         calc
           _ = left*(value j*inv iRef*(inv left*left)*value i) := by noncomm_ring
@@ -105,10 +104,19 @@ theorem cross_of_numerator (i j : Fin 4)
       left*(value j*inv iRef*value i) := by
     ext a b
     apply mul_left_cancel₀ (mul_ne_zero (scalar_nonzero i)
-      (mul_ne_zero ref_nonzero (scalar_nonzero j)))
+      (mul_ne_zero hq (scalar_nonzero j)))
     exact congrFun (congrFun h'' a) b
   have he := congrArg (fun M : M => inv left*M) hc
   simpa only [← mul_assoc,inv_left _ left_nonzero,one_mul] using he
+
+theorem cross_of_numerator (i j : Fin 4)
+    (h : (numerator i j).map ev=0) :
+    value i*inv iRef*value j=value j*inv iRef*value i := by
+  have h' : ((N i).map ev)*((N 1).map ev).adjugate*((N j).map ev)=
+      ((N j).map ev)*((N 1).map ev).adjugate*((N i).map ev) := by
+    apply sub_eq_zero.mp
+    simpa only [numerator,Matrix.map_mul,Matrix.map_sub,Matrix.adjugate_map] using h
+  exact cross_of_scaled_middle i j _ _ ref_nonzero (adj_eq_scaled _ ref_nonzero) h'
 
 theorem commute_of_numerator (i j : Fin 4)
     (h : ∀ a b, cubic∣numerator i j a b) :
@@ -120,14 +128,11 @@ theorem commute_of_numerator (i j : Fin 4)
 /-- Exactly three independent non-reference pairs. A polynomial
 division certificate for these supplies every one of the original
 eight-slice normalized commutators. -/
-theorem receiving_of_three
-    (h02 : ∀ a b, cubic∣numerator 0 2 a b)
-    (h03 : ∀ a b, cubic∣numerator 0 3 a b)
-    (h23 : ∀ a b, cubic∣numerator 2 3 a b) :
+theorem receiving_of_commutes
+    (h02' : Commute (value 0*inv iRef) (value 2*inv iRef))
+    (h03' : Commute (value 0*inv iRef) (value 3*inv iRef))
+    (h23' : Commute (value 2*inv iRef) (value 3*inv iRef)) :
     ActualPhysicalClosure.ReceivingCompatible := by
-  have h02' := commute_of_numerator 0 2 h02
-  have h03' := commute_of_numerator 0 3 h03
-  have h23' := commute_of_numerator 2 3 h23
   have h1 : value 1*inv iRef=1 := inv_right _ iRef_nonzero
   have hAll (i j : Fin 4) : Commute (value i*inv iRef) (value j*inv iRef) := by
     fin_cases i <;> fin_cases j <;>
@@ -151,6 +156,16 @@ theorem receiving_of_three
   · simp [aggregate,hj,Commute.zero_right]
   simpa only [aggregate,if_pos rfl,hi,hj,if_false,value] using
     hAll (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)
+
+theorem receiving_of_three
+    (h02 : ∀ a b, cubic∣numerator 0 2 a b)
+    (h03 : ∀ a b, cubic∣numerator 0 3 a b)
+    (h23 : ∀ a b, cubic∣numerator 2 3 a b) :
+    ActualPhysicalClosure.ReceivingCompatible := by
+  have h02' := commute_of_numerator 0 2 h02
+  have h03' := commute_of_numerator 0 3 h03
+  have h23' := commute_of_numerator 2 3 h23
+  exact receiving_of_commutes h02' h03' h23'
 
 theorem closure_of_three
     (h02 : ∀ a b, cubic∣numerator 0 2 a b)
