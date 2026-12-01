@@ -469,5 +469,181 @@ theorem quadratic_factor (b : GraphBase K) (p a d : K)
   rw [← he,hC,RulingDegree.graph_quadratic a d (cg b.physical) b.A hne ha hd]
   simp [Matrix.smul_apply,smul_eq_mul,pow_two]
 
+
+/-- The two root charts give exactly the two pure-axis coefficients
+of a single receiving odd numerator, with the original order of
+the c,d variables retained for the right coefficient operator. -/
+def oddRightCoeff (b : GraphBase K) (v : Input K) (l m : K)
+    (i j : Fin 8) : CubicReduction.Coeff K :=
+  commCoeff (oddAffine (EtaArchive.actualSource b) v l m 0)
+    (inverseAffine b m true) (oddAffine (EtaArchive.actualSource b) v l m 1) i j
+
+theorem right_cubic_axis (b : GraphBase K) (v : Input K) (l m : K)
+    (hne : l≠m) (i j : Fin 8) :
+    (oddRightCoeff b v l m i j).ddd=cubicAxis b v m l i j := by
+  simp only [oddRightCoeff,commCoeff,ActualCubic.difference,tripleCoeff,
+    oddAffine,inverseAffine,T,cubicAxis,Fin.isValue,
+    Matrix.cons_val_zero,Matrix.cons_val_succ,if_true,if_false,
+    Matrix.sub_apply, mix_swap _ l m hne]
+
+theorem right_quadratic_axis (b : GraphBase K) (v : Input K) (l m : K)
+    (hne : l≠m) (i j : Fin 8) :
+    (oddRightCoeff b v l m i j).dd=quadraticAxis b v m l i j := by
+  simp only [oddRightCoeff,commCoeff,ActualCubic.difference,tripleCoeff,
+    oddAffine,inverseAffine,T,quadraticAxis,oddIndex,Fin.isValue,
+    Matrix.cons_val_zero,Matrix.cons_val_succ,show (1 : Fin 2)≠0 by decide,
+    if_true,if_false,Matrix.sub_apply,Matrix.add_apply,mix_swap _ l m hne]
+  <;> ring
+
+/-- The e-clearing scalar is D(x) times the difference of the two
+roots, in both orders. -/
+theorem e_root (b : GraphBase K) (p l m : K)
+    (hmob : rulingD p l*m=rulingN b p l) :
+    e b p l=rulingD p l*(m-l) := by
+  unfold e
+  rw [← hmob]
+  ring
+
+/-- The first C195-I ruling identity, in the common Pfaffian
+normalization. The comparison never divides by the ruling velocity;
+it is valid at the graph boundary too whenever the other units
+are available. -/
+theorem cubic_ruling (b : GraphBase K) (v : Input K) (p l m t : K)
+    (hne : l≠m) (hdl : rulingD p l≠0) (hdm : rulingD p m≠0)
+    (hml : rulingD p l*m=rulingN b p l)
+    (hmm : rulingD p m*l=rulingN b p m)
+    (hql : qscalar b l= -t*rulingD p l)
+    (hqm : qscalar b m= -t*rulingD p m)
+    (hf : ∃ C : M8 (K:=K), ∀ x, K3 b p x=qscalar b x • C)
+    (hl : K3 b p l=(e b p l^2*pg b l) • (Lfull b l*cubicAxis b v l m))
+    (hm : K3 b p m=(e b p m^2*pg b m) • (Lfull b m*cubicAxis b v m l)) :
+    (rulingD p l*pg b l) • (Lfull b l*cubicAxis b v l m)=
+      (rulingD p m*pg b m) • (Lfull b m*cubicAxis b v m l) := by
+  obtain ⟨C,hC⟩ := hf
+  have h1 := hC l
+  have h2 := hC m
+  rw [hl,hql,e_root b p l m hml] at h1
+  rw [hm,hqm,e_root b p m l hmm] at h2
+  ext i j
+  have a := congrFun (congrFun h1 i) j
+  have d := congrFun (congrFun h2 i) j
+  simp only [Matrix.smul_apply,smul_eq_mul] at a d ⊢
+  apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 (sub_ne_zero.mpr hne.symm))
+    (mul_ne_zero hdl hdm))
+  linear_combination rulingD p m*a-rulingD p l*d
+
+/-- The second C195-I ruling identity. Here the squared graph
+factor Q² removes both D factors, so the weight has no D(x).
+The same exact scalar comparison works for every full-matrix entry. -/
+theorem quadratic_ruling (b : GraphBase K) (v : Input K) (p l m t : K)
+    (hne : l≠m) (hdl : rulingD p l≠0) (hdm : rulingD p m≠0)
+    (hml : rulingD p l*m=rulingN b p l)
+    (hmm : rulingD p m*l=rulingN b p m)
+    (hql : qscalar b l= -t*rulingD p l)
+    (hqm : qscalar b m= -t*rulingD p m)
+    (hf : ∃ C : M8 (K:=K), ∀ x, K2 b p x=qscalar b x^2 • C)
+    (hl : K2 b p l=(e b p l^2*pg b l) • (Lfull b l*quadraticAxis b v l m))
+    (hm : K2 b p m=(e b p m^2*pg b m) • (Lfull b m*quadraticAxis b v m l)) :
+    pg b l • (Lfull b l*quadraticAxis b v l m)=
+      pg b m • (Lfull b m*quadraticAxis b v m l) := by
+  obtain ⟨C,hC⟩ := hf
+  have h1 := hC l
+  have h2 := hC m
+  rw [hl,hql,e_root b p l m hml] at h1
+  rw [hm,hqm,e_root b p m l hmm] at h2
+  ext i j
+  have a := congrFun (congrFun h1 i) j
+  have d := congrFun (congrFun h2 i) j
+  simp only [Matrix.smul_apply,smul_eq_mul] at a d ⊢
+  apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 (sub_ne_zero.mpr hne.symm))
+    (mul_ne_zero (pow_ne_zero 2 hdl) (pow_ne_zero 2 hdm)))
+  linear_combination (rulingD p m)^2*a-(rulingD p l)^2*d
+
+/-- Pfaffian weight equals the determinant weight of the archived
+operator times the fixed alternating form's Pfaffian, in each
+actual physical block. -/
+theorem pg_det (b : GraphBase K) (u : UnitOpen b.physical)
+    (x : K) (g : Fin 2) :
+    pg b x=(block (PhysicalReference.refR b x) g).det*
+      pf (block (Om b.physical) g) := by
+  have hpg : pg b x=pf (block (Gfull b x) g) := by
+    fin_cases g
+    · rfl
+    · exact pfG_common b u x
+  rw [hpg,Gfull,block_mul _ _
+    (even_mul (even_transpose (reference_even b x)) (omega_even _)),
+    block_mul _ _ (even_transpose (reference_even b x)),block_transpose]
+  let O := block (Om b.physical) g
+  let A := block (PhysicalReference.refR b x) g
+  have hO : O.transpose= -O := by
+    dsimp [O]
+    rw [← block_transpose,PhysicalReference.omega_skew]
+    rfl
+  change pf (A.transpose*O*A)=A.det*pf O
+  calc
+    _ = pf (A.transpose*SkewProduct.skew (entries O)*A) := by
+      rw [← skew_of_transpose O hO]
+    _ = _ := pf_congruence A (entries O)
+
+theorem block_pf_ne (b : GraphBase K) (hOm : (Om b.physical).det≠0)
+    (g : Fin 2) : pf (block (Om b.physical) g)≠0 := by
+  let O := block (Om b.physical) g
+  have hO : O.transpose= -O := by
+    dsimp [O]
+    rw [← block_transpose,PhysicalReference.omega_skew]
+    rfl
+  have hdet := congrArg Matrix.det
+    (block_right_inv (Om b.physical) (omega_even _) hOm g)
+  rw [Matrix.det_mul,Matrix.det_one] at hdet
+  have hpf : O.det=pf O*pf O := by
+    rw [← SmallDet.det4_eq]
+    have h := SkewProduct.pfaffian_square (entries O)
+    rwa [← skew_of_transpose O hO] at h
+  change O.det*(block (inv (Om b.physical)) g).det=1 at hdet
+  rw [hpf] at hdet
+  intro hz
+  rw [hz,zero_mul,zero_mul] at hdet
+  exact zero_ne_one hdet
+
+/-- Convert the common Pfaffian cubic relation to the exact row
+weights D(x)*det(R_x)*L_x of the 448-column odd operator. -/
+theorem cubic_ruling_block (b : GraphBase K) (u : UnitOpen b.physical)
+    (v : Input K) (p l m : K) (hOm : (Om b.physical).det≠0)
+    (hr : (rulingD p l*pg b l) • (Lfull b l*cubicAxis b v l m)=
+      (rulingD p m*pg b m) • (Lfull b m*cubicAxis b v m l))
+    (g : Fin 2) :
+    (rulingD p l*(block (PhysicalReference.refR b l) g).det) •
+      (block (Lfull b l) g*block (cubicAxis b v l m) g)=
+    (rulingD p m*(block (PhysicalReference.refR b m) g).det) •
+      (block (Lfull b m) g*block (cubicAxis b v m l) g) := by
+  have h := congrArg (fun M : M8 => block M g) hr
+  rw [block_smul,block_smul,block_mul _ _ (L_even b l),
+    block_mul _ _ (L_even b m),pg_det b u l g,pg_det b u m g] at h
+  ext i j
+  have hh := congrFun (congrFun h i) j
+  simp only [Matrix.smul_apply,smul_eq_mul] at hh ⊢
+  apply mul_left_cancel₀ (block_pf_ne b hOm g)
+  linear_combination hh
+
+/-- The same conversion for the quadratic row weights, with no
+factor D(x). -/
+theorem quadratic_ruling_block (b : GraphBase K) (u : UnitOpen b.physical)
+    (v : Input K) (l m : K) (hOm : (Om b.physical).det≠0)
+    (hr : pg b l • (Lfull b l*quadraticAxis b v l m)=
+      pg b m • (Lfull b m*quadraticAxis b v m l))
+    (g : Fin 2) :
+    (block (PhysicalReference.refR b l) g).det •
+      (block (Lfull b l) g*block (quadraticAxis b v l m) g)=
+    (block (PhysicalReference.refR b m) g).det •
+      (block (Lfull b m) g*block (quadraticAxis b v m l) g) := by
+  have h := congrArg (fun M : M8 => block M g) hr
+  rw [block_smul,block_smul,block_mul _ _ (L_even b l),
+    block_mul _ _ (L_even b m),pg_det b u l g,pg_det b u m g] at h
+  ext i j
+  have hh := congrFun (congrFun h i) j
+  simp only [Matrix.smul_apply,smul_eq_mul] at hh ⊢
+  apply mul_left_cancel₀ (block_pf_ne b hOm g)
+  linear_combination hh
+
 end
 end Brent.Paper2.Nonlinear.Receiving.ActualOddRulingDegree
