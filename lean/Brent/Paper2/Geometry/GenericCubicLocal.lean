@@ -4,6 +4,7 @@ import Brent.Paper2.Nonlinear.CubicIrreducibilityWitness
 import Brent.Paper2.Nonlinear.ActualCubic
 import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 
 /-! Actual generic receiving pencil on the local polynomial ring at
 the rational arithmetic witness. The physical regularity proof is
@@ -528,6 +529,282 @@ theorem local_to_generic : localPolynomial.map ctx.emb=genericPolynomial := by
 theorem local_to_witness : localPolynomial.map ctx.mark=
     cubicPolynomial (offset markedSource 0 1) (slope markedSource) := by
   rw [localPolynomial,map_cubicPolynomial,coeff0_mark,coeff1_mark]
+
+open Polynomial
+open PhysicalSource
+open Receiving.CubicBalance
+open Receiving.ActualCubic (det_expand)
+open Receiving.CubicIrreducibilityWitness (rational_irreducible actual_specialization)
+
+theorem scalar_ne {x : F} {q : Rat} (h : At ctx x q) (hq : q≠0) : x≠0 := by
+  rintro rfl
+  obtain ⟨r,hr,hm⟩ := h
+  have hz : r=0 := ctx.inj (by simpa using hr)
+  exact hq (by simpa [hz] using hm.symm)
+
+theorem determinant_ne {n : Nat} {M : Matrix (Fin n) (Fin n) F}
+    {N : Matrix (Fin n) (Fin n) Rat} (h : MatAt ctx M N) (hn : N.det≠0) :
+    M.det≠0 := by
+  obtain ⟨L,he,hm⟩ := matrix_lift ctx h
+  apply scalar_ne (q:=N.det) ⟨L.det,?_,?_⟩ hn
+  · rw [RingHom.map_det,RingHom.mapMatrix_apply,he]
+  · rw [RingHom.map_det,RingHom.mapMatrix_apply,hm]
+
+theorem G_regular : At ctx (PhysicalSource.G genericBase.physical)
+    (PhysicalSource.G Receiving.anchorBase.physical) := by
+  have ha := A_regular
+  have ht := T_regular
+  have hz := z_regular
+  have hw := w_regular
+  unfold PhysicalSource.G PhysicalSource.G0 PhysicalSource.k
+  regular_scalar
+
+theorem generic_unitOpen : UnitOpen genericBase.physical := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hz := z_regular
+  have hw := w_regular
+  have hG := G_regular
+  constructor <;> apply scalar_ne
+  all_goals first
+    | exact ha
+    | exact ht
+    | exact hz
+    | exact hw
+    | exact hG
+    | exact RegularAt.add ctx ha (RegularAt.one ctx)
+    | exact RegularAt.add ctx ha (RegularAt.pow ctx ht 2)
+    | exact RegularAt.add ctx hs hr
+    | exact RegularAt.add ctx (RegularAt.mul ctx hs hr) (RegularAt.one ctx)
+    | exact RegularAt.add ctx hz (RegularAt.one ctx)
+    | exact RegularAt.add ctx hz (RegularAt.nat ctx 2)
+    | exact RegularAt.add ctx hw hz
+    | decide
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem reducedDonor_regular :
+    MatAt ctx (DonorPolynomial.P genericBase.physical 1)
+      (DonorPolynomial.P Receiving.anchorBase.physical 1) := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hz := z_regular
+  have hw := w_regular
+  have hG := G_regular
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp only [DonorPolynomial.P,DonorPolynomial.rowWeight,DonorPolynomial.smallH,
+      DonorPolynomial.smallH1,DonorPolynomial.graphPoly,PhysicalSource.W,
+      PhysicalSource.L,Matrix.cons_val_zero,Matrix.cons_val_one,
+      Matrix.head_cons,Matrix.head_fin_const] <;>
+    simp (config := {zeta := true}) only [Fin.zero_eta,Fin.reduceFinMk,
+      Fin.val_zero,Fin.val_one,Fin.reduceEq,Fin.reduceLT,if_true,if_false] <;>
+    regular_scalar
+
+theorem generic_delta : DonorAlgebra.delta genericBase.physical≠0 :=
+  determinant_ne reducedDonor_regular (by decide)
+
+theorem intertwiner_regular : MatAt ctx (intertwiner genericBase)
+    (intertwiner Receiving.anchorBase) := by
+  unfold intertwiner
+  exact matrix_mul ctx (donor_regular 2) (matrix_inv ctx (donor_regular 1) (by decide))
+
+theorem generic_intertwiner : (blockAt (intertwiner genericBase) 0 1).det≠0 := by
+  apply determinant_ne (N:=blockAt (intertwiner Receiving.anchorBase) 0 1)
+  · intro i j
+    exact intertwiner_regular _ _
+  · decide
+
+theorem generic_slope_balanced : balanced (slope genericSource) := by
+  unfold slope genericSource
+  apply balanced_mul
+  · exact even_Q genericBase (determinant_ne (donor_regular 1) (by decide))
+  · exact balanced_Q genericBase generic_unitOpen generic_delta generic_intertwiner
+  · simpa using balanced_donor_pencil genericBase.physical generic_unitOpen 1 0
+
+/-- The fourth coefficient cancels identically over the actual rational
+function field. This degree bound is what makes the arithmetic witness
+a valid irreducibility certificate rather than just a specialization
+at which a factor could disappear. -/
+def lowerPolynomial (A B : M8 (K:=F)) : Polynomial F :=
+  let a := Receiving.ActualCubic.coeff (Receiving.block A 0) 0 (Receiving.block B 0)
+  let b := Receiving.ActualCubic.coeff (Receiving.block A 1) 0 (Receiving.block B 1)
+  C (Receiving.ActualCubic.detDiff A)+C (a.d-b.d)*X+
+    C (a.dd-b.dd)*X^2+C (a.ddd-b.ddd)*X^3
+
+theorem pencil_eq_lower (A B : M8 (K:=F)) (hb : balanced B) :
+    cubicPolynomial A B=lowerPolynomial A B := by
+  apply Polynomial.funext
+  intro x
+  rw [cubicPolynomial_eval]
+  change SmallDet.det4 (Receiving.block (A+x • B) 0)-
+    SmallDet.det4 (Receiving.block (A+x • B) 1) = _
+  rw [block_add,block_add,block_smul,block_smul]
+  have h0 := det_expand (Receiving.block A 0) 0 (Receiving.block B 0) 0 x
+  have h1 := det_expand (Receiving.block A 1) 0 (Receiving.block B 1) 0 x
+  simp only [zero_smul,add_zero] at h0 h1
+  rw [h0,h1]
+  have htop : SmallDet.det4 (x • Receiving.block B 0)=
+      SmallDet.det4 (x • Receiving.block B 1) := by
+    rw [SmallDet.det4_eq,SmallDet.det4_eq,Matrix.det_smul,Matrix.det_smul]
+    rw [show (Receiving.block B 0).det=(Receiving.block B 1).det from hb]
+  rw [htop]
+  simp [lowerPolynomial,Receiving.ActualCubic.detDiff,CubicReduction.eval]
+  ring
+
+theorem lower_degree (A B : M8 (K:=F)) : (lowerPolynomial A B).natDegree≤3 := by
+  apply natDegree_le_iff_coeff_eq_zero.mpr
+  intro n hn
+  have h0 : n≠0 := by omega
+  have h1 : n≠1 := by omega
+  have h2 : n≠2 := by omega
+  have h3 : n≠3 := by omega
+  simp [lowerPolynomial,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C,h0,h1,h2,h3,
+    Ne.symm h0,Ne.symm h1,Ne.symm h2,Ne.symm h3]
+
+theorem generic_degree_le : genericPolynomial.natDegree≤3 := by
+  rw [genericPolynomial,pencil_eq_lower _ _ generic_slope_balanced]
+  exact lower_degree _ _
+
+theorem local_degree_le : localPolynomial.natDegree≤3 := by
+  rw [← Polynomial.natDegree_map_eq_of_injective ctx.inj localPolynomial,local_to_generic]
+  exact generic_degree_le
+
+def witnessScale : Rat :=
+  (Receiving.block (Receiving.Q Receiving.anchorBase) 0).det*(7/17580209587200000)
+
+theorem witnessScale_ne : witnessScale≠0 := by decide
+
+abbrev witnessPrimitive : Polynomial Rat :=
+  Receiving.CubicIrreducibilityWitness.P.map (Int.castRingHom Rat)
+
+theorem witness_factor : localPolynomial.map ctx.mark=C witnessScale*witnessPrimitive := by
+  rw [local_to_witness]
+  apply Polynomial.funext
+  intro x
+  rw [cubicPolynomial_eval,eval_mul,eval_C]
+  change SmallDet.det4 (Receiving.block
+    (offset markedSource 0 1+x • slope markedSource) 0)-
+      SmallDet.det4 (Receiving.block
+    (offset markedSource 0 1+x • slope markedSource) 1)=_
+  have hp : offset markedSource 0 1+x • slope markedSource=
+      Receiving.Q Receiving.anchorBase*(PhysicalSource.R Receiving.anchorBase.physical 1+
+        x • PhysicalSource.D Receiving.anchorBase.physical 0-
+        PhysicalSource.D Receiving.anchorBase.physical 1) := by
+    simp only [offset,slope,markedSource,Receiving.S,Receiving.cache_eq,zero_smul,
+      add_zero,one_smul,Matrix.mul_add,Matrix.mul_sub,Matrix.mul_smul]
+    abel
+  rw [hp,block_mul _ _ (even_Q Receiving.anchorBase (by decide)),
+    block_mul _ _ (even_Q Receiving.anchorBase (by decide))]
+  rw [SmallDet.det4_eq,SmallDet.det4_eq,Matrix.det_mul,Matrix.det_mul]
+  have hb : balanced (Receiving.Q Receiving.anchorBase) := by decide
+  unfold balanced at hb
+  rw [← hb]
+  have hs := actual_specialization x
+  rw [SmallDet.det4_eq,SmallDet.det4_eq] at hs
+  unfold witnessScale
+  linear_combination (Receiving.block (Receiving.Q Receiving.anchorBase) 0).det*hs
+
+theorem witnessPrimitive_degree : witnessPrimitive.natDegree=3 := by
+  rw [Polynomial.natDegree_map_eq_of_injective (Int.castRingHom Rat).injective]
+  exact Receiving.CubicIrreducibilityWitness.P_degree
+
+theorem witness_degree : (localPolynomial.map ctx.mark).natDegree=3 := by
+  rw [witness_factor,Polynomial.natDegree_C_mul_of_isUnit
+    (isUnit_iff_ne_zero.mpr witnessScale_ne),witnessPrimitive_degree]
+
+theorem local_degree : localPolynomial.natDegree=3 := by
+  have h : (localPolynomial.map ctx.mark).natDegree≤localPolynomial.natDegree :=
+    Polynomial.natDegree_map_le
+  rw [witness_degree] at h
+  exact le_antisymm local_degree_le h
+
+theorem generic_degree : genericPolynomial.natDegree=3 := by
+  rw [← local_to_generic,Polynomial.natDegree_map_eq_of_injective ctx.inj,local_degree]
+
+theorem local_leading_unit : IsUnit localPolynomial.leadingCoeff := by
+  apply ctx.unit
+  rw [Polynomial.leadingCoeff,local_degree,← Polynomial.coeff_map]
+  rw [← witness_degree]
+  exact Polynomial.leadingCoeff_ne_zero.mpr (by
+    intro h
+    have hh := witness_degree
+    rw [h,Polynomial.natDegree_zero] at hh
+    omega)
+
+theorem scale_irreducible {R : Type*} [CommRing R] (q : Polynomial R) (c : R)
+    (hc : IsUnit c) : Irreducible (C c*q) ↔ Irreducible q := by
+  let u := (hc.map (C : R →+* Polynomial R)).unit
+  have hu : (u : Polynomial R)=C c := (hc.map (C : R →+* Polynomial R)).unit_spec
+  have h : Associated q (C c*q) := ⟨u,by rw [hu,mul_comm]⟩
+  exact h.irreducible_iff.symm
+
+theorem witness_irreducible : Irreducible (localPolynomial.map ctx.mark) := by
+  rw [witness_factor,scale_irreducible _ _ (isUnit_iff_ne_zero.mpr witnessScale_ne)]
+  exact rational_irreducible
+
+def leadingUnit : Locˣ := local_leading_unit.unit
+def monicPolynomial : Polynomial Loc := C (↑leadingUnit⁻¹ : Loc)*localPolynomial
+
+theorem monic_monic : monicPolynomial.Monic := by
+  apply monic_C_mul_of_mul_leadingCoeff_eq_one
+  rw [← local_leading_unit.unit_spec]
+  exact Units.inv_mul leadingUnit
+
+theorem monic_witness_irreducible : Irreducible (monicPolynomial.map ctx.mark) := by
+  rw [monicPolynomial,Polynomial.map_mul,Polynomial.map_C,
+    scale_irreducible _ _ (IsUnit.map ctx.mark (Units.isUnit leadingUnit⁻¹))]
+  exact witness_irreducible
+
+/-- A monic polynomial with an irreducible residue cannot factor
+over the local coefficient ring. Both factor leading coefficients
+would be units, so no positive degree can drop at the residue. -/
+theorem monic_irreducible : Irreducible monicPolynomial := by
+  refine ⟨?_,?_⟩
+  · intro hu
+    exact monic_witness_irreducible.not_isUnit
+      (hu.map (Polynomial.mapRingHom ctx.mark))
+  · intro a b hab
+    have hlead : a.leadingCoeff*b.leadingCoeff=1 := by
+      rw [← Polynomial.leadingCoeff_mul,← hab,monic_monic.leadingCoeff]
+    have ha : IsUnit a.leadingCoeff := IsUnit.of_mul_eq_one b.leadingCoeff hlead
+    have hb : IsUnit b.leadingCoeff := IsUnit.of_mul_eq_one a.leadingCoeff
+      (by rwa [mul_comm])
+    have hmap : monicPolynomial.map ctx.mark=a.map ctx.mark*b.map ctx.mark := by
+      rw [hab,Polynomial.map_mul]
+    rcases monic_witness_irreducible.isUnit_or_isUnit hmap with hu|hu
+    · left
+      have hd : a.natDegree=0 := by
+        rw [← Polynomial.natDegree_map_eq_of_isUnit_leadingCoeff ctx.mark ha]
+        exact natDegree_eq_zero_iff_degree_le_zero.mpr (isUnit_iff_degree_eq_zero.mp hu).le
+      rw [eq_C_of_natDegree_eq_zero hd]
+      exact isUnit_C.mpr (by simpa [Polynomial.leadingCoeff,hd] using ha)
+    · right
+      have hd : b.natDegree=0 := by
+        rw [← Polynomial.natDegree_map_eq_of_isUnit_leadingCoeff ctx.mark hb]
+        exact natDegree_eq_zero_iff_degree_le_zero.mpr (isUnit_iff_degree_eq_zero.mp hu).le
+      rw [eq_C_of_natDegree_eq_zero hd]
+      exact isUnit_C.mpr (by simpa [Polynomial.leadingCoeff,hd] using hb)
+
+local instance : GCDMonoid P := UniqueFactorizationMonoid.toGCDMonoid P
+local instance : IsIntegrallyClosed Loc :=
+  isIntegrallyClosed_of_isLocalization (AffinePrimeImage.mark rho).primeCompl denominator_le
+
+/-- Rational irreducibility of the actual eight-parameter receiving
+cubic, in the same field embedded into the relative source. No
+geometric-integrality claim over an algebraic closure is needed for
+the rational prime-kernel comparison. -/
+theorem generic_irreducible : Irreducible genericPolynomial := by
+  have h := (monic_monic.irreducible_iff_irreducible_map_fraction_map
+    (K:=F)).mp monic_irreducible
+  change Irreducible (monicPolynomial.map ctx.emb) at h
+  rw [monicPolynomial,Polynomial.map_mul,Polynomial.map_C,local_to_generic,
+    scale_irreducible _ _ (IsUnit.map ctx.emb (Units.isUnit leadingUnit⁻¹))] at h
+  exact h
 
 end
 end Brent.Paper2.Geometry.GenericCubicLocal
