@@ -277,3 +277,27 @@ import Brent.Paper2.Residual.RelativeReferenceLift
 import Brent.Paper2.Residual.RelativePhysicalError
 import Brent.Paper2.Residual.RelativeActualTensor
 import Brent.Paper2.Residual.RelativeGraphClosure
+
+import Brent.Paper2.Residual.RelativeActualPair
+import Brent.Paper2.Residual.RelativeAggregateRegular
+import Brent.Paper2.Residual.RelativeAlternateReferences
+import Brent.Paper2.Residual.RelativeCenteredPair
+import Brent.Paper2.Residual.RelativeChartAssembly
+import Brent.Paper2.Residual.RelativeCommuteTransport
+import Brent.Paper2.Residual.RelativeFrame
+import Brent.Paper2.Residual.RelativeFrameAt
+import Brent.Paper2.Residual.RelativeGraphSource
+import Brent.Paper2.Residual.RelativeMovingChart
+import Brent.Paper2.Residual.RelativeMovingFamily
+import Brent.Paper2.Residual.RelativeMovingFrames
+import Brent.Paper2.Residual.RelativeMovingRegular
+import Brent.Paper2.Residual.RelativeReceivingRoot
+import Brent.Paper2.Residual.RelativeSourceSections
+import Brent.Paper2.Residual.RelativeSourceSubstitution
+import Brent.Paper2.Residual.RelativeSpectralAmbient
+import Brent.Paper2.Residual.RelativeSpectralCoordinates
+import Brent.Paper2.Residual.RelativeTransport
+import Brent.Paper2.Spectral.CanonicalMovingGraph
+import Brent.Paper2.Spectral.MovingTargetFunctor
+import Brent.Paper2.Spectral.VaryingGraphRecovery
+import Brent.Paper2.Spectral.VaryingTransferRecovery
