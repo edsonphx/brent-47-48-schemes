@@ -456,3 +456,5 @@ import Brent.Paper2.Nonlinear.CrossProjectorBinding
 import Brent.Paper2.Nonlinear.ActualDonorCancellation
 
 import Brent.Paper2.Nonlinear.ActualOddRulingDegree
+import Brent.Paper2.Nonlinear.ActualOddInfinity
+import Brent.Paper2.Residual.ActualReceiverFinalComposition
