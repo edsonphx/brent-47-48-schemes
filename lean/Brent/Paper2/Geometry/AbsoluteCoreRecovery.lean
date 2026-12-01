@@ -26,6 +26,56 @@ def TotalIdentity : Prop :=
       (entry 0 e.1 e.2.1 e.2.2 + entry 1 e.1 e.2.1 e.2.2) =
       eval₂Hom (algebraMap Rat A) base (ActualCore.data.numerator e)
 
+/-- Transport the actual base coordinates into the transverse field.
+This is the same injection used by the absolute pencil proof. -/
+theorem base_field (i : Core.Base) :
+    AbsolutePencilCommutation.intoField (base i)=AbsoluteTransverseImage.Cbase i := by
+  change AbsoluteTransverseImage.Cmap (X (Sum.inl i))=_
+  simp [AbsoluteTransverseImage.Cmap,AbsoluteAggregates.evaluation,
+    AbsoluteAggregates.outputs]
+
+theorem polynomial_field (p : MvPolynomial Core.Base Rat) :
+    AbsolutePencilCommutation.intoField
+      (eval₂Hom (algebraMap Rat A) base p)=
+    eval₂Hom (algebraMap Rat AbsoluteTransverseImage.K)
+      AbsoluteTransverseImage.Cbase p := by
+  have h : AbsolutePencilCommutation.intoField.comp
+      (eval₂Hom (algebraMap Rat A) base)=
+      eval₂Hom (algebraMap Rat AbsoluteTransverseImage.K)
+        AbsoluteTransverseImage.Cbase := by
+    apply MvPolynomial.ringHom_ext
+    · intro r
+      simp only [RingHom.comp_apply,eval₂Hom_C]
+      change AbsoluteTransverseImage.Cmap (MvPolynomial.C r)=_
+      exact AbsoluteTransverseImage.Cmap.commutes r
+    · intro i
+      simp only [RingHom.comp_apply,eval₂Hom_X']
+      exact base_field i
+  exact DFunLike.congr_fun h p
+
+/-- Exact criterion for the common-total obligation, requiring no
+calculation in the quotient or in the ordered root cover.
+Once raw descent produces the rational field identity, injectivity
+of the actual quotient embedding suffices. -/
+theorem total_iff_field :
+    TotalIdentity ↔ ∀ e : CoreEquation,
+      eval₂Hom (algebraMap Rat AbsoluteTransverseImage.K)
+        AbsoluteTransverseImage.Cbase (ActualCore.data.denominator e) *
+        (AbsoluteTransverseImage.Centries (0,e)+
+          AbsoluteTransverseImage.Centries (1,e)) =
+      eval₂Hom (algebraMap Rat AbsoluteTransverseImage.K)
+        AbsoluteTransverseImage.Cbase (ActualCore.data.numerator e) := by
+  constructor
+  · intro ht e
+    have he := congrArg AbsolutePencilCommutation.intoField (ht e)
+    simpa only [map_mul,map_add,polynomial_field,
+      AbsolutePencilCommutation.entry_field] using he
+  · intro ht e
+    apply AbsolutePencilCommutation.intoField_injective
+    simp only [map_mul,map_add,polynomial_field,
+      AbsolutePencilCommutation.entry_field]
+    exact ht e
+
 variable (c : Cover hr)
 
 def liftedBase (i : Core.Base) : c.R := c.f (base i)
