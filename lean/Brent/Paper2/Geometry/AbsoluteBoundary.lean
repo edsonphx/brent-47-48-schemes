@@ -402,4 +402,65 @@ theorem boundaryRegularEntries_mark (p : AbsoluteAggregates.AggregateIndex) :
       AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2 :=
   RegularAt.lift_mark ctx _
 
+
+/-- The original boundary point is an actual specialization of the
+boundary image, through its regular series coordinates. -/
+noncomputable def boundarySeriesMap : AbsoluteAggregates.P →ₐ[Rat] R :=
+  AbsoluteAggregates.evaluation boundaryRegularBase boundaryRegularEntries
+
+noncomputable def boundaryIdeal : Ideal AbsoluteAggregates.P :=
+  RingHom.ker boundaryMap.toRingHom
+
+instance boundaryPrime : boundaryIdeal.IsPrime := RingHom.ker_isPrime _
+
+theorem boundarySeries_field :
+    (IsScalarTower.toAlgHom Rat R K).comp boundarySeriesMap=boundaryMap := by
+  unfold boundarySeriesMap boundaryMap
+  rw [AbsoluteAggregates.evaluation_natural]
+  exact congrArg₂ AbsoluteAggregates.evaluation
+    (funext boundaryRegularBase_emb) (funext boundaryRegularEntries_emb)
+
+theorem boundarySeries_kernel :
+    RingHom.ker boundarySeriesMap.toRingHom=boundaryIdeal := by
+  ext p
+  change boundarySeriesMap p=0 ↔ boundaryMap p=0
+  rw [← boundarySeries_field]
+  change boundarySeriesMap p=0 ↔ ctx.emb (boundarySeriesMap p)=0
+  constructor
+  · intro h
+    rw [h,map_zero]
+  · intro h
+    apply ctx.inj
+    simpa using h
+
+noncomputable def residueAlg : R →ₐ[Rat] Rat :=
+  { constantCoeff with commutes' := fun q => constantCoeff_C q }
+
+theorem boundary_mark_evaluation :
+    residueAlg.comp boundarySeriesMap=AbsoluteAggregates.point := by
+  unfold boundarySeriesMap
+  rw [AbsoluteAggregates.evaluation_natural]
+  ext i
+  cases i with
+  | inl i => exact boundaryRegularBase_mark i
+  | inr i => exact boundaryRegularEntries_mark i
+
+theorem boundary_at_original_mark :
+    boundaryIdeal≤AffinePrimeImage.mark AbsoluteAggregates.point := by
+  rw [← boundarySeries_kernel]
+  intro p hp
+  change boundarySeriesMap p=0 at hp
+  change AbsoluteAggregates.point p=0
+  rw [← boundary_mark_evaluation]
+  change residueAlg (boundarySeriesMap p)=0
+  rw [hp,map_zero]
+
+/-- The remaining component theorem is a global polynomial statement.
+Once that statement is proved, the original mark is already established
+with no additional local regularity or point-matching assumption. -/
+theorem compatible_at_original_mark_of_component
+    (h : Bideal≤boundaryIdeal) :
+    Bideal≤AffinePrimeImage.mark AbsoluteAggregates.point :=
+  h.trans boundary_at_original_mark
+
 end Brent.Paper2.Geometry.AbsoluteBoundary
