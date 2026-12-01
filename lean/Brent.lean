@@ -445,3 +445,4 @@ import Brent.Paper2.Geometry.MovingCoreNormalization
 import Brent.Paper2.Geometry.MovingCoreSlice
 import Brent.Paper2.Geometry.MovingCoreSliceInverse
 import Brent.Paper2.Geometry.MovingCoreDimensionTransfer
+import Brent.Paper2.Residual.ActualFirstJet
