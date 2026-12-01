@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.ActualBoundaryCorrection
 import Brent.Paper2.Nonlinear.ActualDonorCompatibility
 import Brent.Paper2.Nonlinear.EvenBoundaryDet
+import Brent.Paper2.Nonlinear.ActualCubic
 
 /-! The rational zero section of the actual receiving cubic.
 The even input is the actual inverse vertex displacement.
@@ -285,6 +286,77 @@ theorem receiving_eq (s : Source K) (h : GraphOpen s.base)
     simp [graded,donor,Matrix.add_apply]
   rw [← ht,← hvertex]
   abel
+
+/-- In the even grade, invert the actual vertex frame before taking
+the block determinants; both blocks have the same pencil coefficients. -/
+theorem even_receiving (s : Source K) (h : GraphOpen s.base)
+    (hB : (gauge s.base).B 0 1≠0) (hQ : (Q s.base).det≠0)
+    (j : Fin 4) (hj : j.val<2) :
+    receiving s (input s.base) j=
+      mix2 (inv ((gauge s.base).V*(gauge s.base).J))
+        (OriginalTotal.upper s.base.physical) j := by
+  let W := (gauge s.base).V*(gauge s.base).J
+  have he (k : Fin 4) (hk : k.val<2) :
+      mix2 W (receiving s (input s.base)) k=OriginalTotal.upper s.base.physical k := by
+    simpa [W,Vpair,hk] using receiving_eq s h hB hQ k
+  symm
+  calc
+    _ = mix2 (inv W) (fun k => mix2 W (receiving s (input s.base)) k) j := by
+      unfold mix2
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [← he]
+      have hi := i.isLt
+      simp [Fin.ofNat]
+      omega
+    _ = _ := by rw [mix2_comp,inv_left _ h.evenFrame,mix2_one]
+
+theorem even_H_pencil (b : Base K) (a d : K) (ha : a≠0) :
+    (block (a • OriginalTotal.upper b 0+d • OriginalTotal.upper b 1) 0).det=
+      (block (a • OriginalTotal.upper b 0+d • OriginalTotal.upper b 1) 1).det := by
+  have he (g : Fin 2) :
+      block (a • OriginalTotal.upper b 0+d • OriginalTotal.upper b 1) g=
+        a • H (if g=0 then b else flip b) 0+d • H (if g=0 then b else flip b) 1 := by
+    ext i j; fin_cases g <;> fin_cases i <;> fin_cases j <;>
+      simp [block,OriginalTotal.upper,graded,Matrix.add_apply,Matrix.smul_apply,
+        smul_eq_mul,Fin.ofNat]
+  rw [he,he]
+  simp only [if_pos rfl,show (1:Fin 2)≠0 by decide,if_false]
+  have h₁ : a • H b 0+d • H b 1=a • (H b 0+(d/a) • H b 1) := by
+    rw [smul_add,smul_smul]
+    congr 1
+    field_simp [ha]
+  have h₂ : a • H (flip b) 0+d • H (flip b) 1=
+      a • (H (flip b) 0+(d/a) • H (flip b) 1) := by
+    rw [smul_add,smul_smul]
+    congr 1
+    field_simp [ha]
+  rw [h₁,h₂,Matrix.det_smul,Matrix.det_smul,H_even_det]
+
+theorem receiving_balanced (s : Source K) (h : GraphOpen s.base)
+    (hB : (gauge s.base).B 0 1≠0) (hQ : (Q s.base).det≠0)
+    (ha : inv ((gauge s.base).V*(gauge s.base).J) 1 0≠0) :
+    CubicBalance.balanced (receiving s (input s.base) 1) := by
+  rw [even_receiving s h hB hQ 1 (by decide)]
+  let W := inv ((gauge s.base).V*(gauge s.base).J)
+  have he : mix2 W (OriginalTotal.upper s.base.physical) 1=
+      W 1 0 • OriginalTotal.upper s.base.physical 0+
+      W 1 1 • OriginalTotal.upper s.base.physical 1 := by
+    simp [mix2,Fin.sum_univ_two,Fin.ofNat,W]
+  rw [he]
+  exact even_H_pencil _ _ _ ha
+
+theorem cubic_zero (s : Source K) (h : GraphOpen s.base)
+    (hB : (gauge s.base).B 0 1≠0) (hQ : (Q s.base).det≠0)
+    (hδ : DonorAlgebra.delta s.base.physical≠0)
+    (hN : (CubicBalance.blockAt (CubicBalance.intertwiner s.base) 0 1).det≠0)
+    (ha : inv ((gauge s.base).V*(gauge s.base).J) 1 0≠0) :
+    cubic s (input s.base)=0 := by
+  have hS : (S s (input s.base)).det≠0 := by
+    simpa [S,input,cache_eq] using hQ
+  rw [ActualCubic.cubic_binding s (input s.base) h.physical hδ hN hS,
+    ActualCubic.detDiff_zero _ (receiving_balanced s h hB hQ ha),mul_zero]
+
 
 end
 end Brent.Paper2.Nonlinear.Receiving.ZeroSection
