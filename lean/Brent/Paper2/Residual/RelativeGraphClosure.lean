@@ -1,5 +1,7 @@
 import Brent.Paper2.Residual.RelativeSourceRank
 import Brent.Paper2.Residual.RelativeParameter
+import Brent.Paper2.Residual.RelativeReferenceLift
+import Brent.Paper2.Residual.RelativePhysicalError
 import Brent.Paper2.Residual.ClosureFromGraphFamilies
 import Brent.Paper2.Spectral.FixedTransferFamily
 
@@ -68,12 +70,13 @@ nine physical graph charts. This implication is not the completed
 unconditional Paper 2 theorem. -/
 theorem total_of_charts (s : CompatibleSource)
     (construct : ∀ e : Fin 84 → Hull, (∀ i, residual i=parameter*e i) →
+      (∀ i, constantCoeff (e i)=0) →
       Nonempty (PhysicalCharts (K:=K) (σ:=σ) e)) :
     residual=0 ∧ parameter≠0 ∧
       ∀ i : Fin 256, RelativeTarget.solution (total i)=
         RelativeTarget.solution (RelativeTarget.target i) := by
   obtain ⟨e,he⟩ := RelativeParameter.factor s
-  obtain ⟨c⟩ := construct e he
+  obtain ⟨c⟩ := construct e he (RelativeNormal.divided_mark_zero e he)
   have hz := (close_of_charts e he c).2
   exact ⟨hz,parameter_nonzero,RelativePivotHull.all_total
     RelativeTarget.target RelativeTarget.target_mark RelativeTarget.target_normal hz⟩
