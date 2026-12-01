@@ -1,4 +1,4 @@
-import Brent.Paper2.Geometry.AbsolutePencilCommutation
+import Brent.Paper2.Geometry.AbsolutePencilBinding
 import Brent.Paper2.Geometry.AnchoredRecovery
 import Brent.Paper2.Geometry.CoreAggregatePullback
 import Brent.Paper2.Spectral.Marked.Recover0
@@ -67,7 +67,8 @@ theorem normalized_commutes (g : Fin 2) (k : Fin 8) :
     Commute (G c g) (S c g k*(↑(V c g)⁻¹ : M c.R)) := by
   let d := ((ref g).map c.f).det
   let J := (↑(V c g)⁻¹ : M c.R)
-  have hd : IsUnit d := Matrix.isUnit_iff_isUnit_det.mp (AbsoluteJointCover.reference_unit hr c g)
+  have hd : IsUnit d := Matrix.isUnit_iff_isUnit_det.mp
+    (AbsoluteJointCover.reference_unit hr c g)
   have hJ : ((ref g).map c.f).adjugate=d • J := by
     calc
       _ = (((ref g).map c.f).adjugate*((ref g).map c.f))*J := by
@@ -75,22 +76,17 @@ theorem normalized_commutes (g : Fin 2) (k : Fin 8) :
         simp [J]
       _ = _ := by rw [Matrix.adjugate_mul,Matrix.smul_mul,one_mul]
   have he := congrArg (fun H : M A => H.map c.f)
-    (AbsolutePencilCommutation.raw_commutes hr g k).eq
+    (AbsolutePencilBinding.adjugate_commute hr g k).eq
   simp only [Matrix.map_mul,Matrix.adjugate_map,hJ,Matrix.mul_smul,
-    Matrix.smul_mul,smul_smul] at he
-  have h : Commute ((num g).map c.f*J) (S c g k*J) := by
-    show _*_= _*_
-    ext i j
-    apply (hd.mul hd).mul_left_cancel
-    exact congrFun (congrFun he i) j
-  have hG : G c g=scalar c ((refMark g).det⁻¹) •
-      (d • ((num g).map c.f*J)) := by
-    rw [G,generator,Matrix.map_smul,Matrix.map_mul,Matrix.adjugate_map,hJ,
-      Matrix.mul_smul]
-    rfl
-  rw [hG]
-  show _*_= _*_
-  simp only [Matrix.smul_mul,Matrix.mul_smul,h.eq]
+    Matrix.smul_mul] at he
+  change d • (G c g*(S c g k*J)) =
+    d • ((S c g k*J)*G c g) at he
+  show G c g*(S c g k*J)=(S c g k*J)*G c g
+  let u := hd.unit
+  have hu : (u : c.R)=d := hd.unit_spec
+  have hc := congrArg (fun T : M c.R => (↑u⁻¹ : c.R) • T) he
+  rw [smul_smul,smul_smul,← hu,Units.inv_mul,one_smul,one_smul] at hc
+  exact hc
 
 def D (g : Fin 2) (k : Fin 8) : M c.R :=
   (↑(c.frame g)⁻¹ : M c.R)*(S c g k*(↑(V c g)⁻¹ : M c.R))*
