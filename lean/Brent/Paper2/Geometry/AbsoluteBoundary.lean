@@ -224,4 +224,182 @@ noncomputable def boundaryEntries : AbsoluteAggregates.AggregateIndex → K :=
 noncomputable def boundaryMap : AbsoluteAggregates.P →ₐ[Rat] K :=
   AbsoluteAggregates.evaluation boundaryBase boundaryEntries
 
+/-- The marked specialization is computed in the original five-base
+chart, where all three raw frames are regular. -/
+def Hmark : Half (R:=Rat) :=
+  RelativeFrame.flatten (OriginalTotal.upper ⟨1,1,1,1,0,0⟩)
+def Nmark : Half (R:=Rat) :=
+  RelativeFrame.flatten (OriginalTotal.lower 1 1 1)
+def physicalMark (g : Fin 2) : Full (R:=Rat) :=
+  if g=0 then stack Hmark 0 else stack 0 Nmark
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem H_regular : MatAt ctx H Hmark := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  intro h j
+  unfold H Hmark RelativeFrame.flatten OriginalTotal.upper PhysicalSource.graded
+  split
+  · fin_cases h <;> fin_cases j <;>
+      simp [PhysicalSource.H,PhysicalSource.Hpoly,PhysicalSource.H0,PhysicalSource.H1,
+        PhysicalSource.sourceDen,PhysicalSource.k,PhysicalSource.flip,
+        PhysicalSource.flipT,PhysicalSource.oddSign,PhysicalSource.columnSign,
+        Fin.ofNat,Matrix.cons_val_zero,Matrix.cons_val_one] <;> regular_scalar
+  · exact RegularAt.zero ctx
+
+theorem N_regular : MatAt ctx N Nmark := by
+  have ha := A_regular
+  have ht := T_regular
+  have hc := c_regular
+  intro h j
+  unfold N Nmark RelativeFrame.flatten OriginalTotal.lower
+  split
+  · fin_cases h <;> fin_cases j <;> simp [OriginalTotal.lowerRow,Fin.ofNat] <;>
+      regular_scalar
+  · exact RegularAt.zero ctx
+
+theorem physical_regular (g : Fin 2) : MatAt ctx (boundaryPhysical g) (physicalMark g) := by
+  have hh := RegularAt.matrix_mul ctx Yinv_regular H_regular
+  rw [zero_mul] at hh
+  have hn := RegularAt.matrix_sub ctx N_regular hh
+  rw [sub_zero] at hn
+  intro i j
+  fin_cases g
+  · change At ctx (stack H (Yinv*H) i j) (stack Hmark 0 i j)
+    unfold stack
+    split
+    · exact H_regular _ _
+    · exact hh _ _
+  · change At ctx (stack 0 (N-Yinv*H) i j) (stack 0 Nmark i j)
+    unfold stack
+    split
+    · exact RegularAt.zero ctx
+    · exact hn _ _
+
+theorem base_regular (i : Core.Base) : At ctx (boundaryBase i) 1 := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hc := c_regular
+  have hm : OriginalFrames.graphSectionBase (1:Rat) 1 1 1 1 i=1 := by
+    fin_cases i <;> decide
+  rw [← hm]
+  fin_cases i <;>
+    simp only [boundaryBase,OriginalFrames.graphSectionBase,Matrix.cons_val_zero,
+      Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const] <;> regular_scalar
+
+open OriginalFrames in
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem frame0_regular :
+    MatAt ctx (frame0 (graphModuli A T s r c)) (frame0 (graphModuli 1 1 1 1 (1:Rat))) := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hc := c_regular
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [frame0,graphModuli,d,n] <;> regular_scalar
+
+open OriginalFrames in
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem frame1_regular :
+    MatAt ctx (frame1 (graphModuli A T s r c)) (frame1 (graphModuli 1 1 1 1 (1:Rat))) := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hc := c_regular
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [frame1,graphModuli,d,e] <;> regular_scalar
+
+open OriginalFrames in
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem frame2_regular :
+    MatAt ctx (frame2 (graphModuli A T s r c)) (frame2 (graphModuli 1 1 1 1 (1:Rat))) := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hc := c_regular
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [frame2,graphModuli,d,e,n] <;> regular_scalar
+
+theorem weight_regular (j : Fin 64) :
+    At ctx (weight A T s r c j) (weight 1 1 1 1 (1:Rat) j) := by
+  have ha := A_regular
+  have ht := T_regular
+  have hs := s_regular
+  have hr := r_regular
+  have hc := c_regular
+  rcases h : colPair j with ⟨i,k⟩
+  simp only [weight,h]
+  fin_cases i <;> fin_cases k <;>
+    simp [OriginalTotal.diagonalG,OriginalTotal.diagonalC,OriginalTotal.sign,Fin.ofNat] <;>
+    regular_scalar
+
+theorem ungauge_regular (g : Fin 2) :
+    MatAt ctx (ungauge A T s r c (boundaryPhysical g))
+      (ungauge 1 1 1 1 (1:Rat) (physicalMark g)) := by
+  intro i j
+  rw [ungauge_entry,ungauge_entry]
+  exact RegularAt.mul ctx (physical_regular g i j) (weight_regular j)
+
+theorem rightFrame_regular :
+    MatAt ctx (rightFrame (OriginalFrames.graphModuli A T s r c))
+      (rightFrame (OriginalFrames.graphModuli 1 1 1 1 (1:Rat))) := by
+  intro i j
+  exact RegularAt.mul ctx (frame1_regular _ _) (frame2_regular _ _)
+
+theorem raw_regular (g : Fin 2) :
+    MatAt ctx (raw A T s r c (boundaryPhysical g))
+      (raw 1 1 1 1 (1:Rat) (physicalMark g)) :=
+  RegularAt.matrix_mul ctx
+    (RegularAt.matrix_mul ctx frame0_regular (ungauge_regular g))
+    rightFrame_regular
+
+/-- Closed rational check of the original marked aggregate coordinates,
+including the corrected ordered labels. This check only identifies the
+mark, and does not identify generic components. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem raw_mark :
+    ∀ p : AbsoluteAggregates.AggregateIndex,
+      entries 1 1 1 1 (1:Rat) physicalMark p=
+        AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2 := by decide
+
+theorem entry_regular (p : AbsoluteAggregates.AggregateIndex) :
+    At ctx (boundaryEntries p) (AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2) := by
+  rw [← raw_mark p]
+  exact raw_regular p.1 p.2.1 (pairCol (p.2.2.1,p.2.2.2))
+
+/-- All coordinates of the boundary lie in the regular series ring,
+not just in its fraction field. -/
+noncomputable def boundaryRegularBase (i : Core.Base) : R :=
+  RegularAt.lift ctx (base_regular i)
+noncomputable def boundaryRegularEntries (p : AbsoluteAggregates.AggregateIndex) : R :=
+  RegularAt.lift ctx (entry_regular p)
+
+theorem boundaryRegularBase_emb (i : Core.Base) :
+    ctx.emb (boundaryRegularBase i)=boundaryBase i := RegularAt.lift_emb ctx _
+theorem boundaryRegularEntries_emb (p : AbsoluteAggregates.AggregateIndex) :
+    ctx.emb (boundaryRegularEntries p)=boundaryEntries p := RegularAt.lift_emb ctx _
+
+theorem boundaryRegularBase_mark (i : Core.Base) :
+    constantCoeff (boundaryRegularBase i)=ActualCore.markBase i :=
+  RegularAt.lift_mark ctx _
+theorem boundaryRegularEntries_mark (p : AbsoluteAggregates.AggregateIndex) :
+    constantCoeff (boundaryRegularEntries p)=
+      AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2 :=
+  RegularAt.lift_mark ctx _
+
 end Brent.Paper2.Geometry.AbsoluteBoundary
