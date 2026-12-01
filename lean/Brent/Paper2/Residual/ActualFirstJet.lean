@@ -175,5 +175,60 @@ theorem actual_even_transformed_binding (h : Fin 2) :
     ActualOddElimination.Lrow_nonzero actual_Q_nonzero
     ActualOddElimination.etaDen_nonzero _ h
 
+
+/-- The original physical normalized even graph weights, evaluated
+at the exact rational mark. This is a nonvanishing certificate,
+not an inference of a generic zero from a sample. -/
+theorem anchor_even_spectrum :
+    ∀ i j : Fin 4, i≠j →
+      FirstJetNormalizedDiagonal.evenWeight p₀ i≠
+      FirstJetNormalizedDiagonal.evenWeight p₀ j := by
+  decide
+
+theorem evenWeight_regular (i : Fin 4) :
+    At ctx (FirstJetNormalizedDiagonal.evenWeight p i)
+      (FirstJetNormalizedDiagonal.evenWeight p₀ i) := by
+  unfold FirstJetNormalizedDiagonal.evenWeight
+  exact RegularAt.div ctx (physical_regular 0 0 i i).2
+    (physical_regular 0 1 i i).2 (by fin_cases i <;> decide)
+
+/-- Simple spectrum is proved on the actual moving source, by
+lifting each of the six nonzero rational spectral differences. -/
+theorem actual_even_spectrum :
+    Function.Injective (FirstJetNormalizedDiagonal.evenWeight p) := by
+  intro i j h
+  by_contra hij
+  have hn := ne_of_regular
+    (RegularAt.sub ctx (evenWeight_regular i) (evenWeight_regular j))
+    (sub_ne_zero.mpr (anchor_even_spectrum i j hij))
+  exact hn (sub_eq_zero.mpr h)
+
+/-- The actual D-scaled derivative of the graph reference, using
+the same first-order ruling velocity and trace selector as oddDot. -/
+def actualReferenceDot (g : Fin 2) : M4 (K:=K) :=
+  CubicBalance.blockAt
+    (FirstJetTrace.scaledEvenDot b (PhysicalReference.rulingRatio b) 1) g g
+
+/-- Quotient-rule derivative of the normalized even graph slice.
+The constant normalizer and its derivative are not confused. -/
+def actualEvenNormalizedDot (g : Fin 2) : M4 (K:=K) :=
+  (CubicBalance.blockAt
+      (FirstJetTrace.scaledEvenDot b (PhysicalReference.rulingRatio b) 0) g g-
+    FirstJetNormalizedDiagonal.evenDiag p*actualReferenceDot g)*
+    FirstJetNormalizedDiagonal.invDiag p
+
+/-- Only the first-order cross equations remain for the full
+odd--odd jet. The diagonal identities and simple spectrum are
+both discharged over the actual moving formal source. -/
+theorem actual_full_odd_jet
+    (hx : FirstJetNormalizedDiagonal.CrossJet b
+      (PhysicalReference.rulingRatio b) actualReferenceDot actualEvenNormalizedDot)
+    (g : Fin 2) :
+    FirstJetNormalizedDiagonal.commutatorDotAt b
+      (PhysicalReference.rulingRatio b) actualReferenceDot g=0 :=
+  FirstJetNormalizedDiagonal.full_odd_derivative b
+    (PhysicalReference.rulingRatio b) actualReferenceDot actualEvenNormalizedDot
+    hx actual_even_spectrum (actual_diagonal_zero actualReferenceDot) g
+
 end
 end Brent.Paper2.Residual.ActualFirstJet
