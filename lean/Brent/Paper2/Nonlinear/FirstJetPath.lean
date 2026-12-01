@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.FirstJetNormalizedDiagonal
 import Brent.Paper2.Residual.ActualOddElimination
-import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Brent.Paper2.Residual.RelativeEvenDerivative
 
 /-! Exact first-order path in the root-free physical receiving
 equations. We use dual numbers only in denominator-cleared
@@ -222,31 +222,48 @@ theorem transformed_binding (b : GraphBase K) (u : GraphOpen b)
   have hc : EtaDivisionData.etaDen b.physical •
       (v*J*normOdd1 b (slope b t))=
       Y b-(ell b t/q0 b) • v := by
-    change _=_ at hY
+    change _=EtaDivisionData.etaDen b.physical •
+      ((-slope b t/q0 b) • v+
+        (1/(b.A*q0 b)) • (v*J*etaMatrix b)) at hY
     rw [smul_add,smul_smul,smul_smul] at hY
-    unfold Y
     have hs' : EtaDivisionData.etaDen b.physical*(-slope b t/q0 b)=
         -(ell b t/q0 b) := by
       rw [← hs]
       ring
-    rw [hs'] at hY
-    convert hY using 1 <;> simp [smul_smul,div_eq_mul_inv,sub_eq_add_neg,neg_smul] <;> abel
+    have hcoef : EtaDivisionData.etaDen b.physical*(1/(b.A*q0 b))=
+        EtaDivisionData.etaDen b.physical/(b.A*q0 b) := by ring
+    rw [hs',hcoef] at hY
+    simpa only [Y,v,J,neg_smul,sub_eq_add_neg,add_comm] using hY
+  have hh₀ : transformedDot b t h=
+      (-U)*mix2 (v*J) (fun k => mix2 (even0 b) (D b.physical) k) (oddIndex h)+
+      mix2 (v*J) (fun k => mix2 (normOdd1 b (slope b t)) (D b.physical) k)
+        (oddIndex h) := by
+    fin_cases h <;>
+      simp [transformedDot,receivingDot,mix2,oddIndex,Fin.sum_univ_two,Fin.ofNat,
+        Matrix.mul_add,Matrix.mul_smul,Matrix.smul_mul,Matrix.add_mul,smul_add,
+        smul_smul,U,v,J] <;> module
   have hh : transformedDot b t h=
       U*mix2 v (D b.physical) (oddIndex h)+
       mix2 (v*J*normOdd1 b (slope b t)) (D b.physical) (oddIndex h) := by
-    unfold transformedDot receivingDot
-    fin_cases h <;>
-      simp [mix2,oddIndex,Fin.sum_univ_two,Fin.ofNat,Matrix.mul_add,
-        Matrix.mul_smul,Matrix.smul_mul,Matrix.add_mul,smul_add,smul_smul,
-        Matrix.neg_mul,Matrix.mul_neg,U,v,J] <;>
-      rw [← ActualDonorCompatibility.mix2_comp] <;>
-      simp [hJ] <;> module
-  rw [hh]
+    rw [hh₀,ActualDonorCompatibility.mix2_comp,ActualDonorCompatibility.mix2_comp,hJ]
+    have hneg : mix2 (-v) (D b.physical) (oddIndex h)=
+        -mix2 v (D b.physical) (oddIndex h) := by
+      simp [mix2,Matrix.neg_apply,neg_smul,Finset.sum_neg_distrib]
+    rw [hneg,Matrix.neg_mul,Matrix.mul_neg,neg_neg]
+  have hscale (M : M2) (q : K) :
+      q • mix2 M (D b.physical) (oddIndex h)=
+        mix2 (q • M) (D b.physical) (oddIndex h) := by
+    simp [mix2,Finset.smul_sum,Matrix.smul_apply,smul_eq_mul,smul_smul]
+  have hW' (k : Fin 2) :
+      EtaDivisionData.etaDen b.physical • (U*D b.physical (oddIndex k))=
+        fullStar b t (oddIndex k) := (hW k).symm
+  rw [hh,smul_add,hscale,hc]
   unfold oddDot
   fin_cases h <;>
     simp [mix2,oddIndex,Fin.sum_univ_two,Fin.ofNat,Matrix.mul_add,
-      Matrix.mul_smul,Matrix.smul_mul,smul_add,smul_smul,U,v,J,hW,
-      Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;>
-    module
+      Matrix.mul_smul,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,
+      smul_add,smul_smul,← Matrix.smul_mul] <;>
+    rw [← hW' 0,← hW' 1] <;>
+    simp only [smul_smul] <;> module
 
 end Brent.Paper2.Nonlinear.Receiving.FirstJetPath
