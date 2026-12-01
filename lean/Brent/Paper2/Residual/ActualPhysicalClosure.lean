@@ -125,7 +125,9 @@ theorem actual_donor_compatible (i j : Fin 8) :
     RelativeReceivingRoot.actualSource RelativeReceivingRoot.actualInput
     (ActualReflectedTarget.graphOpen RelativeGraphSource.movingBase
       RelativeGraphSource.moving_marked)
-    ActualDonorWordSpan.delta_nonzero RelativeActualPair.S_det_nonzero i j
+    (ActualDonorWordSpan.delta_nonzero RelativeGraphSource.movingBase
+      RelativeGraphSource.moving_marked)
+    RelativeActualPair.S_det_nonzero i j
 
 /-- Only the actual receiving aggregate commutator remains upstream. -/
 def ReceivingCompatible : Prop :=
