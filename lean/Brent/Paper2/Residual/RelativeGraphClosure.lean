@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativeSourceRank
+import Brent.Paper2.Residual.RelativeParameter
 import Brent.Paper2.Residual.ClosureFromGraphFamilies
 import Brent.Paper2.Spectral.FixedTransferFamily
 
@@ -14,14 +15,13 @@ open RelativeDivisor (CompatibleSource residual)
 open ClosureFromGraphFamilies
 open Spectral.GraphFamilyMembership (jac)
 
-noncomputable def parameter : Hull := RelativeTarget.solution h
+noncomputable abbrev parameter : Hull := RelativeParameter.parameter
 
 theorem parameter_nonzero : parameter≠0 :=
-  RelativeDivisor.transverse_nonzero
+  RelativeParameter.parameter_nonzero
 
-theorem parameter_mark : constantCoeff parameter=0 := by
-  rw [parameter,RelativeTarget.solution_h]
-  exact constantCoeff_X _
+theorem parameter_mark : constantCoeff parameter=0 :=
+  RelativeParameter.parameter_mark
 
 theorem reflect_unit (x : Hull) (hx : IsUnit (constantCoeff x)) :
     IsUnit x := isUnit_iff_constantCoeff.mpr hx
@@ -72,7 +72,7 @@ theorem total_of_charts (s : CompatibleSource)
     residual=0 ∧ parameter≠0 ∧
       ∀ i : Fin 256, RelativeTarget.solution (total i)=
         RelativeTarget.solution (RelativeTarget.target i) := by
-  obtain ⟨e,he⟩ := RelativeDivisor.factor s
+  obtain ⟨e,he⟩ := RelativeParameter.factor s
   obtain ⟨c⟩ := construct e he
   have hz := (close_of_charts e he c).2
   exact ⟨hz,parameter_nonzero,RelativePivotHull.all_total
