@@ -114,4 +114,36 @@ theorem lower_at_mark [Algebra.FiniteType k A]
     (fun h => hwP ((map_zero_iff ρ P (hPQ.le.trans hQ) w).mp h))
     n hn'
 
+/-- The strict image inclusion raises dimension in the smaller
+coordinate ring A/P itself. In particular this bound does not just
+concern the large ambient aggregate affine space. -/
+theorem quotient_dimension_succ
+    (P Q : Ideal A) [P.IsPrime] [Q.IsPrime] (hPQ : P < Q)
+    (n : Nat) (hn : (n : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ Q)) :
+    ((n+1 : Nat) : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ P) := by
+  let f : A ⧸ P →+* A ⧸ Q := Ideal.Quotient.factor hPQ.le
+  have hf : Function.Surjective f := by
+    intro y
+    obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective y
+    exact ⟨Ideal.Quotient.mk P a,rfl⟩
+  obtain ⟨a,haQ,haP⟩ := SetLike.exists_of_lt hPQ
+  let w : A ⧸ P := Ideal.Quotient.mk P a
+  have hB : f w=0 := Ideal.Quotient.eq_zero_iff_mem.mpr haQ
+  have hC : RingHom.id (A ⧸ P) w≠0 := by
+    intro hz
+    exact haP (Ideal.Quotient.eq_zero_iff_mem.mp hz)
+  exact LocalImageComposition.lower_of_image_dimension f hf
+    (RingHom.id (A ⧸ P)) (by simp) w hB hC n hn
+
+/-- Local dimension of the larger irreducible image C at the
+original mark. No smoothness of B or C at that mark is needed. -/
+theorem local_image_dimension_succ [Algebra.FiniteType k A]
+    (ρ : A →ₐ[k] k) (P Q : Ideal A) [P.IsPrime] [Q.IsPrime]
+    (hPQ : P < Q) (hQ : Q ≤ mark ρ)
+    (n : Nat) (hn : (n : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ Q)) :
+    ((n+1 : Nat) : WithBot ℕ∞) ≤
+      ringKrullDim (LocalImage ρ P (hPQ.le.trans hQ)) := by
+  rw [RationalClosedPoint.local_eq_global (imageMark ρ P (hPQ.le.trans hQ))]
+  exact quotient_dimension_succ P Q hPQ n hn
+
 end Brent.Paper2.Geometry.AffinePrimeImage
