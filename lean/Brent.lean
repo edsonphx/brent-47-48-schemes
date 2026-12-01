@@ -296,3 +296,5 @@ import Brent.Paper2.Archive.Ambient.CatalogueGauge
 
 import Brent.Paper2.Geometry.AbsoluteImageDimension
 import Brent.Paper2.Geometry.CatalogueSparseEquiv
+
+import Brent.Paper2.Geometry.AbsoluteMarkedSpectra
