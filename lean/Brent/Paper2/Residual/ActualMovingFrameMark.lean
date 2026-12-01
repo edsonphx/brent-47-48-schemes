@@ -116,7 +116,7 @@ theorem sourceFrame_binding :
 def qder : Rat := 3995/10563
 def dEven : M2 Rat := -(P₀+qder • Q₀)
 def dOdd : M2 Rat := fun i j =>
-  ((dEven i j)*(-5)+((-6)*P₀+(-5/2) • Q₀) i j)*H₀ i j/25
+  ((dEven i j)*(-5)+((-6 : Rat) • P₀+(-5/2 : Rat) • Q₀) i j)*H₀ i j/25
 
 def diffDerivative : M4 Rat :=
   fun i j => if i.val/2=j.val/2 then
