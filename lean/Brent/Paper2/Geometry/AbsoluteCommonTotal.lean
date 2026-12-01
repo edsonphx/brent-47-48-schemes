@@ -145,10 +145,11 @@ theorem eval_field (p : MvPolynomial Core.Base Rat) :
       AbsoluteCoreRecovery.base)=ev := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      change intoField (algebraMap Rat A r)=algebraMap Rat K r
+      simp only [RingHom.comp_apply,MvPolynomial.eval₂Hom_C,ev]
       change Cmap (MvPolynomial.C r)=_
       simp
     · intro i
+      simp only [RingHom.comp_apply,MvPolynomial.eval₂Hom_X,ev]
       exact base_field i
   exact DFunLike.congr_fun h p
 
@@ -170,3 +171,19 @@ theorem marked_core_lower (hr : ActualPhysicalClosure.ReceivingCompatible) :
 
 end
 end Brent.Paper2.Geometry.AbsoluteCommonTotal
+
+namespace Brent.Paper2.Geometry.AbsoluteCoreRecovery
+
+/-- The common-total identity for the actual absolute image, not
+an independent input to the core recovery. -/
+theorem actual_totalIdentity
+    (hr : Residual.ActualPhysicalClosure.ReceivingCompatible) :
+    TotalIdentity :=
+  AbsoluteCommonTotal.totalIdentity hr
+
+theorem core_dimension_of_receiving
+    (hr : Residual.ActualPhysicalClosure.ReceivingCompatible) :
+    (9 : WithBot ℕ∞) ≤ ringKrullDim ActualCore.MarkedRing :=
+  core_dimension_of_total hr (actual_totalIdentity hr)
+
+end Brent.Paper2.Geometry.AbsoluteCoreRecovery
