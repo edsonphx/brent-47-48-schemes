@@ -70,7 +70,7 @@ theorem vertical_unit_of_binding
       RationalReduction.red (p:=3943) (verticalJac P i j)=
         ActualAnchor.verticalMinorF i j) :
     IsUnit (verticalJac P).det := by
-  local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+  letI : Fact (Nat.Prime 3943) := ⟨by decide⟩
   apply (RationalReduction.det_nonzero_of_binding _ _ hb _).isUnit
   rw [ActualAnchor.vertical_minor_mod]
   decide
@@ -179,4 +179,73 @@ theorem section_base
       RelativeNormal.ambientDirection]
   rw [liftWithJet, hj,sub_self,map_zero,mul_zero,add_zero,hl,hsol]
 
+/-- The inverse of the free-coordinate substitution is itself a
+centered substitution, with no continuity assumption on arbitrary
+ring homomorphisms. -/
+theorem inverse_subst (s : CompatibleSource) (p : Source) :
+    subst (fun i : Free => (iso s).symm (X i)) p=(iso s).symm p := by
+  have hz : ∀ i : Free, constantCoeff ((iso s).symm (X i))=0 := by
+    intro i
+    rw [iso_symm_mark,constantCoeff_X]
+  apply (iso s).injective
+  rw [RingEquiv.apply_symm_apply]
+  change subst (fun i : Free => s.a (Sum.inl i))
+    (subst (fun i : Free => (iso s).symm (X i)) p)=p
+  rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hz)
+    (hasSubst_of_constantCoeff_zero (fun i : Free => s.centered (Sum.inl i)))]
+  have he : (fun i : Free => subst (fun j : Free => s.a (Sum.inl j))
+      ((iso s).symm (X i)))=X := by
+    funext i
+    exact (iso s).apply_symm_apply (X i)
+  rw [he,subst_self,id_eq]
+
+theorem section_restrict (s : CompatibleSource) (v : Free → Rat) (p : Source) :
+    divisor (sectionMap s v p)=(iso s).symm p := by
+  change restrict (subst (sectionVar s v) p)=_
+  rw [restrict_substitution _ (sectionVar_mark s v)]
+  have h : (fun i : Free => restrict (sectionVar s v i))=
+      fun i => (iso s).symm (X i) := by
+    funext i
+    exact restrict_liftWithJet _ _
+  rw [h,inverse_subst]
+
+theorem section_reference_baseMap
+    (P : RelativeCenteredPair.RegularPair RelativeSourceSubstitution.ctx)
+    (s : CompatibleSource) (hs : s.a=RelativeSourceSubstitution.a P)
+    (v : Free → Rat) (hv : ∀ i : Fin 6, v (Sum.inl i)=0)
+    (p : RelativeTarget.BaseRing) :
+    sectionMap s v (RelativeSourceSubstitution.baseMap p)=
+      subst (fun i : Fin 6 => X (Sum.inl (Sum.inl i) : HullVars)) p := by
+  change subst (sectionVar s v)
+    (subst RelativeSourceSubstitution.baseIn p)=_
+  rw [subst_comp_subst_apply
+    (hasSubst_of_constantCoeff_zero RelativeSourceSubstitution.baseIn_zero)
+    (hasSubst_of_constantCoeff_zero (sectionVar_mark s v))]
+  congr 1
+  funext i
+  change sectionMap s v (X (Sum.inl i))=_
+  rw [section_base P s hs v hv,RelativeTarget.baseIn]
+  exact RelativePivotHull.solution_free RelativeTarget.target
+    RelativeTarget.target_mark RelativeTarget.target_normal (Sum.inl i)
+
+/-- The two reference sections have precisely one unit difference
+in the independent moving graph coordinate. Their entire source
+identities survive, because both lifts are ring homomorphisms. -/
+noncomputable def velocity (i : Fin 2) : Free → Rat :=
+  fun j => if j=Sum.inr (0 : Fin 3) then (i.val : Rat) else 0
+
+noncomputable def graphSection (s : CompatibleSource) (i : Fin 2) : Source →+* Hull :=
+  sectionMap s (velocity i)
+
+theorem graphSections_same_divisor (s : CompatibleSource) (p : Source) :
+    divisor (graphSection s 0 p)=divisor (graphSection s 1 p) := by
+  simp [graphSection,section_restrict]
+
+theorem graphSections_z_velocity (s : CompatibleSource) :
+    (RelativeNormal.hullJet (graphSection s 1 (X (Sum.inr (0 : Fin 3))))).snd-
+    (RelativeNormal.hullJet (graphSection s 0 (X (Sum.inr (0 : Fin 3))))).snd=1 := by
+  rw [graphSection,graphSection,section_snd,section_snd]
+  norm_num [velocity]
+
 end Brent.Paper2.Residual.RelativeSourceSections
+
