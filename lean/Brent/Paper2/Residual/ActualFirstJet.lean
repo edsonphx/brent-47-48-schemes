@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.FirstJetTrace
+import Brent.Paper2.Nonlinear.FirstJetCrossPhysical
 import Brent.Paper2.Residual.ActualOddElimination
 import Brent.Paper2.Residual.ActualRulingBinding
 
@@ -229,6 +230,24 @@ theorem actual_full_odd_jet
   FirstJetNormalizedDiagonal.full_odd_derivative b
     (PhysicalReference.rulingRatio b) actualReferenceDot actualEvenNormalizedDot
     hx actual_even_spectrum (actual_diagonal_zero actualReferenceDot) g
+
+/-- The cross-tangent premise is supplied by the exact physical
+polynomial identities, with all denominator hypotheses discharged
+on the actual moving source. -/
+theorem actual_cross_jet :
+    FirstJetNormalizedDiagonal.CrossJet b
+      (PhysicalReference.rulingRatio b) actualReferenceDot actualEvenNormalizedDot :=
+  FirstJetCrossPhysical.cross_jet b graph_open _ ratio_binding
+    (ne_of_regular s_regular (by decide))
+    (ne_of_regular r_regular (by decide))
+    ratioD_ne traceCommon_ne traceM_ne ActualOddElimination.etaDen_nonzero
+
+/-- Full normalized odd--odd first jet, without an external
+cross-tangent or simple-spectrum hypothesis. -/
+theorem actual_odd_jet_zero (g : Fin 2) :
+    FirstJetNormalizedDiagonal.commutatorDotAt b
+      (PhysicalReference.rulingRatio b) actualReferenceDot g=0 :=
+  actual_full_odd_jet actual_cross_jet g
 
 end
 end Brent.Paper2.Residual.ActualFirstJet
