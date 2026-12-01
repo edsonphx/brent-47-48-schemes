@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.FirstJetPath
+import Brent.Paper2.Nonlinear.FirstJetTrace
 import Brent.Paper2.Residual.ActualOddElimination
 import Brent.Paper2.Residual.ActualRulingBinding
 
@@ -80,12 +80,26 @@ theorem ratio_binding :
     ratioD p*PhysicalReference.rulingRatio b=ratioN p := by
   have u := graph_open
   have h := ActualRulingBinding.scalar_ratio
-  rw [boundary_a b u,boundary_b b u,gauge_lv b u] at h
-  simp only [Matrix.cons_val_zero] at h
   have hx := xN_ne b u
-  unfold ratioD ratioN RulingDeterminant.ratioDen RulingDeterminant.ratioNum
-  field_simp [hx,u.oddScalar,u.refl,u.physical.z1] at h
-  linear_combination -h
+  have h0 : boundaryRow b (gauge b) 0 0=ellN p/(xN p*lvN p) := by
+    rw [boundary_a b u]
+    rfl
+  have h2 : boundaryRow b (gauge b) 2 0=
+      -(p.A*(lvN p+F p*(p.z+1))/lvN p) := by
+    rw [boundary_b b u,gauge_lv b u]
+    simp only [Matrix.cons_val_zero]
+    field_simp [u.oddScalar,u.refl,u.physical.z1]
+    ring
+  rw [h0,h2] at h
+  apply sub_eq_zero.mp
+  calc
+    _ = -(xN p*lvN p)*
+        (ellN p/(xN p*lvN p)+PhysicalReference.rulingRatio b*
+          (-(p.A*(lvN p+F p*(p.z+1))/lvN p))) := by
+      unfold ratioD ratioN RulingDeterminant.ratioDen RulingDeterminant.ratioNum
+      field_simp [hx,u.oddScalar]
+      ring
+    _ = 0 := by rw [h,mul_zero]
 
 /-- All four scalar identities of the physical C195 first jet,
 instantiated over the fraction field of the moving formal source.
@@ -123,6 +137,33 @@ theorem actual_diagonal_zero (Rdot : Fin 2 → M4 (K:=K)) (i : Fin 4) :
       (PhysicalReference.rulingRatio b) Rdot i i=0 := by
   rw [FirstJetNormalizedDiagonal.commutator_diagonal_binding,
     actual_first_jet,zero_mul]
+
+theorem physicalTraceM_ne : physicalTraceM b≠0 := by
+  rw [traceM_binding b graph_open traceCommon_ne]
+  exact mul_ne_zero
+    (traceFactor_nonzero p graph_open rfl
+      (ne_of_regular s_regular (by decide))
+      (ne_of_regular r_regular (by decide)) traceCommon_ne)
+    traceM_ne
+
+theorem E1_ne (i : Fin 4) : PhysicalSource.E p 1 i≠0 :=
+  E1_nonzero p graph_open.physical i (graphEntry1_nonzero p i traceCommon_ne)
+
+/-- The actual determinant tangent in the physical graph reference. -/
+theorem actual_trace_tangent :
+    ∑ i : Fin 4, FirstJetTrace.evenDifference
+      (FirstJetTrace.scaledEvenDot b (PhysicalReference.rulingRatio b) 1) i/
+        PhysicalSource.E p 1 i=0 :=
+  FirstJetTrace.trace_selector b _ physicalTraceM_ne
+
+theorem actual_det_tangent :
+    (SmallDet.det4 (FirstJetPath.dj (Matrix.diagonal (PhysicalSource.E p 1))
+      (CubicBalance.blockAt (FirstJetTrace.scaledEvenDot b
+        (PhysicalReference.rulingRatio b) 1) 0 0))).snd-
+    (SmallDet.det4 (FirstJetPath.dj (Matrix.diagonal (PhysicalSource.E p 1))
+      (CubicBalance.blockAt (FirstJetTrace.scaledEvenDot b
+        (PhysicalReference.rulingRatio b) 1) 1 1))).snd=0 :=
+  FirstJetTrace.determinant_tangent b _ physicalTraceM_ne E1_ne
 
 end
 end Brent.Paper2.Residual.ActualFirstJet
