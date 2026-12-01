@@ -129,6 +129,6 @@ theorem projector_annihilates (h j : M R 8) (g : Fin 2)
   -- their sum; the bound 3 is part of the archived projector.
   have hz := dd_annihilates a b x hc
   have hv := congrArg vec hz
-  simpa [dd,Fin.sum_univ_succ,Matrix.zero_mulVec] using hv
+  simpa [dd,Fin.sum_univ_succ,Matrix.zero_mulVec,hstep] using hv
 
 end Brent.Paper2.Nonlinear.CrossProjectorBinding
