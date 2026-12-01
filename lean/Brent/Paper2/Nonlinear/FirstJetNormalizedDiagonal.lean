@@ -129,4 +129,134 @@ theorem commutator_diagonal_zero (b : GraphBase K) (u : GraphOpen b) (t : K)
   rw [commutator_diagonal_binding,
     physical_first_jet b u t ht hs hr htd hc hm hd i,zero_mul]
 
+
+/-- The even normalized graph operator has the same diagonal in
+both parity blocks. The two odd normalized graph operators exchange
+the blocks with the paired weights Ndiag. -/
+def evenWeight (p : Base K) (i : Fin 4) : K := E p 0 i/E p 1 i
+
+def evenDiag (p : Base K) : M4 := Matrix.diagonal (evenWeight p)
+
+/-- Keep both parity blocks of the derivative. The second block is
+not a new independent diagonal certificate. -/
+def commutatorDotAt (b : GraphBase K) (t : K)
+    (Rdot : Fin 2 → M4 (K:=K)) (g : Fin 2) : M4 :=
+  normalizedDot b t Rdot 0 g*Ndiag b.physical 1+
+    Ndiag b.physical 0*normalizedDot b t Rdot 1 (1-g)-
+    normalizedDot b t Rdot 1 g*Ndiag b.physical 0-
+    Ndiag b.physical 1*normalizedDot b t Rdot 0 (1-g)
+
+theorem commutatorDotAt_zeroBlock (b : GraphBase K) (t : K)
+    (Rdot : Fin 2 → M4 (K:=K)) :
+    commutatorDotAt b t Rdot 0=commutatorDot b t Rdot := by
+  rfl
+
+/-- The lower diagonal is the negative of the upper diagonal,
+purely by the paired weights and the Leibniz rule. This does
+not require a separate sign convention for the first-jet archive. -/
+theorem commutatorDotAt_diagonal_flip (b : GraphBase K) (t : K)
+    (Rdot : Fin 2 → M4 (K:=K)) (i : Fin 4) :
+    commutatorDotAt b t Rdot 1 i i= -commutatorDotAt b t Rdot 0 i i := by
+  simp only [commutatorDotAt,Matrix.add_apply,Matrix.sub_apply,Ndiag,
+    Matrix.mul_diagonal,Matrix.diagonal_mul]
+  norm_num
+  ring
+
+/-- The linearized cross equations in the original paired diagonal
+graph frame. V is the derivative of the normalized even generator,
+while Rdot is the (possibly nonzero) derivative of its normalizer. -/
+def CrossJet (b : GraphBase K) (t : K)
+    (Rdot V : Fin 2 → M4 (K:=K)) : Prop :=
+  ∀ h g : Fin 2,
+    evenDiag b.physical*normalizedDot b t Rdot h g-
+      normalizedDot b t Rdot h g*evenDiag b.physical=
+        Ndiag b.physical h*V (1-g)-V g*Ndiag b.physical h
+
+/-- Linearized Jacobi identity for the two parity blocks. The
+constant even operator a and the paired odd operators b,c commute.
+The four cross derivatives force the odd--odd derivative into the
+centralizer of a. No division, spectral theorem or rank is used. -/
+theorem paired_derivative_centralizes {S : Type*} [Ring S]
+    (a b c u v p q r s : S)
+    (hab : Commute a b) (hac : Commute a c) (hbc : Commute b c)
+    (hp : a*p-p*a=b*v-u*b)
+    (hq : a*q-q*a=b*u-v*b)
+    (hr : a*r-r*a=c*v-u*c)
+    (hs : a*s-s*a=c*u-v*c) :
+    Commute a (p*c+b*s-r*b-c*q) := by
+  show a*(p*c+b*s-r*b-c*q)=(p*c+b*s-r*b-c*q)*a
+  apply sub_eq_zero.mp
+  calc
+    _ = (a*p-p*a)*c+p*(a*c-c*a)+
+        (a*b-b*a)*s+b*(a*s-s*a)-
+        ((a*r-r*a)*b+r*(a*b-b*a))-
+        ((a*c-c*a)*q+c*(a*q-q*a)) := by noncomm_ring
+    _ = (b*v-u*b)*c+b*(c*u-v*c)-
+        (c*v-u*c)*b-c*(b*u-v*b) := by
+          rw [hp,hq,hr,hs,hab.eq,hac.eq]
+          simp
+    _ = u*(c*b-b*c)+(b*c-c*b)*u := by noncomm_ring
+    _ = 0 := by rw [hbc.eq,sub_self,sub_self,mul_zero,zero_mul,add_zero]
+
+theorem diagonal_commutes (a b : Fin 4 → K) :
+    Commute (Matrix.diagonal a) (Matrix.diagonal b) := by
+  show Matrix.diagonal a*Matrix.diagonal b=Matrix.diagonal b*Matrix.diagonal a
+  ext i j
+  by_cases h : i=j
+  · subst j
+    simp [Matrix.diagonal_mul,Matrix.diagonal_apply,mul_comm]
+  · simp [Matrix.diagonal_mul,Matrix.diagonal_apply,h]
+
+theorem centralizes_even (b : GraphBase K) (t : K)
+    (Rdot V : Fin 2 → M4 (K:=K)) (hx : CrossJet b t Rdot V)
+    (g : Fin 2) :
+    Commute (evenDiag b.physical) (commutatorDotAt b t Rdot g) := by
+  have hg : (1-(1-g) : Fin 2)=g := by fin_cases g <;> decide
+  have hq := hx 0 (1-g)
+  have hs := hx 1 (1-g)
+  rw [hg] at hq hs
+  unfold commutatorDotAt
+  exact paired_derivative_centralizes
+    (evenDiag b.physical) (Ndiag b.physical 0) (Ndiag b.physical 1)
+    (V g) (V (1-g))
+    (normalizedDot b t Rdot 0 g) (normalizedDot b t Rdot 0 (1-g))
+    (normalizedDot b t Rdot 1 g) (normalizedDot b t Rdot 1 (1-g))
+    (diagonal_commutes _ _) (diagonal_commutes _ _) (diagonal_commutes _ _)
+    (hx 0 g) hq (hx 1 g) hs
+
+/-- A zero-diagonal element of the centralizer of a diagonal with
+simple spectrum is zero, entrywise over the actual field. -/
+theorem diagonal_centralizer_zero (a : Fin 4 → K) (M : M4)
+    (ha : Function.Injective a) (hc : Commute (Matrix.diagonal a) M)
+    (hz : ∀ i, M i i=0) : M=0 := by
+  ext i j
+  by_cases h : i=j
+  · subst j
+    exact hz i
+  · have he := congrFun (congrFun hc.eq i) j
+    simp only [Matrix.diagonal_mul,Matrix.mul_diagonal] at he
+    have hp : (a i-a j)*M i j=0 := by linear_combination he
+    exact (mul_eq_zero.mp hp).resolve_left
+      (sub_ne_zero.mpr (fun h' => h (ha h')))
+
+/-- All 32 entries of the two diagonal parity blocks now follow
+from the four original scalar identities, provided the actual
+linearized cross equations and simple spectrum are available.
+In particular the scalar certificate alone is not used to assert
+vanishing of an arbitrary off-diagonal matrix. -/
+theorem full_odd_derivative (b : GraphBase K) (t : K)
+    (Rdot V : Fin 2 → M4 (K:=K))
+    (hx : CrossJet b t Rdot V)
+    (hspec : Function.Injective (evenWeight b.physical))
+    (hdiag : ∀ i, commutatorDot b t Rdot i i=0) :
+    ∀ g, commutatorDotAt b t Rdot g=0 := by
+  intro g
+  apply diagonal_centralizer_zero (evenWeight b.physical) _
+    hspec (centralizes_even b t Rdot V hx g)
+  intro i
+  fin_cases g
+  · rw [commutatorDotAt_zeroBlock]
+    exact hdiag i
+  · rw [commutatorDotAt_diagonal_flip,commutatorDotAt_zeroBlock,hdiag,neg_zero]
+
 end Brent.Paper2.Nonlinear.Receiving.FirstJetNormalizedDiagonal
