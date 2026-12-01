@@ -93,7 +93,10 @@ def N (b : Base K) (h : Fin 4) : M8 := P8 b h*J8 b
 
 theorem N_commute (b : Base K) (h k : Fin 4) : Commute (N b h) (N b k) := by
   show (P8 b h*J8 b)*(P8 b k*J8 b)=(P8 b k*J8 b)*(P8 b h*J8 b)
-  rw [← mul_assoc,← mul_assoc,DonorAlgebra.word_full b h k]
+  calc
+    _ = (P8 b h*J8 b*P8 b k)*J8 b := by noncomm_ring
+    _ = (P8 b k*J8 b*P8 b h)*J8 b := by rw [DonorAlgebra.word_full b h k]
+    _ = _ := by noncomm_ring
 
 def lift4 (v : Fin 4 → K) : Fin 8 → K :=
   fun i => if i.val<4 then v (Fin.ofNat 4 i.val) else 0
@@ -131,31 +134,24 @@ theorem raw_col (b : Base K) (h k : Fin 4)
     norm_num [lift4,col2,N,P8,J8,graded,word,next,flip_twice,
       Matrix.mul_apply,Fin.sum_univ_succ,Fin.ofNat] at hp ⊢
 
+theorem adj_left (b : Base K) : J8 b*P8 b 1=delta b • (1 : M8) := by
+  ext i j
+  have hp := congrArg (fun A : M4 => A (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
+    (Matrix.adjugate_mul (P b 1))
+  have hm := congrArg (fun A : M4 => A (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
+    (Matrix.adjugate_mul (P (flip b) 1))
+  rw [← adj4_eq] at hp hm
+  rw [← det_equal b] at hm
+  fin_cases i <;> fin_cases j <;>
+    norm_num [P8,J8,delta,graded,Matrix.mul_apply,Matrix.smul_apply,
+      smul_eq_mul,Matrix.one_apply,Fin.sum_univ_succ,Fin.ofNat] at hp hm ⊢ <;>
+    first | exact hp | exact hm | rfl
+
 theorem N_v (b : Base K) : (N b 0).mulVec (v b)=delta b • vq b := by
   rw [reference_col,first_col]
-  have h : J8 b*P8 b 1=delta b • (1 : M8) := by
-    have he := DonorAlgebra.adj_right b
-    by_cases hd : delta b=0
-    · -- The two blocks are ordinary adjugates even when singular.
-      ext i j
-      have h₀ := Matrix.adjugate_mul (P b 1)
-      have h₁ := Matrix.adjugate_mul (P (flip b) 1)
-      rw [← adj4_eq] at h₀ h₁
-      rw [← det_equal b] at h₁
-      fin_cases i <;> fin_cases j <;>
-        norm_num [J8,P8,graded,Matrix.mul_apply,Matrix.smul_apply,
-          Matrix.one_apply,delta,Fin.sum_univ_succ,Fin.ofNat] at h₀ h₁ ⊢ <;>
-        first | exact congrFun (congrFun h₀ _) _ | exact congrFun (congrFun h₁ _) _ | rfl
-    · have hi := DonorAlgebra.invP_right b hd
-      have hi' : DonorAlgebra.invP b*P8 b 1=1 := by
-        exact Matrix.mul_eq_one_comm.mp hi
-      unfold DonorAlgebra.invP at hi'
-      rw [Matrix.smul_mul] at hi'
-      have hh := congrArg (fun A : M8 => delta b • A) hi'
-      simpa [smul_smul,mul_inv_cancel₀ hd] using hh
   funext i
   change (N b 0*P8 b 1) i 2=_
-  rw [N,mul_assoc,h,Matrix.mul_smul,Matrix.mul_one]
+  rw [N,mul_assoc,adj_left,Matrix.mul_smul,Matrix.mul_one]
   rfl
 
 theorem N_vq (b : Base K) : (N b 0).mulVec (vq b)=vx b := by
@@ -167,19 +163,13 @@ theorem N_vq (b : Base K) : (N b 0).mulVec (vq b)=vx b := by
 theorem N_product_v (b : Base K) (h k : Fin 4) (hp : h.val/2=k.val/2)
     (hd : delta b≠0) :
     (N b h*N b k).mulVec (v b)=delta b • lift4 (y b h k) := by
-  have hleft : J8 b*P8 b 1=delta b • (1 : M8) := by
-    have hi := DonorAlgebra.invP_right b hd
-    have hi' : DonorAlgebra.invP b*P8 b 1=1 := Matrix.mul_eq_one_comm.mp hi
-    unfold DonorAlgebra.invP at hi'
-    rw [Matrix.smul_mul] at hi'
-    have hh := congrArg (fun A : M8 => delta b • A) hi'
-    simpa [smul_smul,mul_inv_cancel₀ hd] using hh
   rw [reference_col, y,raw_col b h k hp]
   funext i
   change ((N b h*N b k)*P8 b 1) i 2=_
   have he : (N b h*N b k)*P8 b 1=delta b • (N b h*P8 b k) := by
-    rw [N,mul_assoc,mul_assoc,hleft,Matrix.mul_smul,Matrix.mul_one,
-      Matrix.mul_smul]
+    calc
+      _ = N b h*P8 b k*(J8 b*P8 b 1) := by unfold N; noncomm_ring
+      _ = _ := by rw [adj_left,Matrix.mul_smul,Matrix.mul_one]
   rw [he]
   rfl
 
