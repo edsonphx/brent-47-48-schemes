@@ -176,4 +176,89 @@ theorem actual_infinity (s : Source K) (v : Input K)
   rw [hprod 0 1,hprod 1 0,
     CommutatorIdentities.donor_infinity _ _ _ _ hB.1 (hE 0) (hE 1)]
 
+
+/-- Degree-three part of the common nine-coefficient polynomial,
+retaining the eliminated monomial until after reduction. -/
+def top (n : CubicReduction.Coeff K) (c d : K) : K :=
+  n.ccc*c^3+n.ccd*c^2*d+n.cdd*c*d^2+n.ddd*d^3
+
+def lin (a : Fin 3 → M8 (K:=K)) (c d : K) : M8 :=
+  c • a 1+d • a 2
+
+theorem triple_top (A B C : Fin 3 → M8 (K:=K)) (c d : K) (i j : Fin 8) :
+    (lin A c d*lin B c d*lin C c d) i j=
+      top (tripleCoeff A B C i j) c d := by
+  simp [lin,top,tripleCoeff,Matrix.add_mul,Matrix.mul_add,
+    Matrix.smul_mul,Matrix.mul_smul,smul_smul,Matrix.add_apply,
+    Matrix.smul_apply,smul_eq_mul] <;> ring
+
+theorem comm_top (A B C : Fin 3 → M8 (K:=K)) (c d : K) (i j : Fin 8) :
+    (lin A c d*lin B c d*lin C c d-
+      lin C c d*lin B c d*lin A c d) i j=
+        top (commCoeff A B C i j) c d := by
+  rw [Matrix.sub_apply,triple_top,triple_top]
+  simp [top,commCoeff,ActualCubic.difference]
+  ring
+
+theorem top_reduce (n q : CubicReduction.Coeff K) (c d : K)
+    (hq : top q c d=0) :
+    top (CubicReduction.reduce n q) c d=top n c d := by
+  have h : top (CubicReduction.reduce n q) c d=
+      top n c d-(n.ccd/q.ccd)*top q c d := by
+    simp [top,CubicReduction.reduce,CubicReduction.subtractMultiple]
+    ring
+  rw [h,hq,mul_zero,sub_zero]
+
+/-- On a projective direction of the cubic, the donor-only leading
+identity survives subtraction of the cubic. Both orders retain the
+same eliminated monomial. This is the entrywise equation used for
+the infinity rows of the odd coefficient operators. -/
+theorem reduced_infinity (s : Source K) (v : Input K)
+    (u : UnitOpen s.base.physical) (hδ : DonorAlgebra.delta s.base.physical≠0)
+    (hS : (S s v).det≠0) (l m c d x : K) (right : Bool)
+    (hd : (D s.base.physical 1).det≠0) (hc : cgDen s.base.physical≠0)
+    (hr : s.base.r≠0) (hR : (refR s.base x).det≠0)
+    (hL : (ActualAffineInverse.Lfull s.base x).det≠0)
+    (hQ : (Q s.base).det≠0) (hs : (shift (X s.base) x).det≠0)
+    (hq : combined s l m c d 0=0)
+    (q : CubicReduction.Coeff K) (hC : top q c d=0) (i j : Fin 8) :
+    top (CubicReduction.reduce
+      (commCoeff (oddAffine s v l m 0) (inverseAffine s.base x right)
+        (oddAffine s v l m 1) i j) q) c d=0 := by
+  rw [top_reduce _ _ _ _ hC,← comm_top]
+  have hA (h : Fin 2) : lin (oddAffine s v l m h) c d=
+      leading s v l m c d h := by rfl
+  have hJ : lin (inverseAffine s.base x right) c d=
+      (if right then d else c) • refJ1 s.base x := by
+    cases right <;> simp [lin,inverseAffine]
+  rw [hA,hA,hJ,Matrix.mul_smul,Matrix.smul_mul,
+    Matrix.mul_smul,Matrix.smul_mul,
+    actual_infinity s v u hδ hS l m c d x hd hc hr hR hL hQ hs hq,
+    sub_self,Matrix.zero_apply]
+
+/-- The specific direction encoded in the two archived rank
+operators automatically cancels the linear scalar denominator. -/
+theorem infinity_direction (s : Source K) (l m : K) :
+    combined s l m (mixRight s l m 0) (-mixLeft s l m 0) 0=0 := by
+  unfold combined
+  ring
+
+theorem cubic_infinity_direction (q : CubicReduction.Coeff K) (a b : K)
+    (h0 : q.ccc=0) (h1 : q.ddd=0)
+    (h : q.ccd*b=q.cdd*a) : top q b (-a)=0 := by
+  simp only [top,h0,h1,zero_mul,zero_add,add_zero]
+  linear_combination -a*b*h
+
+theorem left_top_row (n : CubicReduction.Coeff K) (c d : K)
+    (hm : n.ccd=0) (ho : n.ddd=0) :
+    top n c d=n.ccc*c^3+n.cdd*c*d^2 := by
+  simp [top,hm,ho]
+
+theorem right_top_row (n : CubicReduction.Coeff K) (c d : K)
+    (hm : n.ccd=0) (ho : n.ccc=0) :
+    top n c d=n.ddd*d^3+n.cdd*c*d^2 := by
+  simp [top,hm,ho]
+  ring
+
+
 end Brent.Paper2.Nonlinear.Receiving.ActualOddInfinity
