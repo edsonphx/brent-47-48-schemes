@@ -268,3 +268,12 @@ import Brent.Paper2.Residual.RelativePairChart
 import Brent.Paper2.Residual.RelativeAugmentedChart
 import Brent.Paper2.Residual.RelativePivotHull
 import Brent.Paper2.Residual.RelativeTarget
+
+import Brent.Paper2.Residual.RelativeDivisor
+import Brent.Paper2.Residual.RelativeSourceRank
+import Brent.Paper2.Residual.RelativeParameter
+import Brent.Paper2.Residual.RelativeNormal
+import Brent.Paper2.Residual.RelativeReferenceLift
+import Brent.Paper2.Residual.RelativePhysicalError
+import Brent.Paper2.Residual.RelativeActualTensor
+import Brent.Paper2.Residual.RelativeGraphClosure
