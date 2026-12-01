@@ -43,10 +43,10 @@ theorem physical_M (p : Base K) (u : UnitOpen p) (h i : Fin 4) :
     DonorPolynomial.denominator_flip] at b
   have hd := DonorPolynomial.denominator_ne p u
   unfold deltaM commonFactor rowCol donDen
-  rw [← Msum_factor]
+  rw [mul_assoc,← Msum_factor]
   unfold Msum
   field_simp [hd]
-  linear_combination -a+b
+  linear_combination -a-b
 
 theorem scale_flip (p : Base K) : scale (flip p)= -scale p := by
   simp [scale,flip]
@@ -90,10 +90,19 @@ theorem physical_W (p : Base K) (u : UnitOpen p) (t : K)
   have hf : rowCol (flip p) i=rowCol p i := rfl
   have hc : cgDen (flip p)=cgDen p := rfl
   rw [hf,hc]
-  unfold commonFactor wFactor
-  rw [scale_factor]
-  field_simp [hd,hr,hsc,htd,u.z1]
-  linear_combination 4*rowCol p i*cgDen p*p.r*(12*(a+b)+hz)
+  have hw : Wnumer p t h i i+Wnumer (flip p) t h i i=
+      p.s*p.r^2*Wtotal p h i/(12*ratioD p) := by
+    apply (eq_div_iff (mul_ne_zero (by norm_num) htd)).mpr
+    linear_combination 12*a+12*b+hz
+  calc
+    _ = (cgDen p/(donDen p*scale p))*rowCol p i*
+        (Wnumer p t h i i+Wnumer (flip p) t h i i) := by ring
+    _ = _ := by
+      rw [hw]
+      unfold commonFactor wFactor
+      rw [scale_factor]
+      field_simp [hd,hr,hsc,htd,u.z1]
+      ring
 
 theorem entry_ratio (p : Base K) (u : UnitOpen p) (h i : Fin 4)
     (he : graphEntry p 1 i≠0) :
@@ -140,12 +149,18 @@ theorem common_over_E (p : Base K) (u : UnitOpen p) (i : Fin 4)
   have hr:=DonorPolynomial.rowScale_ne p u i
   have hh:=DonorPolynomial.colScale_ne p u i
   have hs:=srUnit_ne p u
+  have hb : E p 1 i=
+      DonorPolynomial.rowScale p i*DonorPolynomial.colScale p i*
+        srUnit p*graphEntry p 1 i/donDen p :=
+    (eq_div_iff hd).mpr (by simpa only [mul_comm (E p 1 i)] using h)
+  have ht : traceWeight p i≠0 := by
+    intro hz
+    rw [hz,zero_mul] at hw
+    exact hc hw.symm
   unfold commonFactor rowCol
-  field_simp [hd,he',hs,hc]
-  linear_combination
-    4*p.s*p.r*(p.z+1)*DonorPolynomial.rowScale p i*
-      DonorPolynomial.colScale p i*(-hw)-
-    4*p.s*p.r*(p.z+1)*traceWeight p i*h
+  rw [hb,← hw]
+  field_simp [hd,hr,hh,hs,he,ht]
+  ring
 
 /-- The actual trace functional in C195. E1 is the graph diagonal
 reference, identical in the two parity blocks. -/
@@ -370,15 +385,31 @@ theorem physical_first_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
   have hE:=ellDen_nonzero p u.physical htd hm
   have heq:=total_zero p i
   have hell:=ell_binding b u t ht hs hr htd hc hm
-  unfold physicalResidual
-  simp_rw [k_binding b u i _ he,y_binding b u t i _ he hd,
-    physical_W p u.physical t ht hr htd,physical_M p u.physical]
-  rw [hell]
-  simp only [Fin.sum_univ_two] at heq ⊢
-  unfold total sumM at heq
-  simp only [Fin.sum_univ_two] at heq
-  unfold wFactor ellDen
-  field_simp [he,hsc,htd,hm,hF,hL,hA,hz]
-  linear_combination commonFactor p i*heq
+  let B : K := ∑ h : Fin 2,
+    kWeight p i h*wFactor p*Wtotal p (oddIndex h) i+
+    (Ltotal p/ellDen p*lvN p/(F p*(p.z+1))*kWeight p i h-
+      Ytotal p i h/(6*p.A^2*(p.z+1)^2))*m p (oddIndex h) i
+  let C : K := 48*p.A^2*(p.z+1)^2*F p*scale0 p*ratioD p*traceM p
+  have hC : C≠0 := by
+    dsimp [C]
+    simp [hA,hz,hF,hsc,htd,hm]
+  have hcB : C*B=total p i := by
+    dsimp only [C,B]
+    unfold total sumM wFactor ellDen
+    simp only [Fin.sum_univ_two]
+    field_simp [hsc,htd,hm,hF,hA,hz]
+    ring
+  have hB : B=0 := (mul_eq_zero.mp (hcB.trans heq)).resolve_left hC
+  calc
+    physicalResidual b t i=commonFactor p i/(graphEntry p 1 i*lvN p)*B := by
+      unfold physicalResidual
+      simp_rw [k_binding b u i _ he,y_binding b u t i _ he hd,
+        physical_W p u.physical t ht hr htd,physical_M p u.physical]
+      rw [hell]
+      dsimp only [B]
+      simp only [Fin.sum_univ_two]
+      field_simp [he,hL]
+      ring
+    _ = 0 := by rw [hB,mul_zero]
 
 end Brent.Paper2.Nonlinear.Receiving.FirstJetPhysical
