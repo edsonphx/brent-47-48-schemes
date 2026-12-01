@@ -18,8 +18,31 @@ noncomputable section
 
 abbrev M := Matrix I I Hull
 
+/-- Only the restriction of the column annihilator is prescribed.
+For the alternate groups its normal velocity is chosen to be zero,
+exactly as in the rational reference certificate. This lift need
+not be the same as either of the two moving target row frames. -/
+def alternateFrame (s : RelativeDivisor.CompatibleSource) :
+    Matrix (Fin 4) I Hull :=
+  liftFrame ((physicalFrame s 0).map divisor) 0
+
+theorem alternateFrame_restrict (s : RelativeDivisor.CompatibleSource) :
+    (alternateFrame s).map divisor=(physicalFrame s 0).map divisor :=
+  liftFrame_restrict _ _
+
+theorem alternateFrame_mark (s : RelativeDivisor.CompatibleSource) :
+    (alternateFrame s).map constantCoeff=upperSelect Rat := by
+  rw [alternateFrame,liftFrame_mark]
+  ext i j
+  rw [Matrix.map_apply,Matrix.map_apply,divisor_mark]
+  exact congrFun (congrFun (RelativeMovingFrames.frame_mark s 0) i) j
+
+theorem alternateFrame_snd (s : RelativeDivisor.CompatibleSource) (i : Fin 4) (j : I) :
+    (RelativeNormal.hullJet (alternateFrame s i j)).snd=0 :=
+  liftFrame_snd _ _ i j
+
 def columnFrame (s : RelativeDivisor.CompatibleSource) : M :=
-  fun i j => if h : j.val<4 then physicalFrame s 0 ⟨j.val,h⟩ i
+  fun i j => if h : j.val<4 then alternateFrame s ⟨j.val,h⟩ i
     else if i=j then 1 else 0
 
 theorem columnFrame_mark (s : RelativeDivisor.CompatibleSource) :
@@ -28,7 +51,7 @@ theorem columnFrame_mark (s : RelativeDivisor.CompatibleSource) :
   unfold columnFrame
   split
   · rename_i h
-    have he := congrFun (congrFun (frame_mark s 0) ⟨j.val,h⟩) i
+    have he := congrFun (congrFun (alternateFrame_mark s) ⟨j.val,h⟩) i
     simpa [upperSelect,Matrix.one_apply,Fin.ext_iff,eq_comm] using he
   · split <;> simp_all [Matrix.one_apply]
 
@@ -57,7 +80,7 @@ theorem changed_first (s : RelativeDivisor.CompatibleSource)
     (k : Fin 4) (i j : I) (hj : j.val<4) :
     changed s g k i j=
       ∑ l : I, frame g k l*
-        (physicalFrame s 0*physicalReceiver)
+        (alternateFrame s*physicalReceiver)
           ⟨j.val,hj⟩ (if mode g=1 then RelativeFrameAt.entryIndex l i
             else RelativeFrameAt.entryIndex i l) := by
   rcases hg with hg|hg
@@ -99,10 +122,13 @@ theorem changed_divisor (P : RelativeCenteredPair.RegularPair RelativeSourceSubs
   apply Finset.sum_eq_zero
   intro l _
   rw [map_mul]
-  have he := congrFun (congrFun (annihilate_divisor P hP s hs 0)
+  have ha : (alternateFrame s*physicalReceiver).map divisor=0 := by
+    rw [Matrix.map_mul,alternateFrame_restrict,← Matrix.map_mul]
+    exact annihilate_divisor P hP s hs 0
+  have he := congrFun (congrFun ha
     ⟨j.val,hj⟩) (if mode g=1 then RelativeFrameAt.entryIndex l i
       else RelativeFrameAt.entryIndex i l)
-  change divisor ((physicalFrame s 0*physicalReceiver) ⟨j.val,hj⟩ _)=0 at he
+  change divisor ((alternateFrame s*physicalReceiver) ⟨j.val,hj⟩ _)=0 at he
   rw [he,mul_zero]
 
 def regular (P : RelativeCenteredPair.RegularPair RelativeSourceSubstitution.ctx)
