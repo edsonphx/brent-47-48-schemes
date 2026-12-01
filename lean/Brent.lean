@@ -301,3 +301,15 @@ import Brent.Paper2.Spectral.CanonicalMovingGraph
 import Brent.Paper2.Spectral.MovingTargetFunctor
 import Brent.Paper2.Spectral.VaryingGraphRecovery
 import Brent.Paper2.Spectral.VaryingTransferRecovery
+import Brent.Paper2.Residual.RelativeTargetBinding
+import Brent.Paper2.Residual.RelativeSourceJets
+import Brent.Paper2.Residual.ActualGroupFrames
+import Brent.Paper2.Residual.ActualAlternateMarks
+import Brent.Paper2.Residual.ActualMovingJets
+import Brent.Paper2.Residual.ActualMovingFrameMark
+import Brent.Paper2.Residual.ActualGroupReferences
+import Brent.Paper2.Residual.ActualGroupData
+import Brent.Paper2.Residual.ActualAggregateCommutation
+import Brent.Paper2.Residual.ActualGroupGrading
+import Brent.Paper2.Residual.ActualTargetBinding
+import Brent.Paper2.Residual.ActualTargetPencils
