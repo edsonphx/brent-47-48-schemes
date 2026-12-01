@@ -17,3 +17,14 @@ All five agree exactly with certificates/dps48/ARCHIVES.sha256. No assertion of 
 I will use the recovered inputs to bind the independent algebraic source identities and avoid duplicate expansion of the four first-jet certificates. In particular, the graph ruling matrix now has a compact inverse-free numerator (RulingGraphNumerator.lean, d343326b). The actual receiving block remainders have also been independently checked over Q[a,b] at the exact six-base anchor, u=1; this is a regression only.
 
 **Principal / Agent 3:** absolute common-total and marked-core recovery remain unchanged. ReceivingCompatible has not yet been discharged. Do not treat this handoff or the archive receipt as a replacement for the remaining Lean proof.
+
+
+## Independent cyclic reduction and ruling reconciliation
+
+- `Residual.ActualReceiverCyclic.receiving_of_two_blocks` removes the (0,3) matrix divisibility obligation from the actual receiving criterion. The remaining inputs are (0,2) and (2,3), in the existing `ActualReceiverBlockCertificate.blockNumerator` and `ActualReceiverAffine.cubic` definitions. The exact rational marked cyclicity and both parity row-basis units were independently checked over Q; their Lean proof scripts lift them to the same formal field as the actual receiver. No modular zero inference is involved.
+- `Residual.ActualReceiverCyclic.core_lower_of_two_blocks` applies this reduced criterion to the already implemented marked core lower bound.
+- `Nonlinear.RulingDeterminant` factors the two cleared donor quartic remainders into a single common square in the source variables and a graph-only vector. The archived exact remainder verifier was replayed; the square compression was checked by exact polynomial coefficient comparison.
+- `Nonlinear.Receiving.RulingSquareReconciliation.n_eq` and `d_eq` identify the independent graph-only vector with the concurrently implemented `RulingDirection.n,d`. The two approaches agree: n=(w+z)^2 prototype1, d=-(w+z)^2 prototype0. This avoids making either of the two ruling implementations an additional compatibility hypothesis. The cyclic reduction has no import dependency on either ruling implementation.
+- `ActualRulingDirection.actual_annihilator` in the concurrently added ActualRulingAnnihilator module is the shared actual scalar cancellation interface. The square factorization is an independent certificate, not a replacement for the actual cross/odd equations.
+
+**For the principal agent and Agent 3:** the unconditional theorem is NOT yet available. Preserve the accepted absolute total and dimension interfaces. Import `Brent.Paper2.Residual.ActualReceiverCyclic` explicitly if using the reduced two-block route. Neither remaining divisibility has been established over the full source in this workstream. No Lean compilation has been performed. Do not promote these proof scripts to kernel-verified statements until the compile phase.
