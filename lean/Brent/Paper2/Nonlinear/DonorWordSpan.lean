@@ -38,9 +38,9 @@ theorem p1 (b : Base K) : p b 1=0 := by
 theorem projected_det (p q x y : Fin 4 → K)
     (h0 : p 0=0) (h1 : p 1=0) :
     (columns p q x y).det =
-      -(q 0*(p 3*x 2-p 2*x 3)-x 0*(p 3*q 2-p 2*q 3))*y 1
-      +(q 1*(p 3*x 2-p 2*x 3)-x 1*(p 3*q 2-p 2*q 3))*y 0
-      +(q 0*x 1-q 1*x 0)*(p 3*y 2-p 2*y 3) := by
+      (q 0*(p 3*x 2-p 2*x 3)-x 0*(p 3*q 2-p 2*q 3))*y 1
+      -(q 1*(p 3*x 2-p 2*x 3)-x 1*(p 3*q 2-p 2*q 3))*y 0
+      -(q 0*x 1-q 1*x 0)*(p 3*y 2-p 2*y 3) := by
   rw [← SmallDet.det4_eq]
   simp [SmallDet.det4,SmallDet.det3,columns,h0,h1,Matrix.submatrix_apply,
     Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
