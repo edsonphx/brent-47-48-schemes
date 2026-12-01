@@ -300,5 +300,84 @@ theorem normalized_factor_commutes (T N : Fin 4 → M Hull)
       _ = _ := by noncomm_ring
   rw [hcon]
 
+variable (P : PType) (hP : P.T=RelativeFrameAt.slices)
+    (s : RelativeDivisor.CompatibleSource) (hs : s.a=RelativeSourceSubstitution.a P)
+
+theorem mapped_unit (A : M Hull) (h : IsUnit A) :
+    IsUnit (A.map emb) := by
+  simpa only [RingHom.mapMatrix_apply] using h.map (RingHom.mapMatrix emb)
+
+theorem rawR_unit_field (g : Fin 9) : IsUnit ((rawR s g 0).map emb) := by
+  by_cases hm : RationalAnchor.moving g=true
+  · have hr : R P hP s hs g 0=movingR P hP s hs g 0 := by simp [R,hm]
+    have hd := (Matrix.isUnit_iff_isUnit_det.mp (R_unit P hP s hs g))
+    rw [hr] at hd
+    apply Matrix.isUnit_iff_isUnit_det.mpr
+    apply isUnit_iff_ne_zero.mpr
+    rw [← RingHom.map_det,movingR_binding P hP s hs g hm 0,Matrix.det_smul,map_mul,map_pow]
+    exact mul_ne_zero (pow_ne_zero _ (map_ne_zero_of_injective
+      (IsFractionRing.injective Hull K) RelativeParameter.parameter_nonzero))
+      (map_ne_zero_of_injective (IsFractionRing.injective Hull K) hd.ne_zero)
+  · by_cases ha : mode g≠0
+    · let hg := alternate_mode g ha
+      have hr : R P hP s hs g 0=RelativeAlternateReferences.regular P hP s hs g hg 0 := by
+        simp [R,hm,ha,hg]
+      have h := RelativeAlternateReferences.regular_binding P hP s hs g hg 0
+      have hw : rawR s g 0=RelativeAlternateReferences.raw g 0 := by
+        simp [rawR,RelativeAlternateReferences.raw,ActualGroupFrames.W_alternate s g hg]
+      rw [← hw,← hr] at h
+      have hh := congrArg (fun A : M Hull => A.map emb) h
+      rw [Matrix.map_mul,Matrix.map_mul] at hh
+      have hd : IsUnit ((Matrix.diagonal RelativeReferenceLift.columnScale).map emb) := by
+        apply Matrix.isUnit_iff_isUnit_det.mpr
+        apply isUnit_iff_ne_zero.mpr
+        rw [← RingHom.map_det,Matrix.det_diagonal,map_prod]
+        apply Finset.prod_ne_zero_iff.mpr
+        intro i _
+        apply map_ne_zero_of_injective (IsFractionRing.injective Hull K)
+        by_cases hi : i.val<4 <;> simp [RelativeReferenceLift.columnScale,hi,
+          RelativeParameter.parameter_nonzero]
+      have ht : IsUnit ((rawR s g 0).map emb*
+          (RelativeAlternateReferences.columnFrame s).map emb) := by
+        rw [← hh]
+        exact (mapped_unit _ (R_unit P hP s hs g)).mul hd
+      exact isUnit_of_mul_isUnit_left ht
+    · have hr : R P hP s hs g 0=rawR s g 0 := by simp [R,hm,ha]
+      rw [← hr]
+      exact mapped_unit _ (R_unit P hP s hs g)
+
+theorem F_commutes (g : Fin 9) (i j : Fin 4) :
+    Commute (ActualGroupData.F P hP s hs g i) (ActualGroupData.F P hP s hs g j) := by
+  apply normalized_factor_commutes (rawR s g) _
+    (rawR_unit_field P hP s hs g)
+  · exact physical_factor s g 0
+  · intro k
+    exact R_ratio P hP s hs g k
+
+theorem G_commutes (g : Fin 9) (i j : Fin 4) :
+    Commute (ActualGroupData.G s g i) (ActualGroupData.G s g j) := by
+  apply normalized_factor_commutes (rawS s g) _
+    (mapped_unit _ (S_unit s g))
+  · exact physical_factor s g 1
+  · intro k
+    unfold ActualGroupData.G
+    rw [← (S_unit s g).unit_spec,Matrix.mul_assoc,Units.inv_mul,Matrix.mul_one]
+
+/-- No aggregate-commutator input is now required by the physical
+block construction. Only the target commutators remain. -/
+theorem blocks (e : Fin 84 → Hull)
+    (he : ∀ i, RelativeDivisor.residual i=RelativeParameter.parameter*e i)
+    (g : Fin 9)
+    (ha : Commute (ActualGroupData.data P hP s hs e he g).a
+      (ActualGroupData.data P hP s hs e he g).b)
+    (hb : Commute (ActualGroupData.data P hP s hs e he g).a
+      (ActualGroupData.data P hP s hs e he g).c)
+    (hc : Commute (ActualGroupData.data P hP s hs e he g).b
+      (ActualGroupData.data P hP s hs e he g).c) :
+    ClosureFromGraphFamilies.BlockEquations g
+      (ActualGroupData.data P hP s hs e he g) RelativeParameter.parameter e :=
+  ActualGroupData.blocks P hP s hs e he g ha hb hc
+    (F_commutes P hP s hs g) (G_commutes s g)
+
 end
 end Brent.Paper2.Residual.ActualAggregateCommutation
