@@ -92,4 +92,91 @@ theorem determinant_tangent (b : GraphBase K) (t : K)
   simp only [sub_div,Finset.sum_sub_distrib] at h
   rw [h,mul_zero]
 
+/-- The even mixing matrix obtained by evaluating the actual
+coordinates and mn on the fixed-graph dual-number path. -/
+theorem even_mixing_binding (b : GraphBase K) (ha : b.A≠0)
+    (hp : FirstJetPath.p0 b≠0) (l : K) :
+    (!![epsA b,mnJet b l;epsB b l,-epsA b] :
+        Matrix (Fin 2) (Fin 2) (DualNumber K))=
+      dj (even0 b) (even1 b l) := by
+  rw [mn_binding b ha hp]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    rfl
+
+theorem J_even1 (b : GraphBase K) (ha : b.A≠0) (l : K) :
+    (gauge b).J*even1 b l=
+      Matrix.diagonal (![ -l,b.A⁻¹-l] : Fin 2 → K) := by
+  rw [ActualDonorCompatibility.J_eq]
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [even1,Matrix.mul_apply,Fin.sum_univ_two,Matrix.diagonal_apply,
+      div_eq_mul_inv]
+  all_goals field_simp [ha] <;> ring
+
+def evenIndex (h : Fin 2) : Fin 4 := Fin.castLE (by decide : 2≤4) h
+
+/-- Derivative of the even receiving slices before applying the
+constant vertex gauge. The constant R contributes no derivative. -/
+def evenReceivingDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+  (-(inv (Q b)*dir b t))*mix2 (even0 b) (D b.physical) (evenIndex h)+
+    mix2 (even1 b (slope b t)) (D b.physical) (evenIndex h)
+
+def evenTransformedDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+  mix2 ((gauge b).V*(gauge b).J)
+    (fun k => evenReceivingDot b t (Fin.ofNat 2 k.val)) (evenIndex h)
+
+/-- The even path produces exactly the D_trace-scaled matrix used
+by the original determinant trace selector. -/
+theorem even_transformed_binding (b : GraphBase K) (u : GraphOpen b)
+    (hd : (D b.physical 1).det≠0) (hr : b.physical.r≠0)
+    (hl : (ActualDonorDivision.Lrow b 1).det≠0)
+    (hq : (Q b).det≠0) (he : EtaDivisionData.etaDen b.physical≠0)
+    (t : K) (h : Fin 2) :
+    EtaDivisionData.etaDen b.physical • evenTransformedDot b t h=
+      scaledEvenDot b t h := by
+  let v := (gauge b).V
+  let J := (gauge b).J
+  let U := inv (Q b)*dir b t
+  have hJ : v*J*even0 b= -v := by
+    rw [mul_assoc,J_even0 b u.physical.A,Matrix.mul_neg,mul_one]
+  have h1 : v*J*even1 b (slope b t)=
+      v*Matrix.diagonal (![ -(slope b t),b.A⁻¹-slope b t] : Fin 2 → K) := by
+    rw [mul_assoc,J_even1 b u.physical.A]
+  have hs : EtaDivisionData.etaDen b.physical*slope b t=ell b t := by
+    unfold slope
+    field_simp [he]
+  have hh₀ : evenTransformedDot b t h=
+      (-U)*mix2 (v*J) (fun k => mix2 (even0 b) (D b.physical) k) (evenIndex h)+
+      mix2 (v*J) (fun k => mix2 (even1 b (slope b t)) (D b.physical) k)
+        (evenIndex h) := by
+    fin_cases h <;>
+      simp [evenTransformedDot,evenReceivingDot,mix2,evenIndex,
+        Fin.sum_univ_two,Fin.ofNat,Matrix.mul_add,Matrix.mul_smul,
+        Matrix.smul_mul,Matrix.add_mul,smul_add,smul_smul,U,v,J] <;> module
+  have hh : evenTransformedDot b t h=
+      U*mix2 v (D b.physical) (evenIndex h)+
+      mix2 (v*Matrix.diagonal (![ -(slope b t),b.A⁻¹-slope b t] :
+        Fin 2 → K)) (D b.physical) (evenIndex h) := by
+    rw [hh₀,ActualDonorCompatibility.mix2_comp,ActualDonorCompatibility.mix2_comp,hJ,h1]
+    have hneg : mix2 (-v) (D b.physical) (evenIndex h)=
+        -mix2 v (D b.physical) (evenIndex h) := by
+      simp [mix2,Matrix.neg_apply,neg_smul,Finset.sum_neg_distrib]
+    rw [hneg,Matrix.neg_mul,Matrix.mul_neg,neg_neg]
+  have hw (k : Fin 2) :
+      EtaDivisionData.etaDen b.physical • (U*D b.physical (evenIndex k))=
+        fullStar b t (evenIndex k) := (fullStar_binding b u hd hr hl hq t _).symm
+  rw [hh]
+  unfold scaledEvenDot
+  rw [← hs]
+  fin_cases h <;>
+    simp [mix2,evenIndex,Fin.sum_univ_two,Fin.ofNat,
+      Matrix.mul_diagonal,Matrix.mul_add,Matrix.mul_smul,Matrix.smul_mul,
+      smul_add,smul_smul,sub_smul,neg_smul] <;>
+    rw [← hw 0,← hw 1] <;>
+    simp only [smul_smul] <;>
+    rw [show EtaDivisionData.etaDen b.physical/b.A=
+      EtaDivisionData.etaDen b.physical*b.A⁻¹ by ring] <;>
+    module
+
 end Brent.Paper2.Nonlinear.Receiving.FirstJetTrace
