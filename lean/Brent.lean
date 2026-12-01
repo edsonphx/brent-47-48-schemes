@@ -268,3 +268,5 @@ import Brent.Paper2.Residual.RelativePairChart
 import Brent.Paper2.Residual.RelativeAugmentedChart
 import Brent.Paper2.Residual.RelativePivotHull
 import Brent.Paper2.Residual.RelativeTarget
+
+import Brent.Paper2.Residual.RelativeVerticalRank
