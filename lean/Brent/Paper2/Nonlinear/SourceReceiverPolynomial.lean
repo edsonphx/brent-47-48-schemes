@@ -83,23 +83,23 @@ theorem factor (b : Base K) (u : UnitOpen b) (h : Fin 4) :
 
 -- All four receiver matrices have the same diagonal row and column
 -- factors as the donor after clearing one further scalar.
-def commonDen (b : Base K) : K := b.A*b.z*b.w*(b.w+b.z)
+def commonDen (b : Base K) : K := b.A*b.z*b.w*(b.w+b.z)*G b
 def commonRow (b : Base K) : Fin 4 → K :=
-  ![b.A*b.w*(b.w+b.z)*G b,
-    b.A*b.w*(b.w+b.z),
-    b.A*b.z*(b.w+b.z)^2*(b.z+2),
-    b.A*b.z*b.w^2*(b.z+2)]
+  ![b.w*(b.w+b.z)*(G b)^2,
+    b.w*(b.w+b.z),
+    b.z*(b.w+b.z)^2*(b.z+2)*G b,
+    b.z*b.w^2*(b.z+2)*G b]
 
 def Rpoly (b : Base K) (h : Fin 4) : M4 :=
   Matrix.diagonal (commonRow b)*
-    (if h.val%2=0 then P b (pair h) else (-b.A⁻¹) • P b (pair h))
+    (if h.val%2=0 then b.A • P b (pair h) else -P b (pair h))
 
 theorem commonDen_ne (b : Base K) (u : UnitOpen b) : commonDen b≠0 := by
-  simp [commonDen,u.A,u.z,u.w,u.wz]
+  simp [commonDen,u.A,u.z,u.w,u.wz,u.G]
 
 theorem row_ratio (b : Base K) (u : UnitOpen b) (i : Fin 4) :
     commonDen b * (recvRow b i) * DonorPolynomial.denominator b =
-      commonRow b i * DonorPolynomial.rowScale b i * den b := by
+      b.A * commonRow b i * DonorPolynomial.rowScale b i * den b := by
   fin_cases i <;>
     simp [commonDen,commonRow,recvRow,den,recvDen,
       DonorPolynomial.rowScale,DonorPolynomial.denominator,DonorPolynomial.graphDen] <;> ring
@@ -117,10 +117,14 @@ theorem common_factor (b : Base K) (u : UnitOpen b) (h : Fin 4) :
   rw [hh,factor b u]
   ext i j
   have hr := row_ratio b u i
-  simp only [Rpoly,Matrix.smul_apply,Matrix.diagonal_mul,Matrix.mul_diagonal,
-    smul_eq_mul]
-  split <;> simp_all only [Matrix.smul_apply,smul_eq_mul,one_mul] <;>
+  fin_cases h <;>
+    simp [Rpoly,Matrix.smul_apply,Matrix.diagonal_mul,Matrix.mul_diagonal,
+      smul_eq_mul,pair,Matrix.neg_apply] at hr ⊢ <;>
     field_simp [den_ne b u,DonorPolynomial.denominator_ne b u,u.A] <;>
-    linear_combination (P b (pair h) i j*DonorPolynomial.colScale b j)*hr
+    first
+    | linear_combination (P b 1 i j*DonorPolynomial.colScale b j)*hr
+    | linear_combination -(P b 0 i j*DonorPolynomial.colScale b j)*hr
+    | linear_combination (P b 3 i j*DonorPolynomial.colScale b j)*hr
+    | linear_combination -(P b 2 i j*DonorPolynomial.colScale b j)*hr
 
 end Brent.Paper2.Nonlinear.SourceReceiverPolynomial
