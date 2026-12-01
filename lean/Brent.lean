@@ -419,3 +419,6 @@ import Brent.Paper2.Geometry.AbsoluteCommonCover
 import Brent.Paper2.Geometry.AbsoluteTotalRegular
 import Brent.Paper2.Geometry.AbsoluteRawTotal
 import Brent.Paper2.Geometry.AbsoluteCommonTotal
+import Brent.Paper2.Geometry.MarkedCoreFrameBridge
+import Brent.Paper2.Geometry.ActualJacobianKernelData
+import Brent.Paper2.Geometry.ActualJacobianRank
