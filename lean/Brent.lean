@@ -280,3 +280,16 @@ import Brent.Paper2.Geometry.AbsoluteAggregates
 import Brent.Paper2.Geometry.OrderedEtaleCover
 import Brent.Paper2.Geometry.LocalSpectralRecovery
 import Brent.Paper2.Geometry.CoreAggregatePullback
+
+import Brent.Paper2.Geometry.MarkedDimensionComparison
+import Brent.Paper2.Geometry.CatalogueFormalComparison
+import Brent.Paper2.Geometry.AbsoluteGraphDescent
+import Brent.Paper2.Geometry.AbsoluteRawDescent
+import Brent.Paper2.Geometry.AbsoluteTransverseImage
+import Brent.Paper2.Geometry.GaugeSignAudit
+import Brent.Paper2.Geometry.AbsoluteBoundary
+import Brent.Paper2.Geometry.AbsoluteSourceBinding
+import Brent.Paper2.Geometry.AbsoluteDivisorBinding
+import Brent.Paper2.Geometry.AbsoluteDivisorSpecialization
+import Brent.Paper2.Geometry.AbsoluteRankSeparation
+import Brent.Paper2.Archive.Ambient.CatalogueGauge
