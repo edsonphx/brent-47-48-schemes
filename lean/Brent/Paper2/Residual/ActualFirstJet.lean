@@ -165,5 +165,15 @@ theorem actual_det_tangent :
         (PhysicalReference.rulingRatio b) 1) 1 1))).snd=0 :=
   FirstJetTrace.determinant_tangent b _ physicalTraceM_ne E1_ne
 
+theorem actual_even_transformed_binding (h : Fin 2) :
+    EtaDivisionData.etaDen p • FirstJetTrace.evenTransformedDot b
+      (PhysicalReference.rulingRatio b) h=
+        FirstJetTrace.scaledEvenDot b (PhysicalReference.rulingRatio b) h :=
+  FirstJetTrace.even_transformed_binding b graph_open
+    RelativeActualPair.donor_det_nonzero
+    (ne_of_regular r_regular (by decide))
+    ActualOddElimination.Lrow_nonzero actual_Q_nonzero
+    ActualOddElimination.etaDen_nonzero _ h
+
 end
 end Brent.Paper2.Residual.ActualFirstJet
