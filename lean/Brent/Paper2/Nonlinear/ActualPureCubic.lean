@@ -60,7 +60,7 @@ theorem homogeneous_neg (A B : M4 (K:=K)) :
     homogeneous A (-B)= -homogeneous A B := by
   apply mul_left_cancel₀ (show (12 : K)≠0 by norm_num)
   rw [homogeneous_extract,mul_neg,homogeneous_extract]
-  simp only [smul_neg,neg_smul,neg_neg,sub_eq_add_neg]
+  simp only [smul_neg,neg_smul,neg_neg,one_smul,sub_eq_add_neg]
   ring
 
 theorem mixed_sub_left (A B Z : M4 (K:=K)) :
@@ -109,7 +109,7 @@ theorem mixed_receiver_cross (b : GraphBase K) (u : UnitOpen b.physical)
     congrArg (fun M : M4 (K:=K) => mixed M (block (weightedZ b) g)) (hg g)
   simp only [mixed_sub_left,mixed_scale_left] at he
   apply mul_left_cancel₀ (show (2 : K)≠0 by norm_num)
-  linear_combination h₁-h₂-he 0+he 1
+  linear_combination h₁-h₂-(he 0)+(he 1)
 
 theorem gram_balanced (b : GraphBase K) (u : UnitOpen b.physical) (x : K) :
     balanced (Gfull b x) := by
