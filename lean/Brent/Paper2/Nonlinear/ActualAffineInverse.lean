@@ -230,4 +230,34 @@ theorem actual_left (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
   exact AffineReferenceInverse.left _ _ _ _ _ _
     (actual_quadratic b u x hd hc hr hR hL) (reference_inverse b x hR)
 
+theorem actual_right (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0) (hL : (Lfull b x).det≠0) :
+    (refJ0 b x+c • refJ1 b x)*(refR b x+c • refU b x)=
+      AffineReferenceInverse.q (refS b x) (refB b x) c • (1 : M8) := by
+  have hAR : refA b x*refR b x=refU b x := by
+    rw [refA,cache_eq,mul_assoc,reference_inverse_left b x hR,mul_one]
+  have hH : AffineReferenceInverse.H (refA b x) (refR b x) c=
+      refR b x+c • refU b x := by
+    rw [AffineReferenceInverse.H,Matrix.add_mul,one_mul,Matrix.smul_mul,hAR]
+  have hJ : AffineReferenceInverse.J (refA b x) (refJ0 b x) (refS b x) c=
+      refJ0 b x+c • refJ1 b x := by
+    simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,
+      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul]
+    module
+  rw [← hH,← hJ]
+  exact AffineReferenceInverse.right _ _ _ _ _ _
+    (actual_quadratic b u x hd hc hr hR hL) (reference_inverse_left b x hR)
+
+theorem actual_inverse (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0) (hL : (Lfull b x).det≠0)
+    (hq : AffineReferenceInverse.q (refS b x) (refB b x) c≠0) :
+    inv (refR b x+c • refU b x)=
+      (AffineReferenceInverse.q (refS b x) (refB b x) c)⁻¹ •
+        (refJ0 b x+c • refJ1 b x) := by
+  apply inv_of_right
+  rw [Matrix.mul_smul,actual_left b u x c hd hc hr hR hL,
+    smul_smul,inv_mul_cancel₀ hq,one_smul]
+
 end Brent.Paper2.Nonlinear.Receiving.ActualAffineInverse
