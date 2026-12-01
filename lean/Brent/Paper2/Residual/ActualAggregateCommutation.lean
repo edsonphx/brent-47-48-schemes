@@ -131,7 +131,7 @@ theorem colPoly_entry (l : Fin 2) (k i : I) : colPoly l k i 0=ref l i k := by
     rw [← (col_unit l).unit_spec,Units.mul_inv]
   have hv := congrFun (congrArg (fun M : M Hull => M.mulVec (fun i => ref l i k)) h) i
   rw [Matrix.mulVec_mulVec,Matrix.one_mulVec] at hv
-  simpa [colPoly,colCoeff,poly,colK,Matrix.mulVec,Matrix.dotProduct,
+  simpa [colPoly,colCoeff,poly,colK,Matrix.mulVec,dotProduct,
     Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,mul_comm] using hv
 
 theorem rowPoly_entry (l : Fin 2) (k i : I) :
@@ -143,7 +143,7 @@ theorem rowPoly_entry (l : Fin 2) (k i : I) :
   have hv := congrFun (congrArg (fun M : M Hull =>
     M.mulVec (fun i => if i=k then 1 else 0)) ht) i
   rw [Matrix.mulVec_mulVec,Matrix.one_mulVec] at hv
-  simpa [rowPoly,rowCoeff,poly,rowK,Matrix.mulVec,Matrix.dotProduct,
+  simpa [rowPoly,rowCoeff,poly,rowK,Matrix.mulVec,dotProduct,
     Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,mul_comm] using hv
 
 def colSeed (l : Fin 2) : M Hull := fun i j => pol l j i 0
