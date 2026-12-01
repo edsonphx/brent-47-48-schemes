@@ -400,3 +400,11 @@ import Brent.Paper2.Geometry.GenericReceivingNaturality
 import Brent.Paper2.Geometry.GenericZeroSection
 import Brent.Paper2.Nonlinear.ReceivingZeroSection
 import Brent.Paper2.Nonlinear.RegularOver
+
+import Brent.Paper2.Residual.ActualOddElimination
+
+import Brent.Paper2.Residual.ActualReceiverAffine
+
+import Brent.Paper2.Residual.ActualReceiverRemainder
+
+import Brent.Paper2.Residual.ActualReceiverBlockCertificate
