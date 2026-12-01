@@ -100,5 +100,119 @@ theorem lower_pencil (k : Fin 4) :
   have he := congrFun (congrFun h k) (RelativeFrameAt.entryIndex i j)
   simpa [flatten,RelativeFrameAt.entryIndex_left,RelativeFrameAt.entryIndex_right] using he
 
+theorem vertex_inverse :
+    vertex referenceBase*lowerFrame referenceBase=1 := by
+  obtain ⟨_,_,hv,hvo,hj,_,_,_,_,_⟩ :=
+    RelativeFrameAt.gauge_regular referenceBase reference_marked
+  let v := Receiving.gauge referenceBase
+  have he := Matrix.isUnit_iff_isUnit_det.mp
+    (RelativeSpectralCoordinates.det_unit_of_regular ctx
+      (RegularAt.matrix_mul ctx hv hj) (by decide))
+  have ho := Matrix.isUnit_iff_isUnit_det.mp
+    (RelativeSpectralCoordinates.det_unit_of_regular ctx
+      (RegularAt.matrix_mul ctx hvo hj) (by decide))
+  have hE := Receiving.inv_right (v.V*v.J) he.ne_zero
+  have hO := Receiving.inv_right (v.Vo*v.J) ho.ne_zero
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [vertex,lowerFrame,Receiving.blockdiag,Matrix.mul_apply,
+      Fin.sum_univ_succ,Matrix.one_apply] at ⊢ <;>
+    first
+    | exact congrFun (congrFun hE 0) 0
+    | exact congrFun (congrFun hE 0) 1
+    | exact congrFun (congrFun hE 1) 0
+    | exact congrFun (congrFun hE 1) 1
+    | exact congrFun (congrFun hO 0) 0
+    | exact congrFun (congrFun hO 0) 1
+    | exact congrFun (congrFun hO 1) 0
+    | exact congrFun (congrFun hO 1) 1
+    | rfl
+
+theorem H_contract :
+    flatten (fieldY 3)=sumFirst K*upperTensor referenceBase := by
+  let U := upperTensor referenceBase-graphMatrix referenceBase*lowerTensor referenceBase
+  let V := lowerGraph referenceBase*lowerTensor referenceBase
+  have hw : (sourceW 3).map ctx.emb=
+      fun i j => if j.val<4 then sumFirst K i (Fin.ofNat 4 j.val)
+        else (sumFirst K*vertex referenceBase*undoLower K) i (Fin.ofNat 4 j.val) := by
+    have hS : (sumFirst RelativeSourceSubstitution.Source).map ctx.emb=sumFirst K := by
+      ext i j; simp [sumFirst,apply_ite]
+    have hU : (undoLower RelativeSourceSubstitution.Source).map ctx.emb=undoLower K := by
+      ext i j; simp [undoLower,apply_ite]
+    have hL : (sumFirst RelativeSourceSubstitution.Source*liftMat vertex_regular*
+        undoLower RelativeSourceSubstitution.Source).map ctx.emb=
+        sumFirst K*vertex referenceBase*undoLower K := by
+      rw [Matrix.map_mul,Matrix.map_mul,hS,liftMat_emb,hU]
+    ext i j
+    change ctx.emb (Hframe i j)=_
+    unfold Hframe join
+    split
+    · exact congrFun (congrFun hS i) _
+    · exact congrFun (congrFun hL i) _
+  have h : flatten (fieldY 3)=(sourceW 3).map ctx.emb*full physicalTotal := by
+    ext k j
+    simp [flatten,fieldY,RationalAnchor.mode,Matrix.mul_apply,Matrix.sum_apply,
+      Matrix.smul_apply,smul_eq_mul,full]
+  rw [h,hw,physical_flat]
+  change _*change (stack U V)=_
+  have he : (fun i j => if j.val<4 then sumFirst K i (Fin.ofNat 4 j.val)
+        else (sumFirst K*vertex referenceBase*undoLower K) i (Fin.ofNat 4 j.val))*
+      change (stack U V)=sumFirst K*U+
+        (sumFirst K*vertex referenceBase*undoLower K)*(lowerChange K*V) := by
+    ext i j
+    fin_cases i <;>
+      simp [Matrix.mul_apply,Matrix.add_apply,Fin.sum_univ_succ,
+        change_entry,stack,lowerChange] <;> ring
+  rw [he]
+  have hc : (sumFirst K*vertex referenceBase*undoLower K)*(lowerChange K*V)=
+      sumFirst K*(vertex referenceBase*V) := by
+    calc
+      _ = sumFirst K*(vertex referenceBase*((undoLower K*lowerChange K)*V)) := by
+        simp only [Matrix.mul_assoc]
+      _ = _ := by rw [undo_lower_mul,Matrix.one_mul]
+  rw [hc]
+  have hv : vertex referenceBase*V=graphMatrix referenceBase*lowerTensor referenceBase := by
+    unfold V lowerGraph
+    rw [← Matrix.mul_assoc,← Matrix.mul_assoc,vertex_inverse,Matrix.one_mul]
+  rw [hv,← Matrix.mul_add]
+  congr 1
+  unfold U
+  abel
+
+theorem H_pencil (k : Fin 4) :
+    fieldY 3 k=if k=0 then OriginalTotal.upper referenceBase.physical 0+
+      OriginalTotal.upper referenceBase.physical 1 else
+      OriginalTotal.upper referenceBase.physical k := by
+  ext i j
+  have h := congrFun (congrFun H_contract k) (RelativeFrameAt.entryIndex i j)
+  fin_cases k <;> simpa [flatten,upperTensor,sumFirst,Matrix.mul_apply,
+    Fin.sum_univ_succ,RelativeFrameAt.entryIndex_left,RelativeFrameAt.entryIndex_right,
+    Matrix.add_apply] using h
+
+/-- The original common source denominator cancels in the normalized
+H target. All entries are polynomial identities at the varying point. -/
+theorem H_canonical (k : Fin 4) :
+    fieldY 3 k=(PhysicalSource.sourceDen referenceBase.physical)⁻¹ •
+      Spectral.CanonicalTargets.target referenceBase.A referenceBase.T
+        referenceBase.s referenceBase.r 0 k := by
+  have h (l : Fin 4) : OriginalTotal.upper referenceBase.physical l=
+      (PhysicalSource.sourceDen referenceBase.physical)⁻¹ •
+      Spectral.CanonicalTargets.H referenceBase.A referenceBase.T
+        referenceBase.s referenceBase.r l := by
+    ext i j
+    simp [OriginalTotal.upper,PhysicalSource.graded,PhysicalSource.H,
+      Spectral.CanonicalTargets.H,Spectral.CanonicalTargets.base,
+      PhysicalSource.Hpoly,PhysicalSource.H0,PhysicalSource.H1,
+      PhysicalSource.sourceDen,PhysicalSource.k,PhysicalSource.flip,
+      PhysicalSource.flipT,PhysicalSource.oddSign,PhysicalSource.columnSign,
+      Receiving.GraphBase.physical,OriginalTotal.physicalBase,
+      Matrix.smul_apply,smul_eq_mul,div_eq_mul_inv] <;>
+      split <;> try split <;> ring
+  rw [H_pencil]
+  by_cases hk : k=0
+  · simp [hk,h,Spectral.CanonicalTargets.target,smul_add]
+  · simp [hk,h,Spectral.CanonicalTargets.target]
+
+
 end
 end Brent.Paper2.Residual.ActualTargetPencils
