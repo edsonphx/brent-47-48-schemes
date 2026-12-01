@@ -249,5 +249,13 @@ theorem actual_odd_jet_zero (g : Fin 2) :
       (PhysicalReference.rulingRatio b) actualReferenceDot g=0 :=
   actual_full_odd_jet actual_cross_jet g
 
+/-- Constant point of the actual first-order family, in the same
+fixed vertex gauge as the two transformed derivative identities. -/
+theorem actual_diagonal_base (h : Fin 4) :
+    mix2 (ActualDonorCompatibility.Vpair b h*(gauge b).J)
+      (receiving (EtaArchive.actualSource b) (FirstJetPath.diagonalInput b)) h=
+      OriginalTotal.shiftFromPhysical p h :=
+  FirstJetPath.transformed_diagonal b graph_open actual_Q_nonzero h
+
 end
 end Brent.Paper2.Residual.ActualFirstJet
