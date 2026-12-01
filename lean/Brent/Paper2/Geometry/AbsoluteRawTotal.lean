@@ -39,13 +39,20 @@ theorem outer_right (v : Moduli E) (a b c : Fin 8 → E) :
       apply Fintype.sum_equiv columnEquiv
       intro l
       rfl
-    _ = _ := by
-      simp only [Fintype.sum_prod_type,outer,act,Finset.mul_sum,Finset.sum_mul]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro l _
-      ring
+    _ = a k*(∑ i : Fin 8,frame1 v (colPair j).1 i*b i)*
+          (∑ l : Fin 8,frame2 v (colPair j).2 l*c l) := by
+      rw [Fintype.sum_prod_type]
+      calc
+        _ = ∑ i : Fin 8, (a k*(frame1 v (colPair j).1 i*b i))*
+              (∑ l : Fin 8,frame2 v (colPair j).2 l*c l) := by
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro l _
+          ring
+        _ = _ := by rw [← Finset.sum_mul,← Finset.mul_sum]
+    _ = _ := rfl
 
 def parityFlat (v : Moduli E) : Full (R:=E) :=
   ∑ g : Fin 2,∑ s : Fin 8,outer (parityFactor v g s 0)
@@ -86,20 +93,25 @@ theorem ungauge_total (b : Receiving.GraphBase E)
     ungauge b.A b.T b.s b.r b.c (stack (upperTensor b) (lowerTensor b))=
       parityFlat (graphModuli b.A b.T b.s b.r b.c) := by
   ext k j
-  let i := (colPair j).1
-  let l := (colPair j).2
-  rw [ungauge_entry,parityFlat_entry,← pairCol_colPair j]
-  rw [colPair_pairCol]
+  rw [← pairCol_colPair j]
+  rcases colPair j with ⟨i,l⟩
+  have hu (h : Fin 4) : upperTensor b h (pairCol (i,l))=
+      OriginalTotal.upper b.physical h i l := by
+    change OriginalTotal.upper b.physical h
+      (colPair (pairCol (i,l))).1 (colPair (pairCol (i,l))).2=_
+    rw [colPair_pairCol]
+  have hl (h : Fin 4) : lowerTensor b h (pairCol (i,l))=
+      OriginalTotal.lower b.A b.T b.c h i l := by
+    change OriginalTotal.lower b.A b.T b.c h
+      (colPair (pairCol (i,l))).1 (colPair (pairCol (i,l))).2=_
+    rw [colPair_pairCol]
+  rw [ungauge_entry,parityFlat_entry,colPair_pairCol]
   by_cases hk : k.val<4
-  · simp only [stack,hk,if_true,upperTensor,flatten]
-    change OriginalTotal.upper b.physical (Fin.ofNat 4 k.val) i l*
-      weight b.A b.T b.s b.r b.c (pairCol (i,l))=_
+  · simp only [stack,hk,if_true,hu]
     rw [← OriginalTotal.upper_binding b.A b.T b.s b.r b.c
       b.z b.physical.w u (Fin.ofNat 4 k.val) i l]
     exact cancel_weight b.A b.T b.s b.r b.c u i l _
-  · simp only [stack,hk,if_false,lowerTensor,flatten]
-    change OriginalTotal.lower b.A b.T b.c (Fin.ofNat 4 k.val) i l*
-      weight b.A b.T b.s b.r b.c (pairCol (i,l))=_
+  · simp only [stack,hk,if_false,hl]
     rw [← OriginalTotal.lower_binding b.A b.T b.s b.r b.c u
       (Fin.ofNat 4 k.val) i l]
     exact cancel_weight b.A b.T b.s b.r b.c u i l _
@@ -122,9 +134,8 @@ theorem raw_total_entry (b : Receiving.GraphBase E)
   let v := graphModuli b.A b.T b.s b.r b.c
   rw [raw,ungauge_total b u]
   change (frame0 v*parityFlat v*rightFrame v) k (pairCol (i,j))=_
-  simp only [parityFlat,Matrix.mul_sum,Matrix.sum_mul,outer_left,outer_right,
-    Matrix.sum_apply,outer,colPair_pairCol]
-  rfl
+  simp only [parityFlat,Finset.mul_sum,Finset.sum_mul,outer_left,outer_right,
+    Matrix.sum_apply,outer,colPair_pairCol] <;> rfl
 
 end
 end Brent.Paper2.Geometry.AbsoluteRawTotal
