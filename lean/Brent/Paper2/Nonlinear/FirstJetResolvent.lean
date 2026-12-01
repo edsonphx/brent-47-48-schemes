@@ -156,8 +156,15 @@ theorem weighted_Wstar (p : Base K) (u : UnitOpen p)
         (cgDen p/(donDen p*scale p))*
         (donDen p*pf (tiny p)/(srUnit p*(p.z+1))) =
         EtaDivisionData.etaDen p*(rdFactor p/(recDen p*donDen p)*srUnit p) := by
-    field_simp [recDen_ne p u,hd,hc,hs,he,u.z1]
-    linear_combination (rdFactor p*donDen p)*hz
+    calc
+      _ = rdFactor p/(recDen p*donDen p*scale p*srUnit p*(p.z+1))*
+          (zScale p*pf (tiny p)) := by
+        field_simp [recDen_ne p u,hd,hc,hs,he,u.z1]
+        ring
+      _ = _ := by
+        rw [hz]
+        field_simp [recDen_ne p u,hd,hs,he,u.z1]
+        ring
   convert hscalar using 1 <;> ring
 
 def fullStar (b : GraphBase K) (t : K) (h : Fin 4) : M8 :=
