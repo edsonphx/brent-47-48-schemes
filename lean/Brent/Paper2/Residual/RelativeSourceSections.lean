@@ -247,5 +247,44 @@ theorem graphSections_z_velocity (s : CompatibleSource) :
   rw [graphSection,graphSection,section_snd,section_snd]
   norm_num [velocity]
 
+/-- The two successive coordinate restrictions are literally the
+single restriction killing all 173 augmented normal coordinates. -/
+theorem divisor_project (p : PS) :
+    divisor (project p)=restrict p := by
+  ext m
+  change coeff m (killCompl (sourceEmbedding (σ:=Free) (ν:=Fin 1))
+    (killCompl RelativePivotHull.keep p))=coeff m
+      (killCompl (sourceEmbedding (σ:=Free) (ν:=Aug)) p)
+  rw [coeff_killCompl,coeff_killCompl,coeff_killCompl,
+    ← Finsupp.embDomain_trans_apply]
+  rfl
+
+/-- The actual hull specialization on the divisor, transported to
+the compatible source, equals the original physical substitution
+on every formal series, not only on its coordinate functions. -/
+theorem source_pullback (s : CompatibleSource) (p : PS) :
+    iso s (divisor (RelativeTarget.solution p))=subst s.a p := by
+  let E := chart RelativeTarget.target RelativeTarget.target_mark
+    RelativeTarget.target_normal
+  let q := E.symm p
+  change iso s (divisor (project q))=subst s.a p
+  rw [divisor_project]
+  change freeMap s (restrict q)=_
+  rw [← RelativeDivisor.subst_b]
+  have h := subst_comp_subst_apply
+    (hasSubst_of_constantCoeff_zero
+      (RelativeAugmentedChart.coordinates_mark RelativeTarget.target
+        RelativeTarget.target_mark))
+    (hasSubst_of_constantCoeff_zero s.centered) q
+  change subst s.a (E q)=subst (RelativeDivisor.b s) q at h
+  rw [show E q=p from E.apply_symm_apply p] at h
+  exact h.symm
+
+theorem section_pullback (s : CompatibleSource) (v : Free → Rat) (p : PS) :
+    divisor (sectionMap s v (subst s.a p))=
+      divisor (RelativeTarget.solution p) := by
+  rw [section_restrict,← source_pullback,RingEquiv.symm_apply_apply]
+
 end Brent.Paper2.Residual.RelativeSourceSections
+
 
