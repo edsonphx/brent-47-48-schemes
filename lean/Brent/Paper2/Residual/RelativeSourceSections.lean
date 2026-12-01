@@ -2,6 +2,7 @@ import Brent.Paper2.Residual.RelativeSourceSubstitution
 import Brent.Paper2.Residual.RelativeSourceRank
 import Brent.Paper2.Residual.RelativeReferenceLift
 import Brent.Paper2.Residual.ActualAnchorVertical
+import Brent.Paper2.Residual.RelativeVerticalRank
 
 /-! Identify the completed compatible source with the actual divisor,
 and lift the source as a ring (not merely as a collection of matrices).
@@ -284,6 +285,42 @@ theorem section_pullback (s : CompatibleSource) (v : Free → Rat) (p : PS) :
     divisor (sectionMap s v (subst s.a p))=
       divisor (RelativeTarget.solution p) := by
   rw [section_restrict,← source_pullback,RingEquiv.symm_apply_apply]
+
+/-- Actual vertical rank, with precisely the source compatibility
+input already required by the principal pair. No differential
+hypothesis is passed to the compatible-source constructor. -/
+section ActualSource
+open Nonlinear
+open RelativeReceivingRoot (actualSource actualInput)
+
+def AggregateCompatible : Prop :=
+  ∀ (g : Fin 2) (i j : Fin 8),
+    Commute (Receiving.aggregate actualSource actualInput g i*
+      Receiving.inv (RelativeCommuteTransport.oldReference g))
+      (Receiving.aggregate actualSource actualInput g j*
+        Receiving.inv (RelativeCommuteTransport.oldReference g))
+
+variable (hc : AggregateCompatible)
+
+theorem actual_vertical_binding :
+    verticalJac (RelativeActualPair.actualPair hc)=
+      RelativeVerticalRank.chartVerticalJac hc := rfl
+
+theorem actual_vertical_unit :
+    IsUnit (verticalJac (RelativeActualPair.actualPair hc)).det := by
+  rw [actual_vertical_binding]
+  exact RelativeVerticalRank.chartVerticalJac_unit hc
+
+noncomputable def actualCompatible : CompatibleSource :=
+  compatible (RelativeActualPair.actualPair hc)
+    RelativeTargetBinding.packed_total RelativeFrameAt.actual_minor_zero
+    (actual_vertical_unit hc)
+
+theorem actualCompatible_binding :
+    (actualCompatible hc).a=
+      RelativeSourceSubstitution.a (RelativeActualPair.actualPair hc) := rfl
+
+end ActualSource
 
 end Brent.Paper2.Residual.RelativeSourceSections
 
