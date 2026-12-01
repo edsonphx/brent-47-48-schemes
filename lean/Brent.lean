@@ -272,3 +272,4 @@ import Brent.Paper2.Residual.RelativeTarget
 import Brent.Paper2.Geometry.AnchoredRecovery
 import Brent.Paper2.Geometry.MarkedLocalPullback
 import Brent.Paper2.Geometry.OrderedFamilyComposition
+import Brent.Paper2.Geometry.LocalImageComposition
