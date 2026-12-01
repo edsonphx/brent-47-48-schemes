@@ -103,7 +103,7 @@ theorem polynomial_kernel (s : R →+* F) (j : R →+* K)
     · exact congrFun hw (i,⟨d,hd⟩)
     · apply Finset.sum_eq_zero
       intro k _
-      have h := notMem_support_iff.mp (fun hm => hd (hT i k hm))
+      have h : coeff d (P i k)=0 := notMem_support_iff.mp (fun hm => hd (hT i k hm))
       rw [h,map_zero,zero_mul]
   · funext i
     have h := congrArg (coeff i.2.val) (hv i.1)
@@ -146,19 +146,21 @@ theorem fromSupport_reconstruct {L : Type*} [CommRing L]
 
 /-- Add the unknown quotient coefficients, with the negative sign so
 that a polynomial divisibility relation becomes a homogeneous system. -/
-def augmented (P : I → J → MvPolynomial σ R) (C₀ : MvPolynomial σ R)
+def augmented (P : I → J → MvPolynomial σ R) (C₀ : I → MvPolynomial σ R)
     (T : Finset (σ →₀ Nat)) (i : I) :
-    J ⊕ (I × {d // d∈T}) → MvPolynomial σ R
-  | Sum.inl k => P i k
-  | Sum.inr (a,d) => if a=i then -(C₀*monomial d.val 1) else 0
+    J ⊕ (I × {d // d∈T}) → MvPolynomial σ R := by
+  classical
+  exact fun k => match k with
+    | Sum.inl k => P i k
+    | Sum.inr (a,d) => if a=i then -(C₀ i*monomial d.val 1) else 0
 
 theorem augmented_sum {L : Type*} [Field L]
     (f : R →+* L) (P : I → J → MvPolynomial σ R)
-    (C₀ : MvPolynomial σ R) (T : Finset (σ →₀ Nat)) (i : I)
+    (C₀ : I → MvPolynomial σ R) (T : Finset (σ →₀ Nat)) (i : I)
     (w : J ⊕ (I × {d // d∈T}) → L) :
     (∑ k,w k • map f (augmented P C₀ T i k))=
       (∑ k : J,w (.inl k) • map f (P i k))-
-        map f C₀*fromSupport T (fun d => w (.inr (i,d))) := by
+        map f (C₀ i)*fromSupport T (fun d => w (.inr (i,d))) := by
   classical
   rw [Fintype.sum_sum_type,Fintype.sum_prod_type]
   simp only [augmented]
@@ -182,17 +184,17 @@ polynomial divisibilities over the characteristic-zero field.
 
 This eliminates the separate obligation of lifting the finite-field
 sample points to the generic coefficient field. -/
-theorem kernel_mod_equation {E : Type*} [Fintype E]
+theorem kernel_mod_equations {E : Type*} [Fintype E]
     (s : R →+* F) (j : R →+* K) (hj : Function.Injective j)
-    (P : I → J → MvPolynomial σ R) (C₀ : MvPolynomial σ R)
-    (hc : map s C₀≠0)
+    (P : I → J → MvPolynomial σ R) (C₀ : I → MvPolynomial σ R)
+    (hc : ∀ i,map s (C₀ i)≠0)
     (row : E → I) (point : E → σ → F)
-    (hpoint : ∀ t,eval (point t) (map s C₀)=0)
+    (hpoint : ∀ t,eval (point t) (map s (C₀ (row t)))=0)
     (hs : ∀ w : J → F,
       (∀ t, (∑ k : J,eval (point t) (map s (P (row t) k))*w k)=0) →
         w=0)
     (v : J → K)
-    (hv : ∀ i,map j C₀∣∑ k : J,v k • map j (P i k)) : v=0 := by
+    (hv : ∀ i,map j (C₀ i)∣∑ k : J,v k • map j (P i k)) : v=0 := by
   classical
   choose q hq using hv
   let T : Finset (σ →₀ Nat) := Finset.univ.biUnion
@@ -217,7 +219,7 @@ theorem kernel_mod_equation {E : Type*} [Fintype E]
         have he (k : J) : z (.inl k)=0 := congrFun hv' k
         simp only [he,zero_smul,Finset.sum_const_zero,zero_sub,
           neg_eq_zero] at h
-        exact (mul_eq_zero.mp h).resolve_left hc
+        exact (mul_eq_zero.mp h).resolve_left (hc i)
       funext k
       cases k with
       | inl k => exact congrFun hv' k
@@ -228,10 +230,25 @@ theorem kernel_mod_equation {E : Type*} [Fintype E]
     · intro i
       rw [augmented_sum]
       change (∑ k : J,v k • map j (P i k))-
-        map j C₀*fromSupport T (fun d => coeff d.val (q i))=0
+        map j (C₀ i)*fromSupport T (fun d => coeff d.val (q i))=0
       rw [fromSupport_reconstruct T (q i) (hT i),hq i,sub_self]
   funext k
   exact congrFun hw (Sum.inl k)
+
+/-- Special case with one equation shared by every row. -/
+theorem kernel_mod_equation {E : Type*} [Fintype E]
+    (s : R →+* F) (j : R →+* K) (hj : Function.Injective j)
+    (P : I → J → MvPolynomial σ R) (C₀ : MvPolynomial σ R)
+    (hc : map s C₀≠0)
+    (row : E → I) (point : E → σ → F)
+    (hpoint : ∀ t,eval (point t) (map s C₀)=0)
+    (hs : ∀ w : J → F,
+      (∀ t, (∑ k : J,eval (point t) (map s (P (row t) k))*w k)=0) →
+        w=0)
+    (v : J → K)
+    (hv : ∀ i,map j C₀∣∑ k : J,v k • map j (P i k)) : v=0 :=
+  kernel_mod_equations s j hj P (fun _ => C₀) (fun _ => hc)
+    row point hpoint hs v hv
 
 end
 end Brent.Paper2.Nonlinear.PolynomialRankTransfer
