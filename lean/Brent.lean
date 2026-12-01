@@ -367,3 +367,4 @@ import Brent.Paper2.Nonlinear.TransportDonor
 import Brent.Paper2.Geometry.AbsoluteParameterDominance
 import Brent.Paper2.Geometry.CatalogueSparseEquiv
 import Brent.Paper2.Nonlinear.CubicIrreducibilityWitness
+import Brent.Paper2.Residual.AlternateFrameIntegration
