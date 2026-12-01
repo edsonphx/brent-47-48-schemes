@@ -170,7 +170,7 @@ theorem source_base (j : Fin 6) (hj : j≠2) :
   have hn : baseIndex j≠Archive.SixthLine.cut := Archive.SixthLine.base_retained j hj
   have h1 : ¬(baseIndex j).val<141 := by simp [baseIndex]
   have h2 : (baseIndex j).val<147 := by simp [baseIndex]; omega
-  simp [sourceValues,hn,h1,h2,baseIndex,Fin.ofNat_eq_cast,Fin.ext_iff,j.isLt]
+  simp [sourceValues,hn,h1,h2,baseIndex,Fin.ofNat,Nat.add_sub_cancel_left,Nat.mod_eq_of_lt j.isLt]
 
 theorem source_core (j : Fin 352) :
     sourceValues (coreIndex j)=
@@ -179,7 +179,7 @@ theorem source_core (j : Fin 352) :
   have hn := Archive.SixthLine.core_retained j
   have h1 : ¬(coreIndex j).val<141 := by simp [coreIndex]
   have h2 : ¬(coreIndex j).val<147 := by simp [coreIndex]
-  simp [sourceValues,hn,h1,h2,coreIndex,Fin.ofNat_eq_cast,Fin.ext_iff,j.isLt]
+  simp [sourceValues,hn,h1,h2,coreIndex,Fin.ofNat,Nat.add_sub_cancel_left,Nat.mod_eq_of_lt j.isLt]
 
 theorem source_zero (i : Source) : constantCoeff (sourceValues i)=0 := by
   unfold sourceValues
