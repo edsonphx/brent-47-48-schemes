@@ -97,9 +97,12 @@ theorem strict_pull (ht : TotalIdentity) :
   apply lt_of_le_of_ne (Ideal.comap_mono h.le)
   intro he
   have he' := congrArg (PrimeSpectrum.comap CoreAggregatePullback.aggregateToCore) he
-  rw [← PrimeSpectrum.comap_comp_apply,← PrimeSpectrum.comap_comp_apply,
-    aggregate_binding,PrimeSpectrum.comap_comp_apply,
-    PrimeSpectrum.comap_comp_apply] at he'
+  have hcomp : (pull c ht).comp CoreAggregatePullback.aggregateToCore =
+      c.f.comp q := aggregate_binding c ht
+  simp only [← PrimeSpectrum.comap_comp_apply,hcomp] at he'
+  have hqeq : PrimeSpectrum.comap q (PrimeSpectrum.comap c.f p)=
+      PrimeSpectrum.comap q (PrimeSpectrum.comap c.f p') := by
+    simpa only [PrimeSpectrum.comap_comp_apply] using he'
   have hq : Function.Injective (PrimeSpectrum.comap q) := by
     intro x y hxy
     apply PrimeSpectrum.ext
@@ -108,7 +111,7 @@ theorem strict_pull (ht : TotalIdentity) :
     change b ∈ (PrimeSpectrum.comap q x).asIdeal ↔
       b ∈ (PrimeSpectrum.comap q y).asIdeal
     rw [hxy]
-  exact (c.strict h).ne (hq he')
+  exact (c.strict h).ne (hq hqeq)
 
 theorem core_dimension (ht : TotalIdentity) :
     (9 : WithBot ℕ∞) ≤ ringKrullDim ActualCore.MarkedRing :=
