@@ -155,6 +155,7 @@ theorem even8_mul {a b : M R 8} (ha : Even8 a) (hb : Even8 b) :
 
 theorem blockAt8_left (a b : M R 8) (ha : Even8 a) (g h : Fin 2) :
     blockAt8 (a*b) g h=block a g*blockAt8 b g h := by
+  unfold Even8 at ha
   ext i j
   fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
     norm_num [blockAt8,block,Matrix.mul_apply,Fin.sum_univ_succ,
@@ -162,6 +163,7 @@ theorem blockAt8_left (a b : M R 8) (ha : Even8 a) (g h : Fin 2) :
 
 theorem blockAt8_right (a b : M R 8) (hb : Even8 b) (g h : Fin 2) :
     blockAt8 (a*b) g h=blockAt8 a g h*block b h := by
+  unfold Even8 at hb
   ext i j
   fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
     norm_num [blockAt8,block,Matrix.mul_apply,Fin.sum_univ_succ,
@@ -191,7 +193,7 @@ theorem full_root_swap (hl hm jl jm n : M R 8) (q r : R)
     (q • (1 : M R 8)) (r • (1 : M R 8))
     (scalar_central q) (scalar_central r) h1 h2 h3 h4
   simpa only [Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,
-    Matrix.mul_one,smul_smul,neg_smul] using h
+    Matrix.mul_one,Matrix.neg_mul,smul_smul,neg_smul] using h
 
 /-- First group of sixteen rows in the archived cross operator.
 The two remainders here are the actual cross numerators in the
@@ -211,7 +213,9 @@ theorem swap_row (a : Data R) (g : Fin 2) (c d : R) (el em : M R 8)
     (kron (block (H a.right d*J a.left c) g)
       (block (J a.left c*H a.right d) (other g)).transpose).mulVec
         (vec (offBlock em g))=0
-  rw [kron_action,offBlock,he,vec_smul,neg_smul,add_neg_cancel]
+  rw [kron_action]
+  simp only [offBlock]
+  rw [he,vec_smul,neg_smul,add_neg_cancel]
 
 /-- The divided-difference projector annihilates the actual
 full-matrix cross numerator. The only spectral premise is common
