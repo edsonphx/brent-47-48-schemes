@@ -100,7 +100,7 @@ def Eraw (b : Base K) : Matrix (Fin 4) (Fin 4) K :=
      -(T-1)*(w+z)*W b/(8*T*(z+1)*G b),
      (A+T)*k*(w+z)/(8*A*T*(A+1)*(z+1)),
      z*(A+T)*(T-1)/(8*T*(A+1)*(z+1)),
-     z*L b/(8*A*w*k*(z+1)*(z+2))]
+     z*(L b+4*A*T*w*(z+2))/(8*A*w*k*(z+1)*(z+2))]
 
 def pair (h : Fin 4) : Fin 4 := ![1,0,3,2] h
 def reflectScale (b : Base K) (j : Fin 4) : K :=
