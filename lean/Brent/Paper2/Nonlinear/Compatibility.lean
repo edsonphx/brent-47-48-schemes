@@ -7,10 +7,24 @@ import Brent.Paper2.Nonlinear.ModularRegularAt
 import Brent.Paper2.Nonlinear.PhysicalReference
 import Brent.Paper2.Nonlinear.DonorCompatibility
 
+import Brent.Paper2.Nonlinear.SourceResolvent
+import Brent.Paper2.Nonlinear.DonorPolynomial
+import Brent.Paper2.Nonlinear.DonorAlgebra
+import Brent.Paper2.Nonlinear.GraphReflection
+import Brent.Paper2.Nonlinear.ActualDonorCompatibility
+import Brent.Paper2.Nonlinear.TransportDonor
+import Brent.Paper2.Nonlinear.SourceEvenDet
+import Brent.Paper2.Nonlinear.CubicBalance
+import Brent.Paper2.Nonlinear.ActualCubic
+import Brent.Paper2.Nonlinear.SourceReceiverBaseline
+import Brent.Paper2.Nonlinear.ActualNumerators
+
 /-! Nonlinear compatibility implementation checkpoint.
 
-The coefficient operators, residue-field transfer, exact cubic reduction,
-and donor transfer are separate from the remaining source identities.
-This import collects the modules for compilation; it does not assert
-that the generic receiving commutators have already vanished.
+The actual complementary donor algebra, graph reflection, source
+resolvent, cubic and numerator bindings are implemented. The
+source-specific cross and odd diagonal identities, affine inverse
+binding, coefficient row annihilation and common-ring sampling
+lifts still have to be composed into receiving compatibility.
+This entry point does not assert that those obligations are closed.
 -/
