@@ -124,9 +124,9 @@ theorem upper_triple (U J V : M)
     block (U*J*V) 0 =
       blockAt U 0 1 * block J 1 * blockAt V 1 0 := by
   change blockAt (U*J*V) 0 0 = _
-  rw [blockAt_mul, blockAt_mul U J 0 0, blockAt_mul U J 0 1,
-    hU, off_zero J hJ 1 0 (by decide), zero_mul, mul_zero,
-    zero_add, zero_mul, zero_add]
+  rw [blockAt_mul, blockAt_mul U J 0 0, blockAt_mul U J 0 1]
+  simp only [hU, off_zero J hJ 1 0 (by decide),
+    zero_mul, mul_zero, zero_add, add_zero]
   <;> rfl
 
 /-- Explicit four-block polynomial. The reference cofactor now has
@@ -148,8 +148,8 @@ theorem oddUpper_eval :
   simp only [oddUpper, blockNumerator, Matrix.map_sub, Matrix.map_mul,
     pencilBlock_eval, blockAdj_map, CubicBalance.block_sub, ha]
   rw [upper_triple _ _ _ (odd_pencil_diag 2 (by decide) 0) (blockAdj_even _),
-    upper_triple _ _ _ (odd_pencil_diag 3 (by decide) 0) (blockAdj_even _),
-    blockAdj_diagonal]
+    upper_triple _ _ _ (odd_pencil_diag 3 (by decide) 0) (blockAdj_even _)]
+  simp only [blockAdj_diagonal]
 
 def compactNumerator : P4 :=
   leftBlock.adjugate.map (Polynomial.C : K →+* Polynomial K) * oddUpper
@@ -161,7 +161,7 @@ theorem compactNumerator_eval :
       smallWeight • block (defect 3 * iRef) 0 := by
   rw [← smallNumerator_eval]
   simp only [compactNumerator, smallNumerator, Matrix.map_mul, oddUpper_eval]
-  rfl
+    <;> rfl
 
 theorem compactEntry_eval (j : Fin 4) :
     ev (compactEntry j) = smallWeight * rowData (defect 3 * iRef) 0 j := by
