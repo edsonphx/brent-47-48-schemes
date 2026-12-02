@@ -63,7 +63,8 @@ theorem line_coefficients :
   obtain ⟨hc,hd,hm⟩ := cubic_coeffs op
   obtain ⟨h0,h1,h2⟩ := actual_line_coefficients op
   dsimp only at h0 h1 h2
-  rw [← el_physical o,← em_physical o] at h0 h1 h2
+  rw [← em_physical o] at h0
+  rw [← el_physical o,← em_physical o] at h1 h2
   change q0 (actualValue (physicalBase o) (graphRoot o) (graphOther o))=
     2*lineC0 q (d0 o) at h0
   change q1 (actualValue (physicalBase o) (graphRoot o) (graphOther o))=
