@@ -1,3 +1,4 @@
+import CubicAdjugatePolarizationAudit
 import Brent
 import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit

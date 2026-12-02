@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CubicAdjugatePolarization
 import Brent.AffineGerm
 import Brent.Census.Minors
 import Brent.Deformations
