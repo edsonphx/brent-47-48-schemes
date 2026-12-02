@@ -24,12 +24,32 @@ theorem rootFree_regular : RegularAt.MatAt ctx rootFreeGenerator rootFreeAnchor 
   RegularAt.matrix_mul ctx ActualReceiverCyclic.gen_regular
     (RegularAt.matrix_inv ctx norm_regular norm_anchor_nonzero)
 
--- Independent rational reconstruction: the Krylov determinant
--- reduces to 3920 modulo 3943. The Lean statement is over Rat.
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+/-- The positive and negative norm-weighted generators have Krylov
+matrices differing only by row signs. Reuse the exact rational
+certificate instead of repeating an eight-by-eight determinant test. -/
 theorem rootFree_anchor_nonzero : (krylov rootFreeAnchor).det≠0 := by
-  decide
+  have hg : Agent95MarkedDefect1.G0 = -rootFreeAnchor := rfl
+  have hp (n : Nat) : (-rootFreeAnchor)^n =
+      (-1 : Rat)^n • rootFreeAnchor^n := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      calc
+        (-rootFreeAnchor)^(n+1) = (-rootFreeAnchor)^n*(-rootFreeAnchor) :=
+          pow_succ _ _
+        _ = ((-1 : Rat)^n • rootFreeAnchor^n)*((-1 : Rat) • rootFreeAnchor) := by
+          rw [ih,neg_one_smul]
+        _ = (-1 : Rat)^(n+1) • rootFreeAnchor^(n+1) := by
+          simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul,pow_succ]
+  have he : krylov Agent95MarkedDefect1.G0 =
+      Matrix.diagonal (fun i : Fin 8 => (-1 : Rat)^i.val)*krylov rootFreeAnchor := by
+    rw [hg]
+    ext i j
+    simp only [krylov,hp,Matrix.smul_apply,smul_eq_mul,Matrix.diagonal_mul]
+  have hn := Agent95MarkedDefect1.anchor_norm_cyclic
+  rw [he,Matrix.det_mul] at hn
+  intro hz
+  exact hn (by rw [hz,mul_zero])
 
 theorem rootFree_cyclic : IsUnit (krylov rootFreeGenerator) :=
   det_unit_of_regular ctx (krylov_regular ctx rootFree_regular)
