@@ -145,7 +145,7 @@ theorem oddUpper_eval :
   have ha : (block4 (N 1) 1).adjugate.map ev =
       (block ((N 1).map ev) 1).adjugate := by
     rw [← hb]
-    simp only [Matrix.adjugate_map]
+    exact ev.map_adjugate _
   simp only [oddUpper, blockNumerator, Matrix.map_sub, Matrix.map_mul,
     pencilBlock_eval, blockAdj_map, CubicBalance.block_sub, ha]
   rw [upper_triple _ _ _ (odd_pencil_diag 2 (by decide) 0) (blockAdj_even _),

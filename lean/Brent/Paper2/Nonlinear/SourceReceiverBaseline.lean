@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.ActualCubic
 import Brent.Paper2.Nonlinear.NormalizedPairing
+import Brent.Paper2.Nonlinear.CofactorCommutation
 
 /-! The constant coefficients of the actual receiving commutator
 numerators are zero by the full-field alternating pairing and the
@@ -40,6 +41,38 @@ theorem refNormalized_commutes (b : GraphBase K) (u : UnitOpen b.physical)
   exact (normalized_commutes b.physical u hδ hR hO i 0).add_right
     (commute_smul _ _ x (normalized_commutes b.physical u hδ hR hO i 1))
 
+/-- Exact constant receiving cofactor identity at every value of the
+reference pencil. Unlike inverse normalization, this remains valid
+when that pencil is singular. No determinant of the varying reference
+is a premise, and no specialization is used to prove vanishing. -/
+theorem constant_cofactor (b : GraphBase K) (u : UnitOpen b.physical)
+    (hδ : DonorAlgebra.delta b.physical ≠ 0)
+    (hR : (R b.physical 1).det ≠ 0) (hO : (Om b.physical).det ≠ 0)
+    (x : K) (i j : Fin 4) :
+    R b.physical i * (PhysicalReference.refR b x).adjugate * R b.physical j -
+      R b.physical j * (PhysicalReference.refR b x).adjugate * R b.physical i = 0 := by
+  have hab := refNormalized_commutes b u hδ hR hO x i
+  have hac := normalized_commutes b.physical u hδ hR hO i j
+  have hbc := (refNormalized_commutes b u hδ hR hO x j).symm
+  rw [CofactorCommutation.rebase_triple _ _ _ (R b.physical 1)
+    (inv (R b.physical 1)) (inv_left _ hR) hab hac hbc, sub_self]
+
+/-- The constant cross cofactor vanishes on the full reference pencil,
+including its singular members. This is the original physical source
+identity before any selected formal root or anchor is substituted. -/
+theorem constant_cross_cofactor (b : GraphBase K) (u : UnitOpen b.physical)
+    (hδ : DonorAlgebra.delta b.physical ≠ 0)
+    (hR : (R b.physical 1).det ≠ 0) (hO : (Om b.physical).det ≠ 0)
+    (l m : K) (i : Fin 4) :
+    PhysicalReference.refR b m * (PhysicalReference.refR b l).adjugate * R b.physical i -
+      R b.physical i * (PhysicalReference.refR b l).adjugate *
+        PhysicalReference.refR b m = 0 := by
+  have h0 := sub_eq_zero.mp (constant_cofactor b u hδ hR hO l 0 i)
+  have h1 := sub_eq_zero.mp (constant_cofactor b u hδ hR hO l 1 i)
+  simp only [PhysicalReference.refR, cache_eq, Matrix.add_mul, Matrix.mul_add,
+    Matrix.smul_mul, Matrix.mul_smul] at h0 h1 ⊢
+  rw [h0, h1, sub_self]
+
 theorem ref_inv_binding (b : GraphBase K) (x : K)
     (hR : (R b.physical 1).det≠0)
     (hx : (PhysicalReference.refR b x).det≠0) :
@@ -69,36 +102,19 @@ theorem constant_odd (b : GraphBase K) (u : UnitOpen b.physical)
     (i j : Fin 4) :
     R b.physical i*inv (PhysicalReference.refR b x)*R b.physical j=
       R b.physical j*inv (PhysicalReference.refR b x)*R b.physical i := by
-  let B := PhysicalReference.refR b x*inv (R b.physical 1)
-  let N := normalized b.physical
-  have hB : B.det≠0 := by
-    have h := congrArg Matrix.det (inv_right (PhysicalReference.refR b x) hx)
-    have hu := congrArg Matrix.det (inv_left (R b.physical 1) hR)
-    rw [Matrix.det_mul,Matrix.det_one] at h hu
-    unfold B
-    rw [Matrix.det_mul]
-    exact mul_ne_zero hx (fun hz => by rw [hz,zero_mul] at hu; exact zero_ne_one hu)
-  have hN : ∀ k : Fin 4, Commute (N k) (inv B) := by
-    intro k
-    exact commute_inverse _ _ hB (refNormalized_commutes b u hδ hR hO x k)
-  have he (k : Fin 4) : R b.physical k=N k*R b.physical 1 := by
-    unfold N normalized
-    rw [mul_assoc,inv_left _ hR,mul_one]
-  calc
-    _ = N i*inv B*N j*R b.physical 1 := by
-      rw [ref_norm_eq b x hR hx,he j]
-      change N i*inv B*(N j*R b.physical 1)=_
-      noncomm_ring
-    _ = N j*inv B*N i*R b.physical 1 := by
-      have h := normalized_commutes b.physical u hδ hR hO i j
-      calc
-        _ = inv B*(N i*N j)*R b.physical 1 := by rw [(hN i).eq]; noncomm_ring
-        _ = inv B*(N j*N i)*R b.physical 1 := by rw [h.eq]
-        _ = _ := by rw [← (hN j).eq]; noncomm_ring
-    _ = _ := by
-      rw [ref_norm_eq b x hR hx,he i]
-      change _=N j*inv B*(N i*R b.physical 1)
-      noncomm_ring
+  have h := sub_eq_zero.mp (constant_cofactor b u hδ hR hO x i j)
+  have ha : (PhysicalReference.refR b x).adjugate =
+      (PhysicalReference.refR b x).det • inv (PhysicalReference.refR b x) := by
+    calc
+      _ = ((PhysicalReference.refR b x).adjugate * PhysicalReference.refR b x) *
+          inv (PhysicalReference.refR b x) := by
+        rw [mul_assoc, inv_right _ hx, mul_one]
+      _ = _ := by rw [Matrix.adjugate_mul, Matrix.smul_mul, one_mul]
+  rw [ha] at h
+  simp only [Matrix.mul_smul, Matrix.smul_mul] at h
+  ext a c
+  apply mul_left_cancel₀ hx
+  exact congrFun (congrFun h a) c
 
 theorem constant_cross (b : GraphBase K) (u : UnitOpen b.physical)
     (hδ : DonorAlgebra.delta b.physical≠0)
