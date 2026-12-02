@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossRulingReferenceStructure
 import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
@@ -12,9 +13,7 @@ open scoped BigOperators
 set_option Elab.async false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 4000000
-abbrev F := ZMod 1021
 local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
-abbrev M (n : Nat) := Matrix (Fin n) (Fin n) F
 
 def red (q : Rat) : F := (q.num : F)/(q.den : F)
 def val (i : Nat) : F := red (OddRuling.raw.getD i 0)
@@ -33,22 +32,11 @@ def inv {n : Nat} (a : M n) : M n :=
   let v := Residual.InverseReplay.inverseArray a
   fun i j => (v.getD i.val #[]).getD j.val 0
 
-def block (a : M 8) (g : Fin 2) : M 4 :=
-  fun i j => a (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*g.val+j.val))
-
 def kron (a b : M 4) : M 16 := fun i j =>
   a (Fin.ofNat 4 (i.val/4)) (Fin.ofNat 4 (j.val/4))*
   b (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)
 
 def other (g : Fin 2) : Fin 2 := if g=0 then 1 else 0
-
-structure Ref where
-  r : M 8
-  u : M 8
-  j0 : M 8
-  j1 : M 8
-  s : F
-  b : F
 
 def ref (x : F) : Ref :=
   let r := cache (R 0+x • R 1)

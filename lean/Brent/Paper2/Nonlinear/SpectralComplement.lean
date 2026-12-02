@@ -1,4 +1,7 @@
-import Brent.Paper2.Nonlinear.SpectralTrace
+import Brent.Paper2.Nonlinear.SmallDet
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic.LinearCombination
 
 /-! Complementary coefficients of the normalized quartic.
 All determinant and adjugate formulas here are over a commutative
@@ -13,15 +16,15 @@ def adj (A : M4 (R:=R)) : M4 (R:=R) :=
   fun i j => (-1)^(i.val+j.val)*SmallDet.det3
     (A.submatrix j.succAbove i.succAbove)
 
-set_option maxHeartbeats 0 in
+/-- The explicit cofactor formula is the usual matrix adjugate. -/
+theorem adj_eq_adjugate (A : M4 (R:=R)) : adj A=A.adjugate := by
+  ext i j
+  rw [Matrix.adjugate_fin_succ_eq_det_submatrix]
+  simp only [adj,SmallDet.det3_eq,Nat.add_comm]
+
 theorem adj_left (A : M4 (R:=R)) :
     adj A*A=A.det • (1 : M4 (R:=R)) := by
-  rw [← SmallDet.det4_eq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [adj,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
-      Matrix.submatrix_apply,Matrix.smul_apply,Matrix.one_apply,
-      Fin.sum_univ_succ,Fin.succAbove,Fin.succ,Fin.castSucc,smul_eq_mul] <;> ring
+  rw [adj_eq_adjugate,Matrix.adjugate_mul]
 
 theorem c1_trace (A : M4 (R:=R)) :
     SmallDet.c1 A= -Matrix.trace (adj A) := by
@@ -34,6 +37,7 @@ theorem complementary (A B : M4 (R:=R)) (t : R)
     (h : A*B=t • (1 : M4 (R:=R))) :
     t*SmallDet.c1 A=A.det*SmallDet.c3 B := by
   have e := congrArg (fun X : M4 (R:=R) => adj A*X) h
+  change adj A*(A*B)=adj A*(t • (1 : M4 (R:=R))) at e
   rw [← mul_assoc,adj_left,Matrix.smul_mul,one_mul,
     Matrix.mul_smul,Matrix.mul_one] at e
   have et := congrArg Matrix.trace e
@@ -46,10 +50,17 @@ theorem det_at (A : M4 (R:=R)) (q : R) :
     (A-q • (1 : M4 (R:=R))).det=
       q^4+SmallDet.c3 A*q^3+SmallDet.c2 A*q^2+
         SmallDet.c1 A*q+A.det := by
-  simp [← SmallDet.det4_eq,SmallDet.det4,SmallDet.det3,SmallDet.c1,
-    SmallDet.c2,SmallDet.c3,SmallDet.principal2,Matrix.sub_apply,
-    Matrix.one_apply,Matrix.smul_apply,smul_eq_mul,Matrix.submatrix_apply,
-    Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+  have hs : Matrix.scalar (Fin 4) q=q • (1 : M4 (R:=R)) := by
+    ext i j
+    by_cases hij : i=j <;>
+      simp [Matrix.scalar_apply,Matrix.smul_apply,smul_eq_mul,hij]
+  calc
+    (A-q • (1 : M4 (R:=R))).det=A.charpoly.eval q := by
+      rw [Matrix.eval_charpoly,hs,← neg_sub A (q • (1 : M4 (R:=R))),Matrix.det_neg]
+      norm_num
+    _ = q^4+SmallDet.c3 A*q^3+SmallDet.c2 A*q^2+
+        SmallDet.c1 A*q+A.det := by
+      simp [SmallDet.charpoly_formula,SmallDet.det4_eq]
 
 section Domain
 variable [IsDomain R]

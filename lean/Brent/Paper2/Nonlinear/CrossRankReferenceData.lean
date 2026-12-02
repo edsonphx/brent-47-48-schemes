@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.CrossRuling
+import Brent.Paper2.Nonlinear.CrossRulingReferenceStructure
 
 /-! Exact candidate tables for the two finite-field reference matrices used by
 the existing cross-rank certificates. The equality proofs are separate; these
