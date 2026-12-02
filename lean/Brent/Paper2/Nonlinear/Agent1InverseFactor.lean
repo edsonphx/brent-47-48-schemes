@@ -1,0 +1,53 @@
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+/-! Inverse-free factor cancellation for the actual first-cross normalization.
+
+The physical application has `Z = L₁ * Q * D`, with certified inverses
+for `Z` and `D`.  These identities remove the inverse of the donor matrix
+from the normalized expressions.  This module proves only the algebraic
+transport; it makes no physical commutation or vanishing assumption.
+-/
+namespace Brent.Paper2.Nonlinear.Agent1InverseFactor
+
+section Monoid
+variable {M : Type*} [Monoid M]
+
+/-- A left inverse of the factored product and a right inverse of its last
+factor recover a left inverse of the middle factor. -/
+theorem inverse_factor_left (D eZ L Q Z eD : M)
+    (hZ : Z = L * Q * D) (heZ : eZ * Z = 1) (heD : D * eD = 1) :
+    (D * eZ * L) * Q = 1 := by
+  calc
+    (D * eZ * L) * Q = ((D * eZ * L) * Q) * (D * eD) := by
+      rw [heD, mul_one]
+    _ = D * (eZ * (L * Q * D)) * eD := by
+      simp only [mul_assoc]
+    _ = D * (eZ * Z) * eD := by rw [← hZ]
+    _ = 1 := by rw [heZ, mul_one, heD]
+
+/-- Transporting the second reference row uses only associativity. -/
+theorem source_factor (D eZ L₀ L₁ X : M) (hL : L₀ = L₁ * X) :
+    D * eZ * L₀ = (D * eZ * L₁) * X := by
+  simp only [hL, mul_assoc]
+
+end Monoid
+
+section Matrix
+variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
+
+/-- For square matrices over a commutative ring the recovered inverse is
+also a right inverse.  No nonzero determinant is silently assumed. -/
+theorem inverse_factor_right (D eZ L Q Z eD : Matrix ι ι R)
+    (hZ : Z = L * Q * D) (heZ : eZ * Z = 1) (heD : D * eD = 1) :
+    Q * (D * eZ * L) = 1 :=
+  Matrix.mul_eq_one_comm.mp (inverse_factor_left D eZ L Q Z eD hZ heZ heD)
+
+/-- The factored expression agrees with Mathlib's nonsingular inverse.
+The supplied inverse equations contain all invertibility obligations. -/
+theorem inverse_factor_eq (D eZ L Q Z eD : Matrix ι ι R)
+    (hZ : Z = L * Q * D) (heZ : eZ * Z = 1) (heD : D * eD = 1) :
+    D * eZ * L = Q⁻¹ :=
+  (Matrix.inv_eq_left_inv (inverse_factor_left D eZ L Q Z eD hZ heZ heD)).symm
+
+end Matrix
+end Brent.Paper2.Nonlinear.Agent1InverseFactor
