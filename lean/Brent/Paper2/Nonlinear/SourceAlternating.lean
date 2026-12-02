@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.SourceAlternatingWeighted
+import Brent.Paper2.Nonlinear.SourceAlternatingMixedGram
 
 /-! Consequences of the exact weighted source numerator and the original
 mixed Pfaffian identities in the common physical column gauge. -/
@@ -21,9 +21,6 @@ theorem z_factor (b : Base K) (hr : b.r≠0) :
   field_simp [hr]
   linear_combination h
 
-theorem tiny_pf (b : Base K) : pf (tiny (PhysicalSource.flip b))=pf (tiny b) := by
-  simp [pf,entries,tiny,SkewProduct.pf,SkewProduct.skew,PhysicalSource.flip,k] <;> ring
-
 def gram0 (b : Base K) : M4 (K := K) := gram (p0 b) (rr b) (p0 b)
 def gram1 (b : Base K) : M4 (K := K) :=
   gram (p0 b) (rr b) (p1 b)+gram (p1 b) (rr b) (p0 b)
@@ -37,36 +34,35 @@ theorem gram_expand (b : Base K) (x : K) :
     Matrix.mul_smul,smul_add,smul_smul,pow_two]
   abel
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem mixed0 (b : Base K) :
     mixed (gram0 (PhysicalSource.flip b)) (tiny (PhysicalSource.flip b))=mixed (gram0 b) (tiny b) := by
-  simp [mixed,gram0,p0,gram,rr,tiny,SkewProduct.skew,
-    SourceEvenDet.recvP,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
-    DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    G,G0,k,f,W,L,PhysicalSource.flip,Matrix.mul_apply,Matrix.transpose_apply,
-    Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ] <;> ring
+  simpa only [receivingCombination,zero_smul,zero_add,gram0,p0] using
+    receiver_linear_mixed_flip b 0 b.A
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem mixed1 (b : Base K) :
     mixed (gram1 (PhysicalSource.flip b)) (tiny (PhysicalSource.flip b))=mixed (gram1 b) (tiny b) := by
-  simp [mixed,gram1,p0,p1,gram,rr,tiny,SkewProduct.skew,
-    SourceEvenDet.recvP,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
-    DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    G,G0,k,f,W,L,PhysicalSource.flip,Matrix.mul_apply,Matrix.transpose_apply,
-    Matrix.add_apply,Matrix.neg_apply,Matrix.smul_apply,smul_eq_mul,
-    Fin.sum_univ_succ] <;> ring
+  have h := receiver_linear_mixed_flip b (-1) b.A
+  have hx (p : Base K) : receivingCombination p (-1) p.A=p0 p+p1 p := by
+    simp only [receivingCombination,neg_one_smul,p0,p1]
+    abel
+  have he (p : Base K) :
+      gram (p0 p+p1 p) (rr p) (p0 p+p1 p)=gram0 p+gram1 p+gram2 p := by
+    simp only [gram0,gram1,gram2,gram,Matrix.transpose_add,
+      Matrix.add_mul,Matrix.mul_add]
+    abel
+  have hxf : receivingCombination (PhysicalSource.flip b) (-1) b.A=
+      p0 (PhysicalSource.flip b)+p1 (PhysicalSource.flip b) := hx (PhysicalSource.flip b)
+  simp only [hxf,hx,he,mixed_add_left] at h
+  have h2 : mixed (gram2 (PhysicalSource.flip b)) (tiny (PhysicalSource.flip b))=
+      mixed (gram2 b) (tiny b) := by
+    simpa only [receivingCombination,zero_smul,add_zero,neg_one_smul,gram2,p1] using
+      receiver_linear_mixed_flip b (-1) 0
+  linear_combination h - (mixed0 b) - h2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem mixed2 (b : Base K) :
     mixed (gram2 (PhysicalSource.flip b)) (tiny (PhysicalSource.flip b))=mixed (gram2 b) (tiny b) := by
-  simp [mixed,gram2,p1,gram,rr,tiny,SkewProduct.skew,
-    SourceEvenDet.recvP,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
-    DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    G,G0,k,f,W,L,PhysicalSource.flip,Matrix.mul_apply,Matrix.transpose_apply,
-    Matrix.neg_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ] <;> ring
+  simpa only [receivingCombination,zero_smul,add_zero,neg_one_smul,gram2,p1] using
+    receiver_linear_mixed_flip b (-1) 0
 
 theorem mixed_gram (b : Base K) (x : K) :
     mixed (gNumer (PhysicalSource.flip b) x) (tiny (PhysicalSource.flip b))=

@@ -325,7 +325,9 @@
     "name": "transport-byte-foundations",
     "targets": [
       "Brent.Paper2.Archive.Transport.Base64Certificate",
-      "Brent.Paper2.Archive.Transport.DecompressionCertificate"
+      "Brent.Paper2.Archive.Transport.DecompressionCertificate",
+      "Brent.Paper2.Archive.Transport.DecompressionByteAccess",
+      "Brent.Paper2.Archive.Transport.ParserConcatenation"
     ],
     "audits": [
       "ArchiveTransportBase64Audit",
@@ -335,7 +337,10 @@
       "ArchiveBoundedIterationCompositionAudit",
       "ArchiveTransportDecompressionAudit",
       "ArchiveTransportLengthReaderAudit",
-      "ArchiveTransportLengthCertificateAudit"
+      "ArchiveTransportLengthCertificateAudit",
+      "ArchiveTransportReaderAudit",
+      "ArchiveTransportTextAudit",
+      "ArchiveTransportParserConcatenationAudit"
     ]
   },
   {
@@ -559,10 +564,14 @@
   {
     "name": "source-alternating-factorization",
     "targets": [
-      "Brent.Paper2.Nonlinear.SourceAlternatingWeighted"
+      "Brent.Paper2.Nonlinear.SourceAlternating"
     ],
     "audits": [
-      "SourceAlternatingWeightedAudit"
+      "SourceAlternatingWeightedAudit",
+      "SourceAlternatingGramAudit",
+      "SourceAlternatingMixedScalarsAudit",
+      "SourceAlternatingMixedGramAudit",
+      "SourceAlternatingAudit"
     ]
   },
   {
