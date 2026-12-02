@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.RulingMatrixData
 import Brent.Paper2.Nonlinear.DonorReferenceAlgebra
 import Brent.Paper2.Nonlinear.RulingDeterminant
 
@@ -111,11 +112,6 @@ theorem remainder_actual1 (b : GraphBase K) (u : UnitOpen b.physical)
     Fin.val_succ,show (1 : Fin 2)≠0 by decide,if_false,cg_binding]
   field_simp [hc]
   ring
-
-def rulingMatrix (b : GraphBase K) : M2 (K:=K) :=
-  let t := (gauge b).tg 1 1
-  let e := -(gauge b).tg 1 0
-  !![t,b.A*e;e,t-cg b.physical*e]
 
 theorem ruling_vector (b : GraphBase K) (h : (rulingMatrix b).det≠0) :
     (rulingMatrix b).mulVec (ruling b (gauge b))=quarticRemainder b := by
