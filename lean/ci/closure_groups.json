@@ -723,5 +723,14 @@
       "Brent/Paper2/PhysicalGraphGaugeAudit",
       "Brent/Paper2/DonorDivisionBoundaryAudit"
     ]
+  },
+  {
+    "name": "physical-minor-product-certificate",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorPackedMinorCertificate"
+    ],
+    "audits": [
+      "ActualAnchorPackedMinorCertificateAudit"
+    ]
   }
 ]
