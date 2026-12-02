@@ -112,6 +112,33 @@ def dual (j : Fin 176) : Fin 176 → DualNumber Rat :=
   fun l => ⟨0,if j=l then 1 else 0⟩
 
 
+/-- Only the four retained coordinates of the original zero slice occur in
+its coefficients. No reference or generator derivative is evaluated here. -/
+theorem initial_weight (f : Rat →+* R) (x : Fin 176 → R) (l : Fin 4) :
+    weight f x 0 0 l=x (index 0 ⟨64+l.val,by have := l.isLt; omega⟩) := by
+  have hr : ∀ j : Fin 6, retained j=(0 : I) ↔ j=0 := by decide
+  simp [weight,RationalAnchor.initial_coefficients_zero,hr]
+
+theorem initial_slice_zero (f : Rat →+* R) (x : Fin 176 → R)
+    (hx : ∀ l : Fin 4, x (index 0 ⟨64+l.val,by have := l.isLt; omega⟩)=0) :
+    pair f x 0 0=0 := by
+  simp only [pair,initial_weight,hx,zero_smul,Finset.sum_const_zero]
+
+/-- Every other coordinate leaves the original receiver's zero slice
+identically zero in the dual-number ring. -/
+theorem initial_dual_slice_zero (p : Fin 176)
+    (hp : p.val<64 ∨ 68≤p.val) :
+    pair (Brent.Jets.constant Rat) (dual p) 0 0=0 := by
+  apply initial_slice_zero
+  intro l
+  have hn : p≠index 0 ⟨64+l.val,by have := l.isLt; omega⟩ := by
+    intro he
+    have hv := congrArg Fin.val he
+    change p.val=88*0+(64+l.val) at hv
+    have := l.isLt
+    rcases hp with hp|hp <;> omega
+  apply TrivSqZeroExt.ext <;> simp [dual,hn]
+
 /-! Exact first jets of the unchanged affine reference, generator and
 retained-coefficient coordinates. The finite selector proofs use only
 coordinate indices; all original rational matrices remain abstract. -/

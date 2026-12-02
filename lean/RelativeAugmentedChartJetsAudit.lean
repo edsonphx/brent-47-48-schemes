@@ -5,3 +5,8 @@ import Brent.Paper2.Residual.RelativeAugmentedChart
 #print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_final_row_binding
 #print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_binding
 #print axioms Brent.Paper2.Residual.RelativeAugmentedChart.dual_total_binding
+
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.receiverMinor_dual_zero
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_final_row_zero
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.scaledAugmented_final_row_zero
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_retained_row_binding

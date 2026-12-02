@@ -21,6 +21,19 @@ def receiver (f : Rat →+* R) (x : Fin 176 → R) :
 def receiverMinor (f : Rat →+* R) (x : Fin 176 → R) : R :=
   minor (receiver f x)
 
+/-- Outside the four retained coefficients, the original five-minor has an
+identically zero last row even before taking its derivative. -/
+theorem receiverMinor_dual_zero (p : Fin 176)
+    (hp : p.val<64 ∨ 68≤p.val) :
+    receiverMinor (Brent.Jets.constant Rat) (dual p)=0 := by
+  unfold receiverMinor minor
+  apply Matrix.det_eq_zero_of_row_eq_zero (4 : Fin 5)
+  intro j
+  change pair (Brent.Jets.constant Rat) (dual p) 0 0
+    (Fin.ofNat 8 ((cols j).val/8)) (Fin.ofNat 8 (cols j).val)=0
+  rw [RelativePairChart.initial_dual_slice_zero p hp]
+  rfl
+
 theorem map_receiver {S : Type*} [CommRing S]
     (f : Rat →+* R) (h : R →+* S) (x : Fin 176 → R) :
     (receiver f x).map h=receiver (h.comp f) (h ∘ x) := by
@@ -117,6 +130,35 @@ theorem derivative_border_binding : ∀ i : Fin 172,
         scaledAugmented i.castSucc (Fin.last 172) := by
   decide +kernel
 
+/-- The original zero slice forces every other characteristic-zero
+five-minor derivative to vanish without evaluating a matrix inverse. -/
+theorem derivative_final_row_zero (j : Aug) (hj : j.val<64 ∨ 68≤j.val) :
+    derivative (Fin.last 172) j=0 := by
+  rw [derivative,dif_neg (by decide : ¬(Fin.last 172).val<172)]
+  rw [receiverMinor_dual_zero (augCol j) (by simpa only [augCol] using hj)]
+  rfl
+
+/-- The unchanged literal modular row has the same four-coordinate support.
+The physical-to-literal equality remains the original separate certificate. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem scaledAugmented_final_row_zero (j : Aug) (hj : j.val<64 ∨ 68≤j.val) :
+    scaledAugmented (Fin.last 172) j=0 := by
+  have hl : ∀ k : Aug, k.val<64 ∨ 68≤k.val →
+      ActualAnchor.lit (Fin.last 172) k=0 := by decide +kernel
+  have hz := hl j hj
+  simp [scaledAugmented,ActualAnchor.augmented_eq_lit,hz]
+
+/-- The only four remaining original five-minor derivative entries. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem derivative_retained_row_binding : ∀ l : Fin 4,
+    let j : Aug := ⟨64+l.val,by have := l.isLt; omega⟩
+    RationalReduction.good (p:=3943) (derivative (Fin.last 172) j) ∧
+      RationalReduction.red (p:=3943) (derivative (Fin.last 172) j)=
+        scaledAugmented (Fin.last 172) j := by
+  decide +kernel
+
 /-- The derivative of the original receiver five-minor at all original columns. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -124,7 +166,19 @@ theorem derivative_final_row_binding : ∀ j : Aug,
     RationalReduction.good (p:=3943) (derivative (Fin.last 172) j) ∧
       RationalReduction.red (p:=3943) (derivative (Fin.last 172) j)=
         scaledAugmented (Fin.last 172) j := by
-  decide +kernel
+  intro j
+  by_cases hz : j.val<64 ∨ 68≤j.val
+  · rw [derivative_final_row_zero j hz,scaledAugmented_final_row_zero j hz]
+    exact ⟨by decide,by decide⟩
+  · let l : Fin 4 := ⟨j.val-64,by omega⟩
+    have he : (⟨64+l.val,by have := l.isLt; omega⟩ : Aug)=j := by
+      apply Fin.ext
+      change 64+(j.val-64)=j.val
+      omega
+    have hl := derivative_retained_row_binding l
+    dsimp only at hl
+    rw [he] at hl
+    exact hl
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

@@ -9,6 +9,16 @@ namespace Brent.Paper2.Residual.RationalAnchor
 
 open Nonlinear.Receiving (cache_eq)
 
+/-- The original receiving aggregate has a zero slice at index zero. -/
+theorem initial_slice_zero : T 0 0=0 := by
+  simp [T,Nonlinear.Receiving.anchorAggregate,Nonlinear.Receiving.sliceChange,
+    Nonlinear.Receiving.aggregate,cache_eq]
+
+/-- The four fitted coefficients of that exact zero slice vanish independently
+of the reference inverse and the power-basis pivot inverse. -/
+theorem initial_coefficients_zero (l : Fin 4) : coefficients 0 0 l=0 := by
+  simp [coefficients,initial_slice_zero,packed]
+
 theorem basisDerivative_zero (g : Fin 2) (n : Nat) :
     basisDerivative g 0 0 n=0 := by
   induction n with
