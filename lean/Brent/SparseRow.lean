@@ -103,4 +103,13 @@ theorem coefficient_reduce {ι : Type*} (prior : ι → Row) (row : Row)
     simp only [reduce, ih, coefficient_subScaled, List.map_cons, List.sum_cons]
     ring
 
+/-- Decode the exact integer coefficient function into a target ring.
+Repeated sparse indices are summed by `coefficient`, not overwritten. -/
+def decode {K ι : Type*} [Ring K] (number : ι → Nat) (row : Row) : ι → K :=
+  fun i => (coefficient (number i) row : K)
+
+@[simp] theorem decode_apply {K ι : Type*} [Ring K] (number : ι → Nat)
+    (row : Row) (i : ι) :
+    decode (K:=K) number row i = (coefficient (number i) row : K) := rfl
+
 end Brent.SparseRow

@@ -27,6 +27,10 @@ noncomputable def integrate (f : PowerSeries R) : PowerSeries R :=
     coeff (n+1) (integrate f)=coeff n f*reciprocal n := by
   simp [integrate,PowerSeries.coeff_mk]
 
+@[simp] theorem constantCoeff_integrate (f : PowerSeries R) :
+    constantCoeff (integrate f) = 0 := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply,coeff_zero_integrate]
+
 theorem derivative_integrate (f : PowerSeries R) : (integrate f).derivativeFun=f := by
   ext n
   have hr : reciprocal (R:=R) n * ((n : R)+1)=1 := by

@@ -34,7 +34,7 @@ theorem rightUnit_val (B Ref : (Matrix I I R)ˣ) (w : I → Rˣ)
     (Ref : Matrix I I R) = C
   have hh : (Ref : Matrix I I R) = (↑(B * diagonalUnit w) : Matrix I I R)*C := h
   rw [hh,← mul_assoc]
-  simp
+  simp only [Units.inv_mul,one_mul]
 
 theorem reference_rows (B Ref : (Matrix I I R)ˣ) (w : I → Rˣ)
     (C : Matrix I I R)

@@ -226,6 +226,7 @@ noncomputable def derivative : Matrix (Fin n) (Variable Vertex (Fin r)) k :=
 
 /-- Exact families of full differential rank give a local dimension lower bound.
 This is an algebraic local-ring statement, valid also over finite fields. -/
+include hd hbase in
 theorem lower_of_independent
     (hli : LinearIndependent k (derivative d).row) :
     (n : WithBot ℕ∞) ≤ ringKrullDim (PointLocalRing p hp) := by

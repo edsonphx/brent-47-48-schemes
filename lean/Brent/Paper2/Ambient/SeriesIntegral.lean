@@ -21,6 +21,10 @@ noncomputable def integrate (f : PowerSeries K) : PowerSeries K :=
     coeff (n+1) (integrate f)=coeff n f/((n+1 : Nat) : K) := by
   simp [integrate,PowerSeries.coeff_mk]
 
+@[simp] theorem constantCoeff_integrate (f : PowerSeries K) :
+    constantCoeff (integrate f) = 0 := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply,coeff_zero_integrate]
+
 theorem derivative_integrate (f : PowerSeries K) :
     (integrate f).derivativeFun=f := by
   ext n

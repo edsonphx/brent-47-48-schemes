@@ -3,6 +3,7 @@ import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
+import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 
 /-! Dimension at a rational closed point of an affine integral
 variety. No regularity of that point is required. Noether
@@ -104,6 +105,9 @@ theorem local_eq_global (ρ : A →ₐ[k] k) :
   letI : Algebra P A := f.toAlgebra
   letI : Algebra.IsIntegral P A := ⟨hint⟩
   letI : FaithfulSMul P A := (faithfulSMul_iff_algebraMap_injective P A).2 hg
+  letI : GCDMonoid P := UniqueFactorizationMonoid.toGCDMonoid P
+  letI : IsIntegrallyClosed P := inferInstance
+  letI : Algebra.HasGoingDown P A := inferInstance
   let Q : Ideal A := RingHom.ker ρ.toRingHom
   letI : Q.IsPrime := RingHom.ker_isPrime _
   let a : Fin n → k := fun i => ρ (g (X i))

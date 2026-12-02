@@ -14,10 +14,9 @@ theorem flatten_image_eq (A : Matrix J I R) (B C L D : Matrix I I R)
   constructor
   · rintro ⟨w,rfl⟩
     refine ⟨(pairRows B C).mulVec w,?_⟩
-    rw [← Matrix.mulVec_mulVec]
-    rfl
+    rw [Matrix.mulVec_mulVec] <;> rfl
   · rintro ⟨w,rfl⟩
     refine ⟨(pairDual L D).mulVec w,?_⟩
-    rw [← Matrix.mulVec_mulVec,recover_factor_matrix A B C L D hB hC]
+    rw [Matrix.mulVec_mulVec,recover_factor_matrix A B C L D hB hC]
 
 end Brent.Paper2.Spectral.PairedFrames

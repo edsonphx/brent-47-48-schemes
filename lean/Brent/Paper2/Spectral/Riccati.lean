@@ -32,7 +32,7 @@ theorem linear_of_riccati (k : Aˣ) (T W Uminus Uplus b : A)
       _ = 0 := by rw [hR,mul_zero]
   have h' := congrArg (fun x : A => (↑k⁻¹ : A)*x) h
   dsimp only at h'
-  rw [← mul_assoc,Units.inv_mul,mul_one,mul_zero] at h'
+  rw [← mul_assoc,Units.inv_mul,one_mul,mul_zero] at h'
   exact sub_eq_zero.mp h'
 
 /-- Product identity without any diagonalization of X. -/

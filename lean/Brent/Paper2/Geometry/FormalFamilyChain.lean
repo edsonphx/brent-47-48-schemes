@@ -14,7 +14,8 @@ theorem exists_chain (f : A →+* MvPowerSeries (Fin n) k)
     ∃ c : LTSeries (PrimeSpectrum A), c.length=n ∧
       c.head.asIdeal=RingHom.ker f := by
   let b : Fin n → MvPowerSeries (Fin n) k := fun i => f (z i)
-  let q := substAlgHom (hasSubst_of_constantCoeff_zero h0)
+  let q : MvPowerSeries (Fin n) k →ₐ[k] MvPowerSeries (Fin n) k :=
+    substAlgHom (hasSubst_of_constantCoeff_zero h0)
   have hq : Function.Bijective q := by
     simpa only [q,substAlgHom_apply] using subst_bijective h0 hJ
   let e : MvPowerSeries (Fin n) k ≃+* MvPowerSeries (Fin n) k :=

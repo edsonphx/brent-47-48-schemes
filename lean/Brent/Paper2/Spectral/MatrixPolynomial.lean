@@ -37,7 +37,7 @@ theorem conjugation_scalar (B : (Matrix I I R)ˣ) (r : R) :
       algebraMap R (Matrix I I R) r := by
   change (B : Matrix I I R)*algebraMap R (Matrix I I R) r*
       (↑B⁻¹ : Matrix I I R)=_
-  rw [← (Algebra.commutes r (B : Matrix I I R)).eq,mul_assoc]
+  rw [← Algebra.commutes r (B : Matrix I I R),mul_assoc]
   simp
 
 theorem conjugation_aeval (B : (Matrix I I R)ˣ) (G : Matrix I I R)
@@ -46,7 +46,8 @@ theorem conjugation_aeval (B : (Matrix I I R)ˣ) (G : Matrix I I R)
       Polynomial.aeval (conjugation B G) p := by
   have h : (algebraMap R (Matrix I I R)).comp (RingHom.id R) =
       (conjugation B).comp (algebraMap R (Matrix I I R)) := by
-    ext r
+    apply RingHom.ext
+    intro r
     exact (conjugation_scalar B r).symm
   simpa using Polynomial.map_aeval_eq_aeval_map h p G
 

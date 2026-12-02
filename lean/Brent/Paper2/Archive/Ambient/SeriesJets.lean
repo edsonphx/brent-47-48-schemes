@@ -12,7 +12,7 @@ open scoped BigOperators
 variable {I : Type*} [DecidableEq I] {R : Type*} [CommRing R]
 abbrev PS := MvPowerSeries I R
 
-def first (i : I) : PS (I:=I) (R:=R) → R :=
+noncomputable def first (i : I) : PS (I:=I) (R:=R) → R :=
   coeff (single i 1)
 
 theorem first_mul (i : I) (f g : PS (I:=I) (R:=R)) :
@@ -30,7 +30,7 @@ theorem first_C (i : I) (a : R) : first i (C a)=0 := by
 theorem first_X (i j : I) : first i (X j : PS (I:=I) (R:=R))=if i=j then 1 else 0 :=
   coeff_index_single_X j i
 
-def jet (i : I) : PS (I:=I) (R:=R) →+* DualNumber R where
+noncomputable def jet (i : I) : PS (I:=I) (R:=R) →+* DualNumber R where
   toFun f := ⟨constantCoeff f,first i f⟩
   map_zero' := by ext <;> simp [first]
   map_one' := by ext <;> simp [first,coeff_one,Finsupp.single_eq_zero]

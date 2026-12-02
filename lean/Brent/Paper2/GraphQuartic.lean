@@ -27,8 +27,11 @@ noncomputable def bezB : Polynomial Rat :=
     18900520943218*X-63746752316000
 
 theorem derivative_D : D.derivative=Dprime := by
+  have h2 : C (2 : Rat) = (2 : Polynomial Rat) := by simp only [map_ofNat]
+  have h3 : C (3 : Rat) = (3 : Polynomial Rat) := by simp only [map_ofNat]
+  have h4 : C (4 : Rat) = (4 : Polynomial Rat) := by simp only [map_ofNat]
   simp [D,Dprime,Polynomial.derivative_add,Polynomial.derivative_sub,
-    Polynomial.derivative_mul,Polynomial.derivative_pow] <;> ring
+    Polynomial.derivative_mul,Polynomial.derivative_pow,h2,h3,h4] <;> ring
 
 /-- This is an integer polynomial identity, checked by ring arithmetic. -/
 theorem bezout : bezA*D+bezB*Dprime=3540239636621376000000 := by
@@ -44,8 +47,9 @@ theorem anchor_coprime : IsCoprime D D.derivative := by
     _ = u*3540239636621376000000 := by rw [bezout]
     _ = 1 := by
       dsimp [u]
-      rw [← map_natCast (Polynomial.C : Rat →+* Polynomial Rat)
-        (3540239636621376000000 : Nat),← map_mul]
+      have hC : C (3540239636621376000000 : Rat) =
+          (3540239636621376000000 : Polynomial Rat) := by simp only [map_ofNat]
+      rw [← hC,← map_mul]
       norm_num
 
 /-- Binding the cleared quartic to the actual discriminant, pointwise

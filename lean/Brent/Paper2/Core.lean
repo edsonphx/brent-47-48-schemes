@@ -82,7 +82,10 @@ theorem dimension_nine (d : CoreData) (hs)
     (c : LTSeries (PrimeSpectrum (LocalRing d hs)))
     (hP : P < c.head) (hLen : c.length = 8)
     (hupper : ringKrullDim (LocalRing d hs) ≤ 9) :
-    ringKrullDim (LocalRing d hs) = 9 :=
-  Geometry.core_nine_from_chain P c hLen hP hupper
+    ringKrullDim (LocalRing d hs) = 9 := by
+  apply le_antisymm hupper
+  have h := Order.LTSeries.length_le_krullDim (c.cons P hP)
+  rw [RelSeries.cons_length,hLen] at h
+  exact h
 
 end Brent.Paper2.Core

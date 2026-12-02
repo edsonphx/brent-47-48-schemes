@@ -84,7 +84,13 @@ theorem jacobianColumn_cast {r : Nat} {K : Type*} [CommRing K]
     (p.map (Int.castRingHom K)).jacobianColumn x e.1 e.2.1 e.2.2 =
       (p.jacobianColumn x e.1 e.2.1 e.2.2 : K) := by
   obtain ⟨s,m,a⟩ := x
-  cases m <;> simp [Decomposition.jacobianColumn_eq, Decomposition.map, apply_ite]
+  cases m with
+  | u => by_cases h : a = e.1 <;>
+      simp [Decomposition.jacobianColumn_eq,Decomposition.map,h]
+  | v => by_cases h : a = e.2.1 <;>
+      simp [Decomposition.jacobianColumn_eq,Decomposition.map,h]
+  | w => by_cases h : a = e.2.2 <;>
+      simp [Decomposition.jacobianColumn_eq,Decomposition.map,h]
 
 theorem rank_of_sparse_trace {r n : Nat} {K : Type*} [Field K]
     (p : Decomposition Int Vertex (Fin r))

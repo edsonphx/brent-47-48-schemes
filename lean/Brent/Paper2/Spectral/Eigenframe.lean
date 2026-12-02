@@ -1,4 +1,5 @@
 import Brent.Paper2.Spectral.Projectors
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic
 
 /-! Choose columns of an ordered eigenframe by applying the lifted
@@ -13,17 +14,17 @@ variable {R I : Type*} [CommRing R] [Fintype I] [DecidableEq I]
 def basis (P : I → Matrix I I R) (B : Matrix I I R) : Matrix I I R :=
   fun a i => (P i * B) a i
 
-theorem basis_eigen (G B : Matrix I I R) (λ : I → R)
+theorem basis_eigen (G B : Matrix I I R) (eigenvalue : I → R)
     (P : I → Matrix I I R)
-    (h : ∀ i, G*P i = λ i • P i) :
-    G*basis P B = basis P B*Matrix.diagonal λ := by
+    (h : ∀ i, G*P i = eigenvalue i • P i) :
+    G*basis P B = basis P B*Matrix.diagonal eigenvalue := by
   ext a i
   calc
     (G*basis P B) a i = (G*(P i*B)) a i := by
       simp [basis,Matrix.mul_apply]
     _ = ((G*P i)*B) a i := by rw [mul_assoc]
-    _ = ((λ i • P i)*B) a i := by rw [h]
-    _ = (basis P B*Matrix.diagonal λ) a i := by
+    _ = ((eigenvalue i • P i)*B) a i := by rw [h]
+    _ = (basis P B*Matrix.diagonal eigenvalue) a i := by
       rw [Matrix.mul_diagonal]
       simp only [basis,Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,
         Finset.sum_mul]
@@ -72,14 +73,14 @@ theorem basis_isUnit_of_reduction {S : Type*} [CommRing S]
     (hP : ∀ i, (P i).map f = Projectors.projector B₀ i)
     (hB : B.map f = (B₀ : Matrix I I S)) :
     IsUnit (basis P B) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply reflect
   rw [RingHom.map_det,RingHom.mapMatrix_apply,basis_reduction f P B B₀ hP hB]
-  exact Matrix.isUnit_iff_isUnit_det.mp B₀.isUnit
+  exact (Matrix.isUnit_iff_isUnit_det _).mp B₀.isUnit
 
 theorem diagonalize_basis (G : Matrix I I R) (U : (Matrix I I R)ˣ)
-    (λ : I → R) (h : G*(U : Matrix I I R) = (U : Matrix I I R)*Matrix.diagonal λ) :
-    (↑U⁻¹ : Matrix I I R)*G*(U : Matrix I I R) = Matrix.diagonal λ := by
+    (eigenvalue : I → R) (h : G*(U : Matrix I I R) = (U : Matrix I I R)*Matrix.diagonal eigenvalue) :
+    (↑U⁻¹ : Matrix I I R)*G*(U : Matrix I I R) = Matrix.diagonal eigenvalue := by
   rw [mul_assoc,h,← mul_assoc]
   simp
 
