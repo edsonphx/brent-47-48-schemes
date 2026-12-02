@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.RegularDualNumberTransport
-import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.SmallDetCore
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.DualNumber
 
