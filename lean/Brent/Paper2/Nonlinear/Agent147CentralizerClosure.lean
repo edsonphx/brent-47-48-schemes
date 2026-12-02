@@ -3,9 +3,8 @@ import Brent.Paper2.Nonlinear.Agent95MarkedDefect1
 
 /-! Agent 111: constructive marked odd functional calculus.
 The polynomial is recovered from the actual odd row before any
-commutation of the second odd slice is assumed. The mixed Krylov
-basis propagates the two parity rows using Z, without an independent
-square-commutation premise. The remaining physical equalities are
+commutation of the second odd slice is assumed. The existing even centralizer basis supplies square commutation
+from marked cross compatibility, without a new Krylov determinant. The remaining physical equalities are
 not inferred from the rational nonvanishing certificates. -/
 namespace Brent.Paper2.Nonlinear.Agent147CentralizerClosure
 open scoped BigOperators
@@ -57,10 +56,9 @@ theorem B_grade : Graded 1 B := ActualReceiverCyclic.gen_grade
 theorem C_grade : Graded 1 C := Agent76FinalClosure.slice_grade 3
 
 theorem candidate_grade : Graded 1 candidate := by
-  apply graded_sum Finset.univ
-  intro i _
-  exact graded_smul (graded_mul (Agent100FinalProof.Z_pow_grade i.val)
-    B_grade) (coeff i)
+  exact graded_sum Finset.univ _ (fun i _ =>
+    graded_smul (graded_mul (Agent100FinalProof.Z_pow_grade i.val)
+      B_grade) (coeff i))
 
 /-- The original four entries are matched identically, independently
 of whether the second odd slice belongs to the centralizer. -/
@@ -117,72 +115,55 @@ theorem odd_polynomial_iff (hZB : Commute Z B) :
     rw [h]
     exact candidate_commutes_B hZB
 
-/-- Mixed Krylov rows: the first four have even support and the
-last four have odd support. This is an actual marked basis, with
-the anchor used only to establish its invertibility. -/
-def mixedKrylov : FM :=
-  fun i j => if i.val<4 then (Z^i.val) 0 j
-    else (Z^(i.val%4)*B) 0 j
+/-- The first marked cross alone puts the square of B in the even
+polynomial algebra. No ordered-root cross coefficient is required. -/
+theorem square_polynomial (hZB : Commute Z B) :
+    ∃ c : Fin 4 → FormalField, B^2=∑ i : Fin 4,c i • Z^i.val :=
+  Agent100FinalProof.even_centralizer_polynomial hZB.symm (B^2)
+    ((Commute.refl B).pow_right 2) (graded_pow B B_grade 2)
 
-def mixedKrylov0 : RM :=
-  fun i j => if i.val<4 then (Z0^i.val) 0 j
-    else (Z0^(i.val%4)*ActualReceiverCyclic.anchorGenerator) 0 j
+/-- The square commutation follows from the two marked cross
+identities, not from an independent square certificate. -/
+theorem square_commutes_C (hZB : Commute Z B) (hZC : Commute Z C) :
+    Commute (B^2) C := by
+  obtain ⟨c,hc⟩ := square_polynomial hZB
+  rw [hc]
+  show _*_=_*_
+  rw [Finset.sum_mul,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Matrix.smul_mul,Matrix.mul_smul,(hZC.pow_left i.val).eq]
 
-theorem mixed_regular : RegularAt.MatAt ctx mixedKrylov mixedKrylov0 := by
-  intro i j
-  by_cases hi : i.val<4
-  · simpa only [mixedKrylov,mixedKrylov0,if_pos hi] using
-      matrix_pow_regular ctx Z_regular i.val 0 j
-  · simpa only [mixedKrylov,mixedKrylov0,if_neg hi] using
-      RegularAt.matrix_mul ctx (matrix_pow_regular ctx Z_regular (i.val%4))
-        ActualReceiverCyclic.gen_regular 0 j
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem mixed_anchor_nonzero : mixedKrylov0.det ≠ 0 := by
-  decide
-
-theorem mixed_unit : IsUnit mixedKrylov :=
-  det_unit_of_regular ctx mixed_regular mixed_anchor_nonzero
-
-/-- The mixed basis replaces propagation by powers of B² with
-propagation by Z. No square commutation is assumed or asserted. -/
-theorem mixed_row_zero (D : FM) (hZB : Commute Z B)
-    (hZD : Commute Z D) (hr : ∀ j : Fin 8, D 0 j=0)
-    (hs : ∀ j : Fin 8, (B*D) 0 j=0) : D=0 := by
-  have hprop (T : FM) (h : Commute Z T)
-      (ht : ∀ j : Fin 8, T 0 j=0) (n : Nat) (j : Fin 8) :
-      (Z^n*T) 0 j=0 := by
-    rw [(h.pow_left n).eq,Matrix.mul_apply]
+/-- Bind the polynomial reconstruction residual to the exact four
+entries used by the existing marked square-row certificate. -/
+theorem residual_row_eq (hZB : Commute Z B) :
+    rowData (B*(C-candidate)) 0 =
+      rowData (Agent76FinalClosure.defect 3) 0 := by
+  have hmul : B*(C-candidate)-(B*C-C*B)=(C-candidate)*B := by
+    rw [Matrix.mul_sub,Matrix.sub_mul,(candidate_commutes_B hZB).eq]
+    abel
+  funext j
+  let k : Fin 8 := Fin.ofNat 8 j.val
+  have hz : ((C-candidate)*B) 0 k=0 := by
+    rw [Matrix.mul_apply]
     apply Finset.sum_eq_zero
-    intro k _
-    rw [ht k,zero_mul]
-  have hk : mixedKrylov*D=0 := by
-    ext i j
-    by_cases hi : i.val<4
-    · simpa only [Matrix.mul_apply,mixedKrylov,if_pos hi,
-        Matrix.zero_apply] using hprop D hZD hr i.val j
-    · have h := hprop (B*D) (hZB.mul_right hZD) hs (i.val%4) j
-      rw [← mul_assoc] at h
-      simpa only [Matrix.mul_apply,mixedKrylov,if_neg hi,
-        Matrix.zero_apply] using h
-  obtain ⟨U,hU⟩ := mixed_unit
-  have h := congrArg (fun X : FM => (↑U⁻¹ : FM)*X) hk
-  rw [← hU,← mul_assoc,Units.inv_mul,one_mul,mul_zero] at h
-  exact h
+    intro i _
+    rw [difference_row_full i,zero_mul]
+  have h := congrFun (congrFun hmul 0) k
+  rw [hz,Matrix.sub_apply] at h
+  exact sub_eq_zero.mp h
 
-/-- Four remaining scalar entries after the second cross is known.
-Their vanishing is NOT assumed from a rational anchor. This is a
-functional-calculus certificate for the actual C, not a new final
-dimension theorem or a replacement for the physical cross proof. -/
+/-- Four original marked row entries suffice after both marked
+cross identities. No generic odd kernel, independent square premise,
+or new mixed Krylov determinant is needed. -/
 theorem odd_polynomial_of_four_entries (hZB : Commute Z B)
     (hZC : Commute Z C)
     (h : rowData (B*(C-candidate)) 0=0) : C=candidate := by
-  apply sub_eq_zero.mp
-  apply mixed_row_zero (C-candidate) hZB
-    (hZC.sub_right (candidate_commutes_Z hZB)) difference_row_full
-  exact row_zero_of_grade _ 0
-    (graded_mul B_grade (graded_sub C_grade candidate_grade)) h
+  apply (odd_polynomial_iff hZB).mp
+  apply Agent76FinalClosure.commute_of_square_graded_row B C 0
+    ActualReceiverCyclic.cyclic Agent76FinalClosure.defect3_grade
+    (square_commutes_C hZB hZC)
+  exact (residual_row_eq hZB).symm.trans h
 
 /-- In the canonical frontier's own marked field, the remaining
 odd equation is exactly equality with the independently recovered
