@@ -19,6 +19,9 @@ import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.HomogeneousGraphParity
 import Brent.Paper2.Nonlinear.ReducedEvenPencil
 import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
+import Brent.Paper2.Nonlinear.OddJetOperator
 
 -- Explicit trust receipts for the repaired foundation modules. This is not
 -- the unconditional public DPS48 release audit.
@@ -289,3 +292,25 @@ import Brent.Paper2.Nonlinear.ReceivingAnchor
 #print axioms Brent.Paper2.Nonlinear.Receiving.actual_anchor_binding
 #check @Brent.Paper2.Nonlinear.Receiving.rational_anchor_binding
 #print axioms Brent.Paper2.Nonlinear.Receiving.rational_anchor_binding
+
+-- Original eta archive, its rational anchor, and its physical numerator.
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchivePolynomialBinding.correction_matrix
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchivePolynomialBinding.correction_matrix
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.trace_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.trace_zero
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.slots_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.slots_at_anchor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.denominator_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.denominator_at_anchor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.correction_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.correction_at_anchor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.source_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.source_at_anchor
+
+-- Original modular cross roots and odd jet scalar values.
+#check @Brent.Paper2.Nonlinear.CrossRuling.root_checks
+#print axioms Brent.Paper2.Nonlinear.CrossRuling.root_checks
+#check @Brent.Paper2.Nonlinear.CrossRuling.denominator_units
+#print axioms Brent.Paper2.Nonlinear.CrossRuling.denominator_units
+#check @Brent.Paper2.Nonlinear.OddJet.scalar_values
+#print axioms Brent.Paper2.Nonlinear.OddJet.scalar_values

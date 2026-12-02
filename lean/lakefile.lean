@@ -182,3 +182,12 @@ lean_lib RulingGraphAlgebraAudit
 
 @[default_target]
 lean_lib RulingGraphDirectionAudit
+
+@[default_target]
+lean_lib GraphIntertwinerFoundationsAudit
+
+@[default_target]
+lean_lib PhysicalAnchorBindingAudit
+
+@[default_target]
+lean_lib RootFreeEvenAudit
