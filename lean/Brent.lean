@@ -25,3 +25,4 @@ import Brent.Paper2.Spectral.CoefficientDescent
 import Brent.Paper2.Spectral.Projectors
 import Brent.Paper2.Spectral.Riccati
 import Brent.Paper2.Spectral.SplitRoots
+import Brent.Paper2.Spectral.GraphOperators
