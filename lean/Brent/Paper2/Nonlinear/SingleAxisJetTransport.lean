@@ -3,8 +3,8 @@ import Brent.Paper2.Nonlinear.GraphConstantCross
 import Brent.Paper2.Nonlinear.OddInteriorGraphPolynomial
 import Brent.Paper2.Nonlinear.WeightedCyclicCompletionSingleAxis
 
-/-! development contributor: exact first-slice differentiation of the 160-column
-cross operator.  The chart indeterminates are held fixed in the
+/-! Exact differentiation of the 160-column cross operator for either
+original physical odd slice.  The chart indeterminates are held fixed in the
 polynomial jet, and the derivative of the moving cubic is retained
 until the constant quotient is proved zero. -/
 namespace Brent.Paper2.Nonlinear.Receiving.SingleAxisJet
@@ -30,34 +30,55 @@ theorem fiveDual_snd (n : CubicReduction.Coeff (DualNumber K)) (k : Fin 5) :
     (fiveDual n k).snd=jetFive n k := by
   fin_cases k <;> rfl
 
-/-- Only h=0 occurs in this physical coefficient vector. -/
-def firstPacked (b : GraphBase K) (p l m : K) (g : Fin 2) :
+/-- The moving physical coefficient vector for either original odd slice. -/
+def packedOddSlice (b : GraphBase K) (p l m : K) (h g : Fin 2) :
     Fin 160 → DualNumber K :=
-  packBoundary (fun s k e => fiveDual (movingReduced b p l m 0 s
+  packBoundary (fun s k e => fiveDual (movingReduced b p l m h s
     (Fin.ofNat 8 (4*g.val+e.val/4))
     (Fin.ofNat 8 (4*(other g).val+e.val%4))) k)
 
-theorem firstPacked_fst (b : GraphBase K) (p l m : K) (g : Fin 2)
+theorem packedOddSlice_fst (b : GraphBase K) (p l m : K) (h g : Fin 2)
     (j : Fin 160) :
-    (firstPacked b p l m g j).fst=crossConstant b p l m 0 g j := by
-  unfold firstPacked crossConstant packBoundary
+    (packedOddSlice b p l m h g j).fst=crossConstant b p l m h g j := by
+  unfold packedOddSlice crossConstant packBoundary
   rcases columnsEquiv.symm j with ⟨s,k,e⟩
   exact fiveDual_fst _ k
 
-theorem firstPacked_snd (b : GraphBase K) (p l m : K) (g : Fin 2)
+theorem packedOddSlice_snd (b : GraphBase K) (p l m : K) (h g : Fin 2)
     (j : Fin 160) :
-    (firstPacked b p l m g j).snd=actualDerivativeVector b p l m 0 g j := by
-  unfold firstPacked actualDerivativeVector packBoundary derivativeEntries
+    (packedOddSlice b p l m h g j).snd=actualDerivativeVector b p l m h g j := by
+  unfold packedOddSlice actualDerivativeVector packBoundary derivativeEntries
   rcases columnsEquiv.symm j with ⟨s,k,e⟩
   exact fiveDual_snd _ k
+
+theorem packedOddSlice_constant_zero (b : GraphBase K) (p l m : K) (h g : Fin 2)
+    (hQ : (Q b).det≠0)
+    (h0 : ActualGenericCrossRows.actualVector b (FirstJetPath.diagonalInput b)
+      l m h g=0) (j : Fin 160) :
+    (packedOddSlice b p l m h g j).fst=0 := by
+  rw [packedOddSlice_fst,crossConstant_binding b p l m h g hQ,h0]
+  rfl
+
+/-- The first-slice specialization used by the original single-axis interface. -/
+abbrev firstPacked (b : GraphBase K) (p l m : K) (g : Fin 2) :
+    Fin 160 → DualNumber K := packedOddSlice b p l m 0 g
+
+theorem firstPacked_fst (b : GraphBase K) (p l m : K) (g : Fin 2)
+    (j : Fin 160) :
+    (firstPacked b p l m g j).fst=crossConstant b p l m 0 g j :=
+  packedOddSlice_fst b p l m 0 g j
+
+theorem firstPacked_snd (b : GraphBase K) (p l m : K) (g : Fin 2)
+    (j : Fin 160) :
+    (firstPacked b p l m g j).snd=actualDerivativeVector b p l m 0 g j :=
+  packedOddSlice_snd b p l m 0 g j
 
 theorem firstPacked_constant_zero (b : GraphBase K) (p l m : K) (g : Fin 2)
     (hQ : (Q b).det≠0)
     (h0 : ActualGenericCrossRows.actualVector b (FirstJetPath.diagonalInput b)
       l m 0 g=0) (j : Fin 160) :
-    (firstPacked b p l m g j).fst=0 := by
-  rw [firstPacked_fst,crossConstant_binding b p l m 0 g hQ,h0]
-  rfl
+    (firstPacked b p l m g j).fst=0 :=
+  packedOddSlice_constant_zero b p l m 0 g hQ h0 j
 
 theorem polynomial_value_eq (a : MvPolynomial (Fin 2) (DualNumber K)) :
     (polynomialJetAt (K:=K)).value a=MvPolynomial.map jetFst a := by

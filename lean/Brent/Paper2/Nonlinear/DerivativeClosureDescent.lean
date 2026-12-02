@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.DerivativeClosureRank
 
 /-! The archive binding already supplies the scalar and matrix
-normalization required by first-slice fixed-field descent. -/
+normalization required by either odd-slice fixed-field descent. -/
 namespace Brent.Paper2.Nonlinear.Receiving.DerivativeClosure
 open PhysicalSource FirstJetPath CrossBoundary ActualCrossReduction
 open ActualDonorCancellation CubicBalance SourceAffineBinding
@@ -15,18 +15,18 @@ local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 
-theorem singleAxis_of_graph_derivative_and_archive
+theorem oddAxis_of_graph_derivative_and_archive (h : Fin 2)
     (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
       (graphRoot o) (graphOther o))
     (hO : (Om (physicalBase o).physical).det≠0)
-    (hCommonL : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g
+    (hCommonL : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) h g
       (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o))=0)
-    (hCommonM : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g
+    (hCommonM : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) h g
       (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphOther o))=0)
     (hArchive : ∀ g : Fin 2,ArchiveAxisBinding (physicalBase o)
-      (graphRoot o) (graphOther o) 0 g)
-    (hRank : ∀ g : Fin 2,GraphRankElimination.crossDerivative o 0 g=0) :
-    WeightedCyclicCompletion.SingleAxis := by
+      (graphRoot o) (graphOther o) h g)
+    (hRank : ∀ g : Fin 2,GraphRankElimination.crossDerivative o h g=0) :
+    WeightedCyclicCompletion.OddAxis h := by
   let b := physicalBase o
   let l := graphRoot o
   let m := graphOther o
@@ -56,19 +56,34 @@ theorem singleAxis_of_graph_derivative_and_archive
     change (movingDen p l m*movingShiftDet b p l m g).fst≠0
     rw [TrivSqZeroExt.fst_mul,movingDen_fst]
     exact mul_ne_zero hD hshift
-  apply singleAxis_of_first_graph_rank_and_binding o hCommonL hCommonM hRank f hf
+  apply oddAxis_of_graph_rank_and_binding o h hCommonL hCommonM hRank f hf
   intro g
-  have hea : (actualAxisData b 0 g (CrossPolynomialOperator.other g)).ea+
-      p*(actualAxisData b 0 g (CrossPolynomialOperator.other g)).ec=0 :=
+  have hea : (actualAxisData b h g (CrossPolynomialOperator.other g)).ea+
+      p*(actualAxisData b h g (CrossPolynomialOperator.other g)).ec=0 :=
     actual_boundary_ratio b op.graph op.donor op.ruling op.p0
-  change physicalCommonJet b 0 g l m=
+  change physicalCommonJet b h g l m=
     f g • (dj (block (Om b.physical) g) 0 *
-      axisJetBlock b (GraphRankJet.p o) l m 0 g *
+      axisJetBlock b (GraphRankJet.p o) l m h g *
       dj (block (fixedGauge b) (CrossPolynomialOperator.other g)) 0)
-  rw [physical_common_mobius b 0 g l m op.distinct hs hp hea]
-  change movingDen p l m • archiveJet b 0 g l m=_
+  rw [physical_common_mobius b h g l m op.distinct hs hp hea]
+  change movingDen p l m • archiveJet b h g l m=_
   rw [(hArchive g).1,smul_smul]
   rw [← graph_ratio o] <;> rfl
+
+theorem singleAxis_of_graph_derivative_and_archive
+    (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o))
+    (hO : (Om (physicalBase o).physical).det≠0)
+    (hCommonL : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g
+      (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o))=0)
+    (hCommonM : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g
+      (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphOther o))=0)
+    (hArchive : ∀ g : Fin 2,ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) 0 g)
+    (hRank : ∀ g : Fin 2,GraphRankElimination.crossDerivative o 0 g=0) :
+    WeightedCyclicCompletion.SingleAxis :=
+  oddAxis_of_graph_derivative_and_archive o 0 op hO
+    hCommonL hCommonM hArchive hRank
 
 end
 end Brent.Paper2.Nonlinear.Receiving.DerivativeClosure

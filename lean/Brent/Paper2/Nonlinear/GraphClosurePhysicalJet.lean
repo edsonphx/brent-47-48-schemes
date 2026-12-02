@@ -148,7 +148,7 @@ theorem diagonal_odd_affine_binding (b : GraphBase K) (l m : K)
 
 /-- The development contributor numerator is exactly the same diagonal evaluation,
 not a separate candidate first-order polynomial. -/
-theorem diagonal_odd_affine_agent28 (b : GraphBase K) (l m : K)
+theorem diagonal_odd_affine_from_axis_coefficients (b : GraphBase K) (l m : K)
     (hne : l≠m) (hp : l*m= -b.A) (h : Fin 2) :
     ringAffine (OddJetCoefficients.physicalOddAffine b
       (rulingRatio b) l m h)
