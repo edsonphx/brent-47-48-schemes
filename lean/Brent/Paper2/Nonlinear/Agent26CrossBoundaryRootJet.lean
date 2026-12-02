@@ -5,6 +5,7 @@ import Brent.Paper2.Nonlinear.FirstJetPath
 not the original unnormalized u. All statements are exact over K. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent26CrossBoundary
 open PhysicalSource ActualDonorCancellation FirstJetPath
+noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def rootDot (p x y : K) : K := -(1+p*x)/(x-y)
@@ -115,4 +116,5 @@ theorem clearJet_cancel (a z : DualNumber K) (ha : a.fst≠0)
     simpa [DualNumber.snd_mul,smul_eq_mul,hz,mul_comm] using h
   exact (mul_eq_zero.mp h').resolve_left ha
 
+end
 end Brent.Paper2.Nonlinear.Receiving.Agent26CrossBoundary
