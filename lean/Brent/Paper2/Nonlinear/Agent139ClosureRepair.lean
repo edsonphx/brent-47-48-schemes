@@ -121,8 +121,7 @@ theorem reducedPolynomial_eval :
     ext i j
     simp [Matrix.map_apply,ev]
   rw [reducedPolynomial,Matrix.map_mul,clearedMatrix_eval,ha,
-    Matrix.smul_mul,mul_assoc]
-  rfl
+    Matrix.smul_mul,mul_assoc] <;> rfl
 
 def ReducedCertificate : Prop :=
   ∀ i j : Fin 8, j≠0 → (i.val/4+j.val/4)%2=0 →
