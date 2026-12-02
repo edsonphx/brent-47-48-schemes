@@ -74,8 +74,14 @@ theorem ruling_column (a : Data R) (q : Bool)
     apply Fin.ext
     simp [Fin.val_ofNat,Nat.mod_eq_of_lt hg]
   rw [he]
-  cases q <;> fin_cases ch <;>
-    simp [leftSlot,rightSlot,Fin.ext_iff] <;> split_ifs <;> simp_all
+  by_cases hh' : g=h
+  · subst h
+    by_cases hj' : j=u
+    · subst u
+      cases q <;> fin_cases ch <;> simp [leftSlot,rightSlot,Fin.ext_iff]
+    · simp [hj']
+  · have hn : g.val≠h.val := fun hval => hh' (Fin.ext hval)
+    simp [hh',hn]
 
 /-- In the final operator a ruling row is precisely one entry of
 the difference of the two weighted block products. No off-block
@@ -120,8 +126,48 @@ theorem ruling_contraction (a : Data R) (q : Bool) (w : Fin 448 → R)
         exact (Equiv.sum_comp e _).symm
       simp_rw [he,ruling_column]
       rw [Finset.sum_eq_single g]
-      · cases q <;> simp [leftSlot,rightSlot,Fin.sum_univ_succ,
-          Matrix.sub_apply,Matrix.mul_apply,unpackBlock] <;> ring
+      · rw [Fin.sum_univ_two]
+        simp only [eq_self,true_and,show (0 : Fin 2)≠1 by decide,
+          show (1 : Fin 2)≠0 by decide,false_and,if_false]
+        have hL :
+            (∑ k : Fin 7,∑ t : Fin 4,∑ u : Fin 4,
+              w (column g 0 k (Fin.ofNat 16 (4*t.val+u.val)))*
+                (if j=u then
+                  if k=leftSlot q then rulingM a false q g i t else 0
+                else 0))=
+            (rulingM a false q g*unpackBlock w g 0 (leftSlot q)) i j := by
+          rw [Finset.sum_eq_single (leftSlot q)]
+          · rw [Matrix.mul_apply]
+            apply Finset.sum_congr rfl
+            intro t _
+            rw [Finset.sum_eq_single j]
+            · simp [unpackBlock,mul_comm]
+            · intro u _ hu
+              simp [Ne.symm hu]
+            · simp
+          · intro k _ hk
+            simp [hk]
+          · simp
+        have hR :
+            (∑ k : Fin 7,∑ t : Fin 4,∑ u : Fin 4,
+              w (column g 1 k (Fin.ofNat 16 (4*t.val+u.val)))*
+                (if j=u then
+                  if k=rightSlot q then -(rulingM a true q g i t) else 0
+                else 0))=
+            -(rulingM a true q g*unpackBlock w g 1 (rightSlot q)) i j := by
+          rw [Finset.sum_eq_single (rightSlot q)]
+          · rw [Matrix.mul_apply,← Finset.sum_neg_distrib]
+            apply Finset.sum_congr rfl
+            intro t _
+            rw [Finset.sum_eq_single j]
+            · simp [unpackBlock,mul_comm]
+            · intro u _ hu
+              simp [Ne.symm hu]
+            · simp
+          · intro k _ hk
+            simp [hk]
+          · simp
+        rw [hL,hR,Matrix.sub_apply,sub_eq_add_neg]
       · intro h _ hh
         simp [Ne.symm hh]
       · simp
