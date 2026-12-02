@@ -170,3 +170,93 @@ lean_lib RulingGraphAlgebraAudit
 
 @[default_target]
 lean_lib RulingGraphDirectionAudit
+
+@[default_target]
+lean_lib AdjugateCoefficientTraceAudit
+
+@[default_target]
+lean_lib AdjugateCubicPolarizationAudit
+
+@[default_target]
+lean_lib AdjugatePencilTranslationAudit
+
+@[default_target]
+lean_lib EvenPencilFrameAudit
+
+@[default_target]
+lean_lib MatrixAdjugateCoefficientTransferAudit
+
+@[default_target]
+lean_lib PairedPencilAlternatingTransferAudit
+
+@[default_target]
+lean_lib PairedPencilFactorizationAudit
+
+@[default_target]
+lean_lib PfaffianAdjugateIdentityAudit
+
+@[default_target]
+lean_lib PhysicalPencilAlternatingTransferAudit
+
+@[default_target]
+lean_lib ReceivingAdjugateFrameAudit
+
+@[default_target]
+lean_lib ReceivingCofactorFrameAudit
+
+@[default_target]
+lean_lib ReceivingCofactorGraphDataAudit
+
+@[default_target]
+lean_lib ReceivingCofactorLeadingSamplesAudit
+
+@[default_target]
+lean_lib ReceivingCofactorMixedLinearSamplesAudit
+
+@[default_target]
+lean_lib ReceivingCofactorMixedQuadraticSamplesAudit
+
+@[default_target]
+lean_lib ReceivingCofactorProportionalityAudit
+
+@[default_target]
+lean_lib ReceivingCofactorSourceExpansionAudit
+
+@[default_target]
+lean_lib ReceivingCofactorSourcePatternAudit
+
+@[default_target]
+lean_lib ReceivingCofactorSourcePolynomialAudit
+
+@[default_target]
+lean_lib ReducedEvenPencilFactorizationAudit
+
+@[default_target]
+lean_lib RulingSourceSquareDataAudit
+
+@[default_target]
+lean_lib SourceAdjugateFrameAudit
+
+@[default_target]
+lean_lib SourceCofactorPatternAudit
+
+@[default_target]
+lean_lib SourceCofactorPolarizationAudit
+
+@[default_target]
+lean_lib SourceParityInterpolationAudit
+
+@[default_target]
+lean_lib SparseExpressionAudit
+
+@[default_target]
+lean_lib SpectralCofactorDataAudit
+
+@[default_target]
+lean_lib SpectralCofactorFrameBindingAudit
+
+@[default_target]
+lean_lib SpectralCofactorUnitRelationsAudit
+
+@[default_target]
+lean_lib StructuralMergeSortAudit
