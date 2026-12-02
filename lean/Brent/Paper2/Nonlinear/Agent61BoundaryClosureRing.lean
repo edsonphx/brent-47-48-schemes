@@ -167,7 +167,29 @@ theorem proportional_of_boundary_ratio
 theorem odd_of_proportional (N0 N1 J : Mat R 8) (a : R)
     (h : N0=a • N1) : CommutatorIdentities.odd N0 N1 J=0 := by
   unfold CommutatorIdentities.odd
-  rw [h,Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_smul,sub_self]
+  simp only [h,Matrix.smul_mul,Matrix.mul_smul,sub_self]
+
+/-- The odd commutator of two mixtures of the same two matrices
+is their scalar coefficient determinant times the base commutator.
+This holds over the entire coefficient ring, including nonreduced
+quadratic algebras and singular middle matrices. -/
+theorem odd_linear_wedge (U V J : Mat R 8) (a b c d : R) :
+    CommutatorIdentities.odd (a • U+b • V) (c • U+d • V) J =
+      (a*d-b*c) • CommutatorIdentities.odd U V J := by
+  unfold CommutatorIdentities.odd
+  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
+    smul_add,smul_sub,smul_smul,sub_smul]
+  module
+
+/-- Both physical donor factors can be retained, with no unit or
+centralizer assumption. Only the scalar wedge of the weights
+can obstruct vanishing of the resulting odd commutator. -/
+theorem odd_donor_wedge (P Q U V J : Mat R 8) (a b c d : R) :
+    CommutatorIdentities.odd (P*(a • U+b • V)*Q)
+      (P*(c • U+d • V)*Q) J =
+      (a*d-b*c) • CommutatorIdentities.odd (P*U*Q) (P*V*Q) J := by
+  simp only [Matrix.mul_add,Matrix.add_mul,Matrix.mul_smul,Matrix.smul_mul]
+  exact odd_linear_wedge (P*U*Q) (P*V*Q) J a b c d
 
 end
 end Brent.Paper2.Nonlinear.Agent61BoundaryClosure
