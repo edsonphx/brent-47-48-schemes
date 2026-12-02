@@ -15,38 +15,37 @@ noncomputable section
 section Ring
 variable {T U : Type*} [CommRing T] [CommRing U]
 
-theorem gap_map_ring (f : T →+* U) (A : M T) :
+theorem gap_map_ring (f : T →+* U) (A : Agent59JetSpectral.M T) :
     traceGap (A.map f)=f (traceGap A) := by
   unfold traceGap
-  rw [map_sub,map_block,map_block]
-  simp [Matrix.trace,Matrix.diag,Matrix.map_apply,map_sum]
+  simp [Matrix.trace,Matrix.diag,Matrix.map_apply,map_sum,map_sub,CrossPolynomialOperator.block]
 
-def hnum (R L Z : M T) (d : T) : M T :=
+def hnum (R L Z : Agent59JetSpectral.M T) (d : T) : Agent59JetSpectral.M T :=
   L.det • R+d • (L.adjugate*Z)
 
-def jnum (R L Z : M T) (half c : T) : M T :=
+def jnum (R L Z : Agent59JetSpectral.M T) (half c : T) : Agent59JetSpectral.M T :=
   (L.det*R.det) • R.adjugate+
-    c • (R.adjugate*(halfTrace half (clearedA L Z R) • (1 : M T)-clearedA L Z R))
+    c • (R.adjugate*(halfTrace half (clearedA L Z R) • (1 : Agent59JetSpectral.M T)-clearedA L Z R))
 
-theorem hnum_map (f : T →+* U) (R L Z : M T) (d : T) :
+theorem hnum_map (f : T →+* U) (R L Z : Agent59JetSpectral.M T) (d : T) :
     (hnum R L Z d).map f=hnum (R.map f) (L.map f) (Z.map f) (f d) := by
   simp [hnum,Matrix.map_add,Matrix.map_smul,Matrix.map_mul,RingHom.map_det,
     f.map_adjugate]
 
-theorem jnum_map (f : T →+* U) (R L Z : M T) (half c : T) :
+theorem jnum_map (f : T →+* U) (R L Z : Agent59JetSpectral.M T) (half c : T) :
     (jnum R L Z half c).map f=jnum (R.map f) (L.map f) (Z.map f) (f half) (f c) := by
   simp [jnum,Matrix.map_add,Matrix.map_sub,Matrix.map_smul,Matrix.map_mul,
     Matrix.map_one,RingHom.map_det,f.map_adjugate,halfTrace_map,clearedA_map]
 
-theorem hnum_binding (R L Z Li : M T) (d : T) (h : L*Li=1) :
+theorem hnum_binding (R L Z Li : Agent59JetSpectral.M T) (d : T) (h : L*Li=1) :
     hnum R L Z d=L.det • (R+d • (Li*Z)) := by
   rw [hnum,adj_of_right_inverse L Li h,Matrix.smul_mul,smul_add,smul_smul,
     smul_smul,mul_comm d L.det]
 
-theorem jnum_binding (R L Z Li Ri : M T) (half c : T)
+theorem jnum_binding (R L Z Li Ri : Agent59JetSpectral.M T) (half c : T)
     (hl : L*Li=1) (hr : R*Ri=1) :
     jnum R L Z half c=(L.det*R.det^2) •
-      (Ri+c • (Ri*(halfTrace half (Li*Z*Ri) • (1 : M T)-Li*Z*Ri))) := by
+      (Ri+c • (Ri*(halfTrace half (Li*Z*Ri) • (1 : Agent59JetSpectral.M T)-Li*Z*Ri))) := by
   rw [jnum,adj_of_right_inverse R Ri hr,clearedA_binding L Z R Li Ri hl hr,
     halfTrace_scale]
   simp only [Matrix.smul_mul,Matrix.mul_smul,smul_sub,Matrix.mul_sub,
@@ -61,13 +60,13 @@ theorem cofactorEval_map (f : T →+* U) (B : Matrix (Fin 4) (Fin 4) T) (x y : T
     f (cofactorEval B x y)=cofactorEval (B.map f) (f x) (f y) := by
   simp [cofactorEval,map_sum,map_mul,map_pow,Matrix.map_apply]
 
-def traceCertificate (Rx Ry Lx Ly Z : M T) (half c d pf C : T) : T :=
+def traceCertificate (Rx Ry Lx Ly Z : Agent59JetSpectral.M T) (half c d pf C : T) : T :=
   (Rx.det*Ry.det*Lx.det*Ly.det)*
     (((block Rx 0).det*(block Ry 0).det*pf)*
       traceGap (hnum Ry Ly Z d*jnum Rx Lx Z half c)-
       (Ly.det*(Lx.det*Rx.det^2))*d*C)
 
-theorem traceCertificate_map (f : T →+* U) (Rx Ry Lx Ly Z : M T)
+theorem traceCertificate_map (f : T →+* U) (Rx Ry Lx Ly Z : Agent59JetSpectral.M T)
     (half c d pf C : T) :
     f (traceCertificate Rx Ry Lx Ly Z half c d pf C)=
       traceCertificate (Rx.map f) (Ry.map f) (Lx.map f) (Ly.map f) (Z.map f)
@@ -78,11 +77,11 @@ theorem traceCertificate_map (f : T →+* U) (Rx Ry Lx Ly Z : M T)
 end Ring
 
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-open CubicBalance (traceDiff)
+open ActualMixedCubic (traceDiff)
 open SpectralCofactorSource (physicalCoeff)
 open SpectralCofactorTraceBinding (trace_binding omega_pf_unit)
 
-theorem gap_field (A : M K) : traceGap A=traceDiff A := rfl
+theorem gap_field (A : Agent59JetSpectral.M K) : traceGap A=traceDiff A := rfl
 
 theorem field_certificate (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det≠0) (hc : SourceAlternating.cgDen b.physical≠0)
@@ -90,7 +89,7 @@ theorem field_certificate (b : GraphBase K) (u : UnitOpen b.physical)
     traceCertificate (refR b x) (refR b y)
       (ActualAffineInverse.Lfull b x) (ActualAffineInverse.Lfull b y)
       (weightedZ b) (1/2) c d
-      (ActualPureCubic.pf (CubicBalance.block (Om b.physical) 0))
+      (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))
       (cofactorEval (physicalCoeff b) x y)=0 := by
   let Rx := refR b x
   let Ry := refR b y
@@ -117,7 +116,10 @@ theorem field_certificate (b : GraphBase K) (u : UnitOpen b.physical)
   have hS : halfTrace (1/2 : K) (PhysicalReference.refA b x)=PhysicalReference.refS b x := by
     unfold halfTrace PhysicalReference.refS
     ring
-  rw [show Ly=ActualAffineInverse.Lfull b y from rfl,hU,hA,hS]
+  rw [show inv Ly*weightedZ b=refU b y from hU y,hA,hS]
+  have hJ : inv Rx*(PhysicalReference.refS b x • (1 : M8 (K:=K))-PhysicalReference.refA b x)=refJ1 b x := by
+    simp [Rx,refJ1,refJ0,cache_eq]
+  rw [hJ]
   change _ * (_ * traceGap
       ((Ly.det • (Ry+d • refU b y))*
         ((Lx.det*Rx.det^2) • (refJ0 b x+c • refJ1 b x)))-_)=0
@@ -127,16 +129,16 @@ theorem field_certificate (b : GraphBase K) (u : UnitOpen b.physical)
   have hB := trace_binding b u x y hx hy hO hd hm
   change cofactorEval (physicalCoeff b) x y=
       ((block Rx 0).det*(block Ry 0).det*
-        ActualPureCubic.pf (CubicBalance.block (Om b.physical) 0))*
+        SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))*
       traceDiff (refU b y*refJ0 b x) at hB
   rw [hB]
   ring
 
 abbrev P4 (K : Type*) := MvPolynomial (Fin 4) K
-def pencil (b : GraphBase K) (x : P4 K) : M (P4 K) :=
+def pencil (b : GraphBase K) (x : P4 K) : Agent59JetSpectral.M (P4 K) :=
   (R b.physical 0).map MvPolynomial.C+x • (R b.physical 1).map MvPolynomial.C
 
-def gram (b : GraphBase K) (x : P4 K) : M (P4 K) :=
+def gram (b : GraphBase K) (x : P4 K) : Agent59JetSpectral.M (P4 K) :=
   (pencil b x).transpose*(Om b.physical).map MvPolynomial.C
 
 theorem pencil_eval (b : GraphBase K) (a : Fin 4 → K) (i : Fin 4) :
@@ -162,7 +164,7 @@ theorem polynomial_certificate (b : GraphBase K) (u : UnitOpen b.physical)
       (gram b (MvPolynomial.X 0)) (gram b (MvPolynomial.X 1))
       ((weightedZ b).map MvPolynomial.C) (MvPolynomial.C (1/2 : K))
       (MvPolynomial.X 2) (MvPolynomial.X 3)
-      (MvPolynomial.C (ActualPureCubic.pf (CubicBalance.block (Om b.physical) 0)))
+      (MvPolynomial.C (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0)))
       (cofactorEval ((physicalCoeff b).map MvPolynomial.C)
         (MvPolynomial.X 0) (MvPolynomial.X 1))=0 := by
   apply MvPolynomial.funext
