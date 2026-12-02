@@ -48,6 +48,53 @@ theorem reference_rows (B Ref : (Matrix I I R)ˣ) (w : I → Rˣ)
         Matrix.diagonal (fun i => (w i : R))*C := by noncomm_ring
     _ = _ := by simp
 
+/-- Normalizing a factorized slice divides each diagonal coefficient
+by its original reference weight. The second factor is recovered
+from the reference identity itself. -/
+theorem normalized_slice (B Ref : (Matrix I I R)ˣ) (w : I → Rˣ)
+    (C : Matrix I I R)
+    (h : (Ref : Matrix I I R) =
+      (B : Matrix I I R)*Matrix.diagonal (fun i => (w i : R))*C)
+    (a : I → R) :
+    (↑B⁻¹ : Matrix I I R)*
+      ((B : Matrix I I R)*Matrix.diagonal a*C)*
+      (↑Ref⁻¹ : Matrix I I R)*(B : Matrix I I R) =
+        Matrix.diagonal (fun i => a i*(↑(w i)⁻¹ : R)) := by
+  have hC : C = (↑(diagonalUnit w)⁻¹ : Matrix I I R)*
+      ((↑B⁻¹ : Matrix I I R)*(Ref : Matrix I I R)) := by
+    rw [reference_rows B Ref w C h]
+    change C = (↑(diagonalUnit w)⁻¹ : Matrix I I R)*
+      ((diagonalUnit w : Matrix I I R)*C)
+    rw [Units.inv_mul_cancel_left]
+  calc
+    _ = Matrix.diagonal a*(↑(diagonalUnit w)⁻¹ : Matrix I I R) := by
+      rw [hC]
+      simp only [mul_assoc,Units.inv_mul_cancel_left,Units.mul_inv_cancel_left,
+        Units.inv_mul,mul_one]
+    _ = _ := by
+      change Matrix.diagonal a*Matrix.diagonal (fun i => (↑(w i)⁻¹ : R)) = _
+      exact Matrix.diagonal_mul_diagonal _ _
+
+/-- Multiplying the normalized diagonal by its original weight, and
+dividing the corresponding reference row by that same weight,
+recovers both factors exactly. -/
+theorem weighted_entries (B Ref : (Matrix I I R)ˣ) (w : I → Rˣ)
+    (C : Matrix I I R)
+    (h : (Ref : Matrix I I R) =
+      (B : Matrix I I R)*Matrix.diagonal (fun i => (w i : R))*C)
+    (a : I → R) (s k : I) :
+    (((↑B⁻¹ : Matrix I I R)*
+      ((B : Matrix I I R)*Matrix.diagonal a*C)*
+      (↑Ref⁻¹ : Matrix I I R)*(B : Matrix I I R)) s s *
+      (w s : R) = a s) ∧
+    ((↑B⁻¹ : Matrix I I R)*(Ref : Matrix I I R)) s k *
+      (↑(w s)⁻¹ : R) = C s k := by
+  constructor
+  · rw [normalized_slice B Ref w C h a,Matrix.diagonal_apply_eq]
+    simp only [mul_assoc,Units.inv_mul,mul_one]
+  · rw [reference_rows B Ref w C h,Matrix.diagonal_mul]
+    rw [mul_right_comm,Units.mul_inv,one_mul]
+
 theorem projector_reference_factor (B Ref : (Matrix I I R)ˣ)
     (w : I → Rˣ) (C : Matrix I I R)
     (h : (Ref : Matrix I I R) =
