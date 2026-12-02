@@ -677,3 +677,11 @@ import Brent.Paper2.Nonlinear.SourceTangentBracketContraction
 import Brent.Paper2.Nonlinear.SourceTangentDonorResolvent
 import Brent.Paper2.Nonlinear.SourceTangentPencilProducts
 import Brent.Paper2.Nonlinear.SourceTangentWeightedBinding
+import Brent.Paper2.Nonlinear.DonorDivisionWordData
+import Brent.Paper2.Nonlinear.DonorResolventSourceDegree
+import Brent.Paper2.Nonlinear.DonorResolventSourcePolynomial
+import Brent.Paper2.Nonlinear.DonorResolventWordData
+import Brent.Paper2.Nonlinear.FirstJetCrossPolynomial
+import Brent.Paper2.Nonlinear.FirstJetCrossQuotient
+import Brent.Paper2.Nonlinear.FirstJetCrossTrace
+import Brent.Paper2.Nonlinear.PhysicalTangentSandwich

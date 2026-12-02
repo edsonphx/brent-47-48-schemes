@@ -203,3 +203,15 @@ name = "ActualAnchorNaturalWitnessBorderCastAudit"
 
 [[lean_lib]]
 name = "ActualAnchorNaturalWitnessSchurAudit"
+
+[[lean_lib]]
+name = "DonorResolventSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorResolventSourcePolynomialAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossQuotientAudit"
+
+[[lean_lib]]
+name = "PhysicalTangentSandwichAudit"

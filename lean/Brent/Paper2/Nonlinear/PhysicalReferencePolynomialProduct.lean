@@ -32,8 +32,7 @@ theorem reference_product (b : GraphBase K) (u : UnitOpen b.physical) (x : K) :
       (even_mul (even_transpose (reference_even b x)) (omega_even _)),
       block_mul _ _ (even_transpose (reference_even b x)),block_transpose]
   have hO : (block (Om b.physical) g).transpose= -block (Om b.physical) g := by
-    rw [← block_transpose,PhysicalReference.omega_skew]
-    rfl
+    rw [← block_transpose,PhysicalReference.omega_skew] <;> rfl
   have h := PfaffianCofactorSandwich.reference_right_product
     (block (refR b x) g) (entries (block (Om b.physical) g))
   rw [← skew_of_transpose _ hO] at h

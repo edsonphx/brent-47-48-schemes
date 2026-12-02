@@ -1029,7 +1029,8 @@
       "Brent.Paper2.Nonlinear.SourceTangentBracketContraction",
       "Brent.Paper2.Nonlinear.SourceTangentDonorResolvent",
       "Brent.Paper2.Nonlinear.SourceTangentPencilProducts",
-      "Brent.Paper2.Nonlinear.SourceTangentWeightedBinding"
+      "Brent.Paper2.Nonlinear.SourceTangentWeightedBinding",
+      "Brent.Paper2.Nonlinear.PhysicalTangentSandwich"
     ],
     "audits": [
       "MatrixEntryWedgeContractionAudit",
@@ -1039,7 +1040,21 @@
       "SourceTangentBracketContractionAudit",
       "SourceTangentDonorResolventAudit",
       "SourceTangentPencilProductsAudit",
-      "SourceTangentWeightedBindingAudit"
+      "SourceTangentWeightedBindingAudit",
+      "PhysicalTangentSandwichAudit"
+    ]
+  },
+  {
+    "name": "donor-resolvent-source-polynomials",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorResolventSourcePolynomial",
+      "Brent.Paper2.Nonlinear.DonorResolventSourceDegree",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotient"
+    ],
+    "audits": [
+      "DonorResolventSourcePolynomialAudit",
+      "DonorResolventSourceDegreeAudit",
+      "FirstJetCrossQuotientAudit"
     ]
   }
 ]
