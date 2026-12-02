@@ -76,6 +76,21 @@ or the final DPS48 dimension theorem have been discharged. -/
 #print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_tangent_equal
 #check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_determinant_equal
 #print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_determinant_equal
+
+-- Determinant identities over a commutative ring for the graph pencil.
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.det4_fst
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.det4_fst
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.det4_snd
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.det4_snd
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.det4_eq_of_trace_difference
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.det4_eq_of_trace_difference
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_det4_eq
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_det4_eq
+
+-- Entrywise identity of the canonical matrix jet.
+example {R I J : Type*} [CommRing R] (A B : Matrix I J R) :
+    Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet A B =
+      (fun i j => (⟨A i j, B i j⟩ : DualNumber R)) := rfl
 #check @Brent.Paper2.Nonlinear.LocalizedPolynomialTransport.eval₂_of_generic_eq
 #print axioms Brent.Paper2.Nonlinear.LocalizedPolynomialTransport.eval₂_of_generic_eq
 #check @Brent.Paper2.Nonlinear.RankSpecialization.kernel_of_specialized_minor
