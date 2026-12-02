@@ -193,7 +193,13 @@ theorem ruling_point_eq (s : OddJetCoefficient.Sample A) (i : Fin 104) (j : Fin 
   have hpow : Fin.ofNat 4 ((i.val-96)%4)=Fin.ofNat 4 (i.val-96) := by
     apply Fin.ext
     simp [Fin.val_ofNat,Nat.mod_mod]
-  simp only [OddRulingCoefficient.pointRow,OddJetCoefficient.pointRow,asRulingSample,hpow]
-  rfl
+  have hg : (Fin.ofNat 2 (j.val/224) : Fin 2).val=j.val/224 := by
+    have hj := j.isLt
+    simp [Fin.val_ofNat,Nat.mod_eq_of_lt (show j.val/224<2 by omega)]
+  have he (e : Fin 16) : Fin.ofNat 8 (4*(Fin.ofNat 2 (j.val/224)).val+e.val/4)=
+      Fin.ofNat 8 (4*(j.val/224)+e.val/4) := by rw [hg]
+  have he' (e : Fin 16) : Fin.ofNat 8 (4*(Fin.ofNat 2 (j.val/224)).val+e.val%4)=
+      Fin.ofNat 8 (4*(j.val/224)+e.val%4) := by rw [hg]
+  simp only [OddRulingCoefficient.pointRow,OddJetCoefficient.pointRow,asRulingSample,hpow,hg]
 
 end Brent.Paper2.Nonlinear.Receiving.Agent32OddInterior
