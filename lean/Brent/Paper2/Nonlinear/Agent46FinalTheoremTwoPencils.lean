@@ -6,7 +6,7 @@ the direct marked-dimension dependency. The two weighted odd equations
 are used at distinct roots; no invertibility of the odd slices is needed. -/
 namespace Brent.Paper2.Nonlinear.Agent46FinalTheorem
 open Agent33MarkedDescentRoots Agent33MarkedDescentField
-open Agent33MarkedDescentPencils Agent33MarkedDescentChart
+open Agent33MarkedDescentNaturality Agent33MarkedDescentPencils Agent33MarkedDescentChart
 open Agent33MarkedDescentFinal
 open Residual Receiving PhysicalReference
 open Receiving.ActualCrossQuotient
