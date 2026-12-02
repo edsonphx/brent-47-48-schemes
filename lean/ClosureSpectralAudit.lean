@@ -2,9 +2,9 @@ import Brent.Paper2.Closure
 import Brent.Paper2.PackedField
 import Brent.Paper2.Spectral.Recovery
 import Brent.Paper2.Spectral.RootPolynomial
-import Brent.Paper2.Nonlinear.Agent1InverseFactor
+import Brent.Paper2.Nonlinear.InverseFactorCancellation
 
-/-! Focused transitive trust audit for the coordinator's compiler repairs
+/-! Focused transitive trust audit for the foundational algebra
 and the inverse-factor algebra used by the direct first-cross route.
 
 This audit does not assert actual receiving compatibility or the DPS48
@@ -12,10 +12,10 @@ dimension theorem.  The separate unconditional release audit remains the
 acceptance gate for those public statements.
 -/
 
-#check @Brent.Paper2.Nonlinear.Agent1InverseFactor.inverse_factor_left
-#check @Brent.Paper2.Nonlinear.Agent1InverseFactor.source_factor
-#check @Brent.Paper2.Nonlinear.Agent1InverseFactor.inverse_factor_right
-#check @Brent.Paper2.Nonlinear.Agent1InverseFactor.inverse_factor_eq
+#check @Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_left
+#check @Brent.Paper2.Nonlinear.InverseFactorCancellation.source_factor
+#check @Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_right
+#check @Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_eq
 
 #print axioms Brent.Paper2.Closure.mulVec_zero_of_unit_det
 #print axioms Brent.Paper2.Closure.normal_mem_of_projected_residual
@@ -28,7 +28,7 @@ acceptance gate for those public statements.
 #print axioms Brent.Paper2.Spectral.recover_slice
 #print axioms Brent.Paper2.Spectral.RootPolynomial.omitted_eval_isUnit
 #print axioms Brent.Paper2.Spectral.RootPolynomial.operator_eigen
-#print axioms Brent.Paper2.Nonlinear.Agent1InverseFactor.inverse_factor_left
-#print axioms Brent.Paper2.Nonlinear.Agent1InverseFactor.source_factor
-#print axioms Brent.Paper2.Nonlinear.Agent1InverseFactor.inverse_factor_right
-#print axioms Brent.Paper2.Nonlinear.Agent1InverseFactor.inverse_factor_eq
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_left
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.source_factor
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_right
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_eq

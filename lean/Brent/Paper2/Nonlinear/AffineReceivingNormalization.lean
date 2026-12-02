@@ -1,15 +1,15 @@
-import Brent.Paper2.Nonlinear.Agent1InverseFactor
+import Brent.Paper2.Nonlinear.InverseFactorCancellation
 import Mathlib.Tactic
 
 /-! Sparse exact normalization of the actual affine receiving numerators.
 
 These identities are valid for arbitrary square matrices with the stated
 left inverse. They isolate appearances of the donor inverse into
-`K = Q⁻¹` and `J = K * X`. `Agent1InverseFactor` expresses these using
+`K = Q⁻¹` and `J = K * X`. `InverseFactorCancellation` expresses these using
 the sparse alternating weighted source. No commutator vanishing is assumed.
 The odd identity retains the moving multiplier and its full correction.
 -/
-namespace Brent.Paper2.Nonlinear.Agent1AffineNormalization
+namespace Brent.Paper2.Nonlinear.AffineReceivingNormalization
 
 variable {F ι : Type*} [Field F] [Fintype ι] [DecidableEq ι]
 local notation "M" => Matrix ι ι F
@@ -59,4 +59,4 @@ theorem odd (K Q X J R Bₐ Bᵦ : M) (u p₀ p₁ a b q : F)
     smul_add, smul_sub, smul_smul, ← mul_assoc, hQ, hX, one_mul]
   module
 
-end Brent.Paper2.Nonlinear.Agent1AffineNormalization
+end Brent.Paper2.Nonlinear.AffineReceivingNormalization

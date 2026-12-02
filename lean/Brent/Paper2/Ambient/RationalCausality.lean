@@ -36,7 +36,7 @@ theorem inv_close {n : Nat} {x y : PowerSeries K}
   by_cases hn : n=0
   · intro m hm; omega
   have hc : constantCoeff x=constantCoeff y := by
-    simpa [← PowerSeries.coeff_zero_eq_constantCoeff_apply] using h 0 (by omega)
+    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using h 0 (by omega)
   by_cases hx : constantCoeff x=0
   · rw [PowerSeries.inv_eq_zero.mpr hx,PowerSeries.inv_eq_zero.mpr (hc.symm.trans hx)]
     intro m hm; rfl

@@ -24,7 +24,8 @@ theorem reverse_linear (k : Aˣ) (T W Um Up b : A)
           _ = _ := by noncomm_ring
       _ = 0 := by rw [hL,sub_self,mul_zero,zero_mul]
   have hh := congrArg (fun z : A => (↑k⁻¹ : A)*z) h
-  rw [← mul_assoc,Units.inv_mul,mul_one,mul_zero] at hh
+  dsimp only at hh
+  rw [← mul_assoc,Units.inv_mul,one_mul,mul_zero] at hh
   exact sub_eq_zero.mp hh
 
 theorem both_riccati_products (k : Aˣ) (chi t b T W Um Up : A)
@@ -60,6 +61,7 @@ theorem transfer_from_two_values (a b c X Z : A)
   change 0= -F*b at hzero
   change 0= -F*(b+1) at hone
   have h : F= -F*b-(-F*(b+1)) := by noncomm_ring
+  change F = 0
   rw [h,← hzero,← hone,sub_self]
 
 /-- A purely algebraic replacement for the infinity argument in
@@ -89,9 +91,7 @@ theorem graph_spectral (k eps two : Aˣ) (chi d alpha a b c X Z T W Um Up : A)
     rw [← hX,← mul_assoc,Units.inv_mul,one_mul]
   have hZc : Z=(↑eps⁻¹ : A)*(↑two⁻¹ : A)*(T-W)-d := by
     rw [← hZ]
-    calc
-      _ = (↑eps⁻¹ : A)*((↑two⁻¹ : A)*(two : A))*((eps : A)*(Z+d))-d := by noncomm_ring
-      _ = Z := by rw [Units.inv_mul,one_mul,← mul_assoc,Units.inv_mul,one_mul]; abel
+    simp only [mul_assoc,Units.inv_mul_cancel_left,add_sub_cancel_right]
   have invCentral (u : Aˣ) (hu : ∀ x : A, Commute (u : A) x) (x : A) :
       Commute (↑u⁻¹ : A) x := by
     show (↑u⁻¹ : A)*x=x*(↑u⁻¹ : A)
@@ -111,6 +111,7 @@ theorem graph_spectral (k eps two : Aˣ) (chi d alpha a b c X Z T W Um Up : A)
       rw [mul_sub,mul_add,← mul_assoc,hZ,hX,htwo]
       noncomm_ring
     have hh' := congrArg (fun x : A => (↑two⁻¹ : A)*x) hh
+    dsimp only at hh'
     rw [← mul_assoc,Units.inv_mul,one_mul,mul_zero] at hh'
     exact sub_eq_zero.mp hh'
   have hW : W=X-(eps : A)*(Z+d) := by
@@ -154,6 +155,7 @@ theorem graph_spectral (k eps two : Aˣ) (chi d alpha a b c X Z T W Um Up : A)
         _ = _ := by rw [htwo]
     rw [hp,hn,sub_self] at hdiff
     have hz := congrArg (fun x : A => (↑eps⁻¹ : A)*(↑two⁻¹ : A)*x) hdiff
+    dsimp only at hz
     have hcancel : (↑eps⁻¹ : A)*(↑two⁻¹ : A)*((two : A)*E*bracket P Q)=bracket P Q := by
       dsimp [E]
       simp [mul_assoc]

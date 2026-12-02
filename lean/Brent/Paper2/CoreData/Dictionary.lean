@@ -12,6 +12,9 @@ The dictionary is data, not a certificate of the off-shell embedding. -/
 namespace Brent.Paper2.ActualCore
 open MvPolynomial
 
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1600000
+
 abbrev P := MvPolynomial (Fin 5) Rat
 
 noncomputable def poly : Fin 59 → P :=

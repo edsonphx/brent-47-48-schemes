@@ -39,6 +39,7 @@ def certified (A : M (K:=K) (n:=n)) : M (K:=K) (n:=n) :=
 theorem certified_left (A : M (K:=K) (n:=n)) (h : A.det ≠ 0) :
     certified A * A = 1 := by
   unfold certified
+  dsimp only
   split
   · exact Matrix.ext (by assumption)
   · exact adjInverse_left A h
@@ -63,5 +64,17 @@ theorem certified_of_left (A B : M (K:=K) (n:=n)) (h : B*A=1) :
 theorem certified_of_right (A B : M (K:=K) (n:=n)) (h : A*B=1) :
     certified A = B :=
   certified_of_left A B (Matrix.mul_eq_one_comm.mp h)
+
+/-- The checked inverse commutes with scalar extension.  The target
+algorithm may choose a different fast path; uniqueness of a left inverse
+identifies its result with the image of the source inverse. -/
+theorem map_certified {L : Type*} [Field L] [DecidableEq L]
+    (f : K →+* L) (A : M (K:=K) (n:=n)) (h : A.det ≠ 0) :
+    (certified A).map f = certified (A.map f) := by
+  apply Eq.symm
+  apply certified_of_left
+  have hi := congrArg (fun B : M (K:=K) (n:=n) => B.map f)
+    (certified_left A h)
+  simpa only [Matrix.map_mul, Matrix.map_one f (map_zero f) (map_one f)] using hi
 
 end Brent.Paper2.Residual.InverseReplay

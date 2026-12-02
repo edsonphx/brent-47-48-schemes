@@ -107,7 +107,13 @@ theorem rank_of_sparse_trace {r n : Nat} {K : Type*} [Field K]
     intro x
     funext e
     rw [jacobianColumn_cast, SparseRow.decode, sparseJacobianColumn_correct]
-  simp_rw [hs]
+  have hfun : (fun x : Variable Vertex (Fin r) =>
+      fun e : EquationIndex Vertex => (p.map (Int.castRingHom K)).jacobianColumn
+        x e.1 e.2.1 e.2.2) =
+      fun x => SparseRow.decode (K := K)
+        (fun e : EquationIndex Vertex => (equationNumber e).val)
+        (sparseJacobianColumn p x) := funext hs
+  rw [hfun]
   convert h using 3
   ext f
   constructor

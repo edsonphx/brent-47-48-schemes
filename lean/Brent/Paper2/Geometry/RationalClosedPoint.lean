@@ -143,7 +143,8 @@ theorem local_eq_global (ρ : A →ₐ[k] k) :
     exact Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hzy,hzx⟩
       (Algebra.IsIntegral.isIntegral z)
   have hP : ringKrullDim P = n := by
-    simp [P,MvPolynomial.ringKrullDim_of_isNoetherianRing]
+    simp [P,MvPolynomial.ringKrullDim_of_isNoetherianRing,
+      ringKrullDim_eq_zero_of_field]
   rw [hP] at hupper
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height (RingHom.ker ρ.toRingHom)
     (Localization.AtPrime (RingHom.ker ρ.toRingHom))]

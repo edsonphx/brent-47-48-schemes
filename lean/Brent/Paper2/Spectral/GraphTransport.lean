@@ -70,8 +70,7 @@ theorem transform_invariant (S P : (B (A:=A))) (t d : A) (u : Aˣ)
   rw [← mul_assoc,frame_col S T,col_diag] at h
   have h₀ := congrArg (fun M : (B (A:=A)) => M 0 0) h
   have h₁ := congrArg (fun M : (B (A:=A)) => M 1 0) h
-  simp only [diag,block_mul,mul_zero,zero_mul,add_zero,zero_add,block,
-    Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const] at h₀ h₁
+  simp [diag,block,Matrix.mul_apply,Fin.sum_univ_two] at h₀ h₁
   change bottom S T=T*top S T
   have hh : (bottom S T)*(u : A)=(T*top S T)*(u : A) := by
     rw [mul_assoc,h₀,← mul_assoc]
@@ -103,6 +102,7 @@ theorem inverse_chart_recover (P Q : (B (A:=A))) (t : A) (u : Aˣ)
     (hu : top P t=(u : A)) (hQP : Q*P=1) :
     transform Q (transform P t u) u⁻¹=t := by
   obtain ⟨_,hb⟩ := inverse_chart P Q t u hu hQP
-  simp [transform,hb,mul_assoc]
+  change bottom Q (transform P t u) * (↑((u⁻¹)⁻¹) : A) = t
+  rw [inv_inv,hb,mul_assoc,Units.inv_mul,mul_one]
 
 end Brent.Paper2.Spectral.GraphTransport

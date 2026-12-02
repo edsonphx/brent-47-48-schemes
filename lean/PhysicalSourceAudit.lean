@@ -7,7 +7,7 @@ import Brent.Paper2.Residual.InverseReplay
 import Brent.Paper2.Spectral.BlockDilation
 
 -- Explicit trust receipts for the repaired foundation modules. This is not
--- the public DPS48 release audit; Agent6ReleaseAudit checks that final API.
+-- the public DPS48 release audit; the final API requires a separate release audit.
 #print axioms Brent.Paper2.ActualGraph.odd_scalar_coeffs
 #print axioms Brent.Paper2.ActualGraph.odd_reflection
 #print axioms Brent.Paper2.variable_count_47

@@ -4,8 +4,11 @@ import Mathlib.LinearAlgebra.Matrix.Notation
 /-! Original rational-input.txt from the nonlinear compatibility
 archive. Exact rational coefficients, not a stored rank receipt. -/
 namespace Brent.Paper2.Nonlinear.OddRuling
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
 abbrev F := ZMod 1013
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 def raw : Array Rat := #[
   3,-4778/325,549432235/3324029319,-8717/18240,308/285,0,2/855,0,0,0,0,-2/57,218743/270560,0,1/1368,0,
   0,0,0,6/19,224/285,-1307/2280,-67/11970,0,0,0,0,48/19,-280/57,-79/57,231929/239400,0,

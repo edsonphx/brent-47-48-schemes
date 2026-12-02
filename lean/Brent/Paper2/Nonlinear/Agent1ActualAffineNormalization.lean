@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.Agent1AffineNormalization
+import Brent.Paper2.Nonlinear.AffineReceivingNormalization
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
 import Brent.Paper2.Residual.RelativeSpectralCoordinates
 
@@ -64,7 +64,7 @@ theorem multiplier_exact :
     qInv * ReceiverAffine.evenS g v.u v.a =
       1 + v.u • correction := by
   rw [evenS_formula]
-  exact Agent1AffineNormalization.multiplier qInv (Receiving.Q g)
+  exact AffineReceivingNormalization.multiplier qInv (Receiving.Q g)
     (Receiving.X g) xInv v.u p₀ p₁ qInv_left rfl
 
 def evenZero (x : K) : M :=
@@ -103,7 +103,7 @@ theorem even_zero_at (x : K) :
       Matrix.mul_add, Matrix.mul_smul, smul_smul, add_smul]
     module
   rw [affine_at, he]
-  exact Agent1AffineNormalization.even_zero qInv (Receiving.Q g)
+  exact AffineReceivingNormalization.even_zero qInv (Receiving.Q g)
     (Receiving.X g) xInv (Rsrc 0) (Dsrc 0) (Dsrc 1)
     v.u p₀ p₁ v.a x (PhysicalSource.cg g.physical) g.A qInv_left rfl
 
@@ -119,7 +119,7 @@ theorem even_one_at (x : K) :
       smul_smul]
     abel
   rw [affine_at, he]
-  exact Agent1AffineNormalization.even_one qInv (Receiving.Q g)
+  exact AffineReceivingNormalization.even_one qInv (Receiving.Q g)
     (Receiving.X g) xInv (Rsrc 1) (Dsrc 0) (Dsrc 1)
     v.u p₀ p₁ v.a x qInv_left rfl
 
@@ -152,7 +152,7 @@ theorem odd_at (x : K) (h : Fin 2) :
         x • ReceiverAffine.odd1 g v.u v.a h := by
     fin_cases h <;> rfl
   rw [affine_at, he, odd_expansion]
-  exact Agent1AffineNormalization.odd qInv (Receiving.Q g)
+  exact AffineReceivingNormalization.odd qInv (Receiving.Q g)
     (Receiving.X g) xInv (Rsrc (ActualNumerators.oddIndex h))
     (Bsrc 0 h) (Bsrc 2 h) v.u p₀ p₁ v.a x (oddWeight x) qInv_left rfl
 

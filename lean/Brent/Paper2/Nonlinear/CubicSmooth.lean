@@ -11,6 +11,9 @@ characteristic-zero field extension, not just rational points. -/
 namespace Brent.Paper2.Nonlinear.CubicSmooth
 open scoped BigOperators
 
+set_option maxRecDepth 4096
+set_option maxHeartbeats 2000000
+
 def cubic {R : Type*} [CommRing R] (a b w : R) : R :=
   -1607089287375*a^3-13903899211395*a^2*b+1276753941450*a^2*w+
     147761176637763*a*b^2+18770247176148*a*b*w+71733449125*a*w^2-
@@ -34,7 +37,7 @@ def partials : Fin 3 → Fin 6 → Int :=
 def monomial {R : Type*} [CommRing R] (x : Fin 3 → R) (e : Fin 3 → Nat) : R :=
   x 0^e 0*x 1^e 1*x 2^e 2
 
-def partial {R : Type*} [CommRing R] (x : Fin 3 → R) (i : Fin 3) : R :=
+def partialDerivative {R : Type*} [CommRing R] (x : Fin 3 → R) (i : Fin 3) : R :=
   ∑ j : Fin 6,(partials i j : R)*monomial x (exp2 j)
 
 def colPartial (j : Fin 18) : Fin 3 := Fin.ofNat 3 (j.val/6)
@@ -51,7 +54,7 @@ def minor : Matrix (Fin 15) (Fin 15) Int :=
   macaulay.submatrix id columns
 
 abbrev F := ZMod 3943
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def minorF : Matrix (Fin 15) (Fin 15) F := minor.map (Int.castRingHom F)
 
 set_option maxRecDepth 1000000 in
@@ -66,7 +69,8 @@ theorem minor_nonzero : minor.det≠0 := by
 
 theorem minor_nonzero_cast {K : Type*} [Field K] [CharZero K] :
     (minor.map (Int.castRingHom K)).det≠0 := by
-  rw [← Int.cast_det]
+  rw [← (Int.castRingHom K).map_det]
+  change (minor.det : K) ≠ 0
   exact_mod_cast minor_nonzero
 
 set_option maxHeartbeats 0 in
@@ -74,16 +78,16 @@ set_option maxRecDepth 1000000 in
 theorem eval_column {K : Type*} [Field K] [CharZero K]
     (x : Fin 3 → K) (j : Fin 18) :
     (∑ i : Fin 15,(macaulay i j : K)*monomial x (exp4 i))=
-      partial x (colPartial j)*monomial x (exp2 (colMon j)) := by
+      partialDerivative x (colPartial j)*monomial x (exp2 (colMon j)) := by
   fin_cases j <;>
-    norm_num [macaulay,monomial,partial,partials,exp2,exp4,colPartial,colMon,
+    norm_num [macaulay,monomial,partialDerivative,partials,exp2,exp4,colPartial,colMon,
       Fin.sum_univ_succ,Fin.forall_fin_succ,Fin.ofNat] <;> ring
 
 /-- No nonzero projective singular point, over any characteristic
 zero field. Euler's equation is not needed: the three derivatives
 alone already force all coordinates to vanish. -/
 theorem no_singular {K : Type*} [Field K] [CharZero K]
-    (x : Fin 3 → K) (hx : ∀ i,partial x i=0) : x=0 := by
+    (x : Fin 3 → K) (hx : ∀ i,partialDerivative x i=0) : x=0 := by
   let M := (minor.map (Int.castRingHom K)).transpose
   let v : Fin 15 → K := fun i => monomial x (exp4 i)
   have h : M.mulVec v=0 := by

@@ -224,9 +224,9 @@ theorem germJet_pull_coord (j : Fin n) (x : Variable Vertex (Fin r)) :
 noncomputable def derivative : Matrix (Fin n) (Variable Vertex (Fin r)) k :=
   fun j x => (germJet k n j (d.coordinates x)).snd
 
+include hd hbase in
 /-- Exact families of full differential rank give a local dimension lower bound.
 This is an algebraic local-ring statement, valid also over finite fields. -/
-include hd hbase in
 theorem lower_of_independent
     (hli : LinearIndependent k (derivative d).row) :
     (n : WithBot ℕ∞) ≤ ringKrullDim (PointLocalRing p hp) := by
@@ -240,7 +240,8 @@ theorem lower_of_independent
     exact hrank
   suffices key : ringKrullDim (Germ k n) ≤ ringKrullDim (PointLocalRing p hp) by
     exact (le_ringKrullDim_affineGerm k n).trans key
-  refine ringKrullDim_le_of_maximalIdeal_le (pull p hp d hd hbase) ?_
+  refine ringKrullDim_le_of_maximalIdeal_le
+    (A := PointLocalRing p hp) (B := Germ k n) (pull p hp d hd hbase) ?_
   have hmB : maximalIdeal (Germ k n) = Ideal.span (Set.range (param k n)) := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal,Ideal.map_span,← Set.range_comp]
     rfl

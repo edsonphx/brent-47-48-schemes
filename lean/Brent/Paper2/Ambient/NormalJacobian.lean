@@ -8,8 +8,8 @@ coefficients. This replaces an assumed D by an existence theorem. -/
 namespace Brent.Paper2.Ambient.NormalJacobian
 open NormalSlice NormalCoefficients Closure MvPowerSeries
 
-variable {k σ ν ι λ : Type} [Field k] [Fintype σ] [Fintype ν]
-  [DecidableEq σ] [DecidableEq ν] [Fintype ι] [Fintype λ]
+variable {k σ ν ι roots : Type} [Field k] [Fintype σ] [Fintype ν]
+  [DecidableEq σ] [DecidableEq ν] [Fintype ι] [Fintype roots]
 
 theorem exists_unit_normal_matrix
     (f : ι → MvPowerSeries (σ ⊕ ν) k)
@@ -23,11 +23,11 @@ theorem exists_unit_normal_matrix
   refine ⟨D,?_,hD.symm⟩
   apply isUnit_iff_constantCoeff.mpr
   rw [RingHom.map_det,RingHom.mapMatrix_apply,constant_matrix _ D hD]
-  exact Matrix.isUnit_iff_isUnit_det.mp hj
+  exact (Matrix.isUnit_iff_isUnit_det _).mp hj
 
 noncomputable def ambientQuotient
     (f : ι → MvPowerSeries (σ ⊕ ν) k)
-    (c : λ → MvPowerSeries σ k)
+    (c : roots → MvPowerSeries σ k)
     (P : Matrix ν ι (MvPowerSeries (σ ⊕ ν) k))
     (hslice : ∀ i, restrict (P.mulVec f i)=0)
     (hj : IsUnit (Matrix.of fun i j : ν =>

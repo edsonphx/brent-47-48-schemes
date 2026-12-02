@@ -17,7 +17,12 @@ theorem exists_chain (f : A →+* MvPowerSeries (Fin n) k)
   let q : MvPowerSeries (Fin n) k →ₐ[k] MvPowerSeries (Fin n) k :=
     substAlgHom (hasSubst_of_constantCoeff_zero h0)
   have hq : Function.Bijective q := by
-    simpa only [q,substAlgHom_apply] using subst_bijective h0 hJ
+    have heq : (q : MvPowerSeries (Fin n) k → MvPowerSeries (Fin n) k) =
+        subst b := by
+      funext s
+      exact substAlgHom_apply _ s
+    rw [heq]
+    exact subst_bijective h0 hJ
   let e : MvPowerSeries (Fin n) k ≃+* MvPowerSeries (Fin n) k :=
     RingEquiv.ofBijective q.toRingHom hq
   let g : A →+* MvPowerSeries (Fin n) k := e.symm.toRingHom.comp f
@@ -29,8 +34,8 @@ theorem exists_chain (f : A →+* MvPowerSeries (Fin n) k)
   have hk : RingHom.ker g=RingHom.ker f := by
     ext x
     change e.symm (f x)=0 ↔ f x=0
-    rw [← e.symm.map_zero]
-    exact e.symm.injective.eq_iff
+    simpa only [map_zero] using
+      (e.symm.injective.eq_iff (a := f x) (b := 0))
   exact ⟨chain n g z hg,chain_length n g z hg,(chain_head n g z hg).trans hk⟩
 
 end Brent.Paper2.Geometry.FormalFamilyChain
