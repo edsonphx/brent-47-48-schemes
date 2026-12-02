@@ -666,3 +666,4 @@ import Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension
 import Brent.Paper2.Residual.CertifiedInverseSingular
 import Brent.Paper2.Nonlinear.DonorReferenceRegularity
 import Brent.Paper2.Nonlinear.DonorGradedAssembly
+import Brent.Paper2.Nonlinear.SingularReferenceCubic

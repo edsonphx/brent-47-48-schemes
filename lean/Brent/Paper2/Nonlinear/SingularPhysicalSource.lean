@@ -46,7 +46,7 @@ theorem weighted_zero (b : GraphBase K) (u : UnitOpen b.physical)
   obtain ⟨h0,h1⟩ := Z_blocks b u hd hc
   apply even_eq_of_blocks _ _ (Z_even b u hd) (by intro i j hij; rfl)
   intro g
-  rw [block_zero]
+  change block (weightedZ b) g=0
   fin_cases g
   · rw [h0]
     have hp := weighted_pf_zero b u hd hc hr hQ 0

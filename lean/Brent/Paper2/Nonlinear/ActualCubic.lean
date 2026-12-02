@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CubicChartData
 import Brent.Paper2.Nonlinear.CubicDeterminantCoefficients
 import Brent.Paper2.Nonlinear.CubicBalance
 import Brent.Paper2.Nonlinear.CubicReduction
@@ -21,35 +22,15 @@ theorem det_expand (A B C : M4 (K:=K)) (c d : K) :
     Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,
     Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
-def difference (a b : CubicReduction.Coeff K) : CubicReduction.Coeff K :=
-  ⟨a.c-b.c,a.d-b.d,a.cc-b.cc,a.cd-b.cd,a.dd-b.dd,
-    a.ccc-b.ccc,a.ccd-b.ccd,a.cdd-b.cdd,a.ddd-b.ddd⟩
-
 theorem eval_difference (a b : CubicReduction.Coeff K) (c d : K) :
     CubicReduction.eval (difference a b) c d=
       CubicReduction.eval a c d-CubicReduction.eval b c d := by
   unfold difference CubicReduction.eval
   ring
 
-def detDiff (A : M8 (K:=K)) : K :=
-  SmallDet.det4 (block A 0)-SmallDet.det4 (block A 1)
-
 theorem detDiff_zero (A : M8 (K:=K)) (h : balanced A) : detDiff A=0 := by
   unfold detDiff balanced at *
   rw [SmallDet.det4_eq,SmallDet.det4_eq,h,sub_self]
-
-def chartConstant (b : GraphBase K) (l m : K) : M8 (K:=K) :=
-  PhysicalReference.refR b m-PhysicalReference.refR b l
-
-def chart (b : GraphBase K) (l m c d : K) : M8 (K:=K) :=
-  chartConstant b l m+c • (-PhysicalReference.refU b l)+d • PhysicalReference.refU b m
-
-def chartCoeff (b : GraphBase K) (l m : K) : CubicReduction.Coeff K :=
-  difference
-    (coeff (block (chartConstant b l m) 0)
-      (block (-PhysicalReference.refU b l) 0) (block (PhysicalReference.refU b m) 0))
-    (coeff (block (chartConstant b l m) 1)
-      (block (-PhysicalReference.refU b l) 1) (block (PhysicalReference.refU b m) 1))
 
 theorem chartConstant_eq (b : GraphBase K) (l m : K) :
     chartConstant b l m=(m-l) • R b.physical 1 := by

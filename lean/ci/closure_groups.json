@@ -973,5 +973,14 @@
       "DonorTotalCommutationAudit",
       "TotalDonorBalanceAudit"
     ]
+  },
+  {
+    "name": "singular-cubic-directions",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SingularReferenceCubic"
+    ],
+    "audits": [
+      "SingularCubicDirectionsAudit"
+    ]
   }
 ]

@@ -149,3 +149,6 @@ name = "DonorGradedAssemblyAudit"
 
 [[lean_lib]]
 name = "QuinticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "SingularCubicDirectionsAudit"

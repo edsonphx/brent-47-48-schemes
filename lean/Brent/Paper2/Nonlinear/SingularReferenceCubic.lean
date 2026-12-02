@@ -1,15 +1,13 @@
-import Brent.Paper2.Nonlinear.SingularReferenceBlocks
-import Brent.Paper2.Nonlinear.CubicAdjugatePolarization
-import Brent.Paper2.Nonlinear.ActualPureCubic
-import Brent.Paper2.Nonlinear.ParityBlockAssembly
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Brent.Paper2.Nonlinear.SingularPhysicalSource
+import Brent.Paper2.Nonlinear.CubicChartData
 
-/-! Singular physical resolvents have vanishing cubic determinant directions.
-The argument uses the original common Pfaffian and certified parity-block
-inverses. The matrix Q itself is never inverted. -/
+/-! Singular physical resolvents have zero original reference directions.
+Every nonconstant chart coefficient therefore vanishes, including at
+singular reference Gram matrices. The original compatibility statements
+are retained without importing adjugate or pure-polarization proofs. -/
 namespace Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic
 open PhysicalSource CubicBalance ActualCubic CubicHomogeneousPolarization
-open ActualPureCubic ActualAffineInverse SourceAffineBinding SourceAlternating CubicAdjugatePolarization
+open ActualAffineInverse SourceAffineBinding SourceAlternating
 open PhysicalReference (refU weightedZ)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -21,41 +19,51 @@ theorem reference_direction_factor (b : GraphBase K) (l m c d : K) :
   simp only [refU,cache_eq,Lfull,Matrix.add_mul,Matrix.smul_mul,
     neg_smul,smul_neg]
 
+/-- Both original reference directions vanish on the singular resolvent
+locus, so their cubic polarization needs no Gram determinant premise. -/
+theorem mixed_polarization_zero_of_singular (b : GraphBase K) (u : UnitOpen b.physical)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hQ : (Q b).det=0) (l m c d : K)
+    (A : M8 (K:=K)) (g : Fin 2) :
+    homogeneous (block A g) (block (c • (-refU b l)+d • refU b m) g)=0 := by
+  have hzero : block (0 : M8 (K:=K)) g=0 := rfl
+  simp only [SingularPhysicalResolvent.reference_direction_zero b u hd hc hr hQ l,
+    SingularPhysicalResolvent.reference_direction_zero b u hd hc hr hQ m,
+    neg_zero,smul_zero,add_zero,hzero,homogeneous,coeff_zero_directions]
+
+/-- All nine original nonconstant coefficients vanish, without either
+Gram unit, a root equation, or a root-separation premise. -/
+theorem chart_coefficients_zero (b : GraphBase K)
+    (u : UnitOpen b.physical) (hd : (D b.physical 1).det≠0)
+    (hc : cgDen b.physical≠0) (hr : b.r≠0) (hQ : (Q b).det=0)
+    (l m : K) :
+    chartCoeff b l m=⟨0,0,0,0,0,0,0,0,0⟩ := by
+  have hzero (g : Fin 2) : block (0 : M8 (K:=K)) g=0 := rfl
+  simp only [chartCoeff,
+    SingularPhysicalResolvent.reference_direction_zero b u hd hc hr hQ l,
+    SingularPhysicalResolvent.reference_direction_zero b u hd hc hr hQ m,
+    neg_zero,hzero,coeff_zero_directions,difference,sub_self]
+
 /-- Every original two-root direction has zero cubic polarization when Q
-is singular. The reference Gram matrices retain their original unit proofs. -/
+is singular. The existing Gram-unit arguments are retained for callers. -/
 theorem mixed_polarization_zero (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
     (hr : b.r≠0) (hQ : (Q b).det=0) (l m c d : K)
     (hl : (Lfull b l).det≠0) (hm : (Lfull b m).det≠0)
     (A : M8 (K:=K)) (g : Fin 2) :
-    homogeneous (block A g) (block (c • (-refU b l)+d • refU b m) g)=0 := by
-  have he : even ((-c) • inv (Lfull b l)+d • inv (Lfull b m)) :=
-    even_add (even_smul _ (even_inv (L_even b l) hl))
-      (even_smul _ (even_inv (L_even b m) hm))
-  rw [reference_direction_factor,block_mul _ _ he]
-  apply homogeneous_left_product_zero
-  exact adjugate_zero_of_pf_zero _ (Z_block_skew b u hd hc hr g)
-    (weighted_pf_zero b u hd hc hr hQ g)
+    homogeneous (block A g) (block (c • (-refU b l)+d • refU b m) g)=0 :=
+  mixed_polarization_zero_of_singular b u hd hc hr hQ l m c d A g
 
 /-- On the singular resolvent locus all four original homogeneous cubic
-coefficients vanish, without a root equation or root-separation premise. -/
+coefficients vanish. This compatibility statement follows from the
+stronger nine-coefficient identity without using its Gram-unit arguments. -/
 theorem chart_cubic_coefficients_zero (b : GraphBase K)
     (u : UnitOpen b.physical) (hd : (D b.physical 1).det≠0)
     (hc : cgDen b.physical≠0) (hr : b.r≠0) (hQ : (Q b).det=0)
     (l m : K) (hl : (Lfull b l).det≠0) (hm : (Lfull b m).det≠0) :
     (chartCoeff b l m).ccc=0 ∧ (chartCoeff b l m).ccd=0 ∧
       (chartCoeff b l m).cdd=0 ∧ (chartCoeff b l m).ddd=0 := by
-  have h (c d : K) : ActualOddInfinity.top (chartCoeff b l m) c d=0 := by
-    rw [actual_top,mixed_polarization_zero b u hd hc hr hQ l m c d hl hm _ 0,
-      mixed_polarization_zero b u hd hc hr hQ l m c d hl hm _ 1,
-      sub_self,mul_zero]
-  have hc0 := h 1 0
-  have hd0 := h 0 1
-  have hp := h 1 1
-  have hn := h 1 (-1)
-  norm_num [ActualOddInfinity.top] at hc0 hd0 hp hn
-  refine ⟨hc0,?_,?_,hd0⟩
-  · linear_combination (hp-hn)/2-hd0
-  · linear_combination (hp+hn)/2-hc0
+  rw [chart_coefficients_zero b u hd hc hr hQ l m]
+  exact ⟨rfl,rfl,rfl,rfl⟩
 
 end Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic
