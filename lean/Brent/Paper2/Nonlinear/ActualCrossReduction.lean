@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalResolventUnits
 import Brent.Paper2.Nonlinear.PhysicalReferenceUnits
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.DonorIntertwinerUnits
@@ -21,7 +22,6 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
   graph : GraphReflection.GraphOpen b
   intertwiner : (blockAt (CubicBalance.intertwiner b) 0 1).det≠0
-  Qunit : (Q b).det≠0
   p0 : Receiving.ruling b (gauge b) 0≠0
   fixed : (fixedPencil b (rulingRatio b)).det≠0
   distinct : l≠m
@@ -51,6 +51,13 @@ theorem OpenChart.mobius {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
     rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0 :=
   (GraphMixingObstruction.actual_scalar_units b o.graph o.donor o.ruling o.p0).2
+
+/-- The existing ruling and its quadratic norm already force the actual
+resolvent unit. No weighted-reference determinant is used in this deduction. -/
+theorem OpenChart.Qunit {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (Q b).det≠0 :=
+  PhysicalResolventUnits.resolvent_nonzero b o.graph.physical o.donor
+    o.intertwiner o.ruling o.p0 o.mobius
 
 /-- The weighted reference already supplies its matrix unit. -/
 theorem OpenChart.refL {b : GraphBase K} {v : Input K} {l m : K}
@@ -89,7 +96,7 @@ theorem OpenChart.receiver {b : GraphBase K} {v : Input K} {l m : K}
 
 theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : OpenChart b v m l := by
-  exact ⟨o.graph,o.intertwiner,o.Qunit,o.p0,
+  exact ⟨o.graph,o.intertwiner,o.p0,
     o.fixed,o.distinct.symm,by simpa [add_comm] using o.sum,
     by simpa [mul_comm] using o.prod,o.gramR,o.gramL⟩
 

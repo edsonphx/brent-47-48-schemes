@@ -653,3 +653,5 @@ import Brent.RankCertificate
 import Brent.RankReplay
 import Brent.Paper2.Nonlinear.SingularPhysicalResolvent
 import Brent.Paper2.Nonlinear.PhysicalCrossRatio
+import Brent.Paper2.Nonlinear.QuadraticRemainderUnits
+import Brent.Paper2.Nonlinear.PhysicalResolventUnits

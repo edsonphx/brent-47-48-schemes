@@ -174,13 +174,12 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
   let m := graphOther o
   have hu := physical_graph_open o
   have hD := physical_graph_donor o
-  have hQ := physical_graph_Q o
   have hO := physical_graph_omega o
   have hL := GraphPivot.graph_ref_left_nonzero o
   have hM := GraphPivot.graph_ref_right_nonzero o
   have hs := physical_graph_sum o
   have hp := physical_graph_prod o
-  refine ⟨hu,?_,hQ,?_,?_,GraphRankLocal.distinct o,?_,?_,?_,?_⟩
+  refine ⟨hu,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
     rw [← intertwiner_block_map]
     exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.intertwiner_nonzero o)

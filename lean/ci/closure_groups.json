@@ -903,5 +903,23 @@
     "audits": [
       "SingularPhysicalSourceAudit"
     ]
+  },
+  {
+    "name": "quadratic-remainder-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.QuadraticRemainderUnits"
+    ],
+    "audits": [
+      "QuadraticRemainderUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-resolvent-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalResolventUnits"
+    ],
+    "audits": [
+      "PhysicalResolventUnitsAudit"
+    ]
   }
 ]
