@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.MatrixPencilSpectralTransfer
+
+#print axioms Brent.Paper2.Nonlinear.CrossSpectralPencil.pencil_det_coeff_four
+#print axioms Brent.Paper2.Nonlinear.CrossSpectralPencil.reference_det_eq_of_pencil
+#print axioms Brent.Paper2.Nonlinear.CrossSpectralPencil.common_charpoly_of_balanced_pencil
+#print axioms Brent.Paper2.Nonlinear.CrossSpectralPencil.common_charpoly_of_regular_scalar
