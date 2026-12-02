@@ -41,7 +41,10 @@ theorem inv_singular {n : Nat} (A : Matrix (Fin n) (Fin n) F)
     (inv A).map f=inv (A.map f) := by
   by_cases h : A.det=0
   · have h' : (A.map f).det=0 := by
-      rw [← RingHom.mapMatrix_apply,← RingHom.map_det,h,map_zero]
+      -- map_det at the pinned mathlib revision returns f.mapMatrix A.
+      -- Use definitional equality, not a reverse rewrite of mapMatrix_apply.
+      change (f.mapMatrix A).det=0
+      rw [← RingHom.map_det,h,map_zero]
     rw [inv_singular A h,inv_singular _ h',Matrix.map_zero]
   · symm
     apply inv_of_left
