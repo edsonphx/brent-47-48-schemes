@@ -1,4 +1,5 @@
 import Brent.Paper2.Archive.SparseRat
+import Mathlib.Tactic.SplitIfs
 
 /-! The concrete 512 sixth-line identities are generated from the
 archive. This checker binds the scaled tensor and coefficient
