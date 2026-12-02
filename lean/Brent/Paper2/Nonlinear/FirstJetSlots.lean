@@ -153,6 +153,66 @@ def etaSamples (p : Base K) : Fin 4 → M2 (K:=K) :=
 def etaSlot (p : Base K) (j : Fin 4) : M2 (K:=K) :=
   ∑ l : Fin 4, (etaProjection j l : K) • etaSamples p l
 
+/-- The four graph-only coefficient matrices of the original eta
+numerator, in the existing order r, s, sr², s²r. Keep the archived
+graph polynomials opaque during donor-coordinate extraction. -/
+def etaCoefficient (p : Base K) (j : Fin 4) : M2 (K:=K) :=
+  let A := p.A; let T := p.T; let z := p.z; let w := p.w
+  let j5 := (A-T)*z-2*T; let j6 := (A-T)*z+2*A
+  let j12 := (T+1)*z+2; let j13 := (T+1)*z+2*T
+  let n0 := (T-1)*(T+1)*(w+z)*(z+2)*w*j5*j6
+  let n1 := -j12*(w+z)*(z+2)*j13*w*(A-T)*(A+T)
+  if j=0 then
+    !![A*n0,-A*((T+1)*j5*EtaDivisionData.f10P p);
+      (T+1)*(z+2)*(w+z)^2*j5*j6^2,-(A*n0)]
+  else if j=1 then
+    !![A*n1,-A*(j12*(A-T)*EtaDivisionData.f16P p);
+      j12*(z+2)*(w+z)^2*(A-T)*j5*j6,-(A*n1)]
+  else if j=2 then
+    !![-(A*n1),-A*(j13*(A-T)*EtaDivisionData.f17P p);
+      (z+2)*j13*(w+z)^2*(A-T)*j5*j6,A*n1]
+  else
+    !![-(A*n0),-A*((T+1)*j6*EtaDivisionData.f18P p);
+      (T+1)*(z+2)*(w+z)^2*j6*j5^2,A*n0]
+
+/-- Exact independence of the coefficient matrices from the two donor
+coordinates. No interpolation or nonvanishing hypothesis is used. -/
+theorem etaCoefficient_atDonor (p : Base K) (s r : K) (j : Fin 4) :
+    etaCoefficient (atDonor p s r) j = etaCoefficient p j := rfl
+
+/-- The original numerator has exactly the four indicated slots.
+This proof needs only scalar ring arithmetic with the graph
+polynomials treated as opaque coefficients. -/
+theorem etaNumer_coefficients (p : Base K) :
+    etaNumer p = ∑ j : Fin 4, slot p j • etaCoefficient p j := by
+  ext i k
+  fin_cases i <;> fin_cases k <;>
+    simp [etaNumer,etaCoefficient,slot,Matrix.sum_apply,Matrix.smul_apply,
+      Fin.sum_univ_succ,smul_eq_mul] <;> ring
+
+/-- Retain the original sample-based definition of etaSlot, but
+evaluate its exact integer projection on the four graph coefficients
+once. Downstream certificates can use this rewrite without evaluating
+the four sampled copies of the archived polynomials. -/
+theorem etaSlot_eq_direct (p : Base K) (j : Fin 4) :
+    etaSlot p j = (6 : K) • etaCoefficient p j := by
+  have h10 (s r : K) :
+      EtaDivisionData.f10P ({p with s := s, r := r}) =
+        EtaDivisionData.f10P p := rfl
+  have h16 (s r : K) :
+      EtaDivisionData.f16P ({p with s := s, r := r}) =
+        EtaDivisionData.f16P p := rfl
+  have h17 (s r : K) :
+      EtaDivisionData.f17P ({p with s := s, r := r}) =
+        EtaDivisionData.f17P p := rfl
+  have h18 (s r : K) :
+      EtaDivisionData.f18P ({p with s := s, r := r}) =
+        EtaDivisionData.f18P p := rfl
+  fin_cases j <;> ext i k <;> fin_cases i <;> fin_cases k <;>
+    simp [etaSlot,etaSamples,etaProjection,etaNumer,etaCoefficient,atDonor,
+      h10,h16,h17,h18,Matrix.sum_apply,Matrix.smul_apply,
+      Fin.sum_univ_succ,smul_eq_mul] <;> ring
+
 theorem eta_projection_exact :
     etaProjection * (!![1,1,1,1;-1,1,1,-1;1,2,2,4;2,1,4,2] :
       Matrix (Fin 4) (Fin 4) Int)=6 • 1 := by
@@ -164,13 +224,11 @@ only on A,T,z,w and so have exactly identical values in the four
 coefficient evaluations. -/
 theorem eta_slots (p : Base K) :
     (6 : K) • etaNumer p=∑ j : Fin 4, slot p j • etaSlot p j := by
+  rw [etaNumer_coefficients]
   ext i k
-  fin_cases i <;> fin_cases k <;>
-    simp [etaNumer,etaSlot,etaSamples,etaProjection,slot,atDonor,
-      EtaDivisionData.f10P,EtaDivisionData.f16P,EtaDivisionData.f17P,
-      EtaDivisionData.f18P,Matrix.sum_apply,Matrix.smul_apply,
-      Fin.sum_univ_succ,smul_eq_mul,G,G0,PhysicalSource.L] <;>
-    ring
+  simp only [etaSlot_eq_direct,Matrix.sum_apply,Matrix.smul_apply,
+    smul_eq_mul,Fin.sum_univ_succ]
+  ring
 
 def ratioN (p : Base K) : K := RulingDeterminant.ratioNum p
 def ratioD (p : Base K) : K := RulingDeterminant.ratioDen p
