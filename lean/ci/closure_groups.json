@@ -1273,5 +1273,43 @@
       "CompanionPolarReductionAudit",
       "TangentReferenceNormalizationAudit"
     ]
+  },
+  {
+    "name": "first-jet-diagonal-and-slot-support",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FirstJetCertificate0",
+      "Brent.Paper2.Nonlinear.FirstJetCertificate1",
+      "Brent.Paper2.Nonlinear.FirstJetCertificate2",
+      "Brent.Paper2.Nonlinear.FirstJetCertificate3",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotient",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotientData",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderBinding",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalBinding",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalClosure",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalRemainder",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleOneNegOne",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleOneOne",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleOneTwo",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleTwoOne",
+      "Brent.Paper2.Nonlinear.FirstJetEtaWeight",
+      "Brent.Paper2.Nonlinear.FirstJetPhysical",
+      "Brent.Paper2.Nonlinear.FirstJetSlotData",
+      "Brent.Paper2.Nonlinear.FirstJetSlotDegree",
+      "Brent.Paper2.Nonlinear.FirstJetSlotRemainder",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesNegOne",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesNegTwo",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesOne",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesTwo",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesZero",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSupport",
+      "Brent.Paper2.Nonlinear.FirstJetSlots"
+    ],
+    "audits": [
+      "FirstJetDiagonalBindingAudit",
+      "FirstJetDiagonalClosureAudit",
+      "FirstJetDiagonalSamplesAudit",
+      "FirstJetSlotRemainderAudit",
+      "FirstJetSlotSupportAudit"
+    ]
   }
 ]

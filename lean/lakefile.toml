@@ -353,3 +353,18 @@ name = "CompanionPolarReductionAudit"
 
 [[lean_lib]]
 name = "TangentReferenceNormalizationAudit"
+
+[[lean_lib]]
+name = "FirstJetDiagonalBindingAudit"
+
+[[lean_lib]]
+name = "FirstJetDiagonalClosureAudit"
+
+[[lean_lib]]
+name = "FirstJetDiagonalSamplesAudit"
+
+[[lean_lib]]
+name = "FirstJetSlotRemainderAudit"
+
+[[lean_lib]]
+name = "FirstJetSlotSupportAudit"
