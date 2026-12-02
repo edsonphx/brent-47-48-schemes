@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
 
 /-! Executable principal-minor formulas for the characteristic
 quartics used by the archived coefficient operators. -/

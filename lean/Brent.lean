@@ -2,6 +2,7 @@ import Brent.AffineGerm
 import Brent.Census.Minors
 import Brent.Deformations
 import Brent.Differential
+import Brent.Formal.BaseChange
 import Brent.Formal.PowerSeriesAdic
 import Brent.Formal.PowerSeriesNoetherian
 import Brent.Formal.SeriesJet
@@ -31,6 +32,7 @@ import Brent.Paper2.Core
 import Brent.Paper2.CoreData.Dictionary
 import Brent.Paper2.CoreData.Section
 import Brent.Paper2.Data
+import Brent.Paper2.Formal.SmoothPoint
 import Brent.Paper2.Geometry.CommonTotalFrame
 import Brent.Paper2.Geometry.CoordinatePrimeChain
 import Brent.Paper2.Geometry.FormalFamilyChain
@@ -53,15 +55,20 @@ import Brent.Paper2.Nonlinear.AffineReceivingNormalization
 import Brent.Paper2.Nonlinear.AffineReferenceInverse
 import Brent.Paper2.Nonlinear.CofactorCommutation
 import Brent.Paper2.Nonlinear.CofactorPairing
+import Brent.Paper2.Nonlinear.CommonReferenceSandwich
 import Brent.Paper2.Nonlinear.CommutatorIdentities
 import Brent.Paper2.Nonlinear.CubicSmooth
+import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
 import Brent.Paper2.Nonlinear.DonorInverse
 import Brent.Paper2.Nonlinear.InverseFactorCancellation
+import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
 import Brent.Paper2.Nonlinear.MatrixFractionTransport
 import Brent.Paper2.Nonlinear.MatrixPairing
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.OddGraphJetRows
 import Brent.Paper2.Nonlinear.OddRulingData
+import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
+import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.RegularDualNumberTransport
@@ -76,6 +83,7 @@ import Brent.Paper2.Nonlinear.RulingEuclid
 import Brent.Paper2.Nonlinear.SkewDet
 import Brent.Paper2.Nonlinear.SkewProduct
 import Brent.Paper2.Nonlinear.SparseAlternatingInverse
+import Brent.Paper2.Nonlinear.SpecializedMinorKernel
 import Brent.Paper2.Nonlinear.VertexFactorization
 import Brent.Paper2.Nonlinear.WeightedCofactor
 import Brent.Paper2.Nonlinear.WeightedReferenceCommutation
