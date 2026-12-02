@@ -52,4 +52,7 @@ lean_lib EvenPencilFrameAudit
 lean_lib HomogeneousGraphParityAudit
 
 @[default_target]
+lean_lib LocalGeometryFoundationsAxiomAudit
+
+@[default_target]
 lean_lib BrentAxiomAudit
