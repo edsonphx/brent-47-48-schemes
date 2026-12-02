@@ -1,5 +1,4 @@
 import Mathlib.Data.List.Sort
-import Mathlib.Tactic
 
 /-! A structurally recursive implementation of the existing stable merge sort.
 The explicit recursion bounds make closed sparse-polynomial certificates

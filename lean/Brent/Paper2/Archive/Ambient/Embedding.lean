@@ -14,9 +14,9 @@ def emb : Fin 3 → Fin 16 → Fin 8 → S :=
   ![embedding0,embedding1,embedding2]
 
 theorem pivot_injective : ∀ m, Function.Injective (pivots m) := by decide
-theorem embDen_mark : ∀ m, mark (embDen m)≠0 := by decide
+theorem embDen_mark : ∀ m, mark (embDen m)≠0 := by decide +kernel
 theorem pivot_checks : ∀ m i j,
-    eqCheck (emb m (pivots m i) j) (if i=j then embDen m else 0)=true := by decide
+    eqCheck (emb m (pivots m i) j) (if i=j then embDen m else 0)=true := by decide +kernel
 
 theorem pivot_identity (m : Fin 3) (i j : Fin 8) :
     denote (emb m (pivots m i) j) =

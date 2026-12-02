@@ -57,7 +57,7 @@ def pairing (m : Fin 3) (i : Fin 32) : S :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem incidence_checks : ∀ m : Fin 3, ∀ i : Fin 32, check (pairing m i)=true :=
-  by decide
+  by decide +kernel
 
 theorem incidence_identity (m : Fin 3) (i : Fin 32) :
     denote (pairing m i)=0 := zero_of_check _ (incidence_checks m i)

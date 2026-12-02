@@ -14,6 +14,14 @@ on:
       - 'lean/Brent/Paper2/Nonlinear/OriginalFrames.lean'
       - 'lean/Brent/Paper2/Nonlinear/OriginalTotal.lean'
       - 'lean/Brent/Paper2/Nonlinear/ParityBlockAssembly.lean'
+      - 'lean/Brent/Paper2/Nonlinear/SourceEvenDet.lean'
+      - 'lean/Brent/Paper2/Nonlinear/EvenPencilParity.lean'
+      - 'lean/Brent/Paper2/Nonlinear/EvenPencilPrincipalMinors.lean'
+      - 'lean/Brent/Paper2/Nonlinear/PhysicalPencilParity.lean'
+      - 'lean/Brent/Paper2/Archive/SparseRat.lean'
+      - 'lean/Brent/Paper2/Archive/StructuralMergeSort.lean'
+      - 'lean/SourcePencilParityAudit.lean'
+      - 'lean/ArchiveAmbientCertificatesAudit.lean'
       - 'lean/Brent/Paper2/Jacobian.lean'
       - 'lean/Brent/Paper2/Spectral/**'
       - 'lean/Brent/Paper2/PackedField.lean'
@@ -43,6 +51,22 @@ jobs:
               +Brent.Paper2.Nonlinear.PhysicalWeightedInverse
               +Brent.Paper2.Nonlinear.ParityBlockAssembly
             audits: OrderedCoreSectionAudit MarkedGraphAudit AffineReferenceInverseAudit PhysicalWeightedInverseAudit ParityBlockAssemblyAudit
+          - name: even-pencil-parity
+            targets: +Brent.Paper2.Nonlinear.SourceEvenDet +Brent.Paper2.Nonlinear.PhysicalPencilParity +Brent.Paper2.Nonlinear.HomogeneousGraphParity
+            audits: SourcePencilParityAudit HomogeneousGraphParityAudit
+          - name: generic-local-geometry
+            targets: >-
+              +Brent.Paper2.Geometry.AffinePrimeImage
+              +Brent.Paper2.Geometry.LocalSpectralRecovery
+              +Brent.EmbeddingDimension
+              +Brent.Paper2.Core
+              +Brent.Paper2.Geometry.FormalFamilyChain
+              +Brent.Paper2.Geometry.Specialization
+              +Brent.Paper2.Geometry.LocalArc
+              +Brent.Paper2.Formal.SmoothPoint
+              +Brent.Paper2.Spectral.ReferenceFrame
+              +Brent.Paper2.Spectral.PairedImage
+            audits: OrderedAlgebraicCoverAudit AffinePrimeImageAudit PowerSeriesDimensionAudit GeometryFamilyFoundationsAudit FormalCoordinateFoundationsAudit EmbeddingDimensionAudit PairedSpectralFramesAudit
           - name: ordered-jacobian
             targets: +Brent.Paper2.Jacobian
             audits: OrderedJacobianAudit
@@ -54,7 +78,7 @@ jobs:
               +Brent.Paper2.Archive.Ambient.FormalElimination
               +Brent.Paper2.Ambient.QSeriesRational
               +Brent.Paper2.Ambient.QSeriesUniqueness
-            audits: FormalTransportFoundationAudit FormalNormalEliminationAudit
+            audits: FormalTransportFoundationAudit FormalNormalEliminationAudit StructuralMergeSortAudit ArchiveAmbientCertificatesAudit
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install and verify the pinned toolchain

@@ -56,7 +56,7 @@ theorem anchor_physical : anchorBase.physical = PhysicalSource.anchor := by
   change PhysicalSource.Base.mk (3 : Rat) 5 6 3 (-6)
     (4*3*5*(-5/2)/(3+5)^2-(-6)) =
       PhysicalSource.Base.mk (3 : Rat) 5 6 3 (-6) (117/32)
-  congr 1 <;> decide
+  congr 1 <;> decide +kernel
 
 theorem anchor_X : Receiving.X anchorBase = PhysicalSource.X := by
   unfold Receiving.X PhysicalSource.X
@@ -79,13 +79,13 @@ theorem weightedZ_binding (i j : Fin 8) :
 theorem rulingRatio_anchor : rulingRatio anchorBase = OddRuling.raw.getD 2 0 := by
   unfold rulingRatio
   rw [anchor_ruling 1, anchor_ruling 0]
-  decide
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem mixing_anchor : ∀ i : Fin 3, ∀ j : Fin 4,
     mixing anchorBase (gauge anchorBase) anchorEta i j =
-      OddRuling.raw.getD (387+4*i.val+j.val) 0 := by decide
+      OddRuling.raw.getD (387+4*i.val+j.val) 0 := by decide +kernel
 
 theorem actual_mixing_anchor (i : Fin 3) (j : Fin 4) :
     mixing anchorBase (gauge anchorBase) (EtaArchive.actualSource anchorBase).eta i j =
