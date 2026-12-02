@@ -8,7 +8,7 @@ odd tangent. Eliminate eta, S and the root-separation denominator.
 The remaining frozen-source scalar is not claimed to vanish. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent132TangentIdentity
 open PhysicalSource CubicBalance ActualNumerators ActualCrossReduction
-open ActualDonorCancellation ActualOddRulingDegree ActualCubic
+open ActualDonorCancellation ActualOddRulingDegree ActualCubic ActualAffineInverse
 open Agent87LeftScalar3 Agent102TangentClosure
 open PhysicalReference (refJ0 refJ1 refB rulingRatio)
 noncomputable section
@@ -35,8 +35,7 @@ theorem resolved_binding (b : GraphBase F)
     Q b*inv (shift (X b) x)*V b y h=resolved b x y h := by
   have hc := DonorCompatibility.commute_inverse (Q b)
     (shift (X b) x) hx (Q_shift_commutes b x)
-  rw [hc.eq,mul_assoc,Q_V b u hd href hr he]
-  rfl
+  rw [hc.eq,mul_assoc,Q_V b u hd href hr he] <;> rfl
 
 /-- The left odd donor slot has no eta after actual division. -/
 theorem left_scaled {b : GraphBase F} {v : Input F} {l m : F}
@@ -106,8 +105,7 @@ theorem linear_slots_without_eta {b : GraphBase F} {v : Input F} {l m : F}
   constructor
   · rw [hp.1,← hu]
     simp only [Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,mul_add]
-  · rw [hp.2,← Matrix.neg_apply,← hw]
-    rfl
+  · rw [hp.2,← Matrix.neg_apply,← hw] <;> rfl
 
 /-- The scalar to evaluate directly on the actual frozen source.
 Neither the eta polynomial nor a determinant-cubic slope occurs. -/
