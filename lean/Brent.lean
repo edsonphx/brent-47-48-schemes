@@ -22,6 +22,7 @@ import Brent.Paper2.Ambient.RationalCausality
 import Brent.Paper2.Ambient.SeriesIntegral
 import Brent.Paper2.Ambient.SliceIdeal
 import Brent.Paper2.Ambient.TransportODE
+import Brent.Paper2.Archive.Ambient.Embedding
 import Brent.Paper2.Archive.Ambient.Lines
 import Brent.Paper2.Archive.Ambient.Outer
 import Brent.Paper2.Archive.Ambient.Polynomial
@@ -81,9 +82,12 @@ import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.OddGraphJetRows
 import Brent.Paper2.Nonlinear.OddRulingData
 import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
+import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Nonlinear.PhysicalSource
+import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.ReducedEvenPencil
 import Brent.Paper2.Nonlinear.RegularDualNumberTransport
 import Brent.Paper2.Nonlinear.RegularFractionTransport
 import Brent.Paper2.Nonlinear.RegularMatrixJetTransport
