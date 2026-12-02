@@ -140,3 +140,6 @@ lean_lib PhysicalGraphGaugeAudit
 
 @[default_target]
 lean_lib GraphFrameDeterminantsAudit
+
+@[default_target]
+lean_lib FrameContractionAudit
