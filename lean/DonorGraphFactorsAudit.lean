@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.DonorGraphFactors
+
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.rowWeights_graph_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.diagonalGraph_zero_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.diagonalGraph_reference_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.matrix_zero_graph_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.matrix_reference_graph_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.sourceCofactor_area_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.reference_adjugate_graph_factor
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.donorSourceArea_flip
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.zero_word_graph_factor

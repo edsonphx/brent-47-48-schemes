@@ -11,11 +11,13 @@
   {
     "name": "root-free-even-resolvent",
     "targets": [
-      "Brent.Paper2.Nonlinear.RootFreeResolvent"
+      "Brent.Paper2.Nonlinear.RootFreeResolvent",
+      "Brent.Paper2.Nonlinear.MatrixQuadraticResolvent"
     ],
     "audits": [
       "RootFreeEvenAudit",
-      "RootFreeResolventAudit"
+      "RootFreeResolventAudit",
+      "MatrixQuadraticResolventAudit"
     ]
   },
   {
@@ -83,13 +85,17 @@
       "Brent.Paper2.Nonlinear.EvenPencilFrame",
       "Brent.Paper2.Nonlinear.HomogeneousGraphParity",
       "Brent.Paper2.Nonlinear.DonorGraphPolynomial",
-      "Brent.Paper2.Nonlinear.DonorReferenceCofactors"
+      "Brent.Paper2.Nonlinear.DonorReferenceCofactors",
+      "Brent.Paper2.Nonlinear.DonorGraphCofactors",
+      "Brent.Paper2.Nonlinear.DonorGraphFactors"
     ],
     "audits": [
       "EvenPencilFrameAudit",
       "HomogeneousGraphParityAudit",
       "DonorGraphPolynomialAudit",
-      "DonorReferenceCofactorsAudit"
+      "DonorReferenceCofactorsAudit",
+      "DonorGraphCofactorsAudit",
+      "DonorGraphFactorsAudit"
     ]
   },
   {
@@ -242,12 +248,12 @@
     ]
   },
   {
-    "name": "cross-rank-01",
+    "name": "first-lower-cross-original-minor",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank01"
+      "Brent.Paper2.Nonlinear.CrossFirstLowerOriginalMinorCertificate"
     ],
     "audits": [
-      "CrossRank01Audit"
+      "CrossFirstLowerOriginalMinorAudit"
     ]
   },
   {
@@ -355,6 +361,44 @@
     ],
     "audits": [
       "SpectralDescentAxiomAudit"
+    ]
+  },
+  {
+    "name": "second-cross-original-minor",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossSecondOriginalMinorCertificate"
+    ],
+    "audits": [
+      "CrossSecondOriginalMinorAudit"
+    ]
+  },
+  {
+    "name": "spectral-anchor-pivots",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorSpectralCertificates"
+    ],
+    "audits": [
+      "SpectralJacobianCoordinatesAudit",
+      "ActualAnchorSpectralCoordinatesAudit",
+      "ActualAnchorSpectralCertificatesAudit"
+    ]
+  },
+  {
+    "name": "sparse-polynomial-certificates",
+    "targets": [
+      "Brent.Paper2.Archive.SparseExpressionTactic"
+    ],
+    "audits": [
+      "SparseExpressionAudit"
+    ]
+  },
+  {
+    "name": "donor-sparse-coefficient",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorGraphSparseCoefficient"
+    ],
+    "audits": [
+      "DonorGraphSparseCoefficientAudit"
     ]
   }
 ]
