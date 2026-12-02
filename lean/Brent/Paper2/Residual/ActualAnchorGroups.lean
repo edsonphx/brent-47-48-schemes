@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorMatrixOperations
 import Brent.Paper2.Residual.ActualAnchorData
 
 /-! Recompose the nine reference groups, including both divided
@@ -6,22 +7,6 @@ The alternate normalization uses the UNDIVIDED receiver in U. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
 local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
-def cache {m n : Nat} (A : Matrix (Fin m) (Fin n) F) :
-    Matrix (Fin m) (Fin n) F :=
-  let a := Array.ofFn fun i : Fin m => Array.ofFn fun j : Fin n => A i j
-  fun i j => (a.getD i.val #[]).getD j.val 0
-theorem cache_eq {m n : Nat} (A : Matrix (Fin m) (Fin n) F) :
-    cache A = A := by
-  ext i j
-  simp [cache,Array.getD,Fin.isLt]
-def inverse {n : Nat} (A : Matrix (Fin n) (Fin n) F) :
-    Matrix (Fin n) (Fin n) F :=
-  let a := Residual.InverseReplay.inverseArray (cache A)
-  fun i j => (a.getD i.val #[]).getD j.val 0
-theorem inverse_eq {n : Nat} (A : Matrix (Fin n) (Fin n) F) :
-    inverse A=Residual.InverseReplay.inverse A := by
-  change Residual.InverseReplay.inverse (cache A) = Residual.InverseReplay.inverse A
-  rw [cache_eq]
 def mode (g : Fin 9) : Nat := if g.val<5 then 0 else if g.val<7 then 1 else 2
 def moving (g : Fin 9) : Bool := g.val==1 || g.val==2
 def permute (m : Nat) (t : Slices) : Slices :=
@@ -29,8 +14,6 @@ def permute (m : Nat) (t : Slices) : Slices :=
 def combine (g : Fin 9) (t : Slices) (k : Fin 4) : M :=
   cache (∑ i : I, W g k i • (permute (mode g) t) i)
 def tt (g : Fin 9) (l : Fin 2) (k : Fin 4) : M := combine g (T l) k
-def normalReceiver (k : I) : M :=
-  if h : k.val<4 then velocity 0 ⟨k.val,h⟩ else 0
 def regularReceiver (g : Fin 9) (k : Fin 4) : M :=
   if g=1 then velocity 0 k else if g=2 then velocity 1 k
   else if mode g=0 then tt g 0 k

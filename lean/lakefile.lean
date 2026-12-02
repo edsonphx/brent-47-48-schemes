@@ -174,3 +174,12 @@ lean_lib PhysicalAnchorBindingAudit
 
 @[default_target]
 lean_lib RootFreeEvenAudit
+
+@[default_target]
+lean_lib ActualAnchorDerivativeEntriesAudit
+
+@[default_target]
+lean_lib ActualAnchorPowerTableBindingAudit
+
+@[default_target]
+lean_lib ActualAnchorNaturalEntryTransportAudit

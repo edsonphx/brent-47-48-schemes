@@ -202,3 +202,6 @@ import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.Paper2.Nonlinear.Pairing0
+import Brent.Paper2.Residual.ActualAnchorDerivativeEntries
+import Brent.Paper2.Residual.ActualAnchorPowerTableBinding
+import Brent.Paper2.Residual.ActualAnchorNaturalEntryTransport
