@@ -85,3 +85,4 @@ import Brent.Paper2.Spectral.JointProjectors
 import Brent.Paper2.Nonlinear.RegularReferenceSandwich
 
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
+import Brent.Paper2.Archive.Ambient.PolynomialJets
