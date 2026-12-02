@@ -137,18 +137,16 @@ open Agent55OddRankAlternative (rawZero cubic coordinate_formula)
 theorem physical_cubic_eval (c d : K) :
     equation Agent30OddRankActual.physical c d 0 =
       CubicReduction.eval cubic c d := by
-  have h := Receiving.ActualGenericCrossRows.polyCubic_binding
-    (Agent34PhysicalUnits.actual_openChart 0 0)
+  have h := Agent44OddClosure.polynomial_equation_binding 0 (by decide)
   have h' := congrArg (MvPolynomial.eval (![c,d] : Fin 2 → K)) h
   have hl : MvPolynomial.eval (![c,d] : Fin 2 → K)
-      (CrossPolynomialOperator.polyCubic
-        (CrossPolynomialOperator.physicalData base firstRoot secondRoot)) =
+      (polyEquation Agent30OddRankActual.physical 0) =
         equation Agent30OddRankActual.physical c d 0 := by
-    simpa [equation,CrossPolynomialOperator.cubic,
-      CrossPolynomialOperator.physicalData,Agent30OddRankActual.physical,
-      Agent30OddRankActual.physicalRef] using
-        (CrossPolynomialOperator.eval_polyCubic (RingHom.id K)
-          (CrossPolynomialOperator.physicalData base firstRoot secondRoot) c d)
+    have hm : Agent30OddRankActual.physical.map (RingHom.id K) =
+        Agent30OddRankActual.physical := by
+      simp [Data.map,CrossPolynomialOperator.Ref.map]
+    simpa [hm] using (eval_equation (RingHom.id K)
+      Agent30OddRankActual.physical c d 0)
   rw [hl] at h'
   simpa [Receiving.ActualCrossQuotient.cubicPoly,CubicReduction.eval,
     CubicReduction.mapCoeff,cubic] using h'
@@ -158,12 +156,12 @@ theorem physical_slopes :
     qd Agent30OddRankActual.physical=cubic.d := by
   have hq := Agent64OddPivot.actual_chart_quadratics
   have h := Agent34PhysicalUnits.actual_openChart 0 0
-  have hp := Receiving.ActualCubic.chart_pure_cubic h
+  have hp := Receiving.ActualCrossReduction.cubic_coeffs h
   constructor
   · rw [qc,physical_cubic_eval]
     simp [CubicReduction.eval,cubic,hq.1,hp.1]
   · rw [qd,physical_cubic_eval]
-    simp [CubicReduction.eval,cubic,hq.2,hp.2]
+    simp [CubicReduction.eval,cubic,hq.2,hp.2.1]
 
 theorem coordinate_d_formula :
     vector 16=rawZero.d-(rawZero.ccd/cubic.ccd)*cubic.d := by
@@ -202,7 +200,8 @@ theorem marked_odd_of_tangent
   · exact Agent44OddClosure.interior_rows hx i h
   · by_cases hb : i.val<168
     · apply Agent30OddRankElimination.boundary_divisibility vector i (by omega) hb
-      rw [← Agent44OddClosure.evalIndex_decode _,Agent44OddClosure.boundary_physical_binding]
+      rw [← Agent44OddClosure.evalIndex_decode (Fin.ofNat 64 (i.val-104)),
+        Agent44OddClosure.boundary_physical_binding]
       rw [hB _] <;> rfl
     · apply Agent30OddRankElimination.constant_divisibility vector i (by omega)
       by_cases hin : i.val<232
