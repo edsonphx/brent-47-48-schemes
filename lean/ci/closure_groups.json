@@ -920,5 +920,25 @@
       "RelativeGraphSourceCoreAudit",
       "RelativeSourceCoordinatesAudit"
     ]
+  },
+  {
+    "name": "agent1-singular-pencil-cofactors",
+    "targets": [
+      "Brent.Paper2.Nonlinear.AdjugatePencilTranslation",
+      "Brent.Paper2.Nonlinear.PencilCoefficientData",
+      "Brent.Paper2.Nonlinear.PairedPencilFactorization",
+      "Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization",
+      "Brent.Paper2.Nonlinear.ReceivingAdjugateFrame",
+      "Brent.Paper2.Nonlinear.SourceAdjugateFrame",
+      "Brent.Paper2.Nonlinear.PfaffianCongruenceWords"
+    ],
+    "audits": [
+      "PfaffianCongruenceAudit",
+      "AdjugatePencilTranslationAudit",
+      "PairedPencilFactorizationAudit",
+      "ReceivingAdjugateFrameAudit",
+      "ReducedEvenPencilFactorizationAudit",
+      "SourceAdjugateFrameAudit"
+    ]
   }
 ]

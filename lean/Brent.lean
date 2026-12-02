@@ -715,3 +715,10 @@ import Brent.Paper2.Spectral.SplitRoots
 import Brent.Paper2.Spectral.SquareZeroTaylor
 import Brent.RankCertificate
 import Brent.RankReplay
+import Brent.Paper2.Nonlinear.AdjugatePencilTranslation
+import Brent.Paper2.Nonlinear.PencilCoefficientData
+import Brent.Paper2.Nonlinear.PairedPencilFactorization
+import Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization
+import Brent.Paper2.Nonlinear.ReceivingAdjugateFrame
+import Brent.Paper2.Nonlinear.SourceAdjugateFrame
+import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
