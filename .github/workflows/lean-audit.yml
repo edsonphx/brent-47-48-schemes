@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 lean/ci/test_source_audit.py
       - run: python3 lean/ci/source_audit.py receipts/source-audit.json --strict
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -70,8 +71,17 @@ jobs:
       - name: Explicit public frontier module
         working-directory: lean
         run: |
-          set -o pipefail
+          set -euxo pipefail
+          lake build +Brent.Paper2.Nonlinear.Agent111FinalIntegration \
+            +Brent.Paper2.Nonlinear.Agent2GraphDerivativeHandoff \
+            +Brent.Paper2.Nonlinear.Agent2RegularRootJet \
+            +Brent.Paper2.Nonlinear.Agent3SquareCrossEquivalence \
+            +Brent.Paper2.Nonlinear.Agent5IntegrationBridge \
+            +Brent.Paper2.Nonlinear.Agent130MarkedRows \
+            +Brent.Paper2.Nonlinear.Agent138MarkedDivisibility 2>&1 | tee ../receipts/frontier-build.log
           { /usr/bin/time -v lake env lean Brent/Paper2/Nonlinear/Agent111FinalIntegration.lean; } 2>&1 | tee ../receipts/public-module.log
+          lake env lean Agent5IntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
+          python3 ci/check_axioms.py Agent5IntegrationAudit.lean ../receipts/integration-axioms.log | tee ../receipts/integration-axioms-check.txt
       - name: Baseline axiom audit
         working-directory: lean
         run: |

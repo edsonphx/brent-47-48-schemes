@@ -39,7 +39,7 @@ def eval (p : Pair R) : S := f p.even+f p.odd*y
 
 @[simp] theorem eval_neg (p : Pair R) :
     eval f y (neg p) = -eval f y p := by
-  simp [eval,neg]
+  simp [eval,neg,add_comm]
 
 @[simp] theorem eval_scale (r : R) (p : Pair R) :
     eval f y (scale r p) = f r*eval f y p := by

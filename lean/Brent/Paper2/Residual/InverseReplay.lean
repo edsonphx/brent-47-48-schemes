@@ -16,7 +16,7 @@ def inverseArray {F : Type*} [Field F] [DecidableEq F] {n : Nat}
       else if i.val=j.val-n then 1 else 0).toArray).toArray
   for k in List.range n do
     let some r := (List.range n).find? (fun i =>
-      decide (k≤i) && (a[i]![k]! != 0)) | return #[]
+      decide (k≤i) && decide (a[i]![k]! ≠ 0)) | return #[]
     let row := a[r]!
     a := a.set! r a[k]!
     a := a.set! k (row.map fun x => x / row[k]!)
@@ -25,7 +25,7 @@ def inverseArray {F : Type*} [Field F] [DecidableEq F] {n : Nat}
       if i != k then
         let old := a[i]!
         let c := old[k]!
-        if c != 0 then
+        if c ≠ 0 then
           a := a.set! i ((List.range (2*n)).map
             (fun j => old[j]! - c*pivot[j]!)).toArray
   return a.map (fun r => r.extract n (2*n))

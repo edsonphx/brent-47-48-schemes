@@ -30,7 +30,7 @@ def mask(s):
                     i+=1
         else: i+=1
     return "".join(o)
-graph={}; missing=[]; external=set(); findings=[]; dupimports=[]; decl=collections.defaultdict(list)
+graph={}; missing=[]; external=set(); findings=[]; audit_commands=[]; dupimports=[]; decl=collections.defaultdict(list)
 tokens=re.compile(r"\b(?:sorry|admit|sorryAx|axiom|axioms|native_decide|unsafe|decide|ring|ring_nf|norm_num)\b|set_option\s+maxHeartbeats\s+0\b|set_option\s+maxRecDepth\s+(?:0|[0-9]{5,})\b")
 for m,f in mods.items():
     s=mask((root/f).read_text())
@@ -51,7 +51,14 @@ for m,f in mods.items():
         x=re.match(r"(?:(?:protected|noncomputable|unsafe|partial|private)\s+)*(?:theorem|lemma|def|abbrev|axiom|opaque|structure|class|inductive)\s+([^\s(:{]+)",t)
         if x and not t.startswith("private "):
             decl[".".join([v for k,v in scopes if k=="ns"]+[x[1]])].append([f,n])
-        findings.extend([f,n,x[0]] for x in tokens.finditer(l))
+        # An axiom dependency query is not an axiom declaration. Exempt only
+        # the exact `axioms` token of the command, never the file or line.
+        query=re.match(r"^\s*#print[ \t]+(axioms)\b",l)
+        for x in tokens.finditer(l):
+            if query and x.span()==query.span(1):
+                audit_commands.append([f,n,x[0]])
+            else:
+                findings.append([f,n,x[0]])
 sys.setrecursionlimit(10000)
 color={}; stack=[]; cycles=[]; order=[]
 def visit(m):
@@ -70,8 +77,8 @@ def closure(m):
     return sorted(seen)
 roots=["Brent","Brent.Paper2.Nonlinear.Agent111FinalIntegration"]
 closures={m:closure(m) for m in roots}
-blocked=[x for x in findings if x[2] in {"sorry","admit","sorryAx","axiom","axioms"} and not (x[2]=="axioms" and (root/x[0]).name.startswith("Agent6") )]
-report={"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip(),"files":len(files),"bytes":sum((root/f).stat().st_size for f in files),"graph":graph,"topological_order":order if not cycles else None,"closures":closures,"outside_closure":{m:sorted(set(mods)-set(c)) for m,c in closures.items()},"missing_project_imports":missing,"external_imports":sorted(external),"cycles":cycles,"duplicate_imports":dupimports,"duplicate_declaration_candidates":{k:v for k,v in decl.items() if len(v)>1},"findings":findings,"blocking_candidates":blocked,"counts":dict(collections.Counter(x[2] for x in findings))}
+blocked=[x for x in findings if x[2] in {"sorry","admit","sorryAx","axiom","axioms"}]
+report={"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip(),"files":len(files),"bytes":sum((root/f).stat().st_size for f in files),"graph":graph,"topological_order":order if not cycles else None,"closures":closures,"outside_closure":{m:sorted(set(mods)-set(c)) for m,c in closures.items()},"missing_project_imports":missing,"external_imports":sorted(external),"cycles":cycles,"duplicate_imports":dupimports,"duplicate_declaration_candidates":{k:v for k,v in decl.items() if len(v)>1},"findings":findings,"axiom_query_commands":audit_commands,"blocking_candidates":blocked,"counts":dict(collections.Counter(x[2] for x in findings))}
 out=pathlib.Path(sys.argv[1]); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
 print(json.dumps({k:report[k] for k in ["commit","files","bytes","counts","missing_project_imports","cycles","blocking_candidates"]},indent=2))
 print("Closure sizes:",{m:len(c) for m,c in closures.items()})

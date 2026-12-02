@@ -44,7 +44,7 @@ theorem omitted_eval_isUnit (eigenvalue : I → R)
     IsUnit ((omitted eigenvalue i).eval (eigenvalue i)) := by
   rw [omitted_eval]
   classical
-  apply IsUnit.prod
+  apply IsUnit.prod_iff.mpr
   intro j hj
   exact h i j (Ne.symm (Finset.mem_erase.mp hj).1)
 

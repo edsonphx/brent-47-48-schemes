@@ -31,7 +31,7 @@ theorem root_swap (Hl Hm Jl Jm N q r : S)
         calc
           _ = (Hm*Jl*N*Jm)*q*Hm := by noncomm_ring
           _ = _ := by rw [← (hq (Hm*Jl*N*Jm)).eq]; noncomm_ring
-      _ = _ := by rw [h4,← (hr (Hm*Jl*N)).eq]; noncomm_ring
+      _ = _ := by rw [h4,mul_assoc q,← (hr (Hm*Jl*N)).eq]; noncomm_ring
   unfold cross
   calc
     _ = Hm*Jl*Hl*Jm*N*Jl*Hm-Hm*Jl*N*Jm*Hl*Jl*Hm := by noncomm_ring

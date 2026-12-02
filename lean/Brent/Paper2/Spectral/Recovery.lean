@@ -84,8 +84,16 @@ theorem recover_slice (P Ref : (Matrix ι ι R)ˣ) (G S : Matrix ι ι R)
         (↑Ref⁻¹ : Matrix ι ι R)*((P : Matrix ι ι R)*(↑P⁻¹ : Matrix ι ι R))*
         (Ref : Matrix ι ι R) := by noncomm_ring
       _ = S := by simp [mul_assoc]
-  conv_lhs => rw [hS',hd]
-  exact diagonal_factor_expansion _ _ _ a b
+  change S a b = ∑ j, D j j * (P : Matrix ι ι R) a j *
+    ((↑P⁻¹ : Matrix ι ι R)*(Ref : Matrix ι ι R)) j b
+  calc
+    S a b = ((P : Matrix ι ι R)*D*((↑P⁻¹ : Matrix ι ι R)*(Ref : Matrix ι ι R))) a b :=
+      congrArg (fun M : Matrix ι ι R => M a b) hS'
+    _ = ((P : Matrix ι ι R)*Matrix.diagonal (fun i => D i i)*
+        ((↑P⁻¹ : Matrix ι ι R)*(Ref : Matrix ι ι R))) a b :=
+      congrArg (fun M : Matrix ι ι R => ((P : Matrix ι ι R)*M*
+        ((↑P⁻¹ : Matrix ι ι R)*(Ref : Matrix ι ι R))) a b) hd
+    _ = _ := diagonal_factor_expansion _ _ _ a b
 
 end Recovery
 end Brent.Paper2.Spectral

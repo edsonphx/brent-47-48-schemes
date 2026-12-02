@@ -28,12 +28,18 @@ theorem det_int_ne_zero_of_modular {p : Nat}
     M.det≠0 := by
   intro hm
   apply h
-  rw [← Int.cast_det,hm,Int.cast_zero]
+  have hd : (Int.castRingHom (ZMod p)) M.det =
+      (M.map (Int.castRingHom (ZMod p))).det :=
+    (Int.castRingHom (ZMod p)).map_det M
+  rw [← hd,hm,map_zero]
 
 theorem det_rat_ne_zero_of_int
     (M : Matrix (Fin n) (Fin n) Int) (h : M.det≠0) :
     (M.map (Int.castRingHom Rat)).det≠0 := by
-  rw [← Int.cast_det]
+  have hd : (Int.castRingHom Rat) M.det =
+      (M.map (Int.castRingHom Rat)).det := (Int.castRingHom Rat).map_det M
+  rw [← hd]
+  change (M.det : Rat) ≠ 0
   exact_mod_cast h
 
 end Brent.Paper2.Residual.ModularMinor

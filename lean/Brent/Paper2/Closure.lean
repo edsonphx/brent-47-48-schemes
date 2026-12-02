@@ -70,7 +70,8 @@ theorem ambient_ideal_eq {ι κ μ : Type*} [Fintype κ] [Fintype μ]
   apply le_antisymm
   · apply Ideal.span_le.mpr
     rintro _ ⟨j,rfl⟩
-    have h1 := Ideal.mem_sup_left (hemb j)
+    have h1 : f j-E.mulVec c j ∈ equationsIdeal n ⊔ equationsIdeal c :=
+      Ideal.mem_sup_left (hemb j)
     have h2 : E.mulVec c j ∈ equationsIdeal n ⊔ equationsIdeal c :=
       matrix_combination_mem _ _ _ (fun l => Ideal.mem_sup_right (mem_equationsIdeal c l)) j
     simpa using Ideal.add_mem _ h1 h2
