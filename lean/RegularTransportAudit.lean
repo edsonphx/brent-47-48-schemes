@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.RegularValueTransport
 import Brent.Paper2.Nonlinear.RegularMatrixTransport
+import Brent.Paper2.Archive.Ambient.SeriesJets
 
 /-! Focused transitive trust audit for the regular-value transport.
 This audit does not assert that the physical graph tangent obligations
@@ -33,3 +34,14 @@ or the final DPS48 dimension theorem have been discharged. -/
 #print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_det
 #print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_det_unit
 #print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_inverse_eq
+
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_mul
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_C
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_X
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_C
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_fst
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_snd
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_eq_of_fraction
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_eval_constant

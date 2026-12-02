@@ -26,3 +26,14 @@ import Brent.Paper2.Spectral.Projectors
 import Brent.Paper2.Spectral.Riccati
 import Brent.Paper2.Spectral.SplitRoots
 import Brent.Paper2.Spectral.GraphOperators
+import Brent.Paper2.Nonlinear.VertexFactorization
+import Brent.Paper2.Core
+import Brent.Paper2.Geometry.CommonTotalFrame
+import Brent.Paper2.Archive.SparseRat
+import Brent.Paper2.Spectral.InvariantGraph
+import Brent.Paper2.Spectral.GraphTransport
+import Brent.Paper2.Nonlinear.SkewDet
+import Brent.Paper2.Nonlinear.DonorInverse
+import Brent.Paper2.Residual.CertifiedInverse
+import Brent.Paper2.Nonlinear.WeightedCofactor
+import Brent.Paper2.Archive.Ambient.SeriesJets
