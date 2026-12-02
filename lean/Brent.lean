@@ -476,3 +476,7 @@ import Brent.Paper2.Nonlinear.Worker15
 import Brent.Paper2.Nonlinear.Worker16
 import Brent.Paper2.Nonlinear.Worker17
 import Brent.Paper2.Nonlinear.ActualPureCubic
+import Brent.Paper2.Nonlinear.Worker19
+import Brent.Paper2.Nonlinear.ActualMixedCubic
+import Brent.Paper2.Nonlinear.FixedRulingPolarization
+import Brent.Paper2.Nonlinear.ActualCubicClosure
