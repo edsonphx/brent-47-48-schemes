@@ -10,12 +10,29 @@ import Brent.Paper2.Geometry.CommonTotalFrame
 import Brent.Paper2.Geometry.MarkedDimensionComparison
 import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Geometry.PolynomialAdicTransfer
+import Brent.LocalHomDimension
+import Brent.AffineGerm
+import Brent.Paper2.Geometry.FullRankFamily
+import Brent.Paper2.Geometry.CoordinatePrimeChain
+import Brent.Paper2.Geometry.FormalFamilyChain
+import Brent.Paper2.Geometry.RationalClosedPoint
+import Brent.Paper2.Geometry.Specialization
+import Brent.Paper2.Geometry.LocalArc
+import Brent.Paper2.Ambient.QSeriesUniqueness
+import Brent.Paper2.Ambient.QSeriesRational
+import Brent.Paper2.Ambient.FundamentalMatrix
+import Brent.Paper2.Ambient.RationalCausality
+import Brent.Paper2.Ambient.TransportODE
+import Brent.Paper2.Nonlinear.CubicSmooth
+import Brent.Paper2.Nonlinear.OddRulingData
 import Lean.Util.CollectAxioms
 
 /-! Transitive kernel axiom checks for formal slice elimination, coefficientwise
-integration, and geometric dimension transfer. Full signatures expose the
-algebraic hypotheses used by each statement. The shared collector visits each
-dependency once and rejects axioms outside the production whitelist.
+integration, formal family chains, and dimension at rational closed points.
+The audit also covers the exact cubic smoothness and odd-ruling input
+certificates. Full signatures expose the algebraic hypotheses used by each
+statement. The shared collector visits each dependency once and rejects axioms
+outside the production whitelist.
 -/
 
 #check @Brent.Paper2.Ambient.QuotientTransfer.ker_quotient_comp
@@ -104,6 +121,123 @@ dependency once and rejects axioms outside the production whitelist.
 #check @Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap_poly
 #check @Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap_surjective
 #check @Brent.Paper2.Geometry.PolynomialAdicTransfer.lift_marked_chain
+
+#check @Brent.ringKrullDim_le_of_maximalIdeal_le
+#check @Brent.coeff_zero_eq'
+#check @Brent.mem_idealOfVars_iff
+#check @Brent.idealOfVars_eq_ker
+#check @Brent.idealOfVars_isMaximal
+#check @Brent.AffineGerm
+#check @Brent.killFirst
+#check @Brent.killFirst_comp
+#check @Brent.killFirst_all
+#check @Brent.killFirst_ker_isPrime
+#check @Brent.killFirst_ker_lt
+#check @Brent.killFirst_ker_last
+#check @Brent.le_idealOfVars_height
+#check @Brent.le_ringKrullDim_affineGerm
+#check @Brent.axisJet
+#check @Brent.fst_axisJet
+#check @Brent.snd_axisJet
+#check @Brent.axisJet_unit
+#check @Brent.germJet
+#check @Brent.germJet_algebraMap
+#check @Brent.constantCoeff_eq_zero_of_mk'_mem
+#check @Brent.fst_germJet_of_mem
+#check @Brent.sub_linear_mem_sq
+#check @Brent.mem_sq_of_germJet
+#check @Brent.Paper2.Geometry.FullRankFamily.surjective_of_selected_minor
+#check @Brent.Paper2.Geometry.FullRankFamily.dimension_from_formal_family
+#check @Brent.Paper2.Geometry.CoordinatePrimeChain.S
+#check @Brent.Paper2.Geometry.CoordinatePrimeChain.chain
+#check @Brent.Paper2.Geometry.CoordinatePrimeChain.chain_length
+#check @Brent.Paper2.Geometry.CoordinatePrimeChain.chain_head
+#check @Brent.Paper2.Geometry.FormalFamilyChain.exists_chain
+#check @Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst
+#check @Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst_comp
+#check @Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst_all
+#check @Brent.Paper2.Geometry.RationalClosedPoint.step_strict
+#check @Brent.Paper2.Geometry.RationalClosedPoint.chain
+#check @Brent.Paper2.Geometry.RationalClosedPoint.chain_last
+#check @Brent.Paper2.Geometry.RationalClosedPoint.height_eval
+#check @Brent.Paper2.Geometry.RationalClosedPoint.local_eq_global
+#check @Brent.Paper2.Geometry.Specialization.ker_le_of_dominant_divisor
+#check @Brent.Paper2.Geometry.Specialization.strict_primes_of_dominant_divisor
+#check @Brent.Paper2.Geometry.Specialization.minor_nonzero
+#check @Brent.Paper2.Geometry.LocalArc.denominators_unit
+#check @Brent.Paper2.Geometry.LocalArc.arcAtMark
+#check @Brent.Paper2.Geometry.LocalArc.arcAtMark_algebraMap
+#check @Brent.Paper2.Geometry.LocalArc.witness_survives
+#check @Brent.Paper2.Ambient.QSeriesUniqueness.initial_value_unique
+#check @Brent.Paper2.Ambient.QSeriesUniqueness.invariant_of_zero_derivative
+#check @Brent.Paper2.Ambient.QSeriesRational.Close
+#check @Brent.Paper2.Ambient.QSeriesRational.add_close
+#check @Brent.Paper2.Ambient.QSeriesRational.neg_close
+#check @Brent.Paper2.Ambient.QSeriesRational.mul_close
+#check @Brent.Paper2.Ambient.QSeriesRational.unitInv
+#check @Brent.Paper2.Ambient.QSeriesRational.mul_unitInv
+#check @Brent.Paper2.Ambient.QSeriesRational.unitInv_mul
+#check @Brent.Paper2.Ambient.QSeriesRational.unitInv_constant
+#check @Brent.Paper2.Ambient.QSeriesRational.inv_close
+#check @Brent.Paper2.Ambient.FundamentalMatrix.PS
+#check @Brent.Paper2.Ambient.FundamentalMatrix.Mat
+#check @Brent.Paper2.Ambient.FundamentalMatrix.field
+#check @Brent.Paper2.Ambient.FundamentalMatrix.causal
+#check @Brent.Paper2.Ambient.FundamentalMatrix.axis
+#check @Brent.Paper2.Ambient.FundamentalMatrix.fundamental
+#check @Brent.Paper2.Ambient.FundamentalMatrix.initial
+#check @Brent.Paper2.Ambient.FundamentalMatrix.derivative_entry
+#check @Brent.Paper2.Ambient.FundamentalMatrix.unit
+#check @Brent.Paper2.Ambient.FundamentalMatrix.lifted
+#check @Brent.Paper2.Ambient.FundamentalMatrix.fundamental_solution
+#check @Brent.Paper2.Ambient.FundamentalMatrix.equationsIdeal_unit_matrix
+#check @Brent.Paper2.Ambient.FundamentalMatrix.ideal_transport
+#check @Brent.Paper2.Ambient.RationalCausality.Close
+#check @Brent.Paper2.Ambient.RationalCausality.add_close
+#check @Brent.Paper2.Ambient.RationalCausality.neg_close
+#check @Brent.Paper2.Ambient.RationalCausality.mul_close
+#check @Brent.Paper2.Ambient.RationalCausality.inv_close
+#check @Brent.Paper2.Ambient.TransportODE.initial_value_unique
+#check @Brent.Paper2.Ambient.TransportODE.invariant_of_zero_derivative
+#check @Brent.Paper2.Nonlinear.CubicSmooth.cubic
+#check @Brent.Paper2.Nonlinear.CubicSmooth.exp2
+#check @Brent.Paper2.Nonlinear.CubicSmooth.exp4
+#check @Brent.Paper2.Nonlinear.CubicSmooth.partials
+#check @Brent.Paper2.Nonlinear.CubicSmooth.monomial
+#check @Brent.Paper2.Nonlinear.CubicSmooth.partialDerivative
+#check @Brent.Paper2.Nonlinear.CubicSmooth.colPartial
+#check @Brent.Paper2.Nonlinear.CubicSmooth.colMon
+#check @Brent.Paper2.Nonlinear.CubicSmooth.macaulay
+#check @Brent.Paper2.Nonlinear.CubicSmooth.columns
+#check @Brent.Paper2.Nonlinear.CubicSmooth.minor
+#check @Brent.Paper2.Nonlinear.CubicSmooth.F
+#check @Brent.Paper2.Nonlinear.CubicSmooth.minorF
+#check @Brent.Paper2.Nonlinear.CubicSmooth.inverse_entries
+#check @Brent.Paper2.Nonlinear.CubicSmooth.minor_nonzero
+#check @Brent.Paper2.Nonlinear.CubicSmooth.minor_nonzero_cast
+#check @Brent.Paper2.Nonlinear.CubicSmooth.eval_column
+#check @Brent.Paper2.Nonlinear.CubicSmooth.no_singular
+#check @Brent.Paper2.Nonlinear.CubicSmooth.graph_diagonal
+#check @Brent.Paper2.Nonlinear.CubicSmooth.origin
+#check @Brent.Paper2.Nonlinear.OddRuling.F
+#check @Brent.Paper2.Nonlinear.OddRuling.raw
+#check @Brent.Paper2.Nonlinear.OddRuling.red
+#check @Brent.Paper2.Nonlinear.OddRuling.val
+#check @Brent.Paper2.Nonlinear.OddRuling.A
+#check @Brent.Paper2.Nonlinear.OddRuling.cg
+#check @Brent.Paper2.Nonlinear.OddRuling.p
+#check @Brent.Paper2.Nonlinear.OddRuling.M
+#check @Brent.Paper2.Nonlinear.OddRuling.R
+#check @Brent.Paper2.Nonlinear.OddRuling.Om
+#check @Brent.Paper2.Nonlinear.OddRuling.Z
+#check @Brent.Paper2.Nonlinear.OddRuling.mix
+#check @Brent.Paper2.Nonlinear.OddRuling.ell
+#check @Brent.Paper2.Nonlinear.OddRuling.mu
+#check @Brent.Paper2.Nonlinear.OddRuling.points
+#check @Brent.Paper2.Nonlinear.OddRuling.boundaryPoints
+#check @Brent.Paper2.Nonlinear.OddRuling.selected
+#check @Brent.Paper2.Nonlinear.OddRuling.denominator_units
+#check @Brent.Paper2.Nonlinear.OddRuling.root_values
 
 open Lean in
 run_cmd do
@@ -195,7 +329,123 @@ run_cmd do
     ``Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap,
     ``Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap_poly,
     ``Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap_surjective,
-    ``Brent.Paper2.Geometry.PolynomialAdicTransfer.lift_marked_chain]
+    ``Brent.Paper2.Geometry.PolynomialAdicTransfer.lift_marked_chain,
+    ``Brent.ringKrullDim_le_of_maximalIdeal_le,
+    ``Brent.coeff_zero_eq',
+    ``Brent.mem_idealOfVars_iff,
+    ``Brent.idealOfVars_eq_ker,
+    ``Brent.idealOfVars_isMaximal,
+    ``Brent.AffineGerm,
+    ``Brent.killFirst,
+    ``Brent.killFirst_comp,
+    ``Brent.killFirst_all,
+    ``Brent.killFirst_ker_isPrime,
+    ``Brent.killFirst_ker_lt,
+    ``Brent.killFirst_ker_last,
+    ``Brent.le_idealOfVars_height,
+    ``Brent.le_ringKrullDim_affineGerm,
+    ``Brent.axisJet,
+    ``Brent.fst_axisJet,
+    ``Brent.snd_axisJet,
+    ``Brent.axisJet_unit,
+    ``Brent.germJet,
+    ``Brent.germJet_algebraMap,
+    ``Brent.constantCoeff_eq_zero_of_mk'_mem,
+    ``Brent.fst_germJet_of_mem,
+    ``Brent.sub_linear_mem_sq,
+    ``Brent.mem_sq_of_germJet,
+    ``Brent.Paper2.Geometry.FullRankFamily.surjective_of_selected_minor,
+    ``Brent.Paper2.Geometry.FullRankFamily.dimension_from_formal_family,
+    ``Brent.Paper2.Geometry.CoordinatePrimeChain.S,
+    ``Brent.Paper2.Geometry.CoordinatePrimeChain.chain,
+    ``Brent.Paper2.Geometry.CoordinatePrimeChain.chain_length,
+    ``Brent.Paper2.Geometry.CoordinatePrimeChain.chain_head,
+    ``Brent.Paper2.Geometry.FormalFamilyChain.exists_chain,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst_comp,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst_all,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.step_strict,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.chain,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.chain_last,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.height_eval,
+    ``Brent.Paper2.Geometry.RationalClosedPoint.local_eq_global,
+    ``Brent.Paper2.Geometry.Specialization.ker_le_of_dominant_divisor,
+    ``Brent.Paper2.Geometry.Specialization.strict_primes_of_dominant_divisor,
+    ``Brent.Paper2.Geometry.Specialization.minor_nonzero,
+    ``Brent.Paper2.Geometry.LocalArc.denominators_unit,
+    ``Brent.Paper2.Geometry.LocalArc.arcAtMark,
+    ``Brent.Paper2.Geometry.LocalArc.arcAtMark_algebraMap,
+    ``Brent.Paper2.Geometry.LocalArc.witness_survives,
+    ``Brent.Paper2.Ambient.QSeriesUniqueness.initial_value_unique,
+    ``Brent.Paper2.Ambient.QSeriesUniqueness.invariant_of_zero_derivative,
+    ``Brent.Paper2.Ambient.QSeriesRational.Close,
+    ``Brent.Paper2.Ambient.QSeriesRational.add_close,
+    ``Brent.Paper2.Ambient.QSeriesRational.neg_close,
+    ``Brent.Paper2.Ambient.QSeriesRational.mul_close,
+    ``Brent.Paper2.Ambient.QSeriesRational.unitInv,
+    ``Brent.Paper2.Ambient.QSeriesRational.mul_unitInv,
+    ``Brent.Paper2.Ambient.QSeriesRational.unitInv_mul,
+    ``Brent.Paper2.Ambient.QSeriesRational.unitInv_constant,
+    ``Brent.Paper2.Ambient.QSeriesRational.inv_close,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.PS,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.Mat,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.field,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.causal,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.axis,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.fundamental,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.initial,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.derivative_entry,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.unit,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.lifted,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.fundamental_solution,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.equationsIdeal_unit_matrix,
+    ``Brent.Paper2.Ambient.FundamentalMatrix.ideal_transport,
+    ``Brent.Paper2.Ambient.RationalCausality.Close,
+    ``Brent.Paper2.Ambient.RationalCausality.add_close,
+    ``Brent.Paper2.Ambient.RationalCausality.neg_close,
+    ``Brent.Paper2.Ambient.RationalCausality.mul_close,
+    ``Brent.Paper2.Ambient.RationalCausality.inv_close,
+    ``Brent.Paper2.Ambient.TransportODE.initial_value_unique,
+    ``Brent.Paper2.Ambient.TransportODE.invariant_of_zero_derivative,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.cubic,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.exp2,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.exp4,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.partials,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.monomial,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.partialDerivative,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.colPartial,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.colMon,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.macaulay,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.columns,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.minor,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.F,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.minorF,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.inverse_entries,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.minor_nonzero,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.minor_nonzero_cast,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.eval_column,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.no_singular,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.graph_diagonal,
+    ``Brent.Paper2.Nonlinear.CubicSmooth.origin,
+    ``Brent.Paper2.Nonlinear.OddRuling.F,
+    ``Brent.Paper2.Nonlinear.OddRuling.raw,
+    ``Brent.Paper2.Nonlinear.OddRuling.red,
+    ``Brent.Paper2.Nonlinear.OddRuling.val,
+    ``Brent.Paper2.Nonlinear.OddRuling.A,
+    ``Brent.Paper2.Nonlinear.OddRuling.cg,
+    ``Brent.Paper2.Nonlinear.OddRuling.p,
+    ``Brent.Paper2.Nonlinear.OddRuling.M,
+    ``Brent.Paper2.Nonlinear.OddRuling.R,
+    ``Brent.Paper2.Nonlinear.OddRuling.Om,
+    ``Brent.Paper2.Nonlinear.OddRuling.Z,
+    ``Brent.Paper2.Nonlinear.OddRuling.mix,
+    ``Brent.Paper2.Nonlinear.OddRuling.ell,
+    ``Brent.Paper2.Nonlinear.OddRuling.mu,
+    ``Brent.Paper2.Nonlinear.OddRuling.points,
+    ``Brent.Paper2.Nonlinear.OddRuling.boundaryPoints,
+    ``Brent.Paper2.Nonlinear.OddRuling.selected,
+    ``Brent.Paper2.Nonlinear.OddRuling.denominator_units,
+    ``Brent.Paper2.Nonlinear.OddRuling.root_values]
   let mut state : Lean.CollectAxioms.State := {}
   for declaration in declarations do
     let (_, nextState) := ((Lean.CollectAxioms.collect declaration).run env).run state
@@ -291,3 +541,120 @@ run_cmd do
 #print axioms Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap_poly
 #print axioms Brent.Paper2.Geometry.PolynomialAdicTransfer.seriesMap_surjective
 #print axioms Brent.Paper2.Geometry.PolynomialAdicTransfer.lift_marked_chain
+
+#print axioms Brent.ringKrullDim_le_of_maximalIdeal_le
+#print axioms Brent.coeff_zero_eq'
+#print axioms Brent.mem_idealOfVars_iff
+#print axioms Brent.idealOfVars_eq_ker
+#print axioms Brent.idealOfVars_isMaximal
+#print axioms Brent.AffineGerm
+#print axioms Brent.killFirst
+#print axioms Brent.killFirst_comp
+#print axioms Brent.killFirst_all
+#print axioms Brent.killFirst_ker_isPrime
+#print axioms Brent.killFirst_ker_lt
+#print axioms Brent.killFirst_ker_last
+#print axioms Brent.le_idealOfVars_height
+#print axioms Brent.le_ringKrullDim_affineGerm
+#print axioms Brent.axisJet
+#print axioms Brent.fst_axisJet
+#print axioms Brent.snd_axisJet
+#print axioms Brent.axisJet_unit
+#print axioms Brent.germJet
+#print axioms Brent.germJet_algebraMap
+#print axioms Brent.constantCoeff_eq_zero_of_mk'_mem
+#print axioms Brent.fst_germJet_of_mem
+#print axioms Brent.sub_linear_mem_sq
+#print axioms Brent.mem_sq_of_germJet
+#print axioms Brent.Paper2.Geometry.FullRankFamily.surjective_of_selected_minor
+#print axioms Brent.Paper2.Geometry.FullRankFamily.dimension_from_formal_family
+#print axioms Brent.Paper2.Geometry.CoordinatePrimeChain.S
+#print axioms Brent.Paper2.Geometry.CoordinatePrimeChain.chain
+#print axioms Brent.Paper2.Geometry.CoordinatePrimeChain.chain_length
+#print axioms Brent.Paper2.Geometry.CoordinatePrimeChain.chain_head
+#print axioms Brent.Paper2.Geometry.FormalFamilyChain.exists_chain
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst_comp
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.specializeFirst_all
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.step_strict
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.chain
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.chain_last
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.height_eval
+#print axioms Brent.Paper2.Geometry.RationalClosedPoint.local_eq_global
+#print axioms Brent.Paper2.Geometry.Specialization.ker_le_of_dominant_divisor
+#print axioms Brent.Paper2.Geometry.Specialization.strict_primes_of_dominant_divisor
+#print axioms Brent.Paper2.Geometry.Specialization.minor_nonzero
+#print axioms Brent.Paper2.Geometry.LocalArc.denominators_unit
+#print axioms Brent.Paper2.Geometry.LocalArc.arcAtMark
+#print axioms Brent.Paper2.Geometry.LocalArc.arcAtMark_algebraMap
+#print axioms Brent.Paper2.Geometry.LocalArc.witness_survives
+#print axioms Brent.Paper2.Ambient.QSeriesUniqueness.initial_value_unique
+#print axioms Brent.Paper2.Ambient.QSeriesUniqueness.invariant_of_zero_derivative
+#print axioms Brent.Paper2.Ambient.QSeriesRational.Close
+#print axioms Brent.Paper2.Ambient.QSeriesRational.add_close
+#print axioms Brent.Paper2.Ambient.QSeriesRational.neg_close
+#print axioms Brent.Paper2.Ambient.QSeriesRational.mul_close
+#print axioms Brent.Paper2.Ambient.QSeriesRational.unitInv
+#print axioms Brent.Paper2.Ambient.QSeriesRational.mul_unitInv
+#print axioms Brent.Paper2.Ambient.QSeriesRational.unitInv_mul
+#print axioms Brent.Paper2.Ambient.QSeriesRational.unitInv_constant
+#print axioms Brent.Paper2.Ambient.QSeriesRational.inv_close
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.PS
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.Mat
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.field
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.causal
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.axis
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.fundamental
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.initial
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.derivative_entry
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.unit
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.lifted
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.fundamental_solution
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.equationsIdeal_unit_matrix
+#print axioms Brent.Paper2.Ambient.FundamentalMatrix.ideal_transport
+#print axioms Brent.Paper2.Ambient.RationalCausality.Close
+#print axioms Brent.Paper2.Ambient.RationalCausality.add_close
+#print axioms Brent.Paper2.Ambient.RationalCausality.neg_close
+#print axioms Brent.Paper2.Ambient.RationalCausality.mul_close
+#print axioms Brent.Paper2.Ambient.RationalCausality.inv_close
+#print axioms Brent.Paper2.Ambient.TransportODE.initial_value_unique
+#print axioms Brent.Paper2.Ambient.TransportODE.invariant_of_zero_derivative
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.cubic
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.exp2
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.exp4
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.partials
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.monomial
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.partialDerivative
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.colPartial
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.colMon
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.macaulay
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.columns
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.minor
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.F
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.minorF
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.inverse_entries
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.minor_nonzero
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.minor_nonzero_cast
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.eval_column
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.no_singular
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.graph_diagonal
+#print axioms Brent.Paper2.Nonlinear.CubicSmooth.origin
+#print axioms Brent.Paper2.Nonlinear.OddRuling.F
+#print axioms Brent.Paper2.Nonlinear.OddRuling.raw
+#print axioms Brent.Paper2.Nonlinear.OddRuling.red
+#print axioms Brent.Paper2.Nonlinear.OddRuling.val
+#print axioms Brent.Paper2.Nonlinear.OddRuling.A
+#print axioms Brent.Paper2.Nonlinear.OddRuling.cg
+#print axioms Brent.Paper2.Nonlinear.OddRuling.p
+#print axioms Brent.Paper2.Nonlinear.OddRuling.M
+#print axioms Brent.Paper2.Nonlinear.OddRuling.R
+#print axioms Brent.Paper2.Nonlinear.OddRuling.Om
+#print axioms Brent.Paper2.Nonlinear.OddRuling.Z
+#print axioms Brent.Paper2.Nonlinear.OddRuling.mix
+#print axioms Brent.Paper2.Nonlinear.OddRuling.ell
+#print axioms Brent.Paper2.Nonlinear.OddRuling.mu
+#print axioms Brent.Paper2.Nonlinear.OddRuling.points
+#print axioms Brent.Paper2.Nonlinear.OddRuling.boundaryPoints
+#print axioms Brent.Paper2.Nonlinear.OddRuling.selected
+#print axioms Brent.Paper2.Nonlinear.OddRuling.denominator_units
+#print axioms Brent.Paper2.Nonlinear.OddRuling.root_values
