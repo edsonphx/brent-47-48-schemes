@@ -166,9 +166,17 @@ theorem actual_moving_cubic_zero
             liftCoeffs o (lineJet o 3)*(actualFirst o)^3)) := by
       rw [← mul_assoc,hu,one_mul]
     _ = 0 := by
-      rw [mul_add, mul_add, mul_add]
-      simp only [← mul_assoc] at h ⊢
-      rw [h,mul_zero]
+      have hh : liftCoeffs o (leadInv o)*
+          (liftCoeffs o (lineJet o 0)+liftCoeffs o (lineJet o 1)*actualFirst o+
+            liftCoeffs o (lineJet o 2)*(actualFirst o)^2+
+            liftCoeffs o (lineJet o 3)*(actualFirst o)^3)=0 := by
+        calc
+          _ = liftCoeffs o (leadInv o)*liftCoeffs o (lineJet o 0)+
+              (liftCoeffs o (leadInv o)*liftCoeffs o (lineJet o 1))*actualFirst o+
+              (liftCoeffs o (leadInv o)*liftCoeffs o (lineJet o 2))*(actualFirst o)^2+
+              (liftCoeffs o (leadInv o)*liftCoeffs o (lineJet o 3))*(actualFirst o)^3 := by ring
+          _ = 0 := h
+      rw [hh,mul_zero]
 
 end
 end Brent.Paper2.Nonlinear.Agent62BoundaryJet
