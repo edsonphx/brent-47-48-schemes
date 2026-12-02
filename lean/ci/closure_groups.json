@@ -173,5 +173,14 @@
     "audits": [
       "CrossRulingDataAudit"
     ]
+  },
+  {
+    "name": "ruling-reference-certificates",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRankReferenceNormalization"
+    ],
+    "audits": [
+      "CrossRankReferenceAudit"
+    ]
   }
 ]
