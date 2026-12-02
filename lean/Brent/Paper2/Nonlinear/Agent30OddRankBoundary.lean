@@ -52,7 +52,7 @@ def residue (i : Fin 2) : LocalBoundary →+* E :=
 
 def genericMap : LocalBoundary →+* GenericBoundary :=
   AdjoinRoot.map (emb ()) localQuadratic genericQuadratic
-    (by rw [quadratic_emb])
+    (by rw [quadratic_emb] <;> exact dvd_rfl)
 
 theorem residue_first (i : Fin 2) :
     residue i (AdjoinRoot.root localQuadratic)=(OddRuling.boundaryPoints i).1 := by
@@ -68,7 +68,7 @@ theorem residue_second (i : Fin 2) :
   have h1 := congrArg Data.d1 localData_mark
   change mark () localData.d0=Agent30OddRankWitness.witness.d0 at h0
   change mark () localData.d1=Agent30OddRankWitness.witness.d1 at h1
-  simp only [localSecond,map_add,map_mul,residue_first,residue,AdjoinRoot.lift_of,h0,h1]
+  simp only [localSecond,map_add,map_mul,residue_first,residue,AdjoinRoot.lift_of,AdjoinRoot.lift_root,h0,h1]
   exact Agent30OddRankWitness.boundary_coordinate i
 
 section Degree
@@ -127,7 +127,8 @@ theorem genericMap_injective : Function.Injective genericMap := by
   rw [hform] at hx ⊢
   have hz : AdjoinRoot.mk genericQuadratic
       (C (emb () a)+C (emb () b)*X)=0 := by
-    simpa [genericMap,AdjoinRoot.of,AdjoinRoot.root,map_add,map_mul] using hx
+    rw [map_add,map_mul,AdjoinRoot.mk_C,AdjoinRoot.mk_C,AdjoinRoot.mk_X]
+    simpa only [map_add,map_mul,genericMap,AdjoinRoot.map_of,AdjoinRoot.map_root] using hx
   obtain ⟨ha,hb⟩ := affine_zero boundaryS boundaryT (emb () a) (emb () b) hz
   have ha' : a=0 := emb_inj () (by simpa using ha)
   have hb' : b=0 := emb_inj () (by simpa using hb)
