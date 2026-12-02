@@ -49,6 +49,7 @@ import GraphFrameDeterminantsAudit
 import FrameContractionAudit
 import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
+import DonorDeterminantSourceCoordinatesAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
