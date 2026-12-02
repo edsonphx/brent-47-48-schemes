@@ -62,7 +62,9 @@ theorem word02_sparse_coefficient_1_2_2_6 (b : Base K) :
     coefficient (word b 0 2 1 2) 2 6 =
       coefficient (word b 2 0 1 2) 2 6 := by
   classical
+  run_tac IO.eprintln "Expanding the original matrix word"
   simp only [word,compact_reference_adjugate,Matrix.mul_apply,Fin.sum_univ_succ]
+  run_tac IO.eprintln "Extracting the two graph coefficients"
   simp (config := { maxSteps := 1000000 }) [coefficient,matrix,
     compactReferenceCofactors,compactDiagonalCofactor,compactOffDiagonalCofactor,
     WeightedDiagonalAdjugate.otherPair,sourceCofactor,
@@ -71,8 +73,9 @@ theorem word02_sparse_coefficient_1_2_2_6 (b : Base K) :
     constant,zVar,wVar,nextBase,Fin.succAbove,Fin.castSucc,Fin.succ,
     Polynomial.coeff_C,Polynomial.coeff_X,Polynomial.coeff_one,
     Polynomial.mul_coeff_one,coeff_mul_two,coeff_mul_three,coeff_mul_four,
-    coeff_mul_five,coeff_mul_six,pow_succ] <;>
-    sparse_ring [b.A,b.T,b.s,b.r]
+    coeff_mul_five,coeff_mul_six,pow_succ]
+  run_tac IO.eprintln "Graph coefficients extracted; reflecting the scalar equality"
+  all_goals sparse_ring [b.A,b.T,b.s,b.r]
 
 end
 end Brent.Paper2.Nonlinear.DonorGraphPolynomial

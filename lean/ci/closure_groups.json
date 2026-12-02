@@ -464,20 +464,24 @@
     "targets": [
       "Brent.Paper2.Residual.InverseReplay",
       "Brent.Paper2.Residual.GaussianEliminationStages",
-      "Brent.Paper2.Residual.GaussianEliminationRows"
+      "Brent.Paper2.Residual.GaussianEliminationRows",
+      "Brent.Paper2.Residual.GaussianPivotNormalization"
     ],
     "audits": [
       "GaussianEliminationStagesAudit",
-      "GaussianEliminationRowsAudit"
+      "GaussianEliminationRowsAudit",
+      "GaussianPivotNormalizationAudit"
     ]
   },
   {
     "name": "residual-anchor-references",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorResidualReferences"
+      "Brent.Paper2.Residual.ActualAnchorResidualReferences",
+      "Brent.Paper2.Residual.ActualAnchorResidualColumnFirst"
     ],
     "audits": [
-      "ActualAnchorResidualReferencesAudit"
+      "ActualAnchorResidualReferencesAudit",
+      "ActualAnchorResidualColumnAudit"
     ]
   },
   {
@@ -511,10 +515,14 @@
     "name": "first-spectral-gaussian-row",
     "targets": [
       "Brent.Paper2.Residual.ActualAnchorSpectralEliminationRowFirst",
-      "Brent.Paper2.Residual.ActualAnchorSpectralStageShape"
+      "Brent.Paper2.Residual.ActualAnchorSpectralStageShape",
+      "Brent.Paper2.Residual.ActualAnchorSpectralNormalizedRowFirst",
+      "Brent.Paper2.Residual.ActualAnchorSpectralEliminationFirst"
     ],
     "audits": [
-      "ActualAnchorSpectralFirstRowsAudit"
+      "ActualAnchorSpectralFirstRowsAudit",
+      "ActualAnchorSpectralNormalizedRowsAudit",
+      "ActualAnchorSpectralFirstTransitionAudit"
     ]
   },
   {
@@ -533,6 +541,15 @@
     ],
     "audits": [
       "RulingEuclidAudit"
+    ]
+  },
+  {
+    "name": "residual-derivative-factors",
+    "targets": [
+      "Brent.Paper2.Residual.DerivativeWordFactors"
+    ],
+    "audits": [
+      "DerivativeWordFactorsAudit"
     ]
   },
   {
