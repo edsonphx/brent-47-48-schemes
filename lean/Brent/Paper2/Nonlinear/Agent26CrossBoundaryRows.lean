@@ -19,6 +19,20 @@ theorem graphPoly_eval (b : GraphBase K) (x : K) :
     (graphPoly b).eval x=qscalar b x := by
   simp [graphPoly,qscalar,pow_two]
 
+/-- Distinct zeros of the actual graph quadratic determine both
+Vieta invariants. The root sum and product need not be independent
+physical hypotheses of the degree-to-jet reduction. -/
+theorem graph_vieta_of_zeros (b : GraphBase K) (l m : K)
+    (hne : l≠m) (hl : qscalar b l=0) (hm : qscalar b m=0) :
+    l+m= -cg b.physical ∧ l*m= -b.A := by
+  change l*l+cg b.physical*l-b.A=0 at hl
+  change m*m+cg b.physical*m-b.A=0 at hm
+  have h : (l-m)*(l+m+cg b.physical)=0 := by
+    linear_combination hl-hm
+  have hs : l+m+cg b.physical=0 :=
+    (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hne)
+  exact ⟨by linear_combination hs, by linear_combination l*hs-hl⟩
+
 /-- Divisibility for each entry of the common numerator, once the
 complementary-minor degree bound and the two graph zeros are proved. -/
 theorem graph_factor (b : GraphBase K) (f : Polynomial K) (a d : K)
@@ -27,8 +41,9 @@ theorem graph_factor (b : GraphBase K) (f : Polynomial K) (a d : K)
     ∃ k : K, f=graphPoly b*Polynomial.C k := by
   obtain ⟨k,hk⟩ := RulingDegree.quadratic f a d hne hdeg hfa hfd
   refine ⟨k,?_⟩
-  rw [hk,RulingDegree.graph_quadratic a d (cg b.physical) b.A hne ha hd]
-  rfl
+  -- The polynomial on the right is definitionally graphPoly.
+  -- Use a single closing rewrite rather than a second tactic after rw.
+  simpa only [graphPoly,RulingDegree.graph_quadratic a d (cg b.physical) b.A hne ha hd] using hk
 
 /-- The derivative of the same polynomial along either graph-root jet
 is -P(root) times the SAME constant. This uses the normalized
@@ -77,6 +92,20 @@ theorem ruling_from_common_quadratic (b : GraphBase K) (f : Polynomial K)
       _ = -(1+p*m)*k := hright
       _ = _ := by ring
   exact hleft'.trans hright'.symm
+
+/-- Same exact weighted derivative equality using only the two
+distinct graph roots, with their Vieta sum derived rather than assumed. -/
+theorem ruling_from_common_quadratic_of_roots (b : GraphBase K) (f : Polynomial K)
+    (l m p EL EM : K) (hne : l≠m)
+    (hl : qscalar b l=0) (hm : qscalar b m=0)
+    (hdeg : f.natDegree≤2) (h0 : f.eval l=0) (h1 : f.eval m=0)
+    (hpl : 1+p*l≠0) (hpm : 1+p*m≠0)
+    (hL : rootDot p l m*f.derivative.eval l=(1+p*l)*EL)
+    (hM : rootDot p m l*f.derivative.eval m=(1+p*m)*EM) :
+    EL=EM :=
+  ruling_from_common_quadratic b f l m p EL EM hne
+    (graph_vieta_of_zeros b l m hne hl hm).1
+    hl hm hdeg h0 h1 hpl hpm hL hM
 
 /-- Row packing is exactly [left five monomials, right five
 monomials], each with sixteen row-major entries. -/
