@@ -257,7 +257,8 @@
       "AffineReferenceInverseAudit",
       "PhysicalWeightedInverseAudit",
       "ParityBlockAssemblyAudit",
-      "GraphCoordinateFoundationsAudit"
+      "GraphCoordinateFoundationsAudit",
+      "DonorDivisionWordsAudit"
     ]
   },
   {
