@@ -19,10 +19,10 @@ theorem cyclic_jet_value (l : Fin 4) :
       (![0,2427,627,2753] : Fin 4 → F) l := by
   fin_cases l <;> decide +kernel
 
-/-- The computed original determinant jet is the prescribed scaled
-row of the unchanged augmented physical witness. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The computed original determinant jet is the prescribed scaled
+row of the unchanged augmented physical witness. -/
 theorem cyclic_jet_binding (l : Fin 4) :
     (minor (cyclicJet ⟨64+l.val,by have := l.isLt; omega⟩)).snd=
       schurPivot.det*augmentedMinor (Fin.last 172)

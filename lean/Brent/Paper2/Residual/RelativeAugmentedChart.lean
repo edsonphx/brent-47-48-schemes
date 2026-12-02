@@ -143,9 +143,9 @@ theorem derivative_border_zero (i : Fin 172) (hi : i.val<164) :
   exact (by decide : ∀ k : Fin 172, k.val<164 →
     (ActualAnchor.selected k).val/32≠7) i hi
 
-/-- The unchanged literal augmented column vanishes on those same rows. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The unchanged literal augmented column vanishes on those same rows. -/
 theorem scaledAugmented_border_zero (i : Fin 172) (hi : i.val<164) :
     scaledAugmented i.castSucc (Fin.last 172)=0 := by
   have hl : ∀ k : Fin 172, k.val<164 →
@@ -153,9 +153,9 @@ theorem scaledAugmented_border_zero (i : Fin 172) (hi : i.val<164) :
   have hz := hl i hi
   simp [scaledAugmented,i.isLt,ActualAnchor.augmented_eq_lit,hz]
 
-/-- The eight remaining entries in the original additional column. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The eight remaining entries in the original additional column. -/
 theorem derivative_border_active_binding : ∀ l : Fin 8,
     let i : Fin 172 := ⟨164+l.val,by have := l.isLt; omega⟩
     RationalReduction.good (p:=3943) (derivative i.castSucc (Fin.last 172)) ∧
@@ -165,9 +165,9 @@ theorem derivative_border_active_binding : ∀ l : Fin 8,
   exact derivative_physical_rows_binding
     ⟨164+l.val,by have := l.isLt; omega⟩ (Fin.last 172)
 
-/-- The additional original column, with the leading rows only. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The additional original column, with the leading rows only. -/
 theorem derivative_border_binding : ∀ i : Fin 172,
     RationalReduction.good (p:=3943) (derivative i.castSucc (Fin.last 172)) ∧
       RationalReduction.red (p:=3943) (derivative i.castSucc (Fin.last 172))=
@@ -183,10 +183,10 @@ theorem derivative_final_row_zero (j : Aug) (hj : j.val<64 ∨ 68≤j.val) :
   rw [receiverMinor_dual_zero (augCol j) (by simpa only [augCol] using hj)]
   rfl
 
-/-- The unchanged literal modular row has the same four-coordinate support.
-The physical-to-literal equality remains the original separate certificate. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The unchanged literal modular row has the same four-coordinate support.
+The physical-to-literal equality remains the original separate certificate. -/
 theorem scaledAugmented_final_row_zero (j : Aug) (hj : j.val<64 ∨ 68≤j.val) :
     scaledAugmented (Fin.last 172) j=0 := by
   have hl : ∀ k : Aug, k.val<64 ∨ 68≤k.val →
@@ -240,10 +240,10 @@ theorem receiverMinor_dual_binding (p : Fin 88) :
   intro i j
   exact receiver_jet_binding p (rows i) (cols j)
 
-/-- The four original rational derivative entries follow from admissible
-dual-number determinant transport and the small finite-field certificate. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The four original rational derivative entries follow from admissible
+dual-number determinant transport and the small finite-field certificate. -/
 theorem derivative_retained_row_binding : ∀ l : Fin 4,
     let j : Aug := ⟨64+l.val,by have := l.isLt; omega⟩
     RationalReduction.good (p:=3943) (derivative (Fin.last 172) j) ∧
@@ -263,9 +263,9 @@ theorem derivative_retained_row_binding : ∀ l : Fin 4,
   have hh : ¬(Fin.last 172).val<172 := by decide
   simpa only [derivative,dif_neg hh,scaledAugmented,if_neg hh] using hb
 
-/-- The derivative of the original receiver five-minor at all original columns. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The derivative of the original receiver five-minor at all original columns. -/
 theorem derivative_final_row_binding : ∀ j : Aug,
     RationalReduction.good (p:=3943) (derivative (Fin.last 172) j) ∧
       RationalReduction.red (p:=3943) (derivative (Fin.last 172) j)=
