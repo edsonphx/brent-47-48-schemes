@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.ReceivingMap
 import Brent.Paper2.Nonlinear.CommutatorIdentities
+import Mathlib.Tactic.FinCases
 
 /-! Complementary donor compatibility in the actual root-free map.
 The only remaining source condition in this theorem is the

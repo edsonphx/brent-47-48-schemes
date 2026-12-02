@@ -84,11 +84,13 @@
     "name": "donor-cofactor-words",
     "targets": [
       "Brent.Paper2.Nonlinear.DonorPolynomial",
-      "Brent.Paper2.Nonlinear.DonorAlgebra"
+      "Brent.Paper2.Nonlinear.DonorAlgebra",
+      "Brent.Paper2.Nonlinear.DonorCompatibility"
     ],
     "audits": [
       "DonorCofactorWordsAudit",
-      "PhysicalDonorAlgebraAudit"
+      "PhysicalDonorAlgebraAudit",
+      "DonorCompatibilityAudit"
     ]
   },
   {
@@ -323,14 +325,17 @@
     "name": "transport-byte-foundations",
     "targets": [
       "Brent.Paper2.Archive.Transport.Base64Certificate",
-      "Brent.Paper2.Archive.Transport.DecompressionSize",
-      "Brent.Paper2.Archive.Transport.ByteCertificate"
+      "Brent.Paper2.Archive.Transport.DecompressionCertificate"
     ],
     "audits": [
-      "ArchiveTransportCharactersAudit",
       "ArchiveTransportBase64Audit",
+      "ArchiveTransportByteBlocksAudit",
+      "ArchiveTransportByteAccessAudit",
+      "ArchiveBoundedIterationAudit",
+      "ArchiveBoundedIterationCompositionAudit",
       "ArchiveTransportDecompressionAudit",
-      "ArchiveTransportByteBlocksAudit"
+      "ArchiveTransportLengthReaderAudit",
+      "ArchiveTransportLengthCertificateAudit"
     ]
   },
   {
@@ -528,6 +533,15 @@
     ],
     "audits": [
       "RulingEuclidAudit"
+    ]
+  },
+  {
+    "name": "source-alternating-factorization",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAlternatingWeighted"
+    ],
+    "audits": [
+      "SourceAlternatingWeightedAudit"
     ]
   }
 ]
