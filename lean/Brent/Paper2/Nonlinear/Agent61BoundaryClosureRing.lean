@@ -148,15 +148,21 @@ theorem proportional_of_boundary_ratio
   have hb (g : Fin 2) : block B g=block B g 0 0 • (1 : Mat R 4) := by
     apply scalar_of_minor_unit _ _ _ (hm g)
     · show block X g*block B g=block B g*block X g
-      change blockAt8 X g g*blockAt8 B g g=blockAt8 B g g*blockAt8 X g g
-      rw [← CrossProjectorBinding.blockAt8_left X B heX,
-        ← CrossProjectorBinding.blockAt8_left B X he,hx.eq]
+      have h := congrArg (fun M : Mat R 8 => blockAt8 M g g) hx.eq
+      rw [CrossProjectorBinding.blockAt8_left X B heX,
+        CrossProjectorBinding.blockAt8_left B X he] at h
+      exact h
     · show block A g*block B g=block B g*block A g
-      change blockAt8 A g g*blockAt8 B g g=blockAt8 B g g*blockAt8 A g g
-      rw [← CrossProjectorBinding.blockAt8_left A B heA,
-        ← CrossProjectorBinding.blockAt8_left B A he,ha.eq]
+      have h := congrArg (fun M : Mat R 8 => blockAt8 M g g) ha.eq
+      rw [CrossProjectorBinding.blockAt8_left A B heA,
+        CrossProjectorBinding.blockAt8_left B A he] at h
+      exact h
   have hs := common_scalar_unit B Y he hY hy _ _ (hb 0) (hb 1)
-  rw [← hrel,hs,Matrix.smul_mul,one_mul]
+  calc
+    N0 = B*N1 := hrel.symm
+    _ = (block B 0 0 0 • (1 : Mat R 8))*N1 :=
+      congrArg (fun M : Mat R 8 => M*N1) hs
+    _ = _ := by rw [Matrix.smul_mul,one_mul]
 
 theorem odd_of_proportional (N0 N1 J : Mat R 8) (a : R)
     (h : N0=a • N1) : CommutatorIdentities.odd N0 N1 J=0 := by
