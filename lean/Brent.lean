@@ -195,3 +195,8 @@ import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.RulingGraphDirection
+import Brent.Paper2.Nonlinear.PolynomialMatrixExtension
+import Brent.Paper2.Nonlinear.QuinticCofactorPencil
+import Brent.Paper2.Nonlinear.QuinticCoefficientSampling
+import Brent.Paper2.Nonlinear.QuarticQuadraticRemainder
+import Brent.Paper2.Nonlinear.QuadraticRemainderUnits

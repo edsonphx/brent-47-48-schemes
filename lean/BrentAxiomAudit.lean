@@ -53,6 +53,11 @@ import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
 import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
+import PolynomialMatrixExtensionAudit
+import QuinticCofactorPencilAudit
+import QuinticCoefficientSamplingAudit
+import QuarticQuadraticRemainderAudit
+import QuadraticRemainderUnitsAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
