@@ -15,4 +15,10 @@ variable {K : Type*} [Field K]
 def GraphBase.physical (b : GraphBase K) : PhysicalSource.Base K :=
   OriginalTotal.physicalBase b.A b.T b.s b.r b.z b.y
 
+@[simp] theorem GraphBase.physical_A (b : GraphBase K) : b.physical.A = b.A := rfl
+@[simp] theorem GraphBase.physical_T (b : GraphBase K) : b.physical.T = b.T := rfl
+@[simp] theorem GraphBase.physical_s (b : GraphBase K) : b.physical.s = b.s := rfl
+@[simp] theorem GraphBase.physical_r (b : GraphBase K) : b.physical.r = b.r := rfl
+@[simp] theorem GraphBase.physical_z (b : GraphBase K) : b.physical.z = b.z := rfl
+
 end Brent.Paper2.Nonlinear.Receiving

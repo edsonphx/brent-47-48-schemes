@@ -45,7 +45,7 @@ theorem cleared_rat (M : Matrix (Fin n) (Fin n) Rat) :
   change ((M i j).num : Rat)/((M i j).den : Rat)=M i j at hq
   change (((M i j).num * ((denominator M / (M i j).den : Nat) : Int) : Int) : Rat) =
     (denominator M : Rat) * M i j
-  push_cast
+  simp only [Int.cast_mul, Int.cast_natCast]
   have hq' : M i j * ((M i j).den : Rat) = ((M i j).num : Rat) :=
     (eq_div_iff hd).mp hq.symm
   apply mul_right_cancel₀ hd
@@ -63,7 +63,7 @@ theorem cleared_mod (M : Matrix (Fin n) (Fin n) Rat)
   push_cast at hp
   change (((M i j).num * ((denominator M / (M i j).den : Nat) : Int) : Int) : ZMod p) =
     (denominator M : ZMod p) * ((M i j).num / ((M i j).den : ZMod p))
-  push_cast
+  simp only [Int.cast_mul, Int.cast_natCast]
   have hd : ((M i j).den : ZMod p) ≠ 0 := h i j
   apply mul_right_cancel₀ hd
   calc

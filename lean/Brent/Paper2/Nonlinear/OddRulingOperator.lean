@@ -6,7 +6,7 @@ coefficients in each of four blocks are the two reduced cubics in
 each grade. The 1504 rows reproduce the original operator order. -/
 namespace Brent.Paper2.Nonlinear.OddRuling
 open scoped BigOperators
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 def cache {n : Nat} (a : M n) : M n :=
   let v := Array.ofFn fun i : Fin n => Array.ofFn fun j : Fin n => a i j

@@ -82,7 +82,7 @@ theorem rank_of_checks {n w r p : Nat} [Fact p.Prime] {κ : Type*}
     have h := replay_value hp t.reduced hv (pack p (original i))
       (valid_pack p (original i)) (t.operations i) (coord k).val
     rw [(hs i).2, value_pack hp] at h
-    simpa [d,SparseRow.decode,List.map_map,Function.comp_def,Pi.sub_apply,
+    simpa [d,SparseRow.decode,Pi.list_sum_apply,List.map_map,Function.comp_def,Pi.sub_apply,
       Pi.smul_apply,smul_eq_mul] using h
   · intro i
     have h := hpiv i

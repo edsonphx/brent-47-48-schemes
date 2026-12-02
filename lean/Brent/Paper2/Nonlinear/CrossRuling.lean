@@ -9,8 +9,10 @@ unknowns are five coefficient matrices in each chart. The last 48 rows
 are the common-ruling constraint and the diagonal first-jet constraint. -/
 namespace Brent.Paper2.Nonlinear.CrossRuling
 open scoped BigOperators
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
 abbrev F := ZMod 1021
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 abbrev M (n : Nat) := Matrix (Fin n) (Fin n) F
 
 def red (q : Rat) : F := (q.num : F)/(q.den : F)
@@ -136,8 +138,8 @@ def selected : Fin 160 → Fin 1008 := ![0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,1
 def minor (o g : Fin 2) : M 160 := (operator o g).submatrix selected id
 
 theorem root_checks : ∀ o : Fin 2,
-    ell o*ell o+cg*ell o-A=0 ∧ mu o*mu o+cg*mu o-A=0 ∧ ell o≠mu o := by decide
+    ell o*ell o+cg*ell o-A=0 ∧ mu o*mu o+cg*mu o-A=0 ∧ ell o≠mu o := by decide +kernel
 
-theorem denominator_units : ∀ i : Fin 399, ((OddRuling.raw.getD i.val 0).den : F)≠0 := by decide
+theorem denominator_units : ∀ i : Fin 399, ((OddRuling.raw.getD i.val 0).den : F)≠0 := by decide +kernel
 
 end Brent.Paper2.Nonlinear.CrossRuling

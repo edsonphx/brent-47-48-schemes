@@ -63,7 +63,9 @@ theorem root_eval (i : Fin n) :
     (p.map (base t)).eval (roots t i)=0 := by
   rw [Polynomial.eval_map]
   unfold base roots
-  rw [← Polynomial.hom_eval₂,t.root_eq,map_zero]
+  rw [← Polynomial.hom_eval₂]
+  simpa only [map_zero] using
+    congrArg (algebraMap t.B (Local t)) (t.root_eq i)
 
 theorem separation (hμ : Function.Injective μ) (i j : Fin n) (hij : i≠j) :
     IsUnit (roots t i-roots t j) := by
@@ -94,7 +96,8 @@ theorem strict_base_comap :
       have h' := congrArg PrimeSpectrum.asIdeal h
       simp only [PrimeSpectrum.comap_asIdeal] at h'
       have hh := congrArg (Ideal.map (algebraMap t.B (Local t))) h'
-      simpa only [IsLocalization.map_comap] using hh
+      simpa only [IsLocalization.map_comap (mark t.residue).primeCompl
+        (Local t)] using hh
   intro x y h
   rw [base,PrimeSpectrum.comap_comp_apply,PrimeSpectrum.comap_comp_apply]
   exact t.strict_comap (hloc h)
@@ -164,6 +167,7 @@ theorem exists_matrix_cover (ρ : A →ₐ[k] k) (n : Nat)
         (↑B⁻¹ : Matrix (Fin n) (Fin n) (Local t))*G.map (base t)*
           (B : Matrix (Fin n) (Fin n) (Local t))=Matrix.diagonal (roots t) := by
   classical
+  letI : Nontrivial A := ρ.toRingHom.domain_nontrivial
   have hpoly : G.charpoly.map ρ.toRingHom=split μ := by
     rw [← Matrix.charpoly_map]
     exact CharpolyLift.marked_charpoly _ B₀ μ hdiag
@@ -177,7 +181,8 @@ theorem exists_matrix_cover (ρ : A →ₐ[k] k) (n : Nat)
     ext i j
     exact base_mark t (G i j)
   have hs : G'.charpoly=split (roots t) := by
-    rw [G',Matrix.charpoly_map]
+    change (G.map (base t)).charpoly=split (roots t)
+    rw [Matrix.charpoly_map]
     exact split_charpoly t G.charpoly_monic (by simp) hμ
   have hann : Polynomial.aeval G' (split (roots t))=0 := by
     rw [← hs]

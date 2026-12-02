@@ -1,5 +1,6 @@
 import Brent.Paper2.Geometry.RationalClosedPoint
-import Brent.Paper2.Geometry.LocalImageComposition
+import Brent.Paper2.PrimeImages
+import Brent.Paper2.Geometry.RationalMark
 
 /-! An affine irreducible image is represented by the kernel of a
 map to a domain. Its coordinate ring is the quotient by that prime,
@@ -9,11 +10,6 @@ namespace Brent.Paper2.Geometry.AffinePrimeImage
 open Geometry
 
 variable {k A : Type*} [Field k] [CommRing A] [Algebra k A]
-
-noncomputable def mark (ρ : A →ₐ[k] k) := RingHom.ker ρ.toRingHom
-
-instance mark_prime (ρ : A →ₐ[k] k) : (mark ρ).IsPrime :=
-  RingHom.ker_isPrime _
 
 noncomputable def imageMark (ρ : A →ₐ[k] k) (P : Ideal A)
     (hP : P ≤ mark ρ) : A ⧸ P →ₐ[k] k :=
@@ -103,9 +99,12 @@ theorem lower_at_mark [Algebra.FiniteType k A]
     ((n+1 : Nat) : WithBot ℕ∞) ≤ ringKrullDim (Localization.AtPrime (mark ρ)) := by
   obtain ⟨w,hwQ,hwP⟩ := SetLike.exists_of_lt hPQ
   have hn' : (n : WithBot ℕ∞) ≤ ringKrullDim (LocalImage ρ Q hQ) := by
+    letI : (RingHom.ker (imageMark ρ Q hQ).toRingHom).IsPrime := RingHom.ker_isPrime _
+    change (n : WithBot ℕ∞) ≤
+      ringKrullDim (Localization.AtPrime (RingHom.ker (imageMark ρ Q hQ).toRingHom))
     rw [RationalClosedPoint.local_eq_global (imageMark ρ Q hQ)]
     exact hn
-  exact LocalImageComposition.lower_of_image_dimension
+  exact dimension_succ_of_strict_image
     (localQuotient ρ Q hQ) (localQuotient_surjective ρ Q hQ)
     (localQuotient ρ P (hPQ.le.trans hQ))
     (local_kernel_le ρ P Q hPQ.le hQ)
@@ -132,8 +131,12 @@ theorem quotient_dimension_succ
   have hC : RingHom.id (A ⧸ P) w≠0 := by
     intro hz
     exact haP (Ideal.Quotient.eq_zero_iff_mem.mp hz)
-  exact LocalImageComposition.lower_of_image_dimension f hf
-    (RingHom.id (A ⧸ P)) (by simp) w hB hC n hn
+  exact dimension_succ_of_strict_image f hf
+    (RingHom.id (A ⧸ P)) (by
+      intro x hx
+      change x=0 at hx
+      change f x=0
+      rw [hx,map_zero]) w hB hC n hn
 
 /-- Local dimension of the larger irreducible image C at the
 original mark. No smoothness of B or C at that mark is needed. -/
@@ -143,6 +146,10 @@ theorem local_image_dimension_succ [Algebra.FiniteType k A]
     (n : Nat) (hn : (n : WithBot ℕ∞) ≤ ringKrullDim (A ⧸ Q)) :
     ((n+1 : Nat) : WithBot ℕ∞) ≤
       ringKrullDim (LocalImage ρ P (hPQ.le.trans hQ)) := by
+  letI : (RingHom.ker (imageMark ρ P (hPQ.le.trans hQ)).toRingHom).IsPrime :=
+    RingHom.ker_isPrime _
+  change ((n+1 : Nat) : WithBot ℕ∞) ≤ ringKrullDim
+    (Localization.AtPrime (RingHom.ker (imageMark ρ P (hPQ.le.trans hQ)).toRingHom))
   rw [RationalClosedPoint.local_eq_global (imageMark ρ P (hPQ.le.trans hQ))]
   exact quotient_dimension_succ P Q hPQ n hn
 

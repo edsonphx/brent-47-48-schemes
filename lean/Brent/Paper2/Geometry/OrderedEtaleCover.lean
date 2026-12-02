@@ -1,7 +1,9 @@
-import Brent.Paper2.Geometry.AffinePrimeImage
+import Brent.Paper2.Geometry.RationalMark
 import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Flat.Localization
+import Mathlib.RingTheory.Ideal.GoingDown
+import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 
 /-! Ordered root covers are genuine algebraic extensions, not
@@ -46,8 +48,9 @@ theorem height_eq (Q : Ideal S) [Q.IsPrime] :
 theorem local_dimension_eq (Q : Ideal S) [Q.IsPrime] :
     ringKrullDim (Localization.AtPrime Q)=
       ringKrullDim (Localization.AtPrime (Q.under A)) := by
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height,
-    IsLocalization.AtPrime.ringKrullDim_eq_height,height_eq]
+  rw [IsLocalization.AtPrime.ringKrullDim_eq_height Q (Localization.AtPrime Q),
+    IsLocalization.AtPrime.ringKrullDim_eq_height (Q.under A)
+      (Localization.AtPrime (Q.under A)),height_eq (A:=A) Q]
 
 end Height
 
@@ -81,9 +84,13 @@ theorem root_local_dimension (hp : p.Monic) (μ : k)
       ringKrullDim (Localization.AtPrime (mark ρ)) := by
   letI : Module.Free A (AdjoinRoot p) := hp.free_adjoinRoot
   letI : Module.Finite A (AdjoinRoot p) := hp.finite_adjoinRoot
-  have hh := local_dimension_eq (A:=A) (mark (rootMark ρ p μ h))
+  rw [IsLocalization.AtPrime.ringKrullDim_eq_height
+      (mark (rootMark ρ p μ h)) (Localization.AtPrime (mark (rootMark ρ p μ h))),
+    IsLocalization.AtPrime.ringKrullDim_eq_height (mark ρ)
+      (Localization.AtPrime (mark ρ))]
+  have hh := height_eq (A:=A) (mark (rootMark ρ p μ h))
   rw [under_rootMark] at hh
-  exact hh
+  exact congrArg (fun n : ℕ∞ => (n : WithBot ℕ∞)) hh
 
 /-- The standard etale open is the localization of the actual
 monic root extension at the derivative. -/
@@ -147,8 +154,18 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
     Nonempty (Tower ρ p n μ) := by
   induction n with
   | zero =>
-    exact ⟨⟨A,inferInstance,inferInstance,AlgHom.id k A,ρ,by ext; rfl,
-      Fin.elim0,fun i => Fin.elim0 i,fun i => Fin.elim0 i,?_,rfl⟩⟩
+    refine ⟨{
+      B := A
+      ring := inferInstance
+      alg := inferInstance
+      base := AlgHom.id k A
+      residue := ρ
+      residue_base := by ext; rfl
+      roots := Fin.elim0
+      root_eq := fun i => Fin.elim0 i
+      root_mark := fun i => Fin.elim0 i
+      strict_comap := ?_
+      dim_eq := rfl }⟩
     intro x y h
     simpa using h
   | succ n ih =>
@@ -167,8 +184,18 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
     have hf (x : t.B) : r (f x)=t.residue x := rootMark_base t.residue q m hz x
     let roots : Fin (n+1) → AdjoinRoot q :=
       Fin.lastCases (AdjoinRoot.root q) (f ∘ t.roots)
-    refine ⟨⟨AdjoinRoot q,inferInstance,inferInstance,f.comp t.base,r,?_,
-      roots,?_,?_,?_,(root_local_dimension t.residue q hq m hz).trans t.dim_eq⟩⟩
+    refine ⟨{
+      B := AdjoinRoot q
+      ring := inferInstance
+      alg := inferInstance
+      base := f.comp t.base
+      residue := r
+      residue_base := ?_
+      roots := roots
+      root_eq := ?_
+      root_mark := ?_
+      strict_comap := ?_
+      dim_eq := (root_local_dimension t.residue q hq m hz).trans t.dim_eq }⟩
     · ext x
       change r (f (t.base x))=ρ x
       rw [hf]
@@ -176,12 +203,13 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
     · intro i
       refine Fin.lastCases ?_ (fun j => ?_) i
       · simp only [roots,Fin.lastCases_last]
-        change p.eval₂ (f.comp t.base).toRingHom (AdjoinRoot.root q)=0
+        change p.eval₂ (f.toRingHom.comp t.base.toRingHom) (AdjoinRoot.root q)=0
         rw [← Polynomial.eval₂_map]
         exact AdjoinRoot.eval₂_root q
       · simp only [roots,Fin.lastCases_castSucc,Function.comp_apply]
-        change p.eval₂ (f.comp t.base).toRingHom (f (t.roots j))=0
-        rw [← Polynomial.hom_eval₂, t.root_eq, map_zero]
+        change p.eval₂ (f.toRingHom.comp t.base.toRingHom) (f (t.roots j))=0
+        simpa only [Polynomial.hom_eval₂,map_zero] using
+          congrArg f.toRingHom (t.root_eq j)
     · intro i
       refine Fin.lastCases ?_ (fun j => ?_) i
       · simpa only [roots,Fin.lastCases_last] using rootMark_root t.residue q m hz

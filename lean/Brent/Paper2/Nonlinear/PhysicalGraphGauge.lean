@@ -68,7 +68,7 @@ theorem physical_c (b : GraphBase K) (u : GraphOpen b) :
   change -ActualGraph.g0 b.A b.T b.z b.y/ActualGraph.g1 b.A b.T b.z b.y=_
   rw [h0,h1]
   unfold graphC
-  simp only [physical_A, physical_z]
+  simp only [GraphBase.physical_A,GraphBase.physical_z]
   field_simp [ha,hz,hG,u.plus] <;> ring
 
 theorem physicalY_binding (b : GraphBase K) (u : GraphOpen b) :
@@ -83,6 +83,8 @@ theorem physicalY_binding (b : GraphBase K) (u : GraphOpen b) :
       Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,k] <;>
     field_simp [ha,ht,ha1,u.plus] <;> ring
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 /-- The exact even numerator is a left solution of the original
 reference equation B*Y=Q. -/
 theorem BN_binding (p : Base K) (u : UnitOpen p) (hp : p.A+p.T≠0) :
@@ -90,11 +92,12 @@ theorem BN_binding (p : Base K) (u : UnitOpen p) (hp : p.A+p.T≠0) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [denB,BN,physicalY,graphC,MarkedGraph.rawQ,ActualGraph.q,
-      Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_two,
-      PhysicalSource.L,k] <;>
+      Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_two] <;>
     field_simp [u.A,u.T,u.A1,u.w,u.wz,u.z,u.G,hp] <;>
-    (try simp only [G,G0,k]) <;> ring
+    simp [PhysicalSource.L,G,G0,k] <;> ring
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 theorem ON_binding (p : Base K) (u : UnitOpen p)
     (hp : p.A+p.T≠0) (hm : p.A-p.T≠0) (ht : p.T+1≠0) :
     (denB p*(p.z+1)^2)⁻¹ • ON p * had p (physicalY p)=
@@ -103,16 +106,16 @@ theorem ON_binding (p : Base K) (u : UnitOpen p)
   fin_cases i <;> fin_cases j <;>
     simp [denB,ON,physicalY,graphC,had,MarkedGraph.had,MarkedGraph.rawQ,
       ActualGraph.q,Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,
-      Fin.sum_univ_two,PhysicalSource.L,k] <;>
+      Fin.sum_univ_two] <;>
     field_simp [u.A,u.T,u.A1,u.w,u.wz,u.z,u.z1,u.G,hp,hm,ht] <;>
-    (try simp only [G,G0,k]) <;> ring
+    simp [PhysicalSource.L,G,G0,k] <;> ring
 
 theorem gaugeB_binding (b : GraphBase K) (u : GraphOpen b) :
     (gauge b).B=(denB b.physical)⁻¹ • BN b.physical := by
   let Y := graphY b.A b.T b.z b.y b.c
   have he := BN_binding b.physical u.physical u.plus
-  simp only [physical_A, physical_T, physical_z] at he
   rw [← physicalY_binding b u] at he
+  simp only [GraphBase.physical_A,GraphBase.physical_T] at he
   change cache (MarkedGraph.rawQ b.A b.T*inv (cache Y))=_
   rw [cache_eq,cache_eq,← he,mul_assoc,inv_right _ u.evenGraph,mul_one]
 
@@ -120,8 +123,8 @@ theorem gaugeBo_binding (b : GraphBase K) (u : GraphOpen b) :
     (gauge b).Bo=(denB b.physical*(b.z+1)^2)⁻¹ • ON b.physical := by
   let Y := graphY b.A b.T b.z b.y b.c
   have he := ON_binding b.physical u.physical u.plus u.minus u.Tp
-  simp only [physical_A, physical_T, physical_z] at he
   rw [← physicalY_binding b u] at he
+  simp only [GraphBase.physical_A,GraphBase.physical_T,GraphBase.physical_z] at he
   change cache (had b.physical (MarkedGraph.rawQ b.A b.T) *
     inv (had b.physical (cache Y)))=_
   rw [cache_eq,cache_eq,← he,mul_assoc,inv_right _ u.oddGraph,mul_one]
@@ -146,7 +149,7 @@ theorem gauge_reflDen (b : GraphBase K) (u : GraphOpen b) :
   rw [gauge_h b u,gauge_d b u]
   have hd := denB_ne b.physical u.physical u.plus
   unfold F
-  simp only [physical_z]
+  simp only [GraphBase.physical_z]
   field_simp [hd] <;> ring
 
 theorem gauge_av (b : GraphBase K) (u : GraphOpen b) :
@@ -169,7 +172,7 @@ theorem gauge_lv (b : GraphBase K) (u : GraphOpen b) :
   rw [gauge_av b u,gauge_h b u,gauge_bv b u]
   have hz : b.z+1≠0 := u.physical.z1
   unfold lvN
-  simp only [physical_z]
+  simp only [GraphBase.physical_z]
   field_simp [denB_ne b.physical u.physical u.plus,u.refl,hz] <;> ring
 
 theorem gaugeV_binding (b : GraphBase K) (u : GraphOpen b) :

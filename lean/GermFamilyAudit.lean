@@ -1,0 +1,36 @@
+import Brent.Paper2.GermFamily
+
+#print axioms Brent.Paper2.GermFamily.param
+#print axioms Brent.Paper2.GermFamily.residue
+#print axioms Brent.Paper2.GermFamily.residue_algebraMap
+#print axioms Brent.Paper2.GermFamily.algebraMap_germ
+#print axioms Brent.Paper2.GermFamily.residue_param
+#print axioms Brent.Paper2.GermFamily.residue_algebraMap_k
+#print axioms Brent.Paper2.GermFamily.residue_eq_zero_of_mem
+#print axioms Brent.Paper2.GermFamily.isUnit_of_residue_ne_zero
+#print axioms Brent.Paper2.GermFamily.param_mem
+#print axioms Brent.Paper2.GermFamily.germJet_param
+#print axioms Brent.Paper2.GermFamily.germJet_algebraMap_k
+#print axioms Brent.Paper2.GermFamily.germMatrix
+#print axioms Brent.Paper2.GermFamily.germMatrix_apply
+#print axioms Brent.Paper2.GermFamily.map_residue_germMatrix
+#print axioms Brent.Paper2.GermFamily.isUnit_germMatrix
+#print axioms Brent.Paper2.GermFamily.germJet_germMatrix
+#print axioms Brent.Paper2.GermFamily.germScalar
+#print axioms Brent.Paper2.GermFamily.residue_germScalar
+#print axioms Brent.Paper2.GermFamily.isUnit_germScalar
+#print axioms Brent.Paper2.GermFamily.germJet_germScalar
+#print axioms Brent.Paper2.GermFamily.pullPoly
+#print axioms Brent.Paper2.GermFamily.pullPoly_equation
+#print axioms Brent.Paper2.GermFamily.pullQuot
+#print axioms Brent.Paper2.GermFamily.residue_pullQuot
+#print axioms Brent.Paper2.GermFamily.pullQuot_unit
+#print axioms Brent.Paper2.GermFamily.pull
+#print axioms Brent.Paper2.GermFamily.pull_algebraMap
+#print axioms Brent.Paper2.GermFamily.pull_mem
+#print axioms Brent.Paper2.GermFamily.pull_isLocalHom
+#print axioms Brent.Paper2.GermFamily.coord
+#print axioms Brent.Paper2.GermFamily.coord_mem
+#print axioms Brent.Paper2.GermFamily.germJet_pull_coord
+#print axioms Brent.Paper2.GermFamily.derivative
+#print axioms Brent.Paper2.GermFamily.lower_of_independent
