@@ -609,3 +609,5 @@ import Brent.Paper2.Nonlinear.MovingArchiveAxisTransport
 import Brent.Paper2.Nonlinear.PhysicalResolventPolynomial
 import Brent.Paper2.Residual.ActualOddReferenceCyclicity
 import Brent.Paper2.Nonlinear.OddReferenceCorrection
+import Brent.Paper2.Nonlinear.PhysicalParityInvolution
+import Brent.Paper2.Nonlinear.ParityBoundaryCoefficients
