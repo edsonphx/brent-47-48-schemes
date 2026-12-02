@@ -72,12 +72,11 @@ theorem actual_c195e {b : GraphBase K} {v : Input K} {l m : K}
     normalized_det_refB b u hd hc o.r o.Qunit hR hO m o.shiftR o.refR o.gramR g
   have hA (g : Fin 2) :
       block (chartConstant b l m) g=(t • (1 : M4 (K:=K)))*H g := by
-    rw [chartConstant_eq,block_smul,Matrix.smul_mul,Matrix.one_mul]
-    rfl
+    rw [chartConstant_eq,block_smul,Matrix.smul_mul,Matrix.one_mul] <;> rfl
   have hB (g : Fin 2) :
       block (-refU b l) g=(-(inv (S g)*F g))*H g := by
-    change -block (refU b l) g=_
-    rw [refU_normalized_block b u hd hR hO l o.gramL o.shiftL g,Matrix.neg_mul]
+    rw [Worker08.block_neg,refU_normalized_block b u hd hR hO l o.gramL o.shiftL g,
+      Matrix.neg_mul]
   have hC (g : Fin 2) :
       block (refU b m) g=(inv (T g)*F g)*H g :=
     refU_normalized_block b u hd hR hO m o.gramR o.shiftR g
