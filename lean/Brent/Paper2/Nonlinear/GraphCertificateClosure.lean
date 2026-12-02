@@ -242,9 +242,9 @@ theorem actual_graph_left_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) :
   let l := graphRoot o
   let m := graphOther o
   have op : OpenChart b (diagonalInput b) l m := physical_graph_chart o 0 b.A⁻¹
-  apply coefficients_of_six_points b op.graph l m op.distinct _
+  apply coefficients_of_five_points b op.graph l m op.distinct _
     (graph_sample_certificate o).2.2 _ k
-  intro n
+  intro n _
   exact graph_plane_reduced_cross op (gp o n).1 (gp o n).2
     (gp_D_ne o n) (gp_Dt_ne o n) (gp_Lg_ne o n) (gp_phi o n)
     (gm_open o n) (gm_delta o n) (gp_left_unit o n)
@@ -260,9 +260,9 @@ theorem actual_graph_right_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) :
   let l := graphRoot o
   let m := graphOther o
   have op : OpenChart b (diagonalInput b) l m := physical_graph_chart o 0 b.A⁻¹
-  apply coefficients_of_six_points b op.graph l m op.distinct _
+  apply coefficients_of_five_points b op.graph l m op.distinct _
     (graph_sample_certificate o).2.2 _ k
-  intro n
+  intro n _
   let a := (gp o n).1
   let t := (gp o n).2
   have hc := graph_plane_chart_cubic op a t (gp_D_ne o n) (gp_Dt_ne o n)

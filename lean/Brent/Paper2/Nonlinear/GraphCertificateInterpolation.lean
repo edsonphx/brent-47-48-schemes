@@ -1,10 +1,13 @@
 import Brent.Paper2.Nonlinear.GraphCertificateSecants
+import Brent.Paper2.Nonlinear.GraphGaugeCenter
+import Brent.Paper2.Nonlinear.GraphSecantSampleRank
 
-/-! Six characteristic-zero graph points suffice for the actual
-quadratic cross remainder. The proof uses the affine coordinate
-change of C161, not independent ruling samples or generic modular
-vanishing. It separates the remaining finite reference-unit tests
-from the exact polynomial calculation. -/
+/-! Exact interpolation for the actual quadratic cross remainder.
+The original six-point sample matrix supplies the rank certificate;
+its central evaluation vanishes identically, so five physical graph
+evaluations suffice. The proof retains the original affine plane
+coordinates and separates reference-unit tests from exact polynomial
+identities. -/
 namespace Brent.Paper2.Nonlinear.Receiving.GraphCertificate
 open scoped BigOperators
 open PhysicalSource GraphReflection GraphAxisCertificate
@@ -98,6 +101,37 @@ theorem coords_surjective (b : GraphBase K) (u : GraphOpen b) (l m c d : K)
     dsimp only [D,coordDet]
     ring
 
+/-- The original graph open supplies the same physical denominator
+required by the first-chord center certificate. -/
+theorem initial_sample_center (b : GraphBase K) (u : GraphOpen b)
+    (hh : (gauge b).h≠0) :
+    p4 b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv) := by
+  have hd : centerDen b.z (gauge b).h (gauge b).d≠0 := by
+    unfold centerDen
+    rw [pow_two (gauge b).h,gauge_reflDen b u]
+    exact div_ne_zero u.refl (pow_ne_zero 2 (denB_ne b.physical u.physical u.plus))
+  exact initial_sample_center_of_denominator b u.physical.z1 hh hd
+
+/-- Both ordered-root coordinates vanish exactly at the fixed gauge
+center. This is an identity in the actual affine plane map. -/
+theorem center_coord_zero (b : GraphBase K) (l : K) :
+    coord b l (gauge b).av (gauge b).bv = 0 := by
+  simp [coord,planeInput,planeAe,planeDelta]
+
+/-- The central sample contributes the zero row to the five-monomial
+cross evaluation, before any graph compatibility theorem is used. -/
+theorem central_evaluation_zero (b : GraphBase K) (u : GraphOpen b)
+    (hh : (gauge b).h≠0) (l m : K) (M : Fin 5 → M8 (K:=K)) :
+    let p := samples b.z (gauge b).h (gauge b).d 2
+    evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2) = 0 := by
+  change evalFive M
+    (coord b l (p4 b.z (gauge b).h (gauge b).d).1
+      (p4 b.z (gauge b).h (gauge b).d).2)
+    (coord b m (p4 b.z (gauge b).h (gauge b).d).1
+      (p4 b.z (gauge b).h (gauge b).d).2)=0
+  rw [initial_sample_center b u hh]
+  simp [center_coord_zero,evalFive,CrossCoefficient.mon,Fin.sum_univ_succ]
+
 def scalarPullback (w : Fin 5 → K) (c0 cx ct d0 dx dt : K) : Fin 6 → K :=
   ![w 0*c0+w 1*d0+w 2*c0^2+w 3*c0*d0+w 4*d0^2,
     w 0*cx+w 1*dx+2*w 2*c0*cx+w 3*(c0*dx+cx*d0)+2*w 4*d0*dx,
@@ -173,6 +207,23 @@ theorem coefficients_of_six_points (b : GraphBase K) (u : GraphOpen b)
   · linear_combination (h10+hN10)/2
   · linear_combination h11-h10-h01
   · linear_combination (h01+h0N1)/2
+
+/-- Five noncentral physical graph evaluations suffice. The sixth
+sample is identically zero by the exact gauge-center identity above. -/
+theorem coefficients_of_five_points (b : GraphBase K) (u : GraphOpen b)
+    (l m : K) (hlm : l≠m) (M : Fin 5 → M8 (K:=K))
+    (hr : (sampleMatrix b.z (gauge b).h (gauge b).d).det≠0)
+    (he : ∀ n : Fin 6, n≠2 →
+      let p := samples b.z (gauge b).h (gauge b).d n
+      evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2)=0) :
+    ∀ k : Fin 5, M k=0 := by
+  have hh := trace_ne_zero_of_sample_det_ne_zero _ _ _ hr
+  apply coefficients_of_six_points b u l m hlm M hr
+  intro n
+  by_cases hn : n=2
+  · subst n
+    exact central_evaluation_zero b u hh l m M
+  · exact he n hn
 
 end
 end Brent.Paper2.Nonlinear.Receiving.GraphCertificate
