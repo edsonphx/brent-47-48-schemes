@@ -103,7 +103,7 @@ theorem refU_binding (b : GraphBase K) (u : UnitOpen b.physical)
     (hL : (ActualAffineInverse.Lfull b x).det≠0)
     (hx : (shift (X b) x).det≠0) :
     refU b x=Q b*inv (shift (X b) x)*D b.physical 1 :=
-  (PhysicalReference.resolvent_binding b u hd x hL hx).symm
+  (PhysicalReference.resolvent_binding b u hd x hL).symm
 
 theorem refU_unit (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det≠0) (hQ : (Q b).det≠0) (x : K)
@@ -220,8 +220,8 @@ theorem actual_mixed_direction (b : GraphBase K) (v : Input K)
   have h1 : -a-d=p*Ec b := by linear_combination -hs-hp
   have h2 : -a*l-d*m= -Ec b := by linear_combination -ht
   change d • (-refU b l)+(-a) • refU b m=_
-  rw [← PhysicalReference.resolvent_binding b u hd l hlL hl,
-    ← PhysicalReference.resolvent_binding b u hd m hmL hm,
+  rw [← PhysicalReference.resolvent_binding b u hd l hlL,
+    ← PhysicalReference.resolvent_binding b u hd m hmL,
     top_pencil _ v l m d (-a) hS hl hm hd,h1,h2]
   simp only [fixedPencil,Matrix.mul_sub,Matrix.mul_smul,smul_sub,smul_smul]
   module

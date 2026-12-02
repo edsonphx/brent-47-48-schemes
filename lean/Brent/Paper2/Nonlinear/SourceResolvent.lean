@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.PhysicalReferenceMap
-import Brent.Paper2.Nonlinear.NormalizedPairing
-import Brent.Paper2.Nonlinear.RootFreeEven
+import Brent.Paper2.Nonlinear.Pairing0
+import Brent.Paper2.Nonlinear.PhysicalPairingAssembly
+import Brent.Paper2.Nonlinear.RootFreeResolvent
 
 /-! Direct full-field source resolvent. The alternating pairing
 eliminates the entire inverse of the reference pencil at a graph
@@ -20,7 +21,8 @@ theorem omega_skew (b : PhysicalSource.Base K) :
 theorem transpose_pairing (b : PhysicalSource.Base K) (u : UnitOpen b) :
     (R b 0).transpose * Om b * D b 1 =
       (R b 1).transpose * Om b * D b 0 := by
-  have h := congrArg Matrix.transpose (full_pairing b u 0)
+  have h := congrArg Matrix.transpose
+    (full_pairing_of_blocks b 0 (pairing0 b u) (pairing0 (flip b) u.flip))
   simp only [Matrix.transpose_mul,Matrix.transpose_transpose,omega_skew,
     Matrix.mul_neg,Matrix.neg_mul,neg_inj] at h
   simpa [mul_assoc] using h.symm
@@ -40,6 +42,34 @@ theorem reference_linear (b : GraphBase K) (u : UnitOpen b.physical)
     Matrix.add_mul,Matrix.smul_mul,h0,shift,Matrix.mul_add,
     Matrix.mul_smul,mul_one]
   rfl
+
+/-- The original physical reference factorization already forces the
+shifted donor pencil to be regular. No separate shift hypothesis is needed. -/
+theorem shift_nonzero_of_reference (b : GraphBase K) (u : UnitOpen b.physical)
+    (hd : (D b.physical 1).det ≠ 0) (x : K)
+    (href : ((refR b x).transpose * Om b.physical).det ≠ 0) :
+    (shift (X b) x).det ≠ 0 := by
+  intro hs
+  apply href
+  rw [reference_linear b u hd x, Matrix.det_mul, hs, mul_zero]
+
+/-- Regularity of the original weighted reference includes regularity
+of the reference matrix itself. -/
+theorem reference_nonzero_of_gram (b : GraphBase K) (x : K)
+    (h : ((refR b x).transpose * Om b.physical).det ≠ 0) :
+    (refR b x).det ≠ 0 := by
+  intro hr
+  apply h
+  rw [Matrix.det_mul, Matrix.det_transpose, hr, zero_mul]
+
+/-- A regular weighted reference also forces the physical alternating
+form to be regular. -/
+theorem omega_nonzero_of_gram (b : GraphBase K) (x : K)
+    (h : ((refR b x).transpose * Om b.physical).det ≠ 0) :
+    (Om b.physical).det ≠ 0 := by
+  intro ho
+  apply h
+  rw [Matrix.det_mul, ho, mul_zero]
 
 /-- Exact polynomial division in the actual donor algebra. No
 assumption on the value of any modular commutator is involved. -/
@@ -86,28 +116,18 @@ This is the root-free resolvent used by the even receiving map. -/
 theorem root_resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K)
     (hx : x*x+cg b.physical*x-b.A=0)
-    (href : ((refR b x).transpose * Om b.physical).det ≠ 0)
-    (hs : (shift (X b) x).det ≠ 0) :
+    (href : ((refR b x).transpose * Om b.physical).det ≠ 0) :
     resolvent b x=refU b x := by
-  have h : Q b = (X b-(cg b.physical+x) • (1 : M8))*shift (X b) x := by
-    have h' := matrix_division b x
-    rw [hx,zero_smul,sub_zero] at h'
-    calc
-      _ = shift (X b) x * (X b-(cg b.physical+x) • (1 : M8)) := h'.symm
-      _ = _ := by
-        simp only [shift,Matrix.add_mul,Matrix.mul_sub,Matrix.mul_smul,
-          Matrix.smul_mul,Matrix.one_mul,Matrix.mul_one,smul_smul]
-        module
-  rw [resolvent,h,mul_assoc,inv_right _ hs,mul_one,
-    root_resolvent b u hd x hx href]
+  rw [resolvent_at_donor_root b x hx hd (shift_nonzero_of_reference b u hd x href),
+    root_resolvent_linear b u hd x hx href]
 
 /-- The alternating pairing binds the actual resolvent throughout
 the regular domain, not just at the two unperturbed graph roots. -/
 theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K)
-    (href : ((refR b x).transpose * Om b.physical).det ≠ 0)
-    (hs : (shift (X b) x).det ≠ 0) :
+    (href : ((refR b x).transpose * Om b.physical).det ≠ 0) :
     resolvent b x=refU b x := by
+  have hs := shift_nonzero_of_reference b u hd x href
   let A := (refR b x).transpose * Om b.physical
   have hc : shift (X b) x*Q b=Q b*shift (X b) x := by
     simp only [shift,Q,cache_eq,Matrix.add_mul,Matrix.mul_add,
@@ -138,18 +158,18 @@ theorem receiving_pencils (s : Source K) (v : Input K) (l m : K)
     (hs : l+m= -cg s.base.physical-v.u*(ruling s.base (gauge s.base)) 1)
     (hp : l*m=v.u*(ruling s.base (gauge s.base)) 0-s.base.A)
     (hd : (D s.base.physical 1).det≠0)
-    (hl : (shift (X s.base) l).det≠0)
-    (hm : (shift (X s.base) m).det≠0)
     (hRl : ((refR s.base l).transpose*Om s.base.physical).det≠0)
     (hRm : ((refR s.base m).transpose*Om s.base.physical).det≠0) :
     receiving s v 0+l • receiving s v 1=
       refR s.base l+(v.a+v.b*l) • refU s.base l ∧
     receiving s v 0+m • receiving s v 1=
       refR s.base m+(v.a+v.b*m) • refU s.base m := by
+  have hl := shift_nonzero_of_reference s.base u hd l hRl
+  have hm := shift_nonzero_of_reference s.base u hd m hRm
   rw [receiving_zero_roots s v l m hne hs hp hd hl hm,
     receiving_one_roots s v l m hne hs hp hd hl hm,
-    resolvent_binding s.base u hd l hRl hl,
-    resolvent_binding s.base u hd m hRm hm]
+    resolvent_binding s.base u hd l hRl,
+    resolvent_binding s.base u hd m hRm]
   constructor <;> ext i j <;>
     simp [refR,cache_eq,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,
       Receiving.leftWeight,Receiving.rightWeight] <;>

@@ -27,18 +27,38 @@ structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
   distinct : l≠m
   sum : l+m= -cg b.physical-v.u*Receiving.ruling b (gauge b) 1
   prod : l*m=v.u*Receiving.ruling b (gauge b) 0-b.A
-  shiftL : (shift (X b) l).det≠0
-  shiftR : (shift (X b) m).det≠0
-  refL : (refR b l).det≠0
-  refR : (PhysicalReference.refR b m).det≠0
   gramL : (ActualAffineInverse.Lfull b l).det≠0
   gramR : (ActualAffineInverse.Lfull b m).det≠0
+
+/-- The weighted reference already supplies its matrix unit. -/
+theorem OpenChart.refL {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (refR b l).det≠0 :=
+  PhysicalReference.reference_nonzero_of_gram b l o.gramL
+
+theorem OpenChart.refR {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (PhysicalReference.refR b m).det≠0 :=
+  PhysicalReference.reference_nonzero_of_gram b m o.gramR
+
+/-- The reference factorization derives both shifted-pencil units. -/
+theorem OpenChart.shiftL {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (shift (X b) l).det≠0 :=
+  PhysicalReference.shift_nonzero_of_reference b o.graph.physical
+    (donorRefUnit b o.graph.physical o.donor) l o.gramL
+
+theorem OpenChart.shiftR {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (shift (X b) m).det≠0 :=
+  PhysicalReference.shift_nonzero_of_reference b o.graph.physical
+    (donorRefUnit b o.graph.physical o.donor) m o.gramR
+
+theorem OpenChart.omega {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (Om b.physical).det≠0 :=
+  PhysicalReference.omega_nonzero_of_gram b l o.gramL
 
 theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : OpenChart b v m l := by
   exact ⟨o.graph,o.donor,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
     o.fixed,o.mobius,o.distinct.symm,by simpa [add_comm] using o.sum,
-    by simpa [mul_comm] using o.prod,o.shiftR,o.shiftL,o.refR,o.refL,o.gramR,o.gramL⟩
+    by simpa [mul_comm] using o.prod,o.gramR,o.gramL⟩
 
 theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :

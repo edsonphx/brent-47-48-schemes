@@ -159,8 +159,8 @@ theorem top_balanced (s : Source K) (v : Input K) (l m c d : K)
     balanced (c • (-PhysicalReference.refU s.base l)+d • PhysicalReference.refU s.base m) := by
   have hd := donorRefUnit s.base u hδ
   have hu := S_unit s v l m hS hl hm
-  rw [← PhysicalReference.resolvent_binding s.base u hd l hRl hl,
-    ← PhysicalReference.resolvent_binding s.base u hd m hRm hm,
+  rw [← PhysicalReference.resolvent_binding s.base u hd l hRl,
+    ← PhysicalReference.resolvent_binding s.base u hd m hRm,
     top_pencil s v l m c d hS hl hm hd]
   have he : even (L s v) := by
     rw [L,cache_eq]
@@ -261,7 +261,7 @@ theorem actual_on_chart (s : Source K) (v : Input K) (l m : K)
   have hSf := S_factor s v l m hs hp
   have hSu := S_unit s v l m hSf hl hm
   obtain ⟨h1,h2⟩ := PhysicalReference.receiving_pencils s v l m u hne hs hp
-    (donorRefUnit s.base u hδ) hl hm hRl hRm
+    (donorRefUnit s.base u hδ) hRl hRm
   have hchart : chart s.base l m (v.a+v.b*l) (v.a+v.b*m)=
       (m-l) • receiving s v 1 := by
     unfold chart chartConstant
