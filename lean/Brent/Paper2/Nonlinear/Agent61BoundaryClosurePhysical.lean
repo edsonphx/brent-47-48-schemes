@@ -8,7 +8,7 @@ namespace Brent.Paper2.Nonlinear.Agent61BoundaryClosure
 open scoped BigOperators
 open Receiving PhysicalSource
 open Receiving.ActualNumerators Receiving.ActualOddInfinity
-open Receiving.ActualCrossQuotient
+open Receiving.ActualCrossQuotient Receiving.ActualCrossReduction
 open Agent30OddRankSource (K base firstRoot secondRoot)
 open Agent30OddRankActual (aLeft aRight)
 open Agent30OddRankBoundary (GenericBoundary genericQuadratic)
@@ -71,8 +71,8 @@ theorem Lref_commutes (i : Fin 4) : Commute (Lref) (Dn i) := by
   apply Commute.symm
   apply map_comm
   let o := Agent34PhysicalUnits.actual_openChart 0 0
-  have hs := CubicBalance.S_unit s actualInput firstRoot secondRoot
-    (CubicBalance.S_factor s actualInput firstRoot secondRoot o.sum o.prod)
+  have hs := Receiving.S_unit s actualInput firstRoot secondRoot
+    (Receiving.S_factor s actualInput firstRoot secondRoot o.sum o.prod)
     o.shiftL o.shiftR
   apply DonorCompatibility.commute_L s actualInput _ hs
   have hx : DonorCompatibility.normD s 0=X base := by
@@ -101,8 +101,8 @@ theorem donor_ref_unit : IsUnit Dref :=
 
 theorem Lref_unit : IsUnit Lref := by
   let o := Agent34PhysicalUnits.actual_openChart 0 0
-  have hS := CubicBalance.S_unit s actualInput firstRoot secondRoot
-    (CubicBalance.S_factor s actualInput firstRoot secondRoot o.sum o.prod)
+  have hS := Receiving.S_unit s actualInput firstRoot secondRoot
+    (Receiving.S_factor s actualInput firstRoot secondRoot o.sum o.prod)
     o.shiftL o.shiftR
   have hI := congrArg Matrix.det (inv_right (S s actualInput) hS)
   rw [Matrix.det_mul,Matrix.det_one] at hI
@@ -138,13 +138,14 @@ theorem donor1_binding : donor 1=genericDonor := by
     smul_sub,smul_smul]
   module
 
-theorem donor1_unit : IsUnit (donor 1) := donor1_binding ▸ genericDonor_unit
+theorem donor1_unit : IsUnit (donor 1) := by
+  rw [donor1_binding]
+  exact genericDonor_unit
 
 theorem map_donor_ref (i : Fin 4) :
     Dn i*Dref=(PhysicalSource.D base.physical i).map f := by
   rw [Dn,Dref,← Matrix.map_mul,DonorCompatibility.normD,mul_assoc,
-    inv_left _ (Agent34PhysicalUnits.donor_reference 0),mul_one]
-  rfl
+    inv_left _ (Agent34PhysicalUnits.donor_reference 0),mul_one] <;> rfl
 
 /-- Exact donor-only binding in the quotient. No division by the
 vanishing scalar is made. The affine constant is retained until
@@ -214,8 +215,7 @@ theorem E_block_binding (g : Fin 2) :
         (Agent34PhysicalUnits.donor_reference 0) o.gramR)
   have hp := CrossProjectorBinding.blockAt8_left Hm (J 0) he g g
   change block E g=block Hm g*block (J 0) g at hp
-  rw [hp,J0_binding]
-  rfl
+  rw [hp,J0_binding] <;> rfl
 
 theorem E_minor_unit (g : Fin 2) :
     IsUnit (BoundaryCentralizerRank.minor (block ((X base).map f) g) (block E g)) := by
@@ -226,7 +226,12 @@ theorem intertwiner_unit : IsUnit (blockAt8 (Dn 2) 0 1) := by
   change IsUnit ((CubicBalance.blockAt (CubicBalance.intertwiner base) 0 1).map f)
   exact map_unit _ (Agent34PhysicalUnits.intertwiner_nonzero 0)
 
-theorem left_cross (hx : Agent33MarkedDescentChart.CrossZeros) (h : Fin 2) :
+/-- Only the left reduced cross family for each odd numerator is
+needed at this boundary; the right family is not an input. -/
+def LeftCrossZeros : Prop :=
+  ∀ h k, leftMatrix base actualInput firstRoot secondRoot h k=0
+
+theorem left_cross (hx : LeftCrossZeros) (h : Fin 2) :
     Commute E (N h*J 0) := by
   have hL := left_lift f (Agent34PhysicalUnits.actual_openChart 0 0)
     Agent34PhysicalUnits.actual_ccd_nonzero (Agent34PhysicalUnits.receiver_reference 0)
@@ -238,7 +243,7 @@ theorem left_cross (hx : Agent33MarkedDescentChart.CrossZeros) (h : Fin 2) :
     have hJ : liftAffine f (inverseAffine base firstRoot false) c d=J 0 := by
       simp [J,Receiving.Agent29FinalRemainder.inverseSlots]
     rw [← hE,← hJ,N,hL]
-    simp [liftFive,hx.1]
+    simp [liftFive,hx]
   have hh := CommutatorIdentities.cross_normalized Hm (J 0) (N h)
   rw [hz,zero_mul] at hh
   exact sub_eq_zero.mp hh.symm
@@ -257,8 +262,8 @@ theorem commute_of_ratio_relation (B C D0 D1 : M)
 /-- The actual odd numerators are proportional on the whole finite
 boundary, conditional only on the independent generic cross closure.
 The scalar is an element of the canonical quadratic algebra. -/
-theorem actual_numerators_proportional
-    (hx : Agent33MarkedDescentChart.CrossZeros) :
+theorem actual_numerators_proportional_of_left
+    (hx : LeftCrossZeros) :
     ∃ a : A, N 0=a • N 1 := by
   obtain ⟨u,hu⟩ := donor1_unit
   let B : M := donor 0*(↑u⁻¹ : M)
@@ -293,12 +298,21 @@ theorem actual_numerators_proportional
 /-- Both actual boundary commutators, in the precise representation
 used by the 64-row generic odd rank proof. Only CrossZeros remains
 as an external mathematical premise. -/
-theorem boundaryClosure_of_cross (hx : Agent33MarkedDescentChart.CrossZeros) :
+theorem boundaryClosure_of_left_cross (hx : LeftCrossZeros) :
     Agent44OddClosure.BoundaryClosure := by
-  obtain ⟨a,ha⟩ := actual_numerators_proportional hx
+  obtain ⟨a,ha⟩ := actual_numerators_proportional_of_left hx
   intro ch
   change CommutatorIdentities.odd (N 0) (N 1) (J ch)=0
   exact odd_of_proportional _ _ _ a ha
+
+theorem actual_numerators_proportional
+    (hx : Agent33MarkedDescentChart.CrossZeros) :
+    ∃ a : A, N 0=a • N 1 :=
+  actual_numerators_proportional_of_left hx.1
+
+theorem boundaryClosure_of_cross (hx : Agent33MarkedDescentChart.CrossZeros) :
+    Agent44OddClosure.BoundaryClosure :=
+  boundaryClosure_of_left_cross hx.1
 
 end
 end Brent.Paper2.Nonlinear.Agent61BoundaryClosure
