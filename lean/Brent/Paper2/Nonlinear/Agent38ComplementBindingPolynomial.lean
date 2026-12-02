@@ -89,8 +89,25 @@ theorem actualAxisFactor_unit {b : GraphBase K} {v : Input K} {l m : K}
       (actual_ruling_roots b v l m o.p0 o.sum o.prod).1 o.mobius)
     (blockF_unit b hd l o.shiftL g)
 
-/-- Exact polynomial evaluation of the actual axis. Only the
-upstream C195-E scalar coefficient identity remains. -/
+/-- Exact polynomial evaluation of the actual axis. The C195-E
+scalar relation and Omega unit are derived, not assumed. -/
+theorem actualCommonPoly_eval_left_of_open {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (h g k : Fin 2)
+    (hR : (R b.physical 1).det≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0) :
+    (actualCommonPoly b h g k).map (Polynomial.evalRingHom l)=
+      actualAxisFactor b l g • blockAt
+        (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k := by
+  have hO : (Om b.physical).det≠0 := by
+    intro hz
+    apply o.gramL
+    rw [ActualAffineInverse.Lfull,Matrix.det_mul,hz,mul_zero]
+  rw [actualCommonPoly_archive o hR hO h g k,
+    ← actual_axis_archive_of_open o h g k hR he hq,
+    smul_smul] <;> rfl
+
+/-- Compatibility signature; both extra premises are discharged above. -/
 theorem actualCommonPoly_eval_left {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h g k : Fin 2)
     (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
@@ -100,14 +117,27 @@ theorem actualCommonPoly_eval_left {b : GraphBase K} {v : Input K} {l m : K}
       refB b m*(ActualCubic.chartCoeff b l m).c) :
     (actualCommonPoly b h g k).map (Polynomial.evalRingHom l)=
       actualAxisFactor b l g • blockAt
-        (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k := by
-  rw [actualCommonPoly_archive o hR hO h g k,
-    ← actual_axis_archive_of_open o h g k hR he hq,
-    smul_smul] <;> rfl
+        (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k :=
+  actualCommonPoly_eval_left_of_open o h g k hR he hq
 
 /-- The original right axis uses the SAME c²d pivot as the left
 axis. The exact common-pivot comparison is required before applying
 the opposite root evaluation. -/
+theorem actualCommonPoly_eval_right_of_open {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (h g k : Fin 2)
+    (hR : (R b.physical 1).det≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0) :
+    (actualCommonPoly b h g k).map (Polynomial.evalRingHom m)=
+      actualAxisFactor b m g • blockAt
+        (Om b.physical*(rightMatrix b v l m h 1*fixedGauge b)) g k := by
+  have hq' : (ActualCubic.chartCoeff b m l).ccd≠0 := by
+    rw [CrossCommonPivotSwap.chartCoeff_swap o]
+    exact CrossCommonPivotSwap.cdd_unit o hq
+  rw [CrossCommonPivotSwap.right_axis_is_swapped_left o hq h]
+  exact actualCommonPoly_eval_left_of_open o.swapped h g k hR he hq'
+
+/-- Compatibility signature; the swapped C195-E identity is derived. -/
 theorem actualCommonPoly_eval_right {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h g k : Fin 2)
     (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
@@ -117,12 +147,8 @@ theorem actualCommonPoly_eval_right {b : GraphBase K} {v : Input K} {l m : K}
       refB b l*(ActualCubic.chartCoeff b m l).c) :
     (actualCommonPoly b h g k).map (Polynomial.evalRingHom m)=
       actualAxisFactor b m g • blockAt
-        (Om b.physical*(rightMatrix b v l m h 1*fixedGauge b)) g k := by
-  have hq' : (ActualCubic.chartCoeff b m l).ccd≠0 := by
-    rw [CrossCommonPivotSwap.chartCoeff_swap o]
-    exact CrossCommonPivotSwap.cdd_unit o hq
-  rw [CrossCommonPivotSwap.right_axis_is_swapped_left o hq h]
-  exact actualCommonPoly_eval_left o.swapped h g k hR hO he hq' hC195E
+        (Om b.physical*(rightMatrix b v l m h 1*fixedGauge b)) g k :=
+  actualCommonPoly_eval_right_of_open o h g k hR he hq
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent35CrossComplement
