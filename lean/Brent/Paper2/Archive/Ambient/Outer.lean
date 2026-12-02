@@ -100,7 +100,7 @@ def outer (q : Fin 32) (m : Fin 3) (i : Fin 16) : S :=
    else if m=1 then line0 1 (lineIds q 2) a * line1 2 (lineIds q 3) b
    else line1 0 (lineIds q 5) a * line0 2 (lineIds q 4) b * weightCleared q)
 
-theorem outDen_mark : ∀ m : Fin 3, mark (outDen m)≠0 := by decide
+theorem outDen_mark : ∀ m : Fin 3, mark (outDen m)≠0 := by decide +kernel
 theorem label_partition : ∀ q : Fin 48,
     (∃ i, exteriorLabels i=q) ↔ ¬∃ j, coreLabels j=q := by decide
 theorem exterior_injective : Function.Injective exteriorLabels := by decide
