@@ -615,5 +615,16 @@
       "ActualAnchorPartitionAudit",
       "ActualAnchorGroupsAudit"
     ]
+  },
+  {
+    "name": "physical-minor-product-rows",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorPackedMinorProduct",
+      "Brent.Paper2.Residual.ActualAnchorPackedMinorRows.Rows001To008"
+    ],
+    "audits": [
+      "ActualAnchorPackedMinorProductAudit",
+      "ActualAnchorPackedMinorFirstRowsAudit"
+    ]
   }
 ]
