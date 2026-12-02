@@ -225,6 +225,56 @@ theorem graph_diagonal_raw_from_offblock
     simp [CubicReduction.eval,zeroCoeff]
   · exact hr s i j hij
 
+/-- Every constant coefficient of the actual reduced dual numerator
+vanishes once the original graph constant vector is zero.  The four
+cubic coefficients follow from the already proved *field* degree
+theorem, not from a dual-degree hypothesis. -/
+theorem graph_reduced_constant_zero
+    (hConst : ∀ g : Fin 2, ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) 0 g=0)
+    (s : Fin 2) (i j : Fin 8) :
+    CubicReduction.mapCoeff jetFst
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j)=zeroCoeff (L o) := by
+  let b := physicalBase o
+  let l := graphRoot o
+  let m := graphOther o
+  let p := rulingRatio b
+  let op : OpenChart b (diagonalInput b) l m :=
+    Agent57GraphAxis.physical_graph_chart o 0 b.A⁻¹
+  let n := movingReduced b p l m 0 s i j
+  have hlow : n.c.fst=0 ∧ n.d.fst=0 ∧ n.cc.fst=0 ∧
+      n.cd.fst=0 ∧ n.dd.fst=0 :=
+    Agent104DerivativeClosure.graph_constant_coefficients b p l m op hConst s i j
+  have hhigh : Five (CubicReduction.mapCoeff jetFst n) := by
+    change Five (CubicReduction.mapCoeff jetFst (movingReduced b p l m 0 s i j))
+    rw [movingReduced_fst b p l m 0 s i j 0 b.A⁻¹ op.Qunit]
+    fin_cases s
+    · simpa only [if_true] using
+        left_five op (Agent52GraphPivot.graph_ccd_nonzero o) 0 i j
+    · simpa only [show (1 : Fin 2)≠0 by decide,if_false] using
+        right_five op (Agent52GraphPivot.graph_ccd_nonzero o) 0 i j
+  change n.ccc.fst=0 ∧ n.ccd.fst=0 ∧ n.cdd.fst=0 ∧ n.ddd.fst=0 at hhigh
+  change CubicReduction.mapCoeff jetFst n=zeroCoeff (L o)
+  rcases hlow with ⟨hc,hd,hcc,hcd,hdd⟩
+  rcases hhigh with ⟨hccc,hccd,hcdd,hddd⟩
+  cases n
+  simp_all [CubicReduction.mapCoeff,zeroCoeff,jetFst_apply]
+
+/-- The entire reduced numerator, evaluated at any moving chart
+coordinates, has zero constant part. No hypothesis about the
+derivative of the moving cubic or raw diagonal is needed here. -/
+theorem graph_reduced_eval_constant_zero
+    (hConst : ∀ g : Fin 2, ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) 0 g=0)
+    (s : Fin 2) (i j : Fin 8) (c d : DualNumber (L o)) :
+    (CubicReduction.eval
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j) c d).fst=0 := by
+  change jetFst (CubicReduction.eval _ c d)=0
+  rw [CubicReduction.map_eval,graph_reduced_constant_zero o hConst s i j]
+  simp [CubicReduction.eval,zeroCoeff]
+
 end Graph
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent155DerivativeRepair
