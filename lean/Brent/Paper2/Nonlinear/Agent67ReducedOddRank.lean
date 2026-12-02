@@ -288,7 +288,7 @@ theorem dimension_rank_of_four
     (ha : Agent46FinalTheorem.OneAxes)
     (hx : Agent33MarkedDescentChart.CrossZeros)
     (hb : LeftBoundaryRows) (hc : FourCoordinates) :
-    ringKrullDim Residual.DPS48LocalRing=151 ∧ Residual.actualJacobian.rank=2153 :=
+    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
   Agent48SingleOdd.dimension_rank_of_one_axes_left_odd ha (marked_left_of_four hx hb hc)
 
 end
