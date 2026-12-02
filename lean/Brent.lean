@@ -544,6 +544,7 @@ import Brent.Paper2.Nonlinear.ActualOddInfinityJet
 import Brent.Paper2.Nonlinear.MovingCubicRulingRows
 import Brent.Paper2.Nonlinear.ActualGraphOddClosure
 import Brent.Paper2.Nonlinear.ActualMarkedOddClosure
+import Brent.Paper2.Nonlinear.MarkedCyclicClosureSquareRow
 import Brent.Paper2.DPS48Closure
 import Brent.Paper2.Nonlinear.GraphOddClosure
 import Brent.Paper2.Nonlinear.GraphParityMatrices
