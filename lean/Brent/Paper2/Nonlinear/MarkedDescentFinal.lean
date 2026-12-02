@@ -33,7 +33,7 @@ def normMatrix0 : RM := Z0*Z0+sum0 • Z0+prod0 • (1 : RM)
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchorRef_nonzero : (receiving anchorSource anchorInput 1).det≠0 := by
-  decide
+  exact RelativeCommuteTransport.old_anchor_nonzero 0
 
 theorem Z_regular : RegularAt.MatAt ctx Z Z0 :=
   RegularAt.matrix_mul ctx (RelativeAggregateRegular.receiving_regular 0)
