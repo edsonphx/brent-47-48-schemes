@@ -48,27 +48,27 @@ theorem fixedV_shift_inverse (b : GraphBase K) (u : UnitOpen b.physical)
 theorem blockAt_left_even (A B : M8 (K:=K)) (ha : even A)
     (g k : Fin 2) :
     blockAt (A*B) g k=block A g*blockAt B g k := by
+  change blockAt (A*B) g k=blockAt A g g*blockAt B g k
   rw [blockAt_mul]
   fin_cases g
   · rw [off_zero A ha 0 1 (by decide),zero_mul,add_zero]
-    rfl
   · rw [off_zero A ha 1 0 (by decide),zero_mul,zero_add]
-    rfl
 
 theorem blockAt_right_even (A B : M8 (K:=K)) (hb : even B)
     (g k : Fin 2) :
     blockAt (A*B) g k=blockAt A g k*block B k := by
+  change blockAt (A*B) g k=blockAt A g k*blockAt B k k
   rw [blockAt_mul]
   fin_cases k
   · rw [off_zero B hb 1 0 (by decide),mul_zero,add_zero]
-    rfl
   · rw [off_zero B hb 0 1 (by decide),mul_zero,zero_add]
-    rfl
 
 theorem actual_mixV (b : GraphBase K) (h g k : Fin 2) (y : K) :
     mixV (actualAxisData b h g k) y=blockAt (fixedV b y h) g k := by
-  rw [fixedV_affine]
-  rfl
+  change blockAt (fixedV b 0 h) g k +
+    y • blockAt (E b h*inv (D b.physical 1)) g k =
+      blockAt (fixedV b y h) g k
+  rw [fixedV_affine b y h] <;> rfl
 
 theorem actual_intertwiner {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h g k : Fin 2) :
@@ -105,8 +105,7 @@ theorem axisT_split {b : GraphBase K} {v : Input K} {l m : K}
   rw [← tf_fullMix]
   rw [left_cancellation b o.graph v l m h
     (donorRefUnit b o.graph.physical o.donor) href o.r he
-    (S_factor (EtaArchive.actualSource b) v l m o.sum o.prod) o.shiftL o.shiftR]
-  rfl
+    (S_factor (EtaArchive.actualSource b) v l m o.sum o.prod) o.shiftL o.shiftR] <;> rfl
 
 theorem oddDonorAxis_binding {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : Fin 2) :
