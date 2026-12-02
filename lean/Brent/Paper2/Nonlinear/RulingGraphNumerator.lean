@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.RulingGraphCoefficientData
 import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 import Brent.Paper2.Nonlinear.RulingParameters
 import Brent.Paper2.Nonlinear.DonorDivisionBoundary
@@ -57,12 +58,6 @@ theorem vertex_product (B : M2 (K:=K)) (z : K)
   simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   linear_combination (1 : M2) i j*h0+B i j*h1
 
-def jNumer (b : Base K) : M2 (K:=K) := !![0,b.A;-1,0]
-def aNumer (b : Base K) := -4*dn b*hn b*(b.z+1)
-def bNumer (b : Base K) := 4*dn b*(b.z+1)^2-hn b*hn b*b.z^2
-def tgNumer (b : Base K) : M2 (K:=K) :=
-  jNumer b*(aNumer b • (1 : M2)+bNumer b • BN b)
-def tgDen (b : Base K) := b.A*denB b*F b
 
 theorem tgDen_ne (b : GraphBase K) (h : GraphOpen b) :
     tgDen b.physical≠0 :=
@@ -143,8 +138,6 @@ theorem tg_formula (b : GraphBase K) (h : GraphOpen b) :
   simp only [physical_A]
   field_simp [ha0,hden,h.refl] <;> ring
 
-def b0 (p : Base K) := -(tgNumer p 1 1)
-def b1 (p : Base K) := tgNumer p 1 0
 
 /-- The two coefficients are written with the same scalar
 denominator. This is the negative of the original tg row

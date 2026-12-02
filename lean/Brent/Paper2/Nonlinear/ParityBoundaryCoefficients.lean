@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.PhysicalParityInvolution
 import Brent.Paper2.Nonlinear.BoundaryCorrectionPolynomials
 import Mathlib.Tactic.LinearCombination
@@ -33,13 +34,6 @@ theorem ON_transform (p : Base K) (hz : p.z + 1 ≠ 0) :
   have he := congrArg (fun M : M2 (K := K) => ((p.z + 1)^3)⁻¹ • M) h
   simpa [smul_smul, hz] using he.symm
 
-theorem ON_trace (p : Base K) : tr (ON p) = hn p := by
-  simp [hn, tr, BN, ON]
-  ring
-
-theorem ON_det (p : Base K) : det (ON p) = dn p * (p.z + 1)^2 := by
-  simp [dn, det, BN, ON, PhysicalSource.L]
-  ring
 
 theorem hn_transform (p : Base K) (hz : p.z + 1 ≠ 0) :
     hn (parityInvolution p) = hn p / (p.z + 1)^3 := by

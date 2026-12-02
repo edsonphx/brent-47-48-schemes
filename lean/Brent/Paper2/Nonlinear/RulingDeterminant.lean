@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.RulingGraphDirection
 import Brent.Paper2.Nonlinear.RulingSourceSquareData
 import Brent.Paper2.Nonlinear.RulingGraphNumerator
 import Brent.Paper2.Nonlinear.DonorDivisionBoundaryA
@@ -62,15 +63,6 @@ theorem polynomialP_coeff (p : Base K) (i : Fin 5) :
   rw [polynomialP,pencil_expansion,coeffP]
   fin_cases i <;> simp [Fin.sum_univ_succ,Polynomial.coeff_C_mul,Polynomial.coeff_X_pow]
 
-def graphSquare (p : Base K) : K :=
-  (PhysicalSource.L p)^2+
-    p.A*(p.A-p.T)^2*(p.T+1)^2*p.w^2*(p.z+2)^2
-
-def prototype0 (p : Base K) : K := p.A*cgDen p*graphSquare p
-def prototype1 (p : Base K) : K :=
-  -PhysicalSource.L p*((p.w+p.z)*graphSquare p+4*p.A*p.T*p.w*G p)
-
-
 
 def remainder0 (p : Base K) : K :=
   (cgDen p)^3*coeffP p 0+p.A*(cgDen p)^3*coeffP p 2-
@@ -110,28 +102,7 @@ theorem remainder1_factor (p : Base K) :
     Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ]
   ring
 
-/-- Graph ratio from the two actual scalar boundary coefficients. -/
-def ratioNum (p : Base K) : K := ellN p
-def ratioDen (p : Base K) : K := p.A*xN p*(lvN p+F p*(p.z+1))
 
-def v0 (p : Base K) : K :=
-  cgDen p*(ratioDen p*b0 p+p.A*ratioNum p*b1 p)
-def v1 (p : Base K) : K :=
-  cgDen p*(ratioDen p*b1 p+ratioNum p*b0 p)-
-    cgNum p*ratioNum p*b1 p
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-/-- Only the four graph variables occur in this identity. -/
-theorem graph_proportionality (p : Base K) :
-    prototype0 p*v1 p=prototype1 p*v0 p := by
-  simp [prototype0,prototype1,graphSquare,v0,v1,ratioNum,ratioDen,
-    ellN,alphaN,betaN,aN,bN,xN,lvN,F,hn,dn,BN,tr,det,
-    RulingGraphNumerator.b0,RulingGraphNumerator.b1,tgNumer,jNumer,
-    RulingGraphNumerator.aNumer,RulingGraphNumerator.bNumer,cgDen,cgNum,
-    G,G0,k,PhysicalSource.L,Matrix.mul_apply,Matrix.add_apply,
-    Matrix.smul_apply,Matrix.one_apply,smul_eq_mul,Fin.sum_univ_two]
-  ring
 
 theorem actual_pencil_remainder (p : Base K) :
     remainder0 p*v1 p=remainder1 p*v0 p := by
