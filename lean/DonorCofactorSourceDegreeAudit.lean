@@ -1,0 +1,15 @@
+import Brent.Paper2.Nonlinear.DonorCofactorSourceDegree
+
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.sourceAt_self
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.next_at
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.reduced_first_affine
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.reduced_second_affine
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.factors_first_affine
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.factors_second_affine
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.value_first
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.value_second
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.zero_first_of_samples
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.zero_second_of_samples
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.zero_of_grid
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.reduced_word_eq_of_grid
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorSourceDegree.word_eq_of_grid

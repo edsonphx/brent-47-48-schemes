@@ -217,17 +217,7 @@ moving-root value. This discharges the regularity premise for the
 physical constant-vector elimination. -/
 theorem graph_etaDen_nonzero :
     EtaDivisionData.etaDen (physicalBase o).physical≠0 := by
-  let f := RankGraph.baseFieldMap o
-  have hmap : f (EtaDivisionData.etaDen RankSource.base.physical)=
-      EtaDivisionData.etaDen (physicalBase o).physical := by
-    simp only [← EtaDivisionData.etaDen_binding,EtaArchive.denominator,
-      OrderedCoverPhysicalUnits.eta_eval_map]
-    rw [GraphRankPhysical.physicalBase,GraphRankPhysical.physical_map]
-    congr 1
-    funext i
-    fin_cases i <;> rfl
-  rw [← hmap]
-  exact mapped_ne f _ ordered_etaDen_nonzero
+  exact (physical_graph_chart o 0 0).etaDen
 
 /-- The same constant-vector elimination now consumes the fixed-source
 defect itself, not a second independent weighted-ruling hypothesis.

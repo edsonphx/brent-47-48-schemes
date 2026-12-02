@@ -1,3 +1,6 @@
+import Brent.Paper2.Nonlinear.FirstJetEtaWeight
+import Brent.Paper2.Nonlinear.FirstJetTraceNormalization
+import Brent.Paper2.Nonlinear.FirstJetTraceFactors
 import Brent.Paper2.Nonlinear.FirstJetCertificate0
 import Brent.Paper2.Nonlinear.FirstJetCertificate1
 import Brent.Paper2.Nonlinear.FirstJetCertificate2
@@ -264,9 +267,10 @@ theorem Ltotal_binding (p : Base K) :
 theorem ell_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
-    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) :
+    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
     ell b t=Ltotal b.physical/ellDen b.physical := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero b u
   let p:=b.physical
   have hf:=traceFactor_nonzero p u rfl hs hr hc
   have hsc:=scale0_nonzero p u.physical
@@ -276,6 +280,16 @@ theorem ell_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
   change _=_
   field_simp [hf,hsc,htd,hm,u.physical.A,u.physical.z1]
   ring
+
+/-- The physical trace selector has the reduced eta normalization. -/
+theorem ell_normalized (b : GraphBase K) (u : GraphOpen b) (t : K)
+    (ht : ratioD b.physical*t=ratioN b.physical)
+    (hs : b.physical.s≠0) (hr : b.physical.r≠0)
+    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
+    ell b t=F b.physical*FirstJetTraceEta.etaLinearForm b.physical/
+      (2*b.A^2*(b.z+1)*(lvN b.physical+F b.physical*(b.z+1))) := by
+  rw [ell_binding b u t ht hs hr htd hc]
+  exact FirstJetTraceNormalization.coefficient_quotient b u
 
 /-- The original odd scalar at the graph diagonal a=0, b=1/A. -/
 def q0 (b : GraphBase K) : K := -(gauge b).lv⁻¹
@@ -323,24 +337,6 @@ theorem k_binding (b : GraphBase K) (u : GraphOpen b) (i : Fin 4)
   field_simp [he,u.oddScalar]
   ring
 
-theorem Ytotal_binding (p : Base K) (i : Fin 4) (h : Fin 2) :
-    Ytotal p i h=6*(
-      graphEntry p 3 i*(adj (NN p)*Jgraph p*etaNumer p) 0 h-
-      graphEntry p 2 i*(adj (NN p)*Jgraph p*etaNumer p) 1 h) := by
-  have hE:=eta_slots p
-  have he : ∑ j : Fin 4,slot p j •
-      (adj (NN p)*Jgraph p*etaSlot p j)=
-      (6 : K) • (adj (NN p)*Jgraph p*etaNumer p) := by
-    calc
-      _ = (adj (NN p)*Jgraph p)*(∑ j : Fin 4,slot p j • etaSlot p j) := by
-        simp [Matrix.mul_sum,Matrix.mul_smul]
-      _ = _ := by rw [← hE,Matrix.mul_smul]
-  have a:=congrFun (congrFun he 0) h
-  have d:=congrFun (congrFun he 1) h
-  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul] at a d
-  simp [Ytotal,etaWeight,Fin.sum_univ_succ] at a d ⊢
-  linear_combination graphEntry p 3 i*a-graphEntry p 2 i*d
-
 theorem y_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (i : Fin 4) (h : Fin 2) (he : graphEntry b.physical 1 i≠0)
     (hd : EtaDivisionData.etaDen b.physical≠0) :
@@ -373,9 +369,11 @@ theorem physical_first_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (hd : EtaDivisionData.etaDen b.physical≠0)
+    (hd : EtaDivisionData.etaDen b.physical≠0)
     (i : Fin 4) :
     physicalResidual b t i=0 := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero b u
   let p:=b.physical
   have he:=graphEntry1_nonzero p i hc
   have hsc:=scale0_nonzero p u.physical
@@ -385,7 +383,7 @@ theorem physical_first_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
   have hz:=u.physical.z1
   have hE:=ellDen_nonzero p u.physical htd hm
   have heq:=total_zero p i
-  have hell:=ell_binding b u t ht hs hr htd hc hm
+  have hell:=ell_binding b u t ht hs hr htd hc
   let B : K := ∑ h : Fin 2,
     kWeight p i h*wFactor p*Wtotal p (oddIndex h) i+
     (Ltotal p/ellDen p*lvN p/(F p*(p.z+1))*kWeight p i h-

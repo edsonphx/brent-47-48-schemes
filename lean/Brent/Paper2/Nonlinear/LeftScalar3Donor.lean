@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.OddPolarizationData
 import Brent.Paper2.Nonlinear.MarkedCyclicClosureLeftFour
 import Brent.Paper2.Nonlinear.OddPivotClosure
 import Brent.Paper2.Nonlinear.ActualOddInfinity
@@ -17,15 +18,6 @@ def donorPart (s : Source F) (v : Input F) (p : Fin 4 → F)
     (h : Fin 2) : M8 :=
   L s v*(if h=0 then p 1 • D s.base.physical 2+p 2 • D s.base.physical 3
     else p 3 • D s.base.physical 2-p 1 • D s.base.physical 3)
-
-def receiverPart (s : Source F) (h : Fin 2) : M8 :=
-  R s.base.physical (oddIndex h)
-
-def bracket (J A B : M8 (K:=F)) : M8 :=
-  A*J*B-B*J*A
-
-def polar (J : M8 (K:=F)) (A B : Fin 2 → M8 (K:=F)) : M8 :=
-  bracket J (A 0) (B 1)+bracket J (B 0) (A 1)
 
 theorem odd_split (s : Source F) (v : Input F) (p : Fin 4 → F) (h : Fin 2) :
     oddCoefficient s v p h=p 0 • receiverPart s h+donorPart s v p h := rfl

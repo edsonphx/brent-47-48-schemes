@@ -218,5 +218,19 @@ theorem actual_axis_equation4_of_open {b : GraphBase K} {v : Input K}
   obtain ⟨hR,hO,href⟩ := fixed_reference_units_of_open o
   exact actual_axis_equation4_closed o h hR hO href he hq
 
+/-- The physical chart supplies the eta denominator as well as the
+fixed references; only the original cubic pivot remains explicit. -/
+theorem actual_axis_equation4_from_chart {b : GraphBase K} {v : Input K}
+    {l m : K} (o : OpenChart b v l m) (h : Fin 2)
+    (hq : (chartCoeff b l m).ccd ≠ 0) :
+    leftMatrix b v l m h 0=
+      CommutatorIdentities.cross (refR b m) (refJ1 b l)
+        (R b.physical (oddIndex h))+
+      CommutatorIdentities.cross (refR b m) (refJ0 b l) (oddDonorAxis b l m h)-
+      (mixRight (EtaArchive.actualSource b) l m 0/refB b m) •
+        CommutatorIdentities.cross (refU b m) (refJ1 b l)
+          (R b.physical (oddIndex h)) :=
+  actual_axis_equation4_of_open o h o.etaDen hq
+
 end
 end Brent.Paper2.Nonlinear.Receiving.CubicIdentity

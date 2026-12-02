@@ -1,3 +1,5 @@
+import Brent.Paper2.Residual.RationalPhysicalJacobianReduction
+import Brent.Paper2.Residual.RationalPhysicalJacobianData
 import Brent.Paper2.Residual.RationalAnchorCoefficient
 
 namespace Brent.Paper2.Residual.RationalAnchor
@@ -5,30 +7,6 @@ open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
 open Brent.Paper2.Nonlinear.Receiving (cache)
 local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
-def basisDerivative (g : Fin 2) (dR dG : M) : Nat → M
-  | 0 => dR
-  | n+1 => cache (dG*basis g (Fin.ofNat 8 n)+gen g*basisDerivative g dR dG n)
-
-def direction (g : Fin 2) (j : Fin 88) (k : I) : M :=
-  if j.val<64 then
-    let dR : M := if j.val<32 then elementary 0 (Fin.ofNat 32 j.val) else 0
-    let dG : M := if j.val<32 then 0 else elementary 1 (Fin.ofNat 32 j.val)
-    cache (∑ l : Fin 4, coefficients g k l • basisDerivative g dR dG (2*l.val+parity k))
-  else if k=retained (Fin.ofNat 6 ((j.val-64)/4)) then
-    basis g (Fin.ofNat 8 (2*((j.val-64)%4)+parity k))
-  else 0
-
-def physicalJac : Matrix (Fin 256) (Fin 176) Rat :=
-  let a := Array.ofFn fun j : Fin 176 =>
-    let d := Array.ofFn (direction (Fin.ofNat 2 (j.val/88)) (Fin.ofNat 88 j.val))
-    Array.ofFn fun i : Fin 256 =>
-      let k : I := Fin.ofNat 8 (i.val/32)
-      let l : Fin 32 := Fin.ofNat 32 i.val
-      (d.getD k.val 0) (row l) (col (parity k) l)
-  fun i j => (a.getD j.val #[]).getD i.val 0
-
-def physicalCols (i : Fin 172) : Fin 176 := ⟨i.val,by omega⟩
-def physicalMinor := cache (physicalJac.submatrix ActualAnchor.selected physicalCols)
 
 
 /-! The rational minor is reduced entrywise and compared with the literal
@@ -41,154 +19,198 @@ set_option maxHeartbeats 0 in
 theorem physical_minor_rows_0 : ∀ i : Fin 172, i.val / 8 = 0 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_1 : ∀ i : Fin 172, i.val / 8 = 1 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_2 : ∀ i : Fin 172, i.val / 8 = 2 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_3 : ∀ i : Fin 172, i.val / 8 = 3 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_4 : ∀ i : Fin 172, i.val / 8 = 4 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_5 : ∀ i : Fin 172, i.val / 8 = 5 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_6 : ∀ i : Fin 172, i.val / 8 = 6 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_7 : ∀ i : Fin 172, i.val / 8 = 7 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_8 : ∀ i : Fin 172, i.val / 8 = 8 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_9 : ∀ i : Fin 172, i.val / 8 = 9 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_10 : ∀ i : Fin 172, i.val / 8 = 10 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_11 : ∀ i : Fin 172, i.val / 8 = 11 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_12 : ∀ i : Fin 172, i.val / 8 = 12 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_13 : ∀ i : Fin 172, i.val / 8 = 13 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_14 : ∀ i : Fin 172, i.val / 8 = 14 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_15 : ∀ i : Fin 172, i.val / 8 = 15 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_16 : ∀ i : Fin 172, i.val / 8 = 16 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_17 : ∀ i : Fin 172, i.val / 8 = 17 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_18 : ∀ i : Fin 172, i.val / 8 = 18 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_19 : ∀ i : Fin 172, i.val / 8 = 19 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_20 : ∀ i : Fin 172, i.val / 8 = 20 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_minor_rows_21 : ∀ i : Fin 172, i.val / 8 = 21 → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧
       RationalReduction.red (p:=3943) (physicalMinor i j)=ActualAnchor.litTop i j := by
-  decide +kernel
+  intro i _ j
+  have h := RationalAnchorReduction.physicalMinor_binding i j
+  rwa [ActualAnchor.physical_eq_litTop] at h
 
 theorem physical_minor_rows : ∀ b, b < 22 → ∀ i : Fin 172, i.val / 8 = b → ∀ j : Fin 172,
     RationalReduction.good (p:=3943) (physicalMinor i j) ∧

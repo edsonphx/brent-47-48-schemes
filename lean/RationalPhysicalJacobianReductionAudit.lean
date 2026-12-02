@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.RationalPhysicalJacobianReduction
+
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.basis_derivative_binding
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.direction_binding
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.physicalJac_binding
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.physicalMinor_binding
