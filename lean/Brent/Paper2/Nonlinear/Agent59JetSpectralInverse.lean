@@ -32,11 +32,9 @@ theorem halfTrace_map (f : T →+* U) (half : T) (A : M T) :
 
 theorem quadScalar_map (f : T →+* U) (half : T) (A : M T) :
     f (quadScalar half A)=quadScalar (f half) (A.map f) := by
-  have h := congrArg (fun B : M U => B 0 0)
-    (Matrix.map_sub (f:=f) (halfTrace half A • A) (A*A))
-  simp [quadScalar,Matrix.map_apply,Matrix.map_mul,Matrix.map_smul,
-    halfTrace_map] at h ⊢
-  exact h
+  change ((halfTrace half A • A-A*A).map f) 0 0 =
+    (halfTrace (f half) (A.map f) • A.map f-A.map f*A.map f) 0 0
+  rw [Matrix.map_sub,Matrix.map_smul,Matrix.map_mul,halfTrace_map]
 
 theorem quadDefect_map (f : T →+* U) (half : T) (A : M T) :
     (quadDefect half A).map f=quadDefect (f half) (A.map f) := by
@@ -119,7 +117,10 @@ theorem polyR_eval (b : GraphBase K) (a : Fin 1 → K) :
 theorem polyL_eval (b : GraphBase K) (a : Fin 1 → K) :
     (polyL b).map (MvPolynomial.eval a)=ActualAffineInverse.Lfull b (a 0) := by
   unfold polyL ActualAffineInverse.Lfull
-  rw [Matrix.map_mul,← Matrix.transpose_map,polyR_eval]
+  rw [Matrix.map_mul]
+  change ((polyR b).map (MvPolynomial.eval a)).transpose *
+    ((Om b.physical).map MvPolynomial.C).map (MvPolynomial.eval a)=_
+  rw [polyR_eval]
   congr 1
   ext i j
   simp [Matrix.map_apply]
@@ -158,8 +159,6 @@ theorem cleared_polynomial_zero (b : GraphBase K) (u : UnitOpen b.physical)
     rw [map_mul,RingHom.map_det,RingHom.map_det,polyL_eval,polyR_eval]
   have hA : (polyA b).map e=clearedA L (weightedZ b) R0 := by
     rw [polyA,clearedA_map,polyL_eval,polyZ_eval,polyR_eval]
-  have he := congrFun (congrFun (quadDefect_map e
-    (MvPolynomial.C (1/2 : K)) (polyA b)) i) j
   change e ((polyD b • quadDefect (MvPolynomial.C (1/2 : K)) (polyA b)) i j)=e 0
   rw [Matrix.smul_apply,smul_eq_mul,map_mul,map_zero,hD]
   change _ * ((quadDefect (MvPolynomial.C (1/2 : K)) (polyA b)).map e) i j=0
@@ -227,7 +226,10 @@ theorem polyR_jet (b : GraphBase K) (x dx : K) :
 
 theorem polyL_jet (b : GraphBase K) (x dx : K) :
     (polyL b).map (rootEval x dx)=movingLref b x dx := by
-  rw [polyL,Matrix.map_mul,← Matrix.transpose_map,polyR_jet,movingLref_binding]
+  rw [polyL,Matrix.map_mul]
+  change ((polyR b).map (rootEval x dx)).transpose *
+    ((Om b.physical).map MvPolynomial.C).map (rootEval x dx)=_
+  rw [polyR_jet,movingLref_binding]
   congr 1
   ext i j
   simp [Matrix.map_apply,rootEval_C,dj,constantJet]
@@ -262,7 +264,12 @@ theorem moving_quadratic (b : GraphBase K) (u : UnitOpen b.physical)
   change movingA b x dx*movingA b x dx-
     movingS b x dx • movingA b x dx+
     quadScalar (constantJet (1/2 : K)) (movingA b x dx) • (1 : Jet8 K)=0 at h
-  exact sub_eq_zero.mp (by rw [← h]; abel)
+  calc
+    _ = (movingA b x dx*movingA b x dx-movingS b x dx • movingA b x dx+
+        quadScalar (constantJet (1/2 : K)) (movingA b x dx) • (1 : Jet8 K))+
+      (movingS b x dx • movingA b x dx-
+        quadScalar (constantJet (1/2 : K)) (movingA b x dx) • (1 : Jet8 K)) := by abel
+    _ = _ := by rw [h,zero_add]
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent59JetSpectral
