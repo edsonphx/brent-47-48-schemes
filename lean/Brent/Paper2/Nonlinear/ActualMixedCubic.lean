@@ -117,13 +117,14 @@ theorem refU_inv (b : GraphBase K) (u : UnitOpen b.physical)
     (hL : (ActualAffineInverse.Lfull b x).det≠0)
     (hx : (shift (X b) x).det≠0) :
     inv (refU b x)=inv (D b.physical 1)*shift (X b) x*inv (Q b) := by
-  rw [refU_binding b u hd x hL hx,inv_mul,inv_mul,inv_inv8 _ hx]
-  · noncomm_ring
-  · exact hQ
-  · exact inv_det_ne _ hx
-  · rw [Matrix.det_mul]
-    exact mul_ne_zero hQ (inv_det_ne _ hx)
-  · exact hd
+  rw [refU_binding b u hd x hL hx]
+  apply inv_of_right
+  calc
+    _ = Q b*inv (shift (X b) x)*(D b.physical 1*inv (D b.physical 1))*
+        shift (X b) x*inv (Q b) := by noncomm_ring
+    _ = _ := by
+      rw [inv_right _ hd,mul_one,mul_assoc (Q b) (inv (shift (X b) x)),
+        inv_left _ hx,mul_one,inv_right _ hQ]
 
 theorem shift_even (b : GraphBase K) (hd : (D b.physical 1).det≠0) (x : K) :
     even (shift (X b) x) :=
@@ -192,8 +193,11 @@ theorem S_direction (b : GraphBase K) (v : Input K)
   have hp : ruling b (gauge b) 0*rulingRatio b=ruling b (gauge b) 1 := by
     unfold rulingRatio
     field_simp [h0]
-  simp only [S,cache_eq,direction,smul_sub,smul_smul]
-  rw [mul_assoc,hp]
+  change cache (Q b+v.u • (ruling b (gauge b) 0 • (1 : M8 (K:=K))-
+    ruling b (gauge b) 1 • X b))=_
+  simp only [cache_eq,direction,smul_sub,smul_smul]
+  rw [show (v.u*ruling b (gauge b) 0)*rulingRatio b=
+    v.u*ruling b (gauge b) 1 by rw [mul_assoc,hp]]
   module
 
 /-- The highest-degree determinant direction has no remaining
