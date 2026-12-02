@@ -8,7 +8,7 @@ adjugate. No graph-root or eta value is used in these identities. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent78GraphRemainder
 open PhysicalSource CubicBalance Agent35CrossComplement
 open ActualDonorCancellation ActualDonorDivision
-open DonorDivisionActualCoefficients DonorDivisionPolynomial
+open DonorDivisionActualCoefficients DonorDivisionPolynomial DonorDivisionBoundary
 open ActualMixedCubic (block_inv)
 open SpectralCofactorSource (adj4 adj4_inverse)
 noncomputable section
