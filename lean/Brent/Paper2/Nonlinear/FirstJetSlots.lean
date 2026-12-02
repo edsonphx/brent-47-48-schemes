@@ -1,3 +1,5 @@
+import Brent.Paper2.Nonlinear.DonorGraphEntries
+import Brent.Paper2.Nonlinear.FirstJetSlotSupport
 import Brent.Paper2.Nonlinear.FirstJetResolvent
 import Brent.Paper2.PolyCertificate
 
@@ -17,32 +19,6 @@ open DonorDivisionWords DonorDivisionPolynomial
 open DonorDivisionActualCoefficients GraphReflection
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def atDonor (p : Base K) (s r : K) : Base K := {p with s := s, r := r}
-
-def slot (p : Base K) (j : Fin 4) : K :=
-  ![p.r,p.s,p.s*p.r^2,p.s^2*p.r] j
-
-def graphEntry (p : Base K) (h : Fin 4) : Fin 4 → K :=
-  let A := p.A; let T := p.T; let z := p.z; let w := p.w
-  if h=0 then
-    ![-A*w*(A-T)*(z+1)*f p,
-      -A*w*(T+1)*(z+1),
-      A*z*(z+1)*((T+1)^2*w*(z+2)-4*T),
-      A*w*z*(A-T)*(T+1)*(z+1)*(z+2)]
-  else if h=1 then
-    ![(T+1)*(w+z)*(z+1)*W p,
-      (A-T)*(w+z)*(z+1),
-      -z*(A-T)*(T+1)*(w+z)*(z+1)*(z+2),
-      -z*(z+1)*PhysicalSource.L p]
-  else if h=2 then
-    ![-A*w*(A+T)*f p,A*w*(T-1),
-      -A*z*((T-1)^2*w*(z+2)-4*T*(z+1)^2),
-      -A*w*z*(A+T)*(T-1)*(z+2)]
-  else
-    ![-(T-1)*(w+z)*W p,(A+T)*(w+z),
-      -z*(A+T)*(T-1)*(w+z)*(z+2),
-      -z*(PhysicalSource.L p+4*A*T*w*(z+2))]
 
 theorem graphEntry_binding (p : Base K) (h i : Fin 4) :
     DonorPolynomial.graphPoly p h i=srUnit p*graphEntry p h i := by
@@ -123,31 +99,6 @@ theorem Msum_factor (p : Base K) (h i : Fin 4) :
       rw [smallH_diagonal_parity] <;> ring
     _ = _ := by rw [sourceDiagonal_weight] <;> ring
 
-def Lword (p : Base K) (d : Fin 2) : M4 (K:=K) :=
-  if d=0 then L0Red p else L1Red p
-
-def zword (p : Base K) (d : Fin 2) (h : Fin 4) : M4 (K:=K) :=
-  JRed p*Lword p d*DonorPolynomial.P p h
-
-def Zsum (p : Base K) (d : Fin 2) (h i : Fin 4) : K :=
-  zword p d h i i+zword (flip p) d h i i
-
-/-- Integer projection of the four coefficient slots. No field division
-or unknown inverse is needed. The four evaluations defining the
-coefficient polynomials have fixed donor coordinates, but all four
-graph coordinates remain independent. -/
-def Zsamples (p : Base K) (d : Fin 2) (h i : Fin 4) : Fin 4 → K :=
-  ![Zsum (atDonor p 1 1) d h i,
-    Zsum (atDonor p 1 (-1)) d h i,
-    Zsum (atDonor p 2 1) d h i,
-    Zsum (atDonor p 1 2) d h i]
-
-def projection : Matrix (Fin 4) (Fin 4) Int :=
-  !![12,-4,-2,0;12,4,0,-1;-6,2,0,1;-6,-2,2,0]
-
-def zslot (p : Base K) (d : Fin 2) (h i j : Fin 4) : K :=
-  ∑ l : Fin 4, (projection j l : K)*Zsamples p d h i l
-
 /-- The projection is exactly twelve times the inverse of the integer
 evaluation matrix of s r² times the original four donor monomials.
 This closed check is independent of the receiving coefficients. -/
@@ -225,27 +176,6 @@ theorem zslot_eq_compact (p : Base K) (d : Fin 2) (h i j : Fin 4) :
   by_cases hc : HasCompactZFactor d h i
   · simpa only [if_pos hc] using zslot_compact p d h i j hc
   · simp only [if_neg hc,zslot]
-
-/-- Exact support of each of the 32 reduced parity-even words.
-In particular every forbidden donor coefficient vanishes. This is
-checked symbolically from the three actual polynomial matrices, not
-deduced from the four extraction evaluations. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem Zsum_slots (p : Base K) (d : Fin 2) (h i : Fin 4) :
-    12*Zsum p d h i=p.s*p.r^2*∑ j : Fin 4,slot p j*zslot p d h i j := by
-  by_cases hc : HasCompactZFactor d h i
-  · rw [Zsum_compact_factor p d h i hc]
-    have hz (j : Fin 4) := zslot_compact p d h i j hc
-    simp [hz,slot,srUnit,Fin.sum_univ_succ] <;> ring
-  · fin_cases d <;> fin_cases h <;> fin_cases i <;>
-      simp [HasCompactZFactor] at hc <;>
-      simp [Zsum,zword,Lword,zslot,Zsamples,projection,slot,atDonor,
-        JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
-        DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-        DonorPolynomial.graphPoly,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
-        Matrix.mul_apply,Fin.sum_univ_succ,Matrix.smul_apply,smul_eq_mul] <;>
-      ring
 
 def dslot (p : Base K) (j : Fin 4) : K :=
   ![(p.T+1)*RulingDeterminant.j5 p*RulingDeterminant.qq p,

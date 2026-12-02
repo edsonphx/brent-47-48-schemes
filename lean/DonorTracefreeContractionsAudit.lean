@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.DonorTracefreeContractions
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.upper_mix
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.lower_mix
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.block_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.lower_division
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.upper_division
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.lower_form_division
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.upper_form_division
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.lower_quadratic_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorTracefreeContractions.upper_shift_factor

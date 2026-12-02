@@ -1,3 +1,6 @@
+import Brent.Paper2.Nonlinear.SpectralCofactorForms
+import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
+import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.SpectralCofactorBilinear
 
 /-! The cofactor is built from the actual receiving pencil, with
@@ -13,62 +16,11 @@ open SpectralCofactorBilinear
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def adj4 (A : M4 (K:=K)) : M4 (K:=K) :=
-  fun i j => (-1)^(i.val+j.val)*SmallDet.det3 (A.submatrix j.succAbove i.succAbove)
-
-set_option maxHeartbeats 0 in
-theorem adj4_right (A : M4 (K:=K)) : A*adj4 A=A.det • (1 : M4) := by
-  rw [← SmallDet.det4_eq]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [adj4,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
-      Matrix.submatrix_apply,Matrix.smul_apply,Matrix.one_apply,
-      Fin.sum_univ_succ,Fin.succAbove,Fin.succ,Fin.castSucc,smul_eq_mul] <;> ring
-
 theorem adj4_inverse (A : M4 (K:=K)) (hA : A.det≠0) :
     adj4 A=A.det • inv A := by
   have h := congrArg (fun X : M4 (K:=K) => inv A*X) (adj4_right A)
   rw [← mul_assoc,inv_left _ hA,one_mul,Matrix.mul_smul,mul_one] at h
   exact h
-
-def row (A B : Matrix (Fin 3) (Fin 3) K) (r : Fin 3 → Bool) :
-    Matrix (Fin 3) (Fin 3) K := fun i j => if r i then B i j else A i j
-
-def minorCoeff (A B : Matrix (Fin 3) (Fin 3) K) (i : Fin 4) : K :=
-  ![SmallDet.det3 A,
-    SmallDet.det3 (row A B ![true,false,false])+
-      SmallDet.det3 (row A B ![false,true,false])+
-      SmallDet.det3 (row A B ![false,false,true]),
-    SmallDet.det3 (row A B ![true,true,false])+
-      SmallDet.det3 (row A B ![true,false,true])+
-      SmallDet.det3 (row A B ![false,true,true]),
-    SmallDet.det3 B] i
-
-theorem minor_expansion (A B : Matrix (Fin 3) (Fin 3) K) (x : K) :
-    SmallDet.det3 (A+x • B)=∑ i : Fin 4, minorCoeff A B i*x^i.val := by
-  simp [minorCoeff,row,SmallDet.det3,Matrix.add_apply,Matrix.smul_apply,
-    smul_eq_mul,Fin.sum_univ_succ] <;> ring
-
-def adjCoeff (A B : M4 (K:=K)) (i : Fin 4) : M4 (K:=K) :=
-  fun j k => (-1)^(j.val+k.val)*
-    minorCoeff (A.submatrix k.succAbove j.succAbove)
-      (B.submatrix k.succAbove j.succAbove) i
-
-theorem adj_expand (A B : M4 (K:=K)) (x : K) :
-    adj4 (A+x • B)=∑ i : Fin 4,x^i.val • adjCoeff A B i := by
-  ext j k
-  have h := minor_expansion (A.submatrix k.succAbove j.succAbove)
-    (B.submatrix k.succAbove j.succAbove) x
-  change (-1)^(j.val+k.val)*
-    SmallDet.det3 (A.submatrix k.succAbove j.succAbove+
-      x • B.submatrix k.succAbove j.succAbove)=_
-  rw [h,Finset.mul_sum]
-  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,adjCoeff]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
-
-def padj (O : M4 (K:=K)) : M4 (K:=K) := PfaffianAdjugate.adj (entries O)
 
 theorem padj_skew (O : M4 (K:=K)) : (padj O).transpose= -padj O := by
   ext i j
@@ -84,18 +36,10 @@ set_option maxRecDepth 1000000 in
 theorem adj_congruence (A O : M4 (K:=K)) (hO : O.transpose= -O) :
     adj4 A*padj O*(adj4 A).transpose=
       A.det • padj (A.transpose*O*A) := by
-  rw [← SmallDet.det4_eq]
-  rw [skew_of_transpose O hO]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [adj4,padj,entries,PfaffianAdjugate.adj,PfaffianAdjugate.star,
-      SkewProduct.skew,SmallDet.det3,SmallDet.det4,Matrix.mul_apply,
-      Matrix.transpose_apply,Matrix.smul_apply,smul_eq_mul,
-      Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,
-      Fin.castSucc,Fin.succ] <;> ring
-
-def cofactorForm (O Z A B : M4 (K:=K)) : K :=
-  Matrix.trace (A*padj O*B.transpose*Z)
+  simp only [adj4_eq_adjugate]
+  have h := PfaffianCongruenceWords.adjugate_congruence A (entries O)
+  rw [← skew_of_transpose O hO] at h
+  exact h
 
 theorem cofactor_symm (O Z A B : M4 (K:=K))
     (hZ : Z.transpose= -Z) :

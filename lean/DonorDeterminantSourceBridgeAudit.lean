@@ -1,0 +1,30 @@
+import Brent.Paper2.Nonlinear.DonorDeterminantSourceBridge
+
+#print axioms Brent.Paper2.Nonlinear.QuarticQuadraticRemainder.constant_mul
+#print axioms Brent.Paper2.Nonlinear.QuarticQuadraticRemainder.linear_mul
+#print axioms Brent.Paper2.Nonlinear.QuarticQuadraticRemainder.division_identity
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.evaluation_contraction
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.map_contraction
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.map_weights
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.map_sourceCoefficients
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.sampling_evaluation
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.constant_evaluation
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantQuotientData.linear_evaluation
+#print axioms Brent.Paper2.Nonlinear.WeightedSourceDeterminant.det_factor
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.pencil_determinant
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.cofactor_zero
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.cofactor_one
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.cofactor_two
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.cofactor_three
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.weighted_determinant_factor
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceFactor.weighted_source_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.RulingDeterminant.pencil_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.RulingDeterminant.polynomialP_coeff
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceBridge.original_pencil_factor
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceBridge.determinant_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceBridge.pencil_evaluation
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceBridge.sampled_coefficients
+#print axioms Brent.Paper2.Nonlinear.Receiving.RulingDeterminant.rowChoose
+#print axioms Brent.Paper2.Nonlinear.Receiving.RulingDeterminant.coefficient
+#print axioms Brent.Paper2.Nonlinear.Receiving.RulingDeterminant.coeffP
+#print axioms Brent.Paper2.Nonlinear.Receiving.RulingDeterminant.polynomialP

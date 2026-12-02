@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorPencilPolynomialData
 import Brent.Paper2.Nonlinear.DonorPolynomialData
 import Brent.Paper2.Nonlinear.DonorReferenceMinors
 import Mathlib.Tactic.LinearCombination
@@ -63,9 +64,6 @@ theorem shifted_difference (b : Base K) (w d : Fin 4 → K) :
     ((mixing b)^3*d 0*d 2*d 3*w 1) * hd1 -
     ((mixing b)^3*d 0*d 1*d 3*w 2) * hd2 -
     ((mixing b)^3*d 0*d 1*d 2*w 3) * hd3
-
-def referenceWeights (b : Base K) : Fin 4 → K :=
-  ![G b,1,(b.w+b.z)*(b.z+2),b.w*(b.z+2)]
 
 def referenceDiagonal (b : Base K) : Fin 4 → K :=
   ![(b.T+1)*(b.w+b.z)*W b,(b.A-b.T)*(b.w+b.z),

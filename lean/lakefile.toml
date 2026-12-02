@@ -1,6 +1,6 @@
 name = "brent"
 version = "0.1.0"
-defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit"]
+defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit","PhysicalCoefficientRegularityAudit","ReceivingGaugeAnchorAudit","ReceivingPencilAnchorAudit","RelativeGraphSourceCoreAudit","RelativeSourceCoordinatesAudit","PfaffianCongruenceAudit","AdjugatePencilTranslationAudit","PairedPencilFactorizationAudit","ReceivingAdjugateFrameAudit","ReducedEvenPencilFactorizationAudit","SourceAdjugateFrameAudit","CyclicAlternatingFormsAudit","CyclicBasisTransportAudit","QuadraticTangentReductionAudit","TracefreeQuadraticDivisionAudit","CubicAdjugatePolarizationAudit","AnchorRankAxiomAudit","ArchiveByteBufferAudit","BorderedMatrixNonzeroAudit","FiniteMatrixBorderAudit","GaussianInverseUniquenessAudit"]
 # Exact archive encoding certificates require a larger native kernel stack.
 # `Elab.async=false`: check the theorems of one file one after another. With
 # async elaboration every chunked `decide +kernel` certificate of a file is
@@ -244,3 +244,102 @@ name = "QuarticQuadraticRemainderAudit"
 
 [[lean_lib]]
 name = "QuadraticRemainderUnitsAudit"
+
+[[lean_lib]]
+name = "CubicAdjugatePolarizationAudit"
+
+[[lean_lib]]
+name = "ActualAnchorAugmentedBorderAudit"
+
+[[lean_lib]]
+name = "ActualAnchorDerivativeEntriesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalEntryTransportAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorAssemblyAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalEntryBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPowerTableBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSliceBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessBorderBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessProductAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalAudit"
+
+[[lean_lib]]
+name = "FormalReceivingNormalizationAudit"
+
+[[lean_lib]]
+name = "ReceivingNormalizationCertificateAudit"
+
+[[lean_lib]]
+name = "PhysicalCoefficientRegularityAudit"
+
+[[lean_lib]]
+name = "ReceivingGaugeAnchorAudit"
+
+[[lean_lib]]
+name = "ReceivingPencilAnchorAudit"
+
+[[lean_lib]]
+name = "RelativeGraphSourceCoreAudit"
+
+[[lean_lib]]
+name = "RelativeSourceCoordinatesAudit"
+
+[[lean_lib]]
+name = "PfaffianCongruenceAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilTranslationAudit"
+
+[[lean_lib]]
+name = "PairedPencilFactorizationAudit"
+
+[[lean_lib]]
+name = "ReceivingAdjugateFrameAudit"
+
+[[lean_lib]]
+name = "ReducedEvenPencilFactorizationAudit"
+
+[[lean_lib]]
+name = "SourceAdjugateFrameAudit"
+
+[[lean_lib]]
+name = "CyclicAlternatingFormsAudit"
+
+[[lean_lib]]
+name = "CyclicBasisTransportAudit"
+
+[[lean_lib]]
+name = "QuadraticTangentReductionAudit"
+
+[[lean_lib]]
+name = "TracefreeQuadraticDivisionAudit"
+
+[[lean_lib]]
+name = "AnchorRankAxiomAudit"
+
+[[lean_lib]]
+name = "ArchiveByteBufferAudit"
+
+[[lean_lib]]
+name = "BorderedMatrixNonzeroAudit"
+
+[[lean_lib]]
+name = "FiniteMatrixBorderAudit"
+
+[[lean_lib]]
+name = "GaussianInverseUniquenessAudit"

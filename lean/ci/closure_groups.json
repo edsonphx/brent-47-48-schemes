@@ -204,6 +204,7 @@
       "ArchiveTransportByteAccessAudit",
       "ArchiveBoundedIterationAudit",
       "ArchiveBoundedIterationCompositionAudit",
+      "ArchiveByteBufferAudit",
       "ArchiveTransportDecompressionAudit",
       "ArchiveTransportLengthReaderAudit",
       "ArchiveTransportLengthCertificateAudit",
@@ -515,10 +516,14 @@
   {
     "name": "bordered-matrix-determinants",
     "targets": [
-      "Brent.LinearAlgebra.BorderedMatrix"
+      "Brent.LinearAlgebra.BorderedMatrix",
+      "Brent.LinearAlgebra.BorderedMatrixNonzero",
+      "Brent.LinearAlgebra.FiniteMatrixBorder"
     ],
     "audits": [
-      "BorderedMatrixAudit"
+      "BorderedMatrixAudit",
+      "BorderedMatrixNonzeroAudit",
+      "FiniteMatrixBorderAudit"
     ]
   },
   {
@@ -704,11 +709,13 @@
   {
     "name": "gaussian-inverse-correctness",
     "targets": [
-      "Brent.Paper2.Residual.GaussianInverseCorrectness"
+      "Brent.Paper2.Residual.GaussianInverseCorrectness",
+      "Brent.Paper2.Residual.GaussianInverseUniqueness"
     ],
     "audits": [
       "GaussianEliminationMatrixStepAudit",
-      "GaussianInverseCorrectnessAudit"
+      "GaussianInverseCorrectnessAudit",
+      "GaussianInverseUniquenessAudit"
     ]
   },
   {
@@ -736,20 +743,24 @@
   {
     "name": "physical-minor-source-residues",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalMinorFirstRow"
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorFirstRow",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorResidues"
     ],
     "audits": [
       "ActualAnchorNaturalMinorFirstRowAudit",
-      "ActualAnchorNaturalMinorEntryRowsAudit"
+      "ActualAnchorNaturalMinorEntryRowsAudit",
+      "ActualAnchorNaturalMinorResiduesAudit"
     ]
   },
   {
     "name": "packed-natural-dot",
     "targets": [
-      "Brent.Arithmetic.PackedNaturalDot"
+      "Brent.Arithmetic.PackedNaturalDot",
+      "Brent.Paper2.Nonlinear.PackedColumnDot"
     ],
     "audits": [
-      "PackedNaturalDotAudit"
+      "PackedNaturalDotAudit",
+      "PackedColumnDotAudit"
     ]
   },
   {
@@ -875,6 +886,74 @@
     ],
     "audits": [
       "ActualAnchorWitnessBorderAudit"
+    ]
+  },
+  {
+    "name": "modular-anchor-rank84",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorRank84"
+    ],
+    "audits": [
+      "AnchorRankAxiomAudit"
+    ]
+  },
+  {
+    "name": "formal-receiving-normalization",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FormalReceivingNormalization"
+    ],
+    "audits": [
+      "FormalReceivingNormalizationAudit",
+      "ReceivingNormalizationCertificateAudit"
+    ]
+  },
+  {
+    "name": "formal-source-coordinate-certificates",
+    "targets": [
+      "Brent.Paper2.Residual.RelativeGraphSourceCore",
+      "Brent.Paper2.Residual.ReceivingPencilAnchor"
+    ],
+    "audits": [
+      "PhysicalCoefficientRegularityAudit",
+      "ReceivingGaugeAnchorAudit",
+      "ReceivingPencilAnchorAudit",
+      "RelativeGraphSourceCoreAudit",
+      "RelativeSourceCoordinatesAudit"
+    ]
+  },
+  {
+    "name": "agent1-singular-pencil-cofactors",
+    "targets": [
+      "Brent.Paper2.Nonlinear.AdjugatePencilTranslation",
+      "Brent.Paper2.Nonlinear.PencilCoefficientData",
+      "Brent.Paper2.Nonlinear.PairedPencilFactorization",
+      "Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization",
+      "Brent.Paper2.Nonlinear.ReceivingAdjugateFrame",
+      "Brent.Paper2.Nonlinear.SourceAdjugateFrame",
+      "Brent.Paper2.Nonlinear.PfaffianCongruenceWords"
+    ],
+    "audits": [
+      "PfaffianCongruenceAudit",
+      "AdjugatePencilTranslationAudit",
+      "PairedPencilFactorizationAudit",
+      "ReceivingAdjugateFrameAudit",
+      "ReducedEvenPencilFactorizationAudit",
+      "SourceAdjugateFrameAudit"
+    ]
+  },
+  {
+    "name": "agent1-cyclic-tangent-foundations",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CyclicAlternatingForms",
+      "Brent.Paper2.Nonlinear.CyclicBasisTransport",
+      "Brent.Paper2.Nonlinear.QuadraticTangentReduction",
+      "Brent.Paper2.Nonlinear.TracefreeQuadraticDivision"
+    ],
+    "audits": [
+      "CyclicAlternatingFormsAudit",
+      "CyclicBasisTransportAudit",
+      "QuadraticTangentReductionAudit",
+      "TracefreeQuadraticDivisionAudit"
     ]
   }
 ]

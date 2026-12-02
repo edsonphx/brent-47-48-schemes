@@ -1,5 +1,11 @@
+import Brent.Paper2.Nonlinear.PhysicalEtaUnits
+import Brent.Paper2.Nonlinear.PhysicalResolventUnits
+import Brent.Paper2.Nonlinear.PhysicalReferenceUnits
+import Brent.Paper2.Nonlinear.RulingMatrixUnits
+import Brent.Paper2.Nonlinear.DonorIntertwinerUnits
 import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.ActualCubicClosure
+import Brent.Paper2.Nonlinear.PhysicalCrossRatio
 import Brent.Paper2.Nonlinear.RightChartNumeratorTransport
 import Brent.Paper2.Nonlinear.CrossProjectorBinding
 
@@ -16,30 +22,91 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
   graph : GraphReflection.GraphOpen b
-  donor : DonorAlgebra.delta b.physical≠0
   intertwiner : (blockAt (CubicBalance.intertwiner b) 0 1).det≠0
-  Qunit : (Q b).det≠0
-  ruling : (ActualRulingRatio.rulingMatrix b).det≠0
   p0 : Receiving.ruling b (gauge b) 0≠0
-  ec : Ec b≠0
-  r : b.r≠0
   fixed : (fixedPencil b (rulingRatio b)).det≠0
-  mobius : rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0
   distinct : l≠m
   sum : l+m= -cg b.physical-v.u*Receiving.ruling b (gauge b) 1
   prod : l*m=v.u*Receiving.ruling b (gauge b) 0-b.A
-  shiftL : (shift (X b) l).det≠0
-  shiftR : (shift (X b) m).det≠0
-  refL : (refR b l).det≠0
-  refR : (PhysicalReference.refR b m).det≠0
   gramL : (ActualAffineInverse.Lfull b l).det≠0
   gramR : (ActualAffineInverse.Lfull b m).det≠0
 
+/-- The existing intertwiner-block unit forces the original donor
+reference determinant to be nonzero. -/
+theorem OpenChart.donor {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : DonorAlgebra.delta b.physical≠0 :=
+  DonorIntertwinerUnits.delta_nonzero b o.graph.physical o.intertwiner
+
+/-- The defining ruling matrix is a unit on the original graph open. -/
+theorem OpenChart.ruling {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (ActualRulingRatio.rulingMatrix b).det≠0 :=
+  RulingMatrixUnits.determinant_nonzero b o.graph
+
+/-- The actual boundary relation and its nonzero norm supply Ec. -/
+theorem OpenChart.ec {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : Ec b≠0 :=
+  (GraphMixingObstruction.actual_scalar_units b o.graph o.donor o.ruling o.p0).1
+
+/-- The same exact norm supplies the original Mobius discriminant. -/
+theorem OpenChart.mobius {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) :
+    rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0 :=
+  (GraphMixingObstruction.actual_scalar_units b o.graph o.donor o.ruling o.p0).2
+
+/-- The existing ruling and its quadratic norm already force the actual
+resolvent unit. No weighted-reference determinant is used in this deduction. -/
+theorem OpenChart.Qunit {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (Q b).det≠0 :=
+  PhysicalResolventUnits.resolvent_nonzero b o.graph.physical o.donor
+    o.intertwiner o.ruling o.p0 o.mobius
+
+/-- The nonzero ruling pivot forces the unchanged archived eta denominator
+to be a unit through the two actual donor determinant remainders. -/
+theorem OpenChart.etaDen {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : EtaDivisionData.etaDen b.physical≠0 :=
+  PhysicalEtaUnits.etaDen_nonzero b o.graph.physical o.donor
+    (ActualRulingRatio.cgDen_ne b o.graph) o.p0
+
+/-- The weighted reference already supplies its matrix unit. -/
+theorem OpenChart.refL {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (refR b l).det≠0 :=
+  PhysicalReference.reference_nonzero_of_gram b l o.gramL
+
+theorem OpenChart.refR {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (PhysicalReference.refR b m).det≠0 :=
+  PhysicalReference.reference_nonzero_of_gram b m o.gramR
+
+/-- The reference factorization derives both shifted-pencil units. -/
+theorem OpenChart.shiftL {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (shift (X b) l).det≠0 :=
+  PhysicalReference.shift_nonzero_of_reference b o.graph.physical
+    (donorRefUnit b o.graph.physical o.donor) l o.gramL
+
+theorem OpenChart.shiftR {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (shift (X b) m).det≠0 :=
+  PhysicalReference.shift_nonzero_of_reference b o.graph.physical
+    (donorRefUnit b o.graph.physical o.donor) m o.gramR
+
+theorem OpenChart.omega {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (Om b.physical).det≠0 :=
+  PhysicalReference.omega_nonzero_of_gram b l o.gramL
+
+/-- The regular weighted reference excludes the zero source coordinate. -/
+theorem OpenChart.r {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : b.r≠0 :=
+  PhysicalReference.r_nonzero_of_reference b l o.gramL
+
+/-- The fixed receiver unit follows from the same reference factorization. -/
+theorem OpenChart.receiver {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (R b.physical 1).det≠0 :=
+  PhysicalReference.receiver_one_nonzero_of_reference b o.graph.physical
+    (donorRefUnit b o.graph.physical o.donor) l o.gramL
+
 theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : OpenChart b v m l := by
-  exact ⟨o.graph,o.donor,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
-    o.fixed,o.mobius,o.distinct.symm,by simpa [add_comm] using o.sum,
-    by simpa [mul_comm] using o.prod,o.shiftR,o.shiftL,o.refR,o.refL,o.gramR,o.gramL⟩
+  exact ⟨o.graph,o.intertwiner,o.p0,
+    o.fixed,o.distinct.symm,by simpa [add_comm] using o.sum,
+    by simpa [mul_comm] using o.prod,o.gramR,o.gramL⟩
 
 theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
@@ -47,7 +114,7 @@ theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}
     let q := chartCoeff b l m
     q.ccc=0 ∧ q.ddd=0 ∧
       q.ccd*mixRight s l m 0=q.cdd*mixLeft s l m 0 :=
-  actual_cubic_coefficients b v o.graph o.donor o.intertwiner o.Qunit
+  actual_cubic_coefficients_of_reference b v o.graph o.donor
     o.ruling o.p0 o.ec o.r o.fixed o.mobius l m o.distinct o.sum o.prod
     o.shiftL o.shiftR o.refL o.refR o.gramL o.gramR
 
@@ -69,10 +136,10 @@ theorem cross_ratio {b : GraphBase K} {v : Input K} {l m : K}
   have hS := S_factor s v l m o.sum o.prod
   have hSu := S_unit s v l m hS o.shiftL o.shiftR
   obtain ⟨ha,hb⟩ := mix_nonzero o
-  exact FiniteBoundaryCrossReduction.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
+  exact PhysicalCrossRatio.mixed_ratio s v o.graph.physical o.donor hSu l m h
     (donorRefUnit b o.graph.physical o.donor)
     (ActualRulingRatio.cgDen_ne b o.graph) o.r o.refL o.gramL o.gramR
-    o.Qunit o.shiftL o.shiftR ha hb i j
+    o.shiftL o.shiftR ha hb i j
 
 theorem right_ratio {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : Fin 2) (i j : Fin 8) :

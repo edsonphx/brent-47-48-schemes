@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorPhysical
 import Brent.Paper2.Nonlinear.PolynomialMatrixExtension
 import Brent.Paper2.Nonlinear.QuinticCofactorPencil
 import Brent.Paper2.Nonlinear.QuinticCoefficientSampling
@@ -32,6 +33,8 @@ import Brent.Paper2.Nonlinear.OriginalFrameData
 import Brent.Algebra.LeftLinearRecurrence
 import Brent.LinearAlgebra.IdentityPrefixPivot
 import Brent.LinearAlgebra.BorderedMatrix
+import Brent.LinearAlgebra.FiniteMatrixBorder
+import Brent.LinearAlgebra.BorderedMatrixNonzero
 import Brent.LinearAlgebra.GaussianPivot
 import Brent.LinearAlgebra.MatrixRowOperations
 import Brent.Paper2.Residual.GaussianEliminationBlocks
@@ -44,6 +47,7 @@ import Brent.Paper2.Residual.GaussianEliminationShape
 import Brent.Paper2.Residual.GaussianEliminationStages
 import Brent.Paper2.Residual.GaussianInputOutputRows
 import Brent.Paper2.Residual.GaussianInverseCorrectness
+import Brent.Paper2.Residual.GaussianInverseUniqueness
 import Brent.Paper2.Residual.GaussianInverseProgram
 import Brent.Paper2.Residual.GaussianPivotNormalization
 import Brent.Arithmetic.PackedNaturalDot
@@ -432,6 +436,7 @@ import Brent.Paper2.Nonlinear.FiniteBoundaryCubic
 import Brent.Paper2.Nonlinear.CubicHomogeneousPolarization
 import Brent.Paper2.Nonlinear.MovingRootInverseJets
 import Brent.Paper2.Nonlinear.ActualPureCubic
+import Brent.Paper2.Nonlinear.CubicAdjugatePolarization
 import Brent.Paper2.Nonlinear.GraphMixingObstruction
 import Brent.Paper2.Nonlinear.ActualMixedCubic
 import Brent.Paper2.Nonlinear.FixedRulingPolarization
@@ -605,6 +610,7 @@ import Brent.Paper2.Nonlinear.MovingCubicRulingRows
 import Brent.Paper2.Nonlinear.ActualGraphOddClosure
 import Brent.Paper2.Nonlinear.ActualMarkedOddClosure
 import Brent.Paper2.DPS48Closure
+import Brent.Paper2.Geometry.MarkedRegularity
 import Brent.Paper2.Nonlinear.GraphOddClosure
 import Brent.Paper2.Nonlinear.GraphParityMatrices
 import Brent.Paper2.Nonlinear.GraphParityPhysicalMatrices
@@ -710,3 +716,14 @@ import Brent.Paper2.Spectral.SplitRoots
 import Brent.Paper2.Spectral.SquareZeroTaylor
 import Brent.RankCertificate
 import Brent.RankReplay
+import Brent.Paper2.Nonlinear.AdjugatePencilTranslation
+import Brent.Paper2.Nonlinear.PencilCoefficientData
+import Brent.Paper2.Nonlinear.PairedPencilFactorization
+import Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization
+import Brent.Paper2.Nonlinear.ReceivingAdjugateFrame
+import Brent.Paper2.Nonlinear.SourceAdjugateFrame
+import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
+import Brent.Paper2.Nonlinear.CyclicAlternatingForms
+import Brent.Paper2.Nonlinear.CyclicBasisTransport
+import Brent.Paper2.Nonlinear.QuadraticTangentReduction
+import Brent.Paper2.Nonlinear.TracefreeQuadraticDivision
