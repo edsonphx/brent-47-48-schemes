@@ -1,4 +1,8 @@
-import Brent.Paper2.Nonlinear.CrossPolynomialOperator
+import Brent.Paper2.Nonlinear.CrossPolynomialOperatorCore
+import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.CommutatorIdentities
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.NormNum
 
 /-! Matrix-to-coefficient binding for the 48 interior cross rows.
 The projector is a divided difference, not a numerical eigenvector
