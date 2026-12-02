@@ -425,3 +425,6 @@ name = "TangentSourceNaturalityAudit"
 
 [[lean_lib]]
 name = "TangentSourceResidualsAudit"
+
+[[lean_lib]]
+name = "RationalNormalSolveAudit"

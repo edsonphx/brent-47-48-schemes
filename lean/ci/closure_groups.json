@@ -1372,5 +1372,14 @@
       "TangentSourceNaturalityAudit",
       "TangentSourceResidualsAudit"
     ]
+  },
+  {
+    "name": "rational-normal-exact-certificate",
+    "targets": [
+      "Brent.Paper2.Residual.RationalNormalSolve"
+    ],
+    "audits": [
+      "RationalNormalSolveAudit"
+    ]
   }
 ]
