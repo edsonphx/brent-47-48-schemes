@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.PfaffianAdjugate
+import Mathlib.Tactic.LinearCombination
 
 /-! The C191 alternating pencil in a reduced common column gauge.
 All source tests below are exact polynomial comparisons in the six
@@ -43,7 +44,7 @@ theorem pf_congruence (M : M4 (K:=K)) (o : Fin 6 → K) :
 theorem skew_of_transpose (M : M4 (K:=K)) (h : M.transpose= -M) :
     M=SkewProduct.skew (entries M) := by
   ext i j
-  have he := congrArg (fun X : M4 => X j i) h
+  have he := congrArg (fun X : M4 (K := K) => X j i) h
   fin_cases i <;> fin_cases j <;>
     simp [entries,SkewProduct.skew,Matrix.transpose_apply,Matrix.neg_apply] at he ⊢ <;>
     first | rfl | linear_combination he | linear_combination he / 2
@@ -55,10 +56,10 @@ def rdFactor (b : Base K) : K :=
   (b.z+1)*(b.w+b.z)*(b.z+2)*b.w*b.T^2*b.A*
     (b.A+1)^2*k b^2*G b
 
-def rr (b : Base K) : M4 :=
+def rr (b : Base K) : M4 (K := K) :=
   SkewProduct.skew ![0,b.s*(b.r+1)*(b.w+b.z)*G b,
     -b.r*(b.s-1)*b.w*G b,b.r*(b.s-1)*(b.w+b.z),b.r*(b.r+1)*b.w,0]
-def rd (b : Base K) : M4 :=
+def rd (b : Base K) : M4 (K := K) :=
   let a := b.s*(b.r+1)
   let c := b.r*(b.s-1)
   let d := b.r*(b.r+1)
@@ -84,22 +85,22 @@ theorem rd_binding (b : Base K) :
     simp [rdFactor,rd,SourceEvenDet.recvRow,DonorPolynomial.rowScale,omega,
       Matrix.diagonal_mul,Matrix.mul_diagonal,Matrix.smul_apply,smul_eq_mul] <;> ring
 
-def p0 (b : Base K) : M4 := b.A • SourceEvenDet.recvP b 1
-def p1 (b : Base K) : M4 := -SourceEvenDet.recvP b 0
-def pencil (b : Base K) (x : K) : M4 := p0 b+x • p1 b
-def gram (a o b : M4 (K:=K)) : M4 := a.transpose*o*b
+def p0 (b : Base K) : M4 (K := K) := b.A • SourceEvenDet.recvP b 1
+def p1 (b : Base K) : M4 (K := K) := -SourceEvenDet.recvP b 0
+def pencil (b : Base K) (x : K) : M4 (K := K) := p0 b+x • p1 b
+def gram (a o b : M4 (K:=K)) : M4 (K := K) := a.transpose*o*b
 
 def cgNum (b : Base K) : K :=
   (b.A-b.T)^2*(b.w+b.z)^2*(b.z+2)-
     b.A*(b.T+1)^2*b.w^2*(b.z+2)-4*b.A*b.T*b.z
 def cgDen (b : Base K) : K := b.w*(b.A-b.T)*(b.T+1)*(b.w+b.z)*(b.z+2)
 
-def zNumer (b : Base K) : M4 :=
+def zNumer (b : Base K) : M4 (K := K) :=
   cgDen b • gram (p0 b) (rd b) (DonorPolynomial.P b 0)-
   cgNum b • gram (p0 b) (rd b) (DonorPolynomial.P b 1)-
   (b.A*cgDen b) • gram (p1 b) (rd b) (DonorPolynomial.P b 1)
 
-def tiny (b : Base K) : M4 :=
+def tiny (b : Base K) : M4 (K := K) :=
   SkewProduct.skew ![-4*(b.A+1)*k b*b.s*b.r,
     2*b.s*(b.T*b.r+1),-2*b.r*(b.A*b.s+b.T),
     -2*b.r*(b.A+b.T*b.s),-2*b.A*b.r*(b.T+b.r),b.r]
@@ -147,11 +148,11 @@ theorem z_factor (b : Base K) (hr : b.r≠0) :
 theorem tiny_pf (b : Base K) : pf (tiny (flip b))=pf (tiny b) := by
   simp [pf,entries,tiny,SkewProduct.pf,SkewProduct.skew,flip,k] <;> ring
 
-def gram0 (b : Base K) : M4 := gram (p0 b) (rr b) (p0 b)
-def gram1 (b : Base K) : M4 :=
+def gram0 (b : Base K) : M4 (K := K) := gram (p0 b) (rr b) (p0 b)
+def gram1 (b : Base K) : M4 (K := K) :=
   gram (p0 b) (rr b) (p1 b)+gram (p1 b) (rr b) (p0 b)
-def gram2 (b : Base K) : M4 := gram (p1 b) (rr b) (p1 b)
-def gNumer (b : Base K) (x : K) : M4 := gram (pencil b x) (rr b) (pencil b x)
+def gram2 (b : Base K) : M4 (K := K) := gram (p1 b) (rr b) (p1 b)
+def gNumer (b : Base K) (x : K) : M4 (K := K) := gram (pencil b x) (rr b) (pencil b x)
 
 theorem gram_expand (b : Base K) (x : K) :
     gNumer b x=gram0 b+x • gram1 b+x^2 • gram2 b := by
@@ -195,7 +196,7 @@ theorem mixed_gram (b : Base K) (x : K) :
     mixed (gNumer (flip b) x) (tiny (flip b))=
       mixed (gNumer b x) (tiny b) := by
   rw [gram_expand,gram_expand]
-  have he (a c d t : M4) (x : K) :
+  have he (a c d t : M4 (K := K)) (x : K) :
       mixed (a+x • c+x^2 • d) t=
         mixed a t+x*mixed c t+x^2*mixed d t := by
     simp [mixed,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
@@ -232,7 +233,7 @@ theorem gz_mixed_flip (b : Base K) (hr : b.r≠0) (x : K) :
     mixed (gNumer (flip b) x) (zNumer (flip b))=
       mixed (gNumer b x) (zNumer b) := by
   rw [z_factor _ (neg_ne_zero.mpr hr),z_factor b hr]
-  have he (a c : M4) (v : K) : mixed a (v • c)=v*mixed a c := by
+  have he (a c : M4 (K := K)) (v : K) : mixed a (v • c)=v*mixed a c := by
     simp [mixed,Matrix.smul_apply,smul_eq_mul] <;> ring
   rw [he,he,zScale_flip,mixed_gram]
 

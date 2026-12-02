@@ -68,11 +68,11 @@ theorem omega_unit (b : Base K) (u : UnitOpen b) (hr : b.r≠0) :
 def leftBase (b : Base K) (h : Fin 4) : Base K :=
   if h.val<2 then b else flip b
 
-def lhs (b : Base K) (h : Fin 4) : M4 :=
+def lhs (b : Base K) (h : Fin 4) : M4 (K := K) :=
   let x := leftBase b h
   (donor x h).transpose*omega x*receiver x 1
 
-def rhs (b : Base K) (h : Fin 4) : M4 :=
+def rhs (b : Base K) (h : Fin 4) : M4 (K := K) :=
   (donor b 1).transpose*omega b*receiver b h
 
 end Brent.Paper2.Nonlinear.PhysicalSource

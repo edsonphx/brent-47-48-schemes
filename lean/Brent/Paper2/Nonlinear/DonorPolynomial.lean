@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.EvenBoundaryDet
 import Brent.Paper2.Spectral.CanonicalTargets
+import Mathlib.Tactic.FieldSimp
 
 /-! Denominator-cleared, row/column-reduced polynomials of the actual
 physical donor. The three independent adjugate words are exact
@@ -28,7 +29,7 @@ def rowWeight (b : Base K) : Fin 4 → K :=
   ![G b*(b.z+1),b.z+1,(b.w+b.z)*(b.z+1)*(b.z+2),
     b.w*(b.z+1)*(b.z+2)]
 
-def smallH0 (b : Base K) : M4 :=
+def smallH0 (b : Base K) : M4 (K := K) :=
   let A := b.A; let T := b.T; let s := b.s; let r := b.r
   let k := A+T^2
   !![2*r*(s-1)*(A*s+T),2*A*r*(T+r)*(s-1),-r*(s-1),0;
@@ -41,7 +42,7 @@ def smallH0 (b : Base K) : M4 :=
      2*s*(-A^2*r-A^2+A*T^2*r*s-A*T^2*r+A*s-A+T^2*r*s+T^2*s),
      -2*A*(A*T*r*s^2+A*T*s+A*r^2*s+A*r*s^2-T^2*r-T^2*s-T*r^2*s-T*r)]
 
-def smallH1 (b : Base K) : M4 :=
+def smallH1 (b : Base K) : M4 (K := K) :=
   let A := b.A; let T := b.T; let s := b.s; let r := b.r
   let k := A+T^2
   !![-2*s*(r+1)*(T*r+1),2*r*(A+T*s)*(r+1),0,r*(r+1);
@@ -54,7 +55,7 @@ def smallH1 (b : Base K) : M4 :=
      -2*(-A^2*r*s^2+A^2*r*s+A*T^2*r*s+A*T^2*s+A*T*r^2*s+
        A*T*r*s^2+A*T*r+A*T*s+A*r^2*s+A*r*s+T^2*r*s-T^2*r)]
 
-def smallH (b : Base K) (h : Fin 4) : M4 :=
+def smallH (b : Base K) (h : Fin 4) : M4 (K := K) :=
   if h=0 then smallH0 b else if h=1 then smallH1 b else
     fun i j => (if j=2 then 1 else -1) *
       (if h=2 then smallH0 (flipT b) else smallH1 (flipT b)) i j
@@ -81,7 +82,7 @@ def graphPoly (b : Base K) (h : Fin 4) : Fin 4 → K :=
       -z*(A+T)*(T-1)*u*(w+z)*(z+2),
       -z*u*(L b+4*A*T*w*(z+2))]
 
-def P (b : Base K) (h : Fin 4) : M4 :=
+def P (b : Base K) (h : Fin 4) : M4 (K := K) :=
   fun i j => rowWeight b i*smallH b h i j-
     (if i=j then graphPoly b h i else 0)
 
@@ -130,7 +131,7 @@ open Spectral.CanonicalTargets (adj4 adj4_eq)
 def next (b : Base K) (h : Fin 4) : Base K :=
   if h.val<2 then b else flip b
 
-def word (b : Base K) (h k : Fin 4) : M4 :=
+def word (b : Base K) (h k : Fin 4) : M4 (K := K) :=
   P b h*adj4 (P (next b h) 1)*P (next b h) k
 
 /-- The two even reference determinant polynomials are identical.

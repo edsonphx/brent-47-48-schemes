@@ -1,4 +1,5 @@
-import Brent.Paper2.Nonlinear.DonorAlgebra
+import Brent.Paper2.Nonlinear.DonorPolynomial
+import Mathlib.Tactic.LinearCombination
 
 /-! Exact homogeneous even pencil determinants for the actual source.
 The equalities are polynomial coefficient identities over characteristic zero. -/
@@ -72,11 +73,11 @@ def recvGraph (b : Base K) (h : Fin 2) : Fin 4 → K :=
       (T+1)*u*(z+2)*w*(A-T),
       -u*A*((T+1)^2*w*(z+2)-4*T)]
 
-def recvP (b : Base K) (h : Fin 2) : M4 :=
+def recvP (b : Base K) (h : Fin 2) : M4 (K := K) :=
   fun i j => recvWeight b i*DonorPolynomial.smallH b (Fin.castLE (by decide) h) i j-
     (if i=j then recvGraph b h i else 0)
 
-def recvRaw (b : Base K) (h : Fin 2) : M4 :=
+def recvRaw (b : Base K) (h : Fin 2) : M4 (K := K) :=
   H b (Fin.castLE (by decide) h)-diag (Eprime b (Fin.castLE (by decide) h))
 
 theorem recvDen_ne (b : Base K) (u : UnitOpen b) : recvDen b≠0 := by
