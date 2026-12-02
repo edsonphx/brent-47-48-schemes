@@ -324,6 +324,103 @@ theorem vertex_odd_commutator_zero (g : Fin 2) :
   simp only [Matrix.smul_apply,smul_eq_mul,Matrix.zero_apply] at he
   exact (mul_eq_zero.mp he).resolve_left ActualOddElimination.etaDen_nonzero
 
+/-- Actual unscaled even quotient derivative in the same vertex
+frame as vertexOddNormalizedDot. -/
+def vertexEvenNormalizedDot (g : Fin 2) : M4 (K:=K) :=
+  (CubicBalance.blockAt
+      (FirstJetTrace.evenTransformedDot b (PhysicalReference.rulingRatio b) 0) g g-
+    FirstJetNormalizedDiagonal.evenDiag p*vertexReferenceDot g)*
+    FirstJetNormalizedDiagonal.invDiag p
+
+theorem vertexEvenNormalizedDot_scaled (g : Fin 2) :
+    EtaDivisionData.etaDen p • vertexEvenNormalizedDot g=
+      actualEvenNormalizedDot g := by
+  unfold vertexEvenNormalizedDot actualEvenNormalizedDot
+  rw [← Matrix.smul_mul,smul_sub,← Matrix.mul_smul,vertexReferenceDot_scaled,
+    ← block_smul_jet,actual_even_transformed_binding]
+
+/-- All four cross matrix derivatives before archive scaling.
+The actual moving even quotient is used in both parity blocks. -/
+theorem vertex_cross_jet (h g : Fin 2) :
+    FirstJetNormalizedDiagonal.evenDiag p*vertexOddNormalizedDot h g-
+      vertexOddNormalizedDot h g*FirstJetNormalizedDiagonal.evenDiag p=
+    FirstJetNormalizedDiagonal.Ndiag p h*vertexEvenNormalizedDot (1-g)-
+      vertexEvenNormalizedDot g*FirstJetNormalizedDiagonal.Ndiag p h := by
+  have hlo : EtaDivisionData.etaDen p •
+      (FirstJetNormalizedDiagonal.evenDiag p*vertexOddNormalizedDot h g)=
+      FirstJetNormalizedDiagonal.evenDiag p*
+        FirstJetNormalizedDiagonal.normalizedDot b
+          (PhysicalReference.rulingRatio b) actualReferenceDot h g := by
+    rw [← Matrix.mul_smul,vertexOddNormalizedDot_scaled]
+  have hro : EtaDivisionData.etaDen p •
+      (vertexOddNormalizedDot h g*FirstJetNormalizedDiagonal.evenDiag p)=
+      FirstJetNormalizedDiagonal.normalizedDot b
+        (PhysicalReference.rulingRatio b) actualReferenceDot h g*
+        FirstJetNormalizedDiagonal.evenDiag p := by
+    rw [← Matrix.smul_mul,vertexOddNormalizedDot_scaled]
+  have hle : EtaDivisionData.etaDen p •
+      (FirstJetNormalizedDiagonal.Ndiag p h*vertexEvenNormalizedDot (1-g))=
+      FirstJetNormalizedDiagonal.Ndiag p h*actualEvenNormalizedDot (1-g) := by
+    rw [← Matrix.mul_smul,vertexEvenNormalizedDot_scaled]
+  have hre : EtaDivisionData.etaDen p •
+      (vertexEvenNormalizedDot g*FirstJetNormalizedDiagonal.Ndiag p h)=
+      actualEvenNormalizedDot g*FirstJetNormalizedDiagonal.Ndiag p h := by
+    rw [← Matrix.smul_mul,vertexEvenNormalizedDot_scaled]
+  have hz : EtaDivisionData.etaDen p •
+      (FirstJetNormalizedDiagonal.evenDiag p*vertexOddNormalizedDot h g-
+        vertexOddNormalizedDot h g*FirstJetNormalizedDiagonal.evenDiag p)=
+      EtaDivisionData.etaDen p •
+        (FirstJetNormalizedDiagonal.Ndiag p h*vertexEvenNormalizedDot (1-g)-
+          vertexEvenNormalizedDot g*FirstJetNormalizedDiagonal.Ndiag p h) := by
+    simp only [smul_sub,hlo,hro,hle,hre]
+    exact actual_cross_jet h g
+  ext i j
+  have he := congrArg (fun M : M4 (K:=K) => M i j) hz
+  simp only [Matrix.smul_apply,smul_eq_mul] at he
+  exact mul_left_cancel₀ ActualOddElimination.etaDen_nonzero he
+
+/-- The trace selector holds for the unscaled, moving normalizing
+reference, not just the archived numerator. -/
+theorem vertex_trace_tangent :
+    ∑ i : Fin 4, (vertexReferenceDot 0 i i-vertexReferenceDot 1 i i)/
+      PhysicalSource.E p 1 i=0 := by
+  have hscaled (g : Fin 2) (i : Fin 4) :
+      EtaDivisionData.etaDen p*vertexReferenceDot g i i=
+        actualReferenceDot g i i := by
+    have he := congrArg (fun M : M4 (K:=K) => M i i)
+      (vertexReferenceDot_scaled g)
+    simpa only [Matrix.smul_apply,smul_eq_mul] using he
+  have h := actual_trace_tangent
+  change (∑ i : Fin 4, (actualReferenceDot 0 i i-actualReferenceDot 1 i i)/
+    PhysicalSource.E p 1 i)=0 at h
+  have hz : EtaDivisionData.etaDen p*
+      (∑ i : Fin 4, (vertexReferenceDot 0 i i-vertexReferenceDot 1 i i)/
+        PhysicalSource.E p 1 i)=0 := by
+    rw [Finset.mul_sum]
+    calc
+      _ = ∑ i : Fin 4, (EtaDivisionData.etaDen p*vertexReferenceDot 0 i i-
+          EtaDivisionData.etaDen p*vertexReferenceDot 1 i i)/
+            PhysicalSource.E p 1 i := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+      _ = 0 := by
+        simp only [hscaled]
+        exact h
+  exact (mul_eq_zero.mp hz).resolve_left ActualOddElimination.etaDen_nonzero
+
+/-- Determinant balance for the actual unscaled normalizer jet. -/
+theorem vertex_det_tangent :
+    (SmallDet.det4 (FirstJetPath.dj (Matrix.diagonal (PhysicalSource.E p 1))
+      (vertexReferenceDot 0))).snd-
+    (SmallDet.det4 (FirstJetPath.dj (Matrix.diagonal (PhysicalSource.E p 1))
+      (vertexReferenceDot 1))).snd=0 := by
+  rw [FirstJetTrace.det_jet_diagonal _ _ E1_ne,
+    FirstJetTrace.det_jet_diagonal _ _ E1_ne,← mul_sub]
+  have h := vertex_trace_tangent
+  simp only [sub_div,Finset.sum_sub_distrib] at h
+  rw [h,mul_zero]
+
 /-- Constant point of the actual first-order family, in the same
 fixed vertex gauge as the two transformed derivative identities. -/
 theorem actual_diagonal_base (h : Fin 4) :
