@@ -25,10 +25,11 @@ theorem matrix_combination_mem {ι κ : Type*} [Fintype κ]
 theorem mulVec_zero_of_unit_det {ι : Type*} [Fintype ι] [DecidableEq ι]
     (M : Matrix ι ι R) (hdet : IsUnit M.det) (v : ι → R)
     (h : M.mulVec v = 0) : v = 0 := by
-  obtain ⟨u,hu⟩ := Matrix.isUnit_iff_isUnit_det.mpr hdet
+  obtain ⟨u,hu⟩ := (Matrix.isUnit_iff_isUnit_det M).mpr hdet
   have hleft : (↑u⁻¹ : Matrix ι ι R)*M = 1 := by rw [← hu]; simp
   have h' := congrArg (fun w : ι → R => (↑u⁻¹ : Matrix ι ι R).mulVec w) h
-  rw [← Matrix.mulVec_mulVec,hleft,Matrix.one_mulVec,Matrix.mulVec_zero] at h'
+  dsimp only at h'
+  rw [Matrix.mulVec_mulVec,hleft,Matrix.one_mulVec,Matrix.mulVec_zero] at h'
   exact h'
 
 /-- A unit projected normal matrix eliminates the normal variables in the
@@ -43,8 +44,7 @@ theorem normal_mem_of_projected_residual {ι κ : Type*} [Fintype ι] [Decidable
   have hf : ∀ j, q (f j) = 0 :=
     fun j => Ideal.Quotient.eq_zero_iff_mem.mpr (mem_equationsIdeal f j)
   have hD : IsUnit (D.map q).det := by
-    rw [← RingHom.map_det, RingHom.mapMatrix_apply]
-    exact hdet.map q
+    simpa only [RingHom.map_det, RingHom.mapMatrix_apply] using hdet.map q
   have hzero : (D.map q).mulVec (fun j => q (n j)) = 0 := by
     funext j
     have h := congrArg q (congrFun hproj j)
@@ -58,9 +58,9 @@ theorem normal_mem_of_projected_residual {ι κ : Type*} [Fintype ι] [Decidable
 /-- The off-shell embedding and its left inverse are sufficient once normals
 are in the ideal. The hypotheses are residual identities modulo the normal
 ideal, not numerical equalities at the marked point. -/
-theorem ambient_ideal_eq {ι κ λ : Type*} [Fintype κ] [Fintype λ]
-    (f : κ → R) (n : ι → R) (c : λ → R)
-    (E : Matrix κ λ R) (L : Matrix λ κ R)
+theorem ambient_ideal_eq {ι κ μ : Type*} [Fintype κ] [Fintype μ]
+    (f : κ → R) (n : ι → R) (c : μ → R)
+    (E : Matrix κ μ R) (L : Matrix μ κ R)
     (hn : ∀ j, n j ∈ equationsIdeal f)
     (hemb : ∀ j, f j-E.mulVec c j ∈ equationsIdeal n)
     (hleft : ∀ j, c j-L.mulVec f j ∈ equationsIdeal n) :
@@ -130,9 +130,9 @@ theorem divided_membership {m r s : Nat}
     simpa [Matrix.mulVec,dotProduct,Finset.mul_sum,mul_left_comm,mul_assoc] using h'
   have hmatrix : (L*H.submatrix sel id).mulVec e i =
       L.mulVec (fun j => H.mulVec e (sel j)) i := by
-    rw [Matrix.mulVec_mulVec]
+    rw [← Matrix.mulVec_mulVec]
     rfl
-  simp only [Matrix.sub_mulVec,Pi.sub_apply,hmatrix,heq,sub_self]
+  simp only [Matrix.sub_mulVec,Pi.sub_apply,hmatrix,heq,sub_self,Pi.zero_apply]
 
 /-- All 84 residuals vanish if the stacked equations have one unit square
 minor. This is exact elimination, not a first-order conclusion. -/

@@ -53,7 +53,7 @@ def scale (p : Nat) (c : Fin 3) (a : Row) : Row :=
 @[simp] theorem valid_zero : zero.Valid := by decide
 
 theorem bit_disjoint {a : Row} (ha : a.Valid) (k : Nat) :
-    a.one.testBit k && a.two.testBit k = false := by
+    (a.one.testBit k && a.two.testBit k) = false := by
   have h := congrArg (fun x : Nat => x.testBit k) ha
   simpa [Row.Valid] using h
 
@@ -76,7 +76,7 @@ theorem valid_neg (p : Nat) {a : Row} (ha : a.Valid) : (neg p a).Valid := by
   unfold Row.Valid
   by_cases h : p = 2
   · simp [neg,h]
-  · simp [neg,h,Nat.and_comm,ha]
+  · simpa [neg,h,Nat.and_comm] using ha
 
 theorem value_add {p : Nat} (hp : p = 2 ∨ p = 3) {a b : Row}
     (ha : a.Valid) (hb : b.Valid) (k : Nat) :
@@ -119,10 +119,11 @@ theorem valid_scale (p : Nat) (c : Fin 3) {a : Row} (ha : a.Valid) :
 theorem value_scale {p : Nat} (hp : p = 2 ∨ p = 3) (c : Fin 3)
     (a : Row) (k : Nat) :
     value p (scale p c a) k = (c.val : ZMod p) * value p a k := by
+  have htwo2 : (2 : ZMod 2) = 0 := by decide
+  have htwo3 : (2 : ZMod 3) = -1 := by decide
   rcases hp with rfl | rfl <;> fin_cases c <;>
     simp [scale,value_neg (by decide : (2 : Nat) = 2 ∨ 2 = 3),
-      value_neg (by decide : (3 : Nat) = 2 ∨ 3 = 3)] <;>
-    norm_num <;> ring
+      value_neg (by decide : (3 : Nat) = 2 ∨ 3 = 3),htwo2,htwo3]
 
 def singleton (p k : Nat) (v : Int) : Row :=
   let c := v % (p : Int)
@@ -178,6 +179,7 @@ theorem value_zero_above (p : Nat) (a : Row) (j k : Nat)
     (h : supportMask a >>> (j+1) = 0) (hk : j < k) :
     value p a k = 0 := by
   have hh := congrArg (fun n : Nat => n.testBit (k-(j+1))) h
+  dsimp only at hh
   rw [Nat.testBit_shiftRight, Nat.add_sub_of_le (by omega : j+1 ≤ k),
     Nat.zero_testBit] at hh
   simp only [supportMask,Nat.testBit_or,Bool.or_eq_false_iff] at hh
