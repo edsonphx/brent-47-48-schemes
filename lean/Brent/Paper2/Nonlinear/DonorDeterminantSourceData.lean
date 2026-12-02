@@ -219,67 +219,67 @@ private theorem map_mixingCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (mixingCoefficients A T t j)) = mixingCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [mixingCoefficients]
+  fin_cases j <;> simp [mixingCoefficients,map_ofNat]
 
 private theorem map_diagonalZeroCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (diagonalZeroCoefficients A T t j)) = diagonalZeroCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [diagonalZeroCoefficients]
+  fin_cases j <;> simp [diagonalZeroCoefficients,map_ofNat]
 
 private theorem map_diagonalOneCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (diagonalOneCoefficients A T t j)) = diagonalOneCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [diagonalOneCoefficients]
+  fin_cases j <;> simp [diagonalOneCoefficients,map_ofNat]
 
 private theorem map_diagonalTwoCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (diagonalTwoCoefficients A T t j)) = diagonalTwoCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [diagonalTwoCoefficients]
+  fin_cases j <;> simp [diagonalTwoCoefficients,map_ofNat]
 
 private theorem map_diagonalThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (diagonalThreeCoefficients A T t j)) = diagonalThreeCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [diagonalThreeCoefficients]
+  fin_cases j <;> simp [diagonalThreeCoefficients,map_ofNat]
 
 private theorem map_minorZeroOneCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (minorZeroOneCoefficients A T t j)) = minorZeroOneCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [minorZeroOneCoefficients]
+  fin_cases j <;> simp [minorZeroOneCoefficients,map_ofNat]
 
 private theorem map_minorZeroTwoCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (minorZeroTwoCoefficients A T t j)) = minorZeroTwoCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [minorZeroTwoCoefficients]
+  fin_cases j <;> simp [minorZeroTwoCoefficients,map_ofNat]
 
 private theorem map_minorZeroThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (minorZeroThreeCoefficients A T t j)) = minorZeroThreeCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [minorZeroThreeCoefficients]
+  fin_cases j <;> simp [minorZeroThreeCoefficients,map_ofNat]
 
 private theorem map_minorOneTwoCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (minorOneTwoCoefficients A T t j)) = minorOneTwoCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [minorOneTwoCoefficients]
+  fin_cases j <;> simp [minorOneTwoCoefficients,map_ofNat]
 
 private theorem map_minorOneThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (minorOneThreeCoefficients A T t j)) = minorOneThreeCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [minorOneThreeCoefficients]
+  fin_cases j <;> simp [minorOneThreeCoefficients,map_ofNat]
 
 private theorem map_minorTwoThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun j => f (minorTwoThreeCoefficients A T t j)) = minorTwoThreeCoefficients (f A) (f T) (f t) := by
   funext j
-  fin_cases j <;> simp [minorTwoThreeCoefficients]
+  fin_cases j <;> simp [minorTwoThreeCoefficients,map_ofNat]
 
 theorem map_coefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
