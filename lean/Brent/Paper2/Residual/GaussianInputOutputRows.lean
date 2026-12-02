@@ -10,7 +10,7 @@ individual rows, preserving both operations of the original program. -/
 namespace Brent.Paper2.Residual.GaussianEliminationStages
 
 variable {F : Type*} [Field F] [DecidableEq F]
-local instance : Inhabited F := ⟨0⟩
+private local instance : Inhabited F := ⟨0⟩
 
 /-- One row of the original matrix augmented by the identity matrix. -/
 def initialRow {n : Nat} (M : Matrix (Fin n) (Fin n) F) (i : Fin n) : Array F :=

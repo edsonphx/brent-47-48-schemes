@@ -659,5 +659,28 @@
       "ActualAnchorNaturalMinorFirstRowsAudit",
       "ActualAnchorNaturalMinorProductBindingAudit"
     ]
+  },
+  {
+    "name": "gaussian-array-shape",
+    "targets": [
+      "Brent.Paper2.Residual.GaussianEliminationRowEntries",
+      "Brent.Paper2.Residual.GaussianEliminationShape"
+    ],
+    "audits": [
+      "GaussianEliminationRowEntriesAudit",
+      "GaussianEliminationShapeAudit",
+      "GaussianEliminationCompatibilityAudit"
+    ]
+  },
+  {
+    "name": "gaussian-array-blocks",
+    "targets": [
+      "Brent.Paper2.Residual.GaussianEliminationPreparation",
+      "Brent.Paper2.Residual.GaussianEliminationBlocks"
+    ],
+    "audits": [
+      "GaussianEliminationPreparationAudit",
+      "GaussianEliminationBlocksAudit"
+    ]
   }
 ]

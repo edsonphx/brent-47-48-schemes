@@ -9,7 +9,7 @@ that literal array without evaluating its divisions again. -/
 namespace Brent.Paper2.Residual.GaussianEliminationStages
 
 variable {F : Type*} [Field F] [DecidableEq F]
-local instance : Inhabited F := ⟨0⟩
+private local instance : Inhabited F := ⟨0⟩
 
 /-- Certify a normalized row using multiplication only. -/
 theorem normalizedPivot_eq_of_product (row pivot : Array F) (denominator : F)
