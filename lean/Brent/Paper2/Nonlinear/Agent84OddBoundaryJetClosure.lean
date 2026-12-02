@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.Agent84OddBoundaryJetCommutation
 import Brent.Paper2.Nonlinear.Agent41OddDerivativeReference
+import Brent.Paper2.Nonlinear.Agent51GraphBoundaryJetUnits
 
 /-! Actual moving finite-boundary odd closure, reduced to the moving
 even-reference support and cross commutators. All donor commutation,
@@ -66,9 +67,7 @@ theorem actualJ_binding (ch : Fin 2) :
 
 /-- The ring centralizer theorem now receives the actual moving
 physical matrices. No odd commutator or ratio identity is assumed. -/
-theorem moving_odd_of_cross
-    (hH : ∀ ch,Even8 (actualH o ch))
-    (hJ : ∀ ch,Even8 (actualJ o ch))
+theorem moving_odd_of_cross_ratio_even
     (hcross : ∀ ch h,CommutatorIdentities.cross
       (actualH o (other ch)) (actualJ o ch) (movingN o h)=0)
     (ch : Fin 2) :
@@ -76,22 +75,44 @@ theorem moving_odd_of_cross
   change CommutatorIdentities.odd (movingN o 0) (movingN o 1)
     (jetAffine (liftCoeffs o) (inverseAffineJet b p l m ch) c d)=0
   rw [actualJ_binding o ch]
-  exact graph_finite_odd_jet o ch (normD o 0) (normD o 3)
+  exact graph_finite_odd_jet_ratio_even o ch (normD o 0) (normD o 3)
     (actualH o (other ch)) (actualJ o ch)
     (movingN o 0) (movingN o 1) (donorFactor o 0) (donorFactor o 1) (Dref o)
     (normD0_value o) (normD3_value o) (H_value o (other ch)) (J_value o ch)
     (donorFactor1_value o) (frozen_value o _)
     (numerator_donor o 0) (numerator_donor o 1)
     (movingN_odd o 0) (movingN_odd o 1) (normD0_even o)
-    (hH (other ch)) (hJ ch)
     (donorFactor_commutes o 0 0) (donorFactor_commutes o 0 1)
     (donorFactor_commutes o 3 0) (donorFactor_commutes o 3 1)
     (hcross ch 0) (hcross ch 1)
 
 /-- All 64 physical rows. The residual hypotheses are the actual
-moving cross and reference-support identities, the cubic support,
+moving cross identities, the cubic support,
 baseline compatibility and the independently established constant
 coefficient vanishing. -/
+theorem boundary_rows_of_moving_cross_ratio_even
+    (hcross : ∀ ch h,CommutatorIdentities.cross
+      (actualH o (other ch)) (actualJ o ch) (movingN o h)=0)
+    (hl : (sourceCubic o).ccc=0) (hm : (sourceCubic o).ddd=0)
+    (hb : baselineCommutes o)
+    (hconstant : ∀ j,(packed o j).fst=0) :
+    ∀ i : Fin 64,AdjoinRoot.mk (boundaryQuadratic o)
+      (boundaryNumerator o (oddDerivative o) i)=0 := by
+  obtain ⟨h0,h1,h3⟩ := normalized_values o
+  exact actual_boundary_rows_of_odd o (a_value o) (e_value o) (leading_nonzero o)
+    h0 h1 h3 hl hm hb hconstant (moving_odd_of_cross_ratio_even o hcross)
+
+/-- Compatibility interface for consumers supplying moving-reference parity. -/
+theorem moving_odd_of_cross
+    (hH : ∀ ch,Even8 (actualH o ch))
+    (hJ : ∀ ch,Even8 (actualJ o ch))
+    (hcross : ∀ ch h,CommutatorIdentities.cross
+      (actualH o (other ch)) (actualJ o ch) (movingN o h)=0)
+    (ch : Fin 2) :
+    oddAt o c d ch=0 := by
+  exact moving_odd_of_cross_ratio_even o hcross ch
+
+/-- Compatibility interface for the original 64-row theorem. -/
 theorem boundary_rows_of_moving_cross
     (hH : ∀ ch,Even8 (actualH o ch))
     (hJ : ∀ ch,Even8 (actualJ o ch))
@@ -102,9 +123,7 @@ theorem boundary_rows_of_moving_cross
     (hconstant : ∀ j,(packed o j).fst=0) :
     ∀ i : Fin 64,AdjoinRoot.mk (boundaryQuadratic o)
       (boundaryNumerator o (oddDerivative o) i)=0 := by
-  obtain ⟨h0,h1,h3⟩ := normalized_values o
-  exact actual_boundary_rows_of_odd o (a_value o) (e_value o) (leading_nonzero o)
-    h0 h1 h3 hl hm hb hconstant (moving_odd_of_cross o hH hJ hcross)
+  exact boundary_rows_of_moving_cross_ratio_even o hcross hl hm hb hconstant
 
 end
 end Brent.Paper2.Nonlinear.Agent84OddBoundaryJet
