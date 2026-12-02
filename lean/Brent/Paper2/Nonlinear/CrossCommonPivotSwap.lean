@@ -41,14 +41,14 @@ theorem eval_injective {a b : Coeff K}
 
 theorem chart_swap_neg (b : GraphBase K) (l m c d : K) :
     chart b m l c d= -chart b l m d c := by
-  simp only [chart,chartConstant,smul_neg,neg_add_rev,neg_sub]
+  simp only [chart,chartConstant,smul_neg]
   abel
 
 theorem detDiff_neg (A : M8 (K:=K)) : detDiff (-A)=detDiff A := by
   unfold detDiff
-  rw [← neg_one_smul K A,CubicBalance.block_smul,CubicBalance.block_smul,
-    SmallDet.det4_eq,SmallDet.det4_eq,Matrix.det_smul,Matrix.det_smul]
-  simp [SmallDet.det4_eq]
+  rw [show -A=(-1:K) • A by simp]
+  simp only [CubicBalance.block_smul,SmallDet.det4_eq,Matrix.det_smul,Fintype.card_fin]
+  norm_num
 
 /-- The actual determinant cubic is invariant under changing the
 root order together with the coordinate order. -/
