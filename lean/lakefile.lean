@@ -180,3 +180,6 @@ lean_lib PackedModularWitnessAudit
 
 @[default_target]
 lean_lib RationalReductionArithmeticAudit
+
+@[default_target]
+lean_lib GraphReflectionAudit

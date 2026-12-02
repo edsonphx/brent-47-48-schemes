@@ -62,6 +62,7 @@ import RulingGraphDirectionAudit
 import GraphIntertwinerFoundationsAudit
 import PhysicalAnchorBindingAudit
 import RootFreeEvenAudit
+import GraphReflectionAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

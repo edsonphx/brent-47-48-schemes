@@ -204,3 +204,4 @@ import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.PackedModularWitness
 import Brent.Paper2.Residual.RationalReductionArithmetic
+import Brent.Paper2.Nonlinear.GraphReflection
