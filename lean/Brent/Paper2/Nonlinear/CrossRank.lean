@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.CrossFirstOriginalMinorCertificate
-import Brent.Paper2.Nonlinear.CrossRank01
+import Brent.Paper2.Nonlinear.CrossFirstLowerOriginalMinorCertificate
 import Brent.Paper2.Nonlinear.CrossRank10
 import Brent.Paper2.Nonlinear.CrossRank11
 
@@ -9,7 +9,7 @@ local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 theorem minor_nonzero (o g : Fin 2) : (minor o g).det≠0 := by
   fin_cases o <;> fin_cases g
   · exact CrossFirstPackedWitness.original_minor_nonzero
-  · exact minor_nonzero01
+  · exact CrossFirstLowerPackedWitness.original_minor_nonzero
   · exact minor_nonzero10
   · exact minor_nonzero11
 

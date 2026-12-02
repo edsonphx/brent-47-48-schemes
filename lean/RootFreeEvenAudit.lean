@@ -1,5 +1,8 @@
 import Brent.Paper2.Nonlinear.RootFreeEven
 
+/-! Transitive axiom audit of the original even receiving pencil and its
+two-root resolvent expression. Every determinant hypothesis remains explicit. -/
+
 #print axioms Brent.Paper2.Nonlinear.Receiving.shift_product
 #print axioms Brent.Paper2.Nonlinear.Receiving.shift_commute
 #print axioms Brent.Paper2.Nonlinear.Receiving.weight_sum
