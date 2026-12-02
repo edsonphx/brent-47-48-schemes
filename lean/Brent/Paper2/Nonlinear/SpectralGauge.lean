@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.SpectralCofactorRawData
+import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Nonlinear.SpectralCofactorTraceBinding
 
 /-! Remove the physical row/column gauges before computing the two
@@ -20,12 +21,7 @@ theorem adjCoeff_diagonal (a : K) (d e : Fin 4 → K)
       (a • (Matrix.diagonal d*Q*Matrix.diagonal e)) i =
       a^3 • (adj4 (Matrix.diagonal e)*adjCoeff P Q i*
         adj4 (Matrix.diagonal d)) := by
-  ext j k
-  fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [adjCoeff,adj4,minorCoeff,row,SmallDet.det3,
-      Matrix.diagonal_mul,Matrix.mul_diagonal,Matrix.diagonal_apply,
-      Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,Matrix.submatrix_apply,
-      Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+  exact adjCoeff_gauge a (Matrix.diagonal d) (Matrix.diagonal e) P Q i
 
 theorem padj_scale (a : K) (O : M4 (K:=K)) :
     padj (a • O)=a • padj O := by
