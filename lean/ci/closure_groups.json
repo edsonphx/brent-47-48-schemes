@@ -1101,5 +1101,34 @@
       "FirstJetCrossSourceDegreeAudit",
       "FirstJetTraceFactorsAudit"
     ]
+  },
+  {
+    "name": "physical-witness-border-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorWitnessBorder"
+    ],
+    "audits": [
+      "ActualAnchorWitnessBorderAudit"
+    ]
+  },
+  {
+    "name": "physical-augmented-border-binding",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorAugmentedBorder",
+      "Brent.Paper2.Residual.ActualAnchorWitnessBorderBinding"
+    ],
+    "audits": [
+      "ActualAnchorAugmentedBorderAudit",
+      "ActualAnchorWitnessBorderBindingAudit"
+    ]
+  },
+  {
+    "name": "physical-derivative-entries",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorDerivativeEntries"
+    ],
+    "audits": [
+      "ActualAnchorDerivativeEntriesAudit"
+    ]
   }
 ]

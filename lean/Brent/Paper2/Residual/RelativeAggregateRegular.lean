@@ -17,6 +17,8 @@ open Receiving.EtaArchive
 open PhysicalSource (M8)
 noncomputable section
 
+local instance : DecidableEq K := Classical.decEq K
+
 local notation "b" => movingBase
 local notation "b₀" => Receiving.anchorBase
 local notation "g" => Receiving.gauge b
@@ -68,8 +70,8 @@ local macro "reg" : tactic =>
     | decide))
 
 theorem four_regular (i : Fin 4) :
-    At ctx ((![b.A,b.T,b.z,b.physical.w] : Fin 4 → K) i)
-      ((![b₀.A,b₀.T,b₀.z,b₀.physical.w] : Fin 4 → Rat) i) := by
+    At ctx ((![(b).A,(b).T,(b).z,(b).physical.w] : Fin 4 → K) i)
+      ((![(b₀).A,(b₀).T,(b₀).z,(b₀).physical.w] : Fin 4 → Rat) i) := by
   fin_cases i
   · exact A_regular
   · exact T_regular
@@ -77,8 +79,8 @@ theorem four_regular (i : Fin 4) :
   · exact w_regular
 
 theorem six_regular (i : Fin 6) :
-    At ctx ((![b.s,b.r,b.A,b.T,b.z,b.physical.w] : Fin 6 → K) i)
-      ((![b₀.s,b₀.r,b₀.A,b₀.T,b₀.z,b₀.physical.w] : Fin 6 → Rat) i) := by
+    At ctx ((![(b).s,(b).r,(b).A,(b).T,(b).z,(b).physical.w] : Fin 6 → K) i)
+      ((![(b₀).s,(b₀).r,(b₀).A,(b₀).T,(b₀).z,(b₀).physical.w] : Fin 6 → Rat) i) := by
   fin_cases i
   · exact s_regular
   · exact r_regular
@@ -88,8 +90,8 @@ theorem six_regular (i : Fin 6) :
   · exact w_regular
 
 theorem factors_regular (i : Fin 19) :
-    At ctx (factors b.A b.T b.z b.physical.w i)
-      (factors b₀.A b₀.T b₀.z b₀.physical.w i) := by
+    At ctx (factors (b).A (b).T (b).z (b).physical.w i)
+      (factors (b₀).A (b₀).T (b₀).z (b₀).physical.w i) := by
   have hA := A_regular
   have hT := T_regular
   have hz := z_regular
@@ -100,8 +102,8 @@ theorem factors_regular (i : Fin 19) :
     first | exact eval_regular four_regular _ | reg
 
 theorem slot_regular (i j : Fin 4) :
-    At ctx (slot b.A b.T b.z b.physical.w i j)
-      (slot b₀.A b₀.T b₀.z b₀.physical.w i j) := by
+    At ctx (slot (b).A (b).T (b).z (b).physical.w i j)
+      (slot (b₀).A (b₀).T (b₀).z (b₀).physical.w i j) := by
   have hf := factors_regular
   fin_cases i <;> fin_cases j <;>
     simp only [slot,Matrix.cons_val_zero,Matrix.cons_val_one,
@@ -115,13 +117,13 @@ theorem slot_regular (i j : Fin 4) :
       | decide)
 
 theorem denominator_regular :
-    At ctx (denominator b.A b.T b.s b.r b.z b.physical.w)
-      (denominator b₀.A b₀.T b₀.s b₀.r b₀.z b₀.physical.w) :=
+    At ctx (denominator (b).A (b).T (b).s (b).r (b).z (b).physical.w)
+      (denominator (b₀).A (b₀).T (b₀).s (b₀).r (b₀).z (b₀).physical.w) :=
   eval_regular six_regular _
 
 theorem slot_weight_regular (i : Fin 4) :
-    At ctx ((![b.r,b.s,b.s*b.r^2,b.s^2*b.r] : Fin 4 → K) i)
-      ((![b₀.r,b₀.s,b₀.s*b₀.r^2,b₀.s^2*b₀.r] : Fin 4 → Rat) i) := by
+    At ctx ((![(b).r,(b).s,(b).s*(b).r^2,(b).s^2*(b).r] : Fin 4 → K) i)
+      ((![(b₀).r,(b₀).s,(b₀).s*(b₀).r^2,(b₀).s^2*(b₀).r] : Fin 4 → Rat) i) := by
   have hs := s_regular
   have hr := r_regular
   fin_cases i <;> simp only [Matrix.cons_val_zero,Matrix.cons_val_one,
@@ -129,7 +131,7 @@ theorem slot_weight_regular (i : Fin 4) :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem eta_regular (j : Fin 3) : At ctx (s.eta j) (s₀.eta j) := by
+theorem eta_regular (j : Fin 3) : At ctx ((s).eta j) ((s₀).eta j) := by
   change At ctx (correction b j) (Receiving.anchorEta j)
   rw [← correction_at_anchor j]
   unfold correction
@@ -155,24 +157,24 @@ theorem boundaryRow_regular (i : Fin 3) (j : Fin 4) :
   by_cases hi : i=1
   · simp [Receiving.boundaryRow,hi,RegularAt.zero]
   obtain ⟨hB,hBo,hV,hVo,hJ,hh,hd,ha,hbv,hlv⟩ := gauge_regular
-  let Y := Receiving.cache (g.V*g.J*Receiving.boundaryVector b i)
-  let Y₀ := Receiving.cache (g₀.V*g₀.J*Receiving.boundaryVector b₀ i)
+  let Y := Receiving.cache ((g).V*(g).J*Receiving.boundaryVector b i)
+  let Y₀ := Receiving.cache ((g₀).V*(g₀).J*Receiving.boundaryVector b₀ i)
   have hY : MatAt ctx Y Y₀ := cache ctx
     (matrix_mul ctx (matrix_mul ctx hV hJ) (boundaryVector_regular i))
-  let beta := Y 0 1/g.B 0 1
-  let beta₀ := Y₀ 0 1/g₀.B 0 1
+  let beta := Y 0 1/(g).B 0 1
+  let beta₀ := Y₀ 0 1/(g₀).B 0 1
   have hbeta : At ctx beta beta₀ :=
     RegularAt.div ctx (hY 0 1) (hB 0 1) (by decide)
-  let alpha := Y 0 0-beta*g.B 0 0
-  let alpha₀ := Y₀ 0 0-beta₀*g₀.B 0 0
+  let alpha := Y 0 0-beta*(g).B 0 0
+  let alpha₀ := Y₀ 0 0-beta₀*(g₀).B 0 0
   have halpha : At ctx alpha alpha₀ :=
     RegularAt.sub ctx (hY 0 0) (RegularAt.mul ctx hbeta (hB 0 0))
-  let ell := (2*alpha+b.z*g.h*beta/(b.z+1))/g.lv
-  let ell₀ := (2*alpha₀+b₀.z*g₀.h*beta₀/(b₀.z+1))/g₀.lv
+  let ell := (2*alpha+(b).z*(g).h*beta/((b).z+1))/(g).lv
+  let ell₀ := (2*alpha₀+(b₀).z*(g₀).h*beta₀/((b₀).z+1))/(g₀).lv
   have hz := z_regular
   have hell : At ctx ell ell₀ := by dsimp only [ell,ell₀]; reg
-  let N := (alpha+g.h*beta) • (1 : M2 K)-((b.z+1)*beta) • g.Bo
-  let N₀ := (alpha₀+g₀.h*beta₀) • (1 : M2 Rat)-((b₀.z+1)*beta₀) • g₀.Bo
+  let N := (alpha+(g).h*beta) • (1 : M2 K)-(((b).z+1)*beta) • (g).Bo
+  let N₀ := (alpha₀+(g₀).h*beta₀) • (1 : M2 Rat)-(((b₀).z+1)*beta₀) • (g₀).Bo
   have hN : MatAt ctx N N₀ := matrix_sub ctx
     (matrix_smul ctx (RegularAt.add ctx halpha (RegularAt.mul ctx hh hbeta))
       (matrix_one ctx))
@@ -184,9 +186,9 @@ theorem boundaryRow_regular (i : Fin 3) (j : Fin 4) :
         Matrix.head_cons,Matrix.head_fin_const]
     all_goals first | exact hN _ _ | exact RegularAt.neg ctx (hN _ _)
   let Ao := Receiving.cache
-    (Receiving.inv (g.Vo*g.J)*(g.lv⁻¹ • Receiving.adj N-ell • g.Vo))
+    (Receiving.inv ((g).Vo*(g).J)*((g).lv⁻¹ • Receiving.adj N-ell • (g).Vo))
   let Ao₀ := Receiving.cache
-    (Receiving.inv (g₀.Vo*g₀.J)*(g₀.lv⁻¹ • Receiving.adj N₀-ell₀ • g₀.Vo))
+    (Receiving.inv ((g₀).Vo*(g₀).J)*((g₀).lv⁻¹ • Receiving.adj N₀-ell₀ • (g₀).Vo))
   have hAo : MatAt ctx Ao Ao₀ := cache ctx
     (matrix_mul ctx (matrix_inv ctx (matrix_mul ctx hVo hJ) (by decide))
       (matrix_sub ctx (matrix_smul ctx (RegularAt.inv ctx hlv (by decide)) hAdj)
@@ -208,8 +210,8 @@ theorem xi_regular (i : Fin 3) :
   · exact A_regular
 
 theorem mixing_regular (i : Fin 3) (j : Fin 4) :
-    At ctx (Receiving.mixing b g s.eta i j)
-      (Receiving.mixing b₀ g₀ s₀.eta i j) := by
+    At ctx (Receiving.mixing b g (s).eta i j)
+      (Receiving.mixing b₀ g₀ (s₀).eta i j) := by
   unfold Receiving.mixing
   apply RegularAt.add ctx (boundaryRow_regular i j)
   apply RegularAt.mul ctx (xi_regular i)
@@ -229,10 +231,10 @@ theorem mn_regular : At ctx (Receiving.mn s v) (Receiving.mn s₀ v₀) := by
   have h0 := ruling_regular 0
   have h1 := ruling_regular 1
   change At ctx
-    (v.a*(-PhysicalSource.cg b.physical-v.u*Receiving.ruling b g 1)+
-      v.b*(v.u*Receiving.ruling b g 0-b.A))
-    (v₀.a*(-PhysicalSource.cg b₀.physical-v₀.u*Receiving.ruling b₀ g₀ 1)+
-      v₀.b*(v₀.u*Receiving.ruling b₀ g₀ 0-b₀.A))
+    ((v).a*(-PhysicalSource.cg (b).physical-(v).u*Receiving.ruling b g 1)+
+      (v).b*((v).u*Receiving.ruling b g 0-(b).A))
+    ((v₀).a*(-PhysicalSource.cg (b₀).physical-(v₀).u*Receiving.ruling b₀ g₀ 1)+
+      (v₀).b*((v₀).u*Receiving.ruling b₀ g₀ 0-(b₀).A))
   exact RegularAt.add ctx
     (RegularAt.mul ctx ha (RegularAt.sub ctx (RegularAt.neg ctx hc)
       (RegularAt.mul ctx hu h1)))
@@ -253,7 +255,7 @@ theorem S_anchor_nonzero : (Receiving.S s₀ v₀).det≠0 :=
 
 theorem L_regular : MatAt ctx (Receiving.L s v) (Receiving.L s₀ v₀) :=
   cache ctx (matrix_mul ctx Q_regular
-    (matrix_inv ctx (S_regular v.b) S_anchor_nonzero))
+    (matrix_inv ctx (S_regular (v).b) S_anchor_nonzero))
 
 theorem receiving_regular (h : Fin 4) :
     MatAt ctx (Receiving.receiving s v h) (Receiving.receiving s₀ v₀ h) := by

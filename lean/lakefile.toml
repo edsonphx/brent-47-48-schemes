@@ -248,3 +248,15 @@ name = "FirstJetCrossSourceDegreeAudit"
 
 [[lean_lib]]
 name = "FirstJetTraceFactorsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorAugmentedBorderAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessBorderAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessBorderBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorDerivativeEntriesAudit"

@@ -1,6 +1,7 @@
+import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
 import Brent.Paper2.Residual.ActualAnchorPhysicalData
 import Brent.Paper2.Residual.ActualAnchorSchurComplement
-import Brent.Paper2.Residual.ActualAnchorPhysicalWitness
+import Brent.Paper2.Residual.ActualAnchorWitnessBorderBinding
 import Brent.Paper2.Residual.MatrixCertificate
 import Brent.Census.Minors
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -24,54 +25,6 @@ namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
 local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
-
-def retained : Fin 6 → I := ![0,1,2,3,5,7]
-def basisDerivative (g : Fin 2) (dR dG : M) : Nat → M
-  | 0 => dR
-  | n+1 => cache (dG*powerBasis g (Fin.ofNat 8 n)+gen g*basisDerivative g dR dG n)
-
-def direction (g : Fin 2) (j : Fin 88) (k : I) : M :=
-  if j.val<64 then
-    let dR : M := if j.val<32 then elementary 0 (Fin.ofNat 32 j.val) else 0
-    let dG : M := if j.val<32 then 0 else elementary 1 (Fin.ofNat 32 j.val)
-    cache (∑ l : Fin 4, coefficient g k l • basisDerivative g dR dG (2*l.val+parity k))
-  else if k=retained (Fin.ofNat 6 ((j.val-64)/4)) then
-    powerBasis g (Fin.ofNat 8 (2*((j.val-64)%4)+parity k))
-  else 0
-
-def physicalJac : Matrix (Fin 256) (Fin 176) F :=
-  let a := Array.ofFn fun j : Fin 176 =>
-    let d := Array.ofFn (direction (Fin.ofNat 2 (j.val/88)) (Fin.ofNat 88 j.val))
-    Array.ofFn fun i : Fin 256 =>
-      let k : I := Fin.ofNat 8 (i.val/32)
-      let l : Fin 32 := Fin.ofNat 32 i.val
-      (d.getD k.val 0) (row l) (col (parity k) l)
-  fun i j => (a.getD j.val #[]).getD i.val 0
-
-def physicalCols (i : Fin 172) : Fin 176 := ⟨i.val,by omega⟩
-def physicalMinor := cache (physicalJac.submatrix selected physicalCols)
-
-def augmentedPhysical : Matrix (Fin 173) (Fin 176) F :=
-  fun i j => if h : i.val<172 then physicalJac (selected ⟨i.val,h⟩) j
-    else if j.val<88 then schurDerivative (direction 0 (Fin.ofNat 88 j.val)) 0 2 else 0
-
-def augmentedMinor : Matrix (Fin 173) (Fin 173) F :=
-  cache (augmentedPhysical.submatrix id (fun i => ⟨i.val,by omega⟩))
-
-/-! ### Certified determinants -/
-
-/-- The witness table as the augmented minor over `F`. -/
-def lit : Matrix (Fin 173) (Fin 173) F :=
-  fun i j => (((PhysicalWitness.minorCols.getD j.val #[]).getD i.val 0 : Nat) : F)
-
-/-- The leading block of the witness table. -/
-def litTop : Matrix (Fin 172) (Fin 172) F := lit.submatrix Fin.castSucc Fin.castSucc
-
-def leftInverse : Matrix (Fin 172) (Fin 172) F :=
-  fun i k => (((PhysicalWitness.leftRows.getD i.val #[]).getD k.val 0 : Nat) : F)
-
-def borderSolution : Matrix (Fin 172) (Fin 1) F :=
-  fun i _ => ((PhysicalWitness.borderValues.getD i.val 0 : Nat) : F)
 
 /-! Entry binding of the 172-pivot minor, eight columns per check. -/
 
@@ -249,133 +202,177 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_0 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*0+o)) = lit i (Fin.ofNat 173 (8*0+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*0+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_1 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*1+o)) = lit i (Fin.ofNat 173 (8*1+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*1+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_2 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*2+o)) = lit i (Fin.ofNat 173 (8*2+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*2+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_3 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*3+o)) = lit i (Fin.ofNat 173 (8*3+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*3+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_4 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*4+o)) = lit i (Fin.ofNat 173 (8*4+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*4+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_5 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*5+o)) = lit i (Fin.ofNat 173 (8*5+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*5+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_6 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*6+o)) = lit i (Fin.ofNat 173 (8*6+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*6+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_7 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*7+o)) = lit i (Fin.ofNat 173 (8*7+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*7+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_8 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*8+o)) = lit i (Fin.ofNat 173 (8*8+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*8+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_9 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*9+o)) = lit i (Fin.ofNat 173 (8*9+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*9+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_10 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*10+o)) = lit i (Fin.ofNat 173 (8*10+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*10+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_11 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*11+o)) = lit i (Fin.ofNat 173 (8*11+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*11+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_12 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*12+o)) = lit i (Fin.ofNat 173 (8*12+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*12+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_13 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*13+o)) = lit i (Fin.ofNat 173 (8*13+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*13+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_14 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*14+o)) = lit i (Fin.ofNat 173 (8*14+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*14+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_15 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*15+o)) = lit i (Fin.ofNat 173 (8*15+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*15+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_16 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*16+o)) = lit i (Fin.ofNat 173 (8*16+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*16+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_17 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*17+o)) = lit i (Fin.ofNat 173 (8*17+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*17+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_18 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*18+o)) = lit i (Fin.ofNat 173 (8*18+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*18+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_19 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*19+o)) = lit i (Fin.ofNat 173 (8*19+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*19+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_20 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*20+o)) = lit i (Fin.ofNat 173 (8*20+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*20+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_binding_21 : ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*21+o)) = lit i (Fin.ofNat 173 (8*21+o)) := by
-  decide +kernel
+  intro o _ i
+  exact congrFun (congrFun (augmented_eq_lit_of_physical physical_eq_litTop) i)
+    (Fin.ofNat 173 (8*21+o))
 
 theorem augmented_binding : ∀ b, b < 22 → ∀ o, o < 8 → ∀ i : Fin 173,
     augmentedMinor i (Fin.ofNat 173 (8*b+o)) = lit i (Fin.ofNat 173 (8*b+o))
@@ -620,13 +617,14 @@ set_option maxHeartbeats 0 in
 theorem border_entries : ∀ i : Fin 172, ∀ c : Fin 1,
     (litTop * borderSolution) i c =
       lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) i c := by
-  decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem schur_scalar_value : lit (Fin.last 172) (Fin.last 172) -
-    (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 = 2052 := by
-  decide +kernel
+  have hx : leftInverse *
+      lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) = borderSolution :=
+    PhysicalWitness.literal_inverse_border
+  have hright : litTop * leftInverse = 1 := mul_eq_one_comm.mp left_inverse_mul
+  have h := congrArg (fun M : Matrix (Fin 172) (Fin 1) F => litTop * M) hx
+  rw [← mul_assoc, hright, one_mul] at h
+  intro i c
+  exact congrFun (congrFun h.symm i) c
 
 theorem schur_scalar_ne_zero : lit (Fin.last 172) (Fin.last 172) -
     (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 ≠ 0 := by

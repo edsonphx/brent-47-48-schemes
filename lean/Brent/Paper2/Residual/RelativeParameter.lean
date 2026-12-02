@@ -18,11 +18,11 @@ def markedJet : Matrix I (Fin 64) (DualNumber Rat) :=
 def truncatedJet : Matrix I (Fin 64) (DualNumber Rat) :=
   fun i j => ⟨flatten (T 0) i j,flatten normalReceiver i j⟩
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 /-- At rank four the differential of the selected five-minor only
 sees its added zero row. Thus the full supplied normal and the
 receiver normal used in the divided-reference certificate agree. -/
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
 theorem jet_binding : (minor markedJet).snd=(minor truncatedJet).snd := by decide
 
 def normalScale : Rat := (minor markedJet).snd

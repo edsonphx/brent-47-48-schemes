@@ -1,3 +1,14 @@
+import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
+import Brent.Paper2.Residual.ActualAnchorCyclicData
+import Brent.Paper2.Residual.ActualAnchorJacobianData
+import Brent.Paper2.Residual.ActualAnchorPhysical
+import Brent.Paper2.Residual.ActualAnchorPhysicalData
+import Brent.Paper2.Residual.ActualAnchorSchurComplement
+import Brent.Paper2.Residual.ActualAnchorSchurData
+import Brent.Paper2.Residual.ActualAnchorWitnessBorder
+import Brent.Paper2.Residual.ActualAnchorWitnessBorderBinding
+import Brent.Paper2.Residual.ActualAnchorWitnessMatrices
+import Brent.Paper2.Residual.ActualAnchorDerivativeEntries
 import Brent.Paper2.TensorChecks
 import Brent.Paper2.RankChecks
 import Brent.Paper2.BinaryLift
