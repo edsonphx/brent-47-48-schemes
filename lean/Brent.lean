@@ -76,6 +76,7 @@ import Brent.Paper2.Nonlinear.DotSeparatedString
 import Brent.Paper2.Nonlinear.EtaCorrectionData
 import Brent.Paper2.Nonlinear.EtaDivisionData
 import Brent.Paper2.Nonlinear.EtaPolynomialData
+import Brent.Paper2.Nonlinear.GraphMatrixIdentities
 import Brent.Paper2.Nonlinear.GraphReflectionPolynomials
 import Brent.Paper2.Nonlinear.HomogeneousGraphParity
 import Brent.Paper2.Nonlinear.InverseFactorCancellation
