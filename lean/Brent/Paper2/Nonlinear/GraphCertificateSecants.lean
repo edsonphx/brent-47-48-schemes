@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphCertificate
 import Brent.Paper2.Nonlinear.GraphSampleRankRegularity
+import Brent.Paper2.Nonlinear.GraphAnchorFinalChord
 import Brent.Paper2.Nonlinear.GraphSecantCurveMembership
 import Brent.Paper2.Nonlinear.GraphAnchorSampleDeterminant
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsGraph
@@ -38,7 +39,7 @@ theorem actual_sample_certificate (o : Fin 2) :
   have hz := z_regular o
   have hs : ∀ i : Fin 6, PointAt (ctx o) (samples z h d i) (samples z0 h0 d0 i) :=
     samples_at_of_residue_rank (ctx o) hz hh hd
-      original_anchor_sample_det_ne (by decide)
+      original_anchor_sample_det_ne original_anchor_final_chord_ne
   constructor
   · intro i
     exact samples_onCurve z h d i

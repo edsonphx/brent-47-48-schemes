@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphCertificateMovedRegular
 import Brent.Paper2.Nonlinear.GraphSampleRankRegularity
+import Brent.Paper2.Nonlinear.GraphAnchorFinalChord
 import Brent.Paper2.Nonlinear.GraphSampleRankCoordinates
 import Brent.Paper2.Nonlinear.GraphSecantCurveMembership
 import Brent.Paper2.Nonlinear.GraphSymmetryDefect
@@ -60,7 +61,7 @@ theorem graph_sample_certificate (o : Fin 2) :
   have hz := (originalAt o).z
   have hs : ∀ i : Fin 6, PointAt (context o) (samples z h d i) (samples z0 h0 d0 i) :=
     samples_at_of_residue_rank (context o) hz hh hd
-      original_anchor_sample_det_ne (by decide)
+      original_anchor_sample_det_ne original_anchor_final_chord_ne
   refine ⟨hs,?_,?_⟩
   · intro i
     exact samples_onCurve z h d i
