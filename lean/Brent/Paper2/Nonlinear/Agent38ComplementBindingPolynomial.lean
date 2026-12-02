@@ -33,12 +33,10 @@ theorem actual_axis_archive {b : GraphBase K} {v : Input K} {l m : K}
   have hOe := omega_even b.physical
   have hf (x : K) : (shifted d x).det=blockF b x g := by
     change (block (X b) g+x • (1 : M4 (K:=K))).det=blockF b x g
-    rw [← shifted_block]
-    rfl
+    rw [← shifted_block] <;> rfl
   have hfr (x : K) : (shiftedR d x).det=blockF b x k := by
     change (block (X b) k+x • (1 : M4 (K:=K))).det=blockF b x k
-    rw [← shifted_block]
-    rfl
+    rw [← shifted_block] <;> rfl
   have hcommon (x : K) : blockF b x g=blockF b x k := by
     have hh := blockF_common b o.graph.physical hd hR hO x
     fin_cases g <;> fin_cases k <;> simp_all
@@ -57,7 +55,7 @@ theorem actual_axis_archive {b : GraphBase K} {v : Input K} {l m : K}
   · exact actual_intertwiner o h g k
   · rw [hf]
     exact rho_refB b o.graph.physical l hd hc o.r hR hO o.refL o.gramL g
-  · rw [hf,hf]
+  · rw [hf l,hf m]
     exact actual_archive_subtraction_scalar o hR hO g
 
 def actualAxisFactor (b : GraphBase K) (x : K) (g : Fin 2) : K :=
@@ -86,8 +84,7 @@ theorem actualCommonPoly_eval_left {b : GraphBase K} {v : Input K} {l m : K}
         (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k := by
   rw [actualCommonPoly_archive o hR hO h g k,
     ← actual_axis_archive o h g k hR hO he hq hC195E,
-    smul_smul]
-  rfl
+    smul_smul] <;> rfl
 
 /-- The original right axis uses the SAME c²d pivot as the left
 axis. The exact common-pivot comparison is required before applying
