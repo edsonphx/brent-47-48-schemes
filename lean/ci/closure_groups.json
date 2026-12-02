@@ -802,5 +802,14 @@
       "ActualAnchorPhysicalWitnessPackedBlocksAudit",
       "ActualAnchorPhysicalWitnessPackedAudit"
     ]
+  },
+  {
+    "name": "graph-reflection",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphReflection"
+    ],
+    "audits": [
+      "GraphReflectionAudit"
+    ]
   }
 ]

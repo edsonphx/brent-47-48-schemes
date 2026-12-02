@@ -2,7 +2,6 @@ import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 import Brent.Paper2.Nonlinear.PhysicalGraphMatrices
 import Brent.Paper2.Nonlinear.GraphReflectionPolynomials
 import Brent.Paper2.Nonlinear.GraphMatrixIdentities
-import Brent.Paper2.Nonlinear.DonorAlgebra
 
 /-! Exact reflected graph binding. The two inverse graph matrices have
 compact polynomial numerators in the physical coordinates. All sixteen
