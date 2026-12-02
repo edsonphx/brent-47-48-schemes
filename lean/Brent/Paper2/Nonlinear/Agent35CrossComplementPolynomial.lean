@@ -12,10 +12,15 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 structure AxisData (K : Type*) where
   A : Matrix (Fin 4) (Fin 4) K
+  Ar : Matrix (Fin 4) (Fin 4) K
   O : Matrix (Fin 4) (Fin 4) K
   Z : Matrix (Fin 4) (Fin 4) K
   Oi : Matrix (Fin 4) (Fin 4) K
   Zi : Matrix (Fin 4) (Fin 4) K
+  Or : Matrix (Fin 4) (Fin 4) K
+  Zr : Matrix (Fin 4) (Fin 4) K
+  Oir : Matrix (Fin 4) (Fin 4) K
+  Zir : Matrix (Fin 4) (Fin 4) K
   Y : Matrix (Fin 4) (Fin 4) K
   V0 : Matrix (Fin 4) (Fin 4) K
   V1 : Matrix (Fin 4) (Fin 4) K
@@ -25,32 +30,34 @@ structure AxisData (K : Type*) where
 
 def shifted (d : AxisData K) (x : K) : M4 := d.A+x • (1 : M4)
 
+def shiftedR (d : AxisData K) (x : K) : M4 := d.Ar+x • (1 : M4)
+
 def mixV (d : AxisData K) (y : K) : M4 := d.V0+y • d.V1
 
-def first (d : AxisData K) (A B : M4 (K:=K)) : M4 :=
-  d.rho • (B*d.Zi*A*d.Oi*d.Y-d.Y*d.Zi*A*d.Oi*B)
+def first (d : AxisData K) (A B Ar Br : M4 (K:=K)) : M4 :=
+  d.rho • (B*d.Zi*A*d.Oi*d.Y-d.Y*d.Zir*Ar*d.Oir*Br)
 
 def pair0 (d : AxisData K) (V : M4 (K:=K)) : M4 :=
-  compound0 d.A.transpose d.O*V*d.Z-d.O*V*compound0 d.A d.Z
+  compound0 d.A.transpose d.O*V*d.Zr-d.O*V*compound0 d.Ar d.Zr
 
 def pair1 (d : AxisData K) (V : M4 (K:=K)) : M4 :=
-  compound1 d.A.transpose d.O*V*d.Z-d.O*V*compound1 d.A d.Z
+  compound1 d.A.transpose d.O*V*d.Zr-d.O*V*compound1 d.Ar d.Zr
 
-def adjDiff (d : AxisData K) (B : M4 (K:=K)) : M4 :=
-  d.O*B*d.Oi*d.Y-d.Y*d.Zi*B*d.Z
+def adjDiff (d : AxisData K) (B Br : M4 (K:=K)) : M4 :=
+  d.O*B*d.Oi*d.Y-d.Y*d.Zir*Br*d.Zr
 
 def b00 (d : AxisData K) : M4 :=
-  first d d.A d.A.transpose+pair0 d d.V0
+  first d d.A d.A.transpose d.Ar d.Ar.transpose+pair0 d d.V0
 def b10 (d : AxisData K) : M4 :=
-  first d 1 d.A.transpose+pair1 d d.V0
+  first d 1 d.A.transpose 1 d.Ar.transpose+pair1 d d.V0
 def b01 (d : AxisData K) : M4 :=
-  first d d.A 1+pair0 d d.V1
+  first d d.A 1 d.Ar 1+pair0 d d.V1
 def b11 (d : AxisData K) : M4 :=
-  first d 1 1+pair1 d d.V1
+  first d 1 1 1 1+pair1 d d.V1
 
-def c0 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 0)
-def c1 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 1)
-def c2 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 2)
+def c0 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 0) (adjCoeff d.Ar 1 0)
+def c1 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 1) (adjCoeff d.Ar 1 1)
+def c2 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 2) (adjCoeff d.Ar 1 2)
 
 def bilinear (d : AxisData K) (x y : K) : M4 :=
   b00 d+x • b10 d+y • b01 d+(x*y) • b11 d
@@ -61,23 +68,24 @@ def adjQuadratic (d : AxisData K) (y : K) : M4 :=
 /-- The quadratic leading compounds cancel identically, including
 the term containing x²y. No commutativity of V with Omega is used. -/
 theorem pair_expand (d : AxisData K) (x y : K)
-    (hO : d.O.transpose = -d.O) (hZ : d.Z.transpose = -d.Z) :
-    padj (shifted d x*padj d.O*(shifted d x).transpose)*mixV d y*d.Z-
-      d.O*mixV d y*padj ((shifted d x).transpose*padj d.Z*shifted d x) =
+    (hO : d.O.transpose = -d.O) (hZ : d.Zr.transpose = -d.Zr) :
+    padj (shifted d x*padj d.O*(shifted d x).transpose)*mixV d y*d.Zr-
+      d.O*mixV d y*padj ((shiftedR d x).transpose*padj d.Zr*shiftedR d x) =
     pair0 d d.V0+x • pair1 d d.V0+
       y • pair0 d d.V1+(x*y) • pair1 d d.V1 := by
-  unfold shifted
-  rw [compound_transpose_expand d.A d.O hO x, compound_expand d.A d.Z hZ x]
+  unfold shifted shiftedR
+  rw [compound_transpose_expand d.A d.O hO x, compound_expand d.Ar d.Zr hZ x]
   simp only [mixV,pair0,pair1,Matrix.mul_add,Matrix.add_mul,
     Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
     smul_add,smul_sub,smul_smul,mul_assoc]
   module
 
 theorem first_expand (d : AxisData K) (x y : K) :
-    first d (shifted d x) (shifted d y).transpose =
-      first d d.A d.A.transpose+x • first d 1 d.A.transpose+
-      y • first d d.A 1+(x*y) • first d 1 1 := by
-  simp only [first,shifted,Matrix.transpose_add,Matrix.transpose_smul,
+    first d (shifted d x) (shifted d y).transpose
+      (shiftedR d x) (shiftedR d y).transpose =
+      first d d.A d.A.transpose d.Ar d.Ar.transpose+x • first d 1 d.A.transpose 1 d.Ar.transpose+
+      y • first d d.A 1 d.Ar 1+(x*y) • first d 1 1 1 1 := by
+  simp only [first,shifted,shiftedR,Matrix.transpose_add,Matrix.transpose_smul,
     Matrix.transpose_one,Matrix.mul_add,Matrix.add_mul,Matrix.mul_sub,
     Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,smul_add,smul_sub,
     smul_smul,mul_assoc]
@@ -86,27 +94,22 @@ theorem first_expand (d : AxisData K) (x y : K) :
 /-- Both cubic adjugate contributions are Y; they cancel before
 the companion-root substitution. -/
 theorem adjDiff_one (d : AxisData K)
-    (hO : d.O*d.Oi=1) (hZ : d.Zi*d.Z=1) : adjDiff d 1=0 := by
+    (hO : d.O*d.Oi=1) (hZ : d.Zir*d.Zr=1) : adjDiff d 1 1=0 := by
   unfold adjDiff
-  rw [Matrix.mul_one,Matrix.mul_one,hO,one_mul]
-  rw [mul_assoc,hZ,Matrix.mul_one]
-  exact sub_self _
+  simp only [mul_one,one_mul]
+  rw [hO,one_mul,mul_assoc,hZ,mul_one,sub_self]
 
 theorem adjDiff_expand (d : AxisData K) (y : K)
-    (hO : d.O*d.Oi=1) (hZ : d.Zi*d.Z=1) :
-    adjDiff d (adj4 (shifted d y))=adjQuadratic d y := by
-  unfold shifted
-  rw [adj_shift]
-  have hh := adjDiff_one d hO hZ
-  unfold adjDiff at hh
+    (hO : d.O*d.Oi=1) (hZ : d.Zir*d.Zr=1) :
+    adjDiff d (adj4 (shifted d y)) (adj4 (shiftedR d y))=
+      adjQuadratic d y := by
+  unfold shifted shiftedR
+  rw [adj_shift,adj_shift]
+  have hlead : d.O*d.Oi*d.Y=d.Y*d.Zir*d.Zr := by
+    rw [hO,one_mul,mul_assoc,hZ,mul_one]
   simp only [adjDiff,adjQuadratic,c0,c1,c2,Matrix.mul_add,Matrix.add_mul,
     Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
-    smul_add,smul_sub,smul_smul,mul_assoc] at hh ⊢
-  -- Rewrite the common cubic summand by its exact constant identity.
-  have hlead : d.O*d.Oi*d.Y=d.Y*(d.Zi*d.Z) := by rw [hO,hZ,one_mul,mul_one]
-  simp only [Matrix.mul_one,Matrix.one_mul] at hh ⊢
-  simp only [← mul_assoc] at hlead
-  simp only [← mul_assoc] at ⊢
+    smul_add,smul_sub,smul_smul,mul_one,one_mul,← mul_assoc]
   rw [hlead]
   module
 
@@ -115,33 +118,34 @@ literal archived gauge. In particular rho is the Pfaffian product,
 not the ruling slope p. -/
 def archiveExpression (d : AxisData K) (x y : K) : M4 :=
   let U := shifted d x
-  first d U (shifted d y).transpose+
-    (U.det • ((inv U).transpose*d.O*inv U))*mixV d y*d.Z-
-    d.O*mixV d y*(U.det • (inv U*d.Z*(inv U).transpose))+
-    (d.ec-x*d.ea) • adjDiff d (adj4 (shifted d y))
+  let Ur := shiftedR d x
+  first d U (shifted d y).transpose Ur (shiftedR d y).transpose+
+    (U.det • ((inv U).transpose*d.O*inv U))*mixV d y*d.Zr-
+    d.O*mixV d y*(Ur.det • (inv Ur*d.Zr*(inv Ur).transpose))+
+    (d.ec-x*d.ea) • adjDiff d (adj4 (shifted d y)) (adj4 (shiftedR d y))
 
 theorem archive_reduced (d : AxisData K) (x y : K)
-    (hx : (shifted d x).det≠0)
-    (hO : d.O.transpose = -d.O) (hZ : d.Z.transpose = -d.Z)
-    (hiO : d.O*d.Oi=1) (hiZ : d.Zi*d.Z=1) :
+    (hx : (shifted d x).det≠0) (hxr : (shiftedR d x).det≠0)
+    (hO : d.O.transpose = -d.O) (hZ : d.Zr.transpose = -d.Zr)
+    (hiO : d.O*d.Oi=1) (hiZ : d.Zir*d.Zr=1) :
     archiveExpression d x y =
       bilinear d x y+(d.ec-x*d.ea) • adjQuadratic d y := by
   unfold archiveExpression
   dsimp only
-  rw [inverse_compound_transpose _ _ hx hO,inverse_compound _ _ hx hZ,
+  rw [inverse_compound_transpose _ _ hx hO,inverse_compound _ _ hxr hZ,
     adjDiff_expand d y hiO hiZ]
   have hp := pair_expand d x y hO hZ
   have hf := first_expand d x y
   rw [hf]
   rw [show
-    (first d d.A d.A.transpose+x • first d 1 d.A.transpose+
-      y • first d d.A 1+(x*y) • first d 1 1)+
-      padj (shifted d x*padj d.O*(shifted d x).transpose)*mixV d y*d.Z-
-      d.O*mixV d y*padj ((shifted d x).transpose*padj d.Z*shifted d x) =
-    (first d d.A d.A.transpose+x • first d 1 d.A.transpose+
-      y • first d d.A 1+(x*y) • first d 1 1)+
-    (padj (shifted d x*padj d.O*(shifted d x).transpose)*mixV d y*d.Z-
-      d.O*mixV d y*padj ((shifted d x).transpose*padj d.Z*shifted d x)) by abel, hp]
+    (first d d.A d.A.transpose d.Ar d.Ar.transpose+x • first d 1 d.A.transpose 1 d.Ar.transpose+
+      y • first d d.A 1 d.Ar 1+(x*y) • first d 1 1 1 1)+
+      padj (shifted d x*padj d.O*(shifted d x).transpose)*mixV d y*d.Zr-
+      d.O*mixV d y*padj ((shiftedR d x).transpose*padj d.Zr*shiftedR d x) =
+    (first d d.A d.A.transpose d.Ar d.Ar.transpose+x • first d 1 d.A.transpose 1 d.Ar.transpose+
+      y • first d d.A 1 d.Ar 1+(x*y) • first d 1 1 1 1)+
+    (padj (shifted d x*padj d.O*(shifted d x).transpose)*mixV d y*d.Zr-
+      d.O*mixV d y*padj ((shiftedR d x).transpose*padj d.Zr*shiftedR d x)) by abel, hp]
   simp only [bilinear,b00,b10,b01,b11,smul_add]
   abel
 
@@ -202,12 +206,12 @@ theorem commonPoly_mobius (d : AxisData K) (p n x y : K)
 
 theorem commonPoly_archive (d : AxisData K) (p n x y : K)
     (hy : (1+p*x)*y=n-x) (hea : d.ea+p*d.ec=0)
-    (hx : (shifted d x).det≠0)
-    (hO : d.O.transpose = -d.O) (hZ : d.Z.transpose = -d.Z)
-    (hiO : d.O*d.Oi=1) (hiZ : d.Zi*d.Z=1) :
+    (hx : (shifted d x).det≠0) (hxr : (shiftedR d x).det≠0)
+    (hO : d.O.transpose = -d.O) (hZ : d.Zr.transpose = -d.Zr)
+    (hiO : d.O*d.Oi=1) (hiZ : d.Zir*d.Zr=1) :
     (commonPoly d p n).map (Polynomial.evalRingHom x)=
       (1+p*x) • archiveExpression d x y := by
-  rw [archive_reduced d x y hx hO hZ hiO hiZ]
+  rw [archive_reduced d x y hx hxr hO hZ hiO hiZ]
   exact commonPoly_mobius d p n x y hy hea
 
 end
