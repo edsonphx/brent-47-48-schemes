@@ -223,6 +223,48 @@ theorem graph_coeff_zero (b : GraphBase K) (p l m : K)
     (hz : graphPacked b p l m=0) : graphCoefficients b p l m=0 :=
   pack_injective_even _ (graph_coeff_even b p l m hN hJ) hz
 
+
+/-- The derivative of each of the fourteen full coefficient matrices
+vanishes when the 448-column derivative vanishes. This does not
+require the constant packed vector to vanish. Off-block entries are
+zero by physical parity, not by a rank or specialization argument. -/
+theorem graph_coeff_snd_zero (b : GraphBase K) (p l m : K)
+    (hN : ∀ h k,Odd8 (physicalOddAffine b p l m h k))
+    (hJ : ∀ ch k,Even8 (inverseAffineJet b p l m ch k))
+    (hz : derivativeVector b p l m=0) :
+    ∀ ch k i j, (graphCoefficients b p l m ch k i j).snd=0 := by
+  let B : Fin 2 → Fin 7 → B8 (A:=K) :=
+    fun ch k i j => (graphCoefficients b p l m ch k i j).snd
+  have hB : ∀ ch k,Even8 (B ch k) := by
+    intro ch k i j hij
+    change (graphCoefficients b p l m ch k i j).snd=0
+    exact congrArg (fun x : DualNumber K => x.snd)
+      (graph_coeff_even b p l m hN hJ ch k i j hij)
+  have hpack : pack B=derivativeVector b p l m :=
+    calc
+      pack B = (fun j => (graphPacked b p l m j).snd) := rfl
+      _ = derivativeVector b p l m := graphPacked_snd b p l m
+  have hzero : B=0 := pack_injective_even B hB (hpack.trans hz)
+  intro ch k i j
+  exact congrArg (fun C : Fin 2 → Fin 7 → B8 (A:=K) => C ch k i j) hzero
+
+/-- Independent constant and tangent vanishing suffice for full
+dual-number vanishing; no assumption of a field of dual numbers. -/
+theorem graph_coeff_zero_of_jets (b : GraphBase K) (p l m : K)
+    (hN : ∀ h k,Odd8 (physicalOddAffine b p l m h k))
+    (hJ : ∀ ch k,Even8 (inverseAffineJet b p l m ch k))
+    (h0 : (fun j => (graphPacked b p l m j).fst)=0)
+    (h1 : derivativeVector b p l m=0) :
+    graphCoefficients b p l m=0 := by
+  apply graph_coeff_zero b p l m hN hJ
+  have ht : (fun j => (graphPacked b p l m j).snd)=0 :=
+    (graphPacked_snd b p l m).trans h1
+  funext j
+  apply TrivSqZeroExt.ext
+  · exact congrFun h0 j
+  · exact congrFun ht j
+
+
 /-- First-jet row equation with the operator derivative retained.
 This theorem uses the actual Agent28 vector, not a fresh vector. -/
 theorem physical_graph_jet_full (b : GraphBase K) (p l m : K)
