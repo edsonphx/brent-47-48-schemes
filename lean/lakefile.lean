@@ -158,3 +158,9 @@ lean_lib AdjugatePencilCoefficientsAudit
 
 @[default_target]
 lean_lib AdjugatePencilGaugeAudit
+
+@[default_target]
+lean_lib RulingGraphNumeratorAudit
+
+@[default_target]
+lean_lib RulingMatrixUnitsAudit

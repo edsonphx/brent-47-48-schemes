@@ -92,7 +92,6 @@ import Brent.Paper2.Nonlinear.OddJetOperator
 import Brent.Paper2.Nonlinear.OddRulingData
 import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
 import Brent.Paper2.Nonlinear.OriginalTotal
-import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
@@ -193,3 +192,4 @@ import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 import Brent.Paper2.Spectral.FrameContraction
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
+import Brent.Paper2.Nonlinear.RulingMatrixUnits
