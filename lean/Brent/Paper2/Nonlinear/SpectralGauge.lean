@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SpectralCofactorRawData
 import Brent.Paper2.Nonlinear.SpectralCofactorTraceBinding
 
 /-! Remove the physical row/column gauges before computing the two
@@ -77,14 +78,6 @@ theorem cofactor_gauge (D C O Z P Q : M4 (K:=K)) (a b rho : K)
   rw [hcycle]
   ring
 
-def rawAdj (p : Base K) (i : Fin 4) : M4 (K:=K) :=
-  adjCoeff (p0 p) (p1 p) i
-
-def rawForm (p : Base K) (i j : Fin 4) : K :=
-  cofactorForm (rr p) (tiny p) (rawAdj p i) (rawAdj p j)
-
-def rawCoeff (p : Base K) (i j : Fin 4) : K :=
-  rawForm p i j-rawForm (flip p) i j
 
 def commonScale (p : Base K) : K :=
   (recDen p)⁻¹^6*(zWeight p*zScale p)*(rec p).det*

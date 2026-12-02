@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.AlternatingScalarForms
 import Brent.Paper2.Nonlinear.PencilCoefficientData
 import Brent.Paper2.Nonlinear.SkewProduct
 
@@ -7,8 +8,6 @@ namespace Brent.Paper2.Nonlinear.SourceAlternating
 open PhysicalSource
 variable {K : Type*} [Field K] [CharZero K]
 
-def entries (M : M4 (K:=K)) : Fin 6 → K :=
-  ![M 0 1,M 0 2,M 0 3,M 1 2,M 1 3,M 2 3]
 
 def rr (b : Base K) : M4 (K := K) :=
   SkewProduct.skew ![0,b.s*(b.r+1)*(b.w+b.z)*G b,

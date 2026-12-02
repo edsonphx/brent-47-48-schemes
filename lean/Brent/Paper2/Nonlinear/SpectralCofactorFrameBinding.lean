@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.SpectralGauge
+import Brent.Paper2.Nonlinear.SpectralCofactorRawData
 import Brent.Paper2.Nonlinear.ReceivingCofactorFrame
 
 /-! Bind the compact alternating-frame reduction to the exact original
