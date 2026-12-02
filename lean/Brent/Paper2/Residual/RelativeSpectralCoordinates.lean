@@ -282,7 +282,7 @@ theorem det_unit_of_regular {n : Nat} {A : Matrix (Fin n) (Fin n) K}
   have hu : IsUnit L.det := C.unit _ (by
     rw [RingHom.map_det,RingHom.mapMatrix_apply,hm]
     exact hd)
-  have hL := Matrix.isUnit_iff_isUnit_det.mpr hu
+  have hL := (Matrix.isUnit_iff_isUnit_det L).mpr hu
   simpa only [RingHom.mapMatrix_apply,he] using hL.map (RingHom.mapMatrix C.emb)
 
 theorem recovered_regular {G A T : M K} {G₀ A₀ T₀ : M Rat}
