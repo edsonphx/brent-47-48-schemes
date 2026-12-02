@@ -1721,6 +1721,2858 @@
           }
         ]
       }
+    },
+    {
+      "branch": "lean/physical-border-verification",
+      "original_head": "3a76a4fdaba33fb50f412644fc535430a7c54394",
+      "responsible_agent": 3,
+      "merge_base": "c60e53f3eb4c3d08159125d72ce5b098ab842d1f",
+      "outstanding_commits": [
+        {
+          "sha": "09dafb75efcdb575ab3f05e0b6deb81c742ed9af",
+          "subject": "ci: verify the unchanged physical witness border candidate"
+        },
+        {
+          "sha": "3a76a4fdaba33fb50f412644fc535430a7c54394",
+          "subject": "Verify the bounded literal border projection in its complete focused closure"
+        }
+      ],
+      "outstanding_commit_count": 2,
+      "missing_contributions": [
+        {
+          "path": ".github/workflows/lean-physical-source-verification.yml",
+          "state": "missing_path",
+          "auxiliary_blob": "6deba9f24c7fdc6faf607cce6911a2a24bd5a464",
+          "central_blob": null
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...3a76a4fdaba33fb50f412644fc535430a7c54394",
+        "files_compared": 1,
+        "exact_or_absent_files": 0,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-cross-scalar-units",
+      "original_head": "d5c507e3d737a03ef2b24953a7bd16d731beada8",
+      "responsible_agent": 3,
+      "merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+      "outstanding_commits": [
+        {
+          "sha": "44a20397273af16401125e5d73f41b8ba26f3423",
+          "subject": "Derive six redundant physical graph open conditions"
+        },
+        {
+          "sha": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+          "subject": "Reuse the physical graph denominator identity in coefficient normalization"
+        },
+        {
+          "sha": "9050a8bfba0d080243e2af24f84640473fc140ec",
+          "subject": "Integrate current donor certificates with the derived physical graph units"
+        },
+        {
+          "sha": "8c6977407b1b2173c770192c25d79ec5d7da15ec",
+          "subject": "Derive the original ruling determinant from physical graph numerators"
+        },
+        {
+          "sha": "60bd69c0c7a1e0e3c1ebb8da92abc4e05fa8898d",
+          "subject": "Preserve current cubic-balance and tensor-certificate integration"
+        },
+        {
+          "sha": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+          "subject": "Derive the donor reference unit from the original intertwiner"
+        },
+        {
+          "sha": "3462ba0a4f595bb354c01171ec2494329aaa5a00",
+          "subject": "Integrate the original graph, ruling and donor unit prerequisites"
+        },
+        {
+          "sha": "d2655efd9cd512bb735e93a6f5540e7f084af6c4",
+          "subject": "Prove the original boundary scalar norm and its two unit consequences"
+        },
+        {
+          "sha": "12de783c05ae647fb27f6c0d6bb216dcb79aa682",
+          "subject": "Remove redundant ruling, boundary and Mobius chart fields"
+        },
+        {
+          "sha": "0867baa2b354dc6ef05aa31358e7afad7e432420",
+          "subject": "Reduce the original literal ruling matrix entries before ring normalization"
+        },
+        {
+          "sha": "d5c507e3d737a03ef2b24953a7bd16d731beada8",
+          "subject": "Integrate the concrete ruling determinant repair into scalar-unit descent"
+        }
+      ],
+      "outstanding_commit_count": 11,
+      "missing_contributions": [
+        {
+          "path": "lean/BoundaryScalarNormAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "05d8a53cfd6f81e11e254d3c6a85715f9f7abdfd",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Geometry/GenericZeroSection.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "aff0152d779c166c9b78fa6ab729cf8bfaebec09",
+          "central_blob": "b2d3ae07eebffd805ee351817617aa4e9bd8b4b9"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualCrossReduction.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "48b14e1493d512aeb18e5f16b39ecd85330e844b",
+          "central_blob": "a2fd4cf76607e73c35074cba1e0ebba045c6f8a8"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualRulingRatio.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "0628189c04c1b1816db102af031d15673ca374cb",
+          "central_blob": "f0e342b9e8a58f7b753f12dd7ada71ed077a6bad"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/BoundaryScalarNorm.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8828199f43b7b0d20e2196e59ded520160aa8d88",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerUnits.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "159b1eee3551ba77d25c0f4a9a14edf735d05d12",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceAlgebra.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "a29397754e50b823053fe90f7c532365d072314c",
+          "central_blob": "aab00ac573caaaa4a61fbea1600c64ffee4cdf11"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "93b5bdc1467bfd2d8ef4254dc725753cc7309339",
+          "central_blob": "34abfe0996e6c6260844dc3c4943fe32bca368b2"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2f528e9666757600452e7cefa7153a01a799e0a0",
+          "central_blob": "1f4908cc4014e294393f96cd00badcf52e9eca0f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6",
+          "central_blob": "411d7a15d4b9fb8d84d82ff322bc06221d02a9c8"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphMixingObstruction.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "e80c4e901c7a8a6336cb4d448fae7e0a2eaa18d8",
+          "central_blob": "ebb03ef23ac819e39ab09f151f9f72ddd17d87dc"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88",
+          "central_blob": "7ec48e806b5a72e1246edc9cb1e8987edce7e7f6"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "20e11ec339f4e70a2809ae2a0d6c56f7779755ce",
+          "central_blob": "4df1368f1397b238b7e96ea3aa62b9248beecf00"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "central_blob": "b42ddcafed351d7d3511c94e090609e5c05542fb"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNorm.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e3100bca1c7230d260aad960c5057900f54d1fde",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNumerator.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "ee1c8acf8b62d5fad534a3bf6280549127db3c9a",
+          "central_blob": "220413a1e342ce93aa38ae9773feddce1bd3418f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentGraphFactors.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "d5b9c534360ece3037ca13f04b1de6051029198a",
+          "central_blob": "1abf7b8bac0562911a616ffcbecab0c80b443dbe"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualReflectedTarget.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4c5ba32f3fc16accc5744cd699cb9e71f4fdc09d",
+          "central_blob": "94a9d36755e7d35322ab4075ab21e65ce32fc741"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c49045886237ea5b7fa994798e0fdeea20a27f87",
+          "central_blob": null
+        },
+        {
+          "path": "lean/CertifiedInverseSingularAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "73a26a8350289d4f18af9bd9368e1eb0a0808ee2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorIntertwinerReferenceAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorIntertwinerUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "473a86d1632c3ad4b4b8ab004ca37383e0ead8e4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalCrossScalarUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1420c66aac145184fedaa2a218f3965384dc7434",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalGraphGaugeAudit.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "6dc0e8a3016aa8a471a51ec3e3a2b696f2b14f46",
+          "central_blob": "63b2365ae26e32e5bbe1e4ef9a34328c90001c54"
+        },
+        {
+          "path": "lean/RulingGraphNormAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "3fa979892c1928e64e01bdbe5ea18f82cc44f3ac",
+          "central_blob": null
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...d5c507e3d737a03ef2b24953a7bd16d731beada8",
+        "files_compared": 38,
+        "exact_or_absent_files": 11,
+        "compare_complete": true,
+        "open_pull_requests": [
+          {
+            "number": 72,
+            "base": "lean/to-compile",
+            "url": "https://github.com/edsonphx/brent-47-48-schemes/pull/72"
+          }
+        ]
+      }
+    },
+    {
+      "branch": "lean/physical-derivative-entries",
+      "original_head": "f2921ddd1d36f7193039a1a9e8871940f2597115",
+      "responsible_agent": 3,
+      "merge_base": "389718e3670065e97861b63d5c1f727a2e7b9908",
+      "outstanding_commits": [
+        {
+          "sha": "c672bf4a956dfd8a71f1b379815708db7e4e6ca7",
+          "subject": "Separate the original physical Jacobian data from its replay certificates"
+        },
+        {
+          "sha": "ca10490f2f2201cb04c6faefd9160d5c534e3d1c",
+          "subject": "Reuse the original physical block in the augmented entry certificates"
+        },
+        {
+          "sha": "031b86f8c6153ff9e13c2fac0fe9db8c44e4d999",
+          "subject": "Reuse verified natural certificates for the original witness border"
+        },
+        {
+          "sha": "24053e08d2d5c4bea9230391bdd7788527ab16c0",
+          "subject": "Keep the physical border gate independent of unrelated anchor replays"
+        },
+        {
+          "sha": "fca3d0322d7acc09ffd1829b47f32fec2e3795de",
+          "subject": "Reconcile the original boundary reduction with the existing witness adapters"
+        },
+        {
+          "sha": "ec2b6f2dc12ab9234aa94155a4b7e5a9cbf633e4",
+          "subject": "Expand the original physical derivative entries by the checked recurrence"
+        },
+        {
+          "sha": "ad43293325ad401651c90ebca4d185e9c568625c",
+          "subject": "Merge current development repairs into physical derivative work"
+        },
+        {
+          "sha": "bbc56b95307664db05e2a82d8bbd594ed85c0df1",
+          "subject": "Bind the original physical derivative to existing natural scalar entries"
+        },
+        {
+          "sha": "f2921ddd1d36f7193039a1a9e8871940f2597115",
+          "subject": "Assemble the original physical-to-literal minor binding"
+        }
+      ],
+      "outstanding_commit_count": 9,
+      "missing_contributions": [
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysical.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "7648cd27136519fc8874ffe614a8828e2694c6d4",
+          "central_blob": "10ac79d7fa20ced9d39b1448cb4fc2c8897e967a"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "ed0c2593a651cab1e8e73070783898dc8c1d7e95",
+          "central_blob": "73b7ef9c6c0bf7613c1e2f259ae9a7c6556b677f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorPowerTableBinding.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "919c3e77e440635f9942d89af1ee01eec11ce956",
+          "central_blob": "b563f9d1056e6a29f96f362964e26cb1ecfad318"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorSchurData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "11934f4b4df123b24d86e02e19152eb5337852a3",
+          "central_blob": "b54dbccb166dd4ff29623bbb625eee7c07db96c1"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorWitnessBorder.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "f99ca1b08ffddc23ab4e3a382bc3893d453c0d51",
+          "central_blob": "6c0507c9c993968bdc6a73762b0c0e913a11c5fc"
+        },
+        {
+          "path": "lean/ci/closure_groups.json",
+          "state": "different_blob",
+          "auxiliary_blob": "f389d459c9040f27b53cbd0c60a012c1cbdfa71a",
+          "central_blob": "7b06d987bfc7aa1bedc7c55a7093baa6d1cd94e8"
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...f2921ddd1d36f7193039a1a9e8871940f2597115",
+        "files_compared": 24,
+        "exact_or_absent_files": 18,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-derivative-expansion",
+      "original_head": "bf18f332358cf7d004327586e81d01d866738332",
+      "responsible_agent": 3,
+      "merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+      "outstanding_commits": [
+        {
+          "sha": "9c152452a5877ea1456bae34e2c2285ae9055f10",
+          "subject": "Transport the original physical witness product from packed certificates"
+        },
+        {
+          "sha": "5fe1229b2d42da14181db601c462651a834937be",
+          "subject": "Reuse the packed certificate for all original physical inverse rows"
+        },
+        {
+          "sha": "61844b79e4b2bedae823bbaf9c0d4e9fcade9d41",
+          "subject": "perf(lean): reuse physical leading entries in the augmented minor"
+        },
+        {
+          "sha": "cebbefa78d3012ef34a03ad628a2ba3ea1289233",
+          "subject": "Restore original physical inverse-entry claims from independent determinant certificates"
+        },
+        {
+          "sha": "c672bf4a956dfd8a71f1b379815708db7e4e6ca7",
+          "subject": "Separate the original physical Jacobian data from its replay certificates"
+        },
+        {
+          "sha": "ca10490f2f2201cb04c6faefd9160d5c534e3d1c",
+          "subject": "Reuse the original physical block in the augmented entry certificates"
+        },
+        {
+          "sha": "e56d84fcb1b640e2627c66dcddd470fe62ad0f32",
+          "subject": "Preserve original inverse APIs and reuse the physical leading block"
+        },
+        {
+          "sha": "031b86f8c6153ff9e13c2fac0fe9db8c44e4d999",
+          "subject": "Reuse verified natural certificates for the original witness border"
+        },
+        {
+          "sha": "24053e08d2d5c4bea9230391bdd7788527ab16c0",
+          "subject": "Keep the physical border gate independent of unrelated anchor replays"
+        },
+        {
+          "sha": "fca3d0322d7acc09ffd1829b47f32fec2e3795de",
+          "subject": "Reconcile the original boundary reduction with the existing witness adapters"
+        },
+        {
+          "sha": "f3936ee626e94bc97b3cafea0b51c706432b3049",
+          "subject": "UNCOMPILED: preserve current physical border adapters and original inverse APIs"
+        },
+        {
+          "sha": "7799a890ec826178c8a10d7b77ecba30803663c9",
+          "subject": "Preserve current development in the reconciled physical certificate candidate"
+        },
+        {
+          "sha": "8a8f4640ffd2d5d448a6b5bad3d51df5a32fb6bf",
+          "subject": "Preserve current development repairs in the original inverse proof candidate"
+        },
+        {
+          "sha": "72f9d6bc50283ae1c79a65e041c3e29d0f2ad756",
+          "subject": "Reuse the packed witness product in the original physical inverse rows"
+        },
+        {
+          "sha": "05e32a6f37672f0ea4f77d4d8f6da7b13d43e864",
+          "subject": "Reconcile the physical witness proof reuse with current kernel decision modes"
+        },
+        {
+          "sha": "5158e1603938f9cc89f33389f708bf8482de8ccf",
+          "subject": "Expand the original cached physical derivative structurally"
+        },
+        {
+          "sha": "bb3b4f4756d269b235e5dd5e13ae49b51757dc77",
+          "subject": "UNCOMPILED: aggregate original natural minor residue certificates"
+        },
+        {
+          "sha": "e13998a00347f500c96a37d4bc0b521e97b22df9",
+          "subject": "feat: aggregate every original natural minor residue row"
+        },
+        {
+          "sha": "c7834356e43b1e33b77254a5fb970dd563fcc114",
+          "subject": "feat: expose the original anchor derivative recurrence as matrix sums"
+        },
+        {
+          "sha": "4cce28acccffa90d2de6f011428f3787d6b1bdd1",
+          "subject": "refactor(lean): isolate the original basis derivative recurrence"
+        },
+        {
+          "sha": "4a5be655bf89002f1d7a9ec0f8339809761745f0",
+          "subject": "UNCOMPILED: bind natural minor coefficients and selected coordinates"
+        },
+        {
+          "sha": "1b913dec96cd36699eadc30403393eb28f316447",
+          "subject": "refactor(lean): import witness matrices at the augmented border"
+        },
+        {
+          "sha": "22c25ab15da19dfe8d3bb12fb1c91fbbb1e3323a",
+          "subject": "refactor: separate original derivative data and aggregate natural residues"
+        },
+        {
+          "sha": "22964f9783c3fcb16af23fb7d71ad50e6447cda8",
+          "subject": "refactor(lean): expose the original Jacobian entry formula with its data"
+        },
+        {
+          "sha": "d4d5093d758aada33e2c95c39e9e33f2ddc7b61c",
+          "subject": "feat: align natural minor coordinates with the original Jacobian"
+        },
+        {
+          "sha": "46ec1fa65d6a4c322ae4b94a3cf7724e2724b4af",
+          "subject": "UNCOMPILED: bind copied power tables to the original cyclic generators"
+        },
+        {
+          "sha": "bf18f332358cf7d004327586e81d01d866738332",
+          "subject": "feat: bind natural power tables to the original cyclic matrices"
+        }
+      ],
+      "outstanding_commit_count": 27,
+      "missing_contributions": [
+        {
+          "path": "lean/ActualAnchorDerivativeExpansionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "529144d8a20f202b9f440b1aa3c7623f3410359f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorCoordinatesAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "44915dc85f50d700f5d45d8041bac2d623a9df2f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorDataBindingAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "4db90546ed5e4a521de416767cd53d91f2b2a731",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorPowerBindingAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "f2bea15508d8f17fc362078b293f30f228d3dd0b",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorPowerCertificatesOneAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8c73c433d8a4a118b9f1982924f3a1cf98b5b5a1",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorPowerCertificatesZeroAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "09401bcbd28f92b8498a6b5be08086f820e791f9",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorPowerTablesAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "098d9ea921ea877c7a79470bbf629bb0260185b5",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorNaturalMinorResiduesAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "14181088859e6a964ee2ddc4838496e51dd26fd4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualAnchorPhysicalAudit.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "54657f2a69831d7bd2295bc1a0f4f341b09d7e03",
+          "central_blob": "ca3976df78d8ddddc7328e3a0639cbcd8e464194"
+        },
+        {
+          "path": "lean/ActualAnchorPhysicalWitnessPackedCastAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6385253341abab43b9b3d401dfee521498048369",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualCyclicReferenceAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "148d3cf8155228cf5aea57150ac202ba76928e04",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/LinearAlgebra/FiniteMatrixBorder.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "a864967218987fb08bc843a7d07242783d333fa2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/OddRulingRank.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "52d4bfb0480b0c3c61c416974d79b0771a0ed3f5",
+          "central_blob": "c70b0990d7d8e14f764acaa0a72410896d964406"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorAugmentedBorder.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "ccba9beff2950eb6fae1a99c6addbd2543ae7b01",
+          "central_blob": "ad17024d5edf01bc4d29bed3ff5580610b4bed9b"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorBasisDerivative.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c6a8214a88c91fc6c8dd308b4e7eee3152d013a7",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorDerivativeExpansion.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "35cb58148c00383adeec156beb62f15ff4023db7",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorJacobianData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "a34adf4869427dc2f89aedcccba98457bec1f15e",
+          "central_blob": "a5a71b3ac826a3b22387ff40d5ca99fb34181c1f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorCoordinates.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "61918782e8db40bf2d12339e77a499c18ad55dd0",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorDataBinding.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "3d3cc66bc19b16fe0c1eae4090610afea8387dc9",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorPowerBinding.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6c1125f4337c83bc22956865f3f06020759c4f54",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorPowerCertificatesOne.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "489068b03596d7666eaf398b5748aff25658ead3",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorPowerCertificatesZero.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "0e35250d618cae4f7b7338c27936f6d830d37307",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorPowerTables.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "74b100ca87bfe9e29c59913d38ce879b676fe058",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorResidues.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "4b0634d2a95c707148deb2e6614ae63c18eda393",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysical.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8b7b6463cd22607b1a8a893e87d8d2ced75389c0",
+          "central_blob": "10ac79d7fa20ced9d39b1448cb4fc2c8897e967a"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "ed0c2593a651cab1e8e73070783898dc8c1d7e95",
+          "central_blob": "73b7ef9c6c0bf7613c1e2f259ae9a7c6556b677f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedCast.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "13a8598cd44c785ee4ed3a3e385df1582d39b5aa",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorSchurData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "11934f4b4df123b24d86e02e19152eb5337852a3",
+          "central_blob": "b54dbccb166dd4ff29623bbb625eee7c07db96c1"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorWitnessBorder.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "f99ca1b08ffddc23ab4e3a382bc3893d453c0d51",
+          "central_blob": "6c0507c9c993968bdc6a73762b0c0e913a11c5fc"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorWitnessProduct.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "25e750b66272fb07d35a81b0c9c256cb764ec39b",
+          "central_blob": "25e15c71faf40714665d41aa957028c76da2ff54"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualCyclicReference.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "385a56a10c7b0cf0d9ab58c247cc2a6742ab4e99",
+          "central_blob": null
+        },
+        {
+          "path": "lean/OddRulingRankAudit.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8d0676e5025a8f6be1ebd43aff0d25bf4d3d6808",
+          "central_blob": "41dd95bdcc9105e6e1cd3df4337220d00e6cd934"
+        },
+        {
+          "path": "lean/ci/closure_groups.json",
+          "state": "different_blob",
+          "auxiliary_blob": "5d310993e32e50b959606df91c512c2853e67168",
+          "central_blob": "7b06d987bfc7aa1bedc7c55a7093baa6d1cd94e8"
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...bf18f332358cf7d004327586e81d01d866738332",
+        "files_compared": 41,
+        "exact_or_absent_files": 8,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-entry-elaboration-repair",
+      "original_head": "77b8e9484a76172ae3c9f4844e175b5ee97c3b5b",
+      "responsible_agent": 3,
+      "merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "outstanding_commits": [
+        {
+          "sha": "44a20397273af16401125e5d73f41b8ba26f3423",
+          "subject": "Derive six redundant physical graph open conditions"
+        },
+        {
+          "sha": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+          "subject": "Reuse the physical graph denominator identity in coefficient normalization"
+        },
+        {
+          "sha": "9050a8bfba0d080243e2af24f84640473fc140ec",
+          "subject": "Integrate current donor certificates with the derived physical graph units"
+        },
+        {
+          "sha": "8c6977407b1b2173c770192c25d79ec5d7da15ec",
+          "subject": "Derive the original ruling determinant from physical graph numerators"
+        },
+        {
+          "sha": "60bd69c0c7a1e0e3c1ebb8da92abc4e05fa8898d",
+          "subject": "Preserve current cubic-balance and tensor-certificate integration"
+        },
+        {
+          "sha": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+          "subject": "Derive the donor reference unit from the original intertwiner"
+        },
+        {
+          "sha": "9c152452a5877ea1456bae34e2c2285ae9055f10",
+          "subject": "Transport the original physical witness product from packed certificates"
+        },
+        {
+          "sha": "5fe1229b2d42da14181db601c462651a834937be",
+          "subject": "Reuse the packed certificate for all original physical inverse rows"
+        },
+        {
+          "sha": "3462ba0a4f595bb354c01171ec2494329aaa5a00",
+          "subject": "Integrate the original graph, ruling and donor unit prerequisites"
+        },
+        {
+          "sha": "d2655efd9cd512bb735e93a6f5540e7f084af6c4",
+          "subject": "Prove the original boundary scalar norm and its two unit consequences"
+        },
+        {
+          "sha": "12de783c05ae647fb27f6c0d6bb216dcb79aa682",
+          "subject": "Remove redundant ruling, boundary and Mobius chart fields"
+        },
+        {
+          "sha": "8c00d37cde54a060a0bce4f5b66475e0373ec784",
+          "subject": "Express a noncommutative power-product jet by a bounded recurrence"
+        },
+        {
+          "sha": "5f4c482c452bd33d2cdaef9275b6c9e322e6503e",
+          "subject": "Derive the original pair-chart Jacobian from its exact power jets"
+        },
+        {
+          "sha": "0867baa2b354dc6ef05aa31358e7afad7e432420",
+          "subject": "Reduce the original literal ruling matrix entries before ring normalization"
+        },
+        {
+          "sha": "d5c507e3d737a03ef2b24953a7bd16d731beada8",
+          "subject": "Integrate the concrete ruling determinant repair into scalar-unit descent"
+        },
+        {
+          "sha": "2c93a68b50302db86a736fe971a3a046e3b4b61b",
+          "subject": "Integrate scalar-unit prerequisites with verified natural border progress"
+        },
+        {
+          "sha": "8b9ae0c67eff17b1e5e1eee46ad31781095d5637",
+          "subject": "Derive physical source and pencil units from the weighted reference"
+        },
+        {
+          "sha": "7c2ef091c4aaa7f01a74144bad8d3e7bb15e6d7f",
+          "subject": "Remove five redundant unit fields from the original cross chart"
+        },
+        {
+          "sha": "bd721385e0ec91df67f884c6706af426cb0d2a2a",
+          "subject": "Transport the original rational reduction through matrix arithmetic"
+        },
+        {
+          "sha": "38df463351cbbedf8167d82ff6dca35a2e7dd121",
+          "subject": "Merge current development into the symbolic pair-chart candidate"
+        },
+        {
+          "sha": "3c82b96941142289a97858e60feb130eea0822d5",
+          "subject": "Reuse the original pair-chart jet in the augmented total coordinates"
+        },
+        {
+          "sha": "bac3b3ee1aac5af4a9ebcc40dad0c4d26c46df32",
+          "subject": "Reuse the original rational minor in the augmented derivative certificate"
+        },
+        {
+          "sha": "5b02b74916da87cab6b09d04fcbacc1bd33d028e",
+          "subject": "Rename the reserved matrix index type in rational reduction"
+        },
+        {
+          "sha": "903241094f744a26d72d20fa2a5b03ecfccfbdc9",
+          "subject": "Merge the verified original-root reconciliation into rational arithmetic"
+        },
+        {
+          "sha": "36036d8381beabbfb32f4ebdd80af3ab4b145ce3",
+          "subject": "Preserve the original chart-variable provider in the symbolic jet candidate"
+        },
+        {
+          "sha": "1e2859f385af2740680cdf47f5ddd1719e823772",
+          "subject": "Merge original rational anchor data provider into chart jets"
+        },
+        {
+          "sha": "eb50d451a86daff0cac9c5c5ac848136f8f91fc4",
+          "subject": "Transport physical parity-block balance through the original resolvent"
+        },
+        {
+          "sha": "62d0c9236faf217646a1bac9c09bddd72f98fe27",
+          "subject": "Remove the intertwiner premise from physical cubic coefficient closure"
+        },
+        {
+          "sha": "ff9f5ddb98f9e4fde2bfba87e9cb66b8623769d2",
+          "subject": "Reduce the original receiver determinant row to four retained entries"
+        },
+        {
+          "sha": "90fe936ba3a7956ec083a839a73751aee669c474",
+          "subject": "Close singular reference cubics without a resolvent determinant premise"
+        },
+        {
+          "sha": "26b794ccf5e9d42e3e21c8e990f56496059f1a9b",
+          "subject": "Reduce the original augmented column to its eight supported rows"
+        },
+        {
+          "sha": "132bde9a67dce214b1df181d19796f3971e1f8fe",
+          "subject": "Reuse the original shifted-pencil provider in reference chart units"
+        },
+        {
+          "sha": "c717c1dc1013a11d92f43c12d4c546a9c7700f16",
+          "subject": "Merge current development into the verified rational arithmetic prerequisite"
+        },
+        {
+          "sha": "be77ba6fbaa20656e264b85d07875c7df723dde8",
+          "subject": "Transport denominator-safe reduction through the original matrix inverse"
+        },
+        {
+          "sha": "bbdd1645457289de7c7880b171b618b1d43b7315",
+          "subject": "Share original cubic and Pfaffian data with the isolated adjugate gate"
+        },
+        {
+          "sha": "cab554a891c9c8845940cdd5dbc77376834402bc",
+          "subject": "Merge current development for structural rational derivative transport"
+        },
+        {
+          "sha": "c40afc31df5a95a0c09d58fd4f10e405fe93661c",
+          "subject": "Separate original cyclic coordinates and physical Jacobian providers"
+        },
+        {
+          "sha": "d942dc256cdec2bf101313e9df386d83e2e61ee6",
+          "subject": "Compose denominator-safe bindings through finite matrix operations"
+        },
+        {
+          "sha": "8a5ad61c65e5fbc81cc494547c947cc40d24c166",
+          "subject": "Certify the two original modular cyclic reference matrices"
+        },
+        {
+          "sha": "074f3827f332a2f957d04e3bfbf539e927e808fa",
+          "subject": "Transport the original receiving slices and cyclic power basis"
+        },
+        {
+          "sha": "97c70c101b1dc775915537fd008552f52b35e1ba",
+          "subject": "Reduce all original physical derivative entries structurally"
+        },
+        {
+          "sha": "ee75ea947f9122e810393b24c53d7f3e18c8d3a8",
+          "subject": "Close singular physical resolvents and remove the cross-ratio unit dependency"
+        },
+        {
+          "sha": "08a8655318e16b36fe2d6aaf06490643d9a04da6",
+          "subject": "Combine original chart jets with rational derivative transport"
+        },
+        {
+          "sha": "d4f849e66bcf9b794a0cfa81f99a015ee756be21",
+          "subject": "Bind every top augmented row through the original physical Jacobian"
+        },
+        {
+          "sha": "afafbd37bbb15cfd89fee6e398a23876b117a120",
+          "subject": "Propagate the observed boundary norm denominator cancellation repair"
+        },
+        {
+          "sha": "205bd09bf5202813c562c393b1909ac2eadd7a57",
+          "subject": "Transport determinant jets through the admissible rational subring"
+        },
+        {
+          "sha": "2f5f902cd1efed0ae52436ae1a5261c8afac70cb",
+          "subject": "Integrate derived physical units with singular-safe cubic and cross formulas"
+        },
+        {
+          "sha": "d06d5c364d87042bf5d1fba41009cfdd7ec88efc",
+          "subject": "Certify the original receiver minor in four retained modular directions"
+        },
+        {
+          "sha": "f5800a0484c01a98b0a2041be41501033f98431e",
+          "subject": "Preserve current archive transport and graph-axis audit contributions"
+        },
+        {
+          "sha": "6ca0c553bb4f3890ffede5cab1ed8a44dfa1953a",
+          "subject": "Derive the original rational boundary row by determinant-jet transport"
+        },
+        {
+          "sha": "5d0c6a293febe4898688d2f2292e3558e5729b98",
+          "subject": "Make the original alternating scalar namespace explicit in the cross-ratio API"
+        },
+        {
+          "sha": "3f4bd8e279e08b57b8a7a30c602b8b77954417b9",
+          "subject": "Isolate singular physical source proofs from donor commutation and cubic imports"
+        },
+        {
+          "sha": "a64a6e61ffa7011ef0f6f5e08fed4fbe38af6e49",
+          "subject": "Merge current graph-reflection development into derivative transport"
+        },
+        {
+          "sha": "6c354bc5b5102415bc7016b5734de8353ea45bb8",
+          "subject": "Certify the original four cyclic coefficient pivots"
+        },
+        {
+          "sha": "97f98b5194d6010b99f270e55158f621b6fcc862",
+          "subject": "Transport the original coefficient solve without rational replay"
+        },
+        {
+          "sha": "5219796757fda3a69c7e98f1363276fbaff38702",
+          "subject": "Reuse cyclic determinant bindings for the original rational unit identities"
+        },
+        {
+          "sha": "72cc3933951501823c420b15c57e0961e5c2b0e0",
+          "subject": "Factor original odd receiver vectors through the boundary wedge"
+        },
+        {
+          "sha": "1f8ddcd88805b973ec10757e54bd35fa6a2a1176",
+          "subject": "Bind the original weighted source and both tangent brackets"
+        },
+        {
+          "sha": "04a4ced79615e3cd791908b04a573a5ffc600e47",
+          "subject": "Certify the two original paired cyclic coordinate pivots"
+        },
+        {
+          "sha": "1acf4c581e99106cef49c27a6dd397e0b54c618d",
+          "subject": "Derive the original paired inverse identity by admissible reduction"
+        },
+        {
+          "sha": "854ded660cfadea6cb27e3eb95f3576e41c32657",
+          "subject": "Preserve graph reflection factoring and correct skew-polarization syntax"
+        },
+        {
+          "sha": "b52b2e9ea6b9c60f4e6a6a21b6e0a8b04fc81829",
+          "subject": "Derive the physical resolvent unit from the original ruling norm"
+        },
+        {
+          "sha": "7a2002eb68154750ccbe32626fcc6ee1f17d0c29",
+          "subject": "Identify the original donor source square with the eta denominator"
+        },
+        {
+          "sha": "3203b1b4b692daf5c29f0b326eb2b755bc6bbbe9",
+          "subject": "Preserve checked witness dimensions and correct ruling-vector composition"
+        },
+        {
+          "sha": "404f8ba2cef1ad3f59a1e54a66fa44ee73295de2",
+          "subject": "Extract original Pfaffian pencil products and weighted donor resolvent"
+        },
+        {
+          "sha": "732bbcd7aeb1fc3081d80a075fb01a4fcd4c83ad",
+          "subject": "Normalize final donor-resolvent associativity after independent source review"
+        },
+        {
+          "sha": "6694dbed3d55210944e30d552fe8ba04d60c42e6",
+          "subject": "Derive the original eta denominator unit from the physical ruling pivot"
+        },
+        {
+          "sha": "45d4b9583ae57bd922a1318512bdabb9955356e6",
+          "subject": "Factor alternating cofactor sandwiches without determinant cancellation"
+        },
+        {
+          "sha": "61da22613468a46f6555dc8e9547371ab0b9c7e8",
+          "subject": "Repair finite matrix-sum evaluation in reduction transport"
+        },
+        {
+          "sha": "020139005b580c4375185e7f9971b3a28b95d648",
+          "subject": "Repair finite matrix-sum evaluation in reduction transport"
+        },
+        {
+          "sha": "8d2a9034fa34f31c848d01eba3dbad9e66d8881c",
+          "subject": "Bound original donor cofactor words and assemble their parity blocks"
+        },
+        {
+          "sha": "18b9bf2d4288a4a45b04bfe58d7f83ad5acab862",
+          "subject": "Prove the original eta source-flip covariance"
+        },
+        {
+          "sha": "9d8a7dc506c556e81646525537d4e7787974d37b",
+          "subject": "Derive the lower first-jet cross block from the original source flip"
+        },
+        {
+          "sha": "429d77e417bd2f14bc89a37b0a6592b013e09a9d",
+          "subject": "Deduce all singular chart coefficients from zero physical directions"
+        },
+        {
+          "sha": "9cf351b0c8c7f3d5d6b9ddae347625e491367023",
+          "subject": "Remove receiving regularity from original tangent resolvent bindings"
+        },
+        {
+          "sha": "207e8ca51e15e68b10dcccfe4fe7ebfae75ca075",
+          "subject": "Use the original source involution for lower cross certificates"
+        },
+        {
+          "sha": "12cd5406adbfa096eaba4f786aa0dadde527197f",
+          "subject": "Factor the original reduced resolvent words by the source coordinate"
+        },
+        {
+          "sha": "ca1b15d1e713fb4fbec342be1ed140381f4b3c2a",
+          "subject": "Cancel the remaining boundary norm denominator explicitly"
+        },
+        {
+          "sha": "72e18b90c37051a96e4258785cb7684babac4461",
+          "subject": "Expose both quadratic source representations of the resolvent quotient"
+        },
+        {
+          "sha": "6caf9827d64c1c2eda5d752d4961aa8f8e947922",
+          "subject": "Factor the original first-jet cross numerator without source cancellation"
+        },
+        {
+          "sha": "ba38920a6b5a53f18a7bbc1d5610d33cdfbb92d0",
+          "subject": "Reduce the original weighted tangent sandwich to a quadratic reference word"
+        },
+        {
+          "sha": "7ecbe7d104c600b6d58f3d9ea4dfbca0f147b55c",
+          "subject": "Integrate weighted tangent products and verified witness foundations"
+        },
+        {
+          "sha": "c672bf4a956dfd8a71f1b379815708db7e4e6ca7",
+          "subject": "Separate the original physical Jacobian data from its replay certificates"
+        },
+        {
+          "sha": "ca10490f2f2201cb04c6faefd9160d5c534e3d1c",
+          "subject": "Reuse the original physical block in the augmented entry certificates"
+        },
+        {
+          "sha": "031b86f8c6153ff9e13c2fac0fe9db8c44e4d999",
+          "subject": "Reuse verified natural certificates for the original witness border"
+        },
+        {
+          "sha": "21ba74db320d5622db203d63d1d8e012aaa41a64",
+          "subject": "Separate original tangent data and donor commutation from marked closure"
+        },
+        {
+          "sha": "fa2c5659d002066322ee8693390acf5789c5e162",
+          "subject": "Reduce original same-reference tangent polar to a quadratic word"
+        },
+        {
+          "sha": "24053e08d2d5c4bea9230391bdd7788527ab16c0",
+          "subject": "Keep the physical border gate independent of unrelated anchor replays"
+        },
+        {
+          "sha": "3e018418e6ceff0b5d553c983a73e18a82a3f060",
+          "subject": "Factor the original first-jet trace denominator"
+        },
+        {
+          "sha": "e0be21425ced15271a821941d1fd9bcd3932ee0a",
+          "subject": "Integrate polynomial source quotients and weighted tangent sandwich"
+        },
+        {
+          "sha": "fca3d0322d7acc09ffd1829b47f32fec2e3795de",
+          "subject": "Reconcile the original boundary reduction with the existing witness adapters"
+        },
+        {
+          "sha": "19f173588e6600812f1e3df3dfd31a1333b5b301",
+          "subject": "Prove the original donor residue using separate quartic source certificates"
+        },
+        {
+          "sha": "f2916a115a01ecdae92f75ef6dae70a6643b1276",
+          "subject": "Reuse the exact alternating eta scale in donor normalization"
+        },
+        {
+          "sha": "d48d09f3ede97260438ee58573e49e64581d9634",
+          "subject": "Bound the original cross quotient in each source coordinate"
+        },
+        {
+          "sha": "266a19adac4227987441d5357b670d4648694835",
+          "subject": "Integrate same-reference polar reduction and cross source degree bounds"
+        },
+        {
+          "sha": "ec2b6f2dc12ab9234aa94155a4b7e5a9cbf633e4",
+          "subject": "Expand the original physical derivative entries by the checked recurrence"
+        },
+        {
+          "sha": "3f3acbea108aa2e3340fa7d876e3194ac209b1cc",
+          "subject": "Derive tracefree quadratic contraction factors from cyclicity"
+        },
+        {
+          "sha": "7cd739908538184a5367f61afd611b3af34257dd",
+          "subject": "Make first-jet scalar provider namespaces explicit"
+        },
+        {
+          "sha": "12bc4b0bd7a14ac3716100982b8b3b2f2891d95b",
+          "subject": "Derive the first-jet trace denominator from the common trace unit"
+        },
+        {
+          "sha": "13f0827d5a1db4b3306325d4e3c43a03acb0425c",
+          "subject": "Express the original first-jet trace through its eta coefficients"
+        },
+        {
+          "sha": "ee8d47b0100d5bd1b321b54ea71733043a7e61eb",
+          "subject": "Fix affine polynomial pencil coefficient-ring inference"
+        },
+        {
+          "sha": "199d4876eed643958f2737d3756bb754c5d233e1",
+          "subject": "Reuse the original physical minor throughout the augmented border proof"
+        },
+        {
+          "sha": "d6e0a4a530da3c3dbf3bf3444cd3273ea264f7d5",
+          "subject": "Transport the original marked donor cyclic basis to the generic cover"
+        },
+        {
+          "sha": "ad43293325ad401651c90ebca4d185e9c568625c",
+          "subject": "Merge current development repairs into physical derivative work"
+        },
+        {
+          "sha": "bbc56b95307664db05e2a82d8bbd594ed85c0df1",
+          "subject": "Bind the original physical derivative to existing natural scalar entries"
+        },
+        {
+          "sha": "f2921ddd1d36f7193039a1a9e8871940f2597115",
+          "subject": "Assemble the original physical-to-literal minor binding"
+        },
+        {
+          "sha": "f9f6392ce9174339c6bd17e670ae7a77fda207ae",
+          "subject": "Place cubic adjugate documentation after scoped options"
+        },
+        {
+          "sha": "a6019e7ee16fd99807db39a8f0eda2d41dee50be",
+          "subject": "Normalize the original first-jet trace using existing graph units"
+        },
+        {
+          "sha": "65a7f10fde43bfe8a3bb34ffa881a55180a2d274",
+          "subject": "Transport alternating cyclic-form rigidity to the original marked donor"
+        },
+        {
+          "sha": "5dd2c9e72005f6255c5c9e5a5128ad02cee1008f",
+          "subject": "Bound the original witness column definitional equality"
+        },
+        {
+          "sha": "9e083b76a37e7a8d065427c594871d1bac225212",
+          "subject": "Bind original physical minor entries through the existing natural certificates"
+        },
+        {
+          "sha": "1b2cc74a922b6f59421ffb45007bb2a0aecc49ea",
+          "subject": "Reuse the original literal left-inverse certificate and bound border reduction"
+        },
+        {
+          "sha": "17e03b97eb568e1b861691af38cb1f7e08342587",
+          "subject": "Integrate bounded kernel replay and rational coefficient bindings"
+        },
+        {
+          "sha": "85909a56ac721670ff2df9bf4344bff2cf042c66",
+          "subject": "Refresh the original rational physical reduction through thin data providers"
+        },
+        {
+          "sha": "12405c425887180868c6358f5fea2245d3cfa6e7",
+          "subject": "Integrate exact restricted-minor witnesses and cached original Jacobian replay"
+        },
+        {
+          "sha": "7e416db75f3d080f3c6d87af3b8b594e8719a7ac",
+          "subject": "Transport the original rational physical Jacobian entry by entry"
+        },
+        {
+          "sha": "ba6199917fbddefbde1e6815c89de16ebac73117",
+          "subject": "Identify the original rational normal residual with its coordinate Jacobian"
+        },
+        {
+          "sha": "69b30c9063746a00b53b0a6de153fb25e06b7fe9",
+          "subject": "Bind the original relative chart jets through structural rational transport"
+        },
+        {
+          "sha": "6665c3953fe264947fd6cb8a5ba2bd4a95703ef3",
+          "subject": "Attach chart-jet doc comments after declaration-local options"
+        },
+        {
+          "sha": "c93e93399bb7be3463724af8d83582c7d28ad09d",
+          "subject": "Transport the original rational reference groups through certified modular inverses"
+        },
+        {
+          "sha": "37a5f6eb58b18172412d30406a4ce2d759104402",
+          "subject": "Reuse structural reduction in all eighteen rational coefficient certificates"
+        },
+        {
+          "sha": "77b8e9484a76172ae3c9f4844e175b5ee97c3b5b",
+          "subject": "Fix observed physical-entry Schur and zero-index elaboration"
+        }
+      ],
+      "outstanding_commit_count": 122,
+      "missing_contributions": [
+        {
+          "path": "lean/ActualCyclicBasisAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "766fd506cf29274b1707b4e1339893785ce04d2d",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualCyclicPairAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8819996f18970a83a3926c8ee3dcdae82a4be4de",
+          "central_blob": null
+        },
+        {
+          "path": "lean/ActualCyclicReferenceAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "148d3cf8155228cf5aea57150ac202ba76928e04",
+          "central_blob": null
+        },
+        {
+          "path": "lean/BoundaryScalarNormAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "05d8a53cfd6f81e11e254d3c6a85715f9f7abdfd",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "214b061966674601a1981b6c53aca8d7fa8e8a92",
+          "central_blob": "2deb077bc0acce8ded94f40c1c511fdf83eccf37"
+        },
+        {
+          "path": "lean/Brent/Formal/DualPowerProduct.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "826bdc61dba559bf834f90bd9a0ae188e044f5bd",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/MatrixEntryWedgeContraction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "46d310fd681438c1625c0c45a203e7b1598f5c41",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Geometry/CyclicReceiverMinor.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "78f6a4b85ad997a16f10ca9564fbd1412547f287",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Geometry/GenericZeroSection.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "aff0152d779c166c9b78fa6ab729cf8bfaebec09",
+          "central_blob": "b2d3ae07eebffd805ee351817617aa4e9bd8b4b9"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualAffineInverse.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "d0c63fa5f978618e6b9926199f240bc074663b07",
+          "central_blob": "9fad70dcb101bf1a192f6efae45c13834812d92b"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualCrossReduction.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "b51695ff00e718f22bd4ca1fcbb0b1d49410431c",
+          "central_blob": "a2fd4cf76607e73c35074cba1e0ebba045c6f8a8"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualCubic.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "ad1b309be26cee0a62dbb90e46d344f47f68cc68",
+          "central_blob": "75b9c030318c9eff6c56dcab99908ac65fa7094a"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualCubicClosure.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "f10336aca227884e13efd3ed202e339cb569bde6",
+          "central_blob": "ed9b1fad5ae38d8c80ffb78932ce69fb5879a312"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualDonorUnits.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "7b0b2b70bf17230a2044430ceb33d12fc0a75321",
+          "central_blob": "06509f9de446bd3103f55e520752f37eb9befd37"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualPureCubic.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "595b8ce869f15696714e3973b414769d19542cbc",
+          "central_blob": "2b7e8ba73af12834d0889863c511c0c84ab74ba7"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ActualRulingRatio.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "e4e373e908a24e0ff0bc5db7bbb67c2c2b1a2cfa",
+          "central_blob": "f0e342b9e8a58f7b753f12dd7ada71ed077a6bad"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/BoundaryScalarNorm.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "612364cfcd26185af75f57fe264713d8a070b577",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ComplementBindingClosed.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "00c43f4ee12d312e143d745d038d2183de9a7e59",
+          "central_blob": "7264308a095355267d211b03fe4ee173d0416516"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CrossComplementDonor.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "1d82d71133478af06d35fc0b1a101a96e60b8fd1",
+          "central_blob": "6902f9037ec53cb5a23064595745946fac46c63f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CrossComplementPhysical.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "49176cd06175bf0fcd7ab61fbe422785eeacbfee",
+          "central_blob": "d2bbe3d89133e8348ed51d3a43174f3ce471e4b6"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CubicBalance.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4e717d8ae86d9aa34e166880489a65e3790997a2",
+          "central_blob": "1fe1bbe174213dd0f857f262bc86b14be1cf64c1"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CubicChartData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7f361b4d660e41c8c71166e552996078da2f1e19",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CubicDeterminantCoefficients.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "878e65567bcb76dd455606c0ec58bb92f3a3c592",
+          "central_blob": "e1625fd9474966517e9e5d7483ec5850ca3dcff3"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CubicHomogeneousPolarization.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "586c1c435550206543084d64bb26b7f801f91cee",
+          "central_blob": "189ab33d937674d44b8e7bd11ddd01bbc740f55e"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CubicIdentityClosure.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "bc550d4b5081eb08dffa1b0917d95a6fd7a41907",
+          "central_blob": "362b76bb9f7130985fcb947cd52d67d95ea8e24a"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CubicReduction.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2faa6c57feed6825d4a5c20f7b9016c63a212dc9",
+          "central_blob": "7591367f3a56d503193ef6d09f05743ebabe1b1a"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CyclicAlternatingForms.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "0e9e70d911d2dd7df380d8f8c26843ddc7dab563",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/CyclicBasisTransport.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "a2919230318f0a782931d50919e28817d1a84f3a",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorAlgebra.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4328114e736dfb4a26d12ae3218eceb03d2d1394",
+          "central_blob": "caff866102690310fd36152012f4a230b4cd90ce"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e42c399371a768b833c4236471b7b8db81c77769",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorFrame.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "66489debfde1997243ba8af45f0d4abe5be5d892",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGrid.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "875ef836deef73cb7746c868e7ce52cf4f4d45b6",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtNegativeOne.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "35e65445dec592c94a0e799fbbf76e866c02c122",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtNegativeTwo.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "453c1504cec93a1ba98e5a85be0e739b63b97cb9",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtOne.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "49f881ef374f32c803ed5f8ac09c7df65d462438",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtThree.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "96a74e6ca5cffeed3794e7643a4bee314b2b2601",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtTwo.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6bd15897b4e57eb87e50d46d388c4ffeaa9291ac",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtZero.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "0c89b4dea310b9d30df64f17231619f095dd88d8",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridTactic.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c19890b225f52501d3f396c5e825adf187b19775",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorPolynomialExtension.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8fa60f5f37300627eafdbfe903d55fc9f8e65072",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorSourceDegree.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "2f0f7144e9d52dbc8b0de0fe3da74906d9397c92",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCompatibility.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8beb32c4d11e94e741adfd065612237ea6b71302",
+          "central_blob": "d51ea8105ba5219d8e42de342cd4deb59286a329"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCyclicBasis.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c9b5d0b04b9c091677ccbecdd8306d04f991070d",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorCyclicNaturality.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7e53c67e4e58bef0216827a8354722f16a0697b6",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionPolynomial.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "dd1969ecfaa216007de07062a493b4b17dd7b2d8",
+          "central_blob": "25652f3e875930c5a289a0b8dd567ecdd9570cc4"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionResidueData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2d9638a1993f610ab8cd9a9655015dfd52cf42fd",
+          "central_blob": "d8504f77aab9943e6a6625fdd63216a042237955"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionWordData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "75af8b18cf733d5b5e55f1e7546091f45fa71e2d",
+          "central_blob": "6180ffbb137002aaf8bd935422c2a3ceb49c39db"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorEvenPencilDeterminant.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "04e94f5770f017943cafcdfa5bb1d42be48e931b",
+          "central_blob": "e025271b2538abf5adb9d48c5d100f0883bda5cc"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorGradedAssembly.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6fa73201688e2baa6e6658d30f34ed0109c7c844",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerUnits.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "159b1eee3551ba77d25c0f4a9a14edf735d05d12",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorPencilPolynomialData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "2d923ca3148c68279a0ba4f8016b9bac86b28a76",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorPolynomial.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2da2de1fac164907c5e8e3c3d7d997a83b5ebd94",
+          "central_blob": "5b13cc951472a5335a3c9326f1fc00e6cbb39fdf"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8a0d7056c8a3a5ee218face8bbf42a6c0b76b728",
+          "central_blob": "3991d7d4945fc17fec8df32cea27528cef40588d"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceAlgebra.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "a29397754e50b823053fe90f7c532365d072314c",
+          "central_blob": "aab00ac573caaaa4a61fbea1600c64ffee4cdf11"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceDeterminant.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "1af3881f0aff9d802f9060f9c0b05e7966d3b10d",
+          "central_blob": "51d29326368a136c3041176e5e462bb255cdc171"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceRegularity.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d5c37bc77a6ba0a26e361f108fea8ea0e951877f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorResolventSourcePolynomial.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "253d20ba668a9a7be3348b696d3bdc1fc0f2aec3",
+          "central_blob": "121740779eab6ee4df4911c52fff1798df220d1e"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorResolventWordData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "2df96646e8e9745abdc9639a0f165900f5b6e62f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/DonorSourceFrame.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d4114f84250e44d5616847f250819e75b9c7dc04",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "588575c788c43b80d0c05fb5ef1e13340bf5e70a",
+          "central_blob": "34abfe0996e6c6260844dc3c4943fe32bca368b2"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "cac96325cd0761f89a9b15a9964b6a9c13b955e8",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossParity.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b28d1bb4819fc16c19add2eb7f14bae9cec4a1fa",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossPhysical.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "0a7e373e6296ffdfcccaf47a4ebf0987bd48d566",
+          "central_blob": "42a08a1d16a1b3ea7f8d79c747e24b7afbd1354d"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossPolynomial.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8f68f8b6dbb00bbc7a475df86bfb769256bc2bee",
+          "central_blob": "8517e2832e643a67052910bad415bdc0868b4486"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossQuotient.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "dc2f418d3a72c42fa3a835d4d0114557e88e7eed",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossSourceDegree.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "eafac048b34f1a94733d00a3fb41b17fe10761d7",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossTrace.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ed85bdf92f31e44f4bcfb2c3d5727ae76c158f28",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetNormalizedDiagonal.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4659830ff3dd7a5712bb0d6cf2072d3103be929f",
+          "central_blob": "6c722ef471ae48bafe5fd5d87710be9a72dfb9bd"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetPhysical.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "159d3fc8395725b8b408cefdfd7393fa087fa3dc",
+          "central_blob": "da3b6c79cecaccf50dc9e5b061c2c23c953600af"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetTraceEta.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ef90484ed8826c825904a074d0770914ca5c9f62",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetTraceFactors.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "410b5ed10c0c46c9b8aa7d45f7e2e321f56bfe1e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/FirstJetTraceNormalization.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "52ff56d0917935dc6cf2bac456916a25b700617e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "7aa481313b7abeda41e85b4d42e179f45c6d3e18",
+          "central_blob": "1f4908cc4014e294393f96cd00badcf52e9eca0f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphAxisSymmetry.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "f4f1824b14d5e92f68174dfd4076ef92b2cca522",
+          "central_blob": "0e4f73ff0d5c9b90a53d8a6c2361376ab20611bd"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6",
+          "central_blob": "411d7a15d4b9fb8d84d82ff322bc06221d02a9c8"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphMixingObstruction.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "e80c4e901c7a8a6336cb4d448fae7e0a2eaa18d8",
+          "central_blob": "ebb03ef23ac819e39ab09f151f9f72ddd17d87dc"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88",
+          "central_blob": "7ec48e806b5a72e1246edc9cb1e8987edce7e7f6"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphPhysicalFirstJet.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "c7748695896af91cad9ff7e2d85e269cb9f5492f",
+          "central_blob": "58e2acd7d253bb2d52c9270a67d185f257a17756"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphSymmetryDefect.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "9ed3f4e9ed38c70e7b5b848dade88481dfcf3c11",
+          "central_blob": "4b9761bdbf91deed0591ceaace21ae9e44d00eed"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/LeftScalar3Donor.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "01e68d763f79c0f70a051ff5fdddbbbc9f3bab74",
+          "central_blob": "2442dd4db541ea32959b72c050b40b552de415c4"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/MarkedDonorCyclicBasis.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "3855319156f1a178fca89b355b0b90b2b53fb832",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/MarkedTangentPolarReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "648747f84e8bc17e6ebb2f34b67f1cee7aca2500",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/NormalizedDonorQuotient.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "03ced05140c8d2c98514c8003830fb85366e50fc",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/OddPolarizationData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "fc94a83f76d8776306701915a61a34be4126b095",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "0016426d7518b15439381dc61f98294fa6142391",
+          "central_blob": "4df1368f1397b238b7e96ea3aa62b9248beecf00"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "41226e71562d9fc95aaff8a43ae754d1ddfa7d7e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "724b190b7d26eb37ec997e99626aacddefa38e5a",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PfaffianCofactorSandwich.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "995ad16bbf60869841bc9934ffd98bd1995f6ef9",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalCrossRatio.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e55d55ee81ca75c9a84b947473f8a33dcb4c316f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalCubicChart.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "484833fb00dd0cb2d8458af7b38c511dbb6979d5",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalEtaUnits.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "f94d0b2ef6bd3d470ad594383a22ec74056cfff5",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalFormRegularity.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "766d81a3db94c2bed3364833aeabf6a0c75a6d65",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "central_blob": "b42ddcafed351d7d3511c94e090609e5c05542fb"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceFactorization.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "deb85255aac81a36d2678aae6758f5f84d0d34c0",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceFormData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e8b3631401030893ec1a2f8b5d50628175e900b6",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferencePolynomialProduct.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "82252e405eabd1c0d43d4ed438b0b3f4b601f84e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceUnits.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8fbfdab3d1a22d7a2996a1241042e8eb5d8a0f4c",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalResolventBalance.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "0f158069dd8a37bac7200f846cc5ce4b3bf46e81",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalResolventUnits.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7641bddf843b4e02e1ec5431e636db903465035b",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalTangentSandwich.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b6e936c72fdab3dbd331efeb878508ed12ac0d3e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "a5d71e04fc5f24e64ccad903a9051a09aa87ac51",
+          "central_blob": "72144c2f182acef9f885f8ed9169e58760ed372b"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b200d7ad382b4206c468e4e7d1bdb973cdf85e0f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingDeterminant.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "adae0e2922d6c4d2a8c6173552df5ffdd2838e84",
+          "central_blob": "d21284ec87792d75b9ced230a6221bce41140b12"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNorm.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e3100bca1c7230d260aad960c5057900f54d1fde",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNumerator.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "ee1c8acf8b62d5fad534a3bf6280549127db3c9a",
+          "central_blob": "220413a1e342ce93aa38ae9773feddce1bd3418f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingSourceEta.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "2dd4e09943fd9a9ff3c645b7d917782fff027f02",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7a0fa941351236854082cd95c4e68fa2cd43dcc1",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SingularPhysicalResolvent.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "892365dc656905eb15ba8d1b32bae2f2c13ae918",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SingularPhysicalSource.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "79437e615292e685fe007a58fb4e74dcc3622da4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SingularReferenceBlocks.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8b3d7aac4e42453f3eb32feba735b85d5478b717",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SingularReferenceCubic.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ed49bf5a4b9c8c81c103f942a743931522f1db32",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceAlternatingCore.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "886b587e952fb4e48858cc29c0a60086671f7b47",
+          "central_blob": "76f954ad4bd1e1cb4fd3e8627f509586c50fe5b4"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceAlternatingEtaScale.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "2b7be2396a3b7f0700b43950b4b8df5437dd815f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceEtaParity.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "a981c60bc199204eef3f2d87e0337a2069151399",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceResolvent.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "f54bc7d71e65c07ed966078341048f21c0740f60",
+          "central_blob": "f5adea84c38da6e45e93eb97c75789ec7d8e608b"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentBoundaryWedge.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1b77c56f4f07d4b2ccb64cca2b504b9538148ccf",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentBracketContraction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ab15c388c31c2ac99ce464394b7a7f74ad6462cd",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentDonorResolvent.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "347311cfc85708a747a454cf6e6b04b6fd27706d",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentGraphFactors.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "d5b9c534360ece3037ca13f04b1de6051029198a",
+          "central_blob": "1abf7b8bac0562911a616ffcbecab0c80b443dbe"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentPencilProducts.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "52f89b38338b5d352150441ddf62888da7527a72",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentWeightedBinding.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "78a0090da7105c479fba796783f8e8e67cd5365f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/TangentBezoutCertificate.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "60b8590a4e7af78ef92ca352a02f3f54cdfe40af",
+          "central_blob": "f9778c245bb8d797306c29878b5801cf60dc06ae"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/TangentGramCoefficients.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ef07bf213ce2c28b725e7be0ae48d89cb53d6593",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/TangentPolarReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "25749e118accece864665ab941b1a179fef0d2c2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/TangentPolynomialCertificate.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "1e753a70e5740d8f2a4396e475f9fc82812ac8c6",
+          "central_blob": "d12f6ab83ac1c7c7bb11c3c6527234801a889897"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/TangentPolynomialData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "fc6a5ef74a87cf05706ba10aca7bf75907003565",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/TracefreeQuadraticDivision.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d8321cc20ff8443a360b959bdd477e9fa14a2259",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualAnchorWitnessBorder.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "0262b0a681add1e24aced14d3eaecbb61a2d4114",
+          "central_blob": "6c0507c9c993968bdc6a73762b0c0e913a11c5fc"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualCyclicBasis.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "df468082e02da360846b794f8bf0fc8cf9e9d3ff",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualCyclicPair.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "495b4d852528ff1b4913f05fad7159520e2a508b",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualCyclicReference.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "385a56a10c7b0cf0d9ab58c247cc2a6742ab4e99",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualFirstJet.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "f95cfb306e080c690a385743089fb3a6499de993",
+          "central_blob": "188345e0b2f02a1fa5c40d43e250a1d3a7ee8efb"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualReflectedTarget.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4c5ba32f3fc16accc5744cd699cb9e71f4fdc09d",
+          "central_blob": "94a9d36755e7d35322ab4075ab21e65ce32fc741"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d5b4cb13336217bfc8292db6f4a33c820f9d319c",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/GradedSpectralCoordinates.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "161e6ff4903230cc25bddb7c635f778aaa68ff3a",
+          "central_blob": "f97d73ff63a43e2bd15f40f490175f1cff2fec44"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorBasis.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "582bdda6ea1cf811ca6656f9fff4e25781918837",
+          "central_blob": "4d254e32d920b43e82f47340feac0bade94fa359"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorCoefficient.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "0728d03528efe5522f1e8f05d2d74e9fff924efd",
+          "central_blob": "2cc19da2e38a3b01854d844e0a65488a3a3c5dd5"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorCoefficientData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c261336215f7ccbd5c806bde0c6458f2f58d230f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorCoefficientReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "643831a22191318274ca09d91e4037c23912e078",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorCyclicData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "5b639dd885237fbd9f9447736daf45f5b1265fba",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorData.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4d9ea6fe246045fb75c9f8e15575065c3b9e967f",
+          "central_blob": "824e1b40f87d0fb176fd7f3319c9c0a92e3c45f9"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorGroupData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ae484f22958d05f7bacf1660bd1acb152a837aac",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorGroupReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e8514fef7fdbe08fd222f244cfa87f2e5ee5eaf9",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorGroups.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8ee0645bc12f3de5bf4d9b0586261d7af76c94f9",
+          "central_blob": "2b645680936fe1a7cb5b3eb1af8a3afa5d5f1d83"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorPhysical.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "8d983dcd9cca82c3ad6ba0dc30ec58590b0d8adc",
+          "central_blob": "1fd768cce26138e23da45f4ea64062b56b073b21"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorPowerJets.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "22fa71b3d9207b0857f6cdeff0b2fe25c5290715",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorPowerReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d3cd72922ab2aac183124a52f4671dee784bcd46",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorSliceBinding.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6d697309fcafa6c20306736000a01144ed983fa0",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorSlices.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "21e8ca554b5b5a5a69a6ab182d0aafc5993dac34",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorTypes.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "840c682a862aad2fe6c6b112b85bcde1759c6741",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalAnchorUnits.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7f359aab37dc97415e4e0616f3873da98e58d2a2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalCyclicCoefficientTransport.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "66778c53ef308d92da22ccc446f13d37f63582b4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalCyclicPairTransport.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "4e7795e846557072828e3ba82e21e14507d020ea",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalNormal.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2c932a3f31cfa0e1443ae6b184c548a0bec22bcb",
+          "central_blob": "3ecced75e930790e0c43b134ab5202a0aad6cc59"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalNormalData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "af88302ceee563508155cbc168ca80efd236b658",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalNormalJacobian.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "fd7c84cc289c1c2a017c3f8f19434ffc15a43514",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalPhysicalJacobianData.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "12e66609913dd55afc024e2f851bf1c7e8571f0e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalPhysicalJacobianReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6656804b7a9d320748796a852f6321c3f53543b7",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalReductionArithmetic.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "136ddffc167d6f27515753a228be084949274235",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalReductionDualNumbers.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "40e44f05a405098c2829b192ecac5ce3fc0bdec0",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalReductionInverse.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e4680d351e7a9122ee0ffb4c69ffdf506cc740ab",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalReductionMatrixBinding.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "156b4a78b93804e0ba0f06fe1d183a68b82585a5",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalReductionMatrixOperations.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "9a09df4e1d47745c6149367c33bf9b192d664ead",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RationalResidualMatrixReduction.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "9074b0864f875b95f1b0fb36a576729e05f7510e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RelativeAugmentedChart.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "616d53717a2d0196bd274898236dac81a68870f9",
+          "central_blob": "d945927098820be19c4ff8f6d3ca06a9e5573570"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RelativePairChart.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "a8f0f423258e59020a93dfbbdb9a1fa04d743ed7",
+          "central_blob": "29c22b97bf21a377883bc4e06c774ce05d3f4109"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/RelativePairJets.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "28fc930d0ed57a95d138487619c036605d158397",
+          "central_blob": null
+        },
+        {
+          "path": "lean/CertifiedInverseSingularAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "a6a4e0d210fd6433a191414885ed8a5ae581ef1a",
+          "central_blob": null
+        },
+        {
+          "path": "lean/CubicIdentityChartEtaAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "30cfaa202599b0ebdc8b6cedb2acc7aed545f900",
+          "central_blob": null
+        },
+        {
+          "path": "lean/CyclicAlternatingFormsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "afb257431edfe35918411e6a1c6b9c55fc838710",
+          "central_blob": null
+        },
+        {
+          "path": "lean/CyclicBasisTransportAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8a82d4a65bed0da662152fb1050c9d90a8b228cc",
+          "central_blob": null
+        },
+        {
+          "path": "lean/CyclicReceiverMinorAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c5ef64286c91837fca5b9ec45aa71984603f6374",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCofactorFrameAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "ec2139bd29680957132f5474c20e7d8db28f2c75",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCofactorGridAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "54be8e4100dccf2667691984d5c383b156275705",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCofactorPolynomialExtensionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "fb737d600ae79ddaa9cadb97d0f71a7644e1dcfc",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCofactorSourceDegreeAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "a9c295ffdc366a4b3c7382c6317e3f56ecda1b9e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCofactorWordAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c679aa544cc4dee89cc60eaa8c8c5569623c7185",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCyclicBasisAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "78e9a7f24c374bb05ab316347c8c3d5cb65e6448",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorCyclicNaturalityAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "80af532a31988c1e6447ceeba1f6249afe4959a0",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorDivisionResidueAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "3ebc66d6d71d58a35d3c51cad82ff7c96c3d0fd2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorDivisionResidueQuotientAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8683b4930d74eb769219455bcaac4aca69320afe",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorDivisionSourceDegreeAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "493a698033999ae5876a57defee2f51e74275141",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorGradedAssemblyAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6d262af6ae9c0a21cd31cfd8dc2f025fe868df54",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorIntertwinerReferenceAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorIntertwinerUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "473a86d1632c3ad4b4b8ab004ca37383e0ead8e4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorResolventSourceDegreeAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c26d14b61b357a2f9a8b6191a1b9dd55f8b86c61",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorResolventSourcePolynomialAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6042b9d58d8b94484841b459d49647b248058d4e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DonorTotalCommutationAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "772eca9c4bcdc6ac6af30f5e7d5307431aef6653",
+          "central_blob": null
+        },
+        {
+          "path": "lean/DualPowerProductAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6fd70a0615fca73eaee6f1b0d3c098be8e15f7f1",
+          "central_blob": null
+        },
+        {
+          "path": "lean/FirstJetCrossParityAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d86448cbfcbf819ec10af5511d06d583395e1b44",
+          "central_blob": null
+        },
+        {
+          "path": "lean/FirstJetCrossQuotientAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "eef73c5794ea7d34dabe49696139e4e8505b1ce0",
+          "central_blob": null
+        },
+        {
+          "path": "lean/FirstJetCrossSourceDegreeAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "d0162d742552f735d82ad5ab68eae0b72d2ee43a",
+          "central_blob": null
+        },
+        {
+          "path": "lean/FirstJetTraceEtaAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1207bcf6e3316bbe325bec4a6753bf45af892597",
+          "central_blob": null
+        },
+        {
+          "path": "lean/FirstJetTraceFactorsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "9d4abd7aa5ab03fd8155312c43f84e18e253febb",
+          "central_blob": null
+        },
+        {
+          "path": "lean/FirstJetTraceNormalizationAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6eae761815e353e338c799220c9cdf999e0092dc",
+          "central_blob": null
+        },
+        {
+          "path": "lean/MarkedDonorCyclicBasisAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6ab1a84af0425c7b713c68fbc7dafacda32c16ee",
+          "central_blob": null
+        },
+        {
+          "path": "lean/MarkedTangentPolarReductionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "e8a9f75068bd7dc61bb19bad7b72ce538dc11c52",
+          "central_blob": null
+        },
+        {
+          "path": "lean/MatrixEntryWedgeContractionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1a49eddebf9cf0877769cacd350ffaadb8a87f9b",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PfaffianCofactorSandwichAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "423d093f5086683f7bfad2fbc3aeea57649be776",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalCrossChartUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "feb78c8c66a890cd58980ccf795fdbeb8ec707b2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalCrossRatioAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "8ae569d2f13c6920fde580fe8079ffce552132d4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalCrossScalarUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1420c66aac145184fedaa2a218f3965384dc7434",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalEtaUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "a136e94916e422cd0b04d7e4496c8ec161116184",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalGraphGaugeAudit.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "6dc0e8a3016aa8a471a51ec3e3a2b696f2b14f46",
+          "central_blob": "63b2365ae26e32e5bbe1e4ef9a34328c90001c54"
+        },
+        {
+          "path": "lean/PhysicalReferencePolynomialProductAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "21973e974b7c0b12a586a83c09eb153e75c0e634",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalReferenceUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b2aba0b0385fd56c0a31d952029a573c037ca48c",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalResolventBalanceAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "9c68e33b7f6fa9a9dfea3d0369ecb03ed5e33484",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalResolventUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "9405878e14c32108c8c2ff6b8b6decba11675e5e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/PhysicalTangentSandwichAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1cd26c4a851ad98ce4334c18dc0cbde484a7b4c5",
+          "central_blob": null
+        },
+        {
+          "path": "lean/QuarticCoefficientSamplingAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1011d779e8c679ed14867d2adb26455e517c0e50",
+          "central_blob": null
+        },
+        {
+          "path": "lean/QuarticMatrixSamplingAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "436aadbcacf1e3cfec098a202e4af06345d1d366",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalAnchorGroupReductionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6b51790b68e56401314574c5ff9a013294a3ac43",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalAnchorPowerReductionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "f2b55f8c2033662786a1c30104f33c6b833e0db3",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalAnchorSliceBindingAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1f5f237cb1afc60e4fb830ddeac88c7f0fc2ffb2",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalAnchorUnitsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7de917ca8c3a22fd2ba226f6b5a8e9fcf2a23b23",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalCyclicCoefficientTransportAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c706bc0e10eed8752c8c220dff711d6badbddd1e",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalCyclicPairTransportAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "c89c79efb188c38acb1ba8468921a03ff65f65cc",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalNormalJacobianAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b95672460556525e4958a7f5bf79ae1e5db84b10",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalPhysicalJacobianReductionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7a06d1d9cb6c1d8142b45d7d2ce0054c783d7f3d",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalReductionArithmeticAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "3084db743fa0af89efea0c9e395c8b1cb2dbafb7",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalReductionDualNumbersAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1ac67fc1021b236c649e34c89ffbc9cf60704568",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalReductionInverseAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "afbd4b545118f748f848ac6417be870ae07e98a4",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalReductionMatrixBindingAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b9c0dcc407f0bba5c8b8eb163c3f7a191dbbdd74",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalReductionMatrixOperationsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "f2003bf1fe02934fe86a2ca4a5535321e2e903dd",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RationalResidualMatrixReductionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "0fd59353a489d43d2facd4172872e79359e8fc18",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RelativeAugmentedChartJetsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "60a711bb24c38f724d3676c1f3fa3745f3125db6",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RelativePairChartJetsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b49538a060ea9e5b38c5a631601262673cd2bf3f",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RulingGraphNormAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "3fa979892c1928e64e01bdbe5ea18f82cc44f3ac",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RulingSourceEtaAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "b2d1f68a984ac2452c9cb8e43cc8162573514bc7",
+          "central_blob": null
+        },
+        {
+          "path": "lean/RulingSourceSquareDataAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "100f2192382bc2c811f4e2f1eb44f753eb72ffde",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SingularCubicDirectionsAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1295365f7fcf480f0f29da585bd377996a632f61",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SingularPhysicalResolventAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "1cc343ea1804ced802ac0675c35db5b5e66eb645",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SingularPhysicalSourceAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "baf8f345b71ef54960d5d5a34a9d1459c55c9037",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SourceAlternatingEtaScaleAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "5084f37552b89f836bf087c92086d88a70ff77ca",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SourceEtaParityAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "6024e9d5bad6bd828ee34249953c47437468e9a8",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SourceTangentBoundaryWedgeAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "7e7181f0de11993beaf79407a8e78be16903cbba",
+          "central_blob": null
+        },
+        {
+          "path": "lean/SourceTangentBracketContractionAudit.lean",
+          "state": "missing_path",
+          "auxiliary_blob": "4fe266b9645ffcdf4520edb7f936614a01f7b5df",
+          "central_blob": null
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...77b8e9484a76172ae3c9f4844e175b5ee97c3b5b",
+        "files_compared": 300,
+        "exact_or_absent_files": 61,
+        "compare_complete": false,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-graph-derived-units",
+      "original_head": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+      "responsible_agent": 3,
+      "merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "outstanding_commits": [
+        {
+          "sha": "44a20397273af16401125e5d73f41b8ba26f3423",
+          "subject": "Derive six redundant physical graph open conditions"
+        },
+        {
+          "sha": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+          "subject": "Reuse the physical graph denominator identity in coefficient normalization"
+        }
+      ],
+      "outstanding_commit_count": 2,
+      "missing_contributions": [
+        {
+          "path": "lean/Brent/Paper2/Geometry/GenericZeroSection.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "aff0152d779c166c9b78fa6ab729cf8bfaebec09",
+          "central_blob": "b2d3ae07eebffd805ee351817617aa4e9bd8b4b9"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "5b0e08c6370112a05ed7ee201a8b1bfe3b8bc8f8",
+          "central_blob": "1f4908cc4014e294393f96cd00badcf52e9eca0f"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6",
+          "central_blob": "411d7a15d4b9fb8d84d82ff322bc06221d02a9c8"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88",
+          "central_blob": "7ec48e806b5a72e1246edc9cb1e8987edce7e7f6"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "fb50cb2420ca6d30dad4402c9f9f5be6f3e223f4",
+          "central_blob": "4df1368f1397b238b7e96ea3aa62b9248beecf00"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "central_blob": "b42ddcafed351d7d3511c94e090609e5c05542fb"
+        },
+        {
+          "path": "lean/Brent/Paper2/Nonlinear/SourceTangentGraphFactors.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "d5b9c534360ece3037ca13f04b1de6051029198a",
+          "central_blob": "1abf7b8bac0562911a616ffcbecab0c80b443dbe"
+        },
+        {
+          "path": "lean/Brent/Paper2/Residual/ActualReflectedTarget.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "4c5ba32f3fc16accc5744cd699cb9e71f4fdc09d",
+          "central_blob": "94a9d36755e7d35322ab4075ab21e65ce32fc741"
+        },
+        {
+          "path": "lean/PhysicalGraphGaugeAudit.lean",
+          "state": "different_blob",
+          "auxiliary_blob": "6dc0e8a3016aa8a471a51ec3e3a2b696f2b14f46",
+          "central_blob": "63b2365ae26e32e5bbe1e4ef9a34328c90001c54"
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...5b864a28cdcabac8641f8b8499045af4d259c4dc",
+        "files_compared": 14,
+        "exact_or_absent_files": 5,
+        "compare_complete": true,
+        "open_pull_requests": [
+          {
+            "number": 45,
+            "base": "lean/to-compile",
+            "url": "https://github.com/edsonphx/brent-47-48-schemes/pull/45"
+          }
+        ]
+      }
+    },
+    {
+      "branch": "lean/physical-graph-receiving-foundations",
+      "original_head": "77ee4abd86d595832fc1a6d010c7384acb46c1f5",
+      "responsible_agent": 3,
+      "merge_base": "77ee4abd86d595832fc1a6d010c7384acb46c1f5",
+      "outstanding_commits": [],
+      "outstanding_commit_count": 0,
+      "missing_contributions": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "SAFE_NOW",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...77ee4abd86d595832fc1a6d010c7384acb46c1f5",
+        "files_compared": 0,
+        "exact_or_absent_files": 0,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-graph-units-production",
+      "original_head": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+      "responsible_agent": 3,
+      "merge_base": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+      "outstanding_commits": [],
+      "outstanding_commit_count": 0,
+      "missing_contributions": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "SAFE_NOW",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+        "files_compared": 0,
+        "exact_or_absent_files": 0,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-pairing-moving-algebra",
+      "original_head": "926f14dcfd8e6fa0721b6f858ae581d37386c13b",
+      "responsible_agent": 3,
+      "merge_base": "926f14dcfd8e6fa0721b6f858ae581d37386c13b",
+      "outstanding_commits": [],
+      "outstanding_commit_count": 0,
+      "missing_contributions": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "SAFE_NOW",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...926f14dcfd8e6fa0721b6f858ae581d37386c13b",
+        "files_compared": 0,
+        "exact_or_absent_files": 0,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
+    },
+    {
+      "branch": "lean/physical-proof-regeneration",
+      "original_head": "a677658c5721b997319d0b1ed0c7eb586f7a0e09",
+      "responsible_agent": 3,
+      "merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+      "outstanding_commits": [
+        {
+          "sha": "a677658c5721b997319d0b1ed0c7eb586f7a0e09",
+          "subject": "build: reproduce closed physical witness proof chunks deterministically"
+        }
+      ],
+      "outstanding_commit_count": 1,
+      "missing_contributions": [
+        {
+          "path": "lean/ci/generate_physical_closed_chunks.mjs",
+          "state": "missing_path",
+          "auxiliary_blob": "1caf5418c5146bda4141dd0c22cdb172070cb874",
+          "central_blob": null
+        }
+      ],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [
+        "Review nonmatching paths and incomplete comparisons before deletion."
+      ],
+      "disposition": "BLOCKED",
+      "deletion_eligibility": "NOT_SAFE",
+      "supporting_evidence": {
+        "central": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+        "compare": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...a677658c5721b997319d0b1ed0c7eb586f7a0e09",
+        "files_compared": 1,
+        "exact_or_absent_files": 0,
+        "compare_complete": true,
+        "open_pull_requests": []
+      }
     }
   ]
 }
