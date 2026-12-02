@@ -1,5 +1,5 @@
 import Brent.Paper2.Archive.SixthLine.Initial
-import Brent.Paper2.Archive.Transport.Certified
+import Brent.Paper2.Archive.Transport.TensorCertified
 
 /-! Actual all-orders transport of the universal normalized slice
 into the six-base chart, with both unit scale anchors restored. -/
