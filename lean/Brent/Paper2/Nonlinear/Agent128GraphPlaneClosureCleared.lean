@@ -60,8 +60,7 @@ theorem scaledS_frame (b : GraphBase K) (u : GraphOpen b) (a t : K) (h : Fin 4) 
       planeCorrection,scaledS,he,if_false]
     rw [planeAo_frame b u a t]
     have hq : qo (EtaArchive.actualSource b) (planeInput b a t)=1+planeEll b a t := by
-      rw [qo,graph_plane_slots b u]
-      rfl
+      rw [qo,graph_plane_slots b u] <;> rfl
     rw [hq,add_smul,one_smul]
     calc
       _ = (gauge b).Vo+(gauge b).lv⁻¹ • adj (deltaN b a t) := by abel
