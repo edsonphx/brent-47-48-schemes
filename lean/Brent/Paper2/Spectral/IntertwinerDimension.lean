@@ -42,41 +42,33 @@ theorem coefficient_action (a d : L → M (K:=K) (I:=I))
   simp only [coefficient,Matrix.mulVec,dotProduct,flatten,
     intertwiner,Matrix.sum_apply,Matrix.mul_apply,Finset.sum_mul,
     Finset.mul_sum,Fintype.sum_prod_type]
-  calc
-    _ = ∑ k : I, ∑ l : L, ∑ m : I,
-        d l i k * a l m j * x k m := by
-      apply Finset.sum_congr rfl
-      intro k hk
-      exact Finset.sum_comm
-    _ = ∑ l : L, ∑ k : I, ∑ m : I,
-        d l i k * a l m j * x k m := by
-      exact Finset.sum_comm
-    _ = ∑ l : L, ∑ m : I, ∑ k : I,
-        d l i k * a l m j * x k m := by
-      apply Finset.sum_congr rfl
-      intro l hl
-      exact Finset.sum_comm
-    _ = _ := by
-      apply Finset.sum_congr rfl
-      intro l hl
-      apply Finset.sum_congr rfl
-      intro m hm
-      apply Finset.sum_congr rfl
-      intro k hk
-      ring
+  conv_lhs =>
+    arg 2
+    ext k
+    rw [Finset.sum_comm]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro l hl
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k hk
+  apply Finset.sum_congr rfl
+  intro m hm
+  ring
 
 theorem trace_coefficient (a d : L → M (K:=K) (I:=I)) :
     (coefficient a d).trace=∑ l, (d l).trace*(a l).trace := by
   classical
-  simp only [Matrix.trace,Matrix.diag_apply,coefficient,Fintype.sum_prod_type]
-  calc
-    _ = ∑ i : I, ∑ l : L, ∑ j : I, d l i i * a l j j := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      exact Finset.sum_comm
-    _ = ∑ l : L, ∑ i : I, ∑ j : I, d l i i * a l j j := by
-      exact Finset.sum_comm
-    _ = _ := by simp only [Finset.sum_mul,Finset.mul_sum]
+  simp only [Matrix.trace,Matrix.diag,coefficient,Fintype.sum_prod_type]
+  conv_lhs =>
+    arg 2
+    ext i
+    rw [Finset.sum_comm]
+  rw [Finset.sum_comm]
+  simp only [Finset.sum_mul,Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro l hl
+  exact Finset.sum_comm
 
 theorem projection_idempotent (a d : L → M (K:=K) (I:=I))
     (ha : ∀ i j, a i*a j=if i=j then a i else 0)
