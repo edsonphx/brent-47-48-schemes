@@ -191,3 +191,5 @@ import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 import Brent.Paper2.Spectral.FrameContraction
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
+import Brent.Paper2.Nonlinear.RulingMatrixUnits
+import Brent.Paper2.Nonlinear.RulingGraphDirection
