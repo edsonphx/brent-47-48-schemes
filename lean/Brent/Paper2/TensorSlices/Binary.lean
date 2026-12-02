@@ -1,3 +1,4 @@
+import Brent.CoordinateRing
 import Brent.Paper2.TensorSlices.Binary0
 import Brent.Paper2.TensorSlices.Binary1
 import Brent.Paper2.TensorSlices.Binary2
