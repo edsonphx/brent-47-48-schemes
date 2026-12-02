@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.Agent97SquareRows
+import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-! Agent 94. Four marked entries with a four-dimensional, rather
 than eight-dimensional, left cofactor. The identity uses the actual
@@ -168,6 +169,53 @@ theorem compactEntry_eval (j : Fin 4) :
   have h := congrFun (congrFun compactNumerator_eval 0) j
   simpa only [compactEntry, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul,
     Receiving.block, rowData, Fin.val_zero, mul_zero, zero_add, add_zero] using h
+
+/-- Nonzeroness of the actual formal polynomial follows from the
+existing exact simple-root calculation, not from a generic sample
+of any of the four vanishing identities. -/
+theorem cubic_nonzero : cubic ≠ 0 := by
+  intro hz
+  have hp : RelativeReceivingRoot.p = 0 := by
+    ext n
+    apply RelativeSourceSubstitution.ctx.inj
+    have he := congrArg (fun f : Polynomial K => f.coeff n) hz
+    simpa [ActualReceiverAffine.cubic, Polynomial.coeff_map] using he
+  have hm := RelativeReceivingRoot.p_mark
+  rw [hp, Polynomial.map_zero] at hm
+  have hd := RelativeReceivingRoot.anchor_derivative_nonzero
+  rw [← hm, Polynomial.derivative_zero, Polynomial.eval_zero] at hd
+  exact hd rfl
+
+/-- Compute the four entries in the original receiving polynomial
+quotient, before applying the marked evaluation. -/
+def reducedEntry (j : Fin 4) : Polynomial K := compactEntry j % cubic
+
+theorem reducedEntry_degree (j : Fin 4) :
+    (reducedEntry j).degree < cubic.degree :=
+  Polynomial.degree_mod_lt _ cubic_nonzero
+
+theorem reducedEntry_eval (j : Fin 4) :
+    ev (reducedEntry j) = ev (compactEntry j) := by
+  have h := congrArg ev (EuclideanDomain.div_add_mod (compactEntry j) cubic)
+  simpa only [reducedEntry, map_add, map_mul,
+    show ev cubic = 0 from ActualReceiverAffine.cubic_eval_zero,
+    mul_zero, zero_mul, zero_add] using h
+
+/-- Exact entry-by-entry equality in the original marked field after
+polynomial quotient reduction. -/
+theorem reducedEntry_binding (j : Fin 4) :
+    ev (reducedEntry j) =
+      smallWeight * rowData (defect 3 * iRef) 0 j := by
+  rw [reducedEntry_eval, compactEntry_eval]
+
+theorem row_of_reduced_entries
+    (h : ∀ j : Fin 4, reducedEntry j = 0) :
+    rowData (defect 3) 0 = 0 := by
+  apply (row_mul_reference_iff _ 0 defect3_grade).mp
+  funext j
+  have hj := reducedEntry_binding j
+  rw [h j, map_zero] at hj
+  exact (mul_eq_zero.mp hj.symm).resolve_left smallWeight_nonzero
 
 end
 end Brent.Paper2.Nonlinear.Agent130MarkedRows
