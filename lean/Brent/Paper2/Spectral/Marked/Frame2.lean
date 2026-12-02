@@ -1,5 +1,5 @@
 import Brent.Paper2.CoreData.Section
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Marked common mode frame 2 of the original aggregate construction.

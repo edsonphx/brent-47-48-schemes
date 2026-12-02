@@ -1,5 +1,5 @@
 import Brent.Paper2.CoreData.RelativeTangentRank
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Exact first-mode rank-four normal constraints, restricted to
 the four fixed-target tangent directions. No integration of a

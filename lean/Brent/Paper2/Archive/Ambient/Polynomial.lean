@@ -1,5 +1,5 @@
 import Brent.Paper2.Archive.SparsePullback
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Exact cleared polynomial arithmetic for the moving ambient chart.
 Every computation is interpreted in the original six-variable rational

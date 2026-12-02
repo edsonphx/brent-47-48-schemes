@@ -1,7 +1,7 @@
 import Brent.Paper2.Residual.ModularMinor
 import Brent.Paper2.Residual.InverseReplay
 import Brent.Paper2.Closure
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Exact projective smoothness certificate for the primitive
 receiving cubic at the actual u=0 specialization. The degree-four

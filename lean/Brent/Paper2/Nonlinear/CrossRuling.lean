@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Two-root cross coefficient operator, in both root orders and both
 parity blocks, constructed from the exact rational source. The 160

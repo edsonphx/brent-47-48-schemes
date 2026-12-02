@@ -1,5 +1,5 @@
 import Brent.Paper2.Residual.CommutatorVariation
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Explicit linearization of the two spectral equations.

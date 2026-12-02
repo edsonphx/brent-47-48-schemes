@@ -1,5 +1,5 @@
 import Brent.Paper2.CoreData.Section
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 
 /-! Group 0 from canonical.json at the all-ones raw base mark.

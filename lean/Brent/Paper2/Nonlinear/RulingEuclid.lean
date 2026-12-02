@@ -1,5 +1,5 @@
 import Mathlib.Tactic
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Symbolic root-free identities from even/euclid190.py. These
 are the actual generic ruling equations, not sampled identities. -/

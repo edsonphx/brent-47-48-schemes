@@ -1,5 +1,5 @@
 import Brent.Paper2.Ambient.MarkedLabels
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Reconstructed from the public corrected raw factors and the
 actual DPS48 table. The entrywise identities below are the

@@ -1,7 +1,7 @@
 import Brent.Paper2.CoreData.RelativeGrading
 import Brent.Paper2.CoreData.RelativeRankNormal
 import Brent.Paper2.Residual.InverseReplay
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Independent finite-field reconstruction of the undeformed
 relative reference section. The square roots split at 101.
