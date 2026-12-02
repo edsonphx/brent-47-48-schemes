@@ -41,6 +41,8 @@ lean_lib SparseAlternatingInverseAudit
 
 lean_lib OrderedEigenframeAudit
 lean_lib OrderedJacobianAudit
+lean_lib CubicSmoothCertificateAudit
+lean_lib EmbeddingDimensionAudit
 
 @[default_target]
 lean_lib GraphCoordinateAxiomAudit

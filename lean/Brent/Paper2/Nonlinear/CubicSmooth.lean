@@ -1,6 +1,5 @@
 import Brent.Paper2.Residual.ModularMinor
 import Brent.Paper2.Residual.InverseReplay
-import Mathlib.Tactic
 import Brent.Paper2.Closure
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
@@ -59,11 +58,68 @@ abbrev F := ZMod 3943
 local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def minorF : Matrix (Fin 15) (Fin 15) F := minor.map (Int.castRingHom F)
 
+/- The two finite tables are checked against the original derivative minor
+and its elimination output before they are used. Keeping these equalities
+opaque prevents recomputation of the elimination for each product entry. -/
+private def minorValues : Matrix (Fin 15) (Fin 15) F :=
+  ![
+  ![3667,0,0,0,0,0,913,0,0,0,0,0,0,0,0],
+  ![3197,3667,0,0,0,0,963,913,0,0,0,1826,0,0,0],
+  ![3395,3197,3667,0,0,0,588,963,913,0,0,2453,1826,0,0],
+  ![0,3395,3197,0,0,0,0,588,963,0,0,0,2453,1826,0],
+  ![0,0,3395,0,0,0,0,0,588,0,0,0,0,2453,0],
+  ![3622,0,0,3667,0,0,3197,0,0,913,0,3391,0,0,0],
+  ![3578,3622,0,3197,3667,0,2847,3197,0,963,913,3197,3391,0,1826],
+  ![0,3578,3622,3395,3197,0,0,2847,3197,588,963,0,3197,3391,2453],
+  ![0,0,3578,0,3395,0,0,0,2847,0,588,0,0,3197,0],
+  ![3393,0,0,3622,0,3667,1789,0,0,3197,0,1811,0,0,3391],
+  ![0,3393,0,3578,3622,3197,0,1789,0,2847,3197,0,1811,0,3197],
+  ![0,0,3393,0,3578,3395,0,0,1789,0,2847,0,0,1811,0],
+  ![0,0,0,3393,0,3622,0,0,0,1789,0,0,0,0,1811],
+  ![0,0,0,0,3393,3578,0,0,0,0,1789,0,0,0,0],
+  ![0,0,0,0,0,3393,0,0,0,0,0,0,0,0,0]]
+
+private def inverseValues : Array (Array F) :=
+  #[
+  #[3357,2251,2575,2863,2541,3007,1968,3648,1317,3773,2835,2574,1395,566,2085],
+  #[1113,2238,2972,560,2886,2061,3019,146,1281,1035,2394,1731,1071,3849,3058],
+  #[2722,3739,1940,3201,1208,3029,36,618,3187,2348,1163,526,2405,2977,2503],
+  #[125,2304,65,1348,1915,2621,2768,3377,2148,2378,130,613,3089,3760,2733],
+  #[2698,1313,3131,1026,3162,3602,928,1473,1695,505,188,3387,660,2093,1605],
+  #[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1484],
+  #[3131,1216,312,1699,3571,421,2249,3111,2605,523,3919,3771,927,1877,3675],
+  #[1864,2640,370,1577,1350,47,2798,389,3434,20,396,2334,3649,2545,148],
+  #[1531,653,3377,249,2932,413,2900,1153,1245,2071,2559,71,91,2903,1096],
+  #[1291,425,23,3898,1330,2380,2300,83,3011,2648,3070,1567,1369,766,2471],
+  #[3536,3875,1961,1067,3542,2324,12,206,3642,2097,1702,3188,2116,3458,27],
+  #[1118,413,858,3448,1246,1437,1165,3102,2277,97,3818,3571,513,507,3856],
+  #[1098,725,3527,1526,1804,542,3246,2475,1396,453,3538,2638,3775,3816,550],
+  #[3165,3503,164,3425,3023,1817,2629,1101,383,1044,2895,2031,935,2787,3275],
+  #[2710,3389,1913,1721,1961,178,232,2877,25,1357,756,2505,3544,1918,3884]]
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem minorF_values : minorF=minorValues := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem inverseArray_values :
+    Residual.InverseReplay.inverseArray minorF=inverseValues := by
+  rw [minorF_values]
+  decide +kernel
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem inverse_entries : ∀ i j : Fin 15,
     (Residual.InverseReplay.inverse minorF*minorF) i j=
-      (1 : Matrix (Fin 15) (Fin 15) F) i j := by decide +kernel
+      (1 : Matrix (Fin 15) (Fin 15) F) i j := by
+  have hi : Residual.InverseReplay.inverse minorF=
+      fun i j => (inverseValues.getD i.val #[]).getD j.val 0 := by
+    funext i j
+    change ((Residual.InverseReplay.inverseArray minorF).getD i.val #[]).getD j.val 0=_
+    rw [inverseArray_values]
+  rw [hi,minorF_values]
+  decide +kernel
 
 theorem minor_nonzero : minor.det≠0 := by
   apply Residual.ModularMinor.det_int_ne_zero_of_modular (p:=3943)

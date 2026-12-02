@@ -7,6 +7,7 @@ import Brent.Formal.PowerSeriesAdic
 import Brent.Formal.PowerSeriesNoetherian
 import Brent.Formal.SeriesJet
 import Brent.LocalDimension
+import Brent.EmbeddingDimension
 import Brent.LocalHomDimension
 import Brent.Paper2.ActualGraph
 import Brent.Paper2.Ambient.CausalODE
@@ -55,6 +56,7 @@ import Brent.Paper2.Graph.SimpleZero
 import Brent.Paper2.GraphAlgebra.Basic
 import Brent.Paper2.GraphQuartic
 import Brent.Paper2.Jacobian
+import Brent.Paper2.OriginalJacobian
 import Brent.Paper2.MarkedGraph
 import Brent.Paper2.Nonlinear.AffineReceivingNormalization
 import Brent.Paper2.Nonlinear.AffineReferenceInverse
