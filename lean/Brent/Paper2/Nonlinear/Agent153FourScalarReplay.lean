@@ -22,7 +22,7 @@ noncomputable section
 
 section Degree
 variable {F : Type*} [Field F]
-abbrev P := Polynomial F
+local notation "P" => Polynomial F
 
 private theorem addB {p q : P} {d : Nat}
     (hp : p.natDegree ≤ d) (hq : q.natDegree ≤ d) :
