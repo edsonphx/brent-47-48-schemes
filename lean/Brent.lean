@@ -487,3 +487,6 @@ import Brent.Paper2.Nonlinear.ActualCrossSpectralRows
 import Brent.Paper2.Nonlinear.Worker24
 import Brent.Paper2.Nonlinear.ActualSpectralTrace
 import Brent.Paper2.Nonlinear.ActualSpectralReferenceDet
+import Brent.Paper2.Nonlinear.SpectralCofactorBilinear
+import Brent.Paper2.Nonlinear.SpectralCofactorSource
+import Brent.Paper2.Nonlinear.SpectralCofactorTraceBinding
