@@ -8,6 +8,7 @@ open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K]
 set_option Elab.async false
+set_option stderrAsMessages false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 

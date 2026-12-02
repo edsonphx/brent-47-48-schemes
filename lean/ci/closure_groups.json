@@ -465,12 +465,14 @@
       "Brent.Paper2.Residual.InverseReplay",
       "Brent.Paper2.Residual.GaussianEliminationStages",
       "Brent.Paper2.Residual.GaussianEliminationRows",
-      "Brent.Paper2.Residual.GaussianPivotNormalization"
+      "Brent.Paper2.Residual.GaussianPivotNormalization",
+      "Brent.Paper2.Residual.GaussianInputOutputRows"
     ],
     "audits": [
       "GaussianEliminationStagesAudit",
       "GaussianEliminationRowsAudit",
-      "GaussianPivotNormalizationAudit"
+      "GaussianPivotNormalizationAudit",
+      "GaussianInputOutputRowsAudit"
     ]
   },
   {
