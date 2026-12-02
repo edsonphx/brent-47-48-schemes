@@ -59,46 +59,8 @@ theorem rootFree_cyclic : IsUnit (krylov rootFreeGenerator) :=
 even/odd commutation, without consuming any odd identity. -/
 theorem cross_of_single_axis (ha : Agent66Completion.SingleAxis) :
     Commute Z B := by
-  let W := Hl*Fref
-  let H := Hm*Fref
-  let J := Iref*Jl
-  have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
-  have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
-  have hH : H=W+(emm-ell) • (1 : M) := by
-    dsimp [H,W]
-    rw [← even_binding.1,← even_binding.2,Matrix.add_mul,Matrix.add_mul,
-      Matrix.smul_mul,Matrix.smul_mul,hIF]
-    module
-  have hWJ : W*J=ql • (1 : M) := by
-    dsimp [W,J]
-    calc
-      _ = Hl*(Fref*Iref)*Jl := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one,inverse_left.1]
-  have hJW : J*W=ql • (1 : M) := by
-    dsimp [J,W]
-    calc
-      _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
-      _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hc := Agent46FinalTheorem.one_cross
-    (Agent66Completion.one_axes_of_single ha)
-  have hx : CommutatorIdentities.cross H J (N 0*Fref)=0 := by
-    have he : Hm*Jl*N 0=N 0*Jl*Hm := sub_eq_zero.mp hc
-    change (Hm*Fref)*(Iref*Jl)*(N 0*Fref)-
-      (N 0*Fref)*(Iref*Jl)*(Hm*Fref)=0
-    simp only [triple_binding,he,sub_self]
-  have hb := Agent46FinalTheorem.single_cross W H J (N 0*Fref) ql (emm-ell)
-    ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hH hWJ hJW hx
-  have hB : N 0*Fref=qoActual • (V 2*Fref) := by
-    simpa [ActualNumerators.oddIndex] using odd_binding 0
-  have he := hb.eq
-  rw [show W=A+ell • (1 : M) from pencil_binding,hB,
-    Matrix.mul_smul,Matrix.smul_mul] at he
-  have he' := cancel_scalar _ qo_nonzero _ _ he
-  rw [A_binding] at he'
-  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-    Matrix.one_mul,Matrix.mul_one] at he'
-  have hz : Commute (V 0*Fref) (V 2*Fref) := add_right_cancel he'
-  exact Agent33MarkedDescentFinal.descend_commute 0 2 hz
+  exact Agent95MarkedDefect1.cross_commutes_ZB
+    (Agent46FinalTheorem.one_cross (Agent66Completion.one_axes_of_single ha))
 
 theorem norm_commutes (T : FM) (h : Commute Z T) :
     Commute normMatrix T := by
