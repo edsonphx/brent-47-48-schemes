@@ -1141,5 +1141,24 @@
       "FirstJetTraceEtaAudit",
       "FirstJetTraceNormalizationAudit"
     ]
+  },
+  {
+    "name": "cyclic-alternating-donor",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CyclicAlternatingForms",
+      "Brent.Paper2.Nonlinear.TracefreeQuadraticDivision",
+      "Brent.Paper2.Nonlinear.CyclicBasisTransport",
+      "Brent.Paper2.Nonlinear.DonorCyclicBasis",
+      "Brent.Paper2.Nonlinear.DonorCyclicNaturality",
+      "Brent.Paper2.Nonlinear.MarkedDonorCyclicBasis"
+    ],
+    "audits": [
+      "CyclicAlternatingFormsAudit",
+      "TracefreeQuadraticDivisionAudit",
+      "CyclicBasisTransportAudit",
+      "DonorCyclicBasisAudit",
+      "DonorCyclicNaturalityAudit",
+      "MarkedDonorCyclicBasisAudit"
+    ]
   }
 ]

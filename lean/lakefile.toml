@@ -266,3 +266,21 @@ name = "FirstJetTraceEtaAudit"
 
 [[lean_lib]]
 name = "FirstJetTraceNormalizationAudit"
+
+[[lean_lib]]
+name = "CyclicAlternatingFormsAudit"
+
+[[lean_lib]]
+name = "TracefreeQuadraticDivisionAudit"
+
+[[lean_lib]]
+name = "CyclicBasisTransportAudit"
+
+[[lean_lib]]
+name = "DonorCyclicBasisAudit"
+
+[[lean_lib]]
+name = "DonorCyclicNaturalityAudit"
+
+[[lean_lib]]
+name = "MarkedDonorCyclicBasisAudit"
