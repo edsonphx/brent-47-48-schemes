@@ -4,27 +4,30 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  kernel:
-    # Release compilation and axiom verification are owned by Google Cloud Batch.
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/')) && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/release/')) }}
+  route:
+    name: Select exact verification route
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    env:
-      ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+      head: ${{ steps.route.outputs.head }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Test change-scope policy
-        run: python3 .github/ci/test_classify_changes.py
-      - name: Classify exact checkout
-        id: scope
-        run: python3 .github/ci/classify_changes.py
+      - name: Test release verification policy
+        run: python3 .github/ci/test_release_gate.py
+      - name: Select verification route
+        id: route
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/ci/release_gate.py route
       - name: Production module naming
         run: |
           python3 - <<'PY'
@@ -43,6 +46,24 @@ jobs:
               raise SystemExit("Temporary development names in production:\n" + "\n".join(bad))
           print("Production names verified.")
           PY
+  local:
+    name: Local Lean kernel verification
+    needs: route
+    if: needs.route.outputs.mode == 'local'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test change-scope policy
+        run: python3 .github/ci/test_classify_changes.py
+      - name: Classify exact checkout
+        id: scope
+        run: python3 .github/ci/classify_changes.py
       - name: Document-only integrity verification
         if: steps.scope.outputs.mode == 'docs-only'
         run: |
@@ -90,3 +111,90 @@ jobs:
         with:
           name: lean-production-receipts
           path: receipts/
+  cloud1:
+    name: Await exact cloud receipt (window 1)
+    needs: [route]
+    if: needs.route.outputs.mode == 'cloud-pr'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      state: ${{ steps.await.outputs.state }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Await verified Google Cloud Batch status
+        id: await
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_HEAD: ${{ needs.route.outputs.head }}
+        run: python3 -u .github/ci/release_gate.py wait
+  cloud2:
+    name: Await exact cloud receipt (window 2)
+    needs: [route, cloud1]
+    if: needs.route.outputs.mode == 'cloud-pr' && needs.cloud1.outputs.state == 'continuing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      state: ${{ steps.await.outputs.state }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Await verified Google Cloud Batch status
+        id: await
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_HEAD: ${{ needs.route.outputs.head }}
+        run: python3 -u .github/ci/release_gate.py wait
+  cloud3:
+    name: Await exact cloud receipt (window 3)
+    needs: [route, cloud2]
+    if: needs.route.outputs.mode == 'cloud-pr' && needs.cloud2.outputs.state == 'continuing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      state: ${{ steps.await.outputs.state }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Await verified Google Cloud Batch status
+        id: await
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_HEAD: ${{ needs.route.outputs.head }}
+        run: python3 -u .github/ci/release_gate.py wait
+  kernel:
+    # Keep the required check name; a skipped local job must never authorize a release.
+    needs: [route, local, cloud1, cloud2, cloud3]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require exact verification result
+        env:
+          ROUTE_RESULT: ${{ needs.route.result }}
+          MODE: ${{ needs.route.outputs.mode }}
+          LOCAL: ${{ needs.local.result }}
+          CLOUD1: ${{ needs.cloud1.result }}
+          CLOUD2: ${{ needs.cloud2.result }}
+          CLOUD3: ${{ needs.cloud3.result }}
+          STATE1: ${{ needs.cloud1.outputs.state }}
+          STATE2: ${{ needs.cloud2.outputs.state }}
+          STATE3: ${{ needs.cloud3.outputs.state }}
+        run: |
+          set -euo pipefail
+          test "$ROUTE_RESULT" = success
+          case "$MODE" in
+            local) test "$LOCAL" = success ;;
+            cloud-verified) echo "Exact release tree already verified by Google Cloud Batch." ;;
+            cloud-pr)
+              if [[ "$CLOUD1:$STATE1" == success:verified || "$CLOUD2:$STATE2" == success:verified || "$CLOUD3:$STATE3" == success:verified ]]; then
+                echo "Exact release revision verified by Google Cloud Batch."
+              else
+                echo "No successful exact cloud receipt; release blocked." >&2
+                exit 1
+              fi ;;
+            *) echo "Unknown verification route." >&2; exit 1 ;;
+          esac
