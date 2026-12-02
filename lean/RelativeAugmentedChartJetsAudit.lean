@@ -1,0 +1,7 @@
+import Brent.Paper2.Residual.RelativeAugmentedChart
+
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_leading_binding
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_border_binding
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_final_row_binding
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_binding
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.dual_total_binding

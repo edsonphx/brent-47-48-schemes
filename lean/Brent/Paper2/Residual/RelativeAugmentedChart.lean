@@ -94,11 +94,70 @@ def scaledAugmented : Matrix Aug Aug (ZMod 3943) :=
   fun i j => if i.val<172 then ActualAnchor.augmentedMinor i j
     else ActualAnchor.schurPivot.det*ActualAnchor.augmentedMinor i j
 
+/-- The leading block is the unchanged rational physical minor. Its existing
+entrywise reduction is reused before checking the additional column and row. -/
+theorem derivative_leading_binding (i j : Fin 172) :
+    RationalReduction.good (p:=3943) (derivative i.castSucc j.castSucc) ∧
+      RationalReduction.red (p:=3943) (derivative i.castSucc j.castSucc)=
+        scaledAugmented i.castSucc j.castSucc := by
+  have hd : derivative i.castSucc j.castSucc=RationalAnchor.physicalMinor i j := by
+    rw [derivative, dif_pos i.isLt, RationalAnchor.physicalMinor,
+      Nonlinear.Receiving.cache_eq]
+    rfl
+  have hs : scaledAugmented i.castSucc j.castSucc=ActualAnchor.physicalMinor i j := by
+    rw [scaledAugmented, if_pos i.isLt, ActualAnchor.augmentedMinor,
+      ActualAnchor.cache_eq, Matrix.submatrix_apply, ActualAnchor.augmentedPhysical,
+      dif_pos i.isLt, ActualAnchor.physicalMinor, ActualAnchor.cache_eq]
+    rfl
+  rw [hd, hs]
+  exact RationalAnchor.physical_minor_binding i j
+
+/-- The additional original column, with the leading rows only. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem derivative_border_binding : ∀ i : Fin 172,
+    RationalReduction.good (p:=3943) (derivative i.castSucc (Fin.last 172)) ∧
+      RationalReduction.red (p:=3943) (derivative i.castSucc (Fin.last 172))=
+        scaledAugmented i.castSucc (Fin.last 172) := by
+  decide +kernel
+
+/-- The derivative of the original receiver five-minor at all original columns. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem derivative_final_row_binding : ∀ j : Aug,
+    RationalReduction.good (p:=3943) (derivative (Fin.last 172) j) ∧
+      RationalReduction.red (p:=3943) (derivative (Fin.last 172) j)=
+        scaledAugmented (Fin.last 172) j := by
+  decide +kernel
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem derivative_binding : ∀ i j : Aug,
     RationalReduction.good (p:=3943) (derivative i j) ∧
-      RationalReduction.red (p:=3943) (derivative i j)=scaledAugmented i j := by decide
+      RationalReduction.red (p:=3943) (derivative i j)=scaledAugmented i j := by
+  intro i j
+  by_cases hi : i.val<172
+  · let i' : Fin 172 := ⟨i.val,hi⟩
+    have hei : i'.castSucc=i := Fin.ext rfl
+    by_cases hj : j.val<172
+    · let j' : Fin 172 := ⟨j.val,hj⟩
+      have hej : j'.castSucc=j := Fin.ext rfl
+      rw [← hei, ← hej]
+      exact derivative_leading_binding i' j'
+    · have hej : j=Fin.last 172 := by
+        apply Fin.ext
+        change j.val=172
+        have := j.isLt
+        omega
+      rw [← hei, hej]
+      exact derivative_border_binding i'
+  · have hei : i=Fin.last 172 := by
+      apply Fin.ext
+      change i.val=172
+      have := i.isLt
+      omega
+    rw [hei]
+    exact derivative_final_row_binding j
 
 theorem scaled_unit : scaledAugmented.det≠0 := by
   let d : Aug → ZMod 3943 := fun i =>
