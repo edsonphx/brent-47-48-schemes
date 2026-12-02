@@ -202,14 +202,8 @@ theorem actual_quadratic (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     fin_cases g
     · exact h0.1
     · exact h1.1
-  have hl := even_mul he he
-  have hr' := even_sub (even_smul S he) (even_smul P even_one)
-  ext i j
-  by_cases hij : i.val/4=j.val/4
-  · have a := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)) (hb 0)
-    have d := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)) (hb 1)
-    fin_cases i <;> fin_cases j <;> norm_num [block,Fin.ofNat] at hij a d ⊢ <;> first | exact a | exact d
-  · rw [hl i j hij,hr' i j hij]
+  exact even_eq_of_blocks _ _ (even_mul he he)
+    (even_sub (even_smul S he) (even_smul P even_one)) hb
 
 theorem actual_left (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
     (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
@@ -424,5 +418,41 @@ theorem pfAdj_affine (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
   rw [block_add,block_smul,smul_add,smul_comm (pf (block (Gfull b x) g)) c,
     pfAdj_J0 b x hR g,pfAdj_J1 b u x hd hc hr hR hL g,
     Matrix.add_mul,Matrix.smul_mul]
+
+/-- On the original physical open, regularity of the reference pencil
+alone implies regularity of its alternating pairing. -/
+theorem actual_quadratic_of_reference_unit (b : GraphBase K)
+    (u : UnitOpen b.physical) (x : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0) :
+    refA b x*refA b x=refS b x • refA b x-refB b x • (1 : M8) :=
+  actual_quadratic b u x hd hc hr hR
+    (reference_pairing_unit b u hr x hR)
+
+theorem actual_inverse_of_reference_unit (b : GraphBase K)
+    (u : UnitOpen b.physical) (x c : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0)
+    (hq : AffineReferenceInverse.q (refS b x) (refB b x) c≠0) :
+    inv (refR b x+c • refU b x)=
+      (AffineReferenceInverse.q (refS b x) (refB b x) c)⁻¹ •
+        (refJ0 b x+c • refJ1 b x) :=
+  actual_inverse b u x c hd hc hr hR
+    (reference_pairing_unit b u hr x hR) hq
+
+/-- Both affine numerator products are certified without an additional
+pairing determinant assumption. This statement also holds at q = 0;
+only taking the inverse itself requires q ≠ 0. -/
+theorem actual_products_of_reference_unit (b : GraphBase K)
+    (u : UnitOpen b.physical) (x c : K)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (hR : (refR b x).det≠0) :
+    (refR b x+c • refU b x)*(refJ0 b x+c • refJ1 b x)=
+      AffineReferenceInverse.q (refS b x) (refB b x) c • (1 : M8) ∧
+    (refJ0 b x+c • refJ1 b x)*(refR b x+c • refU b x)=
+      AffineReferenceInverse.q (refS b x) (refB b x) c • (1 : M8) := by
+  have hL : (Lfull b x).det≠0 := reference_pairing_unit b u hr x hR
+  exact ⟨actual_left b u x c hd hc hr hR hL,
+    actual_right b u x c hd hc hr hR hL⟩
 
 end Brent.Paper2.Nonlinear.Receiving.ActualAffineInverse
