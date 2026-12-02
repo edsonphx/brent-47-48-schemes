@@ -27,8 +27,7 @@ def entry (j : Fin 448) : Fin 16 := Fin.ofNat 16 j.val
   have hc := ch.isLt
   have hk := k.isLt
   have he := e.isLt
-  simp [grade,column,Fin.val_ofNat]
-  omega
+  simp [grade,column,Fin.val_ofNat] <;> omega
 
 @[simp] theorem chart_column (g ch : Fin 2) (k : Fin 7) (e : Fin 16) :
     chartIndex (column g ch k e)=ch := by
@@ -37,8 +36,7 @@ def entry (j : Fin 448) : Fin 16 := Fin.ofNat 16 j.val
   have hc := ch.isLt
   have hk := k.isLt
   have he := e.isLt
-  simp [chartIndex,column,Fin.val_ofNat]
-  omega
+  simp [chartIndex,column,Fin.val_ofNat] <;> omega
 
 @[simp] theorem mon_column (g ch : Fin 2) (k : Fin 7) (e : Fin 16) :
     monIndex (column g ch k e)=k := by
@@ -47,8 +45,7 @@ def entry (j : Fin 448) : Fin 16 := Fin.ofNat 16 j.val
   have hc := ch.isLt
   have hk := k.isLt
   have he := e.isLt
-  simp [monIndex,column,Fin.val_ofNat]
-  omega
+  simp [monIndex,column,Fin.val_ofNat] <;> omega
 
 @[simp] theorem entry_column (g ch : Fin 2) (k : Fin 7) (e : Fin 16) :
     entry (column g ch k e)=e := by
@@ -57,15 +54,13 @@ def entry (j : Fin 448) : Fin 16 := Fin.ofNat 16 j.val
   have hc := ch.isLt
   have hk := k.isLt
   have he := e.isLt
-  simp [entry,column,Fin.val_ofNat]
-  omega
+  simp [entry,column,Fin.val_ofNat] <;> omega
 
 @[simp] theorem column_decode (j : Fin 448) :
     column (grade j) (chartIndex j) (monIndex j) (entry j)=j := by
   apply Fin.ext
   have hj := j.isLt
-  simp [column,grade,chartIndex,monIndex,entry,Fin.val_ofNat]
-  omega
+  simp [column,grade,chartIndex,monIndex,entry,Fin.val_ofNat] <;> omega
 
 def columnEquiv : (Fin 2 × Fin 2 × Fin 7 × Fin 16) ≃ Fin 448 where
   toFun x := column x.1 x.2.1 x.2.2.1 x.2.2.2
@@ -90,6 +85,37 @@ theorem unpack_pack (B : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
   ext i j
   simp only [unpackBlock,pack,grade_column,chart_column,mon_column,entry_column]
   fin_cases i <;> fin_cases j <;> rfl
+
+/-- Recover all 64 entries, including the forced zero off-diagonal
+blocks, from the 16 row-major entries of each even block. -/
+def unpack (w : Fin 448 → A) (ch : Fin 2) (k : Fin 7) :
+    Matrix (Fin 8) (Fin 8) A :=
+  fun i j => if i.val/4=j.val/4 then
+    unpackBlock w (Fin.ofNat 2 (i.val/4)) ch k
+      (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)
+  else 0
+
+theorem unpack_pack_full (B : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
+    (he : ∀ ch k,CrossProjectorBinding.Even8 (B ch k)) :
+    unpack (pack B)=B := by
+  funext ch k
+  ext i j
+  by_cases hij : i.val/4=j.val/4
+  · simp only [unpack,if_pos hij,unpack_pack]
+    let g : Fin 2 := Fin.ofNat 2 (i.val/4)
+    have hi := i.isLt
+    have hj := j.isLt
+    have ei : Fin.ofNat 8 (4*g.val+(Fin.ofNat 4 i.val).val)=i := by
+      apply Fin.ext
+      simp [g,Fin.val_ofNat] <;> omega
+    have ej : Fin.ofNat 8 (4*g.val+(Fin.ofNat 4 j.val).val)=j := by
+      apply Fin.ext
+      simp [g,Fin.val_ofNat] <;> omega
+    change B ch k (Fin.ofNat 8 (4*g.val+(Fin.ofNat 4 i.val).val))
+      (Fin.ofNat 8 (4*g.val+(Fin.ofNat 4 j.val).val))=B ch k i j
+    rw [ei,ej]
+  · simp [unpack,hij,he ch k i j hij]
+
 
 theorem pack_zero_blocks (B : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
     (h : pack B=0) (g ch : Fin 2) (k : Fin 7) : block (B ch k) g=0 := by
@@ -185,6 +211,24 @@ theorem actual_coeff_even {b : GraphBase K} {v : Input K} {l m : K}
 
 def actualVector (b : GraphBase K) (v : Input K) (l m : K) : Fin 448 → K :=
   pack (oddMatrix b v l m)
+
+theorem actual_unpack {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) :
+    unpack (actualVector b v l m)=oddMatrix b v l m :=
+  unpack_pack_full _ (actual_coeff_even o)
+
+theorem actual_unpack_numerators {A : Type*} [CommRing A] (f : K →+* A)
+    {b : GraphBase K} {v : Input K} {l m : K} (o : OpenChart b v l m)
+    (hp : (chartCoeff b l m).ccd≠0)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (c d : A) (hc : CubicReduction.eval (CubicReduction.mapCoeff f (chartCoeff b l m)) c d=0) :
+    numerator f b v l m 0 c d =
+      liftSeven f (unpack (actualVector b v l m) 0) 0 c d ∧
+    numerator f b v l m 1 c d =
+      liftSeven f (unpack (actualVector b v l m) 1) 1 c d := by
+  rw [actual_unpack o]
+  exact ⟨left_lift_odd f o hp hR hO c d hc,right_lift_odd f o hp hR hO c d hc⟩
+
 
 theorem actual_coeff_zero {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (hz : actualVector b v l m=0) :
