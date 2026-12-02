@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
+import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
 import Brent.Paper2.Nonlinear.ActualMarkedOddClosure
 import Brent.Paper2.Residual.ActualReceiverFinalComposition
 
@@ -11,9 +11,9 @@ namespace Brent.Paper2
 /-- Compatibility of the original physical receiving family. -/
 theorem dps48_receiving_compatible :
     Residual.ActualPhysicalClosure.ReceivingCompatible :=
-  Residual.ActualReceiverFinalComposition.receiving_of_two_commutes
-    (Nonlinear.Receiving.ActualGraphDerivativeClosure.actual_marked_cross 0)
-    (Nonlinear.Receiving.ActualMarkedOddClosure.actual_odd_commute 0)
+  Nonlinear.MarkedDescentFinal.marked_receiving
+    (Nonlinear.Receiving.ActualGraphCrossClosure.actual_cross_zeros 0)
+    (Nonlinear.Receiving.ActualMarkedOddClosure.actual_odd_zeros 0)
 
 /-- Local Krull dimension at the unchanged ordered DPS48 point. -/
 theorem dps48_local_dimension : ringKrullDim DPS48LocalRing=151 :=

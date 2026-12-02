@@ -24,12 +24,6 @@ theorem boundary_rows_of_left (hx : LeftCrossZeros) (i : Fin 64) :
   rw [← evalIndex_decode i,boundary_physical_binding]
   rw [hB _] <;> rfl
 
-theorem oddZeros_of_cross_and_rulings
-    (hx : MarkedDescentChart.CrossZeros)
-    (h3 : CubicRulingClosure) (h2 : QuadraticRulingClosure) :
-    MarkedDescentChart.OddZeros :=
-  oddZeros_of_physical_closure hx (boundaryClosure_of_cross hx) h3 h2
-
 /-- The 447+1 alternative no longer needs a finite-boundary premise.
 Only the actual cross closure, cubic ruling and one physical
 coordinate remain. -/

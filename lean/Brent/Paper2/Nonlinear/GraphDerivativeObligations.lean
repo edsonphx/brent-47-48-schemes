@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphCertificateClosure
 import Brent.Paper2.Nonlinear.DerivativeRepair
+import Brent.Paper2.Nonlinear.DerivativeClosureRows
 import Brent.Paper2.Nonlinear.MarkedDefect1
 
 /-! development contributor, independent graph-to-generic route, pinned to 81751ee.
@@ -36,21 +37,9 @@ theorem diagonalRows_from_reduced_tangent (b : GraphBase K) (l m c d : K)
     (s : Fin 2) (i : Fin 16) :
     (∑ j,CrossPolynomialOperator.row (CrossPolynomialOperator.physicalData b l m)
       g c d (diagonalIndex s i) j*
-        actualDerivativeVector b (PhysicalReference.rulingRatio b) l m h g j)=0 := by
-  let p := PhysicalReference.rulingRatio b
-  let x := Fin.ofNat 8 (4*g.val+i.val/4)
-  let y := Fin.ofNat 8 (4*(CrossPolynomialOperator.other g).val+i.val%4)
-  let n := movingReduced b p l m h s x y
-  obtain ⟨hc,hd,hcc,hcd,hdd⟩ := hGraph s x y
-  have he := derivative_eval n (diagonalChartJet b l m)
-    (diagonalChartJet b m l) hc hd hcc hcd hdd (hDegree s x y)
-  have hz : (CubicReduction.eval n (diagonalChartJet b l m)
-      (diagonalChartJet b m l)).snd=0 := hDiag s x y
-  rw [hz,diagonalChartJet_fst,diagonalChartJet_fst] at he
-  simp_rw [actual_diagonal_row]
-  unfold actualDerivativeVector
-  rw [diagonal_row_action]
-  exact he.symm
+        actualDerivativeVector b (PhysicalReference.rulingRatio b) l m h g j)=0 :=
+  DerivativeClosure.oddSlice_diagonal_row_from_reduced_tangent b l m c d h g
+    hDiag hGraph hDegree s i
 end Diagonal
 
 section Graph

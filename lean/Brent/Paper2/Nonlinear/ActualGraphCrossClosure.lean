@@ -1,4 +1,9 @@
-import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
+import Brent.Paper2.Nonlinear.MovingDiagonalCross
+import Brent.Paper2.Nonlinear.GraphEvenPencilBalance
+import Brent.Paper2.Nonlinear.MovingCrossMixedDegree
+import Brent.Paper2.Nonlinear.MovingArchiveAxisTransport
+import Brent.Paper2.Nonlinear.GraphCertificateClosure
+import Brent.Paper2.Nonlinear.DerivativeRepair
 import Brent.Paper2.Nonlinear.CrossJetWeightedRows
 import Brent.Paper2.Nonlinear.MarkedEvenCentralizer
 
@@ -127,7 +132,7 @@ theorem actual_weighted_rows (h g : Fin 2) (i : Fin 96) :
       apply GraphConstant.cross_constant_divisibility a g _ (diagonalIndex s t)
         (by simp [diagonalIndex])
       rw [hv]
-      exact GraphDerivative.diagonalRows_from_reduced_tangent b l m 0 0 h g
+      exact DerivativeClosure.oddSlice_diagonal_row_from_reduced_tangent b l m 0 0 h g
         (actual_diagonal_tangent o h) (actual_constant_coefficients o h)
         (actual_reduced_degree o h) s t
 
