@@ -72,20 +72,20 @@ theorem border_schur_value :
 
 theorem packed_border_schur_value :
     (PhysicalWitness.minorCol172.getD 172 0 : ZMod 3943) -
-      (((fun (_ : Fin 1) (k : Fin 172) =>
+      (((Matrix.of fun (_ : Fin 1) (k : Fin 172) =>
           ((PhysicalWitness.minorCols.getD k.val #[]).getD 172 0 : ZMod 3943)) *
         leftInverseWitness *
-        (fun (k : Fin 172) (_ : Fin 1) =>
+        (Matrix.of fun (k : Fin 172) (_ : Fin 1) =>
           (PhysicalWitness.minorCol172.getD k.val 0 : ZMod 3943))) 0 0) = (2052 : ZMod 3943) := by
   rw [Matrix.mul_assoc, packed_border_solution]
   exact border_schur_value
 
 theorem packed_border_schur_ne_zero :
     (PhysicalWitness.minorCol172.getD 172 0 : ZMod 3943) -
-      (((fun (_ : Fin 1) (k : Fin 172) =>
+      (((Matrix.of fun (_ : Fin 1) (k : Fin 172) =>
           ((PhysicalWitness.minorCols.getD k.val #[]).getD 172 0 : ZMod 3943)) *
         leftInverseWitness *
-        (fun (k : Fin 172) (_ : Fin 1) =>
+        (Matrix.of fun (k : Fin 172) (_ : Fin 1) =>
           (PhysicalWitness.minorCol172.getD k.val 0 : ZMod 3943))) 0 0) ≠ 0 := by
   rw [packed_border_schur_value]
   decide +kernel

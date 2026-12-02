@@ -21,7 +21,6 @@ theorem natural_border_column_sum (i : Fin 172) :
   have hrange : (List.range 172).Nodup := List.nodup_range
   rw [← List.sum_toFinset _ hrange]
   rw [List.toFinset_range, Finset.sum_range]
-  rfl
 
 theorem border_column_product_eq_cast (i : Fin 172) :
     (∑ k : Fin 172, leftInverseWitness i k *
@@ -39,9 +38,9 @@ theorem border_column_solution (i : Fin 172) :
 
 theorem packed_border_solution :
     leftInverseWitness *
-      (fun (i : Fin 172) (_ : Fin 1) =>
+      (Matrix.of fun (i : Fin 172) (_ : Fin 1) =>
         (PhysicalWitness.minorCol172.getD i.val 0 : ZMod 3943)) =
-      (fun (i : Fin 172) (_ : Fin 1) =>
+      (Matrix.of fun (i : Fin 172) (_ : Fin 1) =>
         (PhysicalWitness.borderValues.getD i.val 0 : ZMod 3943)) := by
   apply Matrix.ext
   intro i j
