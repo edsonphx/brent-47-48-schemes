@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.Agent25SpectralDet
+import Brent.Paper2.Nonlinear.MappedActualCubic
 
 /-! Characteristic-polynomial equality for the actual cross
 operator. No non-zero-divisor hypothesis on the cubic quotient
@@ -50,39 +51,28 @@ theorem mapC3 (e : A →+* B) (M : Matrix (Fin 4) (Fin 4) A) :
     e (SmallDet.c3 M)=SmallDet.c3 (M.map e) := by
   simp [SmallDet.c3,Matrix.map_apply]
 
-/-- Polynomial equality in the two independent chart coordinates.
-The existing exact field identity holds at EVERY field assignment;
-the infinite-field polynomial extensionality theorem (not a finite
-or modular sample) therefore supplies its full polynomial lift. -/
+/-- The actual chart determinant identity is already established
+coefficient by coefficient over every target commutative ring.
+Use that identity directly, rather than a second polynomial
+extensionality argument over field-valued points. -/
+theorem mapped_cubic (f : K →+* A) {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (c d : A) :
+    detGap (referenceH f b m d-referenceH f b l c)=
+      CubicReduction.eval (CubicReduction.mapCoeff f (chartCoeff b l m)) c d := by
+  have h := MappedActualCubic.actual_cubic_map f o c d
+  change SmallDet.det4 (blk (referenceH f b m d-referenceH f b l c) 0)-
+    SmallDet.det4 (blk (referenceH f b m d-referenceH f b l c) 1)=_ at h
+  rw [SmallDet.det4_eq,SmallDet.det4_eq] at h
+  exact h
+
+/-- Specialize the same coefficientwise identity to the free ring.
+No domain cancellation or interpolation is required for this step. -/
 theorem free_cubic {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
     detGap (referenceH (MvPolynomial.C : K →+* Free K) b m (MvPolynomial.X 1)-
       referenceH (MvPolynomial.C : K →+* Free K) b l (MvPolynomial.X 0))=
-      cubicPoly K (chartCoeff b l m) := by
-  apply MvPolynomial.funext
-  intro a
-  let e : Free K →+* K := MvPolynomial.eval a
-  change e _=e _
-  have he : e.comp MvPolynomial.C=RingHom.id K := by
-    ext x
-    simp [e]
-  rw [mapGap,Matrix.map_sub,mapH,mapH,he]
-  have h := chart_expansion (EtaArchive.actualSource b) v l m (a 0) (a 1)
-    o.graph.physical o.donor o.intertwiner
-    (S_factor (EtaArchive.actualSource b) v l m o.sum o.prod)
-    o.shiftL o.shiftR o.gramL o.gramR
-  have hchart : referenceH (RingHom.id K) b m (a 1)-
-      referenceH (RingHom.id K) b l (a 0)=chart b l m (a 0) (a 1) := by
-    unfold referenceH chart chartConstant
-    simp only [Matrix.map_id,smul_neg]
-    abel
-  have hx (i : Fin 2) : e (MvPolynomial.X i)=a i := by simp [e]
-  rw [hx,hx,hchart]
-  unfold detGap
-  rw [← SmallDet.det4_eq,← SmallDet.det4_eq]
-  change detDiff (chart b l m (a 0) (a 1))=e _
-  rw [h]
-  simp [e,cubicPoly,CubicReduction.eval,CubicReduction.mapCoeff]
+      cubicPoly K (chartCoeff b l m) :=
+  mapped_cubic (MvPolynomial.C : K →+* Free K) o (MvPolynomial.X 0) (MvPolynomial.X 1)
 
 /-- In the free ring, c3, c1 and the constant coefficient agree;
 the difference of c2 is exactly the determinant defect times a
@@ -161,18 +151,6 @@ theorem free_coefficients {b : GraphBase K} {v : Input K} {l m : K}
   rw [show blk T 0=blk M 0*blk J 0 from blockAt8_left M J hM 0 0,
     show blk T 1=blk M 1*blk J 1 from blockAt8_left M J hM 1 1]
   exact hmiddle
-
-/-- Evaluation into an arbitrary commutative ring, rather than
-localization of the cubic coordinate ring. -/
-theorem mapped_cubic (f : K →+* A) {b : GraphBase K} {v : Input K} {l m : K}
-    (o : OpenChart b v l m) (c d : A) :
-    detGap (referenceH f b m d-referenceH f b l c)=
-      CubicReduction.eval (CubicReduction.mapCoeff f (chartCoeff b l m)) c d := by
-  let e := MvPolynomial.eval₂Hom f (![c,d] : Fin 2 → A)
-  have he : e.comp MvPolynomial.C=f := by ext x; simp [e]
-  have h := congrArg e (free_cubic o)
-  simp only [mapGap,Matrix.map_sub,mapH,he] at h
-  simpa [e,cubicPoly,CubicReduction.eval,CubicReduction.mapCoeff] using h
 
 theorem charpoly_of_cubic_det (f : K →+* A)
     {b : GraphBase K} {v : Input K} {l m : K}
