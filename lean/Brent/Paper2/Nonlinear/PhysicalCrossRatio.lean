@@ -3,7 +3,7 @@ import Brent.Paper2.Nonlinear.SingularPhysicalResolvent
 
 /-! The original physical cross ratio extends over singular Q. -/
 namespace Brent.Paper2.Nonlinear.Receiving.PhysicalCrossRatio
-open PhysicalSource ActualNumerators
+open PhysicalSource SourceAlternating ActualNumerators
 open PhysicalReference (refR)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
