@@ -62,7 +62,7 @@ theorem cross_of_common_reference (D H G N J : M8 (K:=K)) (q : K)
   calc
     B*D*J*(C*D) = B*W*C*D := by dsimp [W]; noncomm_ring
     _ = W*(B*C)*D := by
-      rw [← mul_assoc B W C,hBW.eq] <;> noncomm_ring
+      rw [hBW.eq] <;> noncomm_ring
     _ = W*(C*B)*D := by rw [hBC.eq]
     _ = C*W*B*D := by
       rw [← mul_assoc W C B,← hCW.eq] <;> noncomm_ring
