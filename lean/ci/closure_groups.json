@@ -516,10 +516,14 @@
   {
     "name": "bordered-matrix-determinants",
     "targets": [
-      "Brent.LinearAlgebra.BorderedMatrix"
+      "Brent.LinearAlgebra.BorderedMatrix",
+      "Brent.LinearAlgebra.BorderedMatrixNonzero",
+      "Brent.LinearAlgebra.FiniteMatrixBorder"
     ],
     "audits": [
-      "BorderedMatrixAudit"
+      "BorderedMatrixAudit",
+      "BorderedMatrixNonzeroAudit",
+      "FiniteMatrixBorderAudit"
     ]
   },
   {
@@ -705,11 +709,13 @@
   {
     "name": "gaussian-inverse-correctness",
     "targets": [
-      "Brent.Paper2.Residual.GaussianInverseCorrectness"
+      "Brent.Paper2.Residual.GaussianInverseCorrectness",
+      "Brent.Paper2.Residual.GaussianInverseUniqueness"
     ],
     "audits": [
       "GaussianEliminationMatrixStepAudit",
-      "GaussianInverseCorrectnessAudit"
+      "GaussianInverseCorrectnessAudit",
+      "GaussianInverseUniquenessAudit"
     ]
   },
   {

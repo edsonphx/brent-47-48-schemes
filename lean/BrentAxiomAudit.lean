@@ -55,6 +55,7 @@ import GaussianEliminationRowsAudit
 import GaussianEliminationShapeAudit
 import GaussianEliminationStagesAudit
 import GaussianInputOutputRowsAudit
+import GaussianInverseUniquenessAudit
 import GaussianInverseCorrectnessAudit
 import GaussianPivotAudit
 import GaussianPivotNormalizationAudit
@@ -70,6 +71,8 @@ import GraphFrameDeterminantsAudit
 import FrameContractionAudit
 import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
+import BorderedMatrixNonzeroAudit
+import FiniteMatrixBorderAudit
 import Lean.Util.CollectAxioms
 import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
