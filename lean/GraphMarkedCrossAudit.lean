@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.GraphMarkedCrossClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphOddSlice.actual_reduced_degree
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_graph_derivative
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_odd_axis
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_single_axis
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_marked_cross
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_first_marked_commutation
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_second_marked_commutation
+#print axioms Brent.Paper2.Nonlinear.GraphMarkedCrossClosure.actual_square_commutation

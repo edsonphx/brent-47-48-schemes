@@ -611,6 +611,10 @@ import Brent.Paper2.Residual.ActualOddReferenceCyclicity
 import Brent.Paper2.Nonlinear.OddReferenceCorrection
 import Brent.Paper2.Nonlinear.PhysicalParityInvolution
 import Brent.Paper2.Nonlinear.ParityBoundaryCoefficients
+import Brent.Paper2.Nonlinear.RegularFractionTransport
+import Brent.Paper2.Nonlinear.MatrixFractionTransport
+import Brent.Paper2.Nonlinear.UnitReferenceCommutation
+import Brent.Paper2.Nonlinear.GraphMarkedCrossClosure
 import Brent.Paper2.Nonlinear.ParityGraphFrames
 import Brent.Paper2.Nonlinear.GraphParityInvolution
 import Brent.Paper2.Nonlinear.ParityGaugeAlgebra
@@ -621,8 +625,12 @@ import Brent.Paper2.Nonlinear.ActualOddReceivingParameters
 import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
 import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
 import Brent.Paper2.Nonlinear.ActualOddMixingTransport
+import Brent.Paper2.Nonlinear.GraphDiagonalOdd
+import Brent.Paper2.Nonlinear.OddReferenceMarkedClosure
+import Brent.Paper2.Nonlinear.AlternatingPairingDiagonal
 import Brent.Paper2.Nonlinear.PhysicalParitySourceTransport
 import Brent.Paper2.Nonlinear.ActualParityReceivingCoefficients
+import Brent.Paper2.Nonlinear.GraphReducedOddDiagonal
 import Brent.Paper2.Nonlinear.SourceParityInvolution
 import Brent.Paper2.Nonlinear.SourceParityMatrix
 import Brent.Paper2.Nonlinear.ParityEtaCoefficients

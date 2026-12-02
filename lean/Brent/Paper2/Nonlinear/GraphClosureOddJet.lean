@@ -102,7 +102,7 @@ theorem diagonal_odd_numerator_physical (b : GraphBase K)
   rw [← hq,add_smul,one_smul]
   abel
 
-theorem diagonal_odd_numerator_agent28 (b : GraphBase K)
+theorem diagonal_odd_numerator_from_axis_coefficients (b : GraphBase K)
     (u : GraphReflection.GraphOpen b) (l m : K)
     (hne : l≠m) (hp : l*m= -b.A) (h : Fin 2) :
     ringAffine (OddJetCoefficients.physicalOddAffine b
