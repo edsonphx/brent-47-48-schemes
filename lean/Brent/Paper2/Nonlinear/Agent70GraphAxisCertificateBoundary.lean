@@ -162,8 +162,8 @@ theorem rowOfY_delta (b : GraphBase K) (u : GraphOpen b) (a t : K) :
     rowOfY b (planeDelta b a t)=
       ![planeEll b a t,planeAo b a t 0 0,planeAo b a t 0 1,planeAo b a t 1 0] := by
   have hb : planeDelta b a t 0 1/(gauge b).B 0 1=t-(gauge b).bv := by
-    simp [planeDelta,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    field_simp [B01_ne b u] <;> ring
+    simp [planeDelta,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] <;>
+      field_simp [B01_ne b u] <;> ring
   have ha : planeDelta b a t 0 0-(t-(gauge b).bv)*(gauge b).B 0 0=
       a-(gauge b).av := by
     simp [planeDelta,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
@@ -185,8 +185,9 @@ theorem graph_plane_qo (b : GraphBase K) (u : GraphOpen b) (a t : K) :
   change 1+planeEll b a t=_
   unfold planeEll planeLg graphLg
   have h := lv_formula b
+  field_simp [u.physical.z1] at h
   field_simp [lv_ne b u,u.physical.z1]
-  linear_combination (b.z+1)*h
+  linear_combination h
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent70GraphAxisCertificate
