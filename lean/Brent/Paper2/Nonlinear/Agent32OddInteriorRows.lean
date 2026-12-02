@@ -167,13 +167,16 @@ theorem all_point_rows (s : OddJetCoefficient.Sample A)
       omega
     have hty : ty=0 ∨ ty=1 ∨ ty=2 := by
       fin_cases ty <;> simp
-    rcases hty with h | h | h
-    · rw [← he,h,swap_action,hSwap]
-      rfl
-    · rw [← he,h,central_action_left,hL]
-      rfl
-    · rw [← he,h,central_action_right,hR]
-      rfl
+    have hrow : action s (evalSeven s B) (interiorIndex g ty t)=0 := by
+      rcases hty with h | h | h
+      · rw [h,swap_action]
+        exact congrFun (hSwap g) t
+      · rw [h,central_action_left]
+        exact congrFun (hL g) t
+      · rw [h,central_action_right]
+        exact congrFun (hR g) t
+    change action s (evalSeven s B) i=0
+    exact (congrArg (action s (evalSeven s B)) he.symm).trans hrow
   · let ch : Fin 2 := Fin.ofNat 2 ((i.val-96)/4)
     let p : Fin 4 := Fin.ofNat 4 (i.val-96)
     have he : traceIndex ch p=i := by
@@ -181,8 +184,10 @@ theorem all_point_rows (s : OddJetCoefficient.Sample A)
       have hlt := i.isLt
       simp [traceIndex,ch,p,Fin.val_ofNat]
       omega
-    rw [← he,trace_action,hTr]
-    rfl
+    have hrow : action s (evalSeven s B) (traceIndex ch p)=0 :=
+      (trace_action s (evalSeven s B) ch p).trans (hTr ch p)
+    change action s (evalSeven s B) i=0
+    exact (congrArg (action s (evalSeven s B)) he.symm).trans hrow
 
 /-- Ruling and first-jet interior rows are literally the same
 polynomial operator; their different terminal rows are external
