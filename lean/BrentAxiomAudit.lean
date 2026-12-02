@@ -1,4 +1,5 @@
 import Brent
+import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
 import SpectralDescentAxiomAudit

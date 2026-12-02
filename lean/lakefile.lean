@@ -50,3 +50,5 @@ lean_lib FormalCoordinateFoundationsAudit
 
 @[default_target]
 lean_lib BrentAxiomAudit
+
+lean_lib MatrixQuadraticResolventAudit
