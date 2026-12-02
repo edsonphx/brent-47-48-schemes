@@ -31,10 +31,10 @@ set_option maxHeartbeats 0 in
 theorem word02 (b : Base K) : word b 0 2=word b 2 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
+    (simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
       flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
       Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
-      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -42,10 +42,10 @@ set_option maxHeartbeats 0 in
 theorem word03 (b : Base K) : word b 0 3=word b 3 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
+    (simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
       flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
       Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
-      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -53,10 +53,10 @@ set_option maxHeartbeats 0 in
 theorem word23 (b : Base K) : word b 2 3=word b 3 2 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
+    (simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
       flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
       Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
-      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring)
 
 theorem det_next (b : Base K) (h : Fin 4) :
     (P (next b h) 1).det=(P b 1).det := by

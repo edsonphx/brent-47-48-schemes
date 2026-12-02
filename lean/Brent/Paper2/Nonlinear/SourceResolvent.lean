@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.PhysicalReference
+import Brent.Paper2.Nonlinear.PhysicalReferenceMap
 import Brent.Paper2.Nonlinear.NormalizedPairing
 import Brent.Paper2.Nonlinear.RootFreeEven
 

@@ -12,12 +12,15 @@
     "name": "root-free-even-resolvent",
     "targets": [
       "Brent.Paper2.Nonlinear.RootFreeResolvent",
-      "Brent.Paper2.Nonlinear.MatrixQuadraticResolvent"
+      "Brent.Paper2.Nonlinear.MatrixQuadraticResolvent",
+      "Brent.Paper2.Nonlinear.SourceResolvent"
     ],
     "audits": [
       "RootFreeEvenAudit",
       "RootFreeResolventAudit",
-      "MatrixQuadraticResolventAudit"
+      "MatrixQuadraticResolventAudit",
+      "PhysicalReferenceMapAudit",
+      "SourceResolventAudit"
     ]
   },
   {
