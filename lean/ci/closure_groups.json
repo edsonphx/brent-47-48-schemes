@@ -842,5 +842,15 @@
       "RelativeReceivingRootAudit",
       "RelativeAggregateRegularAudit"
     ]
+  },
+  {
+    "name": "physical-reference-cubic-balance",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalCubicChart",
+      "Brent.Paper2.Nonlinear.ActualCrossReduction"
+    ],
+    "audits": [
+      "PhysicalResolventBalanceAudit"
+    ]
   }
 ]

@@ -47,7 +47,7 @@ theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}
     let q := chartCoeff b l m
     q.ccc=0 ∧ q.ddd=0 ∧
       q.ccd*mixRight s l m 0=q.cdd*mixLeft s l m 0 :=
-  actual_cubic_coefficients b v o.graph o.donor o.intertwiner o.Qunit
+  actual_cubic_coefficients_of_reference b v o.graph o.donor o.Qunit
     o.ruling o.p0 o.ec o.r o.fixed o.mobius l m o.distinct o.sum o.prod
     o.shiftL o.shiftR o.refL o.refR o.gramL o.gramR
 
