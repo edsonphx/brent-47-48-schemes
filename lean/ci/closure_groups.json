@@ -801,12 +801,14 @@
   {
     "name": "physical-witness-natural-border",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur"
     ],
     "audits": [
       "RangeSumSupportAudit",
       "ActualAnchorNaturalWitnessBorderAudit",
-      "ActualAnchorNaturalWitnessBorderSumAudit"
+      "ActualAnchorNaturalWitnessBorderSumAudit",
+      "ActualAnchorNaturalWitnessBorderCastAudit",
+      "ActualAnchorNaturalWitnessSchurAudit"
     ]
   },
   {
