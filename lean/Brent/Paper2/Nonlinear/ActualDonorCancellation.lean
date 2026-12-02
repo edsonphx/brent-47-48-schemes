@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualDonorDivision
+import Brent.Paper2.Nonlinear.ActualDonorUnits
 import Brent.Paper2.Nonlinear.ActualNumerators
 import Brent.Paper2.Nonlinear.ActualRulingRatio
 
@@ -403,5 +404,65 @@ theorem graph_root_velocity (b : GraphBase K) (p l m dl : K)
   refine ⟨hv,?_⟩
   rw [hv]
   exact div_ne_zero (neg_ne_zero.mpr hD) hd
+
+/-- The pole-cleared identity uses the actual ruling direction and
+both root equations. A single S-unit certificate suffices; the two
+shift units, donor polynomial unit, scalar ratio and Möbius relation
+are consequences rather than independent physical hypotheses. -/
+theorem rulingF_binding_actual (b : GraphBase K)
+    (u : GraphReflection.GraphOpen b) (v : Input K) (l m : K) (h : Fin 2)
+    (hd : (D b.physical 1).det≠0)
+    (href : (Lrow b 1).det≠0) (hr : b.physical.r≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hM : (ActualRulingRatio.rulingMatrix b).det≠0)
+    (h0 : ruling b (gauge b) 0≠0)
+    (hu : (S (EtaArchive.actualSource b) v).det≠0)
+    (hne : l≠m)
+    (hs : l+m= -cg b.physical-v.u*ruling b (gauge b) 1)
+    (hp : l*m=v.u*ruling b (gauge b) 0-b.A) :
+    let p := PhysicalReference.rulingRatio b
+    (rulingN b p l-l*rulingD p l) •
+      (ActualAffineInverse.Lfull b l*
+        oddCoefficient (EtaArchive.actualSource b) v
+          (mixLeft (EtaArchive.actualSource b) l m) h)=rulingF b p l h := by
+  dsimp only
+  have hS := S_factor (EtaArchive.actualSource b) v l m hs hp
+  obtain ⟨hl,hm⟩ := shift_units_of_S (EtaArchive.actualSource b) v l m hS hu
+  have hδ := ActualDonorUnits.delta_of_reference b.physical u.physical hd
+  have hratio := actual_boundary_ratio b u hδ hM h0
+  have hmob : rulingD (PhysicalReference.rulingRatio b) l*m=
+      rulingN b (PhysicalReference.rulingRatio b) l :=
+    (actual_ruling_roots b v l m h0 hs hp).1
+  exact rulingF_binding b u v _ l m h hd href hr he hS hl hm hne hratio hmob
+
+/-- On the graph, Q itself is the product of the two donor shifts.
+This exact identity works in either root order and removes the
+extra root-factorization assumption from graph cancellation. -/
+theorem Q_graph_factor (b : GraphBase K) (l m : K)
+    (hs : l+m= -cg b.physical) (hp : l*m= -b.A) :
+    Q b=shift (X b) l*shift (X b) m := by
+  rw [shift_product,hs,hp,Q,cache_eq]
+  simp only [neg_smul,sub_eq_add_neg]
+
+/-- At a graph root the original donor numerator has no eta
+remainder; division is exact on the indicated open chart. -/
+theorem donor_factor_graph (b : GraphBase K)
+    (u : GraphReflection.GraphOpen b) (l m : K)
+    (hd : (D b.physical 1).det≠0)
+    (href : (Lrow b 1).det≠0) (hr : b.physical.r≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hs : l+m= -cg b.physical) (hp : l*m= -b.A)
+    (h : Fin 2) :
+    shift (X b) l*V b l h=l • Ba b h-Bc b h ∧
+    shift (X b) m*V b m h=m • Ba b h-Bc b h := by
+  have hl : qscalar b l=0 := by
+    unfold qscalar
+    linear_combination l*hs-hp
+  have hm : qscalar b m=0 := by
+    unfold qscalar
+    linear_combination m*hs-hp
+  constructor
+  · simpa only [hl,zero_smul,add_zero] using donor_factor b u hd href hr he l h
+  · simpa only [hm,zero_smul,add_zero] using donor_factor b u hd href hr he m h
 
 end Brent.Paper2.Nonlinear.Receiving.ActualDonorCancellation
