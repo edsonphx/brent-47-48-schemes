@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.FirstJetCrossQuotient
+import Brent.Paper2.Nonlinear.FirstJetCrossQuotientData
 import Brent.Paper2.Nonlinear.FirstJetTraceEta
 import Brent.Paper2.Nonlinear.FirstJetCrossRemainderSplit
 import Brent.Paper2.Nonlinear.DonorEvenResolvent
