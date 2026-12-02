@@ -894,5 +894,14 @@
     "audits": [
       "GraphAxisCertificateAudit"
     ]
+  },
+  {
+    "name": "singular-physical-source",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SingularPhysicalSource"
+    ],
+    "audits": [
+      "SingularPhysicalSourceAudit"
+    ]
   }
 ]
