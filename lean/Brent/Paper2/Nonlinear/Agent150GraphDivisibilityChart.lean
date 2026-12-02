@@ -87,10 +87,10 @@ theorem graphCoords_surjective (b : GraphBase K) (u : GraphOpen b)
   refine ⟨a,t,?_,?_⟩
   · rw [graphCoord_affine]
     dsimp [a,t]
-    field_simp [hD] <;> unfold coordDet <;> ring
+    field_simp [hD] <;> simp only [coordDet] <;> ring
   · rw [graphCoord_affine]
     dsimp [a,t]
-    field_simp [hD] <;> unfold coordDet <;> ring
+    field_simp [hD] <;> simp only [coordDet] <;> ring
 
 def evalScalarFive (p : Fin 5 → K) (c d : K) : K :=
   p 0*c+p 1*d+p 2*c^2+p 3*c*d+p 4*d^2
@@ -110,10 +110,18 @@ theorem scalarFive_zero_of_plane_zero (b : GraphBase K) (u : GraphOpen b)
   have h4 := hh 0 (-1)
   have h5 := hh 1 1
   unfold evalScalarFive at h1 h2 h3 h4 h5
-  have e0 : p 0=0 := by linear_combination (1/2 : K)*(h1-h2)
-  have e1 : p 1=0 := by linear_combination (1/2 : K)*(h3-h4)
-  have e2 : p 2=0 := by linear_combination (1/2 : K)*(h1+h2)
-  have e4 : p 4=0 := by linear_combination (1/2 : K)*(h3+h4)
+  have e0 : p 0=0 := by
+    have htwo : 2*(p 0)=0 := by linear_combination h1-h2
+    exact (mul_eq_zero.mp htwo).resolve_left (by norm_num)
+  have e1 : p 1=0 := by
+    have htwo : 2*(p 1)=0 := by linear_combination h3-h4
+    exact (mul_eq_zero.mp htwo).resolve_left (by norm_num)
+  have e2 : p 2=0 := by
+    have htwo : 2*(p 2)=0 := by linear_combination h1+h2
+    exact (mul_eq_zero.mp htwo).resolve_left (by norm_num)
+  have e4 : p 4=0 := by
+    have htwo : 2*(p 4)=0 := by linear_combination h3+h4
+    exact (mul_eq_zero.mp htwo).resolve_left (by norm_num)
   have e3 : p 3=0 := by linear_combination h5-h1-h3
   funext k
   fin_cases k <;> assumption
