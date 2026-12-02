@@ -195,7 +195,7 @@
   {
     "name": "transport-decoding",
     "targets": [
-      "Brent.Paper2.Archive.Transport.SourceData"
+      "Brent.Paper2.Archive.Transport.Coefficient00"
     ],
     "audits": [
       "ArchiveTransportBase64Audit",
@@ -215,7 +215,9 @@
       "ArchiveTransportDictionaryAudit",
       "ArchiveTransportDecodeAudit",
       "ArchiveTransportDataAudit",
-      "ArchiveTransportSourceDataAudit"
+      "ArchiveTransportSourceDataAudit",
+      "ArchiveTransportSourceReaderAudit",
+      "ArchiveTransportCoefficient00Audit"
     ]
   },
   {
@@ -690,10 +692,13 @@
   {
     "name": "donor-reference-algebra",
     "targets": [
-      "Brent.Paper2.Nonlinear.DonorReferenceAlgebra"
+      "Brent.Paper2.Nonlinear.ActualDonorUnits"
     ],
     "audits": [
-      "Brent/Paper2/DonorReferenceAlgebraAudit"
+      "Brent/Paper2/DonorReferenceAlgebraAudit",
+      "RegularAtAudit",
+      "PhysicalReferenceAudit",
+      "ActualDonorUnitsAudit"
     ]
   },
   {
