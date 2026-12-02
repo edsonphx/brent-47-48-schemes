@@ -61,8 +61,8 @@ theorem inverse_commutes (W B : Mat) (hd : W.det≠0)
     (h : Commute W B) : Commute (inv W) B := by
   show inv W*B=B*inv W
   calc
-    inv W*B = inv W*(B*W)*inv W := by
-      rw [mul_assoc B W (inv W),inv_right _ hd,mul_one]
+    inv W*B = (inv W*B)*(W*inv W) := by rw [inv_right _ hd,mul_one]
+    _ = inv W*(B*W)*inv W := by noncomm_ring
     _ = inv W*(W*B)*inv W := by rw [h.eq]
     _ = B*inv W := by rw [← mul_assoc (inv W) W B,inv_left _ hd,one_mul]
 
