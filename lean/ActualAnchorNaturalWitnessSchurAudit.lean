@@ -5,3 +5,5 @@ import Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur
 #print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_row_pairing_residue
 #print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_corner_zero
 #print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_schur_value
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_schur_value
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_schur_ne_zero
