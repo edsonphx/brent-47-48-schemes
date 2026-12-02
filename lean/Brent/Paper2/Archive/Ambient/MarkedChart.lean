@@ -40,10 +40,20 @@ theorem exteriorAt_label : ∀ q : Fin 32,
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+private theorem mark_section_factored : ∀ q : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
+    let f := NormalizedSection.factor q m i
+    coreMark q m i =
+      f.scalar*NormalizedSection.factorMarks f.numerator /
+        NormalizedSection.factorMarks f.denominator := by decide +kernel
+
 theorem mark_section : ∀ q : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
     coreMark q m i =
       fractionMark (NormalizedSection.num (NormalizedSection.factor q m i))
-        (NormalizedSection.den (NormalizedSection.factor q m i)) := by decide +kernel
+        (NormalizedSection.den (NormalizedSection.factor q m i)) := by
+  intro q m i
+  unfold fractionMark
+  rw [NormalizedSection.num_mark, NormalizedSection.den_mark]
+  exact mark_section_factored q m i
 
 -- The existing parser certificate evaluates the same polynomial at the
 -- all-one mark by multiplying factor values instead of expanding products.
