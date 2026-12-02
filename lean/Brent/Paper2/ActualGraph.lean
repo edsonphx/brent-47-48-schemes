@@ -167,7 +167,7 @@ theorem odd_scalar_coeffs (d h z : F) (hd : d≠0) (hz : z≠0)
       reflKappa d h z*(1-(z+2)/z)=0 ∧
     -(z+1)*reflB d h z+
       reflKappa d h z*((z+2)*h/(d*z))=0 := by
-  constructor <;> simp only [reflA,reflB,reflKappa] <;>
+  constructor <;> simp only [reflA, reflB, reflKappa] <;>
     field_simp [hd,hz,he] <;> unfold reflDen <;> ring
 
 theorem odd_reflection (d h z : F) (Bo : Matrix (Fin 2) (Fin 2) F)
@@ -187,7 +187,7 @@ theorem odd_reflection (d h z : F) (Bo : Matrix (Fin 2) (Fin 2) F)
           reflKappa d h z*(1-(z+2)/z))*(1 : Matrix (Fin 2) (Fin 2) F) i j+
         (-(z+1)*reflB d h z+
           reflKappa d h z*((z+2)*h/(d*z)))*Bo i j := by ring
-    _ = 0 := by simp only [hI,hB,zero_mul,add_zero]
+    _ = 0 := by rw [hI, hB]; simp
 
 end Reflection
 end Brent.Paper2.ActualGraph

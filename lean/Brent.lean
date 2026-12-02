@@ -589,3 +589,7 @@ import Brent.Paper2.Nonlinear.CrossCommonPivotSwap
 import Brent.Paper2.Nonlinear.GenericCrossRank128
 
 import Brent.Paper2.Nonlinear.Agent111FinalIntegration
+import Brent.Paper2.Nonlinear.Agent1AffineNormalization
+import Brent.Paper2.Nonlinear.RegularMatrixTransport
+import Brent.Paper2.Nonlinear.Agent2MovingTransport
+import Brent.Paper2.Nonlinear.Agent1ActualAffineNormalization

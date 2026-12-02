@@ -38,26 +38,26 @@ theorem frame_frameInv (u : A) : frame u * frameInv u = 1 := by
 def diag (f g : A) : Matrix (Fin 2) (Fin 2) A := block f 0 0 g
 
 def normFrame (u : A) (b : Aˣ) : Matrix (Fin 2) (Fin 2) A :=
-  frame u * diag (1 : A) (↑b⁻¹ : A)
+  frame u * diag 1 (↑(b⁻¹) : A)
 def normFrameInv (u : A) (b : Aˣ) : Matrix (Fin 2) (Fin 2) A :=
-  diag (1 : A) (↑b : A) * frameInv u
+  diag 1 (↑b : A) * frameInv u
 
 theorem normFrame_normFrameInv (u : A) (b : Aˣ) :
     normFrame u b * normFrameInv u b = 1 := by
   unfold normFrame normFrameInv
-  have h : diag (1 : A) (↑b⁻¹ : A) * diag (1 : A) (↑b : A) = 1 := by
+  have h : diag (1 : A) (↑(b⁻¹) : A) * diag 1 (↑b : A) = 1 := by
     simp [diag,block_mul]
   calc
-    _ = frame u * (diag (1 : A) (↑b⁻¹ : A) * diag (1 : A) (↑b : A)) * frameInv u := by noncomm_ring
+    _ = frame u * (diag 1 (↑(b⁻¹) : A) * diag 1 (↑b : A)) * frameInv u := by noncomm_ring
     _ = 1 := by rw [h,mul_one,frame_frameInv]
 
 theorem normFrameInv_normFrame (u : A) (b : Aˣ) :
     normFrameInv u b * normFrame u b = 1 := by
   unfold normFrame normFrameInv
-  have h : diag (1 : A) (↑b : A) * diag (1 : A) (↑b⁻¹ : A) = 1 := by
+  have h : diag (1 : A) (↑b : A) * diag 1 (↑(b⁻¹) : A) = 1 := by
     simp [diag,block_mul]
   calc
-    _ = diag (1 : A) (↑b : A) * (frameInv u * frame u) * diag (1 : A) (↑b⁻¹ : A) := by noncomm_ring
+    _ = diag 1 (↑b : A) * (frameInv u * frame u) * diag 1 (↑(b⁻¹) : A) := by noncomm_ring
     _ = 1 := by rw [frameInv_frame,mul_one,h]
 
 def dilation (u : A) (b : Aˣ) (f g : A) : Matrix (Fin 2) (Fin 2) A :=
@@ -89,11 +89,11 @@ theorem dilation_commute (u : A) (b : Aˣ) {f₁ f₂ g₁ g₂ : A}
     _ = normFrameInv u b * diag f₁ g₁ * (normFrame u b * normFrameInv u b) *
       diag f₂ g₂ * normFrame u b := by noncomm_ring
     _ = normFrameInv u b * (diag f₁ g₁ * diag f₂ g₂) * normFrame u b := by
-      rw [normFrame_normFrameInv,mul_one] <;> noncomm_ring
+      simp only [normFrame_normFrameInv, mul_one, mul_assoc]
     _ = normFrameInv u b * (diag f₂ g₂ * diag f₁ g₁) * normFrame u b := by rw [hdiag]
     _ = normFrameInv u b * diag f₂ g₂ * (normFrame u b * normFrameInv u b) *
       diag f₁ g₁ * normFrame u b := by
-        rw [normFrame_normFrameInv,mul_one] <;> noncomm_ring
+        simp only [normFrame_normFrameInv, mul_one, mul_assoc]
     _ = _ := by noncomm_ring
 
 /-- Eliminate the two unneeded lower-left and lower-right blocks.

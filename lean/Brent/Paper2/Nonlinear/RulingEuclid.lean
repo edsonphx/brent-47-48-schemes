@@ -27,7 +27,7 @@ theorem U_identity (A c p₀ p₁ j₀ j₁ b e m l : R) :
     (l-m)*(U₀ A c p₁ j₁ b e m+l*U₁ A c m)=
       J j₀ j₁ l*Q A c m+P p₀ p₁ l*T₁ b e m-
         f A c p₀ p₁ j₀ j₁ b e m := by
-  simp only [U₀,U₁,f,J,Q,P,T₁]
+  unfold U₀ U₁ f J Q P T₁
   ring
 
 theorem ruling_identity (A c p₀ p₁ j₀ j₁ b e m l u : R)

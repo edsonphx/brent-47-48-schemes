@@ -29,7 +29,7 @@ def sourceDen (b : Base K) : K :=
 
 /-- Original un-conjugated upper polynomial blocks, including
 their exact rational coefficients. -/
-def H0 (b : Base K) : M4 (K:=K) :=
+def H0 (b : Base K) : M4 (K := K) :=
   let A := b.A; let T := b.T; let s := b.s; let r := b.r
   let k := A+T^2
   !![A*r*(A+1)*k*(s-1)*(A*s+T)/4,
@@ -47,7 +47,7 @@ def H0 (b : Base K) : M4 (K:=K) :=
      A*T*s*k*(-A^2*r-A^2+A*T^2*r*s-A*T^2*r+A*s-A+T^2*r*s+T^2*s)/4,
      -A*T*(A+1)*(A*T*r*s^2+A*T*s+A*r^2*s+A*r*s^2-T^2*r-T^2*s-T*r^2*s-T*r)/4]
 
-def H1 (b : Base K) : M4 (K:=K) :=
+def H1 (b : Base K) : M4 (K := K) :=
   let A := b.A; let T := b.T; let s := b.s; let r := b.r
   let k := A+T^2
   !![-A*s*(A+1)*k*(r+1)*(T*r+1)/4,
@@ -67,12 +67,12 @@ def oddSign (i j : Fin 4) : K :=
   (if i.val<3 then -1 else 1)*(if j=3 then -1 else 1)
 def columnSign (j : Fin 4) : K := if j.val<2 then 1 else -1
 
-def Hpoly (b : Base K) (h : Fin 4) : M4 (K:=K) :=
+def Hpoly (b : Base K) (h : Fin 4) : M4 (K := K) :=
   if h=0 then H0 b else if h=1 then H1 b else
   fun i j => oddSign i j*columnSign j*
     (if h=2 then H0 (flipT b) else H1 (flipT b)) i j
 
-def H (b : Base K) (h : Fin 4) : M4 (K:=K) :=
+def H (b : Base K) (h : Fin 4) : M4 (K := K) :=
   fun i j => Hpoly b h i j/sourceDen b
 
 def G0 (b : Base K) : K := (b.A-b.T)^2*b.z*(b.z+2)-4*b.A*b.T
@@ -116,27 +116,27 @@ def Eprime (b : Base K) (h j : Fin 4) : K :=
       else Eraw b (pair h) (pair j))*
     (if h.val<2 then 1 else -1)
 
-def diag (f : Fin 4 → K) : M4 (K:=K) := fun i j => if i=j then f i else 0
+def diag (f : Fin 4 → K) : M4 (K := K) := fun i j => if i=j then f i else 0
 
-def donor (b : Base K) (h : Fin 4) : M4 (K:=K) := H b h-diag (E b h)
-def receiver (b : Base K) (h : Fin 4) : M4 (K:=K) :=
+def donor (b : Base K) (h : Fin 4) : M4 (K := K) := H b h-diag (E b h)
+def receiver (b : Base K) (h : Fin 4) : M4 (K := K) :=
   (if h.val%2=0 then 1 else -b.A⁻¹) • (H b (pair h)-diag (Eprime b (pair h)))
 
-def omega (b : Base K) : M4 (K:=K) :=
+def omega (b : Base K) : M4 (K := K) :=
   let A := b.A; let T := b.T; let s := b.s; let r := b.r
   !![0,0,s*T*(r+1),-r*(s-1);
      0,0,(A+1)*r*T*(s-1),(A+1)*r*(r+1);
      -s*T*(r+1),-(A+1)*r*T*(s-1),0,0;
      r*(s-1),-(A+1)*r*(r+1),0,0]
 
-def graded (b : Base K) (h : Fin 4) (B : Base K → Fin 4 → M4 (K:=K)) : M8 (K:=K) :=
+def graded (b : Base K) (h : Fin 4) (B : Base K → Fin 4 → M4 (K := K)) : M8 (K := K) :=
   fun i j => if (i.val/4+j.val/4)%2=h.val/2 then
     B (if i.val<4 then b else flip b) h (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)
   else 0
 
-def R (b : Base K) (h : Fin 4) : M8 (K:=K) := graded b h receiver
-def D (b : Base K) (h : Fin 4) : M8 (K:=K) := graded b h donor
-def Om (b : Base K) : M8 (K:=K) := graded b 0 (fun x _ => omega x)
+def R (b : Base K) (h : Fin 4) : M8 (K := K) := graded b h receiver
+def D (b : Base K) (h : Fin 4) : M8 (K := K) := graded b h donor
+def Om (b : Base K) : M8 (K := K) := graded b 0 (fun x _ => omega x)
 
 def cg (b : Base K) : K :=
   ((b.A-b.T)^2*(b.w+b.z)^2*(b.z+2)-
