@@ -1,3 +1,5 @@
+import Brent.Paper2.Residual.RationalReductionDualNumbers
+import Brent.Paper2.Geometry.CyclicReceiverMinor
 import Brent.Paper2.Residual.RationalPhysicalJacobianReduction
 import Brent.Paper2.Residual.RelativeChartVariables
 import Brent.Paper2.Residual.RelativePairChart
@@ -192,7 +194,54 @@ theorem scaledAugmented_final_row_zero (j : Aug) (hj : j.val<64 ∨ 68≤j.val) 
   have hz := hl j hj
   simp [scaledAugmented,ActualAnchor.augmented_eq_lit,hz]
 
-/-- The only four remaining original five-minor derivative entries. -/
+private theorem receiver_entry_fst (p : Fin 176) (k : Fin 8) (i j : Fin 8) :
+    (pair (Brent.Jets.constant Rat) (dual p) 0 k i j).fst=RationalAnchor.T 0 k i j := by
+  have hf : (Brent.Jets.forget Rat).comp (Brent.Jets.constant Rat)=RingHom.id Rat := by
+    ext q
+    rfl
+  have hx : (Brent.Jets.forget Rat) ∘ dual p=0 := by
+    funext l
+    rfl
+  have h := RelativePairChart.map_pair (Brent.Jets.constant Rat)
+    (Brent.Jets.forget Rat) (dual p) 0 k
+  rw [hf,hx,RelativePairChart.pair_zero] at h
+  exact congrFun (congrFun h i) j
+
+private theorem receiver_entry_snd (p : Fin 88) (k : Fin 8) (i j : Fin 8) :
+    (pair (Brent.Jets.constant Rat) (dual (RelativePairChart.index 0 p)) 0 k i j).snd=
+      RationalAnchor.direction 0 p k i j := by
+  have h := congrFun (congrFun (RelativePairChart.pair_dual_direction 0 0 p k) i) j
+  simpa only [if_pos rfl,Matrix.map_apply] using h
+
+/-- Both coefficients of every original receiver entry have admissible
+denominators and bind to the original finite-field cyclic jet. -/
+theorem receiver_jet_binding (p : Fin 88) (k : Fin 8) (l : Fin 64) :
+    let a := receiver (Brent.Jets.constant Rat) (dual (RelativePairChart.index 0 p)) k l
+    let b := cyclicJet p k l
+    RationalReduction.good (p:=3943) a.fst ∧ RationalReduction.good (p:=3943) a.snd ∧
+      RationalReduction.red (p:=3943) a.fst=b.fst ∧
+      RationalReduction.red (p:=3943) a.snd=b.snd := by
+  have h₀ := RationalAnchorReduction.slice_binding 0 k
+    (Fin.ofNat 8 (l.val/8)) (Fin.ofNat 8 l.val)
+  have h₁ := RationalAnchorReduction.direction_binding 0 p k
+    (Fin.ofNat 8 (l.val/8)) (Fin.ofNat 8 l.val)
+  simpa only [receiver,cyclicJet,receiver_entry_fst,receiver_entry_snd,
+    TrivSqZeroExt.fst_mk,TrivSqZeroExt.snd_mk] using
+    And.intro h₀.1 (And.intro h₁.1 (And.intro h₀.2 h₁.2))
+
+theorem receiverMinor_dual_binding (p : Fin 88) :
+    RationalReduction.good (p:=3943)
+      (receiverMinor (Brent.Jets.constant Rat) (dual (RelativePairChart.index 0 p))).snd ∧
+      RationalReduction.red (p:=3943)
+        (receiverMinor (Brent.Jets.constant Rat) (dual (RelativePairChart.index 0 p))).snd=
+        (minor (cyclicJet p)).snd := by
+  unfold receiverMinor minor
+  apply RationalReduction.dual_det_snd_binding
+  intro i j
+  exact receiver_jet_binding p (rows i) (cols j)
+
+/-- The four original rational derivative entries follow from admissible
+dual-number determinant transport and the small finite-field certificate. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem derivative_retained_row_binding : ∀ l : Fin 4,
@@ -200,7 +249,19 @@ theorem derivative_retained_row_binding : ∀ l : Fin 4,
     RationalReduction.good (p:=3943) (derivative (Fin.last 172) j) ∧
       RationalReduction.red (p:=3943) (derivative (Fin.last 172) j)=
         scaledAugmented (Fin.last 172) j := by
-  decide +kernel
+  intro l
+  let p : Fin 88 := ⟨64+l.val,by have := l.isLt; omega⟩
+  let j : Aug := ⟨64+l.val,by have := l.isLt; omega⟩
+  have hi : RelativePairChart.index 0 p=augCol j := by
+    apply Fin.ext
+    simp [RelativePairChart.index,p,augCol,j]
+  have hv := cyclic_jet_binding l
+  change (minor (cyclicJet p)).snd=
+    ActualAnchor.schurPivot.det*ActualAnchor.augmentedMinor (Fin.last 172) j at hv
+  have hb := receiverMinor_dual_binding p
+  simp only [hi,hv] at hb
+  have hh : ¬(Fin.last 172).val<172 := by decide
+  simpa only [derivative,dif_neg hh,scaledAugmented,if_neg hh] using hb
 
 /-- The derivative of the original receiver five-minor at all original columns. -/
 set_option maxRecDepth 1000000 in
