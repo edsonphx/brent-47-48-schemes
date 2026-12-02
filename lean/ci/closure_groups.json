@@ -195,7 +195,7 @@
   {
     "name": "transport-decoding",
     "targets": [
-      "Brent.Paper2.Archive.Transport.Decode"
+      "Brent.Paper2.Archive.Transport.Data"
     ],
     "audits": [
       "ArchiveTransportBase64Audit",
@@ -213,7 +213,8 @@
       "ArchiveTransportDecompressedBytesAudit",
       "ArchiveTransportTextCertificateAudit",
       "ArchiveTransportDictionaryAudit",
-      "ArchiveTransportDecodeAudit"
+      "ArchiveTransportDecodeAudit",
+      "ArchiveTransportDataAudit"
     ]
   },
   {
@@ -676,10 +677,13 @@
   {
     "name": "physical-affine-binding",
     "targets": [
-      "Brent.Paper2.Nonlinear.SourceAffineBinding"
+      "Brent.Paper2.Nonlinear.ActualAffineInverse"
     ],
     "audits": [
-      "SourceAffineBindingAudit"
+      "RootFreeResolventAudit",
+      "SourceResolventAudit",
+      "SourceAffineBindingAudit",
+      "ActualAffineInverseAudit"
     ]
   },
   {
@@ -708,6 +712,16 @@
     "audits": [
       "GaussianEliminationMatrixStepAudit",
       "GaussianInverseCorrectnessAudit"
+    ]
+  },
+  {
+    "name": "donor-boundary-algebra",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorDivisionBoundary"
+    ],
+    "audits": [
+      "Brent/Paper2/PhysicalGraphGaugeAudit",
+      "Brent/Paper2/DonorDivisionBoundaryAudit"
     ]
   }
 ]

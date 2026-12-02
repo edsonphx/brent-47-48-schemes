@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorReferenceAlgebra
 import Brent.Paper2.Nonlinear.RulingDeterminant
 
 /-! Actual full-field binding of the graph-only ruling direction.
