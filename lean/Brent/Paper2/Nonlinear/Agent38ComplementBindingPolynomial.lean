@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.Agent38ComplementBindingGauge
 import Brent.Paper2.Nonlinear.CrossCommonPivotSwap
+import Brent.Paper2.Nonlinear.Agent37CubicIdentityClosure
 
 /-! The actual C195-G common polynomial, evaluated at either
 physical root, with the original common cubic pivot. -/
@@ -15,16 +16,21 @@ theorem blockF_unit (b : GraphBase K) (hd : (D b.physical 1).det≠0)
     blockF b x g≠0 :=
   block_det_ne _ (shift_even b hd x) hx g
 
-theorem actual_axis_archive {b : GraphBase K} {v : Input K} {l m : K}
+/-- Both the Omega unit and the C195-E coefficient identity follow
+from the actual open chart and its proved determinant identities. -/
+theorem actual_axis_archive_of_open {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h g k : Fin 2)
-    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (hR : (R b.physical 1).det≠0)
     (he : EtaDivisionData.etaDen b.physical≠0)
-    (hq : (ActualCubic.chartCoeff b l m).ccd≠0)
-    (hC195E : (ActualCubic.chartCoeff b l m).cdd=
-      refB b m*(ActualCubic.chartCoeff b l m).c) :
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0) :
     blockF b l g • blockAt
       (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k =
       archiveExpression (actualAxisData b h g k) l m := by
+  have hO : (Om b.physical).det≠0 := by
+    intro hz
+    apply o.gramL
+    rw [ActualAffineInverse.Lfull,Matrix.det_mul,hz,mul_zero]
+  have hC195E := Agent37CubicIdentity.actual_cubic_identity o hR hO
   let d := actualAxisData b h g k
   have hd := donorRefUnit b o.graph.physical o.donor
   have hc := ActualRulingRatio.cgDen_ne b o.graph
@@ -58,6 +64,19 @@ theorem actual_axis_archive {b : GraphBase K} {v : Input K} {l m : K}
   · rw [hf l,hf m]
     exact actual_archive_subtraction_scalar o hR hO g
 
+/-- Historical signature retained for existing consumers. -/
+theorem actual_axis_archive {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (h g k : Fin 2)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0)
+    (hC195E : (ActualCubic.chartCoeff b l m).cdd=
+      refB b m*(ActualCubic.chartCoeff b l m).c) :
+    blockF b l g • blockAt
+      (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k =
+      archiveExpression (actualAxisData b h g k) l m :=
+  actual_axis_archive_of_open o h g k hR he hq
+
 def actualAxisFactor (b : GraphBase K) (x : K) (g : Fin 2) : K :=
   rulingD (rulingRatio b) x * blockF b x g
 
@@ -83,7 +102,7 @@ theorem actualCommonPoly_eval_left {b : GraphBase K} {v : Input K} {l m : K}
       actualAxisFactor b l g • blockAt
         (Om b.physical*(leftMatrix b v l m h 0*fixedGauge b)) g k := by
   rw [actualCommonPoly_archive o hR hO h g k,
-    ← actual_axis_archive o h g k hR hO he hq hC195E,
+    ← actual_axis_archive_of_open o h g k hR he hq,
     smul_smul] <;> rfl
 
 /-- The original right axis uses the SAME c²d pivot as the left
