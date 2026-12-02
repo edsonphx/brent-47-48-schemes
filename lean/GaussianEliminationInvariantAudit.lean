@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.GaussianEliminationInvariant
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.EliminationInvariant.initial
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.EliminationInvariant.pivot_exists
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.EliminationInvariant.leftBlock_complete
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.inverse_mul_of_replay_invariant

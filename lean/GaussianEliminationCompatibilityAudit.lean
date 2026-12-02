@@ -1,0 +1,17 @@
+import Brent.Paper2.Residual.GaussianEliminationShape
+import Brent.Paper2.Residual.GaussianPivotNormalization
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.size_eliminatedRow
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminatedRow_get
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.size_eliminateAt
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminateAt_get_row
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminateAt_get_entry
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.AugmentedShape.row_size
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.AugmentedShape.set_row
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.initialRows_shape
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.AugmentedShape.preparedRows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.AugmentedShape.eliminateAt
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.normalizedPivot_eq_of_product
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.preparedRows_eq_of_normalized_pivot
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.rowResult_eq_of_normalized_pivot
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.pivotStep_eq_of_normalized_rows

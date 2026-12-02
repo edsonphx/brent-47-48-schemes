@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.GaussianEliminationBlocks
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.leftBlock_initialRows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.rightBlock_initialRows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.extractRows_get_eq_rightBlock
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.inverse_eq_rightBlock_of_replay

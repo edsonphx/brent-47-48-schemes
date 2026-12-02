@@ -1,0 +1,5 @@
+import Brent.LinearAlgebra.MatrixRowOperations
+
+#print axioms Brent.LinearAlgebra.MatrixRowOperations.row_subtractions_mul
+#print axioms Brent.LinearAlgebra.MatrixRowOperations.row_scaling_mul
+#print axioms Brent.LinearAlgebra.MatrixRowOperations.det_row_subtractions
