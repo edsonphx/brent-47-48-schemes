@@ -1,5 +1,4 @@
 import Brent.Paper2.Nonlinear.EtaArchive
-import Brent.Paper2.Spectral.FormalGraphRecovery
 import Mathlib.RingTheory.Localization.FractionRing
 
 /-! A regular value of a fraction-field expression, with its exact
@@ -8,7 +7,7 @@ through units; no inverse of a vanishing series is introduced. -/
 namespace Brent.Paper2.Nonlinear.RegularAt
 open scoped BigOperators
 variable {R F : Type*} [CommRing R] [Field F]
-local instance : DecidableEq F := Classical.decEq F
+noncomputable local instance : DecidableEq F := Classical.decEq F
 
 structure Context (R F : Type*) [CommRing R] [Field F] where
   emb : R →+* F
@@ -153,8 +152,11 @@ theorem matrix_inv {n : Nat}
     rw [← hv,Units.inv_mul]
   have he' := congrArg (fun N : Matrix (Fin n) (Fin n) R => N.map C.emb) hleft
   have hm' := congrArg (fun N : Matrix (Fin n) (Fin n) R => N.map C.mark) hleft
-  rw [Matrix.map_mul,he,Matrix.map_one] at he'
-  rw [Matrix.map_mul,hm,Matrix.map_one] at hm'
+  dsimp only at he' hm'
+  rw [Matrix.map_mul (f := C.emb),he,
+    Matrix.map_one C.emb (map_zero C.emb) (map_one C.emb)] at he'
+  rw [Matrix.map_mul (f := C.mark),hm,
+    Matrix.map_one C.mark (map_zero C.mark) (map_one C.mark)] at hm'
   exact matrix_of_lift C (↑U⁻¹) (Receiving.inv_of_left A _ he').symm
     (Receiving.inv_of_left B _ hm').symm
 

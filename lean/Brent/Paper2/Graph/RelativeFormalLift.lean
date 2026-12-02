@@ -5,7 +5,7 @@ import Brent.Paper2.Spectral.AdicRoot
 formal parameter ring at the relative anchor. The other parameters
 may move simultaneously; this is not just the rational tangent line. -/
 namespace Brent.Paper2.Graph.RelativeFormalLift
-open Polynomial MvPowerSeries
+open MvPowerSeries
 open Brent.Paper2.Spectral.AdicRoot
 
 variable {R : Type*} [CommRing R]
@@ -14,8 +14,8 @@ noncomputable def graphEquation (A T z c : R) : Polynomial R :=
   let q := (A+T)^2
   let K := (A+1)*(A+T^2)
   let F := ((T+1)*z+2*T)*((T+1)*z+2)
-  C (c*q*q*z*F)+C ((1-c)*4*T*K*q*z*(z+2))*X-
-    C (16*A*T*T*K*(z+2))*X^2
+  Polynomial.C (c*q*q*z*F)+Polynomial.C ((1-c)*4*T*K*q*z*(z+2))*Polynomial.X-
+    Polynomial.C (16*A*T*T*K*(z+2))*Polynomial.X^2
 
 theorem graph_eval (A T z y c : Rat) :
     (graphEquation A T z c).eval y =
@@ -27,7 +27,7 @@ theorem map_graphEquation {S : Type*} [CommRing S] (f : R →+* S)
     (A T z c : R) :
     (graphEquation A T z c).map f=graphEquation (f A) (f T) (f z) (f c) := by
   simp [graphEquation,Polynomial.map_add,Polynomial.map_sub,Polynomial.map_mul,
-    Polynomial.map_pow,Polynomial.map_C]
+    Polynomial.map_pow,Polynomial.map_C,map_ofNat]
 
 theorem anchor_zero :
     (graphEquation (3 : Rat) 5 (-6) (-2275/5696)).eval (-5/2)=0 := by

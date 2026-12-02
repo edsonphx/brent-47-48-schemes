@@ -68,7 +68,7 @@ theorem common_total (Pβ Pγ Bβ : M (K:=K)) (Bγ : (M (K:=K))ˣ)
     bottom Bβ Bγ ((Bγ : M (K:=K))*N)=Bβ*N := by
   constructor
   · unfold top
-    rw [upperRight_cancel,sub_mul]
+    rw [upperRight_cancel,Matrix.sub_mul]
     abel
   · exact lowerRight_cancel Bβ Bγ N
 
@@ -97,7 +97,7 @@ theorem inverse_upper (Pβ Pγ : M (K:=K)) (Bβ Bγ : (M (K:=K))ˣ)
             ((↑Bγ⁻¹ : M (K:=K))*b)) := by simp only [Matrix.mul_assoc]
       _ = (Pβ-Pγ)*((↑Bγ⁻¹ : M (K:=K))*b) := by rw [Units.inv_mul,Matrix.one_mul]
       _ = _ := by rw [← Matrix.mul_assoc, show Pβ-Pγ=-(Pγ-Pβ) by abel,
-        neg_mul,neg_mul]
+        Matrix.neg_mul,Matrix.neg_mul]
   unfold top
   rw [hc]
   abel
@@ -146,8 +146,9 @@ theorem receiver_rank_le (Pβ Pγ Bβ : M (K:=K)) (Bγ : (M (K:=K))ˣ)
   calc
     _ ≤ (L*stack (upperRight Pβ Pγ Bγ) (lowerRight Bβ Bγ)).rank :=
       Matrix.rank_mul_le_left _ _
-    _ ≤ 4 := by simpa using Matrix.rank_le_card_width
-      (L*stack (upperRight Pβ Pγ Bγ) (lowerRight Bβ Bγ))
+    _ ≤ 4 := by
+      simpa using Matrix.rank_le_card_width
+        (L*stack (upperRight Pβ Pγ Bγ) (lowerRight Bβ Bγ))
 
 theorem receiver_minor_zero (Pβ Pγ Bβ : M (K:=K)) (Bγ : (M (K:=K))ˣ)
     (Z : Slice (K:=K)) (L : Matrix (Fin 8) (Fin 8) K)
@@ -194,7 +195,8 @@ theorem upper_independent (A T s r z y z' y' : K) :
     upperTensor (⟨A,T,s,r,z,y⟩ : GraphBase K)=
       upperTensor (⟨A,T,s,r,z',y'⟩ : GraphBase K) := by
   ext h i
-  fin_cases h <;> simp [upperTensor,flatten,OriginalTotal.upper,
+  by_cases hi : i.val/8%8<4 <;>
+    fin_cases h <;> simp [upperTensor,flatten,OriginalTotal.upper,hi,
     PhysicalSource.graded,GraphBase.physical,OriginalTotal.physicalBase,
     PhysicalSource.H,PhysicalSource.Hpoly,PhysicalSource.H0,PhysicalSource.H1,
     PhysicalSource.sourceDen,PhysicalSource.k,PhysicalSource.flip,
@@ -213,7 +215,7 @@ theorem flatten_block_mix (U V : Receiving.M2 (K:=K))
   ext h i
   fin_cases h <;>
     norm_num [flatten,Receiving.mix2,Receiving.blockdiag,Matrix.mul_apply,
-      Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ,Fin.ofNat]
+      Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ,Fin.ofNat] <;> rfl
 
 theorem flatten_shift (b : GraphBase K) :
     flatten (Receiving.shiftInPhysical b (Receiving.gauge b))=
@@ -230,7 +232,7 @@ theorem flatten_shift_graph (b : GraphBase K)
       OriginalTotal.shiftFromPhysical b.physical h) :
     flatten (Receiving.shiftInPhysical b (Receiving.gauge b))=
       lowerGraph b*lowerTensor b := by
-  rw [flatten_shift,← show OriginalTotal.shiftFromPhysical b.physical=
+  rw [flatten_shift,show OriginalTotal.shiftFromPhysical b.physical=
     OriginalTotal.graphShift b.A b.T b.c b.z b.y from (funext hg).symm,
     flatten_graph,lowerGraph,Matrix.mul_assoc]
 

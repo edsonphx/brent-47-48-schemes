@@ -196,5 +196,73 @@
     "audits": [
       "CrossRankReferenceAudit"
     ]
+  },
+  {
+    "name": "cross-rank-00",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank00"
+    ],
+    "audits": [
+      "CrossRank00Audit"
+    ]
+  },
+  {
+    "name": "cross-rank-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank01"
+    ],
+    "audits": [
+      "CrossRank01Audit"
+    ]
+  },
+  {
+    "name": "cross-rank-10",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank10"
+    ],
+    "audits": [
+      "CrossRank10Audit"
+    ]
+  },
+  {
+    "name": "cross-rank-11",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank11"
+    ],
+    "audits": [
+      "CrossRank11Audit"
+    ]
+  },
+  {
+    "name": "odd-ruling-rank",
+    "targets": [
+      "Brent.Paper2.Nonlinear.OddRulingRank"
+    ],
+    "audits": [
+      "OddRulingRankAudit"
+    ]
+  },
+  {
+    "name": "receiving-graph-matrices",
+    "targets": [
+      "Brent.Paper2.Residual.RelativeFrame"
+    ],
+    "audits": [
+      "ReceivingBoundaryPlaneAudit",
+      "ReceivingGraphMatrixAudit",
+      "ActualBoundaryCorrectionAudit",
+      "ReceiverRankAudit",
+      "RelativeFrameAudit",
+      "RegularAtAudit"
+    ]
+  },
+  {
+    "name": "relative-formal-graph",
+    "targets": [
+      "Brent.Paper2.Graph.RelativeFormalLift"
+    ],
+    "audits": [
+      "RelativeGraphLiftAudit"
+    ]
   }
 ]

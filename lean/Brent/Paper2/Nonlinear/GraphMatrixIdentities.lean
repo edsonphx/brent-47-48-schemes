@@ -1,5 +1,4 @@
 import Brent.Paper2.GraphMatrixCoordinates
-import Brent.Paper2.Nonlinear.RootFreeEven
 import Brent.Paper2.Nonlinear.BoundaryPlane
 
 /-! The two exact graph-matrix equations used by the zero section.
@@ -25,7 +24,7 @@ theorem inv2 (M : M2 (K:=K)) (h : det M≠0) :
   apply inv_of_right
   rw [Matrix.mul_smul,adj_left,smul_smul,inv_mul_cancel₀ h,one_smul]
 
-def graphNumer (A T z y c : K) : M2 :=
+def graphNumer (A T z y c : K) : M2 (K := K) :=
   MarkedGraph.rawQ A T*adj (graphY A T z y c)
 
 theorem graphNumer_cross (A T z y c : K)
@@ -35,10 +34,10 @@ theorem graphNumer_cross (A T z y c : K)
     Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Fin.sum_univ_two,smul_eq_mul]
   field_simp [hT,hA1,hq] <;> ring
 
-/-- Exact syzygy over the full six-dimensional graph base, with c
-temporarily independent. The residual is a multiple of c*g1+g0. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Exact syzygy over the full six-dimensional graph base, with c
+temporarily independent. The residual is a multiple of c*g1+g0. -/
 theorem graphNumer_diagonal (A T s r z y c : K)
     (hT : T≠0) (hA1 : A+1≠0) (hq : ActualGraph.q A T≠0)
     (hAT : A-T≠0) (hTp : T+1≠0) (hz2 : z+2≠0)
@@ -50,15 +49,32 @@ theorem graphNumer_diagonal (A T s r z y c : K)
     (-z*(A+T^2))*(c*ActualGraph.g1 A T z y+ActualGraph.g0 A T z y)/
       (4*T^2*y*(A+1)*(ActualGraph.q A T)^2*(z+2)*
         (OriginalTotal.physicalBase A T s r z y).w) := by
-  have hw' : 4*A*T*y/(A+T)^2-z≠0 := hw
-  have hwz' : 4*A*T*y/(A+T)^2-z+z≠0 := hwz
+  have hq' : (A+T)^2≠0 := hq
+  have hApT : A+T≠0 := by
+    intro hz
+    exact hq' (by rw [hz]; norm_num)
+  have hA : A≠0 := by
+    intro h
+    apply hwz
+    simp [OriginalTotal.physicalBase,h]
+  have hW : 4*A*T*y-(A+T)^2*z≠0 := by
+    intro h
+    apply hw
+    change 4*A*T*y/(A+T)^2-z=0
+    apply sub_eq_zero.mpr
+    apply (div_eq_iff hq').mpr
+    exact (sub_eq_zero.mp h).trans (mul_comm _ _)
+  have hwEq : 4*A*T*y/(A+T)^2-z=
+      (4*A*T*y-(A+T)^2*z)/(A+T)^2 := div_sub' hq'
   simp [graphNumer,graphY,adj,MarkedGraph.rawP,MarkedGraph.rawQ,
     Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Fin.sum_univ_two,smul_eq_mul,
     cg,OriginalTotal.physicalBase,ActualGraph.g1,ActualGraph.g0,ActualGraph.κbase,
-    ActualGraph.pencil]
-  have hq' : (A+T)^2≠0 := hq
-  field_simp [hT,hA1,hq,hq',hAT,hTp,hz2,hy,hw',hwz'] <;>
-    unfold ActualGraph.q <;> ring
+    ActualGraph.pencil,ActualGraph.q]
+  simp only [hwEq]
+  generalize hWdef : (4*A*T*y-(A+T)^2*z)=W at hW ⊢
+  field_simp [hT,hA1,hApT,hAT,hTp,hz2,hy,hA,hW]
+  rw [← hWdef]
+  ring
 
 theorem gauge_B (b : GraphBase K)
     (hY : det (graphY b.A b.T b.z b.y b.c)≠0) :
@@ -100,6 +116,6 @@ theorem gauge_B_shape (b : GraphBase K)
     (hd : (gauge b).B 0 0-(gauge b).B 1 1=cg b.physical*(gauge b).B 1 0) :
     (gauge b).B=evenB b.A (cg b.physical) ((gauge b).B 1 0) ((gauge b).B 1 1) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [evenB,hc] <;> linarith
+  fin_cases i <;> fin_cases j <;> simp [evenB,hc] <;> linear_combination hd
 
 end Brent.Paper2.Nonlinear.Receiving

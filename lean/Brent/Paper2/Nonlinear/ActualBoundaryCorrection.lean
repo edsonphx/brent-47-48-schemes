@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.GraphMatrixIdentities
+import Brent.Paper2.Nonlinear.EtaArchive
 
 /-! The actual four-slot correction disappears on the boundary
 and has an explicit factor of u on every ruling. No hypothesis
