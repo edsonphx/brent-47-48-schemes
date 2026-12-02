@@ -1,12 +1,11 @@
 import Brent.Paper2.Nonlinear.FirstJetCrossTrace
 import Brent.Paper2.Nonlinear.FirstJetCrossParity
+import Brent.Paper2.Nonlinear.FirstJetCrossClosure
 
-/-! The original first-order cross equations in a common integer polynomial
-gauge. These expressions use the same source donor polynomials P,
-weighted resolvent Wclear, and etaNumer as the odd diagonal
-certificates. No interpolation in the six physical variables is
-used. The scalar trace denominator is cleared before matrix entries
-are compared. -/
+/-! The original first-order cross equations in the original integer polynomial
+gauge. The bounded remainder certificates retain all four graph variables,
+and separate quartic interpolation covers the complete two-variable source.
+The original public entry statements are preserved. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial
 open scoped BigOperators
 open PhysicalSource SourceAlternating GraphReflection
@@ -14,291 +13,133 @@ open DonorDivisionWords DonorDivisionPolynomial DonorDivisionBoundary
 open FirstJetSlots FirstJetCoefficient
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-/-- A direct symbolic coefficient check. The certificate is split
-by physical entry so that no proof elaboration of a 64-entry matrix
-is required. The trace numerator uses only Wclear and the actual
-source square root for D. -/
-local macro "cross_cert" : tactic =>
-  `(tactic| (simp [crossPolynomial,evenClear,oddClear,etaPart,
-      traceN,wd,tm,tb,tw,evenIndex,oddIndex,baseOf,signOf,mRed,wRed,
-      Wsum,Wclear,traceWeight,traceM,traceB,m,graphEntry,Jgraph,
-      D_slots,FirstJetSlots.dslot,
-      FirstJetSlots.slot,FirstJetSlots.ratioN,FirstJetSlots.ratioD,
-      RulingDeterminant.ratioNum,RulingDeterminant.ratioDen,
-      ellN,alphaN,betaN,aN,bN,xN,DonorDivisionPolynomial.scale,
-      cgDen,VN,NN,adj,F,lvN,hn,dn,BN,ON,tr,det,
-      etaNumer,EtaDivisionData.f10P,EtaDivisionData.f16P,
-      EtaDivisionData.f17P,EtaDivisionData.f18P,
-      EtaDivisionData.f10Terms,EtaDivisionData.f16Terms,
-      EtaDivisionData.f17Terms,EtaDivisionData.f18Terms,
-      EtaDivisionData.value,
-      RulingDeterminant.pp,RulingDeterminant.qq,RulingDeterminant.pqPlus,
-      RulingDeterminant.pqMinus,RulingDeterminant.wSquare,
-      RulingDeterminant.j5,RulingDeterminant.j6,RulingDeterminant.j12,
-      RulingDeterminant.j13,
-      JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
-      DonorPolynomial.smallH,DonorPolynomial.smallH0,
-      DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      flip,flipT,G,G0,k,f,W,PhysicalSource.L,
-      Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,
-      Matrix.smul_apply,Matrix.one_apply,smul_eq_mul,
-      Fin.sum_univ_succ,Fin.prod_univ_succ,List.map_cons,List.sum_cons] <;> ring))
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_000 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 0=0 := by
-  apply cross_zero_of_upper 0 0 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_001 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 1=0 := by
-  apply cross_zero_of_upper 0 0 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_002 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 2=0 := by
-  apply cross_zero_of_upper 0 0 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_003 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 3=0 := by
-  apply cross_zero_of_upper 0 0 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_010 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 0=0 := by
-  apply cross_zero_of_upper 0 1 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_011 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 1=0 := by
-  apply cross_zero_of_upper 0 1 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_012 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 2=0 := by
-  apply cross_zero_of_upper 0 1 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_013 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 3=0 := by
-  apply cross_zero_of_upper 0 1 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_020 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 0=0 := by
-  apply cross_zero_of_upper 0 2 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_021 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 1=0 := by
-  apply cross_zero_of_upper 0 2 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_022 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 2=0 := by
-  apply cross_zero_of_upper 0 2 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_023 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 3=0 := by
-  apply cross_zero_of_upper 0 2 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_030 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 0=0 := by
-  apply cross_zero_of_upper 0 3 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_031 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 1=0 := by
-  apply cross_zero_of_upper 0 3 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_032 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 2=0 := by
-  apply cross_zero_of_upper 0 3 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_033 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 3=0 := by
-  apply cross_zero_of_upper 0 3 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_100 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 0=0 := by
-  apply cross_zero_of_upper 1 0 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_101 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 1=0 := by
-  apply cross_zero_of_upper 1 0 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_102 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 2=0 := by
-  apply cross_zero_of_upper 1 0 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_103 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 3=0 := by
-  apply cross_zero_of_upper 1 0 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_110 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 0=0 := by
-  apply cross_zero_of_upper 1 1 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_111 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 1=0 := by
-  apply cross_zero_of_upper 1 1 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_112 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 2=0 := by
-  apply cross_zero_of_upper 1 1 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_113 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 3=0 := by
-  apply cross_zero_of_upper 1 1 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_120 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 0=0 := by
-  apply cross_zero_of_upper 1 2 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_121 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 1=0 := by
-  apply cross_zero_of_upper 1 2 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_122 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 2=0 := by
-  apply cross_zero_of_upper 1 2 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_123 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 3=0 := by
-  apply cross_zero_of_upper 1 2 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_130 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 0=0 := by
-  apply cross_zero_of_upper 1 3 0 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_131 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 1=0 := by
-  apply cross_zero_of_upper 1 3 1 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_132 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 2=0 := by
-  apply cross_zero_of_upper 1 3 2 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_133 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 3=0 := by
-  apply cross_zero_of_upper 1 3 3 ?_ p g
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 3
 
 theorem cross_zero (p : Base K) (h g : Fin 2) (i j : Fin 4) :
     crossPolynomial p h g i j=0 := by
