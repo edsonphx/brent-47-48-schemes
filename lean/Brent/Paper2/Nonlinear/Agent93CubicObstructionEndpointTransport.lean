@@ -190,13 +190,15 @@ theorem endpoint_even_preserves (b : GraphBase K) (u : GraphOpen b) (m : K)
   have hs : Y=a • (1:M2)+t • (gauge b).B := endpointY_span b u m hm
   have ht : tr Y=endpointH b m := by
     rw [hs]
-    simp [tr,endpointH,Matrix.add_apply,Matrix.smul_apply,
+    change tr (a • (1:M2)+t • (gauge b).B)=2*a+tr (gauge b).B*t
+    simp [tr,Matrix.add_apply,Matrix.smul_apply,
       Matrix.one_apply,smul_eq_mul,a,t] <;> ring
   have hd : det Y=0 := by
     rw [endpointY_rank_one b u m hm,det_smul_two]
     simp [det,endpointC] <;> ring
   have hsq : Y*Y=endpointH b m • Y := by
     rw [← ht]
+    unfold det at hd
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [tr,Matrix.mul_apply,Matrix.smul_apply,Fin.sum_univ_two,smul_eq_mul] <;>
@@ -211,6 +213,10 @@ theorem endpoint_even_preserves (b : GraphBase K) (u : GraphOpen b) (m : K)
     Matrix.mul_one,← add_smul,smul_smul]
   change ((endpointD b m)⁻¹*endpointD b m) • Y=Y
   rw [inv_mul_cancel₀ hu,one_smul]
+
+structure EndpointSourceOpen (b : GraphBase K) (m : K) : Prop where
+  physical : UnitOpen (endpointBase b m).physical
+  g1 : ActualGraph.g1 b.A b.T (endpointZ b m) (endpointGraphY b m)≠0
 
 def endpointW (b : GraphBase K) (m : K) (h : Fin 4) : M2 :=
   if h.val<2 then endpointEvenW b m else endpointOddW b m
@@ -236,12 +242,24 @@ theorem endpoint_moved_donor (b : GraphBase K) (u : GraphOpen b) (m : K)
     (hm : m*m+cg b.physical*m=b.A)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0)
-    (hg : GraphOpen (endpointBase b m)) (h : Fin 4) :
+    (hg : EndpointSourceOpen b m) (h : Fin 4) :
     D (endpointBase b m).physical h=OriginalTotal.upper b.physical h-
       mix2 (endpointW b m h) (OriginalTotal.shiftFromPhysical b.physical) h := by
   have hg1 : ActualGraph.g1 b.A b.T (endpointZ b m) (endpointGraphY b m)≠0 := hg.g1
   have hc := endpoint_graph_c b u m hm hL hu hg1
-  have hs := physical_shift_graph (endpointBase b m) hg h
+  let b' := endpointBase b m
+  have hp := hg.physical
+  have hy : b'.y≠0 := by
+    intro hz
+    apply hp.wz
+    simp [GraphBase.physical,OriginalTotal.physicalBase,hz]
+  have hc' : b'.c≠0 := by
+    change ActualGraph.cgraph b.A b.T (endpointZ b m) (endpointGraphY b m)≠0
+    rw [hc]
+    exact graph_c_ne b u
+  have hs := OriginalTotal.graph_shift_binding b'.A b'.T b'.s b'.r b'.z b'.y
+    hp.A hp.T hp.A1 u.minus u.plus u.Tp hp.k hp.z hp.z1 hp.z2
+    hy hp.w hp.wz hp.G hc' hg.g1 h
   change OriginalTotal.graphShift b.A b.T
       (ActualGraph.cgraph b.A b.T (endpointZ b m) (endpointGraphY b m))
       (endpointZ b m) (endpointGraphY b m) h=
