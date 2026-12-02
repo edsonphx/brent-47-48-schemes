@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.MarkedTangentPolarReduction
+
+#print axioms Brent.Paper2.Nonlinear.TangentPolarReduction.marked_same_reference
