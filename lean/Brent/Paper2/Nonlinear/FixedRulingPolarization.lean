@@ -101,8 +101,7 @@ theorem raw_donor_polarization (b : Base K) :
 theorem rawD_polarization (b : Base K) :
     homogeneous (rawD b) (rawW b)=homogeneous (rawD (flip b)) (rawW (flip b)) := by
   unfold rawD rawW
-  rw [homogeneous_left_mul,homogeneous_left_mul,raw_donor_polarization]
-  rfl
+  rw [homogeneous_left_mul,homogeneous_left_mul,raw_donor_polarization] <;> rfl
 
 /-- Exact six-variable polynomial certificate for the static
 graph cofactor. No invertibility or specialized rank is assumed.
@@ -159,15 +158,27 @@ theorem physical_R_binding (b : Base K) (u : UnitOpen b) :
         (rowGauge b*rawR b*colGauge b) := by
   rw [SourceAffineBinding.rec1 b u]
   ext i j
-  have h := row_weight_relation b i
-  simp only [rowGauge,rawR,colGauge,SourceAffineBinding.recDen,
-    SourceAffineBinding.rec,SourceAffineBinding.col,SourceAlternating.p1,
-    SourceEvenDet.recvDen,Matrix.diagonal_mul,Matrix.mul_diagonal,
-    Matrix.smul_apply,Matrix.neg_apply,smul_eq_mul]
-  field_simp [u.A,u.T,u.A1,u.k,u.z,
-    recvWeight_ne b u i,DonorPolynomial.denominator_ne b u]
-  <;> linear_combination -h * SourceEvenDet.recvP b 0 i j*
-    DonorPolynomial.colScale b j
+  let f := b.z*b.A*b.T*(b.A+1)*k b
+  have hf : f≠0 := by simp [f,u.z,u.A,u.T,u.A1,u.k]
+  have hw := recvWeight_ne b u i
+  have hd := DonorPolynomial.denominator_ne b u
+  have hrow : SourceEvenDet.recvRow b i=
+      f*(DonorPolynomial.rowScale b i/SourceEvenDet.recvWeight b i*
+        DonorPolynomial.rowWeight b i) := by
+    apply mul_right_cancel₀ hw
+    calc
+      _ = f*(DonorPolynomial.rowScale b i*DonorPolynomial.rowWeight b i) :=
+        row_weight_relation b i
+      _ = _ := by field_simp [hw] <;> ring
+  have hden : SourceAffineBinding.recDen b=
+      b.A*DonorPolynomial.denominator b*f := by
+    unfold SourceAffineBinding.recDen SourceEvenDet.recvDen f
+    ring
+  simp only [rowGauge,rawR,colGauge,SourceAffineBinding.rec,
+    SourceAffineBinding.col,SourceAlternating.p1,Matrix.diagonal_mul,
+    Matrix.mul_diagonal,Matrix.smul_apply,Matrix.neg_apply,smul_eq_mul]
+  rw [hrow,hden]
+  field_simp [u.A,hd,hf,hw] <;> ring
 
 theorem physical_W_binding (b : Base K) (u : UnitOpen b) :
     ratioDen b • donor b 1-ratioNum b • donor b 0=
@@ -199,33 +210,35 @@ theorem cleared_physical_polarization (b : Base K) (u : UnitOpen b) :
   change _=_
   ring
 
+theorem ec_clear (b : GraphBase K) (u : GraphReflection.GraphOpen b) :
+    (DonorDivisionBoundary.xN b.physical*GraphReflection.lvN b.physical)*Ec b=
+      -ratioDen b.physical := by
+  rw [Worker19.ec_factor b u,GraphReflection.gauge_lv b u]
+  unfold ratioDen
+  field_simp [u.oddScalar,u.refl,u.physical.z1] <;> ring
+
 theorem ratio_binding (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (p : K) (hp : Ea b+p*Ec b=0) :
     p*ratioDen b.physical=ratioNum b.physical := by
   have ha : Ea b=DonorDivisionBoundary.ellN b.physical/
       (DonorDivisionBoundary.xN b.physical*GraphReflection.lvN b.physical) := by
     unfold Ea
-    rw [DonorDivisionBoundary.boundary_a b u]
-    rfl
-  rw [ha,Worker19.ec_factor b u,GraphReflection.gauge_lv b u] at hp
-  unfold ratioDen ratioNum
-  field_simp [DonorDivisionBoundary.xN_ne b u,u.oddScalar,u.refl,u.physical.z1] at hp
-  linear_combination -hp
+    rw [DonorDivisionBoundary.boundary_a b u] <;> rfl
+  have ha' : (DonorDivisionBoundary.xN b.physical*GraphReflection.lvN b.physical)*Ea b=
+      ratioNum b.physical := by
+    rw [ha]
+    unfold ratioNum
+    field_simp [DonorDivisionBoundary.xN_ne b u,u.oddScalar]
+  linear_combination
+    -(DonorDivisionBoundary.xN b.physical*GraphReflection.lvN b.physical)*hp+
+      ha'+p*(ec_clear b u)
 
 theorem ratio_den_unit (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hE : Ec b≠0) : ratioDen b.physical≠0 := by
-  have h : Ec b= -b.A*(GraphReflection.lvN b.physical+
-      GraphReflection.F b.physical*(b.z+1))/GraphReflection.lvN b.physical := by
-    rw [Worker19.ec_factor b u,GraphReflection.gauge_lv b u]
-    field_simp [u.oddScalar,u.refl,u.physical.z1] <;> ring
   intro hz
-  unfold ratioDen at hz
-  have hsum : GraphReflection.lvN b.physical+
-      GraphReflection.F b.physical*(b.z+1)=0 :=
-    (mul_eq_zero.mp hz).resolve_left
-      (mul_ne_zero u.physical.A (DonorDivisionBoundary.xN_ne b u))
-  apply hE
-  rw [h,hsum,mul_zero,zero_div]
+  have h := ec_clear b u
+  rw [hz,neg_zero] at h
+  exact (mul_ne_zero (mul_ne_zero (DonorDivisionBoundary.xN_ne b u) u.oddScalar) hE) h
 
 theorem actual_fixed_polarization (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (p : K) (hp : Ea b+p*Ec b=0) (hE : Ec b≠0) :
