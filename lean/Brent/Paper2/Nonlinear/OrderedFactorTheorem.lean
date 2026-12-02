@@ -18,7 +18,7 @@ theorem binding (v : Moduli K) (u : UnitOpen v) (g : Fin 2)
 theorem ordered_eq (v : Moduli K) (u : UnitOpen v)
     (g : Fin 2) (s : Fin 8) (m : Fin 3) (i : Fin 8)
     (hu : sectionEval v (ActualCore.den (slot g s m i))≠0) :
-    orderedFactor v g s m i=section v (groups g s) (mode m) i := by
+    orderedFactor v g s m i=sectionFactor v (groups g s) (mode m) i := by
   apply (eq_div_iff hu).mpr
   exact binding v u g s m i
 

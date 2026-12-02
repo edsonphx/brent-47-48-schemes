@@ -83,20 +83,50 @@ def frame (v : Moduli K) (m : Fin 3) : M (K := K) :=
 
 def mark : Moduli Rat := ⟨1,1,1,1,1⟩
 
-theorem marked_d : d mark= -1 := by decide
-theorem marked_e : e mark=2 := by decide
-theorem marked_n : n mark= -2 := by decide
+theorem marked_d : d mark= -1 := by norm_num [d,mark]
+theorem marked_e : e mark=2 := by norm_num [e,mark]
+theorem marked_n : n mark= -2 := by norm_num [n,d,mark]
 
+/-- Explicit candidate inverses of the three original rational frames.
+Their products are checked below; no property of an inverse generator
+is trusted, and the physical frame coefficients are unchanged. -/
 def inverseMark (m : Fin 3) : Matrix (Fin 8) (Fin 8) Rat :=
-  Residual.InverseReplay.inverse (frame mark m)
+  ![!![1/4,0,0,0,-1/4,0,0,0;
+       0,0,-1/4,-1/4,0,0,0,0;
+       0,0,0,1/4,1/4,0,0,0;
+       1/4,0,1/4,0,0,0,0,0;
+       0,0,0,0,0,1/4,-1/4,0;
+       0,1/4,0,0,0,0,1/4,0;
+       1/4,0,0,1/4,0,-1/4,1/4,-1/2;
+       1/4,1/4,0,1/4,0,-1/2,1/4,-1/2],
+    !![1/4,0,0,0,0,0,0,1/4;
+       0,1/4,0,0,0,-1/4,0,0;
+       0,0,1/4,1/4,-1/4,0,-1/4,0;
+       0,0,0,1/4,0,0,-1/4,0;
+       1/4,0,0,0,0,-1/4,0,0;
+       0,1/4,0,0,0,0,0,-1/4;
+       0,0,0,0,-1/4,0,-1/4,0;
+       0,0,1/4,0,0,0,-1/4,0],
+    !![-1/4,1/2,-1/4,1/4,0,1/2,3/4,1/4;
+       1/4,0,1/4,1/4,0,1/2,1/4,-1/4;
+       1/4,0,-1/4,-1/4,-1/2,-1,-3/4,1/4;
+       1/4,0,1/4,1/4,0,0,-1/4,-1/4;
+       1/4,-1/2,-1/4,-1/4,0,-1/2,-3/4,-1/4;
+       1/4,0,-1/4,-1/4,0,-1/2,-1/4,1/4;
+       -1/4,0,1/4,1/4,1/2,1,1/4,1/4;
+       1/4,0,1/4,-1/4,0,0,-1/4,-1/4]] m
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem marked_inverse_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
-    (inverseMark m*frame mark m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide
+    (inverseMark m*frame mark m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
+  decide +kernel
 
-theorem marked_unit (m : Fin 3) : (frame mark m).det≠0 :=
-  Residual.InverseReplay.det_nonzero _ (Matrix.ext (marked_inverse_entries m))
+theorem marked_unit (m : Fin 3) : (frame mark m).det≠0 := by
+  intro hz
+  have he := congrArg Matrix.det (Matrix.ext (marked_inverse_entries m))
+  rw [Matrix.det_mul,hz,mul_zero,Matrix.det_one] at he
+  exact zero_ne_one he
 
 def groups : Fin 2 → Fin 8 → Fin 16 :=
   ![![3,12,14,15,1,7,8,11],![0,4,10,13,2,5,6,9]]
@@ -121,11 +151,16 @@ theorem section_base_binding (A T s r c : K)
     (h2 : (2 : K)≠0) (hA : A≠0) (hA1 : A+1≠0)
     (hr : r≠0) (hs : s≠0) (hsr : r+s≠0) (hprod : 1+r*s≠0) :
     sectionBase (graphModuli A T s r c)=graphSectionBase A T s r c := by
+  have hsr' : s+r≠0 := by simpa only [add_comm] using hsr
+  have hrrs : r*s+r^2≠0 := by
+    rw [show r*s+r^2=r*(r+s) by ring]
+    exact mul_ne_zero hr hsr
   funext i
   fin_cases i <;> simp [sectionBase,graphModuli,graphSectionBase] <;>
-    field_simp [h2,hA,hA1,hr,hs,hsr,hprod] <;> ring
+    field_simp [h2,hA,hA1,hr,hs,hsr,hprod] <;> ring_nf
+  all_goals field_simp [hrrs,hsr'] <;> ring
 
-noncomputable def section [CharZero K] (v : Moduli K) (s : Fin 16) (m : Brent.Mode) (i : Fin 8) : K :=
+noncomputable def sectionFactor [CharZero K] (v : Moduli K) (s : Fin 16) (m : Brent.Mode) (i : Fin 8) : K :=
   let x : Core.FactorSlot := (s,m,i)
   let ev := MvPolynomial.eval₂Hom (algebraMap Rat K) (sectionBase v)
   ev (ActualCore.num x)/ev (ActualCore.den x)

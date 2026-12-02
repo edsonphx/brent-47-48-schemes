@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.GraphMovingCrossClosure
+#print axioms Brent.Paper2.Nonlinear.GraphMovingCrossClosure.actual_generic_cross_coefficients
+#print axioms Brent.Paper2.Nonlinear.GraphMovingCrossClosure.actual_generic_cross_zeros
+#print axioms Brent.Paper2.Nonlinear.GraphMovingCrossClosure.actual_moving_five_zero
+#print axioms Brent.Paper2.Nonlinear.GraphMovingCrossClosure.actual_moving_reduced_eval_zero
+#print axioms Brent.Paper2.Nonlinear.GraphMovingCrossClosure.actual_mapped_crosses

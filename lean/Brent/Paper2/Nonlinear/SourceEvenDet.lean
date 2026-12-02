@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.DonorPolynomial
+import Brent.Paper2.Nonlinear.DonorPolynomialBinding
 import Mathlib.Tactic.LinearCombination
 
 /-! Exact homogeneous even pencil determinants for the actual source.

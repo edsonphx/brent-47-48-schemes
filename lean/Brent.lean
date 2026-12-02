@@ -650,3 +650,4 @@ import Brent.Paper2.Nonlinear.MovingCubicRulingRows
 import Brent.Paper2.Nonlinear.ActualGraphOddClosure
 import Brent.Paper2.Nonlinear.ActualMarkedOddClosure
 import Brent.Paper2.DPS48Closure
+import Brent.Paper2.Nonlinear.GraphOddClosure
