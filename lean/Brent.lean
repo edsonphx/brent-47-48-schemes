@@ -195,3 +195,8 @@ import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.RulingGraphDirection
+import Brent.Paper2.Residual.RelativeAggregateRegular
+import Brent.Paper2.Nonlinear.PairedPencilFactorization
+import Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization
+import Brent.Paper2.Nonlinear.PackedModularWitness
+import Brent.Paper2.Residual.RationalReductionArithmetic

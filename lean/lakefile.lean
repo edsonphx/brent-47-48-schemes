@@ -170,3 +170,24 @@ lean_lib RulingGraphAlgebraAudit
 
 @[default_target]
 lean_lib RulingGraphDirectionAudit
+
+@[default_target]
+lean_lib EtaAnchorCertificatesAudit
+
+@[default_target]
+lean_lib RationalAnchorSlicesAudit
+
+@[default_target]
+lean_lib RelativeAggregateRegularAudit
+
+@[default_target]
+lean_lib PairedPencilFactorizationAudit
+
+@[default_target]
+lean_lib ReducedEvenPencilFactorizationAudit
+
+@[default_target]
+lean_lib PackedModularWitnessAudit
+
+@[default_target]
+lean_lib RationalReductionArithmeticAudit
