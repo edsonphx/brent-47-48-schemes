@@ -1,12 +1,13 @@
 import Brent.Paper2.Nonlinear.EtaPolynomialData
-import Brent.Paper2.Nonlinear.DonorDivisionBoundaryA
+import Brent.Paper2.Nonlinear.EtaCorrectionData
+import Brent.Paper2.Nonlinear.GraphReflectionPolynomials
+import Mathlib.Tactic.Ring
 
 /-! Decode each original correction polynomial exactly. Closed list
 equalities check the archived strings; all subsequent evaluations use
 these independently small integer coefficient lists. -/
 namespace Brent.Paper2.Nonlinear.Receiving.EtaDivisionData
 open PhysicalSource
-open DonorDivisionBoundary
 open GraphReflection
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]

@@ -108,7 +108,7 @@ variable {K σ I L : Type*} [Field K] [Fintype I] [DecidableEq I]
 
 abbrev PS (σ K : Type*) := MvPowerSeries σ K
 
-def constMatrix (q : Mat I K) : Mat I (PS σ K) :=
+noncomputable def constMatrix (q : Mat I K) : Mat I (PS σ K) :=
   q.map MvPowerSeries.C
 
 theorem constMatrix_mark (q : Mat I K) :

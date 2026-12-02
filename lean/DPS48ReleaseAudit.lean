@@ -1,4 +1,4 @@
-import Brent
+import Brent.Paper2.DPS48Closure
 import Brent.Paper2.Geometry.ActualJacobianRank
 import Brent.Paper2.Residual.ActualPhysicalClosure
 
@@ -16,3 +16,7 @@ end Brent.Paper2.DPS48Release
 #print axioms Brent.Paper2.DPS48Release.exactDimension
 #print axioms Brent.Paper2.DPS48Release.exactCombined
 #print axioms Brent.Paper2.DPS48Release.exactReceiving
+
+#print axioms Brent.Paper2.dps48_receiving_compatible
+#print axioms Brent.Paper2.dps48_local_dimension
+#print axioms Brent.Paper2.dps48_dimension_and_jacobian
