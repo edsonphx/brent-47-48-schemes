@@ -77,8 +77,7 @@ theorem coefficient_zero_of_offBlocks {b : GraphBase K} {v : Input K}
     fin_cases g <;> fin_cases i <;> fin_cases j' <;> decide
   · have hk : k=CrossPolynomialOperator.other g := by
       fin_cases g <;> fin_cases k <;> simp_all [CrossPolynomialOperator.other]
-    rw [hk,hz g]
-    rfl
+    rw [hk,hz g] <;> rfl
 
 end
 
