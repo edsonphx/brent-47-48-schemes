@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Symbolic root-free identities from even/euclid190.py. These

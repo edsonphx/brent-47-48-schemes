@@ -432,7 +432,8 @@
       "Brent.Paper2.Nonlinear.DonorInverse"
     ],
     "audits": [
-      "VertexInverseFoundationsAudit"
+      "VertexInverseFoundationsAudit",
+      "DonorInverseAudit"
     ]
   },
   {
@@ -509,6 +510,15 @@
     ],
     "audits": [
       "DonorGraphSparseCoefficientAudit"
+    ]
+  },
+  {
+    "name": "ruling-identities",
+    "targets": [
+      "Brent.Paper2.Nonlinear.RulingEuclid"
+    ],
+    "audits": [
+      "RulingEuclidAudit"
     ]
   }
 ]
