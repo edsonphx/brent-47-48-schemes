@@ -44,6 +44,19 @@ theorem cofactor_congruence_transpose (A : M) (k : Fin 6 → R) :
   simpa only [Matrix.transpose_transpose,← Matrix.adjugate_transpose,
     Matrix.det_transpose] using cofactor_congruence A.transpose k
 
+/-- The physical reference multiplied by its Pfaffian adjugate and
+alternating row is its full Gram Pfaffian, even at a singular reference. -/
+theorem reference_right_product (A : M) (o : Fin 6 → R) :
+    (A*padj (A.transpose*skew o*A))*(A.transpose*skew o) =
+      pf (entries (A.transpose*skew o*A)) • (1 : M) := by
+  rw [pf_congruence]
+  calc
+    _ = A*(padj (A.transpose*skew o*A)*A.transpose*skew o) := by
+      simp only [mul_assoc]
+    _ = A*(pf o • A.adjugate) := by rw [pull_right]
+    _ = _ := by
+      simp only [Matrix.mul_smul,Matrix.mul_adjugate,smul_smul,mul_comm]
+
 /-- A skew insertion in the original weighted reference product has one
 full Gram Pfaffian factor and a quadratic remaining reference word. -/
 theorem reference_sandwich (A : M) (o k : Fin 6 → R) :
