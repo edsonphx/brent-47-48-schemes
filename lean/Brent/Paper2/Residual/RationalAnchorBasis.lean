@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.RationalCyclicPairTransport
 import Brent.Paper2.Residual.RationalAnchorCoefficientReduction
 import Brent.Paper2.Residual.RationalAnchorData
 import Brent.Paper2.Residual.GradedSpectralCoordinates
@@ -40,6 +41,9 @@ theorem basis_binding : ∀ g : Fin 2, ∀ k i j : I,
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem pair_units : ∀ e : Fin 2, ∀ i j : I,
-    (inv (pairPivot e.val)*pairPivot e.val) i j=(1 : M) i j := by decide
+    (inv (pairPivot e.val)*pairPivot e.val) i j=(1 : M) i j := by
+  intro e i j
+  exact congrFun (congrFun (inv_left (pairPivot e.val)
+    (RationalAnchorReduction.pair_pivot_det_ne_zero e)) i) j
 
 end Brent.Paper2.Residual.RationalAnchor
