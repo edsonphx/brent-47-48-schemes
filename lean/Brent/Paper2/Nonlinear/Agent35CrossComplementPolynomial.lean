@@ -88,7 +88,7 @@ theorem first_expand (d : AxisData K) (x y : K) :
   simp only [first,shifted,shiftedR,Matrix.transpose_add,Matrix.transpose_smul,
     Matrix.transpose_one,Matrix.mul_add,Matrix.add_mul,Matrix.mul_sub,
     Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,smul_add,smul_sub,
-    smul_smul,mul_assoc]
+    smul_smul,mul_assoc,mul_one,one_mul]
   module
 
 /-- Both cubic adjugate contributions are Y; they cancel before
@@ -181,8 +181,7 @@ theorem commonPoly_eval (d : AxisData K) (p n x : K) :
     (commonPoly d p n).map (Polynomial.evalRingHom x)=
       coeff0 d n+x • coeff1 d p n+x^2 • coeff2 d p := by
   ext i j
-  simp [commonPoly,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
-  ring
+  simp [commonPoly,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
 
 /-- Eliminate the companion root without imposing Q(x)=0.
 The same polynomial works in either root order. -/
