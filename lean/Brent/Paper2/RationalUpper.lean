@@ -57,7 +57,8 @@ theorem scaled_jacobian_rank_rat_ge :
     (JInt.map (Int.cast : Int → Rat)) eqn col (by omega)
   change ((JInt.submatrix eqn col).map (Int.cast : Int → Rat)).det = 0 at hz
   rw [← Int.cast_det] at hz
-  exact h (by exact_mod_cast hz)
+  have hint : (JInt.submatrix eqn col).det = 0 := by exact_mod_cast hz
+  exact h (hint ▸ dvd_zero (3 : Int))
 
 def jacScale (x : V48) : Rat :=
   match x.2.1 with | .u => 16 | .v => 16 | .w => 1
