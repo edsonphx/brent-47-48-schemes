@@ -83,7 +83,11 @@ theorem skew_product_trace_inverse (Z O : M4 (K:=K))
   rw [← skew_of_transpose Z hz,SmallDet.det4_eq] at hZ
   rw [← skew_of_transpose O ho,SmallDet.det4_eq] at hO
   refine ⟨?_,hh,?_⟩
-  · rw [hi]; abel
+  · calc
+      rho • inv F = sigma • (1 : M4 (K:=K))-
+          (sigma • (1 : M4 (K:=K))-rho • inv F) := by abel
+      _ = sigma • (1 : M4 (K:=K))-F :=
+        congrArg (fun A : M4 (K:=K) => sigma • (1 : M4 (K:=K))-A) hi.symm
   · change (Z*O).det=(pf Z*pf O)^2
     rw [Matrix.det_mul,hZ,hO]
     unfold pf
