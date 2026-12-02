@@ -69,7 +69,7 @@ theorem determinant_formula (b : GraphBase K) (u : GraphOpen b) :
     ring
   have hm : (rulingMatrix b).det=
       k^2*(t*(t-cg p*e)-b.A*e*e) := by
-    simp only [rulingMatrix,Matrix.det_fin_two,Matrix.cons_val_zero,
+    simp only [rulingMatrix,Matrix.det_fin_two,Matrix.of_apply,Matrix.cons_val_zero,
       Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const,ht,he]
     ring
   rw [hm]
