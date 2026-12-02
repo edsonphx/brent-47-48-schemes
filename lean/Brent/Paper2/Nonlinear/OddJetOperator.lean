@@ -117,6 +117,6 @@ def selected : Fin 448 → Fin 1536 :=
 def minor (o : Fin 2) : M 448 := (operator o).submatrix selected id
 
 set_option maxRecDepth 1000000 in
-theorem scalar_values : el 0=848 ∧ em 0=360 ∧ el 1=360 ∧ em 1=848 := by decide
+theorem scalar_values : el 0=848 ∧ em 0=360 ∧ el 1=360 ∧ em 1=848 := by decide +kernel
 
 end Brent.Paper2.Nonlinear.OddJet
