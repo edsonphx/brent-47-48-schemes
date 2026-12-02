@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Residual.ActualTargetAlgebra
 
 /-! Recover the actual three coefficients for each of the remaining
@@ -137,7 +138,7 @@ theorem field_factor (g : Fin 9) :
       mul_comm] using hh
   · have hh := congrArg (fun A : M K => entry A i) (hd j)
     have hm : (extraWords (Q P s hs e he g) j).map ctx.emb=extraWords T j := by
-      fin_cases j <;> simp [extraWords,T,Matrix.map_mul,Matrix.map_neg,Q_emb]
+      fin_cases j <;> simp [extraWords,T,Matrix.map_mul,MatrixScalarMap.map_neg,Q_emb]
     change ctx.emb (entry (extraWords (Q P s hs e he g) j) i)=_
     rw [show ctx.emb (entry (extraWords (Q P s hs e he g) j) i)=
       entry (extraWords T j) i by rw [← hm]; rfl]
@@ -207,7 +208,7 @@ theorem formal_span (g : Fin 9) :
     have h := congrFun (congrFun hh i) (0 : Fin 3)
     simpa [hb,W,extra,extraWords,entry,FormalTargetPlane.rhs,
       FormalTargetPlane.rowIndex,Matrix.mulVec,dotProduct,Matrix.mul_apply,
-      ← Matrix.map_apply,← Matrix.map_mul,← Matrix.map_neg,f,lifted_Q] using h
+      ← Matrix.map_apply,← Matrix.map_mul,← MatrixScalarMap.map_neg,f,lifted_Q] using h
   · ext i j
     have h := congrFun (congrFun hh i) j.succ
     fin_cases j <;> simpa [hb,W,extra,extraWords,entry,FormalTargetPlane.extra,

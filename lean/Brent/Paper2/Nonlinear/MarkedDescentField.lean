@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.MarkedDescentNaturality
+import Brent.Paper2.Nonlinear.MarkedDescentIndependence
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 

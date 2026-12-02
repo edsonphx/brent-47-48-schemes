@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Spectral.FormalTargetData
 
 /-! A concrete eighteen-variable target at each of the nine rational
@@ -74,8 +75,8 @@ theorem parity (g : Fin 9) :
   have h4 : grading*grading=1 := by decide
   refine ⟨?_,?_,?_,?_⟩
   · simp only [gamma,a,mat,← Matrix.map_mul,h1]
-  · simp only [gamma,b,mat,← Matrix.map_mul,h2,Matrix.map_neg,neg_mul]
-  · simp only [gamma,c,mat,← Matrix.map_mul,h3,Matrix.map_neg,neg_mul]
+  · simp only [gamma,b,mat,← Matrix.map_mul,h2,MatrixScalarMap.map_neg,neg_mul]
+  · simp only [gamma,c,mat,← Matrix.map_mul,h3,MatrixScalarMap.map_neg,neg_mul]
   · simp only [gamma,mat,← Matrix.map_mul,h4,Matrix.map_one]
 
 theorem base_eq (g : Fin 9) :

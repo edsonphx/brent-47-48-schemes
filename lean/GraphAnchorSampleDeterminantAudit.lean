@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.GraphAnchorSampleDeterminant
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.original_anchor_sample_det_ne

@@ -1,4 +1,5 @@
 import Brent.AffineGerm
+import Brent.Paper2.GermCoordinates
 import Brent.Paper2.Data
 import Brent.EmbeddingDimension
 import Brent.FamilyTangents
@@ -202,16 +203,6 @@ instance pull_isLocalHom : IsLocalHom (pull p hp d hd hbase) where
   map_nonunit a ha := by
     by_contra hna
     exact (mem_maximalIdeal _).mp (pull_mem p hp d hd hbase ((mem_maximalIdeal _).mpr hna)) ha
-
-noncomputable def coord (x : Variable Vertex (Fin r)) : PointLocalRing p hp :=
-  algebraMap _ (PointLocalRing p hp)
-    (Ideal.Quotient.mk (brentIdeal k Vertex (Fin r)) (X x - C (p.coordinates x)))
-
-theorem coord_mem (x : Variable Vertex (Fin r)) :
-    coord p hp x ∈ maximalIdeal (PointLocalRing p hp) := by
-  rw [coord,IsLocalization.AtPrime.to_map_mem_maximal_iff (PointLocalRing p hp) (pointIdeal p hp)]
-  change pointEvaluation p hp _ = 0
-  simp [pointEvaluation]
 
 theorem germJet_pull_coord (j : Fin n) (x : Variable Vertex (Fin r)) :
     (germJet k n j (pull p hp d hd hbase (coord p hp x))).snd =

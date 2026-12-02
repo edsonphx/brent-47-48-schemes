@@ -1,5 +1,6 @@
 import Brent.Paper2.Geometry.MarkedRingPullback
 import Brent.Paper2.Geometry.MarkedDimensionComparison
+import Brent.Paper2.Geometry.RationalLocalHom
 import Brent.Paper2.Formal.CenteredEquations
 import Brent.Formal.PowerSeriesDimension
 
@@ -88,39 +89,8 @@ theorem maximal_le_variables :
 theorem maximal_extension :
     (maximalIdeal DPS48LocalRing).map pull=maximalIdeal Q := by
   apply le_antisymm
-  · rw [Ideal.map_le_iff_le_comap]
-    intro a ha
-    rw [Ideal.mem_comap,mem_maximalIdeal] at *
-    obtain ⟨⟨p,s⟩,rfl⟩ := IsLocalization.mk'_surjective
-      (pointIdeal (dps48 Rat) dps48_rat_solves).primeCompl a
-    intro hu
-    have he := IsLocalization.mk'_spec DPS48LocalRing p s
-    have hsu := IsLocalization.map_units DPS48LocalRing s
-    have hp : ¬ IsUnit (algebraMap _ DPS48LocalRing p) := by
-      intro hp
-      apply ha
-      have hprod : IsUnit (IsLocalization.mk' DPS48LocalRing p s *
-          algebraMap _ DPS48LocalRing (s : CoordinateRing Rat Vertex Term48)) := by
-        rw [he]
-        exact hp
-      exact isUnit_of_mul_isUnit_left hprod
-    have hz : pointEvaluation (dps48 Rat) dps48_rat_solves p=0 := by
-      have hm : algebraMap _ DPS48LocalRing p ∈ maximalIdeal DPS48LocalRing :=
-        (mem_maximalIdeal _).mpr hp
-      rwa [IsLocalization.AtPrime.to_map_mem_maximal_iff DPS48LocalRing
-        (pointIdeal (dps48 Rat) dps48_rat_solves)] at hm
-    have hm := congrArg (residue ∘ pull) he
-    simp only [Function.comp_apply,map_mul] at hm
-    have hres (z : CoordinateRing Rat Vertex Term48) :
-        residue (pull (algebraMap _ DPS48LocalRing z)) =
-          pointEvaluation (dps48 Rat) dps48_rat_solves z := by
-      rw [pull,MarkedLocalPullback.pull_algebraMap]
-      exact DFunLike.congr_fun
-        (MarkedLocalPullback.residue_quotient constants residue residue_constants
-          universal universal_solves universal_mark) z
-    rw [hres,hz] at hm
-    exact (hu.map residue).ne_zero
-      ((mul_eq_zero.mp hm).resolve_right (by rw [hres]; exact s.2))
+  · letI : IsLocalHom pull := RationalLocalHom.of_residue pull residue
+    exact IsLocalRing.map_maximalIdeal_le pull
   · refine maximal_le_variables.trans ?_
     apply Ideal.span_le.mpr
     rintro _ ⟨x,rfl⟩

@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Nonlinear.MovingReferenceTransport
 import Brent.Paper2.Nonlinear.CubicIdentityClosure
 
@@ -30,7 +31,7 @@ theorem referenceCubic_map (f : R →+* S)
     CubicReduction.mapCoeff f (referenceCubic Rl Ul Rm Um)=
       referenceCubic (Rl.map f) (Ul.map f) (Rm.map f) (Um.map f) := by
   simp only [referenceCubic,ringDiff_map,ringDetCoeff_map,
-    CrossPolynomialOperator.map_block,Matrix.map_sub,Matrix.map_neg]
+    CrossPolynomialOperator.map_block,Matrix.map_sub,MatrixScalarMap.map_neg]
 end Coefficients
 
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩

@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.SpectralComplement
+import Brent.Paper2.Nonlinear.SpectralTrace
 import Brent.Paper2.Nonlinear.ActualSpectralReferenceDet
 import Mathlib.Algebra.MvPolynomial.Funext
 

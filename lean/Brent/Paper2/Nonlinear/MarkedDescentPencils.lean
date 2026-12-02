@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Nonlinear.MarkedDescentField
 import Brent.Paper2.Nonlinear.FinalRemainder
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsCubic
@@ -260,7 +261,7 @@ theorem chartCoeff_map (b : GraphBase F) (l m : F) :
     cases A; cases B; simp [CubicReduction.mapCoeff,difference]
   unfold chartCoeff
   rw [h,coeffCubic_map,coeffCubic_map]
-  simp [block_map,chartConstant,Matrix.map_neg]
+  simp [block_map,chartConstant,MatrixScalarMap.map_neg]
 
 end
 end Brent.Paper2.Nonlinear.MarkedDescentPencils

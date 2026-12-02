@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.SourceAlternating
-import Brent.Paper2.Nonlinear.CubicBalance
+import Brent.Paper2.Nonlinear.EvenBlockAlgebra
+import Brent.Paper2.Nonlinear.SourceResolvent
 
 /-! Descent of the exact polynomial alternating pencil to the
 physical reference. All inverses here are avoided in the source

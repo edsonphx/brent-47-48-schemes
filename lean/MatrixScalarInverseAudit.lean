@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.MatrixScalarInverse
+import Brent.Paper2.Nonlinear.UnitReferenceCommutation
+
+#print axioms Brent.Paper2.Nonlinear.MatrixScalarInverse.weighted_reverse_product
+#print axioms Brent.Paper2.Nonlinear.MatrixScalarInverse.reference_regular
+#print axioms Brent.Paper2.Nonlinear.MatrixScalarInverse.reverse_product
+#print axioms Brent.Paper2.Nonlinear.WeightedReferenceCommutation.commute_weighted_inverse
+#print axioms Brent.Paper2.Nonlinear.WeightedReferenceCommutation.rebase_weighted_triple
+#print axioms Brent.Paper2.Nonlinear.UnitReferenceCommutation.rebase_weighted_triple
