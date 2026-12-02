@@ -28,7 +28,7 @@ def sliceFromBasis (g : Fin 2) (k : I) : M :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem slice_binding : ∀ g : Fin 2, ∀ k i j : I,
-    sliceFromBasis g k i j=T g k i j := by decide
+    sliceFromBasis g k i j=T g k i j := by decide +kernel
 
 def retained : Fin 6 → I := ![0,1,2,3,5,7]
 def basisDerivative (g : Fin 2) (dR dG : M) : Nat → M
@@ -59,7 +59,7 @@ def physicalMinor := cache (physicalJac.submatrix selected physicalCols)
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_inverse_entries : ∀ i j : Fin 172,
-    (inverse physicalMinor*physicalMinor) i j=(1 : Matrix (Fin 172) (Fin 172) F) i j := by decide
+    (inverse physicalMinor*physicalMinor) i j=(1 : Matrix (Fin 172) (Fin 172) F) i j := by decide +kernel
 
 theorem physical_minor_ne_zero : physicalMinor.det≠0 := by
   apply Residual.InverseReplay.det_nonzero
@@ -82,7 +82,10 @@ def schurDerivative (d : Slices) : Matrix I (Fin 64) F :=
     A.submatrix id schurCols*B*V.submatrix schurRows schurCols*B*A.submatrix schurRows id
 
 theorem schur_minor : schurPivot.det=1629 := by decide
-theorem normal_derivative : schurDerivative normalReceiver 0 2=2831 := by decide
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem normal_derivative : schurDerivative normalReceiver 0 2=2831 := by decide +kernel
 
 def augmentedPhysical : Matrix (Fin 173) (Fin 176) F :=
   fun i j => if h : i.val<172 then physicalJac (selected ⟨i.val,h⟩) j
@@ -94,7 +97,7 @@ def augmentedMinor : Matrix (Fin 173) (Fin 173) F :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem augmented_inverse_entries : ∀ i j : Fin 173,
-    (inverse augmentedMinor*augmentedMinor) i j=(1 : Matrix (Fin 173) (Fin 173) F) i j := by decide
+    (inverse augmentedMinor*augmentedMinor) i j=(1 : Matrix (Fin 173) (Fin 173) F) i j := by decide +kernel
 
 theorem augmented_minor_ne_zero : augmentedMinor.det≠0 := by
   apply Residual.InverseReplay.det_nonzero
