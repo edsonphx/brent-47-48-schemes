@@ -158,3 +158,6 @@ import Brent.Paper2.Spectral.TransferJacobian
 import Brent.RankCertificate
 import Brent.RankReplay
 import Brent.Paper2.Nonlinear.OriginalFrameData
+import Brent.Algebra.LeftLinearRecurrence
+import Brent.LinearAlgebra.IdentityPrefixPivot
+import Brent.LinearAlgebra.BorderedMatrix
