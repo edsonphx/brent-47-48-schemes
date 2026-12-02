@@ -89,7 +89,7 @@ def column (s : Fin 2) (k : Fin 5) (i : Fin 16) : Fin 160 :=
 
 def columnsEquiv : (Fin 2 × Fin 5 × Fin 16) ≃ Fin 160 where
   toFun x := column x.1 x.2.1 x.2.2
-  invFun j := (⟨j.val/80,by omega⟩,
+  invFun j := (⟨j.val/80,by have hj := j.isLt; omega⟩,
     ⟨j.val/16%5,by omega⟩,⟨j.val%16,by omega⟩)
   left_inv x := by
     rcases x with ⟨s,k,i⟩
@@ -148,9 +148,14 @@ theorem column_entry (s : Fin 2) (k : Fin 5) (i : Fin 16) :
 /-- Exact sum reindexing for all operator rows. -/
 theorem pack_sum (f : Fin 160 → K) :
     (∑ j,f j)=∑ s : Fin 2,∑ k : Fin 5,∑ i : Fin 16,f (column s k i) := by
-  rw [← Fintype.sum_prod_type,← Fintype.sum_prod_type]
-  exact (Fintype.sum_equiv columnsEquiv (fun x => f (column x.1 x.2.1 x.2.2))
-    f (fun _ => rfl)).symm
+  calc
+    _ = ∑ x : Fin 2 × Fin 5 × Fin 16,f (column x.1 x.2.1 x.2.2) :=
+      (Fintype.sum_equiv columnsEquiv _ _ (fun _ => rfl)).symm
+    _ = _ := by
+      rw [Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl
+      intro s _
+      rw [Fintype.sum_prod_type]
 
 theorem ruling_row_action (d : CrossCoefficient.Data K)
     (a : Fin 2 → Fin 5 → Fin 16 → K) (i : Fin 16) :
@@ -158,7 +163,7 @@ theorem ruling_row_action (d : CrossCoefficient.Data K)
       d.leftDet*a 0 0 i-d.rightDet*a 1 1 i := by
   let j0 := column 0 0 i
   let j1 := column 1 1 i
-  have h0 : j0.val=i.val := by rfl
+  have h0 : j0.val=i.val := by simp [j0,column]
   have h1 : j1.val=96+i.val := by rfl
   have hn : j0≠j1 := by
     intro h
@@ -193,9 +198,25 @@ theorem diagonal_row_action (d : CrossCoefficient.Data K)
   have hi : (16*s.val+i.val)%16=i.val := by have hi := i.isLt; omega
   simp only [CrossCoefficient.diagonalRow,hs,hi,column_ch,column_entry,column_mon,
     pack_column]
-  simp only [← Fin.ext_iff,ite_mul,zero_mul]
-  simp [Finset.sum_ite_eq',Finset.sum_comm (s:=Finset.univ (α:=Fin 2))
-    (t:=Finset.univ (α:=Fin 5))]
+  have hinner (t : Fin 2) (k : Fin 5) :
+      (∑ j : Fin 16,(if s.val=t.val ∧ i.val=j.val then
+        CrossCoefficient.mon d.diagonalC d.diagonalD k else 0)*a t k j)=
+      if s=t then CrossCoefficient.mon d.diagonalC d.diagonalD k*a t k i else 0 := by
+    by_cases ht : s=t
+    · subst t
+      simp only [true_and,← Fin.ext_iff,ite_mul,zero_mul,if_true]
+      simp
+    · have hvt : s.val≠t.val := fun e => ht (Fin.ext e)
+      simp [ht,hvt]
+  simp_rw [hinner]
+  have hout (t : Fin 2) :
+      (∑ k : Fin 5,if s=t then
+        CrossCoefficient.mon d.diagonalC d.diagonalD k*a t k i else 0)=
+      if s=t then ∑ k : Fin 5,
+        CrossCoefficient.mon d.diagonalC d.diagonalD k*a t k i else 0 := by
+    by_cases h : s=t <;> simp [h]
+  simp_rw [hout]
+  simp
 
 /-- Actual determinant weights and actual graph-diagonal coordinates.
 Agent 3 can instantiate these rows with first-jet coefficients only
