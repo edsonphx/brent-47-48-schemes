@@ -104,7 +104,7 @@ theorem endpoint_boundary_slots (b : GraphBase K) (u : GraphOpen b)
     ((gauge b).V*(gauge b).J*boundaryVector b 0)
     ((gauge b).V*(gauge b).J*boundaryVector b 2) j
   rw [rowOfY_boundary0,rowOfY_boundary2]
-  simpa only [neg_one_smul,add_neg_eq_sub,neg_one_mul] using he.symm
+  simpa only [neg_one_smul,add_neg_eq_sub,neg_one_mul,one_smul] using he.symm
 
 def endpointH (b : GraphBase K) (m : K) : K :=
   2*endpointAlpha b m+(gauge b).h*endpointBeta b m
@@ -162,8 +162,14 @@ theorem endpoint_odd_det (b : GraphBase K) (u : GraphOpen b) (m : K)
       2*a*(2*a+h*t+endpointE b m)=0 at hc
   change _=(2*a+b.z*h*t/(b.z+1))*
       (2*a+h*t+endpointE b m+b.z*(a+endpointE b m))
-  field_simp [hz] <;>
-    linear_combination (b.z+1)^2*he-(b.z+1)*hc
+  calc
+    _ = (2*a+b.z*h*t/(b.z+1))*
+        (2*a+h*t+endpointE b m+b.z*(a+endpointE b m))+
+        (a^2+h*a*t+d*t^2)-
+        (b.z*(a+endpointE b m)*(2*a+h*t)+
+          2*a*(2*a+h*t+endpointE b m)) := by
+      field_simp [hz] <;> ring
+    _ = _ := by rw [he,hc,add_zero,sub_zero]
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent93CubicObstruction
