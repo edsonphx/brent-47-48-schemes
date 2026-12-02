@@ -2,6 +2,7 @@ import Brent.Paper2.Residual.ActualAnchorPhysicalData
 import Brent.Paper2.Residual.ActualAnchorSchurComplement
 import Brent.Paper2.Residual.ActualAnchorPhysicalWitness
 import Brent.Paper2.Residual.MatrixCertificate
+import Brent.Paper2.Residual.ActualAnchorWitnessBorder
 import Brent.Census.Minors
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.NormNum.Prime
@@ -620,13 +621,20 @@ set_option maxHeartbeats 0 in
 theorem border_entries : ∀ i : Fin 172, ∀ c : Fin 1,
     (litTop * borderSolution) i c =
       lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) i c := by
-  decide +kernel
+  have hx : leftInverse *
+      lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) = borderSolution :=
+    PhysicalWitness.literal_inverse_border
+  have hright : litTop * leftInverse = 1 := mul_eq_one_comm.mp left_inverse_mul
+  have h := congrArg (fun M : Matrix (Fin 172) (Fin 1) F => litTop * M) hx
+  rw [← mul_assoc, hright, one_mul] at h
+  intro i c
+  exact congrFun (congrFun h.symm i) c
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem schur_scalar_value : lit (Fin.last 172) (Fin.last 172) -
     (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 = 2052 := by
-  decide +kernel
+  exact PhysicalWitness.literal_schur_scalar
 
 theorem schur_scalar_ne_zero : lit (Fin.last 172) (Fin.last 172) -
     (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 ≠ 0 := by
