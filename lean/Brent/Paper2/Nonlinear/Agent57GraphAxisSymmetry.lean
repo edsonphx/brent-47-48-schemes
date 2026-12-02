@@ -70,9 +70,9 @@ theorem graph_weighted_ruling_of_symmetry {b : GraphBase K} {l m : K}
   let p := PhysicalReference.rulingRatio b
   let dl := 1+p*l
   let dm := 1+p*m
-  let d0 := (CubicBalance.block (R b.physical 1) g).det
-  let dL := (CubicBalance.block (PhysicalReference.refR b l) g).det
-  let dM := (CubicBalance.block (PhysicalReference.refR b m) g).det
+  let d0 := (CrossPolynomialOperator.block (R b.physical 1) g).det
+  let dL := (CrossPolynomialOperator.block (PhysicalReference.refR b l) g).det
+  let dM := (CrossPolynomialOperator.block (PhysicalReference.refR b m) g).det
   let L := leftMatrix b (diagonalInput b) l m h 0
   let M := rightMatrix b (diagonalInput b) l m h 1
   let F := fun N : M8 (K:=K) =>
@@ -99,14 +99,16 @@ theorem graph_weighted_ruling_of_symmetry {b : GraphBase K} {l m : K}
   change Q=actualAxisFactor b m g • F M at hm
   have h0 : d0 • P=(dl*dL) • F L := by
     rw [hl,smul_smul]
-    change ((CubicBalance.block (R b.physical 1) g).det*
+    change ((CrossPolynomialOperator.block (R b.physical 1) g).det*
       actualAxisFactor b l g) • F L=_
-    rw [actualAxisFactor_refDet b o.graph.physical hd hO l g]
+    exact congrArg (fun a : K => a • F L)
+      (actualAxisFactor_refDet b o.graph.physical hd hO l g)
   have h1 : d0 • Q=(dm*dM) • F M := by
     rw [hm,smul_smul]
-    change ((CubicBalance.block (R b.physical 1) g).det*
+    change ((CrossPolynomialOperator.block (R b.physical 1) g).det*
       actualAxisFactor b m g) • F M=_
-    rw [actualAxisFactor_refDet b o.graph.physical hd hO m g]
+    exact congrArg (fun a : K => a • F M)
+      (actualAxisFactor_refDet b o.graph.physical hd hO m g)
   have hg : (dl*dm) • (dL • F L)=(dl*dm) • (dM • F M) := by
     calc
       _ = dm • (d0 • P) := by rw [h0]; module
@@ -121,8 +123,7 @@ theorem graph_weighted_ruling_of_symmetry {b : GraphBase K} {l m : K}
   have hF : F (dL • L-dM • M)=0 := by
     change CubicBalance.blockAt
       (Om b.physical*((dL • L-dM • M)*fixedGauge b)) g k=0
-    rw [Matrix.sub_mul,Matrix.smul_mul,Matrix.smul_mul,
-      Matrix.mul_sub,Matrix.mul_smul,Matrix.mul_smul]
+    simp only [Matrix.sub_mul,Matrix.smul_mul,Matrix.mul_sub,Matrix.mul_smul]
     exact hdiff
   have hraw := (fixedGauge_block_zero_iff b (dL • L-dM • M) hR hO g k).mp hF
   have hblocks : dL • CubicBalance.blockAt L g k =
@@ -209,6 +210,28 @@ theorem graph_vector_zero_of_weighted
         simp [diagonalIndex,s,t] <;> omega
       rw [← ht]
       exact cross_diagonal_constant op hx hy hp hR hO h g s 0 0 t
+
+/-- The same constant-vector elimination now consumes the fixed-source
+defect itself, not a second independent weighted-ruling hypothesis.
+The eta and pencil opens remain explicitly visible. -/
+theorem graph_vector_zero_of_symmetry
+    (hx : (Agent39GraphZeros.pencil (physicalBase o) (graphRoot o)).det≠0)
+    (hy : (Agent39GraphZeros.pencil (physicalBase o) (graphOther o)).det≠0)
+    (he : EtaDivisionData.etaDen (physicalBase o).physical≠0)
+    (h g : Fin 2)
+    (hz : symmetryDefect
+      (actualAxisData (physicalBase o) h g (CrossPolynomialOperator.other g))
+      (PhysicalReference.rulingRatio (physicalBase o))
+      (-(cg (physicalBase o).physical+
+        (physicalBase o).A*PhysicalReference.rulingRatio (physicalBase o)))=0) :
+    ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h g=0 := by
+  apply graph_vector_zero_of_weighted o hx hy h g
+  exact graph_weighted_ruling_of_symmetry
+    (physical_graph_chart o 0 (physicalBase o).A⁻¹)
+    (physical_graph_sum o) (physical_graph_prod o)
+    (physical_graph_receiver o) (physical_graph_omega o) he
+    (Agent52GraphPivot.graph_ccd_nonzero o) h g hz
 
 end ActualGraph
 end Brent.Paper2.Nonlinear.Receiving.Agent57GraphAxis
