@@ -1,6 +1,7 @@
+import Brent.Paper2.Archive.StructuralMergeSort
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic
+import Mathlib.Tactic.Ext
 
 /-! An exact rational sparse-polynomial checker for the original archive.
 Sorting is used only for speed. Soundness follows from permutation and
@@ -143,11 +144,18 @@ theorem denote_combineHead {n : Nat} (x : Term n) (a : Sparse n) :
       · simp [combineHead,hx,he]
 
 def sortTerms {n : Nat} (a : Sparse n) : Sparse n :=
-  a.mergeSort (fun x y => decide (key x.1≤key y.1))
+  StructuralMergeSort.sort a (fun x y => decide (key x.1≤key y.1))
+
+/-- Preserve the original stable ordering exactly while making its
+closed evaluations available to kernel reduction. -/
+theorem sortTerms_eq_mergeSort {n : Nat} (a : Sparse n) :
+    sortTerms a=a.mergeSort (fun x y => decide (key x.1≤key y.1)) :=
+  StructuralMergeSort.sort_eq_mergeSort a _
 
 theorem denote_sortTerms {n : Nat} (a : Sparse n) :
     denote (sortTerms a)=denote a := by
   unfold denote sortTerms
+  rw [StructuralMergeSort.sort_eq_mergeSort]
   exact ((List.mergeSort_perm a (fun x y => decide (key x.1≤key y.1))).map mono).sum_eq
 
 def collapse {n : Nat} (a : Sparse n) : Sparse n := a.foldr combineHead []
