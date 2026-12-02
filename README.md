@@ -1,4 +1,4 @@
-# Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point
+# Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point
 
 This is an offline research package for the ordered Brent scheme of \(4\times4\) matrix multiplication. It includes an editable LaTeX manuscript, coefficient and change-of-basis certificates, exact rational curves, and field audits. The [Strassen² companion paper](https://doi.org/10.5281/zenodo.24449376) studies the recursive 49-term point.
 
@@ -8,7 +8,7 @@ The [previously archived version](https://doi.org/10.5281/zenodo.24458306) is av
 
 ## Replay
 
-Build the manuscript PDF with `latexmk -pdf -halt-on-error paper.tex` (AMS LaTeX packages). The generated PDF must match the source revision; an outdated compiled copy is not tracked. Run `python3 certificates/dps48/verify_graph.py` for the exact graph-chart and reflected-frame identities. The graph checker is a short independent check. The full-chain replay requires the separately supplied input ZIPs; the standard replay below covers the earlier finite certificates.
+Build the manuscript PDF with `latexmk -pdf -halt-on-error paper.tex` (AMS LaTeX packages). The generated PDF must match the source revision. The tracked PDF may predate this editorial revision; rebuild it from the current source before distribution. Run `python3 certificates/dps48/verify_graph.py` for the exact graph-chart and reflected-frame identities. The graph checker is a short independent check. Section 6 now gives the residual closure lemma, reduction diagram, graph and Schur definitions, exact block expansions and the certificate-dependency table. The [separate residual arithmetic audit](certificates/dps48/independent-residual-audit.md) reconstructs all 48,384 marked coefficients modulo 3943 without importing the original generator and checks the selected determinant 1785 by fraction-free elimination. It does not claim external peer review or a new full-chain replay. The full-chain replay requires the separately supplied input ZIPs; the standard replay below covers the earlier finite certificates.
 
 Run `bash reproduce.sh` with Python 3.9 or later, NumPy, and SymPy installed. The verifier uses no network access. It checks the SHA-256 manifest, runs the independent certificate checks concurrently, and compares the resulting JSON lines against the frozen output. `paper.tex` uses standard AMS LaTeX packages and an inline bibliography.
 
@@ -76,3 +76,8 @@ Run `python3 certificates/dps48/verify_integral_chart.py` for the explicit Jacob
 ## Consolidated publication version
 
 The [compiled 23-page manuscript](paper.pdf) and editable [LaTeX source](paper.tex) now include the integral corollary. See [the definitive publication package](certificates/dps48/publication.md) for the consolidated offline bundle hash, 240-entry outer manifest, build instructions and verification scope.
+
+### Mathematical proof appendices
+
+The manuscript now includes the [nonlinear compatibility proof](certificates/dps48/nonlinear-proof-appendix.tex) and [explicit arithmetic and local-ring constructions](certificates/dps48/arithmetic-proof-appendix.tex). These appendices specify the algebraic identities, coefficient operators, incidence and transport maps, and selected residual minor independently of the choice of implementation. The large sparse coefficient tables remain part of the published data package. The expanded exposition is not a new independent replay of every archived polynomial calculation.
+

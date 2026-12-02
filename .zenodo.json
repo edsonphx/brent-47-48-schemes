@@ -1,12 +1,12 @@
 {
-  "title": "Exact Local Dimensions of the Brent Varieties V(4,4,4 | 47) and V(4,4,4 | 48) at Binary Decompositions and the DPS48 Point",
+  "title": "Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point",
   "upload_type": "software",
   "creators": [
     {
       "name": "Soares de Souza, Edson"
     }
   ],
-  "description": "Manuscript, coefficient data and exact verification scripts for marked binary Brent points and the ordered rational DPS48 point, including exact characteristic-zero local dimension 151 and smoothness at DPS48 by an all-orders computer-assisted proof.",
+  "description": "Manuscript, coefficient data and exact verification scripts for five characteristic-two 47-term Brent orbits and the ordered rational DPS48 point, including characteristic-zero local dimension 151 and smoothness at DPS48 by an all-orders computer-assisted proof. The revised manuscript explains the residual closure lemma and includes a separate marked residual arithmetic audit.",
   "keywords": [
     "Brent equations",
     "matrix multiplication",

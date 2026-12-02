@@ -1,8 +1,8 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,tabularx}
+\usepackage{amsmath,amssymb,booktabs,tabularx,longtable}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Exact Local Dimensions of the Brent Varieties V(4,4,4|47) and V(4,4,4|48) at Binary Decompositions and the DPS48 Point},pdfauthor={Edson Soares de Souza},pdfsubject={Local and arithmetic geometry of marked matrix multiplication schemes},pdfkeywords={Brent equations, tensor rank, DPS48, local dimension}}
+\hypersetup{pdftitle={Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point},pdfauthor={Edson Soares de Souza},pdfsubject={Local and arithmetic geometry of marked matrix multiplication schemes},pdfkeywords={Brent equations, tensor rank, DPS48, local dimension}}
 \usepackage{microtype}
 \setlength{\emergencystretch}{1em}
 \newcommand{\F}{\mathbb F}
@@ -16,7 +16,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\title[Local geometry of 47- and 48-term schemes]{Exact Local Dimensions of the Brent Varieties \(V(4,4,4\mid47)\) and \(V(4,4,4\mid48)\) at Binary Decompositions and the DPS48 Point}
+\newtheorem*{residuallemma}{Residual closure lemma}
+\title[Local geometry of 47- and 48-term schemes]{Exact Local Dimensions of the Brent Varieties at Five Binary 47-Term Orbits and the Rational DPS48 Point}
 \author{Edson Soares de Souza}
 \date{29 November 2026.}
 \subjclass[2020]{Primary 68W30, 14B10; Secondary 15A69, 13H05}
@@ -35,7 +36,7 @@ Theorems~\ref{thm:rigid} and~\ref{thm:ramified} settle the first question at fiv
 
 For the second question, we start from the rational scheme DPS48~\cite{dps}. We construct four families through it and exclude a shortening on each of their affine symmetry-saturated closures (Theorem~\ref{thm:surfaces}). The distinction between a family and the full solution space matters here. Proposition~\ref{prop:dimensions} determines the local dimension on the four restricted problems. Theorem~\ref{thm:exact-dps48} proves equality of the unrestricted local and tangent dimensions at DPS48 in characteristic zero. Proposition~\ref{prop:jets} describes the unrestricted ring through degree six, where all 151 tangent directions coexist.
 
-Our companion paper proves an exact local dimension at the recursive \(49\)-term Strassen-square point~\cite{strassensquare}. That point has a tangent space larger than its local dimension, so quadratic obstructions are essential to the dimension proof. Here the \(47\)-term local dimension follows from the orbit, and the \(48\)-term results concern rational families and support restrictions. For DPS48, the degrees zero through six of the rational local ring instead agree with a polynomial ring.
+Our companion paper proves an exact local dimension at the recursive \(49\)-term Strassen-square point~\cite{strassensquare}. That point has a tangent space larger than its local dimension, so quadratic obstructions are essential to the dimension proof. Here the 47-term local dimension follows from the orbit in characteristic two. At DPS48 the local dimension equals the tangent dimension by the all-orders argument below; the rational families, support restrictions and sixth-order jet give additional, separate information.
 
 \section{Brent equations and group action}
 Let \(k\) be a field and let \(E=\operatorname{Mat}_{4\times4}(k)\). We use two equivalent conventions. In direct output coordinates the matrix multiplication tensor is
@@ -221,7 +222,7 @@ Each \(X_j\) is smooth at \(p\) of local dimension 25. Each \(Y_j\) is irreducib
 \[
                  143\ \leq\ \dim_p\Brent_{48,k}\ \leq\ 151 .
 \]
-The same bounds hold at the equivalent accurate presentation. The four restricted dimensions 25 also hold at \(D(2)\).
+The same bounds hold at the equivalent accurate presentation. The four restricted dimensions 25 also hold at \(D(2)\). The unrestricted bounds here are preliminary; Theorem~\ref{thm:exact-dps48} below sharpens them to equality with 151. The restricted and surface dimensions remain separate statements.
 \end{proposition}
 \begin{proof}
 For \(X_j\), only \(12\cdot 3\cdot16=576\) coordinates vary. At both points the restricted Jacobian has rank at least 551: the reduction modulo three has 551 pivots on each of the four supports. The common denominator of the factors is a unit at three. For the reverse bound, the twelve nonzero summands admit 24 independent scaling directions. The curve in \(h\) has derivative independent even modulo the full symmetry orbit, as checked above. Applying the scalings to that curve gives a morphism from an open subset of a smooth 25-dimensional parameter space with differential of rank 25 at the base. Its image closure through the point has dimension at least 25. The tangent upper bound \(576-551=25\) forces equality and regularity. The characteristic-zero residue fields are perfect, giving smoothness.
@@ -371,6 +372,11 @@ also passed independently. The integral verifier reconstructs the original
 Jacobian and checks its unit minor at three. The final audit rechecked
 selected decisive stages; it is not an external review. The ordinary
 checkout replay and graph checker remain separate shorter checks.
+A separate arithmetic implementation for the marked residual matrix and minor is
+described in \path{certificates/dps48/independent-residual-audit.md}.
+It reconstructs all 48,384 marked coefficients modulo 3943 and
+checks the selected determinant independently. It is not a verification
+of the full symbolic input chain or an external review.
 The integral corollary uses the characteristic-zero theorem, not a finite
 jet as a proof of that theorem. The publication manifest and instructions
 are supplied with the offline bundle.
@@ -397,6 +403,9 @@ Gamma47-B &288&682\\
 A projection weight counts nonzero coordinates after eliminating the image pivots from \(F_{47}(p)/2\). It depends on the displayed coefficient table and elimination order. A dual witness weight counts the equations appearing in its parity functional.
 
 \enlargethispage{2\baselineskip}
+\input{certificates/dps48/nonlinear-proof-appendix.tex}
+\input{certificates/dps48/arithmetic-proof-appendix.tex}
+
 \begin{thebibliography}{9}
 \bibitem{strassensquare} E. Soares de Souza, \emph{Exact local dimension of the Brent variety \(V(4,4,4\mid49)\) at the recursive Strassen-square point via quadratic obstructions}, 2026. \url{https://doi.org/10.5281/zenodo.24449376}
 \bibitem{at} A. Fawzi et al., \emph{Discovering faster matrix multiplication algorithms with reinforcement learning}, Nature 610 (2022), 47--53. \url{https://doi.org/10.1038/s41586-022-05172-4}
