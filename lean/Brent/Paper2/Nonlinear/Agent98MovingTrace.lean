@@ -83,7 +83,6 @@ theorem actual_cofactor_jet {b : GraphBase K} {v : Input K} {l m : K}
   have hc (a : K) : Worker01.constHom a=constantJet a := by
     change Worker01.jetHom (0 : K) 0 (Polynomial.C a)=_
     rw [Worker01.jetHom_C]
-    rfl
   rw [hc (cg b.physical),hc (rulingRatio b),hc b.A,h,mul_zero]
 
 theorem actual_certificate_jet {b : GraphBase K} {v : Input K} {l m : K}
@@ -112,7 +111,6 @@ theorem actual_certificate_jet {b : GraphBase K} {v : Input K} {l m : K}
     change Worker01.constHom a=constantJet a
     change Worker01.jetHom (0 : K) 0 (Polynomial.C a)=_
     rw [Worker01.jetHom_C]
-    rfl
   have he0 : e (MvPolynomial.X 0)=rootJet p l m := by simp [e,jetEval]
   have he1 : e (MvPolynomial.X 1)=rootJet p m l := by simp [e,jetEval]
   have he2 : e (MvPolynomial.X 2)=c := by simp [e,jetEval]
@@ -120,7 +118,7 @@ theorem actual_certificate_jet {b : GraphBase K} {v : Input K} {l m : K}
   change traceCertificate _ _ _ _ _ (e (MvPolynomial.C _))
     (e (MvPolynomial.X 2)) (e (MvPolynomial.X 3)) (e (MvPolynomial.C _))
     (cofactorEval _ (e (MvPolynomial.X 0)) (e (MvPolynomial.X 1)))=0 at h
-  rw [heC,heC,he0,he1,he2,he3,actual_cofactor_jet o hs hp hne] at h
+  simp only [heC,he0,he1,he2,he3,actual_cofactor_jet o hs hp hne] at h
   exact h
 
 theorem trace_left {b : GraphBase K} {v : Input K} {l m : K}
@@ -181,12 +179,12 @@ theorem trace_left {b : GraphBase K} {v : Input K} {l m : K}
   have hbx : ((block Rx 0).det).fst≠0 := by
     change jetFst (block Rx 0).det≠0
     rw [RingHom.map_det,map_block,movingR_fst]
-    exact CubicBalance.block_det_ne _ (SourceAffineBinding.reference_even b l) o.refL 0
+    exact ActualMixedCubic.block_det_ne _ (SourceAffineBinding.reference_even b l) o.refL 0
   have hby : ((block Ry 0).det).fst≠0 := by
     change jetFst (block Ry 0).det≠0
     rw [RingHom.map_det,map_block,movingR_fst]
-    exact CubicBalance.block_det_ne _ (SourceAffineBinding.reference_even b m) o.refR 0
-  have hpf := omega_pf_unit b hO 0
+    exact ActualMixedCubic.block_det_ne _ (SourceAffineBinding.reference_even b m) o.refR 0
+  have hpf := SpectralCofactorTraceBinding.omega_pf_unit b hO 0
   have ha : (Rx.det*Ry.det*Lx.det*Ly.det).fst≠0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero hrx hry) hlx) hly
   have hb : ((block Rx 0).det*(block Ry 0).det*
@@ -221,7 +219,7 @@ theorem actual_moving_pair {b : GraphBase K} {v : Input K} {l m : K}
       (J a.left c) (J a.right d) (q a.left c) (q a.right d) := by
   obtain ⟨ht,ht'⟩ := moving_traces o hO hs hp hne c d
   exact moving_pair_of_traces b o.graph.physical
-    (ActualRulingRatio.cgDen_ne b o.graph) o.r o.donor o.Q o.intertwiner
+    (ActualRulingRatio.cgDen_ne b o.graph) o.r o.donor o.Qunit o.intertwiner
     (rulingRatio b) l m hne hs hp o.refL o.refR o.gramL o.gramR c d hz ht ht'
 
 theorem actual_moving_spectral {b : GraphBase K} {v : Input K} {l m : K}
@@ -239,6 +237,30 @@ theorem actual_moving_spectral {b : GraphBase K} {v : Input K} {l m : K}
   actual_weighted_spectral_of_pair b o.graph.physical o.donor hR hO
     (rulingRatio b) l m o.refL o.refR h g c d hz
     (actual_moving_pair o hO hs hp hne c d hz)
+
+
+/-- All three interior derivative blocks, with only the independent
+constant-vector vanishing and actual moving cubic equation retained. -/
+theorem actual_moving_interior {b : GraphBase K} {v : Input K} {l m : K}
+    (o : ActualCrossReduction.OpenChart b v l m)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (hs : l+m= -cg b.physical) (hp : l*m= -b.A) (hne : l≠m)
+    (h g : Fin 2) (c d : DualNumber K)
+    (hz : CubicReduction.eval (movingCubic b (rulingRatio b) l m) c d=0)
+    (v0 : ∀ i, (vec (offBlock (reducedMatrix b (rulingRatio b) l m h 0 c d) g) i).fst=0)
+    (v1 : ∀ i, (vec (offBlock (reducedMatrix b (rulingRatio b) l m h 1 c d) g) i).fst=0) :
+    let a := physicalData b l m
+    let s := sample a g c.fst d.fst
+    let z := WeightedCrossProjector.commonWeight (q a.left c.fst) (q a.right d.fst)
+    let v := fun i => (vec (offBlock (reducedMatrix b (rulingRatio b) l m h 0 c d) g) i).snd
+    let w := fun i => (vec (offBlock (reducedMatrix b (rulingRatio b) l m h 1 c d) g) i).snd
+    s.q • v+s.K.mulVec w=0 ∧ z • s.P.mulVec v=0 ∧ z • s.Q.mulVec w=0 := by
+  have hd := CubicBalance.donorRefUnit b o.graph.physical o.donor
+  have hc := ActualRulingRatio.cgDen_ne b o.graph
+  exact actual_interior_derivative b (rulingRatio b) l m h g c d v0 v1
+    (actual_swap_rows b o.graph.physical hd hc o.r o.donor hR hO
+      (rulingRatio b) l m o.refL o.refR o.gramL o.gramR h g c d hz)
+    (actual_moving_spectral o hR hO hs hp hne h g c d hz)
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent98MovingTrace
