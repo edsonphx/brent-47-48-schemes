@@ -3,10 +3,6 @@ import Mathlib.Data.Int.Cast.Lemmas
 
 namespace Brent.SparseRow
 
-/-- Decode a sparse row into a vector over the field used for the rank theorem. -/
-def decode {K κ : Type*} [CommRing K] (coord : κ → Nat) (r : Row) (i : κ) : K :=
-  coefficient (coord i) r
-
 theorem decode_reduce {K κ : Type*} [CommRing K] {ι : Type*}
     (coord : κ → Nat) (prior : ι → Row) (r : Row) (trace : List (ι × ℤ)) :
     (decode (K := K) coord (reduce prior r trace)) =

@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
+import Mathlib.Tactic.NormNum
 
 /-! The actual 448-column odd--odd coefficient operator. The seven
 coefficients in each of four blocks are the two reduced cubics in

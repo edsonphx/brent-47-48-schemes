@@ -1,6 +1,9 @@
 import Brent.Paper2.Spectral.TransferJacobian
 import Brent.Paper2.Residual.InverseReplay
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.SplitIfs
+import Lean.Elab.Tactic.Omega
 
 /-! The actual u=1 anchor, reduced from the rational source archive
 SHA256 671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764.
@@ -31,10 +34,123 @@ def W (g : Fin 9) (k : Fin 4) (i : I) : F :=
   ((packedW.getD g.val #[]).getD k.val #[]).getD i.val 0
 def omitted : Fin 84 → Fin 256 := ![28,29,30,31,60,61,62,63,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,188,189,190,191,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255]
 def selected : Fin 172 → Fin 256 := ![0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,64,65,66,67,68,69,70,71,96,97,98,99,100,101,102,103,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231]
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+private theorem selected_value (i : Fin 172) :
+    (selected i).val =
+      if i.val < 28 then i.val 
+      else if i.val < 56 then i.val+4 
+      else if i.val < 64 then i.val+8 
+      else if i.val < 72 then i.val+32 
+      else if i.val < 132 then i.val+56 
+      else i.val+60 := by
+  fin_cases i <;> rfl
+
+private theorem omitted_value (i : Fin 84) :
+    (omitted i).val =
+      if i.val < 4 then i.val+28 
+      else if i.val < 8 then i.val+56 
+      else if i.val < 32 then i.val+64 
+      else if i.val < 56 then i.val+72 
+      else if i.val < 60 then i.val+132 
+      else i.val+172 := by
+  fin_cases i <;> rfl
+
+private theorem selected_ne_omitted (i : Fin 172) (j : Fin 84) :
+    selected i ≠ omitted j := by
+  intro h
+  have he := congrArg Fin.val h
+  rw [selected_value, omitted_value] at he
+  have hi := i.isLt
+  have hj := j.isLt
+  split_ifs at he <;> omega
+
+private theorem selected_or_omitted (e : Fin 256) :
+    (∃ i, selected i = e) ∨ (∃ j, omitted j = e) := by
+  have he := e.isLt
+  by_cases h0 : e.val < 28
+  · refine Or.inl ⟨⟨e.val, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [selected_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h1 : e.val < 32
+  · refine Or.inr ⟨⟨e.val-28, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [omitted_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h2 : e.val < 60
+  · refine Or.inl ⟨⟨e.val-4, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [selected_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h3 : e.val < 64
+  · refine Or.inr ⟨⟨e.val-56, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [omitted_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h4 : e.val < 72
+  · refine Or.inl ⟨⟨e.val-8, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [selected_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h5 : e.val < 96
+  · refine Or.inr ⟨⟨e.val-64, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [omitted_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h6 : e.val < 104
+  · refine Or.inl ⟨⟨e.val-32, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [selected_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h7 : e.val < 128
+  · refine Or.inr ⟨⟨e.val-72, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [omitted_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h8 : e.val < 188
+  · refine Or.inl ⟨⟨e.val-56, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [selected_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h9 : e.val < 192
+  · refine Or.inr ⟨⟨e.val-132, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [omitted_value]
+    dsimp only
+    split_ifs <;> omega
+  by_cases h10 : e.val < 232
+  · refine Or.inl ⟨⟨e.val-60, by omega⟩, ?_⟩
+    apply Fin.ext
+    rw [selected_value]
+    dsimp only
+    split_ifs <;> omega
+  refine Or.inr ⟨⟨e.val-172, by omega⟩, ?_⟩
+  apply Fin.ext
+  rw [omitted_value]
+  dsimp only
+  split_ifs <;> omega
+
 theorem partition : ∀ e : Fin 256,
-    (∃ i, selected i=e) ↔ ¬ ∃ j, omitted j=e := by decide +kernel
+    (∃ i, selected i=e) ↔ ¬ ∃ j, omitted j=e := by
+  intro e
+  constructor
+  · rintro ⟨i, rfl⟩ ⟨j, hj⟩
+    exact selected_ne_omitted i j hj.symm
+  · intro he
+    rcases selected_or_omitted e with hs | ho
+    · exact hs
+    · exact False.elim (he ho)
 def spectralRows : Fin 46 → Fin 64 := ![0,1,2,3,4,5,6,7,8,9,10,11,32,33,34,35,16,17,18,19,20,21,22,23,24,25,26,27,36,37,38,39,12,13,14,15,40,41,42,43,44,45,46,47,48,49]
 def spectralCols (i : Fin 46) : Fin 64 := ⟨i.val,by omega⟩
 def minorRows : Fin 84 → Fin 576 := ![92,93,94,95,114,115,116,117,118,119,156,157,158,159,178,179,180,181,182,183,220,221,222,223,242,243,244,245,246,247,284,285,286,287,306,307,308,309,310,311,348,349,350,351,370,371,372,373,374,375,412,413,414,415,434,435,56,57,58,59,60,61,62,63,28,29,436,437,438,439,476,477,478,479,498,499,500,501,502,503,540,541,542,543]

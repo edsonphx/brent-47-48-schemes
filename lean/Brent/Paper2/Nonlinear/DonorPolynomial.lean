@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorPolynomialBinding
+import Brent.Paper2.Nonlinear.DonorReferenceDeterminant
 import Brent.Paper2.Spectral.CanonicalTargets
 
 /-! Exact donor cofactor words over the independently checked reduced
@@ -20,11 +21,8 @@ set_option maxHeartbeats 0 in
 /-- The two even reference determinant polynomials are identical.
 The cleared identities below therefore use the same determinant,
 rather than multiplying by an additional quartic in each chart. -/
-theorem det_equal (b : Base K) : (P b 1).det=(P (flip b) 1).det := by
-  rw [← SmallDet.det4_eq,← SmallDet.det4_eq]
-  simp [SmallDet.det4,SmallDet.det3,P,rowWeight,smallH,smallH1,
-    graphPoly,flip,G,G0,k,W,L,Matrix.submatrix_apply,Fin.sum_univ_succ,
-    Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+theorem det_equal (b : Base K) : (P b 1).det=(P (flip b) 1).det :=
+  DonorReferenceDeterminant.reference_det_flip b
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

@@ -1,4 +1,7 @@
 import Brent.Paper2.Nonlinear.OrderedFactorTheorem
+import Brent.Paper2.Nonlinear.OriginalFrames
+import Brent.Paper2.Nonlinear.PairingOpen
+import Brent.Paper2.MarkedGraph
 import Brent.Paper2.Nonlinear.OriginalTotal
 
 /-! Exact diagonal gauges in verify_marked_base.py. Both pencils use the same two-sided fixed sign conjugation. All comparisons retain c as an independent

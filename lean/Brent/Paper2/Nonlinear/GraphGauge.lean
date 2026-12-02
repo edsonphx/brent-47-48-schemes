@@ -1,4 +1,7 @@
 import Brent.Paper2.Nonlinear.GraphGaugeCore
+import Brent.Paper2.Nonlinear.OriginalFrames
+import Brent.Paper2.Nonlinear.PairingOpen
+import Brent.Paper2.MarkedGraph
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.GraphBaseCoordinates
