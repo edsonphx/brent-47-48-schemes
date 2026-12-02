@@ -124,11 +124,20 @@ theorem defect1_exact (h : Commute Z B) :
     defect1=normMatrix.det • (C*G-G*C) := by
   have hi := Agent65CyclicClosure.inverse_commutes normMatrix B
     norm_nonzero (norm_commutes_B h)
-  rw [defect1,adjNorm,ActualReceiverRemainder.adj_eq_scaled _ norm_nonzero,
-    G_binding]
-  simp only [Matrix.mul_smul,Matrix.smul_mul,smul_sub,mul_neg,neg_mul]
-  rw [mul_assoc C (inv normMatrix) B,hi.eq,← mul_assoc C B (inv normMatrix)]
-  abel
+  -- Factor the common scalar before normalizing the additive
+  -- commutator. Additive normalization alone must not treat a
+  -- scalar multiple of a negative matrix as an unrelated atom.
+  calc
+    defect1 = normMatrix.det •
+        (B*inv normMatrix*C-C*inv normMatrix*B) := by
+      rw [defect1,adjNorm,ActualReceiverRemainder.adj_eq_scaled _ norm_nonzero]
+      simp only [Matrix.mul_smul,Matrix.smul_mul,smul_sub]
+    _ = normMatrix.det • (B*inv normMatrix*C-C*(B*inv normMatrix)) := by
+      rw [mul_assoc C (inv normMatrix) B,hi.eq]
+    _ = normMatrix.det • (C*G-G*C) := by
+      apply congrArg (fun T : FM => normMatrix.det • T)
+      rw [G_binding,mul_neg,neg_mul]
+      abel
 
 theorem G_commutes_C_of_defect1 (h : Commute Z B) (hd : defect1=0) :
     Commute G C := by
