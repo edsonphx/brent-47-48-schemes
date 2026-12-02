@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.Agent55OddScalarBinding
 import Brent.Paper2.Nonlinear.Agent64OddPivotClosure
+import Brent.Paper2.Nonlinear.Agent74OddFunctionalKernel
 
 /-! Agent 32: replace the last quadratic ruling row by a tangent
 functional at the undeformed receiving point. Unlike a single reduced
@@ -51,17 +52,50 @@ def minor : OddRuling.M 448 :=
     if i.val<447 then OddRuling.minor i k
     else weight Agent30OddRankWitness.witness k)
 
-def leftInverse : OddRuling.M 448 := OddRuling.inv minor
+/-- Independently replayed pairing: 257 - 906*586 = 153 mod 1013.
+The Lean check uses the actual weight and the actual normalized
+null vector, not the documentary residue. -/
+theorem tangent_pairing :
+    (∑ j : Fin 448, weight Agent30OddRankWitness.witness j *
+      Agent74OddFunctional.nullVector j) = (153 : OddRuling.F) := by decide
 
-/-- Replay the modified minor, not a characteristic-zero vanishing test. -/
+/-- Reuse the coordinate-augmented certificate and the exact null
+direction; no second 448-square Gaussian inverse is necessary. -/
+theorem minor_kernel (v : Fin 448 → OddRuling.F)
+    (hv : minor.mulVec v = 0) : v = 0 := by
+  apply Agent74OddFunctional.selected_functional_closes
+    (weight Agent30OddRankWitness.witness) v
+  · rw [tangent_pairing]
+    decide
+  · intro i hi
+    have h := congrFun hv i
+    change (∑ j : Fin 448, minor i j * v j) = 0 at h
+    simp only [minor, Agent30OddRankWitness.cache_eq, hi, if_true] at h
+    exact h
+  · have h := congrFun hv (447 : Fin 448)
+    change (∑ j : Fin 448, minor 447 j * v j) = 0 at h
+    have hi : ¬(447 : Fin 448).val < 447 := by decide
+    simpa only [minor, Agent30OddRankWitness.cache_eq, hi, if_false] using h
+
+theorem minor_nonzero : minor.det ≠ 0 := by
+  have hi : Function.Injective minor.mulVec := by
+    intro x y h
+    apply sub_eq_zero.mp
+    apply minor_kernel
+    rw [Matrix.mulVec_sub, h, sub_self]
+  exact (Matrix.isUnit_iff_isUnit_det.mp
+    (Matrix.mulVec_injective_iff_isUnit.mp hi)).ne_zero
+
+/-- Preserve the historical inverse interface algebraically. The
+inverse is not evaluated; its defining identity follows from the
+same certified kernel. -/
+noncomputable def leftInverse : OddRuling.M 448 := minor⁻¹
+
 theorem inverse_entries : ∀ i k : Fin 448,
-    (leftInverse*minor) i k=(1 : OddRuling.M 448) i k := by decide
-
-theorem minor_nonzero : minor.det≠0 := by
-  intro hz
-  have h := congrArg Matrix.det (Matrix.ext inverse_entries)
-  rw [Matrix.det_mul,hz,mul_zero,Matrix.det_one] at h
-  exact zero_ne_one h
+    (leftInverse*minor) i k=(1 : OddRuling.M 448) i k := by
+  intro i k
+  exact congrFun (congrFun
+    (Matrix.nonsing_inv_mul minor (Ne.isUnit minor_nonzero)) i) k
 
 theorem eval_P {R : Type*} [CommRing R] (s : R →+* OddRuling.F)
     (a : Data R) (ha : a.map s=Agent30OddRankWitness.witness)
@@ -102,7 +136,7 @@ theorem kernel {R L : Type*} [CommRing R] [Field L]
     (Agent55OddRankAlternative.Q_nonzero s a ha) id
     Agent55OddRankAlternative.point (Agent55OddRankAlternative.eval_Q s a ha) _ v
   · intro w hw
-    apply Closure.mulVec_zero_of_unit_det minor (Ne.isUnit minor_nonzero) w
+    apply minor_kernel w
     funext i
     have h := hw i
     change (∑ k : Fin 448,minor i k*w k)=0
