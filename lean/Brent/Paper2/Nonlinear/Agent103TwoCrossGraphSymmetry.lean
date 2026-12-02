@@ -115,8 +115,8 @@ theorem weighted_rows_of_symmetryNumerator {b : GraphBase K} {l m : K}
   rw [hb] at hn
   have hea : d.ea+p*d.ec=0 :=
     actual_boundary_ratio b o.graph o.donor o.ruling o.p0
-  have hs : l+m= -cg b.physical := by simpa [diagonalInput] using o.sum
-  have hp : l*m= -b.A := by simpa [diagonalInput] using o.prod
+  have hs : l+m= -cg b.physical := by simpa [diagonalInput,Input.u] using o.sum
+  have hp : l*m= -b.A := by simpa [diagonalInput,Input.u] using o.prod
   have hh : symmetryDefect d p (-(cg b.physical+b.A*p))=0 := by
     rw [← linear_remainder_symmetry d (cg b.physical) b.A p hea]
     exact hn
@@ -137,14 +137,12 @@ theorem weighted_rows_of_symmetryNumerator {b : GraphBase K} {l m : K}
       ((1+p*l)*dl) • Wl := by
     rw [hL,smul_smul]
     change (r*actualAxisFactor b l g) • Wl=_
-    rw [actualAxisFactor_refDet b o.graph.physical hd hO l g]
-    rfl
+    rw [actualAxisFactor_refDet b o.graph.physical hd hO l g] <;> rfl
   have hM' : r • (actualCommonPoly b h g k).map (Polynomial.evalRingHom m)=
       ((1+p*m)*dm) • Wm := by
     rw [hM,smul_smul]
     change (r*actualAxisFactor b m g) • Wm=_
-    rw [actualAxisFactor_refDet b o.graph.physical hd hO m g]
-    rfl
+    rw [actualAxisFactor_refDet b o.graph.physical hd hO m g] <;> rfl
   have hD (x : K) (hx : actualAxisFactor b x g≠0) : 1+p*x≠0 := by
     intro h
     apply hx
@@ -220,6 +218,44 @@ theorem graph_vector_zero_of_symmetryNumerator
   exact graph_vector_zero_of_weighted o hx hy h g
     (weighted_rows_of_symmetryNumerator op (physical_graph_receiver o)
       (physical_graph_omega o) he (Agent52GraphPivot.graph_ccd_nonzero o) h g hz)
+
+/-- Both actual common-polynomial evaluations follow from the
+single fixed antisymmetric numerator by the graph kernel.
+The two evaluations use the same common pivot. -/
+theorem graph_common_zeros_of_symmetryNumerator
+    (hx : (Agent39GraphZeros.pencil (physicalBase o) (graphRoot o)).det≠0)
+    (hy : (Agent39GraphZeros.pencil (physicalBase o) (graphOther o)).det≠0)
+    (he : EtaDivisionData.etaDen (physicalBase o).physical≠0)
+    (h g : Fin 2)
+    (hz : symmetryNumerator (physicalBase o) h g
+      (CrossPolynomialOperator.other g)=0) :
+    (actualCommonPoly (physicalBase o) h g (CrossPolynomialOperator.other g)).map
+      (Polynomial.evalRingHom (graphRoot o))=0 ∧
+    (actualCommonPoly (physicalBase o) h g (CrossPolynomialOperator.other g)).map
+      (Polynomial.evalRingHom (graphOther o))=0 := by
+  let b := physicalBase o
+  let l := graphRoot o
+  let m := graphOther o
+  let k := CrossPolynomialOperator.other g
+  have op : OpenChart b (diagonalInput b) l m :=
+    physical_graph_chart o 0 b.A⁻¹
+  have hv := graph_vector_zero_of_symmetryNumerator o hx hy he h g hz
+  have hblock (s : Fin 2) (j : Fin 5) :
+      blockAt (ActualGenericCrossRows.coefficients b (diagonalInput b) l m h s j) g k=0 := by
+    apply CrossProjectorBinding.vec_injective
+    funext i
+    have hh := congrFun hv (column s j i)
+    simpa only [ActualGenericCrossRows.actualVector,ActualGenericCrossRows.pack_at,
+      Pi.zero_apply,CrossProjectorBinding.vec_zero] using hh
+  obtain ⟨hL,hM⟩ := actualCommonPoly_zero_iff_blocks op h g k
+    (physical_graph_receiver o) (physical_graph_omega o) he
+    (Agent52GraphPivot.graph_ccd_nonzero o)
+  constructor
+  · apply hL.mpr
+    simpa only [ActualGenericCrossRows.coefficients,if_pos rfl] using hblock 0 0
+  · apply hM.mpr
+    simpa only [ActualGenericCrossRows.coefficients,
+      if_neg (show (1 : Fin 2)≠0 by decide)] using hblock 1 1
 
 end Graph
 end Brent.Paper2.Nonlinear.Receiving.Agent103TwoCrossGraph
