@@ -78,7 +78,8 @@ theorem reference_root :
     referenceBase.z referenceBase.y=0
   rw [← reference_common_modulus]
   unfold Receiving.GraphBase.c ActualGraph.cgraph
-  field_simp [graphDen_nonzero referenceBase reference_marked] <;> ring
+  rw [div_mul_cancel₀ _ (graphDen_nonzero referenceBase reference_marked)]
+  ring
 
 /-- Uniqueness of the quadratic graph root in the specified residue
 class. This is a domain argument with a unit divided difference. -/
@@ -90,10 +91,12 @@ theorem graph_unique (A T z c x y : Target)
     (h2 : (graphEquation A T z c).eval y=0) : x=y := by
   let B := (1-c)*4*T*((A+1)*(A+T^2))*(A+T)^2*z*(z+2)
   let D := 16*A*T*T*((A+1)*(A+T^2))*(z+2)
+  have hmark : constantCoeff (B-D*(x+y)) = (189288960/89 : Rat) := by
+    norm_num [B,D,map_sub,map_add,map_mul,map_pow,hA,hT,hz,hc,hx,hy]
   have hn : B-D*(x+y)≠0 := by
     intro h
-    have hm := congrArg (constantCoeff : Target →+* Rat) h
-    norm_num [B,D,map_sub,map_add,map_mul,map_pow,hA,hT,hz,hc,hx,hy] at hm
+    rw [h,map_zero] at hmark
+    norm_num at hmark
   have h : (x-y)*(B-D*(x+y))=0 := by
     simp [graphEquation] at h1 h2
     dsimp [B,D]
