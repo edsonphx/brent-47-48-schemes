@@ -8,7 +8,7 @@ The graph values of the common polynomial suffice to remove the
 clearing-factor derivative, without assuming the entire constant vector
 vanishes. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent60CrossRulingJet
-open PhysicalSource CubicBalance Agent26CrossBoundary Agent35CrossComplement
+open PhysicalSource CubicBalance SourceAffineBinding Agent26CrossBoundary Agent35CrossComplement
 open Agent49CrossRigidity FirstJetPath ActualDonorCancellation
 open PhysicalReference (rulingRatio refR)
 open scoped BigOperators
@@ -185,7 +185,7 @@ theorem ruling_rows_of_dual_binding
     calc
       _ = (inv O*O)*T*(G*inv G) := by noncomm_ring
       _ = T := by rw [inv_left _ hOu,inv_right _ hGu,one_mul,mul_one]
-  rw [hc,hc] at hh
+  simp only [hc] at hh
   intro c d i
   simp_rw [actual_ruling_row]
   unfold actualDerivativeVector
