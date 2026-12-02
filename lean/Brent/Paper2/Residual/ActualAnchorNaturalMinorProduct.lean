@@ -34,9 +34,9 @@ theorem sparse_value_eq_dense (i j : Fin 172) :
     (fun k => SparseColumns.digit k j.val)
 
 /-- Public evaluator; its value is always the original full natural sum. -/
-def value (i j : Fin 172) : Nat := denseValue i j
+def value (i j : Fin 172) : Nat := sparseValue i j
 
 theorem value_eq_dense (i j : Fin 172) :
-    value i j = denseValue i j := rfl
+    value i j = denseValue i j := sparse_value_eq_dense i j
 
 end Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalProduct
