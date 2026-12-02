@@ -1,4 +1,5 @@
 import Brent
+import RationalNormalJacobianAudit
 import MatrixQuadraticResolventAudit
 import ActualAnchorSchurComplementAudit
 import GraphCommutatorAxiomAudit

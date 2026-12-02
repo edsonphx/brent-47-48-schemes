@@ -202,3 +202,16 @@ import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.Paper2.Nonlinear.Pairing0
+import Brent.Paper2.Residual.RationalNormalJacobian
+import Brent.Paper2.Residual.RationalNormalData
+import Brent.Paper2.Residual.RationalPhysicalJacobianData
+import Brent.Paper2.Residual.RationalAnchorCyclicData
+import Brent.Paper2.Residual.RationalAnchorSlices
+import Brent.Paper2.Residual.RationalAnchorTypes
+import Brent.Paper2.Residual.ActualAnchorCyclicData
+import Brent.Paper2.Residual.ActualAnchorMatrixOperations
+import Brent.Paper2.Residual.ActualAnchorInputData
+import Brent.Paper2.Residual.ActualAnchorJacobianData
+import Brent.Paper2.Residual.ActualAnchorSchurData
+import Brent.Paper2.Residual.ActualAnchorWitnessMatrices
+import Brent.Paper2.Residual.ActualAnchorPhysicalWitness
