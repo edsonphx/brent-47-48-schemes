@@ -47,5 +47,8 @@ lean_lib GraphCoordinateAxiomAudit
 @[default_target]
 lean_lib FormalCoordinateFoundationsAudit
 
+lean_lib EvenPencilFrameAudit
+lean_lib HomogeneousGraphParityAudit
+
 @[default_target]
 lean_lib BrentAxiomAudit

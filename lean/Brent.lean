@@ -60,6 +60,8 @@ import Brent.Paper2.Nonlinear.CommutatorIdentities
 import Brent.Paper2.Nonlinear.CubicSmooth
 import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
 import Brent.Paper2.Nonlinear.DonorInverse
+import Brent.Paper2.Nonlinear.EvenPencilFrame
+import Brent.Paper2.Nonlinear.HomogeneousGraphParity
 import Brent.Paper2.Nonlinear.InverseFactorCancellation
 import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
 import Brent.Paper2.Nonlinear.MatrixFractionTransport
