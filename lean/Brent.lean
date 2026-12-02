@@ -623,3 +623,7 @@ import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
 import Brent.Paper2.Nonlinear.ActualOddMixingTransport
 import Brent.Paper2.Nonlinear.PhysicalParitySourceTransport
 import Brent.Paper2.Nonlinear.ActualParityReceivingCoefficients
+import Brent.Paper2.Nonlinear.SourceParityInvolution
+import Brent.Paper2.Nonlinear.SourceParityMatrix
+import Brent.Paper2.Nonlinear.ParityEtaCoefficients
+import Brent.Paper2.Nonlinear.WeightedReferenceUnitTransport
