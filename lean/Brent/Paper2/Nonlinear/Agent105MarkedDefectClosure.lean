@@ -102,8 +102,7 @@ theorem normalizedPolynomial_eval :
     calc
       _ = defect 3*(iRef*inv iRef)*(inv left*left) := by noncomm_ring
       _ = _ := by rw [inv_right _ iRef_nonzero,inv_left _ left_nonzero,mul_one,mul_one]
-  rw [he]
-  rfl
+  rw [he] <;> rfl
 
 /-- Only 28 scalar divisibilities: 12 in the upper even block and
 16 in the lower even block. The off-block entries and the first
