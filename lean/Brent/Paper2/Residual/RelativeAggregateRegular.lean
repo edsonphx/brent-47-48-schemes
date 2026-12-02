@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativeReceivingRoot
+import Brent.Paper2.Nonlinear.EtaArchive
 
 /-! Exact regularity of the archived odd correction and of the actual
 receiving aggregate. The integer polynomial archive is lifted by

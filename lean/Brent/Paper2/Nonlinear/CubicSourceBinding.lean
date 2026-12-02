@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.CubicSmooth
-import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.ReceivingAnchorData
 
 /-! All 96 entries of the actual three even blocks used in the
 smoothness specialization. These are compared to the original

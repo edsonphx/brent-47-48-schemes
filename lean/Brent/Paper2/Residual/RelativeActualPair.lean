@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativeCommuteTransport
+import Brent.Paper2.Residual.RelativeSourceSubstitution
 
 /-! Exact support of the actual physical aggregates and of the
 first-mode transport. Inverses preserve the even block support

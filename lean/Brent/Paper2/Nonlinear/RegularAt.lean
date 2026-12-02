@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.GraphGaugeCore
 import Mathlib.RingTheory.Localization.FractionRing
 
 /-! A regular value of a fraction-field expression, with its exact

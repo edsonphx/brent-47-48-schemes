@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativeCenteredPair
+import Brent.Paper2.Residual.RelativeSourceCoordinates
 
 /-!
 The all-orders substitution into the actual 182-coordinate chart.
@@ -18,21 +19,6 @@ open RelativeAugmentedChart (Free Aug Vars PS)
 open RelativeCenteredPair
 open Nonlinear RegularAt
 open Spectral.TransferJacobian (row col)
-
-abbrev Source := MvPowerSeries Free Rat
-abbrev K := FractionRing Source
-
-noncomputable def ctx : Context Source K where
-  emb := algebraMap Source K
-  mark := constantCoeff
-  inj := IsFractionRing.injective Source K
-  unit := fun x hx => isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr hx)
-
-noncomputable def baseIn (i : Fin 6) : Source := X (Sum.inl i)
-theorem baseIn_zero (i : Fin 6) : constantCoeff (baseIn i)=0 := constantCoeff_X _
-
-noncomputable def baseMap : RelativeTarget.BaseRing →+* Source :=
-  (substAlgHom (hasSubst_of_constantCoeff_zero baseIn_zero)).toRingHom
 
 noncomputable def pairCoord (P : RegularPair ctx) : Fin 176 → Source :=
   centered ctx P C

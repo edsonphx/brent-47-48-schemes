@@ -1,7 +1,7 @@
 import Brent.Paper2.UnitDeterminantCancellation
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.RingTheory.Ideal.BigOperators
 import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Tactic
 
 /-! Exact ideal elimination and divided residual closure.
 These lemmas are all-orders statements in the given ring. A Jacobian rank
