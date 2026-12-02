@@ -238,6 +238,7 @@ theorem freePrime_last : (freePrime 142).asIdeal=RingHom.ker mark := by
       rintro _ ⟨i,hi,rfl⟩
       exact MvPowerSeries.constantCoeff_X i
     · intro x hx
+      rw [varIdeal, Set.image_univ]
       apply maximalIdeal_le_span_X Extra Rat
       change ¬ IsUnit x
       intro hu
