@@ -90,7 +90,7 @@ theorem endpoint_boundary_word (b : GraphBase K) (u : GraphOpen b)
     (hd : (D b.physical 1).det≠0) (hQ : (Q b).det≠0)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0) (hl : endpointLg b m≠0)
-    (hg : GraphOpen (endpointBase b m))
+    (hg : EndpointSourceOpen b m)
     (hδ : DonorAlgebra.delta (endpointBase b m).physical≠0) :
     Agent57GraphAxis.boundaryNumerator b m 0*inv (endpointReference b m)*
         Agent57GraphAxis.boundaryNumerator b m 1=
@@ -168,7 +168,7 @@ theorem K3_at_graph_endpoint (b : GraphBase K) (u : GraphOpen b)
     (hr : b.r≠0)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0) (hl : endpointLg b m≠0)
-    (hg : GraphOpen (endpointBase b m))
+    (hg : EndpointSourceOpen b m)
     (hδ : DonorAlgebra.delta (endpointBase b m).physical≠0) :
     K3 b p x=0 := by
   let L := Lrow b 0+x • Lrow b 1
