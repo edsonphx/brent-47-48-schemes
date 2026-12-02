@@ -1,5 +1,6 @@
 import Brent.Paper2.Residual.ActualAnchorCoefficient
 import Brent.Paper2.Residual.ActualAnchorRank84Witness
+import Brent.Paper2.Residual.ActualAnchorRank84NaturalProduct
 import Brent.Paper2.Residual.ActualAnchorSpectralCertificates
 import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Residual.MatrixCertificate
@@ -400,47 +401,84 @@ theorem residual_eq_table : residualMinor = residualTable :=
   Matrix.ext fun i j => residual_bindings ((minorRows i).val / 64)
     (by have := (minorRows i).isLt; omega) i rfl j
 
+/-! Bind the natural arithmetic to the unchanged residual matrix product. -/
+
+theorem residual_natural_value_eq_sum (i j : Fin 84) :
+    Rank84NaturalProduct.value i j =
+      ∑ k : Fin 84, Rank84NaturalProduct.leftEntry i k *
+        Rank84NaturalProduct.rightEntry k j := by
+  unfold Rank84NaturalProduct.value
+  rw [Brent.Arithmetic.PackedNaturalDot.dot_eq_sum_range]
+  have hrange : (List.range 84).Nodup := List.nodup_range
+  rw [← List.sum_toFinset _ hrange]
+  rw [List.toFinset_range, Finset.sum_range]
+  <;> rfl
+
+theorem residual_product_eq_natural_cast (i j : Fin 84) :
+    (residualLeft * residualTable) i j =
+      (Rank84NaturalProduct.value i j : F) := by
+  rw [residual_natural_value_eq_sum]
+  simp only [Matrix.mul_apply, Nat.cast_sum, Nat.cast_mul,
+    Rank84NaturalProduct.left_binding, Rank84NaturalProduct.right_binding,
+    residualLeft, residualTable]
+
+private theorem residual_product_of_residue (i j : Fin 84)
+    (h : Rank84NaturalProduct.value i j % 3943 = if i = j then 1 else 0) :
+    (residualLeft * residualTable) i j =
+      (1 : Matrix (Fin 84) (Fin 84) F) i j := by
+  rw [residual_product_eq_natural_cast, ← ZMod.natCast_mod, h]
+  split_ifs with hij
+  · simp [Matrix.one_apply, hij]
+  · simp [Matrix.one_apply, hij]
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_0 : ∀ i : Fin 84, i.val / 12 = 0 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_0 i hi j)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_1 : ∀ i : Fin 84, i.val / 12 = 1 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_1 i hi j)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_2 : ∀ i : Fin 84, i.val / 12 = 2 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_2 i hi j)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_3 : ∀ i : Fin 84, i.val / 12 = 3 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_3 i hi j)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_4 : ∀ i : Fin 84, i.val / 12 = 4 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_4 i hi j)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_5 : ∀ i : Fin 84, i.val / 12 = 5 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_5 i hi j)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem residual_left_6 : ∀ i : Fin 84, i.val / 12 = 6 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
-  decide +kernel
+  intro i hi j
+  exact residual_product_of_residue i j (Rank84NaturalProduct.product_6 i hi j)
 
 theorem residual_lefts : ∀ k, k < 7 → ∀ i : Fin 84, i.val / 12 = k → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j
