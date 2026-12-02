@@ -127,7 +127,7 @@ lean_lib RelativeMovingRegularAudit
 lean_lib RelativeReceivingRootAudit
 
 @[default_target]
-lean_lib GraphFrameDeterminantsAudit
+lean_lib PackedNaturalDotAudit
 
 @[default_target]
 lean_lib GraphDenominatorUnitsAudit
@@ -137,3 +137,6 @@ lean_lib GraphReferenceUnitsAudit
 
 @[default_target]
 lean_lib PhysicalGraphGaugeAudit
+
+@[default_target]
+lean_lib GraphFrameDeterminantsAudit
