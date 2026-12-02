@@ -19,3 +19,16 @@ import Brent.Paper2.Nonlinear.GraphPhysicalFirstJet
 #print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetSlots.zslot_compact
 #print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetSlots.zslot_eq_compact
 #print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetSlots.Zsum_slots
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.mRed_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.wRed_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.wd_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.tm_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.tb_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.tw_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.traceN_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.etaPart_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.evenClear_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.oddClear_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.crossPolynomial_donor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial.cross_of_upper_block
