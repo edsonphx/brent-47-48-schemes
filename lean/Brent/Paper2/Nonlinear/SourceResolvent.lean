@@ -83,7 +83,7 @@ theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
   have he : A*resolvent b x=weightedZ b := by
     unfold A
     rw [reference_linear b u hd x]
-    unfold resolvent
+    unfold Receiving.resolvent
     calc
       _ = ((R b.physical 1).transpose*Om b.physical)*
         (shift (X b) x*Q b)*inv (shift (X b) x)*D b.physical 1 := by simp only [mul_assoc]
