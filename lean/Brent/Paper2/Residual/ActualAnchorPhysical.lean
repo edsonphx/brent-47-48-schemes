@@ -10,7 +10,7 @@ All assertions in this file concern the actual modular anchor. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def coefficient (g : Fin 2) (k : I) (l : Fin 4) : F :=
   (if g=0 then (!![0,0,0,0;0,0,0,0;0,0,0,0;0,0,0,0;1,0,0,0;

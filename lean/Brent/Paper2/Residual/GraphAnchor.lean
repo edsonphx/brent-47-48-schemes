@@ -7,7 +7,7 @@ we do not choose a square root in the finite field or assume
 that this quadratic algebra is a field. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 abbrev PairM := M × M
 

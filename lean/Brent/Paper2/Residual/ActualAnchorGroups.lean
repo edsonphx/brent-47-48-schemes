@@ -5,7 +5,7 @@ first-mode references and the four alternate-mode column divisions.
 The alternate normalization uses the UNDIVIDED receiver in U. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def cache {m n : Nat} (A : Matrix (Fin m) (Fin n) F) :
     Matrix (Fin m) (Fin n) F :=
   let a := Array.ofFn fun i : Fin m => Array.ofFn fun j : Fin n => A i j

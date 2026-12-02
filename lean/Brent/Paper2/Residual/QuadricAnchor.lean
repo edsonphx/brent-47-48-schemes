@@ -6,7 +6,7 @@ reference groups. The rows and coefficients are reconstructed from
 the physical rank-84 anchor, including the divided references. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def quadIndex (i : Fin 128) : I × I :=
   (Fin.ofNat 8 (i.val/8),Fin.ofNat 8 i.val)

@@ -5,7 +5,7 @@ import Brent.Census.Minors
 Independent arithmetic replay gives signed minor 1785 modulo 3943.
 The Lean script checks a left inverse of the reconstructed minor. -/
 namespace Brent.Paper2.Residual.ActualAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem spectral_pivot_inverse : ∀ g : Fin 9, ∀ i j : Fin 46,
