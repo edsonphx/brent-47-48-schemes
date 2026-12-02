@@ -11,11 +11,11 @@ open Spectral MvPowerSeries
 theorem marked_roots1_lift {σ : Type} [Fintype σ]
     (G : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))
     (hG : G.map constantCoeff=generator1) :
-    ∃ λ : Fin 8 → MvPowerSeries σ Rat,
-      (∀ i, constantCoeff (λ i)=roots1 i) ∧
-      (∀ i j, i≠j → IsUnit (λ i-λ j)) ∧
-      G.charpoly=RootPolynomial.split λ ∧
-      Polynomial.aeval G (RootPolynomial.split λ)=0 := by
+    ∃ roots : Fin 8 → MvPowerSeries σ Rat,
+      (∀ i, constantCoeff (roots i)=roots1 i) ∧
+      (∀ i j, i≠j → IsUnit (roots i-roots j)) ∧
+      G.charpoly=RootPolynomial.split roots ∧
+      Polynomial.aeval G (RootPolynomial.split roots)=0 := by
   apply CharpolyLift.lift_charpoly G generator1 eigenUnit1 roots1 hG diagonalize1
   intro i j h
   by_contra hn

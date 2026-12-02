@@ -15,10 +15,10 @@ theorem lift_ordered (p : Polynomial (Series σ k)) (μ : I → k)
     (hμ : Function.Injective μ)
     (hmark : p.map constantCoeff = split μ)
     (hm : p.Monic) (hdegree : p.natDegree=Fintype.card I) :
-    ∃ λ : I → Series σ k,
-      (∀ i, constantCoeff (λ i)=μ i) ∧
-      (∀ i j, i≠j → IsUnit (λ i-λ j)) ∧
-      p=split λ := by
+    ∃ roots : I → Series σ k,
+      (∀ i, constantCoeff (roots i)=μ i) ∧
+      (∀ i j, i≠j → IsUnit (roots i-roots j)) ∧
+      p=split roots := by
   classical
   have hsep : ∀ i j, i≠j → IsUnit (μ i-μ j) := by
     intro i j hij
@@ -35,12 +35,12 @@ theorem lift_ordered (p : Polynomial (Series σ k)) (μ : I → k)
       exact SplitRoots.simple_root μ hsep i
     obtain ⟨x,hx,hxa⟩ := lift_simple_root p a hz hd
     exact ⟨x,hx,hxa.trans ha⟩
-  choose λ hr hλ using hlift
-  have hdiff : ∀ i j, i≠j → IsUnit (λ i-λ j) := by
+  choose roots hr hroots using hlift
+  have hdiff : ∀ i j, i≠j → IsUnit (roots i-roots j) := by
     intro i j hij
     apply isUnit_iff_constantCoeff.mpr
-    rw [map_sub,hλ i,hλ j]
+    rw [map_sub,hroots i,hroots j]
     exact hsep i j hij
-  exact ⟨λ,hλ,hdiff,SplitRoots.eq_split p λ hm hdegree hdiff hr⟩
+  exact ⟨roots,hroots,hdiff,SplitRoots.eq_split p roots hm hdegree hdiff hr⟩
 
 end Brent.Paper2.Spectral.OrderedRootLift

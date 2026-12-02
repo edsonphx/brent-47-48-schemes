@@ -81,8 +81,10 @@ theorem mono_derivative {n : Nat} (i : Fin n) (t : Term n) :
     mono (dTerm i t)=MvPolynomial.pderiv i (mono t) := by
   have he : ex (dTerm i t).1=ex t.1-Finsupp.single i 1 := by
     ext j
-    by_cases h : j=i <;> simp [ex,dTerm,Finsupp.single_apply,h]
-  simp only [mono,MvPolynomial.pderiv_monomial,he]
+    by_cases h : j=i <;> simp [ex,dTerm,h]
+  change MvPolynomial.monomial (ex (dTerm i t).1) (dTerm i t).2 =
+    MvPolynomial.pderiv i (MvPolynomial.monomial (ex t.1) t.2)
+  rw [he,MvPolynomial.pderiv_monomial]
   simp [dTerm,ex]
 
 @[simp] theorem denote_derivative {n : Nat} (i : Fin n) (a : Sparse n) :

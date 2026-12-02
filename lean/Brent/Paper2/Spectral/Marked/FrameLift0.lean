@@ -9,13 +9,13 @@ specific archived marked reduction. -/
 theorem marked_frame0_lift {σ : Type} [Fintype σ]
     (G : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))
     (hG : G.map constantCoeff=generator0) :
-    ∃ (λ : Fin 8 → MvPowerSeries σ Rat)
+    ∃ (roots : Fin 8 → MvPowerSeries σ Rat)
       (B : (Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))ˣ),
-      (∀ i, constantCoeff (λ i)=roots0 i) ∧
-      (∀ i j, i≠j → IsUnit (λ i-λ j)) ∧
+      (∀ i, constantCoeff (roots i)=roots0 i) ∧
+      (∀ i j, i≠j → IsUnit (roots i-roots j)) ∧
       (B : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)).map constantCoeff=B0 ∧
       (↑B⁻¹ : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))*G*
-        (B : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))=Matrix.diagonal λ := by
+        (B : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))=Matrix.diagonal roots := by
   apply CompleteEigenframe.exists_frame G generator0 eigenUnit0 roots0 hG diagonalize0
   intro i j h
   by_contra hn

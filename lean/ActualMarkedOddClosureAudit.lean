@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.ActualMarkedOddClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_cubic_quadratics
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_quadratic_jets_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_K2_jets_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_generic_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_quadratic_ruling
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_odd_zeros
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_odd_commute
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualMarkedOddClosure.actual_marked_row_zero

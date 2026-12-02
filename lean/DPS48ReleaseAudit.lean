@@ -8,7 +8,7 @@ theorem exactDimension : ringKrullDim DPS48LocalRing = 151 :=
 theorem exactCombined :
     ringKrullDim DPS48LocalRing = 151 ∧ actualJacobian.rank = 2153 :=
   Brent.Paper2.dps48_dimension_and_jacobian
--- Proposed public API name, to be coordinated with development contributor.
+-- The public API keeps the original physical receiving family.
 theorem exactReceiving : Residual.ActualPhysicalClosure.ReceivingCompatible :=
   Brent.Paper2.dps48_receiving_compatible
 end Brent.Paper2.DPS48Release

@@ -25,16 +25,16 @@ theorem lift_charpoly (G : Matrix I I (Series σ k)) (G₀ : Matrix I I k)
     (hred : G.map constantCoeff=G₀)
     (hdiag : (↑B₀⁻¹ : Matrix I I k)*G₀*(B₀ : Matrix I I k)=Matrix.diagonal μ)
     (hμ : Function.Injective μ) :
-    ∃ λ : I → Series σ k,
-      (∀ i, constantCoeff (λ i)=μ i) ∧
-      (∀ i j, i≠j → IsUnit (λ i-λ j)) ∧
-      G.charpoly=split λ ∧ Polynomial.aeval G (split λ)=0 := by
+    ∃ roots : I → Series σ k,
+      (∀ i, constantCoeff (roots i)=μ i) ∧
+      (∀ i j, i≠j → IsUnit (roots i-roots j)) ∧
+      G.charpoly=split roots ∧ Polynomial.aeval G (split roots)=0 := by
   have hm : G.charpoly.map constantCoeff=split μ := by
     rw [← Matrix.charpoly_map,hred]
     exact marked_charpoly G₀ B₀ μ hdiag
-  obtain ⟨λ,hλ,hsep,hs⟩ := OrderedRootLift.lift_ordered G.charpoly μ hμ
+  obtain ⟨roots,hroots,hsep,hs⟩ := OrderedRootLift.lift_ordered G.charpoly μ hμ
     hm G.charpoly_monic G.charpoly_natDegree_eq_dim
-  refine ⟨λ,hλ,hsep,hs,?_⟩
+  refine ⟨roots,hroots,hsep,hs,?_⟩
   rw [← hs]
   exact Matrix.aeval_self_charpoly G
 
