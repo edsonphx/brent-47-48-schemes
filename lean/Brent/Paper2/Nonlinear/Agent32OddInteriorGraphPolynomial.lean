@@ -189,8 +189,8 @@ theorem graph_cubic_pivot_coefficient (b : GraphBase K) (p l m : K) :
   change MvPolynomial.coeff e
     (MvPolynomial.map (dualJetAt (K:=K)).value (graphCubicPoly b p l m)) = _
   simp only [graphCubicPoly,CubicReduction.eval,CubicReduction.mapCoeff,
-    map_add,map_mul,map_pow,MvPolynomial.map_C,MvPolynomial.map_X,
-    pow_succ,pow_zero,one_mul,MvPolynomial.C_apply,MvPolynomial.X,
+    map_add,map_mul,map_pow,MvPolynomial.map_C,MvPolynomial.map_X]
+  simp only [pow_succ,pow_zero,one_mul,MvPolynomial.C_apply,MvPolynomial.X,
     MvPolynomial.monomial_mul,zero_add,mul_one,MvPolynomial.coeff_add,
     MvPolynomial.coeff_monomial]
   change
