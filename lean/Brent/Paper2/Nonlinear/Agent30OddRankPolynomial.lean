@@ -96,6 +96,9 @@ private theorem matrix_one_map (f : R →+* S) {n : Nat} :
   ext i j
   by_cases h : i=j <;> simp [Matrix.map_apply,Matrix.one_apply,h]
 
+private theorem matrix_transpose_map (f : R →+* S) {n : Nat} (A : M R n) :
+    A.transpose.map f=(A.map f).transpose := rfl
+
 private theorem matrix_smul_map (f : R →+* S) {n : Nat} (x : R) (A : M R n) :
     (x • A).map f=f x • A.map f := by
   ext i j
@@ -103,22 +106,30 @@ private theorem matrix_smul_map (f : R →+* S) {n : Nat} (x : R) (A : M R n) :
 
 @[simp] theorem comm_map (f : R →+* S) (A : M R 4) :
     (comm A).map f=comm (A.map f) := by
-  simp [comm,matrix_sub_map,matrix_one_map,Matrix.map_transpose]
+  simp [comm,matrix_sub_map,matrix_one_map,matrix_transpose_map]
 
 theorem sample_map (f : R →+* S) (a : Data R) (c d : R) :
     OddRulingCoefficient.mapSample f (sample a c d)=sample (a.map f) (f c) (f d) := by
   simp [OddRulingCoefficient.mapSample,sample,Data.map,Matrix.map_mul,
-    Matrix.map_pow,Matrix.map_transpose,matrix_one_map,apply_ite]
+    Matrix.map_pow,matrix_transpose_map,matrix_one_map,apply_ite]
 
 theorem rulingM_map (f : R →+* S) (a : Data R) (right quadratic : Bool) (g : Fin 2) :
     (rulingM a right quadratic g).map f=rulingM (a.map f) right quadratic g := by
   cases right <;> cases quadratic <;>
-    simp [rulingM,Data.map,matrix_smul_map,Matrix.map_mul,Matrix.map_transpose]
+    simp [rulingM,Data.map,matrix_smul_map,Matrix.map_mul,matrix_transpose_map]
 
 theorem rulingRow_map (f : R →+* S) (a : Data R) (quadratic : Bool)
     (i : Fin 32) (j : Fin 448) :
     f (rulingRow a quadratic i j)=rulingRow (a.map f) quadratic i j := by
-  simp [rulingRow,apply_ite,← Matrix.map_apply,rulingM_map]
+  have hL (g : Fin 2) (u v : Fin 4) :
+      f (rulingM a false quadratic g u v)=
+        rulingM (a.map f) false quadratic g u v :=
+    congrFun (congrFun (rulingM_map f a false quadratic g) u) v
+  have hR (g : Fin 2) (u v : Fin 4) :
+      f (rulingM a true quadratic g u v)=
+        rulingM (a.map f) true quadratic g u v :=
+    congrFun (congrFun (rulingM_map f a true quadratic g) u) v
+  simp [rulingRow,apply_ite,hL,hR]
 
 theorem row_map (f : R →+* S) (a : Data R) (c d : R) (i : Fin 296) (j : Fin 448) :
     f (row a c d i j)=row (a.map f) (f c) (f d) i j := by
