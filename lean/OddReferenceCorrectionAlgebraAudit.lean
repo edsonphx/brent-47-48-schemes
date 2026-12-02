@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra
+
+#print axioms Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra.cleared_transport
+#print axioms Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra.cancel_transport
+#print axioms Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra.multiplier_transport
+#print axioms Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra.receiving_plane_transport

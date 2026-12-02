@@ -594,3 +594,7 @@ import Brent.Paper2.Nonlinear.RegularMatrixTransport
 import Brent.Paper2.Nonlinear.MovingRootPhysicalTransport
 import Brent.Paper2.Nonlinear.ActualAffineReceivingNormalization
 import Brent.Paper2.Nonlinear.ActualSparseSourceInverse
+import Brent.Paper2.Nonlinear.QuarticQuadraticRemainder
+import Brent.Paper2.Nonlinear.RulingCharacteristicIdentity
+import Brent.Paper2.Nonlinear.ActualRulingCharacteristicIdentity
+import Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra
