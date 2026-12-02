@@ -7,6 +7,7 @@ import Brent.Paper2.Nonlinear.RegularValueTransport
 import Brent.Paper2.Nonlinear.RegularMatrixTransport
 import Brent.Paper2.Archive.Ambient.SeriesJets
 import Brent.Paper2.Archive.Ambient.Outer
+import Brent.Paper2.Archive.Ambient.Embedding
 
 /-! Focused transitive trust audit for the regular-value transport.
 This audit does not assert that the physical graph tangent obligations
@@ -147,3 +148,13 @@ or the final DPS48 dimension theorem have been discharged. -/
 #print axioms Brent.Paper2.Archive.AmbientChart.exterior_injective
 #check @Brent.Paper2.Archive.AmbientChart.core_injective
 #print axioms Brent.Paper2.Archive.AmbientChart.core_injective
+
+-- Exact archived embedding pivots and their denominator identities.
+#check @Brent.Paper2.Archive.AmbientChart.pivot_injective
+#print axioms Brent.Paper2.Archive.AmbientChart.pivot_injective
+#check @Brent.Paper2.Archive.AmbientChart.embDen_mark
+#print axioms Brent.Paper2.Archive.AmbientChart.embDen_mark
+#check @Brent.Paper2.Archive.AmbientChart.pivot_checks
+#print axioms Brent.Paper2.Archive.AmbientChart.pivot_checks
+#check @Brent.Paper2.Archive.AmbientChart.pivot_identity
+#print axioms Brent.Paper2.Archive.AmbientChart.pivot_identity
