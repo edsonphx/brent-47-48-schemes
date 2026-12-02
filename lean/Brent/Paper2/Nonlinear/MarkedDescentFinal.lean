@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.ReceivingNormalizationCertificate
 import Brent.Paper2.Nonlinear.MarkedDescentChart
 import Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing
 
@@ -21,19 +22,14 @@ local instance : DecidableEq Extension := Classical.decEq _
 local instance : DecidableEq FormalField := Classical.decEq _
 
 abbrev FM := Matrix (Fin 8) (Fin 8) FormalField
-abbrev RM := Matrix (Fin 8) (Fin 8) Rat
 
 def Z : FM := value 0*inv iRef
-def Z0 : RM := receiving anchorSource anchorInput 0*inv (receiving anchorSource anchorInput 1)
-def sum0 : Rat := -PhysicalSource.cg anchorBase.physical-anchorInput.u*ruling anchorBase (gauge anchorBase) 1
-def prod0 : Rat := anchorInput.u*ruling anchorBase (gauge anchorBase) 0-anchorBase.A
 def normMatrix : FM := Z*Z+rootSum • Z+rootProduct • (1 : FM)
-def normMatrix0 : RM := Z0*Z0+sum0 • Z0+prod0 • (1 : RM)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem anchorRef_nonzero : (receiving anchorSource anchorInput 1).det≠0 := by
-  decide
+theorem anchorRef_nonzero : (receiving anchorSource anchorInput 1).det≠0 :=
+  ReceivingNormalizationCertificate.reference_nonsingular
 
 theorem Z_regular : RegularAt.MatAt ctx Z Z0 :=
   RegularAt.matrix_mul ctx (RelativeAggregateRegular.receiving_regular 0)
@@ -57,10 +53,8 @@ theorem norm_regular : RegularAt.MatAt ctx normMatrix normMatrix0 :=
 The two diagonal blocks also have nonzero residue 2887 mod 3943. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem norm_anchor_nonzero : normMatrix0.det≠0 := by
-  unfold normMatrix0 sum0 prod0
-  rw [anchor_ruling,anchor_ruling,anchor_cg]
-  decide
+theorem norm_anchor_nonzero : normMatrix0.det≠0 :=
+  ReceivingNormalizationCertificate.norm_matrix_nonsingular
 
 theorem norm_nonzero : normMatrix.det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det normMatrix).mp
