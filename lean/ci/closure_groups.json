@@ -648,5 +648,16 @@
       "MatrixRowOperationsAudit",
       "GaussianPivotAudit"
     ]
+  },
+  {
+    "name": "physical-minor-natural-product",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorRows.Rows001To008",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorProductBinding"
+    ],
+    "audits": [
+      "ActualAnchorNaturalMinorFirstRowsAudit",
+      "ActualAnchorNaturalMinorProductBindingAudit"
+    ]
   }
 ]
