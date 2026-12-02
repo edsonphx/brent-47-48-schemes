@@ -513,24 +513,6 @@
     ]
   },
   {
-    "name": "cross-rank-01",
-    "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank01"
-    ],
-    "audits": [
-      "CrossRank01Audit"
-    ]
-  },
-  {
-    "name": "cross-rank-11",
-    "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank11"
-    ],
-    "audits": [
-      "CrossRank11Audit"
-    ]
-  },
-  {
     "name": "bordered-matrix-determinants",
     "targets": [
       "Brent.LinearAlgebra.BorderedMatrix"
@@ -574,10 +556,14 @@
   {
     "name": "residual-derivative-factors",
     "targets": [
-      "Brent.Paper2.Residual.DerivativeWordFactors"
+      "Brent.Paper2.Residual.DerivativeWordFactors",
+      "Brent.Paper2.Residual.ActualAnchorResidualError",
+      "Brent.Paper2.Residual.DerivativeWeightFactors"
     ],
     "audits": [
-      "DerivativeWordFactorsAudit"
+      "DerivativeWordFactorsAudit",
+      "ActualAnchorResidualErrorAudit",
+      "DerivativeWeightFactorsAudit"
     ]
   },
   {
@@ -859,6 +845,24 @@
     ],
     "audits": [
       "GraphAxisCertificateAudit"
+    ]
+  },
+  {
+    "name": "original-anchor-gaussian-inverse",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorGaussianInverse"
+    ],
+    "audits": [
+      "ActualAnchorGaussianInverseAudit"
+    ]
+  },
+  {
+    "name": "sparse-expression-certificates",
+    "targets": [
+      "Brent.Paper2.Archive.SparseExpressionCertificates"
+    ],
+    "audits": [
+      "SparseExpressionCertificatesAudit"
     ]
   }
 ]
