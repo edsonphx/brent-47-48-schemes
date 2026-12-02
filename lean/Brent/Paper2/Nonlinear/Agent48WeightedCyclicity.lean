@@ -11,9 +11,10 @@ constant Krylov coefficient determinant 3813;
 normalized Krylov norm determinant 1749.
 The two rational nonzero tests below refer to the ORIGINAL anchor. -/
 namespace Brent.Paper2.Nonlinear.Agent48WeightedCyclicity
-open Agent33MarkedDescentRoots Agent33MarkedDescentField
+open Agent33MarkedDescentRoots Agent33MarkedDescentField Agent33MarkedDescentNaturality
 open Agent33MarkedDescentChart Agent33MarkedDescentFinal
 open Residual Receiving
+open Receiving.ActualCrossQuotient
 open RelativeSourceSubstitution (ctx)
 open RelativeSpectralCoordinates (krylov krylov_regular det_unit_of_regular)
 open ActualReceiverCyclic (gen anchorGenerator gen_regular)
