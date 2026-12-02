@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.CofactorCommutation
+import Brent.Paper2.Nonlinear.MatrixScalarInverse
 
 /-! Commutation through a weighted inverse over a commutative ring.
 The scalar weight need only be regular. In particular, this applies to
@@ -8,50 +8,39 @@ namespace Brent.Paper2.Nonlinear.WeightedReferenceCommutation
 
 variable {R ι : Type*} [CommRing R] [Fintype ι] [DecidableEq ι]
 
-/-- Commutation with a reference passes to any two-sided weighted
-inverse when multiplication by its scalar weight is injective. -/
+/-- Commutation with a reference passes to a weighted right inverse
+when multiplication by its scalar weight is injective. -/
 theorem commute_weighted_inverse (A B J : Matrix ι ι R) (q : R)
     (hq : IsRegular q) (hAB : Commute A B)
-    (hBJ : B * J = q • (1 : Matrix ι ι R))
-    (hJB : J * B = q • (1 : Matrix ι ι R)) :
+    (hBJ : B * J = q • (1 : Matrix ι ι R)) :
     Commute A J := by
-  have hclear : q • (A * J) = q • (J * A) := by
-    calc
-      _ = (J * B) * A * J := by
-        rw [hJB, Matrix.smul_mul, one_mul, Matrix.smul_mul]
-      _ = J * (B * A) * J := by simp only [mul_assoc]
-      _ = J * (A * B) * J := by rw [hAB.eq]
-      _ = J * A * (B * J) := by simp only [mul_assoc]
-      _ = _ := by rw [hBJ, Matrix.mul_smul, mul_one]
   show A * J = J * A
-  apply Matrix.ext
-  intro i j
-  apply hq.left
-  exact congrFun (congrFun hclear i) j
+  apply (MatrixScalarInverse.reference_regular B J q hq hBJ).left
+  change B*(A*J)=B*(J*A)
+  calc
+    _ = (B*A)*J := by rw [mul_assoc]
+    _ = (A*B)*J := by rw [hAB.eq]
+    _ = A*(B*J) := by rw [mul_assoc]
+    _ = q • A := by rw [hBJ,Matrix.mul_smul,mul_one]
+    _ = (B*J)*A := by rw [hBJ,Matrix.smul_mul,one_mul]
+    _ = _ := by rw [mul_assoc]
 
 /-- Rebase a normalized commuting triple through a moving weighted
-inverse. Only the old common reference is normalized by an inverse;
-the new reference is controlled by its proved two-sided product and
-the regular scalar weight. -/
+right inverse. Only the old common reference is normalized by an inverse;
+the new reference is controlled by its proved product and regular weight. -/
 theorem rebase_weighted_triple (A B C D Di J : Matrix ι ι R) (q : R)
     (hD : Di * D = 1) (hq : IsRegular q)
     (hBJ : B * J = q • (1 : Matrix ι ι R))
-    (hJB : J * B = q • (1 : Matrix ι ι R))
     (hAB : Commute (A * Di) (B * Di))
     (hAC : Commute (A * Di) (C * Di))
     (hBC : Commute (B * Di) (C * Di)) :
     A * J * C = C * J * A := by
-  have hDr : D * Di = 1 := mul_eq_one_comm.mp hD
   have hBJ' : (B * Di) * (D * J) = q • (1 : Matrix ι ι R) := by
     calc
       _ = B * (Di * D) * J := by simp only [mul_assoc]
       _ = _ := by rw [hD, mul_one, hBJ]
-  have hJB' : (D * J) * (B * Di) = q • (1 : Matrix ι ι R) := by
-    calc
-      _ = D * (J * B) * Di := by simp only [mul_assoc]
-      _ = _ := by rw [hJB, Matrix.mul_smul, mul_one, Matrix.smul_mul, hDr]
-  have ha := commute_weighted_inverse (A * Di) (B * Di) (D * J) q hq hAB hBJ' hJB'
-  have hc := commute_weighted_inverse (C * Di) (B * Di) (D * J) q hq hBC.symm hBJ' hJB'
+  have ha := commute_weighted_inverse (A * Di) (B * Di) (D * J) q hq hAB hBJ'
+  have hc := commute_weighted_inverse (C * Di) (B * Di) (D * J) q hq hBC.symm hBJ'
   have hrecover (M : Matrix ι ι R) : (M * Di) * D = M := by
     rw [mul_assoc, hD, mul_one]
   have hprod (M N : Matrix ι ι R) :
