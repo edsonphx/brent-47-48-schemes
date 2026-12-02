@@ -114,14 +114,22 @@ theorem ordered_cg_binding : (orderedCg : Extension)=inclusion cg := by
   rw [physical_map] at h'
   exact h.trans h'.symm
 
+/-- The companion transformation is natural under field homomorphisms.
+In particular its denominator's unit term must also be transported. -/
+theorem companion_map_exact {F G : Type*} [Field F] [Field G]
+    (f : F →+* G) (A c p l : F) :
+    f (Agent27RankSource.companion A c p l) =
+      Agent27RankSource.companion (f A) (f c) (f p) (f l) := by
+  simp only [Agent27RankSource.companion,map_div₀,map_neg,map_add,map_mul,map_one]
+
 def orderedM : Ordered :=
   Agent27RankSource.companion orderedBase.A orderedCg (orderedP1/orderedP0)
     (orderedCoord 6)
 
 theorem ordered_m_binding : (orderedM : Extension)=emm := by
   change Ordered.val.toRingHom orderedM=emm
-  unfold orderedM Agent27RankSource.companion
-  simp only [map_div₀,map_neg,map_add,map_mul]
+  unfold orderedM
+  rw [companion_map_exact,map_div₀]
   rw [show Ordered.val.toRingHom orderedBase.A=inclusion movingBase.A from rfl,
     show Ordered.val.toRingHom (orderedCoord 6)=ell from rfl,
     show Ordered.val.toRingHom orderedCg=inclusion cg from ordered_cg_binding,
@@ -192,8 +200,8 @@ theorem generic_first_binding : genericMap Agent27RankSource.firstRoot=ell :=
   genericMap_x 6
 
 theorem generic_second_binding : genericMap Agent27RankSource.secondRoot=emm := by
-  unfold Agent27RankSource.secondRoot Agent27RankSource.companion
-  simp only [map_div₀,map_add,map_mul,map_neg,map_one]
+  unfold Agent27RankSource.secondRoot
+  rw [companion_map_exact]
   have hc := cg_map genericMap Agent27RankSource.base.physical
   rw [physical_map,generic_base_binding] at hc
   have hc' := cg_map inclusion movingBase.physical
