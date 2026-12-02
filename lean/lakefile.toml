@@ -1,6 +1,6 @@
 name = "brent"
 version = "0.1.0"
-defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit","PhysicalCoefficientRegularityAudit","ReceivingGaugeAnchorAudit","ReceivingPencilAnchorAudit","RelativeGraphSourceCoreAudit","RelativeSourceCoordinatesAudit","PfaffianCongruenceAudit","AdjugatePencilTranslationAudit","PairedPencilFactorizationAudit","ReceivingAdjugateFrameAudit","ReducedEvenPencilFactorizationAudit","SourceAdjugateFrameAudit"]
+defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit","PhysicalCoefficientRegularityAudit","ReceivingGaugeAnchorAudit","ReceivingPencilAnchorAudit","RelativeGraphSourceCoreAudit","RelativeSourceCoordinatesAudit","PfaffianCongruenceAudit","AdjugatePencilTranslationAudit","PairedPencilFactorizationAudit","ReceivingAdjugateFrameAudit","ReducedEvenPencilFactorizationAudit","SourceAdjugateFrameAudit","AnchorRankAxiomAudit","ArchiveByteBufferAudit","BorderedMatrixNonzeroAudit","FiniteMatrixBorderAudit","GaussianInverseUniquenessAudit"]
 # Exact archive encoding certificates require a larger native kernel stack.
 # `Elab.async=false`: check the theorems of one file one after another. With
 # async elaboration every chunked `decide +kernel` certificate of a file is
@@ -316,3 +316,18 @@ name = "ReducedEvenPencilFactorizationAudit"
 
 [[lean_lib]]
 name = "SourceAdjugateFrameAudit"
+
+[[lean_lib]]
+name = "AnchorRankAxiomAudit"
+
+[[lean_lib]]
+name = "ArchiveByteBufferAudit"
+
+[[lean_lib]]
+name = "BorderedMatrixNonzeroAudit"
+
+[[lean_lib]]
+name = "FiniteMatrixBorderAudit"
+
+[[lean_lib]]
+name = "GaussianInverseUniquenessAudit"
