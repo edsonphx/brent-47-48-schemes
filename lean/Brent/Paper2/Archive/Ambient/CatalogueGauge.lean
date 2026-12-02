@@ -148,15 +148,23 @@ def sparsePoint : Dec Rat :=
    fun s a => sparseMark s 1 (FormalSource.flatIndex a),
    fun s a => sparseMark s 2 (FormalSource.flatIndex a)⟩
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem sparse_mark_entries_replay :
+    ∀ s : Fin 48, ∀ m : Fin 3, ∀ i : Fin 16,
+      FormalSource.factor (toSparse (RingHom.id Rat) (dps48 Rat)) s m i =
+        sparseMarkReplay s m i := by
+  decide +kernel
+
 /-- Exact rational verification of the marked point for the actual
 invertible gauge, including the normalization of the catalogue output
 by 16. This check is not used to infer the off-shell identities. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem sparse_mark_entries :
     ∀ s : Fin 48, ∀ m : Fin 3, ∀ i : Fin 16,
       FormalSource.factor (toSparse (RingHom.id Rat) (dps48 Rat)) s m i =
         sparseMark s m i := by
-  decide +kernel
+  intro s m i
+  rw [sparseMark_replay]
+  exact sparse_mark_entries_replay s m i
 
 end Brent.Paper2.Archive.AmbientChart.CatalogueGauge
