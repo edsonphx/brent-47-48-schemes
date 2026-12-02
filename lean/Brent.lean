@@ -76,11 +76,15 @@ import Brent.Paper2.Nonlinear.DotSeparatedString
 import Brent.Paper2.Nonlinear.EtaCorrectionData
 import Brent.Paper2.Nonlinear.EtaDivisionData
 import Brent.Paper2.Nonlinear.EtaPolynomialData
+import Brent.Paper2.Nonlinear.EvenBlockAlgebra
 import Brent.Paper2.Nonlinear.EvenPencilFrame
+import Brent.Paper2.Nonlinear.EvenPencilFrameDeterminant
+import Brent.Paper2.Nonlinear.GraphMatrixIdentities
 import Brent.Paper2.Nonlinear.GraphReflectionPolynomials
 import Brent.Paper2.Nonlinear.HomogeneousGraphParity
 import Brent.Paper2.Nonlinear.InverseFactorCancellation
 import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
+import Brent.Paper2.Nonlinear.MarkedDescentNaturality
 import Brent.Paper2.Nonlinear.MatrixFractionTransport
 import Brent.Paper2.Nonlinear.MatrixPairing
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
@@ -94,6 +98,7 @@ import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.ReducedEvenPencil
+import Brent.Paper2.Nonlinear.ReducedSourceRowFactors
 import Brent.Paper2.Nonlinear.RegularDualNumberTransport
 import Brent.Paper2.Nonlinear.RegularFractionTransport
 import Brent.Paper2.Nonlinear.RegularMatrixJetTransport
@@ -159,3 +164,6 @@ import Brent.Paper2.Spectral.TransferJacobian
 import Brent.RankCertificate
 import Brent.RankReplay
 import Brent.Paper2.Nonlinear.OriginalFrameData
+import Brent.Algebra.LeftLinearRecurrence
+import Brent.LinearAlgebra.IdentityPrefixPivot
+import Brent.LinearAlgebra.BorderedMatrix
