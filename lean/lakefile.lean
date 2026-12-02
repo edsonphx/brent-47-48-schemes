@@ -125,3 +125,6 @@ lean_lib RelativeMovingRegularAudit
 
 @[default_target]
 lean_lib RelativeReceivingRootAudit
+
+@[default_target]
+lean_lib ReceivingNormalizationCertificateAudit

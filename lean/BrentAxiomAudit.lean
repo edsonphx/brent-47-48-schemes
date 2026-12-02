@@ -42,6 +42,7 @@ import MatrixPencilSpectralTransferAudit
 import RelativeMovingRegularAudit
 import RelativeReceivingRootAudit
 import Lean.Util.CollectAxioms
+import ReceivingNormalizationCertificateAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 
