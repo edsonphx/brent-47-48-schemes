@@ -173,5 +173,18 @@
     "audits": [
       "CrossRulingDataAudit"
     ]
+  },
+  {
+    "name": "graph-coordinate-foundations",
+    "targets": [
+      "Brent.Paper2.GraphScalarCoordinates",
+      "Brent.Paper2.Nonlinear.MatrixTwoByTwo",
+      "Brent.Paper2.GraphMatrixCoordinates",
+      "Brent.Paper2.ActualGraph",
+      "Brent.Paper2.MarkedGraph"
+    ],
+    "audits": [
+      "GraphCoordinateAxiomAudit"
+    ]
   }
 ]
