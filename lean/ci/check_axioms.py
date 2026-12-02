@@ -2,7 +2,9 @@
 import pathlib,re,sys
 mod,log=map(pathlib.Path,sys.argv[1:3])
 expected=re.findall(r"^#print axioms\s+(\S+)",mod.read_text(),re.M)
-pat=re.compile(r"'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)")
+# Lean permits apostrophes inside declaration names.  The closing quote is the
+# one followed by the receipt phrase, not the first apostrophe in the name.
+pat=re.compile(r"'([^\r\n]+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)")
 records={}
 for name,items in pat.findall(log.read_text()):
     if name in records: raise SystemExit("Duplicate axiom receipt: "+name)

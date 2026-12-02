@@ -2,6 +2,7 @@ import Brent.AffineGerm
 import Brent.Census.Minors
 import Brent.Deformations
 import Brent.Differential
+import Brent.EmbeddingDimension
 import Brent.Formal.BaseChange
 import Brent.Formal.PowerSeriesAdic
 import Brent.Formal.PowerSeriesNoetherian
@@ -39,14 +40,18 @@ import Brent.Paper2.CoreData.Dictionary
 import Brent.Paper2.CoreData.Section
 import Brent.Paper2.Data
 import Brent.Paper2.Formal.SmoothPoint
+import Brent.Paper2.Geometry.AffinePrimeImage
 import Brent.Paper2.Geometry.CommonTotalFrame
 import Brent.Paper2.Geometry.CoordinatePrimeChain
 import Brent.Paper2.Geometry.FormalFamilyChain
 import Brent.Paper2.Geometry.FullRankFamily
 import Brent.Paper2.Geometry.LocalArc
+import Brent.Paper2.Geometry.LocalSpectralRecovery
 import Brent.Paper2.Geometry.MarkedDimensionComparison
+import Brent.Paper2.Geometry.OrderedEtaleCover
 import Brent.Paper2.Geometry.PolynomialAdicTransfer
 import Brent.Paper2.Geometry.RationalClosedPoint
+import Brent.Paper2.Geometry.RationalMark
 import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Geometry.Specialization
 import Brent.Paper2.Graph.MarkedBaseJacobian
@@ -143,6 +148,7 @@ import Brent.Paper2.Spectral.ProjectorReduction
 import Brent.Paper2.Spectral.ProjectorTransport
 import Brent.Paper2.Spectral.Projectors
 import Brent.Paper2.Spectral.Recovery
+import Brent.Paper2.Spectral.ReferenceFrame
 import Brent.Paper2.Spectral.Riccati
 import Brent.Paper2.Spectral.RiccatiExact
 import Brent.Paper2.Spectral.RootPolynomial
