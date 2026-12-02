@@ -19,16 +19,14 @@ def sparseNaturalValue (i j : Fin 172) : Nat :=
 
 theorem sparse_natural_value_eq (i j : Fin 172) :
     sparseNaturalValue i j = NaturalProduct.value i j := by
-  unfold sparseNaturalValue NaturalProduct.value
-  rw [SparseColumns.column_binding]
-  unfold SparseColumns.originalColumn
-  exact SparseColumns.sum_filterMap_zero (List.range 172)
-    (NaturalProduct.naturalEntry NaturalProduct.inverseRows i.val)
-    (fun k => SparseColumns.digit k j.val)
+  change NaturalProduct.sparseValue i j = NaturalProduct.value i j
+  rw [NaturalProduct.value_eq_dense]
+  exact NaturalProduct.sparse_value_eq_dense i j
 
 theorem natural_product_value_eq (i j : Fin 172) :
     NaturalProduct.value i j = naturalProduct i j := by
-  unfold NaturalProduct.value
+  rw [NaturalProduct.value_eq_dense]
+  unfold NaturalProduct.denseValue
   rw [natural_minor_rows_binding, natural_inverse_rows_binding]
   change ((List.range 172).map fun k =>
       naturalEntry inverseRows i.val k * naturalEntry minorRows k j.val).sum = _
