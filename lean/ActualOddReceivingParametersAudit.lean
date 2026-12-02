@@ -1,5 +1,7 @@
 import Brent.Paper2.Nonlinear.ActualOddReceivingParameters
 import Brent.Paper2.Nonlinear.ActualOddMixingTransport
+import Brent.Paper2.Nonlinear.ActualParityReceivingCoefficients
+import Brent.Paper2.Nonlinear.PhysicalParitySourceTransport
 
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.lambdaOne_nonzero
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.denominator_anchor
@@ -14,3 +16,16 @@ import Brent.Paper2.Nonlinear.ActualOddMixingTransport
 #print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.common_scale_nonzero
 #print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.odd_zero_dual_even
 #print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.odd_one_dual_even
+
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.odd_graph_numerator_nonzero
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.slope_physical
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.dualOne_physical
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.dualZero_physical
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.dual_graph_physical
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.slope_graph
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.dual_boundary_weights
+
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.D_odd_parity
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.R_odd_parity
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.D_even_parity
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.R_even_parity

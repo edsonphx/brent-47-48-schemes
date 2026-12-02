@@ -622,3 +622,4 @@ import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
 import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
 import Brent.Paper2.Nonlinear.ActualOddMixingTransport
 import Brent.Paper2.Nonlinear.PhysicalParitySourceTransport
+import Brent.Paper2.Nonlinear.ActualParityReceivingCoefficients
