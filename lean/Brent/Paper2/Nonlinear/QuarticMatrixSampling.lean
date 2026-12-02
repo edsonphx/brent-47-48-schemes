@@ -38,7 +38,7 @@ def weights (x : K) : Fin 5 → K :=
 
 theorem interpolation (c : Fin 5 → V) (x : K) :
     (24 : K) • quartic c x=
-      ∑ i : Fin 5, weights x i • quartic c (nodes i) := by
+      ∑ i : Fin 5, weights x i • quartic c (nodes (K := K) i) := by
   simp [quartic,weights,nodes,Fin.sum_univ_succ] <;> module
 
 theorem quadratic_add {f g : K → V} (hf : Quadratic f) (hg : Quadratic g) :
@@ -47,6 +47,7 @@ theorem quadratic_add {f g : K → V} (hf : Quadratic f) (hg : Quadratic g) :
   rcases hg with ⟨d,hd⟩
   refine ⟨fun i => c i+d i,?_⟩
   intro x
+  change f x + g x = _
   rw [hc x,hd x]
   simp only [quadratic,smul_add]
   module
@@ -56,6 +57,7 @@ theorem quadratic_smul (a : K) {f : K → V} (hf : Quadratic f) :
   rcases hf with ⟨c,hc⟩
   refine ⟨fun i => a • c i,?_⟩
   intro x
+  change a • f x = _
   rw [hc x]
   simp only [quadratic,smul_add,smul_smul]
   module
@@ -66,6 +68,7 @@ theorem quartic_add {f g : K → V} (hf : Quartic f) (hg : Quartic g) :
   rcases hg with ⟨d,hd⟩
   refine ⟨fun i => c i+d i,?_⟩
   intro x
+  change f x + g x = _
   rw [hc x,hd x]
   simp only [quartic,smul_add]
   module
@@ -75,6 +78,7 @@ theorem quartic_smul (a : K) {f : K → V} (hf : Quartic f) :
   rcases hf with ⟨c,hc⟩
   refine ⟨fun i => a • c i,?_⟩
   intro x
+  change a • f x = _
   rw [hc x]
   simp only [quartic,smul_add,smul_smul]
   module
@@ -96,6 +100,7 @@ theorem quartic_of_smul {f : K → K} {g : K → V}
   rcases hg with ⟨d,hd⟩
   refine ⟨smulCoefficients c d,?_⟩
   intro x
+  change f x • g x = _
   rw [hc x,hd x]
   exact quadratic_smul_quadratic c d x
 
@@ -105,6 +110,7 @@ theorem quadratic_entry {m n : Type*} {f : K → Matrix m n K}
   rcases hf with ⟨c,hc⟩
   refine ⟨fun k => c k i j,?_⟩
   intro x
+  change f x i j = _
   rw [hc x]
   simp only [quadratic,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul]
 
@@ -127,6 +133,7 @@ theorem quartic_of_mul {n : Type*} [Fintype n] {f g : K → Matrix n n K}
   rcases hg with ⟨d,hd⟩
   refine ⟨productCoefficients c d,?_⟩
   intro x
+  change f x * g x = _
   rw [hc x,hd x]
   exact quadratic_mul_quadratic c d x
 
