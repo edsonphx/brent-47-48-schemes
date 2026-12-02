@@ -1,6 +1,6 @@
 name = "brent"
 version = "0.1.0"
-defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit"]
+defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit"]
 # Exact archive encoding certificates require a larger native kernel stack.
 # `Elab.async=false`: check the theorems of one file one after another. With
 # async elaboration every chunked `decide +kernel` certificate of a file is
@@ -247,3 +247,39 @@ name = "QuadraticRemainderUnitsAudit"
 
 [[lean_lib]]
 name = "CubicAdjugatePolarizationAudit"
+
+[[lean_lib]]
+name = "ActualAnchorAugmentedBorderAudit"
+
+[[lean_lib]]
+name = "ActualAnchorDerivativeEntriesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalEntryTransportAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorAssemblyAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalEntryBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPowerTableBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSliceBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessBorderBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessProductAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalAudit"
+
+[[lean_lib]]
+name = "FormalReceivingNormalizationAudit"
+
+[[lean_lib]]
+name = "ReceivingNormalizationCertificateAudit"

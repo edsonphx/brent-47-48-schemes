@@ -1,4 +1,4 @@
-import Brent.Paper2.Residual.RelativeReceivingRoot
+import Brent.Paper2.Nonlinear.MarkedReceivingCoefficients
 import Brent.Paper2.Nonlinear.RankSource
 import Mathlib.FieldTheory.AlgebraicClosure
 
@@ -17,18 +17,11 @@ noncomputable section
 
 abbrev GenericPolynomial := RankSource.P
 abbrev GenericField := RankSource.K
-abbrev FormalSource := Source
-abbrev FormalField := K
 abbrev Extension := AlgebraicClosure FormalField
 
 def inclusion : FormalField →+* Extension := algebraMap _ _
 theorem inclusion_injective : Function.Injective inclusion := inclusion.injective
 
-def p0 : FormalField := ruling movingBase (gauge movingBase) 0
-def p1 : FormalField := ruling movingBase (gauge movingBase) 1
-def cg : FormalField := PhysicalSource.cg movingBase.physical
-def rootSum : FormalField := -cg-actualInput.u*p1
-def rootProduct : FormalField := actualInput.u*p0-movingBase.A
 def discriminant : FormalField := rootSum^2-4*rootProduct
 
 private theorem p0_regular :

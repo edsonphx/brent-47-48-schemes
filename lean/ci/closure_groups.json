@@ -747,10 +747,12 @@
   {
     "name": "packed-natural-dot",
     "targets": [
-      "Brent.Arithmetic.PackedNaturalDot"
+      "Brent.Arithmetic.PackedNaturalDot",
+      "Brent.Paper2.Nonlinear.PackedColumnDot"
     ],
     "audits": [
-      "PackedNaturalDotAudit"
+      "PackedNaturalDotAudit",
+      "PackedColumnDotAudit"
     ]
   },
   {
@@ -885,6 +887,16 @@
     ],
     "audits": [
       "AnchorRankAxiomAudit"
+    ]
+  },
+  {
+    "name": "formal-receiving-normalization",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FormalReceivingNormalization"
+    ],
+    "audits": [
+      "FormalReceivingNormalizationAudit",
+      "ReceivingNormalizationCertificateAudit"
     ]
   }
 ]
