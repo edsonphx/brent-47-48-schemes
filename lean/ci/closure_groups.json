@@ -195,7 +195,7 @@
   {
     "name": "transport-decoding",
     "targets": [
-      "Brent.Paper2.Archive.Transport.Data"
+      "Brent.Paper2.Archive.Transport.SourceData"
     ],
     "audits": [
       "ArchiveTransportBase64Audit",
@@ -214,7 +214,8 @@
       "ArchiveTransportTextCertificateAudit",
       "ArchiveTransportDictionaryAudit",
       "ArchiveTransportDecodeAudit",
-      "ArchiveTransportDataAudit"
+      "ArchiveTransportDataAudit",
+      "ArchiveTransportSourceDataAudit"
     ]
   },
   {
@@ -717,11 +718,12 @@
   {
     "name": "donor-boundary-algebra",
     "targets": [
-      "Brent.Paper2.Nonlinear.DonorDivisionBoundary"
+      "Brent.Paper2.Nonlinear.RulingGraphNumerator"
     ],
     "audits": [
       "Brent/Paper2/PhysicalGraphGaugeAudit",
-      "Brent/Paper2/DonorDivisionBoundaryAudit"
+      "Brent/Paper2/DonorDivisionBoundaryAudit",
+      "Brent/Paper2/RulingGraphNumeratorAudit"
     ]
   },
   {
