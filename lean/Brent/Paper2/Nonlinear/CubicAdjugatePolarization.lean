@@ -9,10 +9,10 @@ open ActualPureCubic SourceAlternating
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-/-- The homogeneous cubic is the ordinary adjugate derivative, including
-singular matrix directions. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+/-- The homogeneous cubic is the ordinary adjugate derivative, including
+singular matrix directions. -/
 theorem homogeneous_adjugate (A B : M4 (K:=K)) :
     homogeneous A B=Matrix.trace (B.adjugate*A) := by
   simp [homogeneous,coeff,rowDet,Matrix.trace,Matrix.mul_apply,
