@@ -1040,530 +1040,1219 @@ private theorem minor_eq_table : minorF = minorTable :=
   Matrix.ext fun i j => minor_binding (i.val / 8)
     (by have := i.isLt; omega) i rfl j
 
+/-! The original modular minor has only 1306 nonzero entries.
+Each column support is checked against the original packed matrix;
+omitted indices must have exactly zero natural digit. The product
+checker therefore sums only the certified support, without changing
+the original dense matrix or its inverse. -/
+open scoped BigOperators
+
+private def columnRows : Array (List (Fin 348)) := #[
+  [0,220,271,341,342],
+  [1,95,221,329],
+  [2,222,330,345],
+  [3,161,347],
+  [4,81,82,85,86],
+  [5,225,236,308,334],
+  [6,117,333],
+  [7,92,206,227,290,292],
+  [8,119,204,213,214,215],
+  [9,120,160,207,216,218],
+  [10,116,125,126,128,129,131],
+  [11,121,231,235,240],
+  [12,122,208,228],
+  [13,123,233],
+  [14,72],
+  [6,15],
+  [16,117],
+  [17],
+  [18,226],
+  [19,333],
+  [20],
+  [21],
+  [22,186,188,263,274,337],
+  [23,61,65,144,176],
+  [24,171,175],
+  [25],
+  [26,127,129,218],
+  [27,142,296],
+  [28],
+  [29,83,86,223],
+  [30,332],
+  [31,134,135,138,339],
+  [32,175],
+  [33],
+  [34],
+  [35,324,328],
+  [36,75,76,78,98,168,261,317,320],
+  [37,112,113,114,116,169,318],
+  [38,131,156,157,160,164,166,170,276],
+  [24,25,28,32,34,39,175],
+  [40,45,46,47,50,172],
+  [41,173],
+  [42,174,262],
+  [43,171],
+  [44,337],
+  [45],
+  [46],
+  [47],
+  [48,126,128,129],
+  [49,210,232,296],
+  [50],
+  [51,221,226,329,333],
+  [52,106,107,108,109],
+  [53,147,150,151,182,204],
+  [54,141,176,199],
+  [55,297,299,301],
+  [56,294],
+  [57,303],
+  [58,98],
+  [59,116],
+  [60,131],
+  [61],
+  [50,62],
+  [63],
+  [64],
+  [65],
+  [66,88,220,255,272,277,341,342,343,344],
+  [67,95,101,102,104,107,108,302,303,329],
+  [68,89,222,315,321,323,324,327,345,346],
+  [69,90,161,162,167,309],
+  [14,16,20,21,70,92,123,227,268,290],
+  [71,93,225,306,308,334],
+  [72,94,117,313],
+  [73,91,332],
+  [74,245],
+  [75,157],
+  [76],
+  [77,267],
+  [78],
+  [79],
+  [73,79,80],
+  [4,87,310],
+  [81,91],
+  [83],
+  [84,224],
+  [82,289],
+  [85],
+  [86,332],
+  [88,250,343,344],
+  [89,287,346],
+  [90,288],
+  [73,87,332],
+  [7,70,227,290],
+  [93,291],
+  [94,292],
+  [1,67,329],
+  [96,146,147,151],
+  [97,141,176,242],
+  [58,59,64,65],
+  [99,264,299,301],
+  [100,111],
+  [101,298,303],
+  [102],
+  [103],
+  [104],
+  [105],
+  [52],
+  [106],
+  [107],
+  [108],
+  [44,110,256,257,259,263,337],
+  [56,59,62,64,65,111],
+  [45,112,262,318],
+  [46,113],
+  [47,114],
+  [49,115,232,296],
+  [50,116],
+  [6,15,18,20,21,226],
+  [7,109,118,227,290,292],
+  [8,180,182,214,215],
+  [9,158,216,218],
+  [11,209,235,240],
+  [12,130,228],
+  [13,211],
+  [98,124],
+  [10,12,116],
+  [122,125,131],
+  [127],
+  [48,50,130],
+  [126,208],
+  [128,228],
+  [129],
+  [22,132,193,194,195,198],
+  [31,39,40,41,133,200],
+  [24,134,172,173,178,201],
+  [25,135,179,202],
+  [26,136,158,180,207,213],
+  [27,137,153,203,295],
+  [28,138,182,204],
+  [51,139,205,221,226,236,333],
+  [52,105,106,109,140,305],
+  [23,27,28,54,199,295],
+  [49,50,61,62,63,142,210],
+  [55,143,238,297,300,304],
+  [56,144,294],
+  [57,145],
+  [96,97,152,247,248],
+  [146,217,230,242],
+  [148,155,159,160,219],
+  [23,27,28,137,138,149],
+  [53,54,153,182,295],
+  [150,199,203,204],
+  [141,147,181],
+  [151,176,229],
+  [22,154,186,198,274,275,337],
+  [23,60,61,63,65,155,176,199],
+  [32,38,39,41,43,156],
+  [25,157],
+  [26,120,125,126,127,129,207,218],
+  [27,142,159,210,296],
+  [28,131,160],
+  [117,161,223,333,347],
+  [162],
+  [134,138,163,201,204],
+  [131,164,175],
+  [165],
+  [166],
+  [167,328],
+  [98,168,320],
+  [113,116,169],
+  [131,160,164,170],
+  [24,28,175],
+  [46,50,172],
+  [173],
+  [174],
+  [171],
+  [144,147,149],
+  [31,34,177,262],
+  [134,336],
+  [135],
+  [136,214,228],
+  [137,181],
+  [138],
+  [29,83,85,183,341,345],
+  [30,184,344,346],
+  [22,25,28,39,42,185],
+  [32,186],
+  [33,187,281,284],
+  [34,188,259,262],
+  [35,189,327],
+  [74,78,190,243,248,254,261],
+  [191,257,316,318],
+  [192,245,258,273,276],
+  [31,34,132,135,138,188],
+  [133,179,182,193,256],
+  [194,200,202,204,260],
+  [177,196,259,262],
+  [197,263,339],
+  [193,195,256],
+  [53,54,56],
+  [40,133],
+  [172,178],
+  [179],
+  [153,295],
+  [182],
+  [18,205,226],
+  [109,118,305],
+  [158,295],
+  [48,49,50],
+  [209,238],
+  [130],
+  [211],
+  [152,212,246,247,248],
+  [8,9,12,217,230],
+  [119,120,122,159,160,219],
+  [26,27,28,136,137,138],
+  [130,153,158,180,182,295],
+  [203,204,207,208,213],
+  [181,214,216,228],
+  [215,218,229],
+  [0,249,271,278,279,282,307,340],
+  [1,51,55,57,221,264,297,298],
+  [2,314,319,322,325,326,330,338],
+  [3,331,347],
+  [4,82,84,310],
+  [5,205,236,238,239,300,312],
+  [6,226,333],
+  [7,118,206,291,305],
+  [8,153,180,203,213,217],
+  [9,158,207,230,295],
+  [10,48,49,115,126,210],
+  [11,209,231,238,239,300],
+  [12,130,208],
+  [13,211,233,312],
+  [14,71,234,268,269,306],
+  [5,11,13,15,239,312],
+  [16,121,123,225,241],
+  [17,237,304,311],
+  [18,205,209,211,238],
+  [19,231,233,236,300],
+  [20,235,308],
+  [21,240,334],
+  [53,96,147,149,150],
+  [31,133,177,200,243],
+  [134,178,201,244,336],
+  [74,135,179,202],
+  [136,180,212,213,214],
+  [137,152,153,181,203],
+  [138,182,204,248],
+  [66,72,183,226,249,271,333,341],
+  [88,94,109,184,286,335,344],
+  [22,28,185,195,198,251],
+  [44,50,98,186,252],
+  [187,253,270,278,281,282],
+  [188,254,256,259,260],
+  [189,255,313,340],
+  [190,248],
+  [191],
+  [192],
+  [132,138],
+  [182,193],
+  [194,204],
+  [196],
+  [197],
+  [99,293,297],
+  [265,283],
+  [165,266],
+  [77,267],
+  [121,231,234],
+  [241,269,300],
+  [270],
+  [66,68,69,72,117,161,220,222,271,330,333,347],
+  [88,89,90,94,162,272,315,335],
+  [163,190,192,194,200,201,204,243,244,248,273],
+  [36,38,41,154,160,168,170,173,198,251],
+  [98,131,156,164,252,275,317,320],
+  [166,254,258,260,261,276],
+  [167,255,277,309,313,321,323,326],
+  [253,265,266,270],
+  [279,319],
+  [165,280,283],
+  [33,187],
+  [278,338],
+  [282],
+  [281,284],
+  [285],
+  [250,279,307],
+  [287,319,322],
+  [288],
+  [87,310],
+  [7,11,13],
+  [239,291,312],
+  [292],
+  [1,5],
+  [146,217],
+  [230,242],
+  [59,115],
+  [239,264],
+  [298,312],
+  [93,99,101,102,269,306],
+  [103,239,264,291,298,312],
+  [104,241,293,302],
+  [105,140,143,145,304],
+  [52,55,57,238,305],
+  [106,297,300],
+  [107,299,303],
+  [108,301],
+  [189,255,277,307],
+  [101,145,298,302,303],
+  [167,309,328],
+  [79,310],
+  [13,123,233,268,311],
+  [306,312],
+  [313],
+  [2,29,68,222,330,345],
+  [30,89,287,315,346],
+  [31,177,200,243,273,316,339],
+  [36,37,38,39,41,42,43],
+  [32,112,156,317],
+  [33,265,283,284,319],
+  [34,261,262,276,318],
+  [321],
+  [322],
+  [323],
+  [35],
+  [325],
+  [326],
+  [327],
+  [324],
+  [67,95,99,102,104,293],
+  [68,89,222,265,283,315],
+  [69,90,161,162,165,266],
+  [73,77,80,81,91,267],
+  [14,16,70,92,121,234],
+  [71,93,225,241,269],
+  [73,88,90,91,162,272],
+  [74,163,190,192,244,245],
+  [76,164,252,275,320],
+  [77,165,253,266,267,280],
+  [78,166,254,258],
+  [79,167,255,277,309],
+  [66,69,73,77,80,88,90,253,266],
+  [0,3,4,87,250,279,288],
+  [81,91,161,162,165,220,267,272,280],
+  [83,183,184,187,223],
+  [84,224,249,278,286,331],
+  [82,271,282,289,335,347],
+  [85,281,341,344]]
+
+private def columnSupport (j : Fin 348) : Finset (Fin 348) :=
+  (columnRows.getD j.val []).toFinset
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_0 : ∀ j : Fin 348, j.val / 8 = 0 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_1 : ∀ j : Fin 348, j.val / 8 = 1 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_2 : ∀ j : Fin 348, j.val / 8 = 2 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_3 : ∀ j : Fin 348, j.val / 8 = 3 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_4 : ∀ j : Fin 348, j.val / 8 = 4 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_5 : ∀ j : Fin 348, j.val / 8 = 5 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_6 : ∀ j : Fin 348, j.val / 8 = 6 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_7 : ∀ j : Fin 348, j.val / 8 = 7 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_8 : ∀ j : Fin 348, j.val / 8 = 8 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_9 : ∀ j : Fin 348, j.val / 8 = 9 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_10 : ∀ j : Fin 348, j.val / 8 = 10 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_11 : ∀ j : Fin 348, j.val / 8 = 11 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_12 : ∀ j : Fin 348, j.val / 8 = 12 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_13 : ∀ j : Fin 348, j.val / 8 = 13 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_14 : ∀ j : Fin 348, j.val / 8 = 14 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_15 : ∀ j : Fin 348, j.val / 8 = 15 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_16 : ∀ j : Fin 348, j.val / 8 = 16 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_17 : ∀ j : Fin 348, j.val / 8 = 17 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_18 : ∀ j : Fin 348, j.val / 8 = 18 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_19 : ∀ j : Fin 348, j.val / 8 = 19 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_20 : ∀ j : Fin 348, j.val / 8 = 20 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_21 : ∀ j : Fin 348, j.val / 8 = 21 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_22 : ∀ j : Fin 348, j.val / 8 = 22 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_23 : ∀ j : Fin 348, j.val / 8 = 23 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_24 : ∀ j : Fin 348, j.val / 8 = 24 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_25 : ∀ j : Fin 348, j.val / 8 = 25 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_26 : ∀ j : Fin 348, j.val / 8 = 26 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_27 : ∀ j : Fin 348, j.val / 8 = 27 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_28 : ∀ j : Fin 348, j.val / 8 = 28 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_29 : ∀ j : Fin 348, j.val / 8 = 29 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_30 : ∀ j : Fin 348, j.val / 8 = 30 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_31 : ∀ j : Fin 348, j.val / 8 = 31 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_32 : ∀ j : Fin 348, j.val / 8 = 32 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_33 : ∀ j : Fin 348, j.val / 8 = 33 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_34 : ∀ j : Fin 348, j.val / 8 = 34 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_35 : ∀ j : Fin 348, j.val / 8 = 35 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_36 : ∀ j : Fin 348, j.val / 8 = 36 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_37 : ∀ j : Fin 348, j.val / 8 = 37 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_38 : ∀ j : Fin 348, j.val / 8 = 38 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_39 : ∀ j : Fin 348, j.val / 8 = 39 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_40 : ∀ j : Fin 348, j.val / 8 = 40 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_41 : ∀ j : Fin 348, j.val / 8 = 41 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_42 : ∀ j : Fin 348, j.val / 8 = 42 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem support_zero_43 : ∀ j : Fin 348, j.val / 8 = 43 →
+    ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0 := by decide +kernel
+
+private theorem support_zero_blocks : ∀ b, b < 44 → ∀ j : Fin 348,
+    j.val / 8 = b → ∀ k : Fin 348, k ∉ columnSupport j →
+      naturalEntry packedMinor k.val j.val = 0
+  | 0, _ => support_zero_0
+  | 1, _ => support_zero_1
+  | 2, _ => support_zero_2
+  | 3, _ => support_zero_3
+  | 4, _ => support_zero_4
+  | 5, _ => support_zero_5
+  | 6, _ => support_zero_6
+  | 7, _ => support_zero_7
+  | 8, _ => support_zero_8
+  | 9, _ => support_zero_9
+  | 10, _ => support_zero_10
+  | 11, _ => support_zero_11
+  | 12, _ => support_zero_12
+  | 13, _ => support_zero_13
+  | 14, _ => support_zero_14
+  | 15, _ => support_zero_15
+  | 16, _ => support_zero_16
+  | 17, _ => support_zero_17
+  | 18, _ => support_zero_18
+  | 19, _ => support_zero_19
+  | 20, _ => support_zero_20
+  | 21, _ => support_zero_21
+  | 22, _ => support_zero_22
+  | 23, _ => support_zero_23
+  | 24, _ => support_zero_24
+  | 25, _ => support_zero_25
+  | 26, _ => support_zero_26
+  | 27, _ => support_zero_27
+  | 28, _ => support_zero_28
+  | 29, _ => support_zero_29
+  | 30, _ => support_zero_30
+  | 31, _ => support_zero_31
+  | 32, _ => support_zero_32
+  | 33, _ => support_zero_33
+  | 34, _ => support_zero_34
+  | 35, _ => support_zero_35
+  | 36, _ => support_zero_36
+  | 37, _ => support_zero_37
+  | 38, _ => support_zero_38
+  | 39, _ => support_zero_39
+  | 40, _ => support_zero_40
+  | 41, _ => support_zero_41
+  | 42, _ => support_zero_42
+  | 43, _ => support_zero_43
+  | b+44, h => absurd h (by omega)
+
+private theorem support_zero (j k : Fin 348) (h : k ∉ columnSupport j) :
+    naturalEntry packedMinor k.val j.val = 0 :=
+  support_zero_blocks (j.val / 8) (by have := j.isLt; omega) j rfl k h
+
+private def sparseProduct (i j : Fin 348) : Nat :=
+  ∑ k ∈ columnSupport j,
+    naturalEntry packedInverse i.val k.val * naturalEntry packedMinor k.val j.val
+
+private theorem naturalProduct_eq_sparse (i j : Fin 348) :
+    naturalProduct packedInverse packedMinor i j = sparseProduct i j := by
+  symm
+  unfold naturalProduct sparseProduct
+  apply Finset.sum_subset (Finset.subset_univ _)
+  intro k _ hk
+  rw [support_zero j k hk, mul_zero]
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_0 : ∀ i : Fin 348, i.val / 4 = 0 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_1 : ∀ i : Fin 348, i.val / 4 = 1 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_2 : ∀ i : Fin 348, i.val / 4 = 2 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_3 : ∀ i : Fin 348, i.val / 4 = 3 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_4 : ∀ i : Fin 348, i.val / 4 = 4 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_5 : ∀ i : Fin 348, i.val / 4 = 5 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_6 : ∀ i : Fin 348, i.val / 4 = 6 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_7 : ∀ i : Fin 348, i.val / 4 = 7 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_8 : ∀ i : Fin 348, i.val / 4 = 8 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_9 : ∀ i : Fin 348, i.val / 4 = 9 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_10 : ∀ i : Fin 348, i.val / 4 = 10 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_11 : ∀ i : Fin 348, i.val / 4 = 11 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_12 : ∀ i : Fin 348, i.val / 4 = 12 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_13 : ∀ i : Fin 348, i.val / 4 = 13 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_14 : ∀ i : Fin 348, i.val / 4 = 14 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_15 : ∀ i : Fin 348, i.val / 4 = 15 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_16 : ∀ i : Fin 348, i.val / 4 = 16 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_17 : ∀ i : Fin 348, i.val / 4 = 17 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_18 : ∀ i : Fin 348, i.val / 4 = 18 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_19 : ∀ i : Fin 348, i.val / 4 = 19 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_20 : ∀ i : Fin 348, i.val / 4 = 20 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_21 : ∀ i : Fin 348, i.val / 4 = 21 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_22 : ∀ i : Fin 348, i.val / 4 = 22 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_23 : ∀ i : Fin 348, i.val / 4 = 23 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_24 : ∀ i : Fin 348, i.val / 4 = 24 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_25 : ∀ i : Fin 348, i.val / 4 = 25 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_26 : ∀ i : Fin 348, i.val / 4 = 26 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_27 : ∀ i : Fin 348, i.val / 4 = 27 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_28 : ∀ i : Fin 348, i.val / 4 = 28 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_29 : ∀ i : Fin 348, i.val / 4 = 29 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_30 : ∀ i : Fin 348, i.val / 4 = 30 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_31 : ∀ i : Fin 348, i.val / 4 = 31 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_32 : ∀ i : Fin 348, i.val / 4 = 32 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_33 : ∀ i : Fin 348, i.val / 4 = 33 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_34 : ∀ i : Fin 348, i.val / 4 = 34 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_35 : ∀ i : Fin 348, i.val / 4 = 35 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_36 : ∀ i : Fin 348, i.val / 4 = 36 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_37 : ∀ i : Fin 348, i.val / 4 = 37 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_38 : ∀ i : Fin 348, i.val / 4 = 38 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_39 : ∀ i : Fin 348, i.val / 4 = 39 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_40 : ∀ i : Fin 348, i.val / 4 = 40 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_41 : ∀ i : Fin 348, i.val / 4 = 41 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_42 : ∀ i : Fin 348, i.val / 4 = 42 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_43 : ∀ i : Fin 348, i.val / 4 = 43 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_44 : ∀ i : Fin 348, i.val / 4 = 44 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_45 : ∀ i : Fin 348, i.val / 4 = 45 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_46 : ∀ i : Fin 348, i.val / 4 = 46 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_47 : ∀ i : Fin 348, i.val / 4 = 47 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_48 : ∀ i : Fin 348, i.val / 4 = 48 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_49 : ∀ i : Fin 348, i.val / 4 = 49 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_50 : ∀ i : Fin 348, i.val / 4 = 50 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_51 : ∀ i : Fin 348, i.val / 4 = 51 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_52 : ∀ i : Fin 348, i.val / 4 = 52 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_53 : ∀ i : Fin 348, i.val / 4 = 53 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_54 : ∀ i : Fin 348, i.val / 4 = 54 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_55 : ∀ i : Fin 348, i.val / 4 = 55 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_56 : ∀ i : Fin 348, i.val / 4 = 56 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_57 : ∀ i : Fin 348, i.val / 4 = 57 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_58 : ∀ i : Fin 348, i.val / 4 = 58 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_59 : ∀ i : Fin 348, i.val / 4 = 59 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_60 : ∀ i : Fin 348, i.val / 4 = 60 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_61 : ∀ i : Fin 348, i.val / 4 = 61 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_62 : ∀ i : Fin 348, i.val / 4 = 62 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_63 : ∀ i : Fin 348, i.val / 4 = 63 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_64 : ∀ i : Fin 348, i.val / 4 = 64 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_65 : ∀ i : Fin 348, i.val / 4 = 65 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_66 : ∀ i : Fin 348, i.val / 4 = 66 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_67 : ∀ i : Fin 348, i.val / 4 = 67 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_68 : ∀ i : Fin 348, i.val / 4 = 68 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_69 : ∀ i : Fin 348, i.val / 4 = 69 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_70 : ∀ i : Fin 348, i.val / 4 = 70 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_71 : ∀ i : Fin 348, i.val / 4 = 71 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_72 : ∀ i : Fin 348, i.val / 4 = 72 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_73 : ∀ i : Fin 348, i.val / 4 = 73 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_74 : ∀ i : Fin 348, i.val / 4 = 74 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_75 : ∀ i : Fin 348, i.val / 4 = 75 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_76 : ∀ i : Fin 348, i.val / 4 = 76 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_77 : ∀ i : Fin 348, i.val / 4 = 77 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_78 : ∀ i : Fin 348, i.val / 4 = 78 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_79 : ∀ i : Fin 348, i.val / 4 = 79 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_80 : ∀ i : Fin 348, i.val / 4 = 80 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_81 : ∀ i : Fin 348, i.val / 4 = 81 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_82 : ∀ i : Fin 348, i.val / 4 = 82 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_83 : ∀ i : Fin 348, i.val / 4 = 83 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_84 : ∀ i : Fin 348, i.val / 4 = 84 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_85 : ∀ i : Fin 348, i.val / 4 = 85 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem product_binding_86 : ∀ i : Fin 348, i.val / 4 = 86 → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0 := by decide +kernel
 
 private theorem product_binding : ∀ b, b < 87 → ∀ i : Fin 348, i.val / 4 = b → ∀ j : Fin 348,
-    naturalProduct packedInverse packedMinor i j % 101 =
+    sparseProduct i j % 101 =
       if i = j then 1 else 0
   | 0, _ => product_binding_0
   | 1, _ => product_binding_1
@@ -1654,9 +2343,12 @@ private theorem product_binding : ∀ b, b < 87 → ∀ i : Fin 348, i.val / 4 =
   | 86, _ => product_binding_86
   | b+87, h => absurd h (by omega)
 
-private theorem inverseTable_mul : inverseTable * minorTable = 1 :=
-  Matrix.ext fun i j => row_of_natural_residue packedInverse packedMinor i
-    (product_binding (i.val / 4) (by have := i.isLt; omega) i rfl) j
+private theorem inverseTable_mul : inverseTable * minorTable = 1 := by
+  ext i j
+  apply row_of_natural_residue packedInverse packedMinor i
+  intro k
+  rw [naturalProduct_eq_sparse]
+  exact product_binding (i.val / 4) (by have := i.isLt; omega) i rfl k
 
 theorem inverse_entries : ∀ i j : Fin 348,
     (invF*minorF) i j=(1 : Matrix (Fin 348) (Fin 348) (ZMod 101)) i j := by
