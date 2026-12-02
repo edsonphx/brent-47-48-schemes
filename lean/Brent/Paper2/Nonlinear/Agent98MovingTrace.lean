@@ -69,32 +69,8 @@ theorem actual_certificate_jet {b : GraphBase K} {v : Input K} {l m : K}
     traceCertificate (movingR b l (rootDot p l m)) (movingR b m (rootDot p m l))
       (movingLref b l (rootDot p l m)) (movingLref b m (rootDot p m l))
       (dj (weightedZ b) 0) (constantJet (1/2 : K)) c d
-      (constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))) 0=0 := by
-  dsimp only
-  let p := rulingRatio b
-  let e := jetEval p l m c d
-  have hd := CubicBalance.donorRefUnit b o.graph.physical o.donor
-  have hc := ActualRulingRatio.cgDen_ne b o.graph
-  have h := congrArg e (polynomial_certificate b o.graph.physical hd hc o.r hO)
-  rw [traceCertificate_map,map_zero,cofactorEval_map] at h
-  obtain ⟨hR,hM⟩ := pencil_at b p l m c d
-  obtain ⟨hL,hN⟩ := gram_at b p l m c d
-  change traceCertificate _ _ _ _ _ _ _ _ _ _=0 at h
-  rw [show e=jetEval p l m c d from rfl,hR,hM,hL,hN,constant_at,constant_at,
-    ← dj_constant_map] at h
-  have heC (a : K) : e (MvPolynomial.C a)=constantJet a := by
-    change Worker01.constHom a=constantJet a
-    change Worker01.jetHom (0 : K) 0 (Polynomial.C a)=_
-    rw [Worker01.jetHom_C]
-  have he0 : e (MvPolynomial.X 0)=rootJet p l m := by simp [e,jetEval]
-  have he1 : e (MvPolynomial.X 1)=rootJet p m l := by simp [e,jetEval]
-  have he2 : e (MvPolynomial.X 2)=c := by simp [e,jetEval]
-  have he3 : e (MvPolynomial.X 3)=d := by simp [e,jetEval]
-  change traceCertificate _ _ _ _ _ (e (MvPolynomial.C _))
-    (e (MvPolynomial.X 2)) (e (MvPolynomial.X 3)) (e (MvPolynomial.C _))
-    (cofactorEval _ (e (MvPolynomial.X 0)) (e (MvPolynomial.X 1)))=0 at h
-  simp only [heC,he0,he1,he2,he3,actual_cofactor_jet o hs hp hne] at h
-  exact h
+      (constantJet (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0))) 0=0 := by
+  exact Agent79JetProjector.moving_certificate o hO hs hp c d
 
 theorem trace_left {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
