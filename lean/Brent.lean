@@ -685,3 +685,14 @@ import Brent.Paper2.Nonlinear.FirstJetCrossPolynomial
 import Brent.Paper2.Nonlinear.FirstJetCrossQuotient
 import Brent.Paper2.Nonlinear.FirstJetCrossTrace
 import Brent.Paper2.Nonlinear.PhysicalTangentSandwich
+import Brent.Paper2.Nonlinear.QuarticCoefficientSampling
+import Brent.Paper2.Nonlinear.QuarticMatrixSampling
+import Brent.Paper2.Nonlinear.DonorDivisionResidueData
+import Brent.Paper2.Nonlinear.DonorDivisionResidueQuotient
+import Brent.Paper2.Nonlinear.DonorDivisionSourceDegree
+import Brent.Paper2.Nonlinear.DonorDivisionSamplesZero
+import Brent.Paper2.Nonlinear.DonorDivisionSamplesOne
+import Brent.Paper2.Nonlinear.DonorDivisionSamplesNegativeOne
+import Brent.Paper2.Nonlinear.DonorDivisionSamplesTwo
+import Brent.Paper2.Nonlinear.DonorDivisionSamplesNegativeTwo
+import Brent.Paper2.Nonlinear.DonorDivisionResidue

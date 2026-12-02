@@ -1056,5 +1056,18 @@
       "DonorResolventSourceDegreeAudit",
       "FirstJetCrossQuotientAudit"
     ]
+  },
+  {
+    "name": "donor-division-source-sampling",
+    "targets": [
+      "Brent.Paper2.Nonlinear.QuarticMatrixSampling",
+      "Brent.Paper2.Nonlinear.DonorDivisionResidue"
+    ],
+    "audits": [
+      "QuarticMatrixSamplingAudit",
+      "DonorDivisionResidueQuotientAudit",
+      "DonorDivisionSourceDegreeAudit",
+      "DonorDivisionResidueAudit"
+    ]
   }
 ]

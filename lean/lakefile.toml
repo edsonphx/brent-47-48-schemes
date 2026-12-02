@@ -215,3 +215,18 @@ name = "FirstJetCrossQuotientAudit"
 
 [[lean_lib]]
 name = "PhysicalTangentSandwichAudit"
+
+[[lean_lib]]
+name = "QuarticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "QuarticMatrixSamplingAudit"
+
+[[lean_lib]]
+name = "DonorDivisionResidueQuotientAudit"
+
+[[lean_lib]]
+name = "DonorDivisionSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorDivisionResidueAudit"
