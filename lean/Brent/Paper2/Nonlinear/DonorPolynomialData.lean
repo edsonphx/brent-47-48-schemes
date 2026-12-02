@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PencilCoefficientData
 import Brent.Paper2.Nonlinear.EvenBoundaryDet
 
 /-! Exact reduced polynomial coefficients and diagonal scales of the
@@ -21,11 +22,6 @@ def colScale (b : Base K) : Fin 4 → K :=
 def rowWeight (b : Base K) : Fin 4 → K :=
   ![G b*(b.z+1),b.z+1,(b.w+b.z)*(b.z+1)*(b.z+2),
     b.w*(b.z+1)*(b.z+2)]
-
-def smallH (b : Base K) (h : Fin 4) : M4 (K := K) :=
-  if h=0 then smallH0 b else if h=1 then smallH1 b else
-    fun i j => (if j=2 then 1 else -1) *
-      (if h=2 then smallH0 (flipT b) else smallH1 (flipT b)) i j
 
 def graphPoly (b : Base K) (h : Fin 4) : Fin 4 → K :=
   let A := b.A; let T := b.T; let z := b.z; let w := b.w
