@@ -168,6 +168,7 @@ import Brent.RankCertificate
 import Brent.RankReplay
 import Brent.Paper2.Nonlinear.MatrixQuadraticResolvent
 import Brent.Paper2.Nonlinear.OriginalFrameData
+import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.Algebra.LeftLinearRecurrence
 import Brent.LinearAlgebra.IdentityPrefixPivot
 import Brent.LinearAlgebra.BorderedMatrix
