@@ -22,6 +22,16 @@ theorem traceB_factor (p : Base K) :
   simp [traceB,traceWeight,m,G,G0,k,W,PhysicalSource.L,
     Fin.sum_univ_four] <;> ring
 
+/-- The existing physical graph open already forces the trace denominator. -/
+theorem traceM_nonzero (b : GraphBase K) (u : GraphOpen b) :
+    traceM b.physical≠0 := by
+  have hk : k b.physical≠0 := u.physical.k
+  have hAT : b.physical.A-b.physical.T≠0 := u.minus
+  have hT : b.physical.T+1≠0 := u.Tp
+  rw [traceM_factor]
+  simp [u.physical.A,u.physical.T,u.physical.A1,hk,u.physical.w,
+    u.physical.wz,u.physical.G,u.physical.z,u.physical.z1,u.physical.z2,hAT,hT]
+
 theorem traceM_nonzero_of_traceCommon (p : Base K) (u : UnitOpen p)
     (hc : traceCommon p≠0) : traceM p≠0 := by
   have hAT : p.A-p.T≠0 := by

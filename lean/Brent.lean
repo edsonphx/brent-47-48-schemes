@@ -1,3 +1,5 @@
+import Brent.Paper2.Nonlinear.FirstJetTraceEta
+import Brent.Paper2.Nonlinear.FirstJetTraceNormalization
 import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
 import Brent.Paper2.Residual.ActualAnchorCyclicData
 import Brent.Paper2.Residual.ActualAnchorJacobianData

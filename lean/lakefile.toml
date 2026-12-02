@@ -260,3 +260,9 @@ name = "ActualAnchorWitnessBorderBindingAudit"
 
 [[lean_lib]]
 name = "ActualAnchorDerivativeEntriesAudit"
+
+[[lean_lib]]
+name = "FirstJetTraceEtaAudit"
+
+[[lean_lib]]
+name = "FirstJetTraceNormalizationAudit"

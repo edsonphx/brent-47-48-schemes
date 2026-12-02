@@ -91,8 +91,7 @@ theorem traceCommon_nonzero : traceCommon (physicalBase o).physical≠0 := by
     (OrderedCoverPhysicalUnits.generic_ne (traceCommon_regular o) (by decide))
 
 theorem traceM_nonzero : traceM (physicalBase o).physical≠0 :=
-  FirstJetTraceFactors.traceM_nonzero_of_traceCommon _
-    (GraphAxis.physical_graph_open o).physical (traceCommon_nonzero o)
+  FirstJetTraceFactors.traceM_nonzero _ (GraphAxis.physical_graph_open o)
 
 theorem ratioD_nonzero : ratioD (physicalBase o).physical≠0 := by
   rw [physicalBase,GraphRankPhysical.physical_map,ratioD_map]

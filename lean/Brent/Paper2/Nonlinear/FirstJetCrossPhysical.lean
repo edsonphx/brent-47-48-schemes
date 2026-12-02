@@ -33,8 +33,9 @@ theorem traceD_ne (p : Base K) (u : UnitOpen p) (hs : p.s≠0)
 
 theorem scalarClear_ne (b : GraphBase K) (u : GraphOpen b)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
-    (htd : ratioD b.physical≠0) (hm : traceM b.physical≠0) :
+    (htd : ratioD b.physical≠0) :
     scalarClear b.physical≠0 := by
+  have hm := FirstJetTraceFactors.traceM_nonzero b u
   simp [scalarClear,u.physical.A,u.physical.z1,u.refl,u.oddScalar,
     wd_ne _ u.physical hr htd,tm_ne _ u.physical hs hr hm]
 
@@ -44,7 +45,7 @@ theorem traceSelector (b : GraphBase K) (u : GraphOpen b) (t : K)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
     ell b t=traceN b.physical/traceD b.physical := by
   have hm : traceM b.physical≠0 :=
-    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
+    FirstJetTraceFactors.traceM_nonzero b u
   let p := b.physical
   have hD := ellDen_nonzero p u.physical htd hm
   have hL : ellDen p*ell b t=Ltotal p := by
@@ -153,7 +154,7 @@ theorem even_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     scalarClear b.physical*blockAt (FirstJetTrace.scaledEvenDot b t h) g g i j=
       colGauge b.physical i j*evenClear b.physical h g i j := by
   have hm : traceM b.physical≠0 :=
-    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
+    FirstJetTraceFactors.traceM_nonzero b u
   let p := b.physical
   have hgrade (k : Fin 2) : (g.val+g.val)%2=(evenIndex k).val/2 := by
     fin_cases g <;> fin_cases k <;> decide
@@ -179,7 +180,7 @@ theorem odd_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     scalarClear b.physical*blockAt (oddDot b t h) g (1-g) i j=
       colGauge b.physical i j*oddClear b.physical h g i j := by
   have hm : traceM b.physical≠0 :=
-    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
+    FirstJetTraceFactors.traceM_nonzero b u
   let p := b.physical
   have hgrade (k : Fin 2) : (g.val+(1-g).val)%2=(oddIndex k).val/2 := by
     fin_cases g <;> fin_cases k <;> decide
@@ -252,12 +253,10 @@ theorem residual_zero (b : GraphBase K) (u : GraphOpen b) (t : K)
     (he : EtaDivisionData.etaDen b.physical≠0)
     (h g : Fin 2) (i j : Fin 4) :
     residual b t h g i j=0 := by
-  have hm : traceM b.physical≠0 :=
-    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
   have hres := residual_binding b u t ht hs hr htd hc he h g i j
   rw [cross_zero,mul_zero] at hres
   exact (mul_eq_zero.mp hres).resolve_left
-    (mul_ne_zero (scalarClear_ne b u hs hr htd hm)
+    (mul_ne_zero (scalarClear_ne b u hs hr htd)
       (mul_ne_zero (graphEntry1_nonzero _ i hc) (graphEntry1_nonzero _ j hc)))
 
 def referenceDot (b : GraphBase K) (t : K) (g : Fin 2) : M4 (K:=K) :=

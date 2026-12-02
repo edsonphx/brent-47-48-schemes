@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.FirstJetTraceNormalization
 import Brent.Paper2.Nonlinear.FirstJetTraceFactors
 import Brent.Paper2.Nonlinear.FirstJetCertificate0
 import Brent.Paper2.Nonlinear.FirstJetCertificate1
@@ -268,7 +269,7 @@ theorem ell_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
     ell b t=Ltotal b.physical/ellDen b.physical := by
   have hm : traceM b.physical≠0 :=
-    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
+    FirstJetTraceFactors.traceM_nonzero b u
   let p:=b.physical
   have hf:=traceFactor_nonzero p u rfl hs hr hc
   have hsc:=scale0_nonzero p u.physical
@@ -278,6 +279,16 @@ theorem ell_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
   change _=_
   field_simp [hf,hsc,htd,hm,u.physical.A,u.physical.z1]
   ring
+
+/-- The physical trace selector has the reduced eta normalization. -/
+theorem ell_normalized (b : GraphBase K) (u : GraphOpen b) (t : K)
+    (ht : ratioD b.physical*t=ratioN b.physical)
+    (hs : b.physical.s≠0) (hr : b.physical.r≠0)
+    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
+    ell b t=F b.physical*FirstJetTraceEta.etaLinearForm b.physical/
+      (2*b.A^2*(b.z+1)*(lvN b.physical+F b.physical*(b.z+1))) := by
+  rw [ell_binding b u t ht hs hr htd hc]
+  exact FirstJetTraceNormalization.coefficient_quotient b u
 
 /-- The original odd scalar at the graph diagonal a=0, b=1/A. -/
 def q0 (b : GraphBase K) : K := -(gauge b).lv⁻¹
@@ -379,7 +390,7 @@ theorem physical_first_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
     (i : Fin 4) :
     physicalResidual b t i=0 := by
   have hm : traceM b.physical≠0 :=
-    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
+    FirstJetTraceFactors.traceM_nonzero b u
   let p:=b.physical
   have he:=graphEntry1_nonzero p i hc
   have hsc:=scale0_nonzero p u.physical

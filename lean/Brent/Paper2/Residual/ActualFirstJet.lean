@@ -61,7 +61,7 @@ theorem traceM_regular : At ctx (traceM p) (traceM p₀) := by
   reg
 
 theorem traceM_ne : traceM p≠0 :=
-  FirstJetTraceFactors.traceM_nonzero_of_traceCommon p graph_open.physical traceCommon_ne
+  FirstJetTraceFactors.traceM_nonzero b graph_open
 
 theorem ratioD_regular : At ctx (ratioD p) (ratioD p₀) := by
   have hA := A_regular

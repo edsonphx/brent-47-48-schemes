@@ -1130,5 +1130,16 @@
     "audits": [
       "ActualAnchorDerivativeEntriesAudit"
     ]
+  },
+  {
+    "name": "first-jet-trace-normalization",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FirstJetTraceEta",
+      "Brent.Paper2.Nonlinear.FirstJetTraceNormalization"
+    ],
+    "audits": [
+      "FirstJetTraceEtaAudit",
+      "FirstJetTraceNormalizationAudit"
+    ]
   }
 ]
