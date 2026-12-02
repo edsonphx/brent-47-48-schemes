@@ -1,4 +1,5 @@
 import Brent
+import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
 import SpectralDescentAxiomAudit
@@ -24,6 +25,7 @@ import OrderedEigenframeAudit
 import OrderedJacobianAudit
 import EvenPencilFrameAudit
 import HomogeneousGraphParityAudit
+import MatrixPencilSpectralTransferAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

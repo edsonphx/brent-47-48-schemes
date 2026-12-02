@@ -41,6 +41,7 @@ lean_lib SparseAlternatingInverseAudit
 
 lean_lib OrderedEigenframeAudit
 lean_lib OrderedJacobianAudit
+lean_lib MatrixPencilSpectralTransferAudit
 
 @[default_target]
 lean_lib GraphCoordinateAxiomAudit
@@ -59,6 +60,8 @@ lean_lib GermFamilyAudit
 
 @[default_target]
 lean_lib BrentAxiomAudit
+
+lean_lib MatrixQuadraticResolventAudit
 
 @[default_target]
 lean_lib OriginalFrameDataAudit

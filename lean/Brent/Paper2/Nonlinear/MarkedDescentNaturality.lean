@@ -83,12 +83,14 @@ open PhysicalSource in
     mapPhysical f (flipT b)=flipT (mapPhysical f b) := by simp [mapPhysical,flipT]
 
 open PhysicalSource in
+set_option maxHeartbeats 1000000 in
 @[simp] theorem H0_map (b : Base F) :
     (H0 b).map f=H0 (mapPhysical f b) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [H0,mapPhysical,map_ofNat]
 
 open PhysicalSource in
+set_option maxHeartbeats 1000000 in
 @[simp] theorem H1_map (b : Base F) :
     (H1 b).map f=H1 (mapPhysical f b) := by
   ext i j
@@ -266,7 +268,7 @@ theorem gauge_map (b : GraphBase F) :
   have hC (A : M2 (K:=F)) (i j : Fin 2) :
       f (cache A i j) = cache (A.map f) i j :=
     congrFun (congrFun (cache_map f A) i) j
-  simp [mapGauge,gauge,mapGraph,Matrix.map_mul,Matrix.map_add,Matrix.map_sub,
+  simp [mapGauge,Receiving.gauge,mapGraph,Matrix.map_mul,Matrix.map_add,Matrix.map_sub,
     Matrix.map_one,map_ofNat,hHad,hQ,hH,hC]
 
 @[simp] theorem powers_map (a c : F) (n : Nat) :
