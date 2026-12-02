@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorNaturalMinorProduct
+import Brent.Paper2.Residual.ActualAnchorPhysicalMinorSparseColumns
 import Brent.Paper2.Residual.ActualAnchorPackedMinorProduct
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -10,6 +11,20 @@ open scoped BigOperators
 theorem natural_minor_rows_binding : NaturalProduct.minorRows = minorRows := rfl
 
 theorem natural_inverse_rows_binding : NaturalProduct.inverseRows = inverseRows := rfl
+
+/-- Sparse evaluation of the original core natural product. -/
+def sparseNaturalValue (i j : Fin 172) : Nat :=
+  ((SparseColumns.columns.getD j.val []).map fun p =>
+    NaturalProduct.naturalEntry NaturalProduct.inverseRows i.val p.1 * p.2).sum
+
+theorem sparse_natural_value_eq (i j : Fin 172) :
+    sparseNaturalValue i j = NaturalProduct.value i j := by
+  unfold sparseNaturalValue NaturalProduct.value
+  rw [SparseColumns.column_binding]
+  unfold SparseColumns.originalColumn
+  exact SparseColumns.sum_filterMap_zero (List.range 172)
+    (NaturalProduct.naturalEntry NaturalProduct.inverseRows i.val)
+    (fun k => SparseColumns.digit k j.val)
 
 theorem natural_product_value_eq (i j : Fin 172) :
     NaturalProduct.value i j = naturalProduct i j := by
