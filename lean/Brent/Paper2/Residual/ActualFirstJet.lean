@@ -114,7 +114,7 @@ theorem actual_first_jet (i : Fin 4) :
     ActualOddElimination.etaDen_nonzero i
 
 theorem actual_Q_nonzero : (Q b).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx
       RelativeReceivingRoot.Q_regular (by decide))).ne_zero
 

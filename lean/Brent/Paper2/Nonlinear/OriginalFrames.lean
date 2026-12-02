@@ -1,6 +1,7 @@
 import Brent.Paper2.CoreData.Section
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 
 /-! The three combined full parity frames from the original
 C151 bidirectional-data.json, with their rational functions

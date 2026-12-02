@@ -62,12 +62,12 @@ theorem graphOpen (b : Receiving.GraphBase K) (hb : Marked b) :
     ne_of_regular (RegularAt.sub ctx hA hT) (by decide),
     ne_of_regular (RegularAt.add ctx hT (one ctx)) (by decide),
     RelativeGraphSource.graphDen_nonzero b hb,
-    (Matrix.isUnit_iff_isUnit_det.mp (RelativeSpectralCoordinates.det_unit_of_regular ctx hY (by decide))).ne_zero,
-    (Matrix.isUnit_iff_isUnit_det.mp (RelativeSpectralCoordinates.det_unit_of_regular ctx hYo (by decide))).ne_zero,
+    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx hY (by decide))).ne_zero,
+    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx hYo (by decide))).ne_zero,
     ne_of_regular hF (by decide),ne_of_regular hL (by decide),
-    (Matrix.isUnit_iff_isUnit_det.mp (RelativeSpectralCoordinates.det_unit_of_regular ctx
+    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx
       (matrix_mul ctx hV hJ) (by decide))).ne_zero,
-    (Matrix.isUnit_iff_isUnit_det.mp (RelativeSpectralCoordinates.det_unit_of_regular ctx
+    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx
       (matrix_mul ctx hVo hJ) (by decide))).ne_zero⟩
 
 theorem raw_total_flat :

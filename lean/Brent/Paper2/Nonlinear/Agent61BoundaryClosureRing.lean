@@ -41,7 +41,7 @@ theorem scalar_of_minor_unit (x a z : Mat R 4)
     rw [h0,mul_zero,zero_add] at hi
     exact hi
   have hv0 := Closure.mulVec_zero_of_unit_det (minor x a)
-    (Matrix.isUnit_iff_isUnit_det.mp hm) v hz
+    ((Matrix.isUnit_iff_isUnit_det _).mp hm) v hz
   have hflat : vec w=0 := by
     funext i
     refine Fin.cases ?_ (fun j => congrFun hv0 j) i

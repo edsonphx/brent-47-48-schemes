@@ -54,7 +54,7 @@ theorem canonical_open (g : Fin 5) :
       (Spectral.CanonicalTargets.gradeBlock (Spectral.CanonicalTargets.target β.A β.T β.s β.r g 0) e)
       (Spectral.CanonicalTargets.gradeBlock (Spectral.CanonicalTargets.target β₀.A β₀.T β₀.s β₀.r g 0) e) :=
     fun i j => canonical_regular g 0 _ _
-  exact (Matrix.isUnit_iff_isUnit_det.mp
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx hr (by
       fin_cases g <;> fin_cases e <;> decide))).ne_zero
 

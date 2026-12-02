@@ -1,6 +1,7 @@
 import Brent.Paper2.Archive.Ambient.MarkedChart
 import Brent.Paper2.Data
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 
 /-! Exact sparse-catalogue gauge from dps48-catalogue-maps.json.
 Its order is (v,w,u), with the third factor transposed for matrix

@@ -1,5 +1,6 @@
 import Brent.Paper2.Spectral.TransferJacobian
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 
 /-! The actual u=1 anchor, reduced from the rational source archive
 SHA256 671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764.

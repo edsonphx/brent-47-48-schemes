@@ -29,8 +29,10 @@ theorem blockAdj_map {F G : Type*} [CommRing F] [CommRing G]
   · simp only [blockAdj,Matrix.map_apply,h,if_true]
     have he : (block4 A (Fin.ofNat 2 (i.val/4))).map f=
         block4 (A.map f) (Fin.ofNat 2 (i.val/4)) := rfl
-    rw [← he,← Matrix.adjugate_map]
-    rfl
+    rw [← he]
+    have ha := f.map_adjugate (block4 A (Fin.ofNat 2 (i.val/4)))
+    exact (congrArg (fun B : Matrix (Fin 4) (Fin 4) G =>
+      B (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)) ha)
   · simp [blockAdj,h]
 
 theorem blockAdj_even (A : M) : even (blockAdj A) := by

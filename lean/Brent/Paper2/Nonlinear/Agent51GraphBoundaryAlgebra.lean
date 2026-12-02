@@ -173,7 +173,7 @@ theorem unit_of_two_marks (x : LocalBoundary o)
 theorem matrix_unit_of_two_marks {n : Nat}
     (A : Matrix (Fin n) (Fin n) (LocalBoundary o))
     (h : ∀ i : Fin 2,(A.map (boundaryMark o i)).det≠0) : IsUnit A := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply unit_of_two_marks o
   · rw [RingHom.map_det,RingHom.mapMatrix_apply]
     exact h 0
@@ -184,9 +184,9 @@ theorem graph_matrix_unit {n : Nat}
     (A : Matrix (Fin n) (Fin n) (LocalBoundary o))
     (h : ∀ i : Fin 2,(A.map (boundaryMark o i)).det≠0) :
     IsUnit (A.map (boundaryMap o)) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [← RingHom.mapMatrix_apply,← RingHom.map_det]
-  exact (Matrix.isUnit_iff_isUnit_det.mp (matrix_unit_of_two_marks o A h)).map _
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp (matrix_unit_of_two_marks o A h)).map _
 
 end
 end Brent.Paper2.Nonlinear.Agent51GraphBoundary

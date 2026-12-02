@@ -31,11 +31,11 @@ theorem dual_unit_of_value {R : Type*} [CommRing R]
 theorem matrix_jet_unit {R : Type*} [CommRing R] {n : Nat}
     (A : Matrix (Fin n) (Fin n) (DualNumber R))
     (ha : IsUnit (A.map (dualFst (R:=R)))) : IsUnit A := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply dual_unit_of_value
   change IsUnit ((dualFst (R:=R)) A.det)
   rw [RingHom.map_det,RingHom.mapMatrix_apply]
-  exact Matrix.isUnit_iff_isUnit_det.mp ha
+  exact (Matrix.isUnit_iff_isUnit_det _).mp ha
 
 def graphX : Mat8 (GraphBoundary o) :=
   (Receiving.X (physicalBase o)).map (ofGraph o)
@@ -50,7 +50,7 @@ theorem graphD_unit : IsUnit (graphD o) := by
       Agent31GraphRankPhysical.donor_map,← RingHom.mapMatrix_apply,← RingHom.map_det]
     exact fun h => Agent31GraphRankPhysical.donor1_ne o
       ((baseFieldMap o).injective (by simpa using h))
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [graphD,← RingHom.mapMatrix_apply,← RingHom.map_det]
   exact (isUnit_iff_ne_zero.mpr hd).map (ofGraph o)
 
@@ -62,7 +62,7 @@ theorem graphY_block_unit : IsUnit (blockAt8 (graphY o) 0 1) := by
     exact normD_regular o 3 (Fin.ofNat 8 i.val) (Fin.ofNat 8 (4+j.val))
   have hw : (blockAt8 (witnessDonor 3) 0 1).det≠0 := by decide
   have hd := regular_ne o (ModularRegularAt.matrix_det (context o) h) hw
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   change IsUnit (((blockAt8 Y 0 1).map (ofGraph o)).det)
   rw [← RingHom.mapMatrix_apply,← RingHom.map_det]
   exact (isUnit_iff_ne_zero.mpr hd).map (ofGraph o)
@@ -97,7 +97,7 @@ theorem graph_finite_proportional_jet
     exact graphY_block_unit o
   have hm (g : Fin 2) : IsUnit (BoundaryCentralizerRank.minor
       (block X g) (block (H*J) g)).det := by
-    apply Matrix.isUnit_iff_isUnit_det.mp
+    apply (Matrix.isUnit_iff_isUnit_det _).mp
     apply matrix_jet_unit
     rw [BoundaryCentralizerRank.minor_map,CrossPolynomialOperator.map_block,
       CrossPolynomialOperator.map_block,Matrix.map_mul,hx,hh,hj]

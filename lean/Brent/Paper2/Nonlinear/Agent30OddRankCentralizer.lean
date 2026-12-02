@@ -89,9 +89,9 @@ theorem genericMinor_unit (g : Fin 2) : IsUnit (genericMinor g) := by
   have hN : N.map genericMap=genericMinor g := by
     simp only [N,BoundaryCentralizerRank.minor_map,Matrix.map_mul,affineM_map,
       hg,secondGeneric_binding,hz,hAj,hRj,hUj,hJj,hVj,genericMinor]
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [← hN,← RingHom.mapMatrix_apply,← RingHom.map_det]
-  exact ((Matrix.isUnit_iff_isUnit_det.mp hu).map genericMap)
+  exact (((Matrix.isUnit_iff_isUnit_det _).mp hu).map genericMap)
 
 end
 end Brent.Paper2.Nonlinear.Agent30OddRankCentralizer

@@ -1,5 +1,6 @@
 import Brent.Paper2.Spectral.Marked.PhysicalPivots
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 
 namespace Brent.Paper2.Spectral.MarkedPhysical
 

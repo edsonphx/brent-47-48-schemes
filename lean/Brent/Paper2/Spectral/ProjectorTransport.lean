@@ -136,7 +136,7 @@ theorem transport_unit (p : L → Mat I (PS σ K)) (q : L → Mat I K)
     (hp : ∀ i, (p i).map constantCoeff = q i)
     (hq : ∀ i, q i * q i = q i) (hc : ∑ i, q i = 1) :
     IsUnit (transport p (fun i => constMatrix (σ:=σ) (q i))) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_constantCoeff.mpr
   rw [RingHom.map_det, RingHom.mapMatrix_apply, reduction p q hp hq hc,
     Matrix.det_one]

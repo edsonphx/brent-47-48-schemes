@@ -33,7 +33,7 @@ theorem even_regular : RegularAt.MatAt ctx (evenKrylov Z) (evenKrylov Z0) :=
   fun i j => matrix_pow_regular ctx Z_regular i.val 0 (Fin.ofNat 8 j.val)
 
 theorem even_nonzero : (evenKrylov Z).det ≠ 0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx even_regular even_anchor_nonzero)).ne_zero
 
 theorem Z_grade : Graded 0 Z :=

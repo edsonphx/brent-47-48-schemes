@@ -56,7 +56,7 @@ theorem rightGauge_regular : RegularAt.MatAt ctx rightGauge (1 : RM) := by
   exact h
 
 theorem rightGauge_nonzero : rightGauge.det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx rightGauge_regular (by simp))).ne_zero
 
 def conjugate (A : M) : M := inv rightGauge*A*rightGauge

@@ -3,6 +3,7 @@ import Brent.Paper2.CoreData.RelativeTangent1
 import Brent.Paper2.CoreData.RelativeTangent2
 import Brent.Paper2.CoreData.RelativeTangent3
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 import Brent.Paper2.Residual.ModularMinor
 import Brent.Census.Minors
 

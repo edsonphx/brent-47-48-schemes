@@ -85,15 +85,18 @@ theorem num_mark (g : Fin 2) :
 
 theorem refMark_det (g : Fin 2) : (refMark g).det≠0 := by
   fin_cases g
-  · exact (Matrix.isUnit_iff_isUnit_det.mp refUnit0.isUnit).ne_zero
-  · exact (Matrix.isUnit_iff_isUnit_det.mp refUnit1.isUnit).ne_zero
+  · exact ((Matrix.isUnit_iff_isUnit_det _).mp refUnit0.isUnit).ne_zero
+  · exact ((Matrix.isUnit_iff_isUnit_det _).mp refUnit1.isUnit).ne_zero
 
 def generator (g : Fin 2) : M A :=
   algebraMap Rat A ((refMark g).det⁻¹) • (num g * (ref g).adjugate)
 
 theorem generator_mark (g : Fin 2) :
     (generator g).map (rho hr).toRingHom=genMark g := by
-  rw [generator,Matrix.map_smul,Matrix.map_mul,Matrix.adjugate_map,
+  have ha : (ref g).adjugate.map (rho hr).toRingHom =
+      ((ref g).map (rho hr).toRingHom).adjugate :=
+    (rho hr).toRingHom.map_adjugate _
+  rw [generator,Matrix.map_smul,Matrix.map_mul,ha,
     num_mark hr,ref_mark hr]
   simp only [AlgHom.commutes,Algebra.algebraMap_self]
   rw [Matrix.mul_assoc,Matrix.mul_adjugate,Matrix.mul_smul,Matrix.mul_one,
@@ -120,7 +123,7 @@ theorem diagonal_mark (g : Fin 2) :
 in the marked localization. -/
 theorem reference_unit (g : Fin 2) :
     IsUnit ((ref g).map (algebraMap A (Localization.AtPrime (mark (rho hr))))) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [← RingHom.map_det]
   apply LocalSpectralRecovery.unit_of_residue (rho hr)
   rw [LocalSpectralRecovery.residue_base,← RingHom.map_det,ref_mark hr]

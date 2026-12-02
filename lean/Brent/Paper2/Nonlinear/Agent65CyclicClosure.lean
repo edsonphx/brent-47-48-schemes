@@ -26,7 +26,7 @@ theorem cyclic_polynomial (G T : Mat) (hu : IsUnit (krylov G))
     ∃ c : Fin 8 → K, T=∑ i : Fin 8,c i • G^i.val := by
   let L := krylov G
   have hd : L.det≠0 :=
-    (Matrix.isUnit_iff_isUnit_det.mp hu).ne_zero
+    ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero
   let c : Fin 8 → K := fun i => (T*inv L) 0 i
   let S : Mat := ∑ i : Fin 8,c i • G^i.val
   have hs : Commute G S := by

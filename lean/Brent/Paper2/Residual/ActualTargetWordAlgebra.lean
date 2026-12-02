@@ -110,8 +110,8 @@ theorem rebase (T Q : Fin 4 → M K) (W : Matrix (Fin 4) (Fin 4) K)
   have ht : IsUnit (S 0*R) := by rw [← hb]; exact hu
   have hs : IsUnit (S 0) := isUnit_of_mul_isUnit_left ht
   have hr : IsUnit R := isUnit_of_mul_isUnit_right ht
-  have ds : (S 0).det≠0 := (Matrix.isUnit_iff_isUnit_det.mp hs).ne_zero
-  have dr : R.det≠0 := (Matrix.isUnit_iff_isUnit_det.mp hr).ne_zero
+  have ds : (S 0).det≠0 := ((Matrix.isUnit_iff_isUnit_det _).mp hs).ne_zero
+  have dr : R.det≠0 := ((Matrix.isUnit_iff_isUnit_det _).mp hr).ne_zero
   have hI : Receiving.inv (T 0)=Receiving.inv R*Receiving.inv (S 0) := by
     apply Receiving.inv_of_right
     rw [hb 0]

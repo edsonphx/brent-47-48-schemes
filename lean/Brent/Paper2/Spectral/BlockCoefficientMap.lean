@@ -81,10 +81,10 @@ theorem const_mark (P : BM I K) :
 
 theorem matrix_unit_of_mark (A : M I (PS σ K))
     (h : IsUnit (A.map constantCoeff)) : IsUnit A := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_constantCoeff.mpr
   rw [RingHom.map_det,RingHom.mapMatrix_apply]
-  exact Matrix.isUnit_iff_isUnit_det.mp h
+  exact (Matrix.isUnit_iff_isUnit_det _).mp h
 
 /-- Schur factorization gives a block inverse using only units in
 the two smaller matrix algebras. -/

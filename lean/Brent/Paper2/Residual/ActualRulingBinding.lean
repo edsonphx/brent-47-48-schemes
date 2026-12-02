@@ -17,7 +17,7 @@ noncomputable section
 theorem ruling_matrix_nonzero :
     (ActualRulingRatio.rulingMatrix movingBase).det≠0 := by
   change (RelativeReceivingRoot.rulingMatrix movingBase (gauge movingBase)).det≠0
-  exact (Matrix.isUnit_iff_isUnit_det.mp
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx rulingMatrix_regular rulingMatrix_anchor_nonzero)).ne_zero
 
 theorem scalar_cancellation :

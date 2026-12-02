@@ -59,7 +59,7 @@ theorem exists_cover : Nonempty (Cover hr) := by
 /-- Both exact unit references lift to the same cover. -/
 theorem reference_unit (c : Cover hr) (g : Fin 2) :
     IsUnit ((ref g).map c.f) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply c.reflect
   have he : ((ref g).map c.f).map c.residue=refMark g := by
     rw [← ref_mark hr g]

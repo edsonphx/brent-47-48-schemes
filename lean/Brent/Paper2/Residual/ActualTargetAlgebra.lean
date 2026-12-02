@@ -122,7 +122,7 @@ def reflectedNorm (i : Fin 4) : M K :=
 
 theorem reflected_reference (hu : IsUnit (fieldY 4 0)) :
     (PhysicalSource.R β.physical 1).det≠0 := by
-  have hd := (Matrix.isUnit_iff_isUnit_det.mp hu).ne_zero
+  have hd := ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero
   rw [reflected_pencil,PhysicalSource.pair,Matrix.det_smul] at hd
   exact fun h => hd (by simp [h])
 
@@ -130,7 +130,7 @@ theorem reflectedNorm_good (hu : IsUnit (fieldY 4 0)) : Good reflectedNorm := by
   let p := β.physical
   let O := PhysicalSource.Om p
   let Oi := Receiving.inv O
-  have ho := (Matrix.isUnit_iff_isUnit_det.mp (omega_unit β reference_marked)).ne_zero
+  have ho := ((Matrix.isUnit_iff_isUnit_det _).mp (omega_unit β reference_marked)).ne_zero
   have hO := Receiving.inv_left O ho
   have hOr := Receiving.inv_right O ho
   have hD := DonorAlgebra.reference_right p (unitOpen β reference_marked)

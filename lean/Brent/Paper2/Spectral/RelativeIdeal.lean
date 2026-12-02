@@ -36,7 +36,7 @@ theorem exact_membership (f : ι → PS (σ:=σ) (ν:=ν) (K:=K))
     apply isUnit_iff_constantCoeff.mpr
     rw [RingHom.map_det,RingHom.mapMatrix_apply,hP]
     exact hJ
-  obtain ⟨u,hu⟩ := Matrix.isUnit_iff_isUnit_det.mpr hunit
+  obtain ⟨u,hu⟩ := (Matrix.isUnit_iff_isUnit_det _).mpr hunit
   let L := D*(↑u⁻¹ : Matrix ν ν (PS (σ:=σ) (ν:=ν) (K:=K)))
   have hp : P.mulVec normal=f ∘ sel := by
     funext i

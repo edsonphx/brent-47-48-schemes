@@ -45,11 +45,11 @@ theorem dual_unit (x : DualNumber A) (h : IsUnit x.fst) : IsUnit x := by
 
 theorem dual_matrix_unit {n : Nat} (M : Matrix (Fin n) (Fin n) (DualNumber A))
     (h : IsUnit (M.map valueHom)) : IsUnit M := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply dual_unit
   change IsUnit (valueHom M.det)
   rw [RingHom.map_det,RingHom.mapMatrix_apply]
-  exact Matrix.isUnit_iff_isUnit_det.mp h
+  exact (Matrix.isUnit_iff_isUnit_det _).mp h
 
 end SquareZero
 

@@ -72,9 +72,9 @@ theorem genericDonor_unit : IsUnit genericDonor := by
     simp only [N,genericDonor,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,
       smul_eq_mul,map_add,map_mul,ofLocal,z,genericMap,AdjoinRoot.map_of,AdjoinRoot.map_root]
     rw [← hAj,← hBj] <;> rfl
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [← hg,← RingHom.mapMatrix_apply,← RingHom.map_det]
-  exact ((Matrix.isUnit_iff_isUnit_det.mp hu).map genericMap)
+  exact (((Matrix.isUnit_iff_isUnit_det _).mp hu).map genericMap)
 
 end
 end Brent.Paper2.Nonlinear.Agent30OddRankDonorUnits

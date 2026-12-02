@@ -167,11 +167,11 @@ def sourceY_unit (P : PType) (s : RelativeDivisor.CompatibleSource)
     (e : Fin 84 → Hull)
     (he : ∀ i, RelativeDivisor.residual i=RelativeParameter.parameter*e i)
     (g : Fin 9) : IsUnit (sourceY g 0) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_constantCoeff.mpr
   rw [← RingHom.map_det,sourceY_mark P s hs e he]
   have h := Matrix.ext (fun i j => (RationalAnchor.reference_inverses g i j).1)
-  exact Matrix.isUnit_iff_isUnit_det.mp (isUnit_of_mul_isUnit_right (show IsUnit
+  exact (Matrix.isUnit_iff_isUnit_det _).mp (isUnit_of_mul_isUnit_right (show IsUnit
     ((RationalAnchor.group g).Yinv*(RationalAnchor.group g).Y 0) by rw [h]; exact isUnit_one))
 
 def sourceA (P : PType) (s : RelativeDivisor.CompatibleSource)
@@ -224,7 +224,7 @@ theorem sourceA_emb (P : PType) (s : RelativeDivisor.CompatibleSource)
   have h := congrArg (fun A : M Source => A.map ctx.emb)
     (sourceA_binding P s hs e he g k)
   rw [Matrix.map_mul,sourceY_emb,sourceY_emb] at h
-  have hd := (Matrix.isUnit_iff_isUnit_det.mp (fieldY_unit P s hs e he g)).ne_zero
+  have hd := ((Matrix.isUnit_iff_isUnit_det _).mp (fieldY_unit P s hs e he g)).ne_zero
   have hh := congrArg (fun A : M RelativeSourceSubstitution.K =>
     A*Receiving.inv (fieldY g 0)) h
   simpa [Matrix.mul_assoc,Receiving.inv_right _ hd] using hh

@@ -48,7 +48,7 @@ theorem matrix_kernel (s : R →+* F) (j : R →+* K)
     change LinearIndependent F (((M.map s).row ∘ r) ∘ e)
     exact hr.comp e e.injective
   have hdet : (B.map s).det≠0 :=
-    (Matrix.isUnit_iff_isUnit_det.mp
+    ((Matrix.isUnit_iff_isUnit_det _).mp
       (Matrix.linearIndependent_rows_iff_isUnit.mp hli)).ne_zero
   have hB : B.det≠0 := by
     intro hz

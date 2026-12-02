@@ -148,9 +148,9 @@ theorem matrix_inv {n : Nat}
   have hu : IsUnit M.det := C.unit _ (by
     rw [RingHom.map_det,RingHom.mapMatrix_apply,hm]
     exact hd)
-  let U := (Matrix.isUnit_iff_isUnit_det.mpr hu).unit
+  let U := ((Matrix.isUnit_iff_isUnit_det _).mpr hu).unit
   have hv : (U : Matrix (Fin n) (Fin n) R)=M :=
-    (Matrix.isUnit_iff_isUnit_det.mpr hu).unit_spec
+    ((Matrix.isUnit_iff_isUnit_det _).mpr hu).unit_spec
   have hleft : (↑U⁻¹ : Matrix (Fin n) (Fin n) R)*M=1 := by
     rw [← hv,Units.inv_mul]
   have he' := congrArg (fun N : Matrix (Fin n) (Fin n) R => N.map C.emb) hleft

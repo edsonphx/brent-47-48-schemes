@@ -115,7 +115,9 @@ theorem cross_of_numerator (i j : Fin 4)
   have h' : ((N i).map ev)*((N 1).map ev).adjugate*((N j).map ev)=
       ((N j).map ev)*((N 1).map ev).adjugate*((N i).map ev) := by
     apply sub_eq_zero.mp
-    simpa only [numerator,Matrix.map_mul,Matrix.map_sub,Matrix.adjugate_map] using h
+    have ha : (N 1).adjugate.map ev = ((N 1).map ev).adjugate :=
+      ev.map_adjugate _
+    simpa only [numerator,Matrix.map_mul,Matrix.map_sub,ha] using h
   exact cross_of_scaled_middle i j _ _ ref_nonzero (adj_eq_scaled _ ref_nonzero) h'
 
 theorem commute_of_numerator (i j : Fin 4)

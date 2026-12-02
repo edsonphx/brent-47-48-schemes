@@ -149,10 +149,10 @@ theorem reference_det_balance :
 Both constructions are retained, and neither needs a separate
 numerical determinant calculation. -/
 theorem movingRegular_unit : IsUnit (movingRegular P hP s hs g hg 0) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
-  have h := (Matrix.isUnit_iff_isUnit_det.mp
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
+  have h := ((Matrix.isUnit_iff_isUnit_det _).mp
     (ActualAlternateMarks.regular_unit P hP s hs g hg)).mul
-      (Matrix.isUnit_iff_isUnit_det.mp (movingColumnFrame_unit s))
+      ((Matrix.isUnit_iff_isUnit_det _).mp (movingColumnFrame_unit s))
   rw [← reference_det_balance P hP s hs g hg] at h
   exact isUnit_of_mul_isUnit_left h
 

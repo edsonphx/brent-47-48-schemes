@@ -206,11 +206,11 @@ theorem movingUnit_val : (movingUnit : RelativeFrame.M (K:=K))=lowerGraph moving
     (lowerGraph_regular movingBase moving_marked)).unit_spec
 
 def anchorUnit : (RelativeFrame.M (K:=Rat))ˣ :=
-  (Matrix.isUnit_iff_isUnit_det.mpr lowerGraph_anchor_nonzero.isUnit).unit
+  ((Matrix.isUnit_iff_isUnit_det _).mpr lowerGraph_anchor_nonzero.isUnit).unit
 
 theorem anchorUnit_val :
     (anchorUnit : RelativeFrame.M (K:=Rat))=lowerGraph Receiving.anchorBase :=
-  (Matrix.isUnit_iff_isUnit_det.mpr lowerGraph_anchor_nonzero.isUnit).unit_spec
+  ((Matrix.isUnit_iff_isUnit_det _).mpr lowerGraph_anchor_nonzero.isUnit).unit_spec
 
 theorem movingInverse_regular :
     MatAt ctx (↑movingUnit⁻¹ : RelativeFrame.M (K:=K))

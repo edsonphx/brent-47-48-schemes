@@ -361,7 +361,9 @@ theorem raw_commutes (hr : ActualPhysicalClosure.ReceivingCompatible)
   intro i j
   apply intoField_injective
   change ((_ * _).map intoField) i j=((_ * _).map intoField) i j
-  simp only [Matrix.map_mul,Matrix.adjugate_map]
+  have ha : (ref g).adjugate.map intoField = ((ref g).map intoField).adjugate :=
+    intoField.map_adjugate _
+  simp only [Matrix.map_mul,ha]
   exact congrFun (congrFun h.eq i) j
 
 end Actual

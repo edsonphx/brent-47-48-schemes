@@ -105,10 +105,10 @@ theorem vertex_inverse :
   obtain ⟨_,_,hv,hvo,hj,_,_,_,_,_⟩ :=
     RelativeFrameAt.gauge_regular referenceBase reference_marked
   let v := Receiving.gauge referenceBase
-  have he := Matrix.isUnit_iff_isUnit_det.mp
+  have he := (Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx
       (RegularAt.matrix_mul ctx hv hj) (by decide))
-  have ho := Matrix.isUnit_iff_isUnit_det.mp
+  have ho := (Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx
       (RegularAt.matrix_mul ctx hvo hj) (by decide))
   have hE := Receiving.inv_right (v.V*v.J) he.ne_zero

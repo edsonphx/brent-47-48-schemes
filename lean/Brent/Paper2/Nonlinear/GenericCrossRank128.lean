@@ -222,7 +222,7 @@ theorem minor_nonzero (g : Fin 2) : (minor g).det ≠ 0 := by
     apply sub_eq_zero.mp
     apply minor_kernel g
     rw [Matrix.mulVec_sub, h, sub_self]
-  exact (Matrix.isUnit_iff_isUnit_det.mp
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
     (Matrix.mulVec_injective_iff_isUnit.mp hi)).ne_zero
 
 noncomputable def inverse (g : Fin 2) : OddRuling.M 160 := (minor g)⁻¹

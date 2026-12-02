@@ -24,7 +24,7 @@ theorem refUnitMark_val (g : Fin 2) :
   fin_cases g <;> rfl
 
 def reference : Fin 2 → (M c.R)ˣ := fun g =>
-  (Matrix.isUnit_iff_isUnit_det.mpr (c.reflect _
+  ((Matrix.isUnit_iff_isUnit_det _).mpr (c.reflect _
     (by
       rw [← RingHom.map_det,Matrix.map_map]
       have hm : (c.markR.toRingHom.comp c.f.toRingHom)=(rho hr).toRingHom :=

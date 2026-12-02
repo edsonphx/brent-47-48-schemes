@@ -23,7 +23,7 @@ theorem span_descend (f : R →+* F) (hf : Function.Injective f)
     B*((B.submatrix rows id)⁻¹*W.submatrix rows id)=W := by
   let P := B.submatrix rows id
   let Q := W.submatrix rows id
-  have hp : IsUnit P := Matrix.isUnit_iff_isUnit_det.mpr hu
+  have hp : IsUnit P := (Matrix.isUnit_iff_isUnit_det _).mpr hu
   have hPf : P.map f*(P⁻¹).map f=1 := by
     rw [← Matrix.map_mul,Matrix.mul_nonsing_inv _ hu,Matrix.map_one]
   have hPfi : (P⁻¹).map f*P.map f=1 := by

@@ -102,7 +102,7 @@ theorem G0_eq : G0=rightFrame moduli0 := Matrix.ext fun i j =>
   RegularAt.lift_mark RelativeTarget.ctx (right_regular i j)
 
 def Funit : (Matrix (Fin 8) (Fin 8) Rat)ˣ :=
-  (Matrix.isUnit_iff_isUnit_det.mpr
+  ((Matrix.isUnit_iff_isUnit_det _).mpr
     (isUnit_iff_ne_zero.mpr AbsoluteRankSeparation.anchor_frame_units.1)).unit
 theorem Funit_val : (Funit : Matrix (Fin 8) (Fin 8) Rat)=F0 := by
   rw [F0_eq]
@@ -111,10 +111,10 @@ theorem Funit_val : (Funit : Matrix (Fin 8) (Fin 8) Rat)=F0 := by
 def rightUnit : (Matrix (Fin 64) (Fin 64) Rat)ˣ :=
   (show IsUnit (rightFrame moduli0) by
     apply tensorColumns_unit
-    · apply Matrix.isUnit_iff_isUnit_det.mpr
+    · apply (Matrix.isUnit_iff_isUnit_det _).mpr
       rw [Matrix.det_transpose]
       exact isUnit_iff_ne_zero.mpr AbsoluteRankSeparation.anchor_frame_units.2.1
-    · apply Matrix.isUnit_iff_isUnit_det.mpr
+    · apply (Matrix.isUnit_iff_isUnit_det _).mpr
       rw [Matrix.det_transpose]
       exact isUnit_iff_ne_zero.mpr AbsoluteRankSeparation.anchor_frame_units.2.2).unit
 theorem rightUnit_val : (rightUnit : Matrix (Fin 64) (Fin 64) Rat)=G0 := by
@@ -135,7 +135,7 @@ theorem weight_cancel : Matrix.diagonal D0*inverseWeight=1 := by
   · simp [inverseWeight,Matrix.diagonal_mul,Matrix.one_apply,h]
 
 def Bunit : (RelativeFrame.M (K:=Rat))ˣ :=
-  (Matrix.isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr
+  ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr
     lowerGraph_anchor_nonzero)).unit
 
 theorem Bunit_val : (Bunit : RelativeFrame.M (K:=Rat))=lowerGraph b₀ :=

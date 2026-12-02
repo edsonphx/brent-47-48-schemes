@@ -133,7 +133,7 @@ theorem linPart_blocks :
     exact vertical_first i j
 
 theorem linPart_unit : IsUnit (linPart outputs) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [linPart_blocks,Matrix.det_fromBlocks_zero₁₂]
   exact AbsoluteBaseDifferential.jac_unit.mul RelativeVerticalRank.actual_vertical_unit
 

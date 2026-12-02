@@ -241,7 +241,7 @@ theorem lowerGraph_unit_of_regular (C : RegularAt.Context R K)
   have hu : IsUnit M.det := C.unit _ (by
     rw [RingHom.map_det,RingHom.mapMatrix_apply,hm]
     exact lowerGraph_anchor_nonzero)
-  have hM : IsUnit M := Matrix.isUnit_iff_isUnit_det.mpr hu
+  have hM : IsUnit M := (Matrix.isUnit_iff_isUnit_det _).mpr hu
   have h' := hM.map (RingHom.mapMatrix C.emb)
   simpa only [RingHom.mapMatrix_apply,he] using h'
 

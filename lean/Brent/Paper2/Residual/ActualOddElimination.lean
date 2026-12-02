@@ -189,7 +189,7 @@ theorem Lrow_regular : MatAt ctx (Receiving.ActualDonorDivision.Lrow b 1)
   matrix_mul ctx (fun i j => receiver_regular 1 j i) omega_regular
 
 theorem Lrow_nonzero : (Receiving.ActualDonorDivision.Lrow b 1).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx Lrow_regular (by decide))).ne_zero
 
 theorem etaDen_nonzero : Receiving.EtaDivisionData.etaDen b.physical≠0 := by

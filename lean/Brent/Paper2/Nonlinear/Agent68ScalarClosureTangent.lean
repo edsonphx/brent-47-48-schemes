@@ -83,7 +83,7 @@ theorem minor_nonzero : minor.det ≠ 0 := by
     apply sub_eq_zero.mp
     apply minor_kernel
     rw [Matrix.mulVec_sub, h, sub_self]
-  exact (Matrix.isUnit_iff_isUnit_det.mp
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
     (Matrix.mulVec_injective_iff_isUnit.mp hi)).ne_zero
 
 /-- Preserve the historical inverse interface algebraically. The

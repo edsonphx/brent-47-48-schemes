@@ -47,7 +47,7 @@ def E : M := Hm*J 0
 
 theorem map_unit {n : Nat} (B : Matrix (Fin n) (Fin n) K)
     (h : B.det≠0) : IsUnit (B.map f) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [← RingHom.mapMatrix_apply,← RingHom.map_det]
   exact (isUnit_iff_ne_zero.mpr h).map f
 

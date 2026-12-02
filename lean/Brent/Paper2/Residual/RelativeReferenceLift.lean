@@ -162,9 +162,9 @@ already a unit over the completed physical ring. -/
 theorem reference_unit {ι : Type*} [Fintype ι] [DecidableEq ι]
     (A : Matrix ι ι Hull) (ha : IsUnit (A.map constantCoeff)) :
     IsUnit A := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_constantCoeff.mpr
   rw [← RingHom.map_det]
-  exact Matrix.isUnit_iff_isUnit_det.mp ha
+  exact (Matrix.isUnit_iff_isUnit_det _).mp ha
 
 end Brent.Paper2.Residual.RelativeReferenceLift

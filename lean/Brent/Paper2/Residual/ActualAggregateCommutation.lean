@@ -55,7 +55,7 @@ theorem col_anchor_nonzero (l : Fin 2) :
 
 theorem col_unit (l : Fin 2) : IsUnit (colK (gen l)) := by
   apply reference_unit
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_ne_zero.mpr
   have h : (colK (gen l)).map constantCoeff=
       Matrix.of (fun i j : I => (RationalAnchor.gen l^j.val) i 0) := by
@@ -68,7 +68,7 @@ theorem col_unit (l : Fin 2) : IsUnit (colK (gen l)) := by
 
 theorem row_unit (l : Fin 2) : IsUnit (rowK (gen l)) := by
   apply reference_unit
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_ne_zero.mpr
   have h : (rowK (gen l)).map constantCoeff=
       RelativeSpectralCoordinates.krylov (RationalAnchor.gen l) := by
@@ -312,9 +312,9 @@ theorem mapped_unit (A : M Hull) (h : IsUnit A) :
 theorem rawR_unit_field (g : Fin 9) : IsUnit ((rawR s g 0).map emb) := by
   by_cases hm : RationalAnchor.moving g=true
   · have hr : R P hP s hs g 0=movingR P hP s hs g 0 := by simp [R,hm]
-    have hd := (Matrix.isUnit_iff_isUnit_det.mp (R_unit P hP s hs g))
+    have hd := ((Matrix.isUnit_iff_isUnit_det _).mp (R_unit P hP s hs g))
     rw [hr] at hd
-    apply Matrix.isUnit_iff_isUnit_det.mpr
+    apply (Matrix.isUnit_iff_isUnit_det _).mpr
     apply isUnit_iff_ne_zero.mpr
     rw [← RingHom.map_det,movingR_binding P hP s hs g hm 0,Matrix.det_smul,map_mul,map_pow]
     exact mul_ne_zero (pow_ne_zero _ (map_ne_zero_of_injective
@@ -331,7 +331,7 @@ theorem rawR_unit_field (g : Fin 9) : IsUnit ((rawR s g 0).map emb) := by
       have hh := congrArg (fun A : M Hull => A.map emb) h
       rw [Matrix.map_mul,Matrix.map_mul] at hh
       have hd : IsUnit ((Matrix.diagonal RelativeReferenceLift.columnScale).map emb) := by
-        apply Matrix.isUnit_iff_isUnit_det.mpr
+        apply (Matrix.isUnit_iff_isUnit_det _).mpr
         apply isUnit_iff_ne_zero.mpr
         rw [← RingHom.map_det,Matrix.det_diagonal,map_prod]
         apply Finset.prod_ne_zero_iff.mpr

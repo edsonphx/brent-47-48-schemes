@@ -264,7 +264,9 @@ theorem adjugate_commute (hr : Residual.ActualPhysicalClosure.ReceivingCompatibl
     rw [ha,Matrix.mul_smul,Matrix.mul_smul]
     exact (h.smul_left _).smul_right _
   have hgen : Commute ((generator g).map image) ((slice g k*(ref g).adjugate).map image) := by
-    simp only [generator,Matrix.map_smul,Matrix.map_mul,Matrix.adjugate_map]
+    have ha : (ref g).adjugate.map image = ((ref g).map image).adjugate :=
+      image.map_adjugate _
+    simp only [generator,Matrix.map_smul,Matrix.map_mul,ha]
     exact hc.smul_left _
   exact congrArg (fun N : M K => N i j) hgen.eq
 

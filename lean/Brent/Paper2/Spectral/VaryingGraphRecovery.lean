@@ -50,10 +50,10 @@ theorem recover_off_shell
     ext i j
     exact (DFunLike.congr_fun hf (B i j)).symm
   have hunit : IsUnit B := by
-    apply Matrix.isUnit_iff_isUnit_det.mpr
+    apply (Matrix.isUnit_iff_isUnit_det _).mpr
     apply isUnit_iff_constantCoeff.mpr
     rw [RingHom.map_det,hmark,hB]
-    exact Matrix.isUnit_iff_isUnit_det.mp
+    exact (Matrix.isUnit_iff_isUnit_det _).mp
       (u⁻¹.isUnit.map (matrixHom (constantCoeff : S (σ:=σ) (K:=K) →+* K)))
   refine ⟨transform (↑v⁻¹ : BM (Fin 8) (A (τ:=τ) (K:=K))) T hunit.unit,?_⟩
   have hU : Units.map (matrixHom f).toMonoidHom hunit.unit=u⁻¹ := by

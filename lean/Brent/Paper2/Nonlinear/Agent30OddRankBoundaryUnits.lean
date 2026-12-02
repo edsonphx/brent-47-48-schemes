@@ -82,7 +82,7 @@ theorem unit_of_two_residues (x : LocalBoundary)
 theorem matrix_unit_of_two_residues {n : Nat}
     (A : Matrix (Fin n) (Fin n) LocalBoundary)
     (h : ∀ i : Fin 2,(A.map (residue i)).det≠0) : IsUnit A := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply unit_of_two_residues
   · rw [RingHom.map_det,RingHom.mapMatrix_apply]
     exact h 0
@@ -131,9 +131,9 @@ theorem genericLeftJ_binding : localLeftJ.map genericMap=genericLeftJ := by
   rfl
 
 theorem genericLeftJ_unit : IsUnit genericLeftJ := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [← genericLeftJ_binding,← RingHom.mapMatrix_apply,← RingHom.map_det]
-  exact ((Matrix.isUnit_iff_isUnit_det.mp localLeftJ_unit).map genericMap)
+  exact (((Matrix.isUnit_iff_isUnit_det _).mp localLeftJ_unit).map genericMap)
 
 end
 end Brent.Paper2.Nonlinear.Agent30OddRankBoundaryUnits

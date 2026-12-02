@@ -96,7 +96,7 @@ theorem pivot_unit (g : Fin 9) :
   exact (RationalAnchor.target_minor_nonzero g).isUnit
 
 theorem norm_zero (g : Fin 9) : norm (fieldY g) 0=1 :=
-  Nonlinear.Receiving.inv_right _ (Matrix.isUnit_iff_isUnit_det.mp
+  Nonlinear.Receiving.inv_right _ ((Matrix.isUnit_iff_isUnit_det _).mp
     (fieldY_unit P s hs e he g)).ne_zero
 
 /-- The six full field columns factor through the *same* three

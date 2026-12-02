@@ -1,6 +1,7 @@
 import Brent.Paper2.Ambient.FixedCoreTuple
 import Brent.Paper2.Archive.Ambient.CatalogueBinding
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 
 /-! The raw five-base core and the archived ambient core have different
 coordinate frames. The labels agree. At the mark the actual frame

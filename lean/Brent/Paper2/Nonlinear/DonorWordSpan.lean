@@ -199,7 +199,7 @@ theorem three_coeff (b : Base K) (h k : Fin 4)
     · exact congrFun hw i
   have hd := congrArg Matrix.det hm
   rw [Matrix.det_mul,hE,hz] at hd
-  have hdet : C.det≠0 := (Matrix.isUnit_iff_isUnit_det.mp hu).ne_zero
+  have hdet : C.det≠0 := ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero
   have h3 : w 3=0 := (mul_eq_zero.mp hd).resolve_left hdet
   refine ⟨fun i => w (Fin.castLE (by decide : 3≤4) i),?_⟩
   funext i

@@ -173,7 +173,7 @@ theorem cyclic8_anchor : (cyclic8 Receiving.anchorBase.physical).det≠0 := by
 
 theorem delta_nonzero (b : Receiving.GraphBase K) (h : Marked b) :
     DonorAlgebra.delta b.physical≠0 := by
-  apply (Matrix.isUnit_iff_isUnit_det.mp
+  apply ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx (P_regular (markedPhysical b h) 1) _)).ne_zero
   decide
 

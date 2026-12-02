@@ -100,7 +100,7 @@ theorem H_binding :
 
 theorem delta_nonzero : delta movingBase≠0 := by
   rw [← det_H,← H_binding]
-  exact (Matrix.isUnit_iff_isUnit_det.mp
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx
       rulingMatrix_regular rulingMatrix_anchor_nonzero)).ne_zero
 

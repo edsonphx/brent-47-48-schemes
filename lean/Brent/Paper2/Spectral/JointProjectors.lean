@@ -160,7 +160,7 @@ theorem projected_unit (p : Label → Matrix I I (MvPowerSeries σ K))
     (hB : ∀ i j, (p₀ (label j)*B) i j=B i j)
     (hdet : IsUnit B.det) :
     IsUnit (projectedFrame p (B.map MvPowerSeries.C) label) := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   apply isUnit_iff_constantCoeff.mpr
   rw [RingHom.map_det,RingHom.mapMatrix_apply,projected_reduction p B p₀ label hp hB]
   exact hdet

@@ -163,7 +163,7 @@ theorem gen_regular (g : Fin 2) :
     (matrix_inv C (ref_regular C P g) (anchor_ref_nonzero g))
 
 theorem ref_nonzero (g : Fin 2) : (reference P.T g).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular C (ref_regular C P g) (anchor_ref_nonzero g))).ne_zero
 
 theorem cyclic_unit (g : Fin 2) : IsUnit (krylov (generator P.T g)) :=
@@ -172,7 +172,7 @@ theorem cyclic_unit (g : Fin 2) : IsUnit (krylov (generator P.T g)) :=
 
 theorem basis_nonzero (g e : Fin 2) :
     (rowBasis (generator P.T g) (reference P.T g) e).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp (det_unit_of_regular C
+  ((Matrix.isUnit_iff_isUnit_det _).mp (det_unit_of_regular C
     (rowBasis_regular C (gen_regular C P g) (ref_regular C P g) e)
     (rowBasis_anchor_nonzero g e))).ne_zero
 

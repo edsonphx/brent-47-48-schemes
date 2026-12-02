@@ -116,7 +116,7 @@ theorem L0_nonzero : L0.det≠0 := by
   decide
 
 theorem L_nonzero : L.det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp (det_unit_of_regular ctx L_regular L0_nonzero)).ne_zero
+  ((Matrix.isUnit_iff_isUnit_det _).mp (det_unit_of_regular ctx L_regular L0_nonzero)).ne_zero
 
 def D : FM := inv L*R
 def D0 : RM := inv L0*R0
@@ -137,7 +137,7 @@ theorem krylovNorm0_nonzero : krylovNorm0.det≠0 := by
   decide
 
 theorem krylovNorm_nonzero : krylovNorm.det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx krylovNorm_regular krylovNorm0_nonzero)).ne_zero
 
 theorem map_det_nonzero (X : FM) (h : X.det≠0) :
@@ -175,7 +175,7 @@ theorem weighted_krylov : IsUnit (krylov weighted) := by
     rw [weighted,krylov_eval rootSum rootProduct P Q ell root_sq]
     change L.map inclusion+ell • R.map inclusion=_
     rw [Matrix.mul_add,Matrix.mul_one,Matrix.mul_smul,hLD]
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [he,Matrix.det_mul]
   exact isUnit_iff_ne_zero.mpr (mul_ne_zero (map_det_nonzero L L_nonzero) hl)
 

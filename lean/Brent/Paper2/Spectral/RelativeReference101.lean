@@ -1,6 +1,7 @@
 import Brent.Paper2.CoreData.RelativeGrading
 import Brent.Paper2.CoreData.RelativeRankNormal
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Independent finite-field reconstruction of the undeformed

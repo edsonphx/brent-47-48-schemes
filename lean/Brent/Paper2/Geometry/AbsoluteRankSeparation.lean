@@ -145,7 +145,7 @@ theorem unit_of_regular_matrix {n : Nat}
   have hd : IsUnit M.det := RelativeTarget.ctx.unit _ (by
     rw [RingHom.map_det,RingHom.mapMatrix_apply,hm]
     exact h₀)
-  have hu := (Matrix.isUnit_iff_isUnit_det.mpr hd).map
+  have hu := ((Matrix.isUnit_iff_isUnit_det _).mpr hd).map
     (RingHom.mapMatrix RelativeTarget.ctx.emb)
   simpa only [RingHom.mapMatrix_apply,he] using hu
 
@@ -186,9 +186,9 @@ theorem reference_frame2_unit : IsUnit (OriginalFrames.frame2
 
 theorem transpose_unit {n : Nat} (A : Matrix (Fin n) (Fin n) K) (h : IsUnit A) :
     IsUnit A.transpose := by
-  apply Matrix.isUnit_iff_isUnit_det.mpr
+  apply (Matrix.isUnit_iff_isUnit_det _).mpr
   rw [Matrix.det_transpose]
-  exact Matrix.isUnit_iff_isUnit_det.mp h
+  exact (Matrix.isUnit_iff_isUnit_det _).mp h
 
 theorem reference_right_unit : IsUnit (rightFrame
     (OriginalFrames.graphModuli referenceBase.A referenceBase.T

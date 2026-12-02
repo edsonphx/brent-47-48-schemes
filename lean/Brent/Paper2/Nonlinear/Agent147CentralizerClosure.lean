@@ -38,7 +38,7 @@ theorem oddBasis_anchor_nonzero : oddBasis0.det ≠ 0 := by
   decide
 
 theorem oddBasis_nonzero : oddBasis.det ≠ 0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx oddBasis_regular oddBasis_anchor_nonzero)).ne_zero
 
 def oddRow (T : FM) : M4 :=

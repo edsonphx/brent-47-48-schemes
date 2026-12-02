@@ -174,7 +174,7 @@ theorem dmat_inv (j : Fin 3) {n : Nat}
     (hA : MatAt ctx A A₀) (hd : A₀.det≠0) :
     dmat j (RegularAt.matrix_inv ctx hA hd)=
       -(Receiving.inv A₀*dmat j hA*Receiving.inv A₀) := by
-  have hAn : A.det≠0 := (Matrix.isUnit_iff_isUnit_det.mp
+  have hAn : A.det≠0 := ((Matrix.isUnit_iff_isUnit_det _).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx hA hd)).ne_zero
   let hI := RegularAt.matrix_inv ctx hA hd
   have he := dmat_congr j (RegularAt.matrix_mul ctx hA hI)

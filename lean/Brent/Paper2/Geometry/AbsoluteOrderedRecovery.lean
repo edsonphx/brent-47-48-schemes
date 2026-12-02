@@ -67,7 +67,7 @@ theorem normalized_commutes (g : Fin 2) (k : Fin 8) :
     Commute (G c g) (S c g k*(↑(V c g)⁻¹ : M c.R)) := by
   let d := ((ref g).map c.f).det
   let J := (↑(V c g)⁻¹ : M c.R)
-  have hd : IsUnit d := Matrix.isUnit_iff_isUnit_det.mp
+  have hd : IsUnit d := (Matrix.isUnit_iff_isUnit_det _).mp
     (AbsoluteJointCover.reference_unit hr c g)
   have hJ : ((ref g).map c.f).adjugate=d • J := by
     calc
@@ -77,7 +77,9 @@ theorem normalized_commutes (g : Fin 2) (k : Fin 8) :
       _ = _ := by rw [Matrix.adjugate_mul,Matrix.smul_mul,one_mul]
   have he := congrArg (fun H : M A => H.map c.f)
     (AbsolutePencilBinding.adjugate_commute hr g k).eq
-  simp only [Matrix.map_mul,Matrix.adjugate_map,hJ,Matrix.mul_smul,
+  have ha : (ref g).adjugate.map c.f = ((ref g).map c.f).adjugate :=
+    c.f.map_adjugate _
+  simp only [Matrix.map_mul,ha,hJ,Matrix.mul_smul,
     Matrix.smul_mul] at he
   change d • (G c g*(S c g k*J)) =
     d • ((S c g k*J)*G c g) at he
