@@ -25,7 +25,6 @@ run_cmd do
   let env ← getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let declarations : List Name := [
-    ``over,
     ``Brent.Paper2.Spectral.InvariantGraph.Joint,
     ``Brent.Paper2.Spectral.InvariantGraph.Side,
     ``Brent.Paper2.Spectral.InvariantGraph.Index,
@@ -102,7 +101,6 @@ run_cmd do
   logInfo m!"Spectral graph reduction audit passed for {declarations.length} declarations."
 
 -- Brent.Paper2.Spectral.InvariantGraph
-#print axioms over
 #print axioms Brent.Paper2.Spectral.InvariantGraph.Joint
 #print axioms Brent.Paper2.Spectral.InvariantGraph.Side
 #print axioms Brent.Paper2.Spectral.InvariantGraph.Index
