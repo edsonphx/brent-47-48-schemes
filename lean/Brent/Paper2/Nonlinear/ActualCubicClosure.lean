@@ -18,7 +18,7 @@ theorem actual_cubic_coefficients (b : GraphBase K) (v : Input K)
     (hN : (blockAt (intertwiner b) 0 1).det≠0)
     (hQ : (Q b).det≠0) (hM : (ActualRulingRatio.rulingMatrix b).det≠0)
     (h0 : ruling b (gauge b) 0≠0)
-    (hE : Ec b≠0)
+    (hE : Ec b≠0) (hr : b.r≠0)
     (hW : (fixedPencil b (rulingRatio b)).det≠0)
     (hn : rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0)
     (l m : K) (hne : l≠m)
@@ -38,7 +38,6 @@ theorem actual_cubic_coefficients (b : GraphBase K) (v : Input K)
   let d := mixRight s l m 0
   have hd := donorRefUnit b u.physical hδ
   have hc := ActualRulingRatio.cgDen_ne b u
-  have hr := u.physical.r
   have hS : S s v=shift (X b) l*shift (X b) m :=
     S_factor s v l m hs hp
   have hSu : (S s v).det≠0 := S_unit s v l m hS hl hm
