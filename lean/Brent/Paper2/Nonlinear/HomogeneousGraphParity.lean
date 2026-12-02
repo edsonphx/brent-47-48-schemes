@@ -54,10 +54,86 @@ def receiverGraph (A B t u z w x y : K) : Fin 4 → K :=
     x*lower A B u z w+y*t*(z+2)*w*B,
     -x*t*(w+z)*(z+2)*A*B-y*A*(t^2*w*(z+2)-u)]
 
+private theorem donor_quadric_group (A B t G z w r b a l m : K) :
+    quadric A B t ![G,1,(w+z)*r,w*r] ![b,a,-z*l,z*m] =
+      z*r*(b*(-A*t*w*l+B*(w+z)*m)+G*a*(-B*w*l-t*(w+z)*m)) := by
+  dsimp [quadric]
+  ring
+
+private theorem donor_quadric_cancel (G U a b z r c : K) :
+    z*r*(b*(-(G+U)*a-U*c)+G*a*b) = -U*r*z*(a+c)*b := by
+  ring
+
+/-- The donor quadratic form factors through the defining linear coordinate
+relation. The auxiliary scalar and chart scale remain independent. -/
+theorem donor_quadric_factor (A B t U z w r x y a : K) :
+    quadric A B t
+      ![B^2*z*r-U+(B^2+A*t^2)*w*r,1,(w+z)*r,w*r]
+      ![B*t*z*r*a-U*(B*w*x+t*(w+z)*y), a,
+        -z*(t*r*a+U*x), z*(-B*r*a+U*y)] =
+    -U*r*z*(a+A*t*w*x-B*(w+z)*y)*
+      (B*t*z*r*a-U*(B*w*x+t*(w+z)*y)) := by
+  rw [donor_quadric_group]
+  have hl : -A*t*w*(t*r*a+U*x)+B*(w+z)*(-B*r*a+U*y) =
+      -((B^2*z*r-U+(B^2+A*t^2)*w*r)+U)*a-U*(A*t*w*x-B*(w+z)*y) := by ring
+  have hr : -B*w*(t*r*a+U*x)-t*(w+z)*(-B*r*a+U*y) =
+      B*t*z*r*a-U*(B*w*x+t*(w+z)*y) := by ring
+  rw [hl,hr,donor_quadric_cancel]
+  congr 2
+  ring
+
+private theorem receiver_quadric_group (A B t G z w a b l m : K) :
+    quadric A B t ![z,z*G,w,w+z] ![a,b,l,m] =
+      z*(a*G*(A*t*(w+z)*l+B*w*m)+b*(B*(w+z)*l-t*w*m)) := by
+  dsimp [quadric]
+  ring
+
+private theorem receiver_quadric_cancel (G U a c z r h : K) :
+    z*(a*(r*G-U)*(-c)+(r*c)*(G*a-U*h)) =
+      -U*z*(r*h-a)*c := by ring
+
+/-- The receiving quadratic form has the same linear-coordinate reduction,
+without division or a nonvanishing assumption. -/
+theorem receiver_quadric_factor (A B t U z w r x y a : K) :
+    quadric A B t
+      ![z,z*(B^2*z*r-U+(B^2+A*t^2)*w*r),w,w+z]
+      ![a,-A*B*t*z*r*a+U*r*(A*t*(w+z)*x-B*w*y),
+        B*a-U*x,-A*t*a+U*y] =
+    -U*z*(r*(B*(w+z)*x+t*w*y)-a)*
+      (-A*B*t*z*a+U*(A*t*(w+z)*x-B*w*y)) := by
+  rw [receiver_quadric_group]
+  have hl : A*t*(w+z)*(B*a-U*x)+B*w*(-A*t*a+U*y) =
+      -(-A*B*t*z*a+U*(A*t*(w+z)*x-B*w*y)) := by ring
+  have hr : B*(w+z)*(B*a-U*x)-t*w*(-A*t*a+U*y) =
+      (B^2*(w+z)+A*t^2*w)*a-U*(B*(w+z)*x+t*w*y) := by ring
+  have hb : -A*B*t*z*r*a+U*r*(A*t*(w+z)*x-B*w*y) =
+      r*(-A*B*t*z*a+U*(A*t*(w+z)*x-B*w*y)) := by ring
+  have hg : B^2*z*r-U+(B^2+A*t^2)*w*r =
+      r*(B^2*(w+z)+A*t^2*w)-U := by ring
+  rw [hl,hr,hb,hg,receiver_quadric_cancel]
+
 theorem donor_quadric (A B t u z w x y : K) :
     quadric A B t (donorWeight A B t u z w) (donorGraph A B t u z w x y)=0 := by
-  dsimp [quadric,donorWeight,donorGraph,graph,base,reflected,lower,scale]
-  ring
+  let U := A*u
+  let r := z+2
+  let a := -A*w*t*x+B*(w+z)*y
+  have hv : donorWeight A B t u z w =
+      ![B^2*z*r-U+(B^2+A*t^2)*w*r,1,(w+z)*r,w*r] := rfl
+  have hg : donorGraph A B t u z w x y =
+      ![B*t*z*r*a-U*(B*w*x+t*(w+z)*y), a,
+        -z*(t*r*a+U*x), z*(-B*r*a+U*y)] := by
+    dsimp [donorGraph,reflected,base,lower,U,r,a]
+    apply congrArg₂ Matrix.vecCons
+    · ring
+    · apply congrArg₂ Matrix.vecCons
+      · ring
+      · apply congrArg₂ Matrix.vecCons
+        · ring
+        · apply congrArg₂ Matrix.vecCons
+          · ring
+          · rfl
+  have he : a+A*t*w*x-B*(w+z)*y=0 := by dsimp [a]; ring
+  rw [hv,hg,donor_quadric_factor,he,mul_zero,zero_mul]
 
 theorem donor_cubic (A B t u z w x y : K) :
     cubic A B t u x y (donorWeight A B t u z w) (donorGraph A B t u z w x y)=0 := by
@@ -67,8 +143,27 @@ theorem donor_cubic (A B t u z w x y : K) :
 
 theorem receiver_quadric (A B t u z w x y : K) :
     quadric A B t (receiverWeight A B t u z w) (receiverGraph A B t u z w x y)=0 := by
-  dsimp [quadric,receiverWeight,receiverGraph,graph,base,reflected,lower,scale]
-  ring
+  let U := A*u
+  let r := z+2
+  let a := r*(B*(w+z)*x+t*w*y)
+  have hv : receiverWeight A B t u z w =
+      ![z,z*(B^2*z*r-U+(B^2+A*t^2)*w*r),w,w+z] := rfl
+  have hg : receiverGraph A B t u z w x y =
+      ![a,-A*B*t*z*r*a+U*r*(A*t*(w+z)*x-B*w*y),
+        B*a-U*x,-A*t*a+U*y] := by
+    dsimp [receiverGraph,reflected,base,lower,U,r,a]
+    apply congrArg₂ Matrix.vecCons
+    · ring
+    · apply congrArg₂ Matrix.vecCons
+      · ring
+      · apply congrArg₂ Matrix.vecCons
+        · ring
+        · apply congrArg₂ Matrix.vecCons
+          · ring
+          · rfl
+  rw [hv,hg,receiver_quadric_factor]
+  change -U*z*(a-a)*_=0
+  rw [sub_self,mul_zero,zero_mul]
 
 theorem receiver_cubic (A B t u z w x y : K) :
     cubic A B t u x y (receiverWeight A B t u z w) (receiverGraph A B t u z w x y)=0 := by
