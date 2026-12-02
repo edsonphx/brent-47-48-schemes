@@ -68,17 +68,17 @@ def scaledTensor (e : Equation) : Poly :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem data_sizes : dictionary.size=28 ∧ fractions.size=384 ∧ coordinates.size=6 := by decide
+theorem data_sizes : dictionary.size=28 ∧ fractions.size=384 ∧ coordinates.size=6 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem factor_units : ∀ s : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
-    mark (den (factor s m i))≠0 := by decide
+    mark (den (factor s m i))≠0 := by decide +kernel
 
-theorem coordinate_units : ∀ i : Fin 6, mark (den (coordinate i))≠0 := by decide
+theorem coordinate_units : ∀ i : Fin 6, mark (den (coordinate i))≠0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem common_unit : mark commonDen≠0 := by decide
+theorem common_unit : mark commonDen≠0 := by decide +kernel
 
 end Brent.Paper2.Archive.NormalizedSection

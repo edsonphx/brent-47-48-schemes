@@ -157,6 +157,6 @@ theorem sparse_mark_entries :
     ∀ s : Fin 48, ∀ m : Fin 3, ∀ i : Fin 16,
       FormalSource.factor (toSparse (RingHom.id Rat) (dps48 Rat)) s m i =
         sparseMark s m i := by
-  decide
+  decide +kernel
 
 end Brent.Paper2.Archive.AmbientChart.CatalogueGauge

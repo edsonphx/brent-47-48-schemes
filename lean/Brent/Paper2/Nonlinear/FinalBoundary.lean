@@ -60,13 +60,13 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem witness_values :
     witnessValue 0=476 ∧ witnessValue 1=977 ∧ witnessValue (-1)=782 := by
-  decide
+  decide +kernel
 
 theorem witness_coefficients :
     q0 witnessValue=952 ∧ q1 witnessValue=195 ∧ q2 witnessValue=807 := by
   obtain ⟨h0,h1,hn⟩ := witness_values
   simp only [q0,q1,q2,h0,h1,hn]
-  decide
+  decide +kernel
 
 theorem witness_q2_nonzero : q2 witnessValue≠0 := by
   rw [witness_coefficients.2.2]

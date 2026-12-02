@@ -247,7 +247,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem schur_pivot_binding : ∀ i j : Fin 4,
     RationalReduction.good (p:=3943) (schurPivot i j) ∧
-      RationalReduction.red (p:=3943) (schurPivot i j)=ActualAnchor.schurPivot i j := by decide
+      RationalReduction.red (p:=3943) (schurPivot i j)=ActualAnchor.schurPivot i j := by decide +kernel
 
 theorem schur_pivot_nonzero : schurPivot.det≠0 := by
   apply RationalReduction.det_nonzero_of_binding _ _ schur_pivot_binding
@@ -258,7 +258,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem normal_schur_binding :
     RationalReduction.good (p:=3943) (schurDerivative normalReceiver 0 2) ∧
-      RationalReduction.red (p:=3943) (schurDerivative normalReceiver 0 2)=2831 := by decide
+      RationalReduction.red (p:=3943) (schurDerivative normalReceiver 0 2)=2831 := by decide +kernel
 
 theorem normal_schur_nonzero : schurDerivative normalReceiver 0 2≠0 := by
   intro hz

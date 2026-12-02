@@ -94,7 +94,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem derivative_binding : ∀ i j : Aug,
     RationalReduction.good (p:=3943) (derivative i j) ∧
-      RationalReduction.red (p:=3943) (derivative i j)=scaledAugmented i j := by decide
+      RationalReduction.red (p:=3943) (derivative i j)=scaledAugmented i j := by decide +kernel
 
 theorem scaled_unit : scaledAugmented.det≠0 := by
   let d : Aug → ZMod 3943 := fun i =>
@@ -123,7 +123,7 @@ set_option maxHeartbeats 0 in
 theorem dual_total_binding : ∀ i j : Aug, ∀ hi : i.val<172,
     (packedTotal (Brent.Jets.constant Rat) (dual (augCol j))
       (ActualAnchor.selected ⟨i.val,hi⟩)).snd=
-        RationalAnchor.physicalJac (ActualAnchor.selected ⟨i.val,hi⟩) (augCol j) := by decide
+        RationalAnchor.physicalJac (ActualAnchor.selected ⟨i.val,hi⟩) (augCol j) := by decide +kernel
 
 theorem jet_vars (j : Aug) :
     jet (Sum.inr j : Vars) ∘ x=dual (augCol j) := by

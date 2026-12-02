@@ -115,7 +115,7 @@ set_option maxHeartbeats 0 in
 theorem transformed_mark_data : ∀ s m i,
     (∑ j : Fin 8, mark (matNum (frameMatrix m) i j) /
       mark (frameMatrix m).den * ActualCore.markFactor (s,mode m,j))=
-      coreMark s m i := by decide
+      coreMark s m i := by decide +kernel
 
 def transformed := transform (frame rawContext) rawTuple
 

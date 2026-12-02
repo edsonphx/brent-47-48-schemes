@@ -25,7 +25,7 @@ def selectedRow (i : Fin 448) : Fin 296 :=
   OddRankWitness.rowIndex (OddRuling.selected i)
 
 theorem selected_no_quadratic :
-    ∀ i : Fin 448, i.val < 447 → (selectedRow i).val < 264 := by decide
+    ∀ i : Fin 448, i.val < 447 → (selectedRow i).val < 264 := by decide +kernel
 
 def P {R : Type*} [CommRing R] (a : Data R)
     (i j : Fin 448) : MvPolynomial (Fin 2) R :=

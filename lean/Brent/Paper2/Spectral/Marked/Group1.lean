@@ -86,7 +86,7 @@ set_option maxHeartbeats 0 in
 theorem ref1_binding :
     ∀ i j : Fin 8,
       ref1 i j = slice1 4 i j + 2*slice1 5 i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -94,7 +94,7 @@ theorem generator1_binding :
     ∀ i j : Fin 8,
       (generator1 * ref1) i j =
         slice1 6 i j + 3*slice1 7 i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -102,7 +102,7 @@ theorem ref1_inverse_entries :
     ∀ i j : Fin 8,
       (ref1 * refInv1) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j ∧
       (refInv1 * ref1) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -110,16 +110,16 @@ theorem B1_inverse_entries :
     ∀ i j : Fin 8,
       (B1 * BInv1) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j ∧
       (BInv1 * B1) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem generator1_eigenbasis :
     ∀ i j : Fin 8, (generator1 * B1) i j = B1 i j * roots1 j := by
-  decide
+  decide +kernel
 
 theorem roots1_distinct : ∀ i j : Fin 8, i ≠ j → roots1 i ≠ roots1 j := by
-  decide
+  decide +kernel
 
 def refUnit1 : (Matrix (Fin 8) (Fin 8) Rat)ˣ where
   val := ref1

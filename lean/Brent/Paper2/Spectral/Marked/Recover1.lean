@@ -21,7 +21,7 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem ref1_factor_entries : ∀ i j : Fin 8,
     ref1 i j = (B1*Matrix.diagonal weight1*C1) i j := by
-  decide
+  decide +kernel
 
 theorem ref1_factor :
     (refUnit1 : Matrix (Fin 8) (Fin 8) Rat) =

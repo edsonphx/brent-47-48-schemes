@@ -43,14 +43,14 @@ set_option maxRecDepth 1000000 in
 theorem mark_section : ∀ q : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
     coreMark q m i =
       fractionMark (NormalizedSection.num (NormalizedSection.factor q m i))
-        (NormalizedSection.den (NormalizedSection.factor q m i)) := by decide
+        (NormalizedSection.den (NormalizedSection.factor q m i)) := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem mark_tensor : ∀ e : Equation,
     coreAggregate coreMark e =
       fractionMark (ActualTransport.actual.tensorNum e)
-        (ActualTransport.actual.tensorDen e) := by decide
+        (ActualTransport.actual.tensorDen e) := by decide +kernel
 
 theorem sparse_core (q : Fin 16) (m : Fin 3) (i : Fin 16) :
     sparseMark (coreLabels q) m i=mappedCore vMark coreMark q m i := by

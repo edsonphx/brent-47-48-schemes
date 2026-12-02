@@ -72,42 +72,42 @@ set_option maxHeartbeats 0 in
 theorem mark_0u : ∀ s i : Fin 8,
     markCandidate 0 s .u i =
       ActualCore.markFactor (slot 0 s .u i) := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem mark_0v : ∀ s i : Fin 8,
     markCandidate 0 s .v i =
       ActualCore.markFactor (slot 0 s .v i) := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem mark_0w : ∀ s i : Fin 8,
     markCandidate 0 s .w i =
       ActualCore.markFactor (slot 0 s .w i) := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem mark_1u : ∀ s i : Fin 8,
     markCandidate 1 s .u i =
       ActualCore.markFactor (slot 1 s .u i) := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem mark_1v : ∀ s i : Fin 8,
     markCandidate 1 s .v i =
       ActualCore.markFactor (slot 1 s .v i) := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem mark_1w : ∀ s i : Fin 8,
     markCandidate 1 s .w i =
       ActualCore.markFactor (slot 1 s .w i) := by
-  decide
+  decide +kernel
 
 theorem markCandidate_eq (g : Fin 2) (s : Fin 8) (m : Mode) (i : Fin 8) :
     markCandidate g s m i = ActualCore.markFactor (slot g s m i) := by

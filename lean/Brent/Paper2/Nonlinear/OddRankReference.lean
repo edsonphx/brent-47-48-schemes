@@ -234,14 +234,14 @@ theorem anchor_ref_entries : ∀ t : Fin 2, ∀ i j : Fin 8,
     refR anchor a i j=b.r i j ∧
     refU anchor a i j=b.u i j ∧
     refJ0 anchor a i j=b.j0 i j ∧
-    refJ1 anchor a i j=b.j1 i j := by decide
+    refJ1 anchor a i j=b.j1 i j := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem anchor_ref_scalars : ∀ t : Fin 2,
     let a := if t=0 then OddRuling.ell else OddRuling.mu
     let b := OddRuling.ref a
-    refS anchor a=b.s ∧ refB anchor a=b.b := by decide
+    refS anchor a=b.s ∧ refB anchor a=b.b := by decide +kernel
 
 theorem leftR_archive : MatAt (ctx o) (refR base firstRoot) OddRuling.leftRef.r := by
   intro i j

@@ -172,7 +172,7 @@ set_option maxHeartbeats 0 in
 theorem old_anchor_nonzero (g : Fin 2) :
     (Receiving.aggregate Receiving.anchorSource Receiving.anchorInput g
       (oldRefIndex g)).det≠0 := by
-  fin_cases g <;> decide
+  fin_cases g <;> decide +kernel
 
 theorem oldReference_nonzero (g : Fin 2) : (oldReference g).det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det (oldReference g)).mp

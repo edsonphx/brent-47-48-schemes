@@ -29,7 +29,7 @@ def normalScale : Rat := (minor markedJet).snd
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem normalScale_nonzero : normalScale≠0 := by decide
+theorem normalScale_nonzero : normalScale≠0 := by decide +kernel
 
 noncomputable def parameter : Hull :=
   C normalScale⁻¹ * RelativeTarget.solution h

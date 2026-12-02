@@ -27,7 +27,7 @@ def evenKrylov {F : Type*} [CommRing F]
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem even_anchor_nonzero : (evenKrylov Z0).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem even_regular : RegularAt.MatAt ctx (evenKrylov Z) (evenKrylov Z0) :=
   fun i j => matrix_pow_regular ctx Z_regular i.val 0 (Fin.ofNat 8 j.val)

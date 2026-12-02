@@ -6,9 +6,9 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem normal_steps : ∀ i : Fin 2304, checkStep 3 normalRow normalTrace i=true := by decide
-theorem normal_pivots : ∀ i : Fin 1805, checkPivot 3 normalTrace i=true := by decide
-theorem normal_cover : ∀ i : Fin 2304, checkCover normalTrace i=true := by decide
+theorem normal_steps : ∀ i : Fin 2304, checkStep 3 normalRow normalTrace i=true := by decide +kernel
+theorem normal_pivots : ∀ i : Fin 1805, checkPivot 3 normalTrace i=true := by decide +kernel
+theorem normal_cover : ∀ i : Fin 2304, checkCover normalTrace i=true := by decide +kernel
 theorem normal_order : ∀ i : Fin 1804, checkOrder normalTrace i=true := by decide
 
 theorem normal_mod3 :

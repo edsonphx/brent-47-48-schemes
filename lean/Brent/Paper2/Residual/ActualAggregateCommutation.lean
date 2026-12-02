@@ -51,7 +51,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem col_anchor_nonzero (l : Fin 2) :
     (Matrix.of (fun i j : I => (RationalAnchor.gen l^j.val) i 0)).det≠0 := by
-  fin_cases l <;> decide
+  fin_cases l <;> decide +kernel
 
 theorem col_unit (l : Fin 2) : IsUnit (colK (gen l)) := by
   apply reference_unit

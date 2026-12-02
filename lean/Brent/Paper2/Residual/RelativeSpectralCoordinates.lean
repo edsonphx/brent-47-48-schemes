@@ -76,17 +76,17 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem krylov_anchor_nonzero (g : Fin 2) :
     (krylov (RationalAnchor.gen g)).det≠0 := by
-  fin_cases g <;> decide
+  fin_cases g <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem fixed_weights_four : ∀ g : Fin 2,∀ l : Fin 4,
-    RationalAnchor.coefficients g 4 l=if l=0 then 1 else 0 := by decide
+    RationalAnchor.coefficients g 4 l=if l=0 then 1 else 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem fixed_weights_six : ∀ g : Fin 2,∀ l : Fin 4,
-    RationalAnchor.coefficients g 6 l=if l=0 then 1 else 0 := by decide
+    RationalAnchor.coefficients g 6 l=if l=0 then 1 else 0 := by decide +kernel
 
 end Anchor
 

@@ -183,7 +183,7 @@ set_option maxHeartbeats 0 in
 theorem firstPivot_certificate :
     RationalReduction.good (p:=3943) firstPivotReplay ∧
       RationalReduction.red (p:=3943) firstPivotReplay=(600 : ActualAnchor.F) := by
-  decide
+  decide +kernel
 
 theorem first_row_binding : ∀ j : Fin 3,
     RationalReduction.good (p:=3943) (physicalJac 0 j) ∧

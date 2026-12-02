@@ -5,6 +5,6 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem dps48_order_checked : ∀ i : Fin 2152, checkOrder dpsTrace i = true := by decide
+theorem dps48_order_checked : ∀ i : Fin 2152, checkOrder dpsTrace i = true := by decide +kernel
 
 end Brent.Paper2
