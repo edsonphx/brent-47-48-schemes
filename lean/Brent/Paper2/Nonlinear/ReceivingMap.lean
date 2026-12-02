@@ -49,6 +49,27 @@ def total (s : Source K) (h : Fin 8) : M8 :=
 theorem total_identity (s : Source K) (v : Input K) (h : Fin 8) :
     aggregate s v 0 h+aggregate s v 1 h=total s h := by
   by_cases hh : h.val<4 <;> simp [aggregate,total,hh] <;> abel
+/-- The graph multiplier is literally the identity wherever Q is
+a unit. This uses the actual root-free source, with no root choice. -/
+theorem S_graph_value (s : Source K) (v : Input K) (hu : v.u=0) :
+    S s v=Q s.base := by
+  simp [S,cache_eq,hu]
+
+theorem L_graph_value (s : Source K) (v : Input K) (hu : v.u=0)
+    (hQ : (Q s.base).det≠0) : L s v=1 := by
+  rw [L,cache_eq,S_graph_value s v hu,inv_right _ hQ]
+
+/-- At zero receiving coordinates the original receiver is recovered
+even before restricting to the open determinant chart. -/
+theorem receiving_zero_coordinates (s : Source K) (v : Input K)
+    (ha : v.a=0) (hb : v.b=0) (h : Fin 4) :
+    receiving s v h=R s.base.physical h := by
+  have hmn : mn s v=0 := by simp [mn,ha,hb]
+  have hw : ∀ j : Fin 4, oddMix s v j=0 := by
+    intro j
+    simp [oddMix,ha,hb,hmn]
+  fin_cases h <;> simp [receiving,cache_eq,ha,hb,hmn,hw]
+
 def sliceChange (t : Fin 8 → M8 (K:=K)) (h : Fin 8) : M8 :=
   if h=6 then t 6+3 • t 7 else t h
 end Brent.Paper2.Nonlinear.Receiving
