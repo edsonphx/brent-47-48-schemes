@@ -850,6 +850,7 @@
       "Brent.Paper2.Nonlinear.ActualCrossReduction"
     ],
     "audits": [
+      "CubicAdjugatePolarizationAudit",
       "PhysicalResolventBalanceAudit"
     ]
   }
