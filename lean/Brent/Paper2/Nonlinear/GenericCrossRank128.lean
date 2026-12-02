@@ -47,10 +47,8 @@ theorem restricted_inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 128,
   exact congrFun (congrFun h i) j
 
 theorem restricted_det_ne (g : Fin 2) : (restrictedMinor g).det ≠ 0 := by
-  intro hz
-  have h := congrArg Matrix.det (Matrix.ext (restricted_inverse_entries g))
-  rw [Matrix.det_mul, hz, mul_zero, Matrix.det_one] at h
-  exact zero_ne_one h
+  obtain ⟨B, hB⟩ := restricted_left_inverse g
+  exact Residual.MatrixCertificate.det_ne_zero_of_left_inverse _ B hB
 
 theorem restricted_entry (g : Fin 2) (i k : Fin 128) :
     restrictedMinor g i k =
@@ -115,8 +113,13 @@ theorem residue_kernel (g : Fin 2) (w : Fin 160 → E)
       row80 witness g (coords j).1 (coords j).2 (rowIndex j)
         (retained k) * w (retained k)) = 0 at hp
     simpa only [restricted_entry, j] using hp
-  have hz := Closure.mulVec_zero_of_unit_det (restrictedMinor g)
-    (Ne.isUnit (restricted_det_ne g)) _ hr
+  obtain ⟨B, hB⟩ := restricted_left_inverse g
+  have hz : (fun k => w (retained k)) = 0 := by
+    calc
+      (fun k => w (retained k)) = (B * restrictedMinor g).mulVec (fun k => w (retained k)) := by
+        rw [hB, Matrix.one_mulVec]
+      _ = 0 := by
+        rw [← Matrix.mulVec_mulVec, hr, Matrix.mulVec_zero]
   funext j
   obtain ⟨k, rfl⟩ := partition.surjective j
   cases k with

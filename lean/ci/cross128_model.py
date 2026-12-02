@@ -117,6 +117,38 @@ def restricted_minor(g):
     return rows
 
 
+def schur_certificate(minor):
+    """Eliminate the first channel using four sets of 16 scalar equations."""
+    pivot_rows = [i for i, row in enumerate(selected())
+                  if row // 48 < 4 and row % 48 < 16]
+    assert len(pivot_rows) == 64
+    pivot_set = set(pivot_rows)
+    order = pivot_rows + [i for i in range(128) if i not in pivot_set]
+    rows = [minor[i] for i in order]
+    leading = [[rows[16 * i][16 * j] for j in range(4)] for i in range(4)]
+    assert all(rows[i][j] == leading[i // 16][j // 16] * (i % 16 == j % 16)
+               for i in range(64) for j in range(64))
+    leading_inverse = m.inverse(leading)
+    assert m.mul(leading_inverse, leading) == m.eye(4)
+    upper_right = [row[64:] for row in rows[:64]]
+    lower_left = [row[:64] for row in rows[64:]]
+    lower_right = [row[64:] for row in rows[64:]]
+    solved = [[sum(leading_inverse[i // 16][k] * upper_right[16 * k + i % 16][j]
+                   for k in range(4)) % m.P for j in range(64)] for i in range(64)]
+    leading_block = [row[:64] for row in rows[:64]]
+    assert m.mul(leading_block, solved) == upper_right
+    reduced = m.sub(lower_right, m.mul(lower_left, solved))
+    reduced_inverse = m.inverse(reduced)
+    assert m.mul(reduced_inverse, reduced) == m.eye(64)
+    inversions = sum(a > b for i, a in enumerate(order) for b in order[i + 1:])
+    sign = (-1) ** inversions
+    assert m.det(minor) == sign * pow(m.det(leading), 16, m.P) * m.det(reduced) % m.P
+    return leading, reduced
+
+
 if __name__ == "__main__":
     for g in range(2):
-        print("restrictedMinor", g, "det", m.det(restricted_minor(g)))
+        minor = restricted_minor(g)
+        leading, reduced = schur_certificate(minor)
+        print("restrictedMinor", g, "det", m.det(minor),
+              "leading 4x4 det", m.det(leading), "Schur 64x64 det", m.det(reduced))
