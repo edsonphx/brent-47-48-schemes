@@ -193,7 +193,7 @@ theorem weighted_binding :
     Matrix.map_neg,← A]
   rw [← root_sum]
   simp only [add_smul,Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,
-    Matrix.smul_mul,smul_neg]
+    Matrix.smul_mul,smul_neg,mul_assoc]
   module
 
 end
