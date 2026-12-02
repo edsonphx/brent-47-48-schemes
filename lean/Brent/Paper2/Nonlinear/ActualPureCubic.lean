@@ -151,6 +151,45 @@ theorem L_balanced (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     exact zero_ne_one hi
   exact mul_right_cancel₀ hn h
 
+/-- The physical reference direction has equal block determinants
+on the Gram unit open, without an intertwiner, a second root, or a
+unit assumption on the donor resolvent. The Gram unit itself implies
+the reference unit by multiplicativity of the determinant. -/
+theorem reference_direction_balanced (b : GraphBase K) (u : UnitOpen b.physical)
+    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
+    (hr : b.r≠0) (x : K) (hL : (Lfull b x).det≠0) :
+    balanced (refU b x) := by
+  have hR : (refR b x).det≠0 := by
+    intro hz
+    apply hL
+    rw [Lfull,Matrix.det_mul,Matrix.det_transpose,hz,zero_mul]
+  have hZdet (g : Fin 2) :
+      (block (weightedZ b) g).det=
+        pf (block (weightedZ b) g)*pf (block (weightedZ b) g) := by
+    let M := block (weightedZ b) g
+    change M.det=pf M*pf M
+    rw [← SmallDet.det4_eq]
+    have e := SkewProduct.pfaffian_square (entries M)
+    rwa [← skew_of_transpose M (Z_block_skew b u hd hc hr g)] at e
+  have hZ : balanced (weightedZ b) := by
+    unfold balanced
+    rw [hZdet 0,hZdet 1,pfZ_common b u hd hc hr]
+  rw [← PhysicalReference.reference_pairing b x hL] at hZ
+  unfold balanced at hZ
+  rw [block_mul _ _ (L_even b x),block_mul _ _ (L_even b x),
+    Matrix.det_mul,Matrix.det_mul] at hZ
+  have hb := L_balanced b u x hR
+  unfold balanced at hb
+  rw [hb] at hZ
+  have hi := congrArg Matrix.det (block_right_inv (Lfull b x)
+    (L_even b x) hL 1)
+  rw [Matrix.det_mul,Matrix.det_one] at hi
+  have hn : (block (Lfull b x) 1).det≠0 := by
+    intro hz
+    rw [hz,zero_mul] at hi
+    exact zero_ne_one hi
+  exact mul_left_cancel₀ hn hZ
+
 /-- The actual pure polarization vanishes across the two parity
 blocks. The only field assumptions are the physical open units
 already used to construct the reference inverse. -/
