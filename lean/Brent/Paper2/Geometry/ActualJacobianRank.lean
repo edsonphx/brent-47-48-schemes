@@ -91,7 +91,7 @@ def evaluated (i : Fin 151) (e : E48) : Int :=
 
 theorem sum_modes (f : Mode → Int) : (∑ m,f m)=f .u+f .v+f .w := by
   rw [show (Finset.univ : Finset Mode)={.u,.v,.w} by decide]
-  simp
+  simp [add_assoc]
 
 theorem evaluated_eq (i : Fin 151) (e : E48) :
     (JInt*KInt.transpose) e i=evaluated i e := by
