@@ -125,3 +125,12 @@ lean_lib RelativeMovingRegularAudit
 
 @[default_target]
 lean_lib RelativeReceivingRootAudit
+
+@[default_target]
+lean_lib EtaAnchorCertificatesAudit
+
+@[default_target]
+lean_lib RationalAnchorSlicesAudit
+
+@[default_target]
+lean_lib RelativeAggregateRegularAudit
