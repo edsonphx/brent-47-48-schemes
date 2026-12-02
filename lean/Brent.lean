@@ -495,3 +495,14 @@ import Brent.Paper2.Nonlinear.WeightedCrossProjector
 import Brent.Paper2.Nonlinear.WeightedCrossRank
 import Brent.Paper2.Nonlinear.MappedActualCubic
 import Brent.Paper2.Nonlinear.ActualWeightedSpectral
+import Brent.Paper2.Nonlinear.Agent25SpectralGauge
+import Brent.Paper2.Nonlinear.Agent26CrossBoundaryAxis
+import Brent.Paper2.Nonlinear.Agent26CrossBoundaryRootJet
+import Brent.Paper2.Nonlinear.Agent27RankSource
+import Brent.Paper2.Nonlinear.Agent27RankPhysical
+import Brent.Paper2.Nonlinear.Agent27RankReference
+import Brent.Paper2.Nonlinear.Agent28OddJetClearing
+import Brent.Paper2.Nonlinear.Agent28OddJetDonor
+import Brent.Paper2.Nonlinear.Agent29FinalBoundary
+import Brent.Paper2.Nonlinear.Agent29FinalBoundaryTransfer
+import Brent.Paper2.Nonlinear.ActualWeightedCrossKernel
