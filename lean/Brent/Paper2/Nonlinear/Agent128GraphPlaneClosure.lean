@@ -53,7 +53,8 @@ theorem sandwich_of_common_reference (P H J A B : M8 (K:=K)) (q : K)
     calc
       _ = C*(X*Y) := by rw [← hx.eq]; noncomm_ring
       _ = C*(Y*X) := by rw [hAB.eq]
-      _ = _ := by rw [hy.eq]; noncomm_ring
+      _ = (C*Y)*X := by noncomm_ring
+      _ = _ := by rw [hy.eq]
   have hbind (E F : M8) :
       (E*U)*C*(F*U)=(E*J*F)*U := by
     calc
@@ -108,7 +109,8 @@ theorem graph_plane_cubic (b : GraphBase K) (u : GraphOpen b) (a t : K)
     rw [receiving_one_as_moved_pencil b u a t hQ hu ht hl hp hg]
     exact CubicBalance.balanced_donor_pencil _ hg.physical _ _
   change cubic s v=0
-  rw [ActualCubic.cubic_binding s v u.physical hδ hN (hS ▸ hQ),
+  have hSu : (S s v).det≠0 := by rw [hS]; exact hQ
+  rw [ActualCubic.cubic_binding s v u.physical hδ hN hSu,
     ActualCubic.detDiff_zero _ hb,mul_zero]
 
 /-- Actual normalized receiving cross and odd numerator evaluations
