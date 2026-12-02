@@ -33,14 +33,32 @@ theorem shiftJet_L_commute (b : GraphBase K) (p l m : K)
   congr 1
   abel
 
+/-- The right inverse equation is intrinsic to the root-free path.
+It does not require a splitting field, distinct roots, or Vieta
+relations: the moving direction is a polynomial in X, as is Q. -/
+theorem epsL_right_binding_rootfree (b : GraphBase K) (p : K)
+    (hQ : (Q b).det≠0) :
+    epsL b p*epsS b p=dj (Q b) 0 := by
+  have hX : Commute (X b) (X b) := rfl
+  have hXQ : Commute (X b) (Q b) := by
+    rw [Q,cache_eq]
+    exact ((hX.mul_right hX).sub_right
+      (DonorCompatibility.commute_smul _ _ _ hX)).sub_right
+      (DonorCompatibility.commute_smul _ _ _
+        (DonorCompatibility.commute_one (X b)))
+  have hdir : Commute (Q b) (dir b p) :=
+    (DonorCompatibility.commute_one (Q b)).sub_right
+      (DonorCompatibility.commute_smul _ _ _ hXQ.symm)
+  have hmul : inv (Q b)*dir b p*Q b=dir b p := by
+    rw [mul_assoc,← hdir.eq,← mul_assoc,inv_left _ hQ,one_mul]
+  simp only [epsL,epsS,dj_mul,one_mul,neg_mul,hmul,add_neg_cancel]
+
+/-- Compatibility with callers using the old split-root interface. -/
 theorem epsL_right_binding (b : GraphBase K) (p l m : K)
     (hQ : (Q b).det≠0) (hne : l≠m)
     (hs : l+m= -cg b.physical) (hp : l*m= -b.A) :
-    epsL b p*epsS b p=dj (Q b) 0 := by
-  have hc := (shiftJet_L_commute b p l m hQ).symm.mul_right
-    (shiftJet_L_commute b p m l hQ).symm
-  rw [← shiftJet_product b p l m hne hs hp,hc.eq,
-    shiftJet_product b p l m hne hs hp,L_binding b p hQ]
+    epsL b p*epsS b p=dj (Q b) 0 :=
+  epsL_right_binding_rootfree b p hQ
 
 /-- The actual chart U has the same first jet as the root-free
 physical multiplier times the complementary shifted donor factor. -/
@@ -68,7 +86,7 @@ theorem movingU_physical (b : GraphBase K) (u : UnitOpen b.physical)
             noncomm_ring
       _ = _ := by
         rw [shiftJet_product b p l m hne hs hp,
-          epsL_right_binding b p l m hQ hne hs hp]
+          epsL_right_binding_rootfree b p hQ]
         simp [dj_mul,weightedZ,cache_eq,mul_assoc]
   change dj A B*N=dj (weightedZ b) 0 at hN
   change Worker17.inverseJet A B*dj (weightedZ b) 0=N
