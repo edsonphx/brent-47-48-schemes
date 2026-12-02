@@ -141,6 +141,36 @@ theorem cancel_scalar (q : Extension) (hq : q≠0) (B C : M)
   apply mul_left_cancel₀ hq
   exact congrFun (congrFun h i) j
 
+/-- Cancel the original pencil scalars in a single cross equation.
+The auxiliary inverse and physical pencil both commute with the same numerator. -/
+theorem cross_normalization (W H J N : M) (q t : Extension)
+    (hq : q≠0) (ht : t≠0)
+    (hH : H=W+t • (1 : M))
+    (hWJ : W*J=q • (1 : M)) (hJW : J*W=q • (1 : M))
+    (hc : CommutatorIdentities.cross H J N=0) :
+    Commute J N ∧ Commute W N := by
+  have jcomm (N : M) (h : CommutatorIdentities.cross H J N=0) : Commute J N := by
+    have he : H*J*N=N*J*H := sub_eq_zero.mp h
+    have hL : H*J=q • (1:M)+t • J := by
+      rw [hH,Matrix.add_mul,Matrix.smul_mul,one_mul,hWJ]
+    have hR : J*H=q • (1:M)+t • J := by
+      rw [hH,Matrix.mul_add,Matrix.mul_smul,mul_one,hJW]
+    rw [hL,mul_assoc N J H,hR] at he
+    simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
+      one_mul,mul_one] at he
+    exact cancel_scalar t ht _ _ (add_left_cancel he)
+  have wcomm (N : M) (h : Commute J N) : Commute W N := by
+    show W*N=N*W
+    apply cancel_scalar q hq
+    calc
+      q • (W*N) = W*(N*J)*W := by
+        rw [mul_assoc W (N*J) W,mul_assoc N J W,hJW,
+          Matrix.mul_smul,mul_one,Matrix.mul_smul]
+      _ = W*(J*N)*W := by rw [h.eq]
+      _ = q • (N*W) := by
+        rw [← mul_assoc W J N,hWJ,Matrix.smul_mul,one_mul,Matrix.smul_mul]
+  exact ⟨jcomm N hc,wcomm N (jcomm N hc)⟩
+
 /-- Algebraic change of normalization. No geometric statement is
 used in this lemma. Only the two actual inverse identities and the
 nonzero scalars are consumed. -/
@@ -152,29 +182,9 @@ theorem normalization (W H J N0 N1 : M) (q t : Extension)
     (h1 : CommutatorIdentities.cross H J N1=0)
     (ho : CommutatorIdentities.odd N0 N1 J=0) :
     Commute W N0 ∧ Commute W N1 ∧ Commute N0 N1 := by
-  have jcomm (N : M) (h : CommutatorIdentities.cross H J N=0) : Commute J N := by
-    have he : H*J*N=N*J*H := sub_eq_zero.mp h
-    have hL : H*J=q • (1:M)+t • J := by
-      rw [hH,Matrix.add_mul,Matrix.smul_mul,one_mul,hWJ]
-    have hR : J*H=q • (1:M)+t • J := by
-      rw [hH,Matrix.mul_add,Matrix.mul_smul,mul_one,hJW]
-    rw [hL,mul_assoc N J H,hR] at he
-    simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-      one_mul,mul_one] at he
-    exact cancel_scalar t ht _ _ (add_left_cancel he)
-  have hJ0 := jcomm N0 h0
-  have hJ1 := jcomm N1 h1
-  have wcomm (N : M) (h : Commute J N) : Commute W N := by
-    show W*N=N*W
-    apply cancel_scalar q hq
-    calc
-      q • (W*N) = W*(N*J)*W := by
-        rw [mul_assoc W (N*J) W,mul_assoc N J W,hJW,
-          Matrix.mul_smul,mul_one,Matrix.mul_smul]
-      _ = W*(J*N)*W := by rw [h.eq]
-      _ = q • (N*W) := by
-        rw [← mul_assoc W J N,hWJ,Matrix.smul_mul,one_mul,Matrix.smul_mul]
-  refine ⟨wcomm N0 hJ0,wcomm N1 hJ1,?_⟩
+  obtain ⟨hJ0,hW0⟩ := cross_normalization W H J N0 q t hq ht hH hWJ hJW h0
+  obtain ⟨hJ1,hW1⟩ := cross_normalization W H J N1 q t hq ht hH hWJ hJW h1
+  refine ⟨hW0,hW1,?_⟩
   show N0*N1=N1*N0
   apply cancel_scalar q hq
   have he : N0*J*N1=N1*J*N0 := sub_eq_zero.mp ho
@@ -187,16 +197,14 @@ theorem normalization (W H J N0 N1 : M) (q t : Extension)
       rw [mul_assoc N1 J N0,hJ0.eq,← mul_assoc N1 N0 J,
         mul_assoc (N1*N0) J W,hJW,Matrix.mul_smul,mul_one]
 
-/-- Transport the two reduced coefficient families back to the
-original four matrices and the original receiving reference. -/
-theorem original_commutes (hc : CrossZeros) (ho : OddZeros) :
-    Commute (V 0*Fref) (V 2*Fref) ∧
-    Commute (V 2*Fref) (V 3*Fref) := by
+/-- The two normalized physical pencils and their original common inverse. -/
+theorem normalized_pencil_identities :
+    Hm*Fref=Hl*Fref+(emm-ell) • (1 : M) ∧
+    (Hl*Fref)*(Iref*Jl)=ql • (1 : M) ∧
+    (Iref*Jl)*(Hl*Fref)=ql • (1 : M) := by
   let W := Hl*Fref
   let H := Hm*Fref
   let J := Iref*Jl
-  let B := N 0*Fref
-  let C := N 1*Fref
   have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
   have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
   have hH : H=W+(emm-ell) • (1 : M) := by
@@ -214,27 +222,70 @@ theorem original_commutes (hc : CrossZeros) (ho : OddZeros) :
     calc
       _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
       _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hTriple (X Y : M) :
-      (X*Fref)*(Iref*Jl)*(Y*Fref)=(X*Jl*Y)*Fref := by
-    calc
-      _ = (X*(Fref*Iref)*Jl*Y)*Fref := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one]
+  exact ⟨hH,hWJ,hJW⟩
+
+theorem normalized_triple_binding (X Y : M) :
+    (X*Fref)*(Iref*Jl)*(Y*Fref)=(X*Jl*Y)*Fref := by
+  calc
+    _ = (X*(Fref*Iref)*Jl*Y)*Fref := by noncomm_ring
+    _ = _ := by rw [show Fref*Iref=1 from inv_left _ Iref_nonzero,mul_one]
+
+/-- Recover the original receiving commutation from a normalized cross
+equation, for either original odd slice and without an odd-commutator premise. -/
+theorem original_cross_of_normalized (h : Fin 2)
+    (hc : Commute (Hl*Fref) (N h*Fref)) :
+    Commute (V 0*Fref) (V (ActualNumerators.oddIndex h)*Fref) := by
+  have hW : Hl*Fref=V 0*Fref+ell • (1 : M) := by
+    rw [← even_binding.1,Matrix.add_mul,Matrix.smul_mul,
+      show V 1*Fref=1 from inv_right _ Iref_nonzero]
+  have hB : N h*Fref=qoActual • (V (ActualNumerators.oddIndex h)*Fref) := by
+    rw [odd_binding_actual,Matrix.smul_mul]
+  have he := hc.eq
+  rw [hW,hB] at he
+  simp only [Matrix.mul_smul,Matrix.smul_mul] at he
+  have he := cancel_scalar _ qo_nonzero _ _ he
+  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
+    Matrix.one_mul,Matrix.mul_one] at he
+  exact add_right_cancel he
+
+theorem original_cross_of_reduced (h : Fin 2)
+    (hc : CommutatorIdentities.cross Hm Jl (N h)=0) :
+    Commute (V 0*Fref) (V (ActualNumerators.oddIndex h)*Fref) := by
+  obtain ⟨hH,hWJ,hJW⟩ := normalized_pencil_identities
+  have hx : CommutatorIdentities.cross (Hm*Fref) (Iref*Jl) (N h*Fref)=0 := by
+    have he : Hm*Jl*N h=N h*Jl*Hm := sub_eq_zero.mp hc
+    change (Hm*Fref)*(Iref*Jl)*(N h*Fref)-
+      (N h*Fref)*(Iref*Jl)*(Hm*Fref)=0
+    simp only [normalized_triple_binding,he,sub_self]
+  exact original_cross_of_normalized h
+    (cross_normalization (Hl*Fref) (Hm*Fref) (Iref*Jl) (N h*Fref)
+      ql (emm-ell) ql_nonzero (sub_ne_zero.mpr roots_distinct.symm)
+      hH hWJ hJW hx).2
+
+/-- Transport the two reduced coefficient families back to the
+original four matrices and the original receiving reference. -/
+theorem original_commutes (hc : CrossZeros) (ho : OddZeros) :
+    Commute (V 0*Fref) (V 2*Fref) ∧
+    Commute (V 2*Fref) (V 3*Fref) := by
+  let W := Hl*Fref
+  let H := Hm*Fref
+  let J := Iref*Jl
+  let B := N 0*Fref
+  let C := N 1*Fref
+  obtain ⟨hH,hWJ,hJW⟩ := normalized_pencil_identities
   have hx (i : Fin 2) :
       CommutatorIdentities.cross H J (N i*Fref)=0 := by
     have he : Hm*Jl*N i=N i*Jl*Hm := sub_eq_zero.mp (cross_left hc i)
     change (Hm*Fref)*(Iref*Jl)*(N i*Fref)-
       (N i*Fref)*(Iref*Jl)*(Hm*Fref)=0
-    simp only [hTriple,he,sub_self]
+    simp only [normalized_triple_binding,he,sub_self]
   have hy : CommutatorIdentities.odd B C J=0 := by
     have he : N 0*Jl*N 1=N 1*Jl*N 0 := sub_eq_zero.mp (odd_left ho)
     change (N 0*Fref)*(Iref*Jl)*(N 1*Fref)-
       (N 1*Fref)*(Iref*Jl)*(N 0*Fref)=0
-    simp only [hTriple,he,sub_self]
+    simp only [normalized_triple_binding,he,sub_self]
   obtain ⟨hb,_,hbc⟩ := normalization W H J B C ql (emm-ell)
     ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hH hWJ hJW (hx 0) (hx 1) hy
-  have hW : W=V 0*Fref+ell • (1 : M) := by
-    dsimp [W]
-    rw [← even_binding.1,Matrix.add_mul,Matrix.smul_mul,hIF]
   have hB : B=qoActual • (V 2*Fref) := by
     simpa [B,ActualNumerators.oddIndex,Matrix.smul_mul] using
       congrArg (fun X : M => X*Fref) (odd_binding_actual 0)
@@ -242,13 +293,7 @@ theorem original_commutes (hc : CrossZeros) (ho : OddZeros) :
     simpa [C,ActualNumerators.oddIndex,Matrix.smul_mul] using
       congrArg (fun X : M => X*Fref) (odd_binding_actual 1)
   constructor
-  · have he := hb.eq
-    rw [hW,hB] at he
-    simp only [Matrix.mul_smul,Matrix.smul_mul] at he
-    have he := cancel_scalar _ qo_nonzero _ _ he
-    simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-      Matrix.one_mul,Matrix.mul_one] at he
-    exact add_right_cancel he
+  · exact original_cross_of_normalized 0 hb
   · have he := hbc.eq
     rw [hB,hC] at he
     simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul] at he
