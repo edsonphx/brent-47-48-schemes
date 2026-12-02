@@ -130,8 +130,8 @@ theorem marked_odd_of_certificate (ha : Agent66Completion.SingleAxis)
 theorem dimension_rank_of_single_axis_certificate
     (ha : Agent66Completion.SingleAxis) (h : Certificate) :
     ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
-  Agent66Completion.dimension_rank_of_single_axis_left_evaluation ha
-    (marked_odd_of_certificate ha h)
+  ActualReceiverFinalComposition.dimension_and_rank_of_two_commutes
+    (first_cross_of_single_axis ha) (commute_of_certificate h)
 
 end
 end Brent.Paper2.Nonlinear.Agent85CyclicVector
