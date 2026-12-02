@@ -73,6 +73,8 @@ import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
 import Brent.Paper2.Nonlinear.DonorInverse
 import Brent.Paper2.Nonlinear.DotSeparatedList
 import Brent.Paper2.Nonlinear.DotSeparatedString
+import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
 import Brent.Paper2.Nonlinear.EtaCorrectionData
 import Brent.Paper2.Nonlinear.EtaDivisionData
 import Brent.Paper2.Nonlinear.EtaPolynomialData
@@ -86,11 +88,13 @@ import Brent.Paper2.Nonlinear.MatrixPencilSpectralTransfer
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.OddGraphJetRows
+import Brent.Paper2.Nonlinear.OddJetOperator
 import Brent.Paper2.Nonlinear.OddRulingData
 import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
 import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
+import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.ReducedEvenPencil
@@ -101,6 +105,7 @@ import Brent.Paper2.Nonlinear.RegularMatrixTransport
 import Brent.Paper2.Nonlinear.RegularPolynomialTransport
 import Brent.Paper2.Nonlinear.RegularReferenceSandwich
 import Brent.Paper2.Nonlinear.RegularValueTransport
+import Brent.Paper2.Nonlinear.RootFreeEven
 import Brent.Paper2.Nonlinear.RulingDegree
 import Brent.Paper2.Nonlinear.RulingEuclid
 import Brent.Paper2.Nonlinear.SkewDet
@@ -138,8 +143,10 @@ import Brent.Paper2.Spectral.GraphComplement
 import Brent.Paper2.Spectral.GraphOperators
 import Brent.Paper2.Spectral.GraphTransport
 import Brent.Paper2.Spectral.HenselStep
+import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.InvariantGraph
 import Brent.Paper2.Spectral.JointProjectors
+import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Spectral.MatrixPolynomial
 import Brent.Paper2.Spectral.OrderedRootLift
 import Brent.Paper2.Spectral.PairedFrames
@@ -160,6 +167,7 @@ import Brent.RankCertificate
 import Brent.RankReplay
 import Brent.Paper2.Nonlinear.MatrixQuadraticResolvent
 import Brent.Paper2.Nonlinear.OriginalFrameData
+import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.Algebra.LeftLinearRecurrence
 import Brent.LinearAlgebra.IdentityPrefixPivot
 import Brent.LinearAlgebra.BorderedMatrix
