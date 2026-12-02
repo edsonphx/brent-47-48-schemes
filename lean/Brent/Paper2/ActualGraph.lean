@@ -1,11 +1,7 @@
 import Brent.Paper2.GraphScalarCoordinates
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.Ext
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic
 
 /-! Port of the explicit scalar graph formulas from
 certificates/dps48/verify_graph.py and marked-transfer.md.

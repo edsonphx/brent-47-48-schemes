@@ -49,17 +49,11 @@ lean_lib GraphCoordinateAxiomAudit
 @[default_target]
 lean_lib FormalCoordinateFoundationsAudit
 
+lean_lib EvenPencilFrameAudit
+lean_lib HomogeneousGraphParityAudit
+
 @[default_target]
 lean_lib LocalGeometryFoundationsAxiomAudit
-
-@[default_target]
-lean_lib GraphIntertwinerFoundationsAudit
-
-@[default_target]
-lean_lib PhysicalAnchorBindingAudit
-
-@[default_target]
-lean_lib RootFreeEvenAudit
 
 @[default_target]
 lean_lib GermFamilyAudit
@@ -68,6 +62,7 @@ lean_lib GermFamilyAudit
 lean_lib BrentAxiomAudit
 
 lean_lib MatrixQuadraticResolventAudit
+lean_lib ActualAnchorSchurComplementAudit
 
 @[default_target]
 lean_lib OriginalFrameDataAudit
@@ -160,16 +155,25 @@ lean_lib AdjugatePencilCoefficientsAudit
 lean_lib AdjugatePencilGaugeAudit
 
 @[default_target]
+lean_lib RulingGraphAlgebraAudit
+
+@[default_target]
+lean_lib RulingGraphDirectionAudit
+
+@[default_target]
 lean_lib RulingGraphNumeratorAudit
 
 @[default_target]
 lean_lib RulingMatrixUnitsAudit
 
 @[default_target]
-lean_lib RulingGraphAlgebraAudit
+lean_lib GraphIntertwinerFoundationsAudit
 
 @[default_target]
-lean_lib RulingGraphDirectionAudit
+lean_lib PhysicalAnchorBindingAudit
+
+@[default_target]
+lean_lib RootFreeEvenAudit
 
 @[default_target]
 lean_lib EtaAnchorCertificatesAudit
@@ -191,3 +195,18 @@ lean_lib PackedModularWitnessAudit
 
 @[default_target]
 lean_lib RationalReductionArithmeticAudit
+
+@[default_target]
+lean_lib PhysicalReferenceUnitsAudit
+
+@[default_target]
+lean_lib QuarticCoefficientSamplingAudit
+
+@[default_target]
+lean_lib GraphCofactorPolarizationAudit
+
+@[default_target]
+lean_lib QuinticCoefficientSamplingAudit
+
+@[default_target]
+lean_lib DonorDeterminantSourceCoordinatesAudit
