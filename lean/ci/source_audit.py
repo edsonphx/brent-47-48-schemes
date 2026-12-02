@@ -64,6 +64,7 @@ for m,f in mods.items():
         # this exact field access is not a declaration or a trust-gate bypass.
         collector_field = (re.match(r"^\s*for dependency in state\.(axioms) do\s*$", l)
                            if f in {
+                               "lean/AnchorRankAxiomAudit.lean",
                                "lean/BrentAxiomAudit.lean",
                                "lean/GraphCoordinateAxiomAudit.lean",
                                "lean/FormalCoordinateFoundationsAudit.lean",
