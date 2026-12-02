@@ -50,4 +50,37 @@ theorem inverse_factor_eq (D eZ L Q Z eD : Matrix ι ι R)
   (Matrix.inv_eq_left_inv (inverse_factor_left D eZ L Q Z eD hZ heZ heD)).symm
 
 end Matrix
+
+section WeightedCongruence
+variable {F ι : Type*} [Field F] [Fintype ι] [DecidableEq ι]
+
+/-- A scalar inverse and the two inverse diagonal gauges suffice to
+invert a weighted alternating numerator with a known Pfaffian adjugate.
+This identity does not require computing a matrix determinant. -/
+theorem weighted_congruence_inverse_right
+    (C Cinv T A : Matrix ι ι F) (w z p : F)
+    (hC : C * Cinv = 1) (hT : T * A = p • (1 : Matrix ι ι F))
+    (hden : w * z * p ≠ 0) :
+    (w • (C * (z • T) * C)) *
+      ((w * z * p)⁻¹ • (Cinv * A * Cinv)) = 1 := by
+  have hmatrix :
+      (C * T * C) * (Cinv * A * Cinv) = p • (1 : Matrix ι ι F) := by
+    calc
+      _ = C * T * (C * Cinv) * A * Cinv := by simp only [mul_assoc]
+      _ = C * (T * A) * Cinv := by rw [hC, mul_one, mul_assoc C]
+      _ = _ := by
+        rw [hT, Matrix.mul_smul, mul_one, Matrix.smul_mul, hC]
+  have hscalar : w * (z * (w * z * p)⁻¹) * p = 1 := by
+    calc
+      _ = (w * z * p) * (w * z * p)⁻¹ := by ac_rfl
+      _ = 1 := mul_inv_cancel₀ hden
+  calc
+    _ = (w * (z * (w * z * p)⁻¹)) •
+        ((C * T * C) * (Cinv * A * Cinv)) := by
+      simp only [Matrix.mul_smul, Matrix.smul_mul, smul_smul]
+      congr 1
+      ac_rfl
+    _ = _ := by rw [hmatrix, smul_smul, hscalar, one_smul]
+
+end WeightedCongruence
 end Brent.Paper2.Nonlinear.InverseFactorCancellation

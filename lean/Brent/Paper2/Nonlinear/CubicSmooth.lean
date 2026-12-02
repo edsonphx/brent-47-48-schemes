@@ -3,6 +3,7 @@ import Brent.Paper2.Residual.InverseReplay
 import Mathlib.Tactic
 import Brent.Paper2.Closure
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic
 
 /-! Exact projective smoothness certificate for the primitive
 receiving cubic at the actual u=0 specialization. The degree-four
@@ -62,7 +63,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem inverse_entries : ∀ i j : Fin 15,
     (Residual.InverseReplay.inverse minorF*minorF) i j=
-      (1 : Matrix (Fin 15) (Fin 15) F) i j := by decide
+      (1 : Matrix (Fin 15) (Fin 15) F) i j := by decide +kernel
 
 theorem minor_nonzero : minor.det≠0 := by
   apply Residual.ModularMinor.det_int_ne_zero_of_modular (p:=3943)
@@ -70,7 +71,7 @@ theorem minor_nonzero : minor.det≠0 := by
 
 theorem minor_nonzero_cast {K : Type*} [Field K] [CharZero K] :
     (minor.map (Int.castRingHom K)).det≠0 := by
-  rw [← (Int.castRingHom K).map_det]
+  rw [← RingHom.mapMatrix_apply, ← (Int.castRingHom K).map_det]
   change (minor.det : K) ≠ 0
   exact_mod_cast minor_nonzero
 
@@ -82,7 +83,8 @@ theorem eval_column {K : Type*} [Field K] [CharZero K]
       partialDerivative x (colPartial j)*monomial x (exp2 (colMon j)) := by
   fin_cases j <;>
     norm_num [macaulay,monomial,partialDerivative,partials,exp2,exp4,colPartial,colMon,
-      Fin.sum_univ_succ,Fin.forall_fin_succ,Fin.ofNat] <;> ring
+      Fin.sum_univ_succ,Fin.forall_fin_succ,Fin.ofNat,
+      Matrix.cons_val_two] <;> ring
 
 /-- No nonzero projective singular point, over any characteristic
 zero field. Euler's equation is not needed: the three derivatives

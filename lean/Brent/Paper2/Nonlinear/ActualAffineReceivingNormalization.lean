@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.AffineReceivingNormalization
+import Brent.Paper2.Nonlinear.PhysicalWeightedInverse
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
 import Brent.Paper2.Residual.RelativeSpectralCoordinates
 
@@ -39,9 +40,11 @@ theorem Q_anchor_nonzero : (Receiving.Q anchorBase).det ≠ 0 := by
   decide
 
 theorem Q_nonzero : (Receiving.Q g).det ≠ 0 :=
-  ((Matrix.isUnit_iff_isUnit_det (Receiving.Q g)).mp
-    (RelativeSpectralCoordinates.det_unit_of_regular ctx
-      RelativeReceivingRoot.Q_regular Q_anchor_nonzero)).ne_zero
+  PhysicalWeightedInverse.Q_nonzero g
+    (ActualReflectedTarget.graphOpen g RelativeGraphSource.moving_marked)
+    RelativeActualPair.donor_det_nonzero
+    (RelativeGraphSource.ne_of_regular RelativeMovingRegular.r_regular (by decide))
+    ActualOddElimination.etaDen_nonzero
 
 def qInv : M := inv (Receiving.Q g)
 def xInv : M := qInv * Receiving.X g

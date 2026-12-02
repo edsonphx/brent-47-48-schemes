@@ -62,11 +62,21 @@ jobs:
         run: |
           set -o pipefail
           { /usr/bin/time -v lake exe cache get; } 2>&1 | tee ../receipts/cache.log
-      - name: Clean project build
+      - name: Foundational kernel and axiom audit
         working-directory: lean
         run: |
           set -euxo pipefail
           test ! -d .lake/build/lib/lean/Brent
+          lake build +Brent.Paper2.Nonlinear.InverseFactorCancellation \
+            +Brent.Paper2.Spectral.GraphOperators 2>&1 | tee ../receipts/foundational-build.log
+          lake env lean InverseFactorCancellationAudit.lean 2>&1 | tee ../receipts/inverse-factor-axioms.log
+          python3 ci/check_axioms.py InverseFactorCancellationAudit.lean ../receipts/inverse-factor-axioms.log
+          lake env lean SpectralGraphOperatorsAudit.lean 2>&1 | tee ../receipts/spectral-graph-axioms.log
+          python3 ci/check_axioms.py SpectralGraphOperatorsAudit.lean ../receipts/spectral-graph-axioms.log
+      - name: Complete project build
+        working-directory: lean
+        run: |
+          set -euxo pipefail
           { /usr/bin/time -v lake build; } 2>&1 | tee ../receipts/build.log
       - name: Explicit public frontier module
         working-directory: lean

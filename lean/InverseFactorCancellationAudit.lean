@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.InverseFactorCancellation
+
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_left
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_right
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.inverse_factor_eq
+#print axioms Brent.Paper2.Nonlinear.InverseFactorCancellation.weighted_congruence_inverse_right

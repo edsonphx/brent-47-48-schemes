@@ -77,7 +77,7 @@ theorem positive_idempotent (h s : A) (hhalf : h+h=1)
   let p := positive h s
   have hp : s*p=p := positive_eigen h s hcomm hs
   change (h*(1+s))*p=p
-  rw [mul_assoc,add_mul,one_mul,hp,← add_mul,hhalf,one_mul]
+  rw [mul_assoc,add_mul,one_mul,hp,mul_add,← add_mul,hhalf,one_mul]
 
 theorem side_eigen (h s : A) (hhalf : h+h=1)
     (hcomm : Commute h s) (hs : s*s=1) (i : Bool) :

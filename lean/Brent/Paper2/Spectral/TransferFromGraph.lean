@@ -117,7 +117,9 @@ theorem transfer_quadric (half : A) (eps k : Aˣ) (Γ T d eta : A)
         noncomm_ring
       _ = _ := by rw [hm]
   change X*X+eta*((Z+d)*(Z+d))=(k : A)
-  rw [hx,hz,h1,h2,heta,neg_mul,← mul_assoc,h3]
+  rw [hx,hz,h1,h2,heta,neg_mul,
+    ← mul_assoc ((eps : A)*(eps : A))
+      ((half*(↑eps⁻¹ : A))*(half*(↑eps⁻¹ : A))) ((T-W)*(T-W)),h3]
   calc
     _ = (half*half+half*half)*(T*W+W*T) := by noncomm_ring
     _ = (half*half+half*half+half*half+half*half)*(k : A) := by

@@ -129,7 +129,9 @@ theorem weightedInverse_left (b : GraphBase K) (u : GraphOpen b)
     exact blockInverse_left b.physical u.physical hr hc he
   · rw [(weightedInverse_blocks b).2]
     exact blockInverse_left (flip b.physical) u.physical.flip
-      (neg_ne_zero.mpr hr) hc (by rwa [etaDen_flip])
+      (neg_ne_zero.mpr hr) hc (by
+        rw [etaDen_flip]
+        exact neg_ne_zero.mpr he)
 
 theorem weightedInverse_right (b : GraphBase K) (u : GraphOpen b)
     (hd : (D b.physical 1).det ≠ 0) (hr : b.physical.r ≠ 0)
