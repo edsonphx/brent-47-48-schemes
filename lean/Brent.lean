@@ -484,3 +484,6 @@ import Brent.Paper2.Nonlinear.ActualCrossReduction
 import Brent.Paper2.Nonlinear.ActualCrossQuotient
 import Brent.Paper2.Nonlinear.CrossSpectralPencil
 import Brent.Paper2.Nonlinear.ActualCrossSpectralRows
+import Brent.Paper2.Nonlinear.Worker24
+import Brent.Paper2.Nonlinear.ActualSpectralTrace
+import Brent.Paper2.Nonlinear.ActualSpectralReferenceDet
