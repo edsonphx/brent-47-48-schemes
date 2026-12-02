@@ -44,6 +44,7 @@ import InverseReplayKernelAudit
 import MatrixRowOperationsAudit
 import RelativeMovingRegularAudit
 import RelativeReceivingRootAudit
+import PackedNaturalDotAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
