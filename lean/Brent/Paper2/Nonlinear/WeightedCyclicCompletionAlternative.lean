@@ -102,12 +102,5 @@ theorem coordinate_of_quadratic
   have hz := vector_is_marked.mp (oddZeros_of_physical_closure hx hB h3 h2)
   exact congrFun hz 0
 
-/-- The Jacobian and tangent assertions are independent of every
-remaining nonlinear closure premise. -/
-theorem rank_and_tangent :
-    actualJacobian.rank=2153 ∧
-      Module.finrank Rat (LinearMap.ker (differential (dps48 Rat)))=151 :=
-  ⟨dps48_actual_jacobian_rank,dps48_tangent_dimension_rat⟩
-
 end
 end Brent.Paper2.Nonlinear.WeightedCyclicCompletion

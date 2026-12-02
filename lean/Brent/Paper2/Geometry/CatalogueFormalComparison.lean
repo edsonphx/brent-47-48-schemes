@@ -1,4 +1,4 @@
-import Brent.Paper2.Geometry.MarkedLocalPullback
+import Brent.Paper2.Geometry.MarkedRingPullback
 import Brent.Paper2.Geometry.MarkedDimensionComparison
 import Brent.Paper2.Formal.SmoothPoint
 import Brent.Formal.PowerSeriesDimension

@@ -1,5 +1,5 @@
 import Brent.Paper2.Geometry.MovingCoreSliceInverse
-import Brent.Paper2.Geometry.ActualJacobianRank
+import Brent.Paper2.RationalUpper
 
 /-! The moving equations descend to the actual marked completion.
 The map from the archived formal slice is surjective by the explicit
@@ -188,11 +188,15 @@ theorem dps48_localDimension_eq_151
     ((Geometry.MovingCoreSlice.catalogue_lower hr).trans
       Geometry.CatalogueFormalComparison.dimension_le)
 
-/-- The dimension and the independently established actual Jacobian
-rank are attached to the very same ordered decomposition. -/
+/-- The geometric dimension lower bound and the modular rank lower
+bound determine the rank of the same original ordered Jacobian. The
+embedding-dimension inequality supplies its opposite rank bound. -/
 theorem dps48_dimension_and_rank
     (hr : Residual.ActualPhysicalClosure.ReceivingCompatible) :
-    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
-  ⟨dps48_localDimension_eq_151 hr,dps48_actual_jacobian_rank⟩
+    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 := by
+  have hdimension := dps48_localDimension_eq_151 hr
+  refine ⟨hdimension,?_⟩
+  rw [Matrix.rank_eq_finrank_span_cols]
+  exact dps48_rank_of_dimension hdimension.ge
 
 end Brent.Paper2

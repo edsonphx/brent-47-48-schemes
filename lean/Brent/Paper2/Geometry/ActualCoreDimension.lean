@@ -1,6 +1,5 @@
 import Brent.Paper2.Geometry.AbsoluteCommonTotal
 import Brent.Paper2.Geometry.PolynomialAdicTransfer
-import Brent.Paper2.Geometry.MovingCoreFrameAlgebra
 
 /-! The actual raw marked core and its 142-variable polynomial extension.
 The extra variables have their own prime-chain witnesses. We lift the

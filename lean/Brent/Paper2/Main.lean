@@ -48,16 +48,4 @@ theorem dps48_dimension_of_core_transfer
   rw [hambient,Core.dimension_nine d hs P c hP hlen hupper]
   norm_num
 
-/-- Exact tangent rank follows once the local-dimension lower bound
-has been established. The opposite inequality is already modular. -/
-theorem dps48_rank_of_dimension (h : 151 ≤ ringKrullDim DPS48LocalRing) :
-    Module.finrank Rat (Submodule.span Rat (Set.range
-      (fun x : V48 => fun e : E48 => (dps48 Rat).jacobianColumn
-        x e.1 e.2.1 e.2.2))) = 2153 := by
-  have hu := h.trans (pointLocalDimension_le (dps48 Rat) dps48_rat_solves)
-  rw [variable_count_48] at hu
-  have hl := dps48_jacobian_rank_rat_ge
-  norm_cast at hu
-  omega
-
 end Brent.Paper2

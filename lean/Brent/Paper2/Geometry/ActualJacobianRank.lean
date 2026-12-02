@@ -154,10 +154,6 @@ end Brent.Paper2.ActualJacobianKernel
 
 namespace Brent.Paper2
 
-/-- Actual rational Jacobian, in the original ordered coordinates. -/
-def actualJacobian : Matrix E48 V48 Rat :=
-  fun e x => (dps48 Rat).jacobianColumn x e.1 e.2.1 e.2.2
-
 theorem jacScale_ne_zero (x : V48) : jacScale x≠0 := by
   obtain ⟨s,m,a⟩ := x
   cases m <;> norm_num [jacScale]
