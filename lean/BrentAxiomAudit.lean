@@ -1,4 +1,7 @@
 import Brent
+import GraphDenominatorUnitsAudit
+import GraphReferenceUnitsAudit
+import PhysicalGraphGaugeAudit
 import GraphFrameDeterminantsAudit
 import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit

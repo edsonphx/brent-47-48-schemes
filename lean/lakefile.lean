@@ -122,3 +122,12 @@ lean_lib MatrixRowOperationsAudit
 
 @[default_target]
 lean_lib GraphFrameDeterminantsAudit
+
+@[default_target]
+lean_lib GraphDenominatorUnitsAudit
+
+@[default_target]
+lean_lib GraphReferenceUnitsAudit
+
+@[default_target]
+lean_lib PhysicalGraphGaugeAudit
