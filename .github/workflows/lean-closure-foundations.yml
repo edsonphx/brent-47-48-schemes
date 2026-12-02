@@ -74,7 +74,7 @@ jobs:
         run: |
           set -euxo pipefail
           for audit in ${{ matrix.audits }}; do
-            lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
+            lake env lean -s 65536 "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
             python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

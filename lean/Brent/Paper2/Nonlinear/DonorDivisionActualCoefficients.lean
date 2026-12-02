@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorDivisionPolynomial
+import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
 
 /-! Bind the reduced polynomials to the actual archived correction
 and to the two boundary rows of the receiving graph. -/
@@ -39,21 +40,8 @@ theorem boundaryC_binding (b : GraphBase K) (u : GraphOpen b) :
 theorem eta_binding (b : GraphBase K) (u : GraphOpen b)
     (he : etaDen b.physical≠0) :
     etaMatrix b=eScale b.physical • etaNumer b.physical := by
-  have h7 := f7_binding b.physical
-  have h9 := f9_binding b.physical
-  rw [f7_factor] at h7
-  rw [f9_factor] at h9
-  have h10 := f10_binding b.physical
-  have h16 := f16_binding b.physical
-  have h17 := f17_binding b.physical
-  have h18 := f18_binding b.physical
-  have hd := etaDen_binding b.physical
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [etaMatrix,EtaArchive.correction,EtaArchive.slot,EtaArchive.factors,
-      h7,h9,h10,h16,h17,h18,hd,eScale,etaNumer,Fin.sum_univ_succ,
-      Matrix.smul_apply,smul_eq_mul] <;>
-    field_simp [u.physical.A,u.physical.z1,u.oddScalar,he] <;> ring
+  exact EtaArchivePolynomialBinding.correction_matrix b u.physical.A
+    u.physical.z1 u.oddScalar he
 
 theorem xN_cgDen (p : Base K) : xN p= -cgDen p := by
   simp [xN,BN,cgDen]

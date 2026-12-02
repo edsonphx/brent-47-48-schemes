@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.Pairing
+import Brent.Paper2.Nonlinear.NormalizedPairing
 
 /-! Kernel dependency audit of the full-field sparse physical pairing.
 The audit is a pending compiler gate until its import and all queries pass. -/
@@ -21,3 +21,4 @@ The audit is a pending compiler gate until its import and all queries pass. -/
 #print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing2
 #print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing3
 #print axioms Brent.Paper2.Nonlinear.PhysicalSource.full_pairing
+#print axioms Brent.Paper2.Nonlinear.NormalizedPairing.all_normalized

@@ -69,9 +69,9 @@ jobs:
           test ! -d .lake/build/lib/lean/Brent
           lake build +Brent.Paper2.Nonlinear.InverseFactorCancellation \
             +Brent.Paper2.Spectral.GraphOperators 2>&1 | tee ../receipts/foundational-build.log
-          lake env lean InverseFactorCancellationAudit.lean 2>&1 | tee ../receipts/inverse-factor-axioms.log
+          lake env lean -s 65536 InverseFactorCancellationAudit.lean 2>&1 | tee ../receipts/inverse-factor-axioms.log
           python3 ci/check_axioms.py InverseFactorCancellationAudit.lean ../receipts/inverse-factor-axioms.log
-          lake env lean SpectralGraphOperatorsAudit.lean 2>&1 | tee ../receipts/spectral-graph-axioms.log
+          lake env lean -s 65536 SpectralGraphOperatorsAudit.lean 2>&1 | tee ../receipts/spectral-graph-axioms.log
           python3 ci/check_axioms.py SpectralGraphOperatorsAudit.lean ../receipts/spectral-graph-axioms.log
       - name: Restore incremental development artifacts
         id: development-cache
@@ -98,25 +98,25 @@ jobs:
             +Brent.Paper2.Nonlinear.MarkedReceivingIntegration \
             +Brent.Paper2.Nonlinear.MarkedRows \
             +Brent.Paper2.Nonlinear.MarkedDivisibility 2>&1 | tee ../receipts/frontier-build.log
-          { /usr/bin/time -v lake env lean Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean; } 2>&1 | tee ../receipts/public-module.log
-          lake env lean MarkedReceivingIntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
+          { /usr/bin/time -v lake env lean -s 65536 Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean; } 2>&1 | tee ../receipts/public-module.log
+          lake env lean -s 65536 MarkedReceivingIntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
           python3 ci/check_axioms.py MarkedReceivingIntegrationAudit.lean ../receipts/integration-axioms.log | tee ../receipts/integration-axioms-check.txt
-          for audit in GraphMarkedCrossAudit RegularFractionTransportAudit UnitReferenceCommutationAudit EvenSourceReferenceAudit ActualOddDonorCorrectionAudit GraphPhysicalFirstJetAudit RegularMatrixJetTransportAudit RegularPolynomialTransportAudit RegularReferenceSandwichAudit MovingArchiveAxisTransportAudit ReceivingCertificateAudit GeometricPullbackAudit OrderedJacobianAudit SparseAlternatingInverseAudit SpectralTransferFromGraphAudit SpectralSimpleRootProjectorsAudit FormalTransportFoundationAudit ParityBlockAssemblyAudit OddReceivingParameterTransportAudit ActualOddReceivingParametersAudit ActualGraphDerivativeClosureAudit ActualGraphCrossClosureAudit CyclicMatrixCentralizerAudit MatrixReferenceExchangeAudit AlternatingPairingDiagonalAudit OddReferenceMarkedClosureAudit ArchiveInverseJetTransportAudit GraphOddDiagonalAudit NormalizedOddJetMatricesAudit PfaffianReferenceJetTransportAudit MovingDiagonalOddAudit AffineReferenceInverseAudit PhysicalWeightedInverseAudit OrderedCoreSectionAudit GraphOddClosureAudit GraphOddInteriorAudit GraphMovingCrossClosureAudit DonorPolynomialBindingAudit ActualParityGraphOpenAudit DPS48ReleaseAudit MarkedGraphAudit MovingCubicRulingRowsAudit OddGraphJetRowsAudit GraphClosureFoundationsAudit ActualGraphOddClosureAudit OddQuadraticFieldDescentAudit ActualMarkedOddClosureAudit DPS48ClosureAudit DotSeparatedStringAudit OriginalPhysicalFramesAudit OrderedEigenframeAudit RulingNumeratorNaturalityAudit FormalNormalEliminationAudit PairedSpectralFramesAudit OrderedAlgebraicCoverAudit AffinePrimeImageAudit PowerSeriesDimensionAudit GeometryFamilyFoundationsAudit FormalCoordinateFoundationsAudit EmbeddingDimensionAudit GermFamilyAudit PhysicalAnchorBindingAudit PhysicalGraphGaugeAudit RationalMatrixReductionAudit ActualAnchorPartitionAudit PackedTraceAudit ReceivingAlgebraFoundationsAudit StructuralMergeSortAudit DonorReferenceDeterminantAudit DotSeparatedListAudit EvenPairingGraphAudit OddPairingGraphAudit AlternatingSourceFactorsAudit SourcePairingAudit VertexInverseFoundationsAudit SourcePencilParityAudit ArchiveAmbientCertificatesAudit HomogeneousGraphParityAudit SpectralTransportFoundationsAudit EvenPencilFrameAudit EvenPencilPrincipalMinorsAudit GraphCoordinateFoundationsAudit GraphComplementAudit GraphIntertwinerFoundationsAudit ArchiveOuterCertificatesAudit ArchiveTransportDecodeAudit EtaArchiveDecodingAudit; do
-            lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
+          for audit in GraphMarkedCrossAudit RegularFractionTransportAudit UnitReferenceCommutationAudit EvenSourceReferenceAudit ActualOddDonorCorrectionAudit GraphPhysicalFirstJetAudit RegularMatrixJetTransportAudit RegularPolynomialTransportAudit RegularReferenceSandwichAudit MovingArchiveAxisTransportAudit ReceivingCertificateAudit GeometricPullbackAudit OrderedJacobianAudit SparseAlternatingInverseAudit SpectralTransferFromGraphAudit SpectralSimpleRootProjectorsAudit FormalTransportFoundationAudit ParityBlockAssemblyAudit OddReceivingParameterTransportAudit ActualOddReceivingParametersAudit ActualGraphDerivativeClosureAudit ActualGraphCrossClosureAudit CyclicMatrixCentralizerAudit MatrixReferenceExchangeAudit AlternatingPairingDiagonalAudit OddReferenceMarkedClosureAudit ArchiveInverseJetTransportAudit GraphOddDiagonalAudit NormalizedOddJetMatricesAudit PfaffianReferenceJetTransportAudit MovingDiagonalOddAudit AffineReferenceInverseAudit PhysicalWeightedInverseAudit OrderedCoreSectionAudit GraphOddClosureAudit GraphOddInteriorAudit GraphMovingCrossClosureAudit DonorPolynomialBindingAudit ActualParityGraphOpenAudit DPS48ReleaseAudit MarkedGraphAudit MovingCubicRulingRowsAudit OddGraphJetRowsAudit GraphClosureFoundationsAudit ActualGraphOddClosureAudit OddQuadraticFieldDescentAudit ActualMarkedOddClosureAudit DPS48ClosureAudit DotSeparatedStringAudit OriginalPhysicalFramesAudit OrderedEigenframeAudit RulingNumeratorNaturalityAudit FormalNormalEliminationAudit PairedSpectralFramesAudit OrderedAlgebraicCoverAudit AffinePrimeImageAudit PowerSeriesDimensionAudit GeometryFamilyFoundationsAudit FormalCoordinateFoundationsAudit EmbeddingDimensionAudit GermFamilyAudit PhysicalAnchorBindingAudit PhysicalGraphGaugeAudit RationalMatrixReductionAudit ActualAnchorPartitionAudit PackedTraceAudit ReceivingAlgebraFoundationsAudit StructuralMergeSortAudit DonorReferenceDeterminantAudit DotSeparatedListAudit EvenPairingGraphAudit OddPairingGraphAudit AlternatingSourceFactorsAudit SourcePairingAudit VertexInverseFoundationsAudit ArchiveAmbientCertificatesAudit HomogeneousGraphParityAudit SpectralTransportFoundationsAudit SourceEvenPencilAudit EtaArchiveCharactersAudit ReceivingAnchorAudit CrossRulingDataAudit EtaArchivePolynomialBindingAudit EvenSourcePairingAudit EvenPencilFrameAudit GraphCoordinateFoundationsAudit GraphComplementAudit GraphIntertwinerFoundationsAudit ArchiveOuterCertificatesAudit ArchiveTransportDecodeAudit EtaArchiveDecodingAudit PhysicalReceivingMapAudit OriginalEtaArchiveAudit DonorCofactorWordsAudit; do
+            lake env lean -s 65536 "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
             python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
           done
       - name: Baseline axiom audit
         working-directory: lean
         run: |
           set -euxo pipefail
-          lake env lean DPS48BaselineAudit.lean 2>&1 | tee ../receipts/baseline-axioms.log
+          lake env lean -s 65536 DPS48BaselineAudit.lean 2>&1 | tee ../receipts/baseline-axioms.log
           python3 ci/check_axioms.py DPS48BaselineAudit.lean ../receipts/baseline-axioms.log | tee ../receipts/baseline-axioms-check.txt
       - name: Unconditional release gate
         if: env.RELEASE_GATE == 'true'
         working-directory: lean
         run: |
           set -euxo pipefail
-          lake env lean DPS48ReleaseAudit.lean 2>&1 | tee ../receipts/release-axioms.log
+          lake env lean -s 65536 DPS48ReleaseAudit.lean 2>&1 | tee ../receipts/release-axioms.log
           python3 ci/check_axioms.py DPS48ReleaseAudit.lean ../receipts/release-axioms.log | tee ../receipts/release-axioms-check.txt
           test -f ../receipts/committed-lake-manifest.json
           cmp lake-manifest.json ../receipts/committed-lake-manifest.json

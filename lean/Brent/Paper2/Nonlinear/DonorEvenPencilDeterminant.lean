@@ -22,20 +22,33 @@ def diagonal (b : Base K) (x y : K) : Fin 4 → K :=
 def reducedPencil (b : Base K) (x y : K) : M4 (K := K) :=
   shifted (pencil b x y) (weights b) (fun i => mixing b*diagonal b x y i)
 
+theorem weights_eq_homogeneous (b : Base K) :
+    weights b = HomogeneousGraphParity.donorWeight b.A (b.A-b.T) (b.T+1) (4*b.T) b.z b.w := by
+  ext i
+  fin_cases i <;>
+    dsimp [weights, DonorReferenceDeterminant.referenceWeights,
+      HomogeneousGraphParity.donorWeight, HomogeneousGraphParity.graph,
+      HomogeneousGraphParity.base, HomogeneousGraphParity.scale, G, G0, k] <;> ring
+
+theorem diagonal_eq_homogeneous (b : Base K) (x y : K) :
+    diagonal b x y =
+      HomogeneousGraphParity.donorGraph b.A (b.A-b.T) (b.T+1) (4*b.T) b.z b.w x y := by
+  ext i
+  fin_cases i <;>
+    dsimp [diagonal, HomogeneousGraphParity.donorGraph, HomogeneousGraphParity.base,
+      HomogeneousGraphParity.reflected, HomogeneousGraphParity.lower, f, W, L] <;> ring
+
 theorem linear_coefficient_zero (b : Base K) (x y : K) :
     DonorReferenceDeterminant.linearCoefficient b (weights b) (diagonal b x y) = 0 := by
-  simp only [DonorReferenceDeterminant.linearCoefficient,
-    DonorReferenceDeterminant.firstCombination, DonorReferenceDeterminant.secondCombination,
-    weights, DonorReferenceDeterminant.referenceWeights, diagonal]
-  simp only [G, G0, k, f, W, L]
-  ring
+  rw [ShiftedEvenPencilDeterminant.linear_coefficient_eq_quadric,
+    weights_eq_homogeneous, diagonal_eq_homogeneous]
+  exact HomogeneousGraphParity.donor_quadric ..
 
 theorem constant_coefficient_zero (b : Base K) (x y : K) :
     ShiftedEvenPencilDeterminant.constantCoefficient b x y (weights b) (diagonal b x y) = 0 := by
-  simp only [ShiftedEvenPencilDeterminant.constantCoefficient,
-    weights, DonorReferenceDeterminant.referenceWeights, diagonal,
-    firstDirection, secondDirection]
-  simp only [G, G0, k, f, W, L]
+  rw [ShiftedEvenPencilDeterminant.constant_coefficient_eq_cubic,
+    weights_eq_homogeneous, diagonal_eq_homogeneous,
+    HomogeneousGraphParity.donor_cubic, HomogeneousGraphParity.donor_quadric]
   ring
 
 theorem reduced_det_flip (b : Base K) (x y : K) :

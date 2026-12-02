@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.EvenPencilMinors
 import Brent.Paper2.Nonlinear.DonorReferenceDeterminant
+import Brent.Paper2.Nonlinear.HomogeneousGraphParity
 
 /-! The flip difference for arbitrary diagonal translates of the original
 full even pencil, separated into one source parameter and graph coefficients. -/
@@ -28,6 +29,25 @@ def constantCoefficient (b : Base K) (x y : K) (w d : Fin 4 → K) : K :=
   d 0*d 2*d 3*w 1*secondDirection b x y +
   d 0*d 1*d 3*w 2*(b.A+1)*k b*x +
   d 0*d 1*d 2*w 3*(b.A+1)*k b*y
+
+theorem linear_coefficient_eq_quadric (b : Base K) (w d : Fin 4 → K) :
+    DonorReferenceDeterminant.linearCoefficient b w d =
+      HomogeneousGraphParity.quadric b.A (b.A-b.T) (b.T+1) w d := by
+  dsimp [DonorReferenceDeterminant.linearCoefficient,
+    DonorReferenceDeterminant.firstCombination, DonorReferenceDeterminant.secondCombination,
+    HomogeneousGraphParity.quadric]
+  ring
+
+theorem constant_coefficient_eq_cubic (b : Base K) (x y : K) (w d : Fin 4 → K) :
+    constantCoefficient b x y w d =
+      HomogeneousGraphParity.cubic b.A (b.A-b.T) (b.T+1) (4*b.T) x y w d +
+        2*(b.A+1)*k b*x*y*HomogeneousGraphParity.quadric b.A (b.A-b.T) (b.T+1) w d := by
+  dsimp [constantCoefficient, HomogeneousGraphParity.cubic, HomogeneousGraphParity.quadric,
+    HomogeneousGraphParity.scale, HomogeneousGraphParity.firstAxis,
+    HomogeneousGraphParity.secondAxis, HomogeneousGraphParity.polar,
+    firstDirection, secondDirection]
+  simp only [k]
+  ring
 
 theorem shifted_difference (b : Base K) (x y : K) (w d : Fin 4 → K) :
     (shifted (pencil b x y) w (fun i => mixing b*d i)).det -

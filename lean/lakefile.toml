@@ -1,6 +1,8 @@
 name = "brent"
 version = "0.1.0"
 defaultTargets = ["Brent"]
+# Exact archive encoding certificates require a larger native kernel stack.
+moreLeanArgs = ["-s", "65536"]
 
 [[require]]
 name = "mathlib"

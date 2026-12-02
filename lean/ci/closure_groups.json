@@ -1,14 +1,63 @@
 [
   {
+    "name": "even-source-pencils",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceEvenDet"
+    ],
+    "audits": [
+      "SourceEvenPencilAudit"
+    ]
+  },
+  {
+    "name": "alternating-source-pairings",
+    "targets": [
+      "Brent.Paper2.Nonlinear.NormalizedPairing"
+    ],
+    "audits": [
+      "SourcePairingAudit"
+    ]
+  },
+  {
+    "name": "physical-receiving-anchor",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ReceivingAnchor"
+    ],
+    "audits": [
+      "PhysicalReceivingMapAudit",
+      "ReceivingAnchorAudit"
+    ]
+  },
+  {
+    "name": "eta-archive-decoding",
+    "targets": [
+      "Brent.Paper2.Nonlinear.EtaDivisionData",
+      "Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding",
+      "Brent.Paper2.Nonlinear.EtaArchive"
+    ],
+    "audits": [
+      "EtaArchiveDecodingAudit",
+      "EtaArchiveCharactersAudit",
+      "EtaArchivePolynomialBindingAudit",
+      "OriginalEtaArchiveAudit"
+    ]
+  },
+  {
+    "name": "donor-cofactor-words",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorPolynomial"
+    ],
+    "audits": [
+      "DonorCofactorWordsAudit"
+    ]
+  },
+  {
     "name": "compact-pencil-cofactors",
     "targets": [
       "Brent.Paper2.Nonlinear.EvenPencilFrame",
-      "Brent.Paper2.Nonlinear.EvenPencilPrincipalMinors",
       "Brent.Paper2.Nonlinear.HomogeneousGraphParity"
     ],
     "audits": [
       "EvenPencilFrameAudit",
-      "EvenPencilPrincipalMinorsAudit",
       "HomogeneousGraphParityAudit"
     ]
   },
@@ -56,15 +105,6 @@
     ]
   },
   {
-    "name": "eta-archive-decoding",
-    "targets": [
-      "Brent.Paper2.Nonlinear.EtaDivisionData"
-    ],
-    "audits": [
-      "EtaArchiveDecodingAudit"
-    ]
-  },
-  {
     "name": "ordered-jacobian",
     "targets": [
       "Brent.Paper2.Jacobian"
@@ -81,24 +121,6 @@
     ],
     "audits": [
       "OrderedEigenframeAudit"
-    ]
-  },
-  {
-    "name": "even-source-pencils",
-    "targets": [
-      "Brent.Paper2.Nonlinear.SourceEvenDet"
-    ],
-    "audits": [
-      "SourceEvenPencilAudit"
-    ]
-  },
-  {
-    "name": "alternating-source-pairings",
-    "targets": [
-      "Brent.Paper2.Nonlinear.Pairing"
-    ],
-    "audits": [
-      "SourcePairingAudit"
     ]
   },
   {
@@ -141,6 +163,15 @@
       "PhysicalWeightedInverseAudit",
       "ParityBlockAssemblyAudit",
       "GraphCoordinateFoundationsAudit"
+    ]
+  },
+  {
+    "name": "cross-ruling-data",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRuling"
+    ],
+    "audits": [
+      "CrossRulingDataAudit"
     ]
   }
 ]

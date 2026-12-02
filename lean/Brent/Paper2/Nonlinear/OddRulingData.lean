@@ -1,11 +1,13 @@
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum.Prime
 
 /-! Original rational-input.txt from the nonlinear compatibility
 archive. Exact rational coefficients, not a stored rank receipt. -/
 namespace Brent.Paper2.Nonlinear.OddRuling
 
+set_option Elab.async false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 4000000
 abbrev F := ZMod 1013
