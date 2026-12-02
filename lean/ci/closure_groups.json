@@ -356,5 +356,29 @@
     "audits": [
       "SpectralDescentAxiomAudit"
     ]
+  },
+  {
+    "name": "original-dimension-foundations",
+    "targets": [
+      "Brent.Paper2.OriginalJacobian",
+      "Brent.Paper2.Nonlinear.CubicSmooth",
+      "Brent.Paper2.Formal.CenteredEquations",
+      "Brent.EmbeddingDimension"
+    ],
+    "audits": [
+      "OrderedJacobianAudit",
+      "CubicSmoothCertificateAudit",
+      "CenteredEquationsAudit",
+      "EmbeddingDimensionAudit"
+    ]
+  },
+  {
+    "name": "dps48-rank-and-upper-bound",
+    "targets": [
+      "Brent.Paper2.RationalUpper"
+    ],
+    "audits": [
+      "RationalUpperAudit"
+    ]
   }
 ]

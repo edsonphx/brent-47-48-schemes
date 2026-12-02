@@ -2,7 +2,6 @@ import Brent.Paper2.Rank.DPS48.Steps
 import Brent.Paper2.Rank.DPS48.Pivots
 import Brent.Paper2.Rank.DPS48.Cover
 import Brent.Paper2.Rank.DPS48.Order
-import Brent.Paper2.TensorSlices.DPS
 
 namespace Brent.Paper2
 open Brent.PackedRank
