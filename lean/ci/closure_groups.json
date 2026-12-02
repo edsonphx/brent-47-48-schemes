@@ -852,7 +852,29 @@
     "audits": [
       "CubicAdjugatePolarizationAudit",
       "PhysicalResolventBalanceAudit",
-      "SingularPhysicalResolventAudit"
+      "SingularPhysicalResolventAudit",
+      "PhysicalCrossRatioAudit"
+    ]
+  },
+  {
+    "name": "physical-cross-derived-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualCrossReduction"
+    ],
+    "audits": [
+      "BoundaryScalarNormAudit",
+      "CertifiedInverseSingularAudit",
+      "DonorIntertwinerReferenceAudit",
+      "DonorIntertwinerUnitsAudit",
+      "GraphDenominatorUnitsAudit",
+      "GraphFrameDeterminantsAudit",
+      "PhysicalCrossChartUnitsAudit",
+      "PhysicalCrossScalarUnitsAudit",
+      "PhysicalGraphGaugeAudit",
+      "PhysicalReferenceUnitsAudit",
+      "RulingGraphNormAudit",
+      "RulingGraphNumeratorAudit",
+      "RulingMatrixUnitsAudit"
     ]
   }
 ]

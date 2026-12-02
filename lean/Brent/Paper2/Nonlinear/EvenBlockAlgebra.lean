@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorIntertwinerData
 import Brent.Paper2.Nonlinear.DonorCompatibility
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -65,9 +66,6 @@ theorem even_mul {A B : M8 (K:=K)} (hA : even A) (hB : even B) :
 theorem even_inv {A : M8 (K:=K)} (hA : even A) (hu : A.det≠0) :
     even (inv A) :=
   (even_commute _).mpr (commute_inverse _ _ hu ((even_commute _).mp hA))
-
-def blockAt (A : M8 (K:=K)) (g h : Fin 2) : M4 (K:=K) :=
-  fun i j => A (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
 
 theorem off_zero (A : M8 (K:=K)) (hA : even A) (g h : Fin 2) (hgh : g≠h) :
     blockAt A g h=0 := by
