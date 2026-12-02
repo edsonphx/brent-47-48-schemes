@@ -2,6 +2,7 @@ import Brent.Paper2.Nonlinear.RegularAt
 import Brent.Paper2.Nonlinear.ReceivingAnchorData
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Tactic.NormNum
+import Brent.Formal.PowerSeriesDimension
 
 /-! The original six reference coordinates and their regular graph modulus,
 independently of the relative pivot chart. -/
