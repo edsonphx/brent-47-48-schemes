@@ -6,7 +6,7 @@ particular the refB unit follows from the actual alternating
 fixedK, not from a new scalar hypothesis. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent35CrossComplement
 open PhysicalSource CubicBalance SourceAlternating SourceAffineBinding
-open ActualMixedCubic ActualAffineInverse ActualDonorCancellation ActualCrossReduction
+open ActualMixedCubic ActualAffineInverse ActualDonorCancellation ActualCrossReduction ActualNumerators
 open PhysicalReference (refR refB)
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
