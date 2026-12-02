@@ -1,3 +1,5 @@
+import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Residual.RationalAnchorData
 import Brent.Paper2.Residual.RelativeReceivingRoot
 
 /-! Exact regularity of the archived odd correction and of the actual

@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_product_eq_sparse
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_product_residue

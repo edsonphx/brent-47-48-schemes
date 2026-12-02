@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.GraphReflection
+import Brent.Paper2.Nonlinear.DonorAlgebra
 import Brent.Paper2.Nonlinear.DonorCompatibility
 
 /-! The undeformed eight-slice baseline is not an additional source

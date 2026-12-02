@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorDivisionDescent
+import Brent.Paper2.Nonlinear.ActualAffineInverse
 
 /-! Actual C195 donor-division identities. The two off-diagonal
 blocks are the independently checked polynomial identities and their
