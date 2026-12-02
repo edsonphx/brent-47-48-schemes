@@ -669,3 +669,10 @@ import Brent.Paper2.Nonlinear.SourceTangentWeightedData
 import Brent.Paper2.Nonlinear.SourceTangentInfinityGraph
 import Brent.Paper2.Nonlinear.SourceTangentRemainder
 import Brent.Paper2.Nonlinear.PfaffianPencilCoefficients
+import Brent.Paper2.Nonlinear.SourcePairingContractions
+import Brent.Paper2.Nonlinear.SourceTangentPairingRows
+import Brent.Paper2.Nonlinear.SourceTangentBoundaryWedgeData
+import Brent.Paper2.Nonlinear.SourceTangentWeightedSymmetry
+import Brent.Paper2.Nonlinear.CofactorPencilEntries
+import Brent.Paper2.Nonlinear.SourceTangentPencilAdjugates
+import Brent.Paper2.Nonlinear.SourceTangentPencilWords
