@@ -26,7 +26,7 @@ theorem lift_solves_iff (f : Rat →+* R) (x : Tuple R) :
       rw [← residual_identity f x e,hs,sub_self]
       rfl
     have h := congrArg (fun y => (tensorLeft (L0.map f) (L1.map f) (L2.map f)).mulVec y) hzero
-    rw [Matrix.mulVec_mulVec,left_mapped,Matrix.one_mulVec,Matrix.mulVec_zero] at h
+    simp only [Matrix.mulVec_mulVec,left_mapped,Matrix.one_mulVec,Matrix.mulVec_zero] at h
     exact sub_eq_zero.mp h
   · intro hs a b c
     apply sub_eq_zero.mp

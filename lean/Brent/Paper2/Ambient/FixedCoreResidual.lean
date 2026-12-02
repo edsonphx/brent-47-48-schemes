@@ -47,11 +47,10 @@ theorem embedded_term (f : Rat →+* R) (x : Tuple R) (s : Fin 16) (e : Large) :
       rw [scaled_product,one_mul]
       simp only [Matrix.mulVec,dotProduct,coreFactor,coreTerm,tensorMap,
         Fintype.sum_prod_type,Finset.mul_sum,Finset.sum_mul]
-      -- Change the order from w,u,v to u,v,w.
+      -- The distributed product sums in v,u,w order.
       rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro i _
-      rw [Finset.sum_comm]
       apply Finset.sum_congr rfl
       intro j _
       apply Finset.sum_congr rfl
@@ -77,11 +76,11 @@ theorem residual_identity (f : Rat →+* R) (x : Tuple R) (e : Large) :
         intro s hs
         simp [termEntry,liftTuple,replace_exterior,hs])]
   let M := tensorMap (E0.map f) (E1.map f) (E2.map f)
-  have h : (∑ j : Fin 16, M.mulVec (coreTerm x j) -
-      M.mulVec (coreTerm (markedTuple f) j)) =
+  have h : (∑ j : Fin 16, (M.mulVec (coreTerm x j) -
+      M.mulVec (coreTerm (markedTuple f) j))) =
       M.mulVec (coreTensor x-coreTensor (markedTuple f)) := by
-    change (∑ j : Fin 16, M.mulVecLin (coreTerm x j) -
-      M.mulVecLin (coreTerm (markedTuple f) j)) = M.mulVecLin _
+    change (∑ j : Fin 16, (M.mulVecLin (coreTerm x j) -
+      M.mulVecLin (coreTerm (markedTuple f) j))) = M.mulVecLin _
     rw [coreTensor_sum,coreTensor_sum,map_sub,map_sum,map_sum,Finset.sum_sub_distrib]
   simpa only [embedded_term,M,Finset.sum_apply,Pi.sub_apply] using congrFun h e
 

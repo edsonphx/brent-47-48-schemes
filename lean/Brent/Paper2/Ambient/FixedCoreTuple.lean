@@ -78,19 +78,19 @@ theorem mark_solves_lift (f : Rat →+* R) :
     by_cases hs : s∈Set.range labels
     · obtain ⟨j,rfl⟩ := hs
       simp only [liftTuple,replace_label,markU,entry_roundtrip]
-    · exact replace_exterior _ _ _ hs
+    · simp only [liftTuple, replace, dif_neg hs]
   have hv : ∀ s a, (liftTuple f (markedTuple f)).v s a=f ((dps48 Rat).v s a) := by
     intro s a
     by_cases hs : s∈Set.range labels
     · obtain ⟨j,rfl⟩ := hs
       simp only [liftTuple,replace_label,markV,entry_roundtrip]
-    · exact replace_exterior _ _ _ hs
+    · simp only [liftTuple, replace, dif_neg hs]
   have hw : ∀ s a, (liftTuple f (markedTuple f)).w s a=f ((dps48 Rat).w s a) := by
     intro s a
     by_cases hs : s∈Set.range labels
     · obtain ⟨j,rfl⟩ := hs
       simp only [liftTuple,replace_label,markW,entry_roundtrip]
-    · exact replace_exterior _ _ _ hs
+    · simp only [liftTuple, replace, dif_neg hs]
   intro a b c
   simpa [Decomposition.entry,Decomposition.map,hu,hv,hw] using
     (Decomposition.solves_map f dps48_rat_solves a b c)
