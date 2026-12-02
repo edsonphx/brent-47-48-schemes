@@ -66,13 +66,15 @@ theorem trace_product_of_transfers (X Y U V C Z : M) (a b u : K)
     (hR : b • (Z*Y)=u^2 • V) :
     (a*b)*Matrix.trace (X*C*Y.transpose*Z)=
       -u^4*Matrix.trace (U*V.transpose) := by
-  have ht := congrArg (fun W : M => -W.transpose) hR
-  simp only [Matrix.transpose_smul,Matrix.transpose_mul,hZ,
-    Matrix.mul_neg,smul_neg,neg_neg] at ht
+  have ht : b • (Y.transpose*Z)= -(u^2 • V.transpose) := by
+    apply neg_eq_iff_eq_neg.mp
+    simpa only [Matrix.transpose_smul,Matrix.transpose_mul,hZ,
+      Matrix.mul_neg,smul_neg] using congrArg Matrix.transpose hR
   calc
     _=Matrix.trace ((a • (X*C))*(b • (Y.transpose*Z))) := by
       simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul,
         Matrix.trace_smul,smul_eq_mul,Matrix.mul_assoc]
+      ring
     _=Matrix.trace ((u^2 • U)*(-(u^2 • V.transpose))) := by rw [hL,ht]
     _= -u^4*Matrix.trace (U*V.transpose) := by
       simp only [mul_neg,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
