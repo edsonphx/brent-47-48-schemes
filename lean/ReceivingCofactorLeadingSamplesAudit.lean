@@ -1,0 +1,12 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorLeadingSamples
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_0
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_1
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_2
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_3
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_4
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_5
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_6
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_7
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_sample_8
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphSamples.leading_samples
