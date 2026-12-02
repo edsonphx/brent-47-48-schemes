@@ -1,3 +1,5 @@
+import PairedPencilFactorizationAudit
+import ReducedEvenPencilFactorizationAudit
 import Brent
 import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit
@@ -49,8 +51,10 @@ import GraphFrameDeterminantsAudit
 import FrameContractionAudit
 import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
-import PairedPencilFactorizationAudit
-import ReducedEvenPencilFactorizationAudit
+import RulingGraphNumeratorAudit
+import RulingMatrixUnitsAudit
+import RulingGraphAlgebraAudit
+import RulingGraphDirectionAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

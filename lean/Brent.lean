@@ -1,3 +1,5 @@
+import Brent.Paper2.Nonlinear.PairedPencilFactorization
+import Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization
 import Brent.AffineGerm
 import Brent.Census.Minors
 import Brent.Deformations
@@ -184,5 +186,5 @@ import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 import Brent.Paper2.Spectral.FrameContraction
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
-import Brent.Paper2.Nonlinear.PairedPencilFactorization
-import Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization
+import Brent.Paper2.Nonlinear.RulingMatrixUnits
+import Brent.Paper2.Nonlinear.RulingGraphDirection
