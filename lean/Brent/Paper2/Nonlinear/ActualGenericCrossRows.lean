@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.GenericCrossRank128
+import Brent.Paper2.Nonlinear.CrossPolynomialOperator
 import Brent.Paper2.Nonlinear.SpectralRows
 import Brent.Paper2.Nonlinear.CrossBoundaryRows
 import Brent.Paper2.Nonlinear.OddInteriorPacking
