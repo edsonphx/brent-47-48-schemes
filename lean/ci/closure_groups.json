@@ -574,10 +574,14 @@
   {
     "name": "residual-derivative-factors",
     "targets": [
-      "Brent.Paper2.Residual.DerivativeWordFactors"
+      "Brent.Paper2.Residual.DerivativeWordFactors",
+      "Brent.Paper2.Residual.ActualAnchorResidualError",
+      "Brent.Paper2.Residual.DerivativeWeightFactors"
     ],
     "audits": [
-      "DerivativeWordFactorsAudit"
+      "DerivativeWordFactorsAudit",
+      "ActualAnchorResidualErrorAudit",
+      "DerivativeWeightFactorsAudit"
     ]
   },
   {
@@ -815,12 +819,15 @@
   {
     "name": "physical-witness-natural-border",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum",
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur"
     ],
     "audits": [
       "RangeSumSupportAudit",
       "ActualAnchorNaturalWitnessBorderAudit",
-      "ActualAnchorNaturalWitnessBorderSumAudit"
+      "ActualAnchorNaturalWitnessBorderSumAudit",
+      "ActualAnchorNaturalWitnessBorderCastAudit",
+      "ActualAnchorNaturalWitnessSchurAudit"
     ]
   },
   {
@@ -992,6 +999,47 @@
     "audits": [
       "SourceEtaParityAudit",
       "FirstJetCrossParityAudit"
+    ]
+  },
+  {
+    "name": "original-anchor-gaussian-inverse",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorGaussianInverse"
+    ],
+    "audits": [
+      "ActualAnchorGaussianInverseAudit"
+    ]
+  },
+  {
+    "name": "sparse-expression-certificates",
+    "targets": [
+      "Brent.Paper2.Archive.SparseExpressionCertificates"
+    ],
+    "audits": [
+      "SparseExpressionCertificatesAudit"
+    ]
+  },
+  {
+    "name": "source-tangent-polynomial-products",
+    "targets": [
+      "Brent.MatrixEntryWedgeContraction",
+      "Brent.Paper2.Nonlinear.PfaffianCofactorSandwich",
+      "Brent.Paper2.Nonlinear.PhysicalReferencePolynomialProduct",
+      "Brent.Paper2.Nonlinear.SourceTangentBoundaryWedge",
+      "Brent.Paper2.Nonlinear.SourceTangentBracketContraction",
+      "Brent.Paper2.Nonlinear.SourceTangentDonorResolvent",
+      "Brent.Paper2.Nonlinear.SourceTangentPencilProducts",
+      "Brent.Paper2.Nonlinear.SourceTangentWeightedBinding"
+    ],
+    "audits": [
+      "MatrixEntryWedgeContractionAudit",
+      "PfaffianCofactorSandwichAudit",
+      "PhysicalReferencePolynomialProductAudit",
+      "SourceTangentBoundaryWedgeAudit",
+      "SourceTangentBracketContractionAudit",
+      "SourceTangentDonorResolventAudit",
+      "SourceTangentPencilProductsAudit",
+      "SourceTangentWeightedBindingAudit"
     ]
   }
 ]

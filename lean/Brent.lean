@@ -669,3 +669,11 @@ import Brent.Paper2.Nonlinear.DonorGradedAssembly
 import Brent.Paper2.Nonlinear.SingularReferenceCubic
 import Brent.Paper2.Nonlinear.SourceEtaParity
 import Brent.Paper2.Nonlinear.FirstJetCrossParity
+import Brent.MatrixEntryWedgeContraction
+import Brent.Paper2.Nonlinear.PfaffianCofactorSandwich
+import Brent.Paper2.Nonlinear.PhysicalReferencePolynomialProduct
+import Brent.Paper2.Nonlinear.SourceTangentBoundaryWedge
+import Brent.Paper2.Nonlinear.SourceTangentBracketContraction
+import Brent.Paper2.Nonlinear.SourceTangentDonorResolvent
+import Brent.Paper2.Nonlinear.SourceTangentPencilProducts
+import Brent.Paper2.Nonlinear.SourceTangentWeightedBinding

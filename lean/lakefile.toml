@@ -158,3 +158,48 @@ name = "SourceEtaParityAudit"
 
 [[lean_lib]]
 name = "FirstJetCrossParityAudit"
+
+[[lean_lib]]
+name = "MatrixEntryWedgeContractionAudit"
+
+[[lean_lib]]
+name = "PfaffianCofactorSandwichAudit"
+
+[[lean_lib]]
+name = "PhysicalReferencePolynomialProductAudit"
+
+[[lean_lib]]
+name = "SourceTangentBoundaryWedgeAudit"
+
+[[lean_lib]]
+name = "SourceTangentBracketContractionAudit"
+
+[[lean_lib]]
+name = "SourceTangentDonorResolventAudit"
+
+[[lean_lib]]
+name = "SourceTangentPencilProductsAudit"
+
+[[lean_lib]]
+name = "SourceTangentWeightedBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorResidualErrorAudit"
+
+[[lean_lib]]
+name = "GaussianInputOutputRowsAudit"
+
+[[lean_lib]]
+name = "DerivativeWeightFactorsAudit"
+
+[[lean_lib]]
+name = "SparseExpressionCertificatesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorGaussianInverseAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessBorderCastAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessSchurAudit"
