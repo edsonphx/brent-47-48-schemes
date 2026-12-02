@@ -53,6 +53,7 @@ import Brent.Paper2.Geometry.RationalClosedPoint
 import Brent.Paper2.Geometry.RationalMark
 import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Geometry.Specialization
+import Brent.Paper2.GermFamily
 import Brent.Paper2.Graph.MarkedBaseJacobian
 import Brent.Paper2.Graph.MarkedBaseLines
 import Brent.Paper2.Graph.RelativeDerivative
