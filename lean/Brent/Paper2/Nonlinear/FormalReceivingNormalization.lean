@@ -92,10 +92,10 @@ theorem norm_regular : RegularAt.MatAt ctx normMatrix normMatrix0 :=
       (RegularAt.matrix_smul ctx sum_at Z_regular))
     (RegularAt.matrix_smul ctx prod_at (RegularAt.matrix_one ctx))
 
-/-- Independent rational anchor determinant, not a generic sample.
-The two diagonal blocks also have nonzero residue 2887 mod 3943. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Independent rational anchor determinant, not a generic sample.
+The two diagonal blocks also have nonzero residue 2887 mod 3943. -/
 theorem norm_anchor_nonzero : normMatrix0.det≠0 :=
   ReceivingNormalizationCertificate.norm_matrix_nonsingular
 
