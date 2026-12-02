@@ -513,24 +513,6 @@
     ]
   },
   {
-    "name": "cross-rank-01",
-    "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank01"
-    ],
-    "audits": [
-      "CrossRank01Audit"
-    ]
-  },
-  {
-    "name": "cross-rank-11",
-    "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank11"
-    ],
-    "audits": [
-      "CrossRank11Audit"
-    ]
-  },
-  {
     "name": "bordered-matrix-determinants",
     "targets": [
       "Brent.LinearAlgebra.BorderedMatrix"
@@ -574,10 +556,14 @@
   {
     "name": "residual-derivative-factors",
     "targets": [
-      "Brent.Paper2.Residual.DerivativeWordFactors"
+      "Brent.Paper2.Residual.DerivativeWordFactors",
+      "Brent.Paper2.Residual.ActualAnchorResidualError",
+      "Brent.Paper2.Residual.DerivativeWeightFactors"
     ],
     "audits": [
-      "DerivativeWordFactorsAudit"
+      "DerivativeWordFactorsAudit",
+      "ActualAnchorResidualErrorAudit",
+      "DerivativeWeightFactorsAudit"
     ]
   },
   {
@@ -815,12 +801,14 @@
   {
     "name": "physical-witness-natural-border",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur"
     ],
     "audits": [
       "RangeSumSupportAudit",
       "ActualAnchorNaturalWitnessBorderAudit",
-      "ActualAnchorNaturalWitnessBorderSumAudit"
+      "ActualAnchorNaturalWitnessBorderSumAudit",
+      "ActualAnchorNaturalWitnessBorderCastAudit",
+      "ActualAnchorNaturalWitnessSchurAudit"
     ]
   },
   {
@@ -830,6 +818,62 @@
     ],
     "audits": [
       "ActualDonorDivisionAudit"
+    ]
+  },
+  {
+    "name": "relative-receiving-root",
+    "targets": [
+      "Brent.Paper2.Residual.RelativeAggregateRegular"
+    ],
+    "audits": [
+      "RelativeMovingRegularAudit",
+      "RelativeReceivingRootAudit",
+      "RelativeAggregateRegularAudit"
+    ]
+  },
+  {
+    "name": "transport-tensor-block-one",
+    "targets": [
+      "Brent.Paper2.Archive.Transport.Check01"
+    ],
+    "audits": [
+      "ArchiveTransportBlock01Audit"
+    ]
+  },
+  {
+    "name": "graph-axis-certificate",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphAxisCertificate"
+    ],
+    "audits": [
+      "GraphAxisCertificateAudit"
+    ]
+  },
+  {
+    "name": "original-anchor-gaussian-inverse",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorGaussianInverse"
+    ],
+    "audits": [
+      "ActualAnchorGaussianInverseAudit"
+    ]
+  },
+  {
+    "name": "sparse-expression-certificates",
+    "targets": [
+      "Brent.Paper2.Archive.SparseExpressionCertificates"
+    ],
+    "audits": [
+      "SparseExpressionCertificatesAudit"
+    ]
+  },
+  {
+    "name": "physical-witness-border-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorWitnessBorder"
+    ],
+    "audits": [
+      "ActualAnchorWitnessBorderAudit"
     ]
   }
 ]

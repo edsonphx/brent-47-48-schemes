@@ -25,13 +25,13 @@ def naturalProduct {n : Nat} (left right : Array Nat) (i j : Fin n) : Nat :=
   ∑ k : Fin n, naturalEntry left i.val k.val * naturalEntry right k.val j.val
 
 theorem product_eq_cast {p n : Nat} (left right : Array Nat) (i j : Fin n) :
-    (matrixOfRows (n := n) p left * matrixOfRows p right) i j =
+    (matrixOfRows (n := n) p left * matrixOfRows (n := n) p right) i j =
       (naturalProduct left right i j : ZMod p) := by
   simp only [Matrix.mul_apply, matrixOfRows, naturalProduct, Nat.cast_sum, Nat.cast_mul]
 
 theorem row_of_natural_residue {p n : Nat} (left right : Array Nat) (i : Fin n)
     (h : ∀ j : Fin n, naturalProduct left right i j % p = if i = j then 1 else 0) :
-    ∀ j : Fin n, (matrixOfRows (n := n) p left * matrixOfRows p right) i j =
+    ∀ j : Fin n, (matrixOfRows (n := n) p left * matrixOfRows (n := n) p right) i j =
       (1 : Matrix (Fin n) (Fin n) (ZMod p)) i j := by
   intro j
   rw [product_eq_cast, ← ZMod.natCast_mod, h j]

@@ -20,24 +20,36 @@ noncomputable def graphEquation (A T z c : R) : Polynomial R :=
 theorem graph_eval (A T z y c : Rat) :
     (graphEquation A T z c).eval y =
       c*ActualGraph.g1 A T z y+ActualGraph.g0 A T z y := by
-  simp [graphEquation,ActualGraph.g1,ActualGraph.g0,ActualGraph.q,
-    ActualGraph.κbase,ActualGraph.pencil] <;> ring
+  simp only [graphEquation,Polynomial.eval_sub,Polynomial.eval_add,
+    Polynomial.eval_mul,Polynomial.eval_pow,Polynomial.eval_C,Polynomial.eval_X]
+  simp only [ActualGraph.g1,ActualGraph.g0,ActualGraph.q,
+    ActualGraph.κbase,ActualGraph.pencil]
+  ring
 
 theorem map_graphEquation {S : Type*} [CommRing S] (f : R →+* S)
     (A T z c : R) :
     (graphEquation A T z c).map f=graphEquation (f A) (f T) (f z) (f c) := by
-  simp [graphEquation,Polynomial.map_add,Polynomial.map_sub,Polynomial.map_mul,
-    Polynomial.map_pow,Polynomial.map_C,map_ofNat]
+  simp only [graphEquation,Polynomial.map_add,Polynomial.map_sub,Polynomial.map_mul,
+    Polynomial.map_pow,Polynomial.map_C,Polynomial.map_X,
+    Polynomial.map_one,Polynomial.map_ofNat,
+    map_add,map_sub,map_mul,map_pow,map_one,map_ofNat]
 
 theorem anchor_zero :
     (graphEquation (3 : Rat) 5 (-6) (-2275/5696)).eval (-5/2)=0 := by
-  norm_num [graphEquation]
+  rw [graph_eval]
+  simpa only [ActualGraph.relative_c] using
+    ActualGraph.graph_relation (3 : Rat) 5 (-6) (-5/2) ActualGraph.relative_g1_ne
 
 theorem anchor_derivative :
     (graphEquation (3 : Rat) 5 (-6) (-2275/5696)).derivative.eval (-5/2)=
       189288960/89 := by
-  norm_num [graphEquation,Polynomial.derivative_mul,Polynomial.derivative_add,
-    Polynomial.derivative_sub,Polynomial.derivative_pow]
+  simp only [graphEquation,Polynomial.derivative_add,Polynomial.derivative_sub,
+    Polynomial.derivative_mul,Polynomial.derivative_pow,
+    Polynomial.derivative_C,Polynomial.derivative_X,
+    Polynomial.eval_add,Polynomial.eval_sub,Polynomial.eval_mul,
+    Polynomial.eval_pow,Polynomial.eval_one,Polynomial.eval_zero,
+    Polynomial.eval_natCast,Polynomial.eval_C,Polynomial.eval_X]
+  decide +kernel
 
 theorem lift {σ : Type} [Fintype σ]
     (A T z c : MvPowerSeries σ Rat)

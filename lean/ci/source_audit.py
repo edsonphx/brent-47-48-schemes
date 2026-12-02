@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Conservative lexical audit. Not a Lean parser or kernel check."""
-import collections, json, pathlib, re, subprocess, sys
+import argparse, collections, json, pathlib, re, subprocess, sys
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("output", type=pathlib.Path)
+parser.add_argument("--strict", action="store_true")
+parser.add_argument("--production", action="store_true",
+                    help="Require the production Brent root; still scan every tracked Lean source")
+args = parser.parse_args()
 root = pathlib.Path(__file__).resolve().parents[2]
 files = sorted(x for x in subprocess.check_output(["git","ls-files","-z","--","lean"],cwd=root).decode().split("\0") if x.endswith(".lean"))
 mods = {f[5:-5].replace("/","."):f for f in files}
@@ -60,6 +66,9 @@ for m,f in mods.items():
                            if f in {
                                "lean/BrentAxiomAudit.lean",
                                "lean/GraphCoordinateAxiomAudit.lean",
+                               "lean/FormalCoordinateFoundationsAudit.lean",
+                               "lean/LocalGeometryFoundationsAxiomAudit.lean",
+                               "lean/GermFamilyAudit.lean",
                                "lean/FormalSliceGeometryAxiomAudit.lean",
                                "lean/ResidualOperatorAxiomAudit.lean",
                                "lean/SpectralGraphReductionAxiomAudit.lean",
@@ -88,12 +97,13 @@ def closure(m):
         x=todo.pop()
         if x in graph and x not in seen: seen.add(x); todo.extend(graph[x])
     return sorted(seen)
-roots=["Brent","Brent.Paper2.Nonlinear.MarkedReceivingFrontier","Brent.Paper2.DPS48Closure"]
+roots=(["Brent"] if args.production else
+       ["Brent","Brent.Paper2.Nonlinear.MarkedReceivingFrontier","Brent.Paper2.DPS48Closure"])
 closures={m:closure(m) for m in roots}
 blocked=[x for x in findings if x[2] in {"sorry","admit","sorryAx","axiom","axioms"}]
-report={"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip(),"files":len(files),"bytes":sum((root/f).stat().st_size for f in files),"graph":graph,"topological_order":order if not cycles else None,"closures":closures,"outside_closure":{m:sorted(set(mods)-set(c)) for m,c in closures.items()},"missing_project_imports":missing,"external_imports":sorted(external),"cycles":cycles,"duplicate_imports":dupimports,"duplicate_declaration_candidates":{k:v for k,v in decl.items() if len(v)>1},"findings":findings,"axiom_query_commands":audit_commands,"blocking_candidates":blocked,"counts":dict(collections.Counter(x[2] for x in findings))}
-out=pathlib.Path(sys.argv[1]); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+report={"root_profile":"production" if args.production else "development","required_roots":roots,"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip(),"files":len(files),"bytes":sum((root/f).stat().st_size for f in files),"graph":graph,"topological_order":order if not cycles else None,"closures":closures,"outside_closure":{m:sorted(set(mods)-set(c)) for m,c in closures.items()},"missing_project_imports":missing,"external_imports":sorted(external),"cycles":cycles,"duplicate_imports":dupimports,"duplicate_declaration_candidates":{k:v for k,v in decl.items() if len(v)>1},"findings":findings,"axiom_query_commands":audit_commands,"blocking_candidates":blocked,"counts":dict(collections.Counter(x[2] for x in findings))}
+out=args.output; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
 print(json.dumps({k:report[k] for k in ["commit","files","bytes","counts","missing_project_imports","cycles","blocking_candidates"]},indent=2))
 print("Closure sizes:",{m:len(c) for m,c in closures.items()})
 print("Duplicate declaration candidates:",len(report["duplicate_declaration_candidates"]))
-if "--strict" in sys.argv and (missing or cycles or blocked or any(m not in mods for m in roots)): sys.exit(1)
+if args.strict and (missing or cycles or blocked or any(m not in mods for m in roots)): sys.exit(1)

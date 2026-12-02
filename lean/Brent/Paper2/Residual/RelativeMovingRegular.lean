@@ -1,4 +1,6 @@
-import Brent.Paper2.Residual.RelativeGraphSource
+import Brent.Paper2.Residual.RelativeGraphSourceCore
+import Brent.Paper2.Nonlinear.PhysicalCoefficientRegularity
+import Brent.Paper2.Nonlinear.ReceivingGaugeAnchorCertificates
 
 /-! Reuse the actual physical and graph gauge regularity proof of
 RelativeTarget at the explicitly lifted moving graph, without
@@ -10,6 +12,7 @@ open RelativeSourceSubstitution (Source K ctx)
 open RelativeGraphSource (movingBase moving_marked)
 open Receiving (GraphBase)
 noncomputable section
+local instance : DecidableEq K := Classical.decEq K
 
 local macro "regular_scalar" : tactic =>
   `(tactic| (repeat' first
@@ -25,7 +28,8 @@ local macro "regular_scalar" : tactic =>
     | apply RegularAt.pow
     | apply RegularAt.div
     | apply RegularAt.inv
-    | decide))
+    | (solve | norm_num [Receiving.anchorBase,Receiving.GraphBase.physical,
+        OriginalTotal.physicalBase,PhysicalSource.flip])))
 
 theorem A_regular : At ctx movingBase.A Receiving.anchorBase.A := moving_marked.A
 theorem T_regular : At ctx movingBase.T Receiving.anchorBase.T := moving_marked.T
@@ -38,31 +42,26 @@ theorem w_regular : At ctx movingBase.physical.w Receiving.anchorBase.physical.w
 theorem c_regular : At ctx movingBase.c Receiving.anchorBase.c :=
   RelativeGraphSource.c_regular movingBase moving_marked
 
+theorem physical_coordinates_regular :
+    PhysicalCoefficientRegularity.BaseAt ctx movingBase.physical
+      Receiving.anchorBase.physical :=
+  ⟨A_regular,T_regular,s_regular,r_regular,z_regular,w_regular⟩
+
 theorem physical_regular (g : Fin 2) (h i j : Fin 4) :
     let b := if g=0 then movingBase.physical else PhysicalSource.flip movingBase.physical
     let b₀ := if g=0 then Receiving.anchorBase.physical else
       PhysicalSource.flip Receiving.anchorBase.physical
     At ctx (PhysicalSource.H b h i j) (PhysicalSource.H b₀ h i j) ∧
     At ctx (PhysicalSource.E b h j) (PhysicalSource.E b₀ h j) := by
-  have hA := A_regular
-  have hT := T_regular
-  have hs := s_regular
-  have hr := r_regular
-  have hz := z_regular
-  have hw := w_regular
-  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    constructor <;>
-    simp only [Fin.zero_eta,if_pos rfl,show (1 : Fin 2)≠0 by decide,if_false,
-      PhysicalSource.H,PhysicalSource.Hpoly,PhysicalSource.H0,PhysicalSource.H1,
-      PhysicalSource.sourceDen,PhysicalSource.k,PhysicalSource.flip,
-      PhysicalSource.flipT,PhysicalSource.oddSign,PhysicalSource.columnSign,
-      PhysicalSource.E,PhysicalSource.Eraw,PhysicalSource.G,PhysicalSource.G0,
-      PhysicalSource.f,PhysicalSource.W,PhysicalSource.L,
-      Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,
-      Matrix.head_fin_const] <;>
-    simp (config := {zeta := true}) only [Fin.reduceFinMk,Fin.val_zero,Fin.val_one,
-      Fin.reduceEq,Fin.reduceLT,if_true,if_false] <;>
-    regular_scalar
+  fin_cases g
+  · exact ⟨PhysicalCoefficientRegularity.H_regular physical_coordinates_regular
+        Receiving.anchor_physical_units h i j,
+      PhysicalCoefficientRegularity.E_regular physical_coordinates_regular
+        Receiving.anchor_physical_units h j⟩
+  · exact ⟨PhysicalCoefficientRegularity.H_regular physical_coordinates_regular.flip
+        Receiving.anchor_physical_units.flip h i j,
+      PhysicalCoefficientRegularity.E_regular physical_coordinates_regular.flip
+        Receiving.anchor_physical_units.flip h j⟩
 
 theorem donor_regular (h : Fin 4) :
     MatAt ctx (PhysicalSource.D movingBase.physical h)
@@ -76,7 +75,7 @@ theorem donor_regular (h : Fin 4) :
     have hh := physical_regular g h a b
     unfold PhysicalSource.donor PhysicalSource.diag
     by_cases hgrade : i.val<4 <;> by_cases hd : a=b <;>
-      simp [g,hgrade,a,b,hd] at hh ⊢
+      simp only [g,hgrade,if_true,if_false,a,b,hd,Matrix.sub_apply] at hh ⊢
     all_goals first
       | exact RegularAt.sub ctx hh.1 hh.2
       | exact RegularAt.sub ctx hh.1 (RegularAt.zero ctx)
@@ -94,7 +93,7 @@ theorem shift_regular (h : Fin 4) :
     have hh := (physical_regular g h a b).2
     unfold PhysicalSource.diag
     by_cases hgrade : i.val<4 <;> by_cases hd : a=b <;>
-      simp [g,hgrade,a,b,hd] at hh ⊢
+      simp only [g,hgrade,if_true,if_false,a,b,hd] at hh ⊢
     all_goals first | exact hh | exact RegularAt.zero ctx
   · exact RegularAt.zero ctx
 
@@ -150,7 +149,9 @@ theorem gauge_regular : GaugeAt (Receiving.gauge movingBase)
     cache ctx (matrix_add ctx (matrix_smul ctx z_regular rawP_regular)
       (matrix_smul ctx y_regular hQ))
   have hYi : MatAt ctx (Receiving.inv Y) (Receiving.inv Y₀) :=
-    matrix_inv ctx hY (by decide)
+    matrix_inv ctx hY (by
+      simpa only [Y₀,Q₀,b₀,Receiving.cache_eq,Receiving.graphY] using
+        Receiving.anchor_graph_nonzero)
   let B := Receiving.cache (Q*Receiving.inv Y)
   let B₀ := Receiving.cache (Q₀*Receiving.inv Y₀)
   have hB : MatAt ctx B B₀ := cache ctx (matrix_mul ctx hQ hYi)
@@ -173,6 +174,7 @@ theorem gauge_regular : GaugeAt (Receiving.gauge movingBase)
   let av₀ := -2*d₀*(b₀.z+1)*(b₀.z+2)/den₀
   let bv := h*movingBase.z*(movingBase.z+2)/den
   let bv₀ := h₀*b₀.z*(b₀.z+2)/den₀
+  have hden₀ : den₀≠0 := Receiving.anchor_gauge_denominator_nonzero
   have ha : At ctx av av₀ := by dsimp only [av,av₀]; regular_scalar
   have hb : At ctx bv bv₀ := by dsimp only [bv,bv₀]; regular_scalar
   have hV : MatAt ctx
@@ -192,9 +194,12 @@ theorem gauge_regular : GaugeAt (Receiving.gauge movingBase)
   let Bo := Receiving.cache (Qo*Receiving.inv Yo)
   let Bo₀ := Receiving.cache (Qo₀*Receiving.inv Yo₀)
   have hBo : MatAt ctx Bo Bo₀ := cache ctx (matrix_mul ctx hQo
-    (matrix_inv ctx hYo (by decide)))
+    (matrix_inv ctx hYo (by
+      simpa only [Yo₀,Y₀,Had₀,Q₀,b₀,Receiving.cache_eq,Receiving.graphY,
+        Matrix.of_apply] using Receiving.anchor_odd_graph_nonzero)))
   let lv := 1+2*av+movingBase.z*h*bv/(movingBase.z+1)
   let lv₀ := 1+2*av₀+b₀.z*h₀*bv₀/(b₀.z+1)
+  have hz₀ : b₀.z+1≠0 := by norm_num [b₀,Receiving.anchorBase]
   have hlv : At ctx lv lv₀ := by dsimp only [lv,lv₀]; regular_scalar
   have hcoef : At ctx (1+av+h*bv) (1+av₀+h₀*bv₀) := by regular_scalar
   have hcoef' : At ctx ((movingBase.z+1)*bv) ((b₀.z+1)*bv₀) := by regular_scalar
@@ -204,12 +209,15 @@ theorem gauge_regular : GaugeAt (Receiving.gauge movingBase)
     (matrix_smul ctx hcoef (matrix_one ctx)) (matrix_smul ctx hcoef' hBo))
   have hAdj : MatAt ctx (Receiving.adj N) (Receiving.adj N₀) := by
     intro i j
-    fin_cases i <;> fin_cases j <;> simp only [Receiving.adj,
-      Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const]
-    all_goals first | exact hN _ _ | exact RegularAt.neg ctx (hN _ _)
+    fin_cases i <;> fin_cases j
+    · exact hN 1 1
+    · exact RegularAt.neg ctx (hN 0 1)
+    · exact RegularAt.neg ctx (hN 1 0)
+    · exact hN 0 0
+  have hlv₀ : lv₀≠0 := Receiving.anchor_gauge_lv_nonzero
   have hVo : MatAt ctx (Receiving.cache (lv⁻¹ • Receiving.adj N))
       (Receiving.cache (lv₀⁻¹ • Receiving.adj N₀)) :=
-    cache ctx (matrix_smul ctx (RegularAt.inv ctx hlv (by decide)) hAdj)
+    cache ctx (matrix_smul ctx (RegularAt.inv ctx hlv hlv₀) hAdj)
   have hJ : MatAt ctx (!![0,-movingBase.A;1,0] : M2 K) (!![0,-b₀.A;1,0] : M2 Rat) := by
     intro i j
     have hA := A_regular
@@ -224,8 +232,8 @@ theorem shifted_regular (h : Fin 4) :
       (Receiving.shiftInPhysical Receiving.anchorBase (Receiving.gauge Receiving.anchorBase) h) := by
   obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := gauge_regular
   have hE := shift_regular
-  have he := matrix_inv ctx (matrix_mul ctx hV hJ) (by decide)
-  have ho := matrix_inv ctx (matrix_mul ctx hVo hJ) (by decide)
+  have he := matrix_inv ctx (matrix_mul ctx hV hJ) Receiving.anchor_even_frame_nonzero
+  have ho := matrix_inv ctx (matrix_mul ctx hVo hJ) Receiving.anchor_odd_frame_nonzero
   unfold Receiving.shiftInPhysical
   apply cache
   intro i j
@@ -247,19 +255,11 @@ theorem eprime_regular (g : Fin 2) (h j : Fin 4) :
     let b₀ := if g=0 then Receiving.anchorBase.physical else
       PhysicalSource.flip Receiving.anchorBase.physical
     At ctx (PhysicalSource.Eprime b h j) (PhysicalSource.Eprime b₀ h j) := by
-  have hA := A_regular
-  have hT := T_regular
-  have hz := z_regular
-  have hw := w_regular
-  fin_cases g <;> fin_cases h <;> fin_cases j <;>
-    simp only [Fin.zero_eta,if_pos rfl,show (1 : Fin 2)≠0 by decide,if_false,
-      PhysicalSource.Eprime,PhysicalSource.reflectScale,PhysicalSource.pair,
-      PhysicalSource.Eraw,PhysicalSource.G,PhysicalSource.G0,PhysicalSource.f,
-      PhysicalSource.W,PhysicalSource.L,PhysicalSource.k,PhysicalSource.flip,
-      Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,
-      Matrix.head_fin_const] <;>
-    simp (config := {zeta := true}) only [Fin.reduceFinMk,Fin.val_zero,Fin.val_one,
-      Fin.reduceEq,Fin.reduceLT,if_true,if_false] <;> regular_scalar
+  fin_cases g
+  · exact PhysicalCoefficientRegularity.Eprime_regular physical_coordinates_regular
+      Receiving.anchor_physical_units h j
+  · exact PhysicalCoefficientRegularity.Eprime_regular physical_coordinates_regular.flip
+      Receiving.anchor_physical_units.flip h j
 
 theorem receiver_regular (h : Fin 4) :
     MatAt ctx (PhysicalSource.R movingBase.physical h)
@@ -290,10 +290,10 @@ theorem cg_regular :
   unfold PhysicalSource.cg
   regular_scalar
 
-/-- The even ruling matrix tg is the remaining gauge component
-not needed by the common total. Its actual formula is regular. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The even ruling matrix tg is the remaining gauge component
+not needed by the common total. Its actual formula is regular. -/
 theorem tg_regular :
     MatAt ctx (Receiving.gauge movingBase).tg
       (Receiving.gauge Receiving.anchorBase).tg := by
@@ -321,7 +321,7 @@ theorem tg_regular :
   have hz := z_regular
   have hfa : At ctx fa fa₀ := by dsimp only [fa,fa₀]; regular_scalar
   have hfb : At ctx fb fb₀ := by dsimp only [fb,fb₀]; regular_scalar
-  have hi := matrix_inv ctx (matrix_mul ctx hV hJ) (by decide)
+  have hi := matrix_inv ctx (matrix_mul ctx hV hJ) Receiving.anchor_even_frame_nonzero
   change MatAt ctx
     (Receiving.cache (Receiving.inv (g.V*g.J)*(fb • (1 : M2 K)-fa • g.B)))
     (Receiving.cache (Receiving.inv (g₀.V*g₀.J)*(fb₀ • (1 : M2 Rat)-fa₀ • g₀.B)))
