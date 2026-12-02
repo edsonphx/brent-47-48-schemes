@@ -23,6 +23,7 @@ theorem determinant_ne_zero_of_schur_ne_zero
   intro hzero
   rw [determinant_of_left_inverse A L b c d hLA] at hzero
   have hscalar := congrArg (fun x : R => L.det * x) hzero
+  dsimp only at hscalar
   rw [← mul_assoc, hdet, one_mul, mul_zero] at hscalar
   exact hs hscalar
 
