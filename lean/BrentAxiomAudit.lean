@@ -1,3 +1,5 @@
+import QuarticCoefficientSamplingAudit
+import GraphCofactorPolarizationAudit
 import Brent
 import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit
@@ -51,8 +53,8 @@ import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
 import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
-import QuarticCoefficientSamplingAudit
-import GraphCofactorPolarizationAudit
+import RulingGraphAlgebraAudit
+import RulingGraphDirectionAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
