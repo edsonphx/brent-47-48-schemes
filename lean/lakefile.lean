@@ -122,3 +122,6 @@ lean_lib MatrixRowOperationsAudit
 
 @[default_target]
 lean_lib AdjugatePencilCoefficientsAudit
+
+@[default_target]
+lean_lib AdjugatePencilGaugeAudit

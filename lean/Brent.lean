@@ -178,3 +178,4 @@ import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Residual.GaussianInverseProgram
 import Brent.Paper2.Residual.GaussianPivotNormalization
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
+import Brent.Paper2.Nonlinear.AdjugatePencilGauge
