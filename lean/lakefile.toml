@@ -86,3 +86,150 @@ name = "BrentAxiomAudit"
 
 [[lean_lib]]
 name = "GraphCoordinateAxiomAudit"
+
+[[lean_lib]]
+name = "QuadraticRemainderUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalResolventUnitsAudit"
+
+[[lean_lib]]
+name = "SingularPhysicalSourceAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossRatioAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossChartUnitsAudit"
+
+[[lean_lib]]
+name = "RulingSourceSquareDataAudit"
+
+[[lean_lib]]
+name = "RulingSourceEtaAudit"
+
+[[lean_lib]]
+name = "PhysicalEtaUnitsAudit"
+
+[[lean_lib]]
+name = "CubicIdentityChartEtaAudit"
+
+[[lean_lib]]
+name = "CertifiedInverseSingularAudit"
+
+[[lean_lib]]
+name = "DonorCofactorFrameAudit"
+
+[[lean_lib]]
+name = "DonorCofactorGridAudit"
+
+[[lean_lib]]
+name = "DonorCofactorPolynomialExtensionAudit"
+
+[[lean_lib]]
+name = "DonorCofactorSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorCofactorWordAudit"
+
+[[lean_lib]]
+name = "DonorTotalCommutationAudit"
+
+[[lean_lib]]
+name = "PolynomialMatrixExtensionAudit"
+
+[[lean_lib]]
+name = "QuinticCofactorPencilAudit"
+
+[[lean_lib]]
+name = "TotalDonorBalanceAudit"
+
+[[lean_lib]]
+name = "DonorGradedAssemblyAudit"
+
+[[lean_lib]]
+name = "QuinticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "SingularCubicDirectionsAudit"
+
+[[lean_lib]]
+name = "SourceEtaParityAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossParityAudit"
+
+[[lean_lib]]
+name = "MatrixEntryWedgeContractionAudit"
+
+[[lean_lib]]
+name = "PfaffianCofactorSandwichAudit"
+
+[[lean_lib]]
+name = "PhysicalReferencePolynomialProductAudit"
+
+[[lean_lib]]
+name = "SourceTangentBoundaryWedgeAudit"
+
+[[lean_lib]]
+name = "SourceTangentBracketContractionAudit"
+
+[[lean_lib]]
+name = "SourceTangentDonorResolventAudit"
+
+[[lean_lib]]
+name = "SourceTangentPencilProductsAudit"
+
+[[lean_lib]]
+name = "SourceTangentWeightedBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorResidualErrorAudit"
+
+[[lean_lib]]
+name = "GaussianInputOutputRowsAudit"
+
+[[lean_lib]]
+name = "DerivativeWeightFactorsAudit"
+
+[[lean_lib]]
+name = "SparseExpressionCertificatesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorGaussianInverseAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessBorderCastAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessSchurAudit"
+
+[[lean_lib]]
+name = "DonorResolventSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorResolventSourcePolynomialAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossQuotientAudit"
+
+[[lean_lib]]
+name = "PhysicalTangentSandwichAudit"
+
+[[lean_lib]]
+name = "QuarticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "QuarticMatrixSamplingAudit"
+
+[[lean_lib]]
+name = "DonorDivisionResidueQuotientAudit"
+
+[[lean_lib]]
+name = "DonorDivisionSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorDivisionResidueAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingEtaScaleAudit"

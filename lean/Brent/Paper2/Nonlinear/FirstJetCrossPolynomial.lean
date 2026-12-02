@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.FirstJetCrossTrace
 import Brent.Paper2.Nonlinear.FirstJetCrossParity
 
-/-! C195's first-order cross equations in a common integer polynomial
+/-! The original first-order cross equations in a common integer polynomial
 gauge. These expressions use the same source donor polynomials P,
 weighted resolvent Wclear, and etaNumer as the odd diagonal
 certificates. No interpolation in the six physical variables is

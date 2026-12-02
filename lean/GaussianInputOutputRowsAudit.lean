@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.GaussianInputOutputRows
+import Brent.Paper2.Residual.GaussianPivotNormalization
 
 #print axioms Brent.Paper2.Residual.GaussianEliminationStages.initialRows_size
 #print axioms Brent.Paper2.Residual.GaussianEliminationStages.initialRows_get

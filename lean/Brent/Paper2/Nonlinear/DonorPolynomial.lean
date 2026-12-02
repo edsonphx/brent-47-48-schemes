@@ -1,4 +1,7 @@
+import Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension
+import Brent.Paper2.Nonlinear.DonorCofactorGrid
 import Brent.Paper2.Nonlinear.DonorPolynomialBinding
+import Brent.Paper2.Nonlinear.DonorCofactorData
 import Brent.Paper2.Nonlinear.DonorReferenceDeterminant
 import Brent.Paper2.Spectral.CanonicalTargets
 
@@ -11,12 +14,6 @@ open Spectral.CanonicalTargets (adj4 adj4_eq)
 variable {K : Type*} [Field K] [CharZero K]
 set_option Elab.async false
 
-def next (b : Base K) (h : Fin 4) : Base K :=
-  if h.val<2 then b else flip b
-
-def word (b : Base K) (h k : Fin 4) : M4 (K := K) :=
-  P b h*adj4 (P (next b h) 1)*P (next b h) k
-
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 /-- The two even reference determinant polynomials are identical.
@@ -28,35 +25,23 @@ theorem det_equal (b : Base K) : (P b 1).det=(P (flip b) 1).det :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 /-- Independent exact mixed-parity adjugate word (0,2). -/
-theorem word02 (b : Base K) : word b 0 2=word b 2 0 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    (simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
-      flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
-      Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
-      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring)
+theorem word02 (b : Base K) : word b 0 2=word b 2 0 :=
+  DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere 0 2
+    DonorCofactorGrid.reduced_word02 b
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 /-- Independent exact mixed-parity adjugate word (0,3). -/
-theorem word03 (b : Base K) : word b 0 3=word b 3 0 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    (simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
-      flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
-      Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
-      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring)
+theorem word03 (b : Base K) : word b 0 3=word b 3 0 :=
+  DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere 0 3
+    DonorCofactorGrid.reduced_word03 b
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 /-- Independent exact odd--odd adjugate word (2,3). -/
-theorem word23 (b : Base K) : word b 2 3=word b 3 2 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    (simp [word,next,P,rowWeight,smallH,smallH0,smallH1,graphPoly,
-      flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
-      Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
-      Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring)
+theorem word23 (b : Base K) : word b 2 3=word b 3 2 :=
+  DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere 2 3
+    DonorCofactorGrid.reduced_word23 b
 
 theorem det_next (b : Base K) (h : Fin 4) :
     (P (next b h) 1).det=(P b 1).det := by

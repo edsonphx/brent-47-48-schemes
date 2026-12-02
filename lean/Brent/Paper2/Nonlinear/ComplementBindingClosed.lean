@@ -59,8 +59,7 @@ open OrderedCoverPhysicalUnits
 local instance : DecidableEq K := Classical.decEq K
 
 theorem ordered_etaDen_nonzero : EtaDivisionData.etaDen base.physical≠0 := by
-  rw [← EtaDivisionData.etaDen_binding]
-  exact OrderedCoverPhysicalUnits.eta_den_nonzero
+  exact (actual_openChart (0 : K) 0).etaDen
 
 /-- Both evaluations of the same actual degree-two matrix
 polynomial, without any assumed physical identity or regularity

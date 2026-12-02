@@ -574,10 +574,14 @@
   {
     "name": "residual-derivative-factors",
     "targets": [
-      "Brent.Paper2.Residual.DerivativeWordFactors"
+      "Brent.Paper2.Residual.DerivativeWordFactors",
+      "Brent.Paper2.Residual.ActualAnchorResidualError",
+      "Brent.Paper2.Residual.DerivativeWeightFactors"
     ],
     "audits": [
-      "DerivativeWordFactorsAudit"
+      "DerivativeWordFactorsAudit",
+      "ActualAnchorResidualErrorAudit",
+      "DerivativeWeightFactorsAudit"
     ]
   },
   {
@@ -815,12 +819,15 @@
   {
     "name": "physical-witness-natural-border",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum",
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur"
     ],
     "audits": [
       "RangeSumSupportAudit",
       "ActualAnchorNaturalWitnessBorderAudit",
-      "ActualAnchorNaturalWitnessBorderSumAudit"
+      "ActualAnchorNaturalWitnessBorderSumAudit",
+      "ActualAnchorNaturalWitnessBorderCastAudit",
+      "ActualAnchorNaturalWitnessSchurAudit"
     ]
   },
   {
@@ -844,6 +851,40 @@
     ]
   },
   {
+    "name": "physical-reference-cubic-balance",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalCubicChart",
+      "Brent.Paper2.Nonlinear.ActualCrossReduction"
+    ],
+    "audits": [
+      "CubicAdjugatePolarizationAudit",
+      "PhysicalResolventBalanceAudit",
+      "SingularPhysicalResolventAudit",
+      "PhysicalCrossRatioAudit"
+    ]
+  },
+  {
+    "name": "physical-cross-derived-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualCrossReduction"
+    ],
+    "audits": [
+      "BoundaryScalarNormAudit",
+      "CertifiedInverseSingularAudit",
+      "DonorIntertwinerReferenceAudit",
+      "DonorIntertwinerUnitsAudit",
+      "GraphDenominatorUnitsAudit",
+      "GraphFrameDeterminantsAudit",
+      "PhysicalCrossChartUnitsAudit",
+      "PhysicalCrossScalarUnitsAudit",
+      "PhysicalGraphGaugeAudit",
+      "PhysicalReferenceUnitsAudit",
+      "RulingGraphNormAudit",
+      "RulingGraphNumeratorAudit",
+      "RulingMatrixUnitsAudit"
+    ]
+  },
+  {
     "name": "transport-tensor-block-one",
     "targets": [
       "Brent.Paper2.Archive.Transport.Check01"
@@ -859,6 +900,183 @@
     ],
     "audits": [
       "GraphAxisCertificateAudit"
+    ]
+  },
+  {
+    "name": "singular-physical-source",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SingularPhysicalSource"
+    ],
+    "audits": [
+      "SingularPhysicalSourceAudit"
+    ]
+  },
+  {
+    "name": "quadratic-remainder-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.QuadraticRemainderUnits"
+    ],
+    "audits": [
+      "QuadraticRemainderUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-resolvent-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalResolventUnits"
+    ],
+    "audits": [
+      "PhysicalResolventUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-eta-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalEtaUnits"
+    ],
+    "audits": [
+      "RulingSourceSquareDataAudit",
+      "RulingSourceEtaAudit",
+      "PhysicalEtaUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-cubic-chart-eta",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CubicIdentityClosure"
+    ],
+    "audits": [
+      "CubicIdentityChartEtaAudit"
+    ]
+  },
+  {
+    "name": "bounded-donor-source-words",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorPolynomial",
+      "Brent.Paper2.Nonlinear.DonorGradedAssembly",
+      "Brent.Paper2.Nonlinear.DonorAlgebra"
+    ],
+    "audits": [
+      "DonorCofactorFrameAudit",
+      "DonorCofactorGridAudit",
+      "DonorCofactorPolynomialExtensionAudit",
+      "DonorCofactorSourceDegreeAudit",
+      "DonorCofactorWordAudit",
+      "PolynomialMatrixExtensionAudit",
+      "QuinticCofactorPencilAudit",
+      "DonorGradedAssemblyAudit",
+      "QuinticCoefficientSamplingAudit"
+    ]
+  },
+  {
+    "name": "total-donor-commutation",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorAlgebra",
+      "Brent.Paper2.Nonlinear.CubicBalance",
+      "Brent.Paper2.Nonlinear.DonorCompatibility"
+    ],
+    "audits": [
+      "CertifiedInverseSingularAudit",
+      "DonorTotalCommutationAudit",
+      "TotalDonorBalanceAudit"
+    ]
+  },
+  {
+    "name": "singular-cubic-directions",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SingularReferenceCubic"
+    ],
+    "audits": [
+      "SingularCubicDirectionsAudit"
+    ]
+  },
+  {
+    "name": "first-jet-source-parity",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceEtaParity",
+      "Brent.Paper2.Nonlinear.FirstJetCrossParity"
+    ],
+    "audits": [
+      "SourceEtaParityAudit",
+      "FirstJetCrossParityAudit"
+    ]
+  },
+  {
+    "name": "original-anchor-gaussian-inverse",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorGaussianInverse"
+    ],
+    "audits": [
+      "ActualAnchorGaussianInverseAudit"
+    ]
+  },
+  {
+    "name": "sparse-expression-certificates",
+    "targets": [
+      "Brent.Paper2.Archive.SparseExpressionCertificates"
+    ],
+    "audits": [
+      "SparseExpressionCertificatesAudit"
+    ]
+  },
+  {
+    "name": "source-tangent-polynomial-products",
+    "targets": [
+      "Brent.MatrixEntryWedgeContraction",
+      "Brent.Paper2.Nonlinear.PfaffianCofactorSandwich",
+      "Brent.Paper2.Nonlinear.PhysicalReferencePolynomialProduct",
+      "Brent.Paper2.Nonlinear.SourceTangentBoundaryWedge",
+      "Brent.Paper2.Nonlinear.SourceTangentBracketContraction",
+      "Brent.Paper2.Nonlinear.SourceTangentDonorResolvent",
+      "Brent.Paper2.Nonlinear.SourceTangentPencilProducts",
+      "Brent.Paper2.Nonlinear.SourceTangentWeightedBinding",
+      "Brent.Paper2.Nonlinear.PhysicalTangentSandwich"
+    ],
+    "audits": [
+      "MatrixEntryWedgeContractionAudit",
+      "PfaffianCofactorSandwichAudit",
+      "PhysicalReferencePolynomialProductAudit",
+      "SourceTangentBoundaryWedgeAudit",
+      "SourceTangentBracketContractionAudit",
+      "SourceTangentDonorResolventAudit",
+      "SourceTangentPencilProductsAudit",
+      "SourceTangentWeightedBindingAudit",
+      "PhysicalTangentSandwichAudit"
+    ]
+  },
+  {
+    "name": "donor-resolvent-source-polynomials",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorResolventSourcePolynomial",
+      "Brent.Paper2.Nonlinear.DonorResolventSourceDegree",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotient"
+    ],
+    "audits": [
+      "DonorResolventSourcePolynomialAudit",
+      "DonorResolventSourceDegreeAudit",
+      "FirstJetCrossQuotientAudit"
+    ]
+  },
+  {
+    "name": "donor-division-source-sampling",
+    "targets": [
+      "Brent.Paper2.Nonlinear.QuarticMatrixSampling",
+      "Brent.Paper2.Nonlinear.DonorDivisionResidue"
+    ],
+    "audits": [
+      "QuarticMatrixSamplingAudit",
+      "DonorDivisionResidueQuotientAudit",
+      "DonorDivisionSourceDegreeAudit",
+      "DonorDivisionResidueAudit"
+    ]
+  },
+  {
+    "name": "source-alternating-eta-scale",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAlternatingEtaScale"
+    ],
+    "audits": [
+      "SourceAlternatingEtaScaleAudit"
     ]
   }
 ]

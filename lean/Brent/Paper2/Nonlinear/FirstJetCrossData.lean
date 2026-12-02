@@ -61,7 +61,7 @@ def oddClear (p : Base K) (h g : Fin 2) (i j : Fin 4) : K :=
         p.A*(p.z+1)*lvN p*traceN p*mRed p (oddIndex k) g i j)-
     F p*wd p*tm p*etaPart p h k*mRed p (oddIndex k) g i j
 
-/-- Denominator-cleared first-order cross entry (C195 equation in
+/-- Denominator-cleared first-order cross entry (source equation in
 linear_cross.cpp). The factor graphEntry(1,i)*graphEntry(1,j)
 clears the original paired spectral weights. The reference
 derivative in the opposite block is retained. -/
