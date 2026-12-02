@@ -134,8 +134,7 @@ theorem actual_gauged_axis {b : GraphBase K} {v : Input K} {l m : K}
         (d.Oi*d.Y)*(refB b l • (d.Zir*shiftedR d l))*(inv (shiftedR d m)*d.Zr))) at hBlock
   rw [hBlock,first_block_cancel _ _ _ _ _ _ _ _ _ _ _ hO4,
     donor_block_cancel _ _ _ _ _ _ _ _ _ _ _ hO4 hOr4,
-    subtraction_block_cancel _ _ _ _ _ _ _ _ _ _ _ _ hO4,smul_smul]
-  rfl
+    subtraction_block_cancel _ _ _ _ _ _ _ _ _ _ _ _ hO4,smul_smul] <;> rfl
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent35CrossComplement
