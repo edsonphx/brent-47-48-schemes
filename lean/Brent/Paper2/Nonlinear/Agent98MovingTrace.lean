@@ -17,6 +17,11 @@ theorem cancel_jet (a z : DualNumber K) (ha : a.fst ≠ 0)
     (h : a*z=0) : z=0 := by
   exact Agent79JetProjector.cancel_jet a z ha h
 
+/-- Preserve the historical evaluator name while using the same
+four-coordinate evaluation as the canonical transport. -/
+abbrev jetEval (p l m : K) (c d : DualNumber K) : P4 K →+* DualNumber K :=
+  Agent79JetProjector.jetEval p l m c d
+
 theorem pencil_at (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
     (pencil b (MvPolynomial.X 0)).map (jetEval p l m c d)=
       movingR b l (rootDot p l m) ∧
