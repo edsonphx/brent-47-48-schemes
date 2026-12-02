@@ -25,8 +25,7 @@ def clearedGen : Mat := value 2*iRef.adjugate
 
 theorem clearedGen_eq : clearedGen=iRef.det • gen := by
   rw [clearedGen,ActualReceiverRemainder.adj_eq_scaled _ iRef_nonzero,
-    Matrix.mul_smul]
-  rfl
+    Matrix.mul_smul] <;> rfl
 
 theorem cleared_power (n : Nat) :
     clearedGen^n=iRef.det^n • gen^n := by
