@@ -87,36 +87,26 @@ theorem minor_pair_two_three (b : Base K) (x y : K) :
     firstDirection, secondDirection, k, mixing,
     Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] <;> ring
 
-private def pencilFrame (b : Base K) : EvenPencilFrame.Data K where
-  p := b.r*(b.s-1)
-  q := b.r+1
-  t := b.s*(b.r+1)
-  v := b.s-1
-  r := b.r
-  s := b.s
-  a := b.A*b.s+b.T
-  b := b.A+b.T*b.s
-  c := b.s*(b.T*b.r+1)
-  d := b.A*(b.T+b.r)
-  scale := (b.A+1)*k b
+private abbrev pencilFrame (b : Base K) : EvenPencilFrame.Data K :=
+  PhysicalSource.evenPencilFrame b
 
 private theorem pencil_frame (b : Base K) (x y : K) :
     pencil b x y = EvenPencilFrame.matrix (pencilFrame b) x y
       (firstDirection b x y) (secondDirection b x y) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [pencil, smallH0, smallH1, EvenPencilFrame.matrix, pencilFrame,
+    simp [pencil, smallH0, smallH1, EvenPencilFrame.matrix, pencilFrame, PhysicalSource.evenPencilFrame,
       firstDirection, secondDirection, k, Matrix.add_apply, Matrix.smul_apply,
       smul_eq_mul] <;> ring
 
 private theorem pencilFrame_volume (b : Base K) :
-    EvenPencilFrame.volume (pencilFrame b) = mixing b := by
-  dsimp [EvenPencilFrame.volume, pencilFrame, mixing]
-  ring
+    EvenPencilFrame.volume (pencilFrame b) = mixing b :=
+  PhysicalSource.evenPencilFrame_volume b
 
 private theorem pencilFrame_energy (b : Base K) :
     EvenPencilFrame.energy (pencilFrame b) = b.A*b.T*mixing b := by
-  dsimp [EvenPencilFrame.energy, pencilFrame, mixing, k]
+  rw [PhysicalSource.evenPencilFrame_energy]
+  change b.A*b.T*(b.s+b.r)*(b.s*b.r+1) = b.A*b.T*((b.s+b.r)*(b.s*b.r+1))
   ring
 
 private theorem frame_mixing_flip (b : Base K) :
