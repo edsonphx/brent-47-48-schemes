@@ -1,3 +1,6 @@
+import Brent.Paper2.Nonlinear.GraphDenominatorUnits
+import Brent.Paper2.Nonlinear.GraphReferenceUnits
+import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.PhysicalGraphMatrices
 import Brent.Paper2.Nonlinear.GraphGaugeCore
 import Brent.Paper2.Nonlinear.PairingOpen
@@ -17,20 +20,23 @@ set_option Elab.async false
 @[simp] theorem physical_T (b : GraphBase K) : b.physical.T=b.T := rfl
 @[simp] theorem physical_z (b : GraphBase K) : b.physical.z=b.z := rfl
 
-/-- All extra restrictions are explicit denominator or reference-unit
-conditions on the source, independent of the nonlinear coordinates. -/
+/-- The physical source exclusions and the four remaining graph divisors.
+The reference and frame determinant conditions are derived below. -/
 structure GraphOpen (b : GraphBase K) : Prop where
   physical : UnitOpen b.physical
-  plus : b.A+b.T≠0
   minus : b.A-b.T≠0
   Tp : b.T+1≠0
-  g1 : ActualGraph.g1 b.A b.T b.z b.y≠0
-  evenGraph : (graphY b.A b.T b.z b.y b.c).det≠0
-  oddGraph : (had b.physical (graphY b.A b.T b.z b.y b.c)).det≠0
   refl : F b.physical≠0
   oddScalar : lvN b.physical≠0
-  evenFrame : ((gauge b).V*(gauge b).J).det≠0
-  oddFrame : ((gauge b).Vo*(gauge b).J).det≠0
+
+theorem GraphOpen.plus {b : GraphBase K} (u : GraphOpen b) :
+    b.A+b.T≠0 :=
+  GraphDenominatorUnits.coordinate_sum_nonzero b u.physical.wz
+
+theorem GraphOpen.g1 {b : GraphBase K} (u : GraphOpen b) :
+    ActualGraph.g1 b.A b.T b.z b.y≠0 :=
+  GraphDenominatorUnits.denominator_nonzero b u.physical.A u.plus
+    u.physical.z u.physical.G
 
 theorem denB_ne (p : Base K) (u : UnitOpen p) (hp : p.A+p.T≠0) :
     denB p≠0 := by
@@ -109,6 +115,35 @@ theorem ON_binding (p : Base K) (u : UnitOpen p)
       Fin.sum_univ_two] <;>
     field_simp [u.A,u.T,u.A1,u.w,u.wz,u.z,u.z1,u.G,hp,hm,ht] <;>
     simp [PhysicalSource.L,G,G0,k] <;> ring
+
+/-- A left solution of the original nonsingular reference equation
+forces the original even graph matrix to be nonsingular. -/
+theorem GraphOpen.evenGraph {b : GraphBase K} (u : GraphOpen b) :
+    (graphY b.A b.T b.z b.y b.c).det≠0 := by
+  intro hz
+  have h := congrArg Matrix.det (BN_binding b.physical u.physical u.plus)
+  rw [Matrix.det_mul] at h
+  have hy : (physicalY b.physical).det=0 := by
+    rw [← physicalY_binding b u]
+    exact hz
+  rw [hy,mul_zero] at h
+  exact GraphReferenceUnits.rawQ_nonzero b.A b.T u.physical.A
+    u.physical.A1 u.physical.k u.plus h.symm
+
+/-- The reflected left reference equation gives the odd graph unit
+without any graph determinant assumption. -/
+theorem GraphOpen.oddGraph {b : GraphBase K} (u : GraphOpen b) :
+    (had b.physical (graphY b.A b.T b.z b.y b.c)).det≠0 := by
+  intro hz
+  have h := congrArg Matrix.det
+    (ON_binding b.physical u.physical u.plus u.minus u.Tp)
+  rw [Matrix.det_mul] at h
+  have hy : (had b.physical (physicalY b.physical)).det=0 := by
+    rw [← physicalY_binding b u]
+    exact hz
+  rw [hy,mul_zero] at h
+  exact GraphReferenceUnits.had_rawQ_nonzero b.physical u.physical.A
+    u.physical.A1 u.physical.k u.plus u.minus u.Tp h.symm
 
 theorem gaugeB_binding (b : GraphBase K) (u : GraphOpen b) :
     (gauge b).B=(denB b.physical)⁻¹ • BN b.physical := by
@@ -195,5 +230,50 @@ theorem gaugeVo_binding (b : GraphBase K) (u : GraphOpen b) :
   fin_cases i <;> fin_cases j <;>
     simp [NN,adj,Matrix.sub_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] <;>
     field_simp [denB_ne b.physical u.physical u.plus,u.refl,u.oddScalar,hz] <;> ring
+
+/-- The physical exclusions already make the graph numerator determinant
+nonzero; no extra numerator determinant is assumed. -/
+theorem dn_nonzero (p : Base K) (u : UnitOpen p) : dn p≠0 := by
+  rw [SourceTangentAtZero.dn_physical]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
+    (mul_ne_zero (by norm_num) u.A) u.T) u.w) u.wz) u.G
+
+private theorem gaugeJ_nonzero (b : GraphBase K) (hA : b.A≠0) :
+    (gauge b).J.det≠0 := by
+  change (!![0,-b.A;1,0] : M2 (K:=K)).det≠0
+  simpa [Matrix.det_fin_two] using hA
+
+/-- The original even vertex frame is invertible on the physical graph
+open; its determinant is a product of already excluded factors. -/
+theorem GraphOpen.evenFrame {b : GraphBase K} (u : GraphOpen b) :
+    ((gauge b).V*(gauge b).J).det≠0 := by
+  rw [Matrix.det_mul,gaugeV_binding b u,Matrix.det_smul]
+  apply mul_ne_zero
+  · apply mul_ne_zero (pow_ne_zero _ (inv_ne_zero u.refl))
+    rw [Matrix.det_fin_two]
+    change det (VN b.physical)≠0
+    rw [even_frame_determinant]
+    exact mul_ne_zero
+      (mul_ne_zero (dn_nonzero b.physical u.physical)
+        (pow_ne_zero 2 u.physical.z)) u.refl
+  · exact gaugeJ_nonzero b u.physical.A
+
+/-- The adjugate formula for the odd vertex frame requires only its
+original physical and reflection factors. -/
+theorem GraphOpen.oddFrame {b : GraphBase K} (u : GraphOpen b) :
+    ((gauge b).Vo*(gauge b).J).det≠0 := by
+  rw [Matrix.det_mul,gaugeVo_binding b u,Matrix.det_smul]
+  apply mul_ne_zero
+  · apply mul_ne_zero (pow_ne_zero _ (inv_ne_zero u.oddScalar))
+    have ha : (adj (NN b.physical)).det=det (NN b.physical) := by
+      simp [Matrix.det_fin_two,adj,det]
+      ring
+    rw [ha,odd_frame_determinant]
+    exact mul_ne_zero
+      (mul_ne_zero
+        (mul_ne_zero (neg_ne_zero.mpr (dn_nonzero b.physical u.physical))
+          (pow_ne_zero 2 u.physical.z)) u.oddScalar)
+      (pow_ne_zero 2 u.physical.z1)
+  · exact gaugeJ_nonzero b u.physical.A
 
 end Brent.Paper2.Nonlinear.Receiving.GraphReflection

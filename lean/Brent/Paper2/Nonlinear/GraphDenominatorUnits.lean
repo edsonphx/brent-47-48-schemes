@@ -9,6 +9,15 @@ namespace Brent.Paper2.Nonlinear.Receiving.GraphDenominatorUnits
 open PhysicalSource
 variable {K : Type*} [Field K]
 
+/-- The original physical exclusion of `w + z = 0` already excludes
+`A + T = 0` in graph coordinates. This uses the original totalized
+division formula and needs no cancellation assumption. -/
+theorem coordinate_sum_nonzero (b : GraphBase K)
+    (hwz : b.physical.w+b.physical.z≠0) : b.A+b.T≠0 := by
+  intro hp
+  apply hwz
+  simp [GraphBase.physical,OriginalTotal.physicalBase,hp]
+
 theorem denominator_identity (b : GraphBase K) (hA : b.A ≠ 0)
     (hp : b.A+b.T ≠ 0) :
     ActualGraph.g1 b.A b.T b.z b.y =
