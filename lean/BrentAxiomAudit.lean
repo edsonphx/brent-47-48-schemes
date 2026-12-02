@@ -60,6 +60,13 @@ import RulingGraphDirectionAudit
 import GraphIntertwinerFoundationsAudit
 import PhysicalAnchorBindingAudit
 import RootFreeEvenAudit
+import DonorDivisionResidueAudit
+import DonorResolventSourcePolynomialAudit
+import DonorResolventSourceDegreeAudit
+import QuarticCoefficientSamplingAudit
+import QuarticMatrixSamplingAudit
+import DonorDivisionResidueQuotientAudit
+import DonorDivisionSourceDegreeAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

@@ -174,3 +174,24 @@ lean_lib PhysicalAnchorBindingAudit
 
 @[default_target]
 lean_lib RootFreeEvenAudit
+
+@[default_target]
+lean_lib DonorDivisionResidueAudit
+
+@[default_target]
+lean_lib DonorResolventSourcePolynomialAudit
+
+@[default_target]
+lean_lib DonorResolventSourceDegreeAudit
+
+@[default_target]
+lean_lib QuarticCoefficientSamplingAudit
+
+@[default_target]
+lean_lib QuarticMatrixSamplingAudit
+
+@[default_target]
+lean_lib DonorDivisionResidueQuotientAudit
+
+@[default_target]
+lean_lib DonorDivisionSourceDegreeAudit
