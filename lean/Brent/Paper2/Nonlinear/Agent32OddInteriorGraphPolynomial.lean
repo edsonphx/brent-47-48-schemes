@@ -140,6 +140,78 @@ theorem graph_polyJet_value_eq (a : GP K) :
       simp [polynomialToJet]
   exact congrArg (fun f : GP K →+* P K => f a) h
 
+
+/-- Exact coefficient extraction for the common c²d pivot. The
+specialized cubic cannot vanish when the constant part of its
+mixed coefficient is nonzero. No finite-point test is used. -/
+theorem graph_cubic_pivot_coefficient (b : GraphBase K) (p l m : K) :
+    MvPolynomial.coeff
+      ((Finsupp.single (0 : Fin 2) 1 + Finsupp.single 0 1) +
+        Finsupp.single 1 1)
+      (MvPolynomial.map (dualJetAt (K:=K)).value (graphCubicPoly b p l m)) =
+        (cubicJet b p l m).ccd.fst := by
+  classical
+  let u : Fin 2 →₀ ℕ := Finsupp.single 0 1
+  let v : Fin 2 →₀ ℕ := Finsupp.single 1 1
+  let e := (u+u)+v
+  have hu : u≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have hv : v≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have huu : u+u≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 1) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have huv : u+v≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have hvv : v+v≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have huuu : (u+u)+u≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have huvv : u+(v+v)≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  have hvvv : (v+v)+v≠e := by
+    intro h
+    have h' := congrArg (fun a : Fin 2 →₀ ℕ => a 0) h
+    norm_num [u,v,e,Finsupp.add_apply,Finsupp.single_apply] at h'
+  change MvPolynomial.coeff e
+    (MvPolynomial.map (dualJetAt (K:=K)).value (graphCubicPoly b p l m)) = _
+  simp only [graphCubicPoly,CubicReduction.eval,CubicReduction.mapCoeff,
+    map_add,map_mul,map_pow,MvPolynomial.map_C,MvPolynomial.map_X,
+    pow_succ,pow_zero,one_mul,MvPolynomial.C_apply,MvPolynomial.X,
+    MvPolynomial.monomial_mul,zero_add,mul_one,MvPolynomial.coeff_add,
+    MvPolynomial.coeff_monomial]
+  change
+    (if u=e then _ else 0) + (if v=e then _ else 0) +
+    (if u+u=e then _ else 0) + (if u+v=e then _ else 0) +
+    (if v+v=e then _ else 0) + (if (u+u)+u=e then _ else 0) +
+    (if (u+u)+v=e then _ else 0) + (if u+(v+v)=e then _ else 0) +
+    (if (v+v)+v=e then _ else 0) = _
+  simp only [if_neg hu,if_neg hv,if_neg huu,if_neg huv,if_neg hvv,
+    if_neg huuu,if_pos (show (u+u)+v=e from rfl),if_neg huvv,if_neg hvvv,
+    zero_add,add_zero] <;> rfl
+
+theorem graph_cubic_nonzero_of_pivot (b : GraphBase K) (p l m : K)
+    (hp : (cubicJet b p l m).ccd.fst≠0) :
+    MvPolynomial.map (dualJetAt (K:=K)).value (graphCubicPoly b p l m)≠0 := by
+  intro h
+  have hc := graph_cubic_pivot_coefficient b p l m
+  rw [h,MvPolynomial.coeff_zero] at hc
+  exact hp hc.symm
+
+
 /-- Agent31: the derivative polynomial row lies in the ideal of
 the specialized cubic. Constant-vector elimination is used here,
 and nonzero specialized cubic is the only cancellation premise. -/
@@ -163,6 +235,22 @@ theorem graph_derivative_divisibility (b : GraphBase K) (p l m : K)
   have hv (j : Fin 448) : (graphPacked b p l m j).snd=derivativeVector b p l m j :=
     congrFun (graphPacked_snd b p l m) j
   simpa only [hv] using e
+
+
+/-- The nonzero-specialized-cubic premise in the derivative
+contraction is supplied by the very same pivot unit already needed
+for the physical coefficient reduction. -/
+theorem graph_derivative_divisibility_of_pivot (b : GraphBase K) (p l m : K)
+    (h : (pointMatrix (graphSample (graphConstants b p l m) b p l m
+      (graphCoord b p l m 0) (graphCoord b p l m 1))).mulVec
+      (fun j => graphConstants b p l m (graphPacked b p l m j))=0)
+    (hp : (cubicJet b p l m).ccd.fst≠0)
+    (h0 : ∀ j,(graphPacked b p l m j).fst=0) (i : Fin 104) :
+    MvPolynomial.map (dualJetAt (K:=K)).value (graphCubicPoly b p l m) ∣
+      ∑ j : Fin 448,MvPolynomial.C (derivativeVector b p l m j)*
+        MvPolynomial.map (dualJetAt (K:=K)).value (graphPolyRow b p l m i j) :=
+  graph_derivative_divisibility b p l m h
+    (graph_cubic_nonzero_of_pivot b p l m hp) h0 i
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent32OddInterior
