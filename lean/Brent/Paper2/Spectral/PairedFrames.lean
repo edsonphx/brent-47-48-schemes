@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Ring
 
 /-! Split first-mode flattening. The paired rank-one products have an
 explicit dual frame, so the factor matrix and flattening determine one

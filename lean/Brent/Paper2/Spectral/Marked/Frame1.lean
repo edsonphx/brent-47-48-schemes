@@ -1,6 +1,5 @@
 import Brent.Paper2.CoreData.Section
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
 
 /-! Marked common mode frame 1 of the original aggregate construction.
 Data source: aggregate/inputs/canonical.json and parity.json in
