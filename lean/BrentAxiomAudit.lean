@@ -42,10 +42,17 @@ import MatrixPencilSpectralTransferAudit
 import RelativeMovingRegularAudit
 import RelativeReceivingRootAudit
 import PackedNaturalDotAudit
-import Lean.Util.CollectAxioms
+import GraphDenominatorUnitsAudit
+import GraphReferenceUnitsAudit
+import PhysicalGraphGaugeAudit
+import GraphFrameDeterminantsAudit
+import FrameContractionAudit
+import AdjugatePencilCoefficientsAudit
+import AdjugatePencilGaugeAudit
 import EtaAnchorCertificatesAudit
 import RationalAnchorSlicesAudit
 import RelativeAggregateRegularAudit
+import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 
