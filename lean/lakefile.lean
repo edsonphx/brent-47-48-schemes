@@ -176,4 +176,19 @@ lean_lib PhysicalAnchorBindingAudit
 lean_lib RootFreeEvenAudit
 
 @[default_target]
+lean_lib PolynomialMatrixExtensionAudit
+
+@[default_target]
+lean_lib QuinticCofactorPencilAudit
+
+@[default_target]
+lean_lib QuinticCoefficientSamplingAudit
+
+@[default_target]
+lean_lib QuarticQuadraticRemainderAudit
+
+@[default_target]
+lean_lib QuadraticRemainderUnitsAudit
+
+@[default_target]
 lean_lib CubicAdjugatePolarizationAudit

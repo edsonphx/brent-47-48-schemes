@@ -1,4 +1,9 @@
 import CubicAdjugatePolarizationAudit
+import PolynomialMatrixExtensionAudit
+import QuinticCofactorPencilAudit
+import QuinticCoefficientSamplingAudit
+import QuarticQuadraticRemainderAudit
+import QuadraticRemainderUnitsAudit
 import Brent
 import MatrixQuadraticResolventAudit
 import ActualAnchorSchurComplementAudit
