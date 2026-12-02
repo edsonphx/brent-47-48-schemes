@@ -18,7 +18,7 @@ open ActualReceiverRemainder (M PM value iRef iRef_nonzero left left_nonzero ev
 open ActualReceiverAffine (N cubic)
 open ActualReceiverBlockCertificate (blockAdj blockAdj_map blockAdj_scaled
   referenceValue referenceValue_even referenceValue_balanced)
-open Agent76FinalClosure (slice defect defect3_grade)
+open Agent76FinalClosure (slice defect defect0_grade defect3_grade)
 open Agent97SquareRows (clearedMatrix clearedMatrix_eval weight weight_nonzero q q_nonzero)
 noncomputable section
 
@@ -78,31 +78,42 @@ end Trace
 removed and the right reference denominator cleared by its
 four-dimensional block cofactor. All extra factors are constant
 in the affine pencil variable. -/
-def normalizedPolynomial : PM :=
-  (clearedMatrix 3*blockAdj (N 1))*left.map (Polynomial.C : K →+* Polynomial K)
+def normalizedPolynomialFor (i : Fin 4) : PM :=
+  (clearedMatrix i*blockAdj (N 1))*left.map (Polynomial.C : K →+* Polynomial K)
 
-def normalizedWeight : K := weight 3*q
+def normalizedWeightFor (i : Fin 4) : K := weight i*q
 
-theorem normalizedWeight_nonzero : normalizedWeight≠0 :=
-  mul_ne_zero (weight_nonzero 3) q_nonzero
+theorem normalizedWeightFor_nonzero (i : Fin 4) : normalizedWeightFor i≠0 :=
+  mul_ne_zero (weight_nonzero i) q_nonzero
 
-theorem normalizedPolynomial_eval :
-    normalizedPolynomial.map ev=normalizedWeight • defect 3 := by
+theorem normalizedPolynomialFor_eval (i : Fin 4) :
+    (normalizedPolynomialFor i).map ev=normalizedWeightFor i • defect i := by
   have hc : (left.map (Polynomial.C : K →+* Polynomial K)).map ev=left := by
     ext i j
     simp [Matrix.map_apply,ev]
-  rw [normalizedPolynomial,Matrix.map_mul,Matrix.map_mul,clearedMatrix_eval,
+  rw [normalizedPolynomialFor,Matrix.map_mul,Matrix.map_mul,clearedMatrix_eval,
     blockAdj_map,hc]
-  change ((weight 3 • (defect 3*iRef))*blockAdj referenceValue)*left=_
+  change ((weight i • (defect i*iRef))*blockAdj referenceValue)*left=_
   rw [blockAdj_scaled _ referenceValue_even referenceValue_balanced ref_nonzero]
-  change ((weight 3 • (defect 3*iRef))*(q • inv ((N 1).map ev)))*left=_
+  change ((weight i • (defect i*iRef))*(q • inv ((N 1).map ev)))*left=_
   rw [ref_inverse]
   simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
-  have he : ((defect 3*iRef)*(inv iRef*inv left))*left=defect 3 := by
+  have he : ((defect i*iRef)*(inv iRef*inv left))*left=defect i := by
     calc
-      _ = defect 3*(iRef*inv iRef)*(inv left*left) := by noncomm_ring
+      _ = defect i*(iRef*inv iRef)*(inv left*left) := by noncomm_ring
       _ = _ := by rw [inv_right _ iRef_nonzero,inv_left _ left_nonzero,mul_one,mul_one]
   rw [he] <;> rfl
+
+/-- Keep the established odd certificate interface. -/
+def normalizedPolynomial : PM := normalizedPolynomialFor 3
+def normalizedWeight : K := normalizedWeightFor 3
+
+theorem normalizedWeight_nonzero : normalizedWeight≠0 :=
+  normalizedWeightFor_nonzero 3
+
+theorem normalizedPolynomial_eval :
+    normalizedPolynomial.map ev=normalizedWeight • defect 3 :=
+  normalizedPolynomialFor_eval 3
 
 /-- Only 28 scalar divisibilities: 12 in the upper even block and
 16 in the lower even block. The off-block entries and the first
@@ -123,6 +134,39 @@ theorem commute_of_certificate (h : Certificate) :
     rw [hv] at he
     exact (mul_eq_zero.mp he.symm).resolve_left normalizedWeight_nonzero
   · exact defect3_grade i j hg
+
+/-- The first physical commutator is odd. The grade-zero block
+entries vanish structurally, and the omitted zeroth column is
+recovered by the exact trace moments and the actual cyclic row.
+Only 28 scalar divisibilities survive, with the same affine source
+and the same nonzero reference weight as the second commutator. -/
+def FirstCertificate : Prop :=
+  ∀ i j : Fin 8, j≠0 → (i.val/4+j.val/4)%2=1 →
+    cubic∣normalizedPolynomialFor 0 i j
+
+theorem first_commute_of_certificate (h : FirstCertificate) :
+    Commute gen (slice 0) := by
+  apply commute_of_other_columns gen (slice 0) cyclic
+  intro i j hj
+  change defect 0 i j=0
+  by_cases hg : (i.val/4+j.val/4)%2=1
+  · have hv := eval_dvd _ (h i j hj hg)
+    have he := congrFun (congrFun (normalizedPolynomialFor_eval 0) i) j
+    change ev (normalizedPolynomialFor 0 i j)=
+      normalizedWeightFor 0*defect 0 i j at he
+    rw [hv] at he
+    exact (mul_eq_zero.mp he.symm).resolve_left (normalizedWeightFor_nonzero 0)
+  · exact defect0_grade i j hg
+
+/-- Direct marked route: the two physical parity-supported polynomial
+certificates suffice. Neither generic ordered-root descent nor an
+independent square or boundary identity is a premise. This does not
+assert the remaining characteristic-zero divisibilities. -/
+theorem dimension_rank_of_two_certificates (h0 : FirstCertificate)
+    (h3 : Certificate) :
+    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 := by
+  exact ActualReceiverFinalComposition.dimension_and_rank_of_two_commutes
+    (first_commute_of_certificate h0).symm (commute_of_certificate h3)
 
 section Marked
 open Agent33MarkedDescentRoots Agent33MarkedDescentField
@@ -148,8 +192,10 @@ theorem defect1_of_certificate (ha : Agent66Completion.SingleAxis)
 theorem dimension_rank_of_certificate (ha : Agent66Completion.SingleAxis)
     (h : Certificate) :
     ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
-  Agent95MarkedDefect1.dimension_rank_of_single_axis_defect1 ha
-    (defect1_of_certificate ha h)
+  ActualReceiverFinalComposition.dimension_and_rank_of_two_commutes
+    (cross_commutes_ZB
+      (Agent46FinalTheorem.one_cross (Agent66Completion.one_axes_of_single ha)))
+    (commute_of_certificate h)
 
 end Marked
 end
