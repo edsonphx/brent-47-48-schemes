@@ -116,7 +116,8 @@ theorem seriesMap_surjective (hf : Function.Surjective f) :
   have hl (n : Nat) : ∃ p : P σ, p∈MvPolynomial.idealOfVars σ Rat^n ∧
       f p=a.val (n+1)-a.val n := by
     have h := hd n
-    rw [J,←Ideal.map_pow] at h
+    change a.val (n+1)-a.val n ∈ ((MvPolynomial.idealOfVars σ Rat).map f)^n at h
+    rw [← Ideal.map_pow] at h
     exact (Ideal.mem_map_iff_of_surjective f hf).mp h
   choose d hd hf_d using hl
   obtain ⟨p0,hp0⟩ := hf (a.val 0)
@@ -128,9 +129,10 @@ theorem seriesMap_surjective (hf : Function.Surjective f) :
       change f (p n+d n)=a.val (n+1)
       rw [map_add,ih,hf_d]
       ring
-  have hstep (n : Nat) : (p (n+1) : S σ)-(p n : S σ)∈mX σ Rat^n := by
-    change ((p n+d n : P σ) : S σ)-(p n : S σ)∈_
-    push_cast
+  let coeP : P σ →+* S σ := MvPolynomial.coeToMvPowerSeries.ringHom (σ:=σ) (R:=Rat)
+  have hstep (n : Nat) : coeP (p (n+1))-coeP (p n)∈mX σ Rat^n := by
+    change coeP (p n+d n)-coeP (p n)∈_
+    rw [map_add]
     rw [add_sub_cancel_left]
     have hmap : (MvPolynomial.idealOfVars σ Rat).map
         (MvPolynomial.coeToMvPowerSeries.ringHom (σ:=σ) (R:=Rat))=mX σ Rat := by
@@ -142,7 +144,7 @@ theorem seriesMap_surjective (hf : Function.Surjective f) :
       (MvPolynomial.coeToMvPowerSeries.ringHom (σ:=σ) (R:=Rat)) (hd n)
     rw [Ideal.map_pow,hmap] at hh
     exact hh
-  obtain ⟨s,hs⟩ := exists_limit (fun n => (p n : S σ)) hstep
+  obtain ⟨s,hs⟩ := exists_limit (fun n => coeP (p n)) hstep
   refine ⟨s,?_⟩
   apply AdicCompletion.ext_evalₐ
   intro n

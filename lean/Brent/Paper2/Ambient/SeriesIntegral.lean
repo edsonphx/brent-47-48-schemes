@@ -25,7 +25,8 @@ theorem derivative_integrate (f : PowerSeries K) :
     (integrate f).derivativeFun=f := by
   ext n
   rw [PowerSeries.coeff_derivativeFun,coeff_succ_integrate]
-  exact div_mul_cancel₀ _ (by exact_mod_cast Nat.succ_ne_zero n)
+  have hn : ((n+1 : Nat) : K) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero n)
+  simpa only [Nat.cast_add,Nat.cast_one] using div_mul_cancel₀ (coeff n f) hn
 
 theorem derivative_zero_constant (f : PowerSeries K)
     (h : f.derivativeFun=0) : f=PowerSeries.C (coeff 0 f) := by

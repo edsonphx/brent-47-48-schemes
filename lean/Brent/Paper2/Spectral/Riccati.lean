@@ -31,6 +31,7 @@ theorem linear_of_riccati (k : Aˣ) (T W Uminus Uplus b : A)
           _ = _ := by noncomm_ring
       _ = 0 := by rw [hR,mul_zero]
   have h' := congrArg (fun x : A => (↑k⁻¹ : A)*x) h
+  dsimp only at h'
   rw [← mul_assoc,Units.inv_mul,mul_one,mul_zero] at h'
   exact sub_eq_zero.mp h'
 
@@ -104,7 +105,7 @@ theorem transfer_commutator (a b c X Z t : A)
       rw [hac.eq,hHa,hHc]
       dsimp [H]
       noncomm_ring
-    _ = _ := by rw [hXtZ]; noncomm_ring
+    _ = _ := by rw [hXtZ]; dsimp [H]; noncomm_ring
 
 theorem transfer_equation_of_commutation (a b c X Z t : A)
     (ht : ∀ x : A, Commute t x)

@@ -13,29 +13,29 @@ open scoped BigOperators
 
 variable {R I : Type*} [CommRing R] [Nontrivial R] [Fintype I] [DecidableEq I]
 
-theorem derivative_at_root (λ : I → R) (i : I) :
-    (split λ).derivative.eval (λ i)=(omitted λ i).eval (λ i) := by
-  rw [← omitted_factor λ i,Polynomial.derivative_mul]
+theorem derivative_at_root (eigenvalue : I → R) (i : I) :
+    (split eigenvalue).derivative.eval (eigenvalue i)=(omitted eigenvalue i).eval (eigenvalue i) := by
+  rw [← omitted_factor eigenvalue i,Polynomial.derivative_mul]
   simp
 
-theorem simple_root (λ : I → R)
-    (h : ∀ i j, i≠j → IsUnit (λ i-λ j)) (i : I) :
-    IsUnit ((split λ).derivative.eval (λ i)) := by
+theorem simple_root (eigenvalue : I → R)
+    (h : ∀ i j, i≠j → IsUnit (eigenvalue i-eigenvalue j)) (i : I) :
+    IsUnit ((split eigenvalue).derivative.eval (eigenvalue i)) := by
   rw [derivative_at_root]
-  exact omitted_eval_isUnit λ h i
+  exact omitted_eval_isUnit eigenvalue h i
 
-theorem prod_dvd_of_roots (λ : I → R)
-    (hsep : ∀ i j, i≠j → IsUnit (λ i-λ j))
+theorem prod_dvd_of_roots (eigenvalue : I → R)
+    (hsep : ∀ i j, i≠j → IsUnit (eigenvalue i-eigenvalue j))
     (s : Finset I) (p : Polynomial R)
-    (hp : ∀ i ∈ s, p.eval (λ i)=0) :
-    (∏ i ∈ s, (X-C (λ i))) ∣ p := by
+    (hp : ∀ i ∈ s, p.eval (eigenvalue i)=0) :
+    (∏ i ∈ s, (X-C (eigenvalue i))) ∣ p := by
   classical
   induction s using Finset.induction_on generalizing p with
   | empty => simp
   | @insert i s hi ih =>
     obtain ⟨q,hq⟩ := Polynomial.dvd_iff_isRoot.mpr
       (hp i (Finset.mem_insert_self i s))
-    have hqr : ∀ j ∈ s, q.eval (λ j)=0 := by
+    have hqr : ∀ j ∈ s, q.eval (eigenvalue j)=0 := by
       intro j hj
       have hij : j≠i := by
         intro h
@@ -45,7 +45,7 @@ theorem prod_dvd_of_roots (λ : I → R)
       rw [hq,Polynomial.eval_mul,Polynomial.eval_sub,
         Polynomial.eval_X,Polynomial.eval_C] at hz
       let u := (hsep j i hij).unit
-      have hu : (u : R)=λ j-λ i := (hsep j i hij).unit_spec
+      have hu : (u : R)=eigenvalue j-eigenvalue i := (hsep j i hij).unit_spec
       rw [← hu] at hz
       have hz' := congrArg (fun z : R => (↑u⁻¹ : R)*z) hz
       simpa [← mul_assoc] using hz'
@@ -54,24 +54,23 @@ theorem prod_dvd_of_roots (λ : I → R)
     refine ⟨r,?_⟩
     rw [hq,hr,mul_assoc]
 
-theorem split_monic (λ : I → R) : (split λ).Monic := by
+theorem split_monic (eigenvalue : I → R) : (split eigenvalue).Monic := by
   unfold split
   apply Polynomial.monic_prod_of_monic
   intro i _
   exact Polynomial.monic_X_sub_C _
 
-theorem split_degree (λ : I → R) :
-    (split λ).natDegree=Fintype.card I := by
+theorem split_degree (eigenvalue : I → R) :
+    (split eigenvalue).natDegree=Fintype.card I := by
   unfold split
-  rw [Polynomial.natDegree_prod_of_monic _ _ (fun i _ => Polynomial.monic_X_sub_C (λ i))]
-  simp
+  simpa using Polynomial.natDegree_finset_prod_X_sub_C_eq_card Finset.univ eigenvalue
 
-theorem eq_split (p : Polynomial R) (λ : I → R) (hm : p.Monic)
+theorem eq_split (p : Polynomial R) (eigenvalue : I → R) (hm : p.Monic)
     (hd : p.natDegree=Fintype.card I)
-    (hsep : ∀ i j, i≠j → IsUnit (λ i-λ j))
-    (hr : ∀ i, p.eval (λ i)=0) : p=split λ := by
-  apply Polynomial.eq_of_monic_of_dvd_of_natDegree_le (split_monic λ) hm
-  · exact prod_dvd_of_roots λ hsep Finset.univ p (fun i _ => hr i)
+    (hsep : ∀ i j, i≠j → IsUnit (eigenvalue i-eigenvalue j))
+    (hr : ∀ i, p.eval (eigenvalue i)=0) : p=split eigenvalue := by
+  apply Polynomial.eq_of_monic_of_dvd_of_natDegree_le (split_monic eigenvalue) hm
+  · exact prod_dvd_of_roots eigenvalue hsep Finset.univ p (fun i _ => hr i)
   · rw [hd,split_degree]
 
 end Brent.Paper2.Spectral.SplitRoots

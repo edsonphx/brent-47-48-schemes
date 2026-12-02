@@ -18,6 +18,7 @@ variable (p : A →+* k) (b : A →+* B) (a : A →+* PowerSeries L)
 
 local instance : (RingHom.ker p).IsPrime := RingHom.ker_isPrime p
 
+include hmark hred in
 theorem denominators_unit (hj : Function.Injective j)
     (s : (RingHom.ker p).primeCompl) : IsUnit (a s) := by
   apply PowerSeries.isUnit_iff_constantCoeff.mpr

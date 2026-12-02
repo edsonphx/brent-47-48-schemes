@@ -42,7 +42,7 @@ noncomputable def factor (d : CoreData) (x : FactorSlot) : MvPolynomial (Vars d)
   else MvPolynomial.X (.inr ⟨x,h⟩)
 
 noncomputable def liftBase (d : CoreData) : MvPolynomial Base Rat →+* MvPolynomial (Vars d) Rat :=
-  MvPolynomial.rename Sum.inl
+  (MvPolynomial.rename (Sum.inl : Base → Vars d)).toRingHom
 
 noncomputable def residual (d : CoreData) (e : CoreEquation) : MvPolynomial (Vars d) Rat :=
   liftBase d (d.denominator e) *
@@ -74,6 +74,7 @@ noncomputable abbrev LocalRing (d : CoreData) (hs) :=
     RingHom.ker_isMaximal_of_surjective _ (evalAtMark_surjective d hs)
   Localization.AtPrime (RingHom.ker (evalAtMark d hs))
 
+set_option maxHeartbeats 2000000 in
 /-- Dimension arithmetic in the marked local ring, with genuine prime
 chains as witnesses. This is not a claim that the actual data are loaded. -/
 theorem dimension_nine (d : CoreData) (hs)

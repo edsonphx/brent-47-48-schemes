@@ -17,11 +17,15 @@ abbrev PS (σ k : Type*) [CommRing k] := MvPowerSeries σ k
 noncomputable def descend (l : K →ₗ[k] k) :
     PS σ K →ₗ[k] PS σ k where
   toFun f := fun m => l (coeff m f)
-  map_add' f g := by ext m; simp
+  map_add' f g := by
+    ext m
+    change l (coeff m (f+g))=l (coeff m f)+l (coeff m g)
+    rw [map_add,map_add]
   map_smul' r f := by
     ext m
-    change l (coeff m (r • f))=r • l (coeff m f)
-    rw [map_smul,LinearMap.map_smul]
+    -- Both series scalar actions and the coefficient projection are pointwise.
+    change l (r • coeff m f)=r • l (coeff m f)
+    exact l.map_smul r _
 
 @[simp] theorem coeff_descend (l : K →ₗ[k] k) (f : PS σ K) (m : σ →₀ Nat) :
     coeff m (descend l f)=l (coeff m f) := rfl

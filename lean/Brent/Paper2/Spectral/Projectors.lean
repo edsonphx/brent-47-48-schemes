@@ -11,39 +11,39 @@ open scoped BigOperators
 section Field
 variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
 
-noncomputable def weight (λ : ι → K) (i k : ι) : K :=
-  ∏ j ∈ Finset.univ.erase i, (λ k-λ j)/(λ i-λ j)
+noncomputable def weight (eigenvalue : ι → K) (i k : ι) : K :=
+  ∏ j ∈ Finset.univ.erase i, (eigenvalue k-eigenvalue j)/(eigenvalue i-eigenvalue j)
 
-theorem weight_self (λ : ι → K) (hλ : Function.Injective λ) (i : ι) :
-    weight λ i i = 1 := by
+theorem weight_self (eigenvalue : ι → K) (heigenvalue : Function.Injective eigenvalue) (i : ι) :
+    weight eigenvalue i i = 1 := by
   unfold weight
   apply Finset.prod_eq_one
   intro j hj
   apply div_self
-  exact sub_ne_zero.mpr (fun he => (Finset.mem_erase.mp hj).1 (hλ he).symm)
+  exact sub_ne_zero.mpr (fun he => (Finset.mem_erase.mp hj).1 (heigenvalue he).symm)
 
-theorem weight_other (λ : ι → K) (i k : ι) (h : k ≠ i) :
-    weight λ i k = 0 := by
+theorem weight_other (eigenvalue : ι → K) (i k : ι) (h : k ≠ i) :
+    weight eigenvalue i k = 0 := by
   classical
   unfold weight
   apply Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨h,Finset.mem_univ k⟩)
   simp
 
-theorem weight_eq (λ : ι → K) (hλ : Function.Injective λ) (i k : ι) :
-    weight λ i k = if k=i then 1 else 0 := by
+theorem weight_eq (eigenvalue : ι → K) (heigenvalue : Function.Injective eigenvalue) (i k : ι) :
+    weight eigenvalue i k = if k=i then 1 else 0 := by
   by_cases h : k=i
   · subst k
-    simp [weight_self λ hλ]
-  · simp [h,weight_other λ i k h]
+    simp [weight_self eigenvalue heigenvalue]
+  · simp [h,weight_other eigenvalue i k h]
 
 /-- Polynomial evaluation in the ordered diagonal frame gives the
 coordinate projector, not an arbitrary eigenvector scaling. -/
-theorem diagonal_weight (λ : ι → K) (hλ : Function.Injective λ) (i : ι) :
-    Matrix.diagonal (weight λ i) =
+theorem diagonal_weight (eigenvalue : ι → K) (heigenvalue : Function.Injective eigenvalue) (i : ι) :
+    Matrix.diagonal (weight eigenvalue i) =
       Matrix.diagonal (fun k => if k=i then 1 else 0) := by
   congr 1
   funext k
-  exact weight_eq λ hλ i k
+  exact weight_eq eigenvalue heigenvalue i k
 
 end Field
 
@@ -60,16 +60,23 @@ theorem coordinate_mul (i j : ι) :
     (coordinate i : Matrix ι ι R)*coordinate j =
       if i=j then coordinate i else 0 := by
   classical
-  ext a b
-  simp only [coordinate,Matrix.diagonal_mul]
-  by_cases h : i=j
+  by_cases h : i = j
   · subst j
-    by_cases ha : a=i <;> by_cases hb : a=b <;>
-      simp [Matrix.diagonal_apply,ha,hb]
-  · by_cases ha : a=i
-    · subst a
-      simp [Matrix.diagonal_apply,h]
-    · simp [ha]
+    rw [if_pos rfl]
+    ext a b
+    by_cases hab : a = b
+    · subst b
+      by_cases ha : a = i <;> simp [coordinate, Matrix.diagonal_mul, ha]
+    · simp [coordinate, Matrix.diagonal_mul, Matrix.diagonal_apply, hab]
+  · rw [if_neg h]
+    ext a b
+    by_cases hab : a = b
+    · subst b
+      by_cases ha : a = i
+      · subst a
+        simp [coordinate, Matrix.diagonal_mul, h]
+      · simp [coordinate, Matrix.diagonal_mul, ha]
+    · simp [coordinate, Matrix.diagonal_mul, Matrix.diagonal_apply, hab]
 
 theorem projector_mul (P : (Matrix ι ι R)ˣ) (i j : ι) :
     projector P i*projector P j = if i=j then projector P i else 0 := by
@@ -100,9 +107,10 @@ theorem projector_reference_entry (P Ref : (Matrix ι ι R)ˣ)
       ((↑P⁻¹ : Matrix ι ι R)*(Ref : Matrix ι ι R)) i b := by
   unfold projector
   rw [mul_assoc ((P : Matrix ι ι R)*coordinate i)]
+  unfold coordinate
   rw [diagonal_factor_expansion]
   classical
-  simp [coordinate, mul_ite]
+  simp [mul_ite, ite_mul]
 
 end Ring
 

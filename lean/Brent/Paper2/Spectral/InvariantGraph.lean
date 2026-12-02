@@ -111,7 +111,7 @@ theorem graphInvariant_of_intertwines (a : Joint → R)
     (X : Matrix Index Index R) (hX : intertwines a X) :
     graphInvariant a X := by
   intro v
-  rw [← Matrix.mulVec_mulVec,← Matrix.mulVec_mulVec,hX]
+  rw [Matrix.mulVec_mulVec,Matrix.mulVec_mulVec,hX]
 
 /-- Scalar extension commutes with constructing the split graph. -/
 theorem map_splitMatrix {S : Type*} [CommRing S] (f : R →+* S)

@@ -29,8 +29,11 @@ def dps48 (K : Type*) [Field K] : Decomposition K Vertex Term48 where
   v s a := dps48Int.v s a
   w s a := (dps48Int.w s a : K) / 16
 
-theorem variable_count_47 : Fintype.card (Variable Vertex Term47) = 2256 := by decide
-theorem variable_count_48 : Fintype.card (Variable Vertex Term48) = 2304 := by decide
-theorem equation_count : Fintype.card (EquationIndex Vertex) = 4096 := by decide
+theorem variable_count_47 : Fintype.card (Variable Vertex Term47) = 2256 := by
+  norm_num [Variable,Vertex,Term47,Fintype.card_prod,show Fintype.card Mode = 3 by decide]
+theorem variable_count_48 : Fintype.card (Variable Vertex Term48) = 2304 := by
+  norm_num [Variable,Vertex,Term48,Fintype.card_prod,show Fintype.card Mode = 3 by decide]
+theorem equation_count : Fintype.card (EquationIndex Vertex) = 4096 := by
+  norm_num [EquationIndex,Vertex,Fintype.card_prod]
 
 end Brent.Paper2

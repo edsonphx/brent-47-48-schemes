@@ -14,7 +14,7 @@ def commDelta (a b da db : Mat I R) (h : R) : Mat I R :=
 theorem commutator_perturbation (a b da db : Mat I R) (h : R) :
     bracket (a+h • da) (b+h • db) =
       bracket a b+h • commDelta a b da db h := by
-  unfold bracket commDelta
+  unfold commDelta bracket
   simp only [Matrix.add_mul,Matrix.mul_add,Matrix.mul_smul,Matrix.smul_mul,
     smul_add,smul_sub]
   abel

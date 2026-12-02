@@ -22,8 +22,9 @@ theorem pair_right_inverse (B C L D : Matrix I I R)
   calc
     (pairRows B C * pairDual L D) s t =
         (∑ i : I, L t i * B i s) * (∑ j : I, C s j * D j t) := by
-      simp only [Matrix.mul_apply,pairRows,pairDual,Fintype.sum_prod_type,
-        Finset.sum_mul,Finset.mul_sum]
+      simp only [Matrix.mul_apply,pairRows,pairDual,Fintype.sum_prod_type]
+      rw [Finset.sum_mul]
+      simp_rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro i _
       apply Finset.sum_congr rfl

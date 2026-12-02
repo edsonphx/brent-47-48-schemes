@@ -78,13 +78,13 @@ theorem augmented_zero_of_stack
     change (H a-L a*(H a).submatrix (sel a) id).mulVec e i=0 at h
     rw [Matrix.sub_mulVec,Pi.sub_apply,← Matrix.mulVec_mulVec,hv,sub_eq_zero] at h
     exact h
-  have hP : (P a : Matrix (Fin s) (Fin s) R)*↑(P a)⁻¹=1 := by simp
+  have hP : (P a : Matrix (Fin s) (Fin s) R) *
+      (↑(P a)⁻¹ : Matrix (Fin s) (Fin s) R)=1 := by simp
   have hpu : (P a : Matrix (Fin s) (Fin s) R).mulVec (fun j => u (a,j))= -v a := by
     change (P a : Matrix (Fin s) (Fin s) R).mulVec
       (-((↑(P a)⁻¹ : Matrix (Fin s) (Fin s) R).mulVec (v a)))=_
     rw [Matrix.mulVec_neg,Matrix.mulVec_mulVec,hP,Matrix.one_mulVec]
-  rw [← Matrix.mulVec_mulVec,hpu,Matrix.mulVec_neg,Pi.neg_apply,← hs,neg_add_cancel]
-  rfl
+  rw [← Matrix.mulVec_mulVec,hpu,Matrix.mulVec_neg,Pi.neg_apply,← hs,neg_add_cancel] <;> rfl
 
 theorem close_augmented [IsDomain R]
     (h : R) (hh : h≠0) (moving : Fin n → Bool)
@@ -106,7 +106,9 @@ theorem close_augmented [IsDomain R]
   funext j
   simp [hg,he]
 
-theorem application_columns : Fintype.card (Cols 9 46 84)=498 := by decide
-theorem application_rows : Fintype.card (Fin 9 × Fin 64)=576 := by decide
+theorem application_columns : Fintype.card (Cols 9 46 84)=498 := by
+  norm_num [Cols,Fintype.card_sum,Fintype.card_prod]
+theorem application_rows : Fintype.card (Fin 9 × Fin 64)=576 := by
+  norm_num [Fintype.card_prod]
 
 end Brent.Paper2.Residual.AugmentedRank

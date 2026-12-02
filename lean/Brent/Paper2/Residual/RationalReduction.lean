@@ -43,8 +43,9 @@ theorem cleared_rat (M : Matrix (Fin n) (Fin n) Rat) :
   push_cast at hp
   have hq := Rat.num_div_den (M i j)
   change ((M i j).num : Rat)/((M i j).den : Rat)=M i j at hq
-  simp only [Matrix.map_apply,cleared,Int.castRingHom_apply,Int.cast_mul,
-    Int.cast_natCast,Matrix.smul_apply,smul_eq_mul]
+  change (((M i j).num * ((denominator M / (M i j).den : Nat) : Int) : Int) : Rat) =
+    (denominator M : Rat) * M i j
+  push_cast
   have hq' : M i j * ((M i j).den : Rat) = ((M i j).num : Rat) :=
     (eq_div_iff hd).mp hq.symm
   apply mul_right_cancel₀ hd
@@ -60,10 +61,14 @@ theorem cleared_mod (M : Matrix (Fin n) (Fin n) Rat)
   ext i j
   have hp := congrArg (fun x : Nat => (x : ZMod p)) (quotient_product M i j)
   push_cast at hp
-  simp only [Matrix.map_apply,cleared,Int.castRingHom_apply,Int.cast_mul,
-    Int.cast_natCast,Matrix.smul_apply,smul_eq_mul,red]
-  field_simp [show ((M i j).den : ZMod p)≠0 from h i j]
-  linear_combination ((M i j).num : ZMod p)*hp
+  change (((M i j).num * ((denominator M / (M i j).den : Nat) : Int) : Int) : ZMod p) =
+    (denominator M : ZMod p) * ((M i j).num / ((M i j).den : ZMod p))
+  push_cast
+  have hd : ((M i j).den : ZMod p) ≠ 0 := h i j
+  apply mul_right_cancel₀ hd
+  calc
+    _ = ((M i j).num : ZMod p) * (denominator M : ZMod p) := by rw [mul_assoc,hp]
+    _ = _ := by field_simp [hd] <;> ring
 
 theorem det_nonzero (M : Matrix (Fin n) (Fin n) Rat)
     (h : ∀ i j, good (p:=p) (M i j))

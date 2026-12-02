@@ -16,10 +16,10 @@ abbrev A := σ →₀ Nat
 abbrev B := τ →₀ Nat
 abbrev U := (σ ⊕ τ) →₀ Nat
 
-def split : U (σ:=σ) (τ:=τ) ≃+ (A (σ:=σ) × B (τ:=τ)) :=
+noncomputable def split : U (σ:=σ) (τ:=τ) ≃+ (A (σ:=σ) × B (τ:=τ)) :=
   Finsupp.sumFinsuppAddEquivProdFinsupp
 
-def join (a : A (σ:=σ)) (b : B (τ:=τ)) : U (σ:=σ) (τ:=τ) := split.symm (a,b)
+noncomputable def join (a : A (σ:=σ)) (b : B (τ:=τ)) : U (σ:=σ) (τ:=τ) := split.symm (a,b)
 
 @[simp] theorem split_join (a : A (σ:=σ)) (b : B (τ:=τ)) :
     split (join a b)=(a,b) := split.apply_symm_apply _
@@ -37,7 +37,7 @@ theorem join_single_right (t : τ) (n : Nat) :
     join (0 : A (σ:=σ)) (single t n)=single (Sum.inr t) n := by
   exact Finsupp.sumElim_zero_single _ _
 
-def pairEmb :
+noncomputable def pairEmb :
     ((B (τ:=τ) × B (τ:=τ)) × (A (σ:=σ) × A (σ:=σ))) ↪
       (U (σ:=σ) (τ:=τ) × U (σ:=σ) (τ:=τ)) where
   toFun p := (join p.2.1 p.1.1,join p.2.2 p.1.2)
@@ -52,7 +52,7 @@ def pairEmb :
 
 theorem antidiagonal_join (m : U (σ:=σ) (τ:=τ)) :
     Finset.antidiagonal m=
-      ((Finset.antidiagonal (split m).2).product
+      ((Finset.antidiagonal (split m).2) ×ˢ
         (Finset.antidiagonal (split m).1)).map pairEmb := by
   classical
   ext p

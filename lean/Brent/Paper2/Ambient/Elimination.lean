@@ -8,8 +8,8 @@ obligations. In particular no rank equality alone proves this result. -/
 namespace Brent.Paper2.Ambient.Elimination
 open Closure NormalSlice
 
-variable {k σ ν ι λ : Type} [CommRing k] [Fintype σ] [Fintype ν]
-  [DecidableEq ν] [Fintype ι] [Fintype λ]
+variable {k σ ν ι κ : Type} [CommRing k] [Fintype σ] [Fintype ν]
+  [DecidableEq ν] [Fintype ι] [Fintype κ]
 
 theorem normal_in_residual_ideal
     (f : ι → S (k:=k) (σ:=σ) (ν:=ν))
@@ -25,7 +25,7 @@ theorem normal_in_residual_ideal
 
 noncomputable def eliminatedQuotient
     (f : ι → S (k:=k) (σ:=σ) (ν:=ν))
-    (c : λ → MvPowerSeries σ k)
+    (c : κ → MvPowerSeries σ k)
     (P : Matrix ν ι (S (k:=k) (σ:=σ) (ν:=ν)))
     (D : Matrix ν ν (S (k:=k) (σ:=σ) (ν:=ν)))
     (hD : IsUnit D.det)

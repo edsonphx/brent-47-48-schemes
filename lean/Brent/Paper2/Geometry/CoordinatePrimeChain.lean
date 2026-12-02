@@ -15,26 +15,26 @@ noncomputable def chain (f : A →+* S n (k:=k))
     LTSeries (PrimeSpectrum A) :=
   LTSeries.mk n
     (fun i => PrimeSpectrum.comap f
-      ⟨varIdeal {s : Fin n | s.val<i.val},inferInstance⟩)
+      ⟨varIdeal {s : Fin n | s.val < i.val},inferInstance⟩)
     (by
       apply Fin.strictMono_iff_lt_succ.mpr
       intro i
-      change Ideal.comap f (varIdeal {s : Fin n | s.val<i.castSucc.val}) <
-        Ideal.comap f (varIdeal {s : Fin n | s.val<i.succ.val})
+      change Ideal.comap f (varIdeal {s : Fin n | s.val < i.castSucc.val}) <
+        Ideal.comap f (varIdeal {s : Fin n | s.val < i.succ.val})
       apply lt_of_le_of_ne
       · apply Ideal.comap_mono
         exact Ideal.span_mono (Set.image_mono (by intro s hs; simp only [Set.mem_setOf_eq,Fin.val_castSucc,Fin.val_succ] at hs ⊢; omega))
       · intro he
-        have hm : z i∈Ideal.comap f (varIdeal {s : Fin n | s.val<i.succ.val}) := by
+        have hm : z i∈Ideal.comap f (varIdeal {s : Fin n | s.val < i.succ.val}) := by
           change f (z i)∈varIdeal _
           rw [hz]
           exact Ideal.subset_span ⟨i,by simp,rfl⟩
-        have hn : z i∈Ideal.comap f (varIdeal {s : Fin n | s.val<i.castSucc.val}) := by
+        have hn : z i∈Ideal.comap f (varIdeal {s : Fin n | s.val < i.castSucc.val}) := by
           rw [he]
           exact hm
         change f (z i)∈varIdeal _ at hn
         rw [hz] at hn
-        exact X_not_mem_varIdeal (k:=k) (T:={s : Fin n | s.val<i.castSucc.val})
+        exact X_not_mem_varIdeal (k:=k) (T:={s : Fin n | s.val < i.castSucc.val})
           (t:=i) (by simp) hn)
 
 theorem chain_length (f : A →+* S n (k:=k)) (z : Fin n → A)

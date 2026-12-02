@@ -82,8 +82,8 @@ theorem mono_derivative {n : Nat} (i : Fin n) (t : Term n) :
   have he : ex (dTerm i t).1=ex t.1-Finsupp.single i 1 := by
     ext j
     by_cases h : j=i <;> simp [ex,dTerm,Finsupp.single_apply,h]
-  simp only [mono,MvPolynomial.pderiv_monomial,he,dTerm]
-  rfl
+  simp only [mono,MvPolynomial.pderiv_monomial,he]
+  simp [dTerm,ex]
 
 @[simp] theorem denote_derivative {n : Nat} (i : Fin n) (a : Sparse n) :
     denote (derivative i a)=MvPolynomial.pderiv i (denote a) := by
@@ -109,7 +109,6 @@ def sumFin {n m : Nat} (a : Fin m → Sparse n) : Sparse n := sums (List.ofFn a)
 theorem denote_sumFin {n m : Nat} (a : Fin m → Sparse n) :
     denote (sumFin a)=∑ i, denote (a i) := by
   rw [sumFin,denote_sums,← List.ofFn_comp',List.sum_ofFn]
-  rfl
 
 def key {n : Nat} (a : Exponent n) : Nat :=
   (List.ofFn fun i : Fin n => a i*64^i.val).sum

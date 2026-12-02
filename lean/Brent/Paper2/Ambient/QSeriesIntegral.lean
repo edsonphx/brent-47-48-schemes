@@ -29,7 +29,9 @@ noncomputable def integrate (f : PowerSeries R) : PowerSeries R :=
 
 theorem derivative_integrate (f : PowerSeries R) : (integrate f).derivativeFun=f := by
   ext n
-  rw [PowerSeries.coeff_derivativeFun,coeff_succ_integrate,mul_assoc,reciprocal_mul,mul_one]
+  have hr : reciprocal (R:=R) n * ((n : R)+1)=1 := by
+    simpa only [Nat.cast_add,Nat.cast_one] using reciprocal_mul (R:=R) n
+  rw [PowerSeries.coeff_derivativeFun,coeff_succ_integrate,mul_assoc,hr,mul_one]
 
 theorem cancel_nat {x y : R} (n : Nat) (h : x*((n+1 : Nat) : R)=y*((n+1 : Nat) : R)) :
     x=y := by

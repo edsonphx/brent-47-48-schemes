@@ -45,14 +45,15 @@ theorem dim_le (f : A →+* S)
     apply le_antisymm
     · exact (Ideal.IsPrime.radical_le_iff inferInstance).mpr hJ
     · rw [← hm,← hrad]
-      exact Ideal.map_radical_le
+      exact Ideal.map_radical_le (f:=f) (I:=I)
   have hmin : IsLocalRing.maximalIdeal S ∈ J.minimalPrimes := by
     refine ⟨⟨inferInstance,hJ⟩,?_⟩
     intro p hp hp'
     have hr := (Ideal.IsPrime.radical_le_iff hp.1).mpr hp.2
     simpa [hradJ] using hr
   have hspan : J=Ideal.span (s.image f : Set S) := by
-    rw [J,I,Ideal.map_span,Finset.coe_image]
+    change (Ideal.span (s : Set A)).map f=Ideal.span (s.image f : Set S)
+    rw [Ideal.map_span,Finset.coe_image]
   have hbound : (IsLocalRing.maximalIdeal S).height ≤ (s.image f).card := by
     apply Ideal.height_le_card_of_mem_minimalPrimes_span_finset
     rwa [← hspan]

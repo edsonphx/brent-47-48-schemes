@@ -12,17 +12,17 @@ def inverseArray {F : Type*} [Field F] [DecidableEq F] {n : Nat}
     (M : Matrix (Fin n) (Fin n) F) : Array (Array F) := Id.run do
   let mut a := (List.ofFn fun i : Fin n =>
     (List.ofFn fun j : Fin (2*n) =>
-      if h : j.val<n then M i ⟨j.val,h⟩
-      else if i.val=j.val-n then 1 else 0).toArray).toArray
+      if h : j.val < n then M i ⟨j.val,h⟩
+      else if i.val = j.val - n then 1 else 0).toArray).toArray
   for k in List.range n do
     let some r := (List.range n).find? (fun i =>
-      decide (k≤i) && decide (a[i]![k]! ≠ 0)) | return #[]
+      if k ≤ i then decide ((a[i]!)[k]! ≠ 0) else false) | return #[]
     let row := a[r]!
     a := a.set! r a[k]!
     a := a.set! k (row.map fun x => x / row[k]!)
     let pivot := a[k]!
     for i in List.range n do
-      if i != k then
+      if i ≠ k then
         let old := a[i]!
         let c := old[k]!
         if c ≠ 0 then

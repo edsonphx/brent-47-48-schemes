@@ -2,6 +2,7 @@ import Brent.AffineGerm
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.RingTheory.Polynomial.UniqueFactorization
 
 /-! Dimension at a rational closed point of an affine integral
 variety. No regularity of that point is required. Noether
@@ -24,7 +25,8 @@ theorem specializeFirst_comp (a : Fin n → k) (j : Nat) :
   · intro c; simp [specializeFirst]
   · intro i
     by_cases hi : i.val < j
-    · simp [specializeFirst,hi,show i.val < j+1 by omega]
+    · simp [specializeFirst,hi,show i.val < j+1 by omega,
+        show ¬ j < i.val by omega]
     · simp [specializeFirst,hi]
 
 theorem specializeFirst_all (a : Fin n → k) :
@@ -47,12 +49,17 @@ theorem step_strict (a : Fin n → k) (j : Fin n) :
     have hzero : (X j-C (a j) : MvPolynomial (Fin n) k)=0 := by
       simpa [specializeFirst] using hmem
     have hh := congrArg (coeff (Finsupp.single j 1)) hzero
-    simpa [coeff_X,coeff_C,Finsupp.single_ne_zero.mpr one_ne_zero] using hh
+    have hne : (0 : Fin n →₀ Nat) ≠ Finsupp.single j 1 :=
+      Ne.symm (Finsupp.single_ne_zero.mpr one_ne_zero)
+    simpa [coeff_X,coeff_C,hne] using hh
 
 noncomputable def chain (a : Fin n → k) : LTSeries (PrimeSpectrum (MvPolynomial (Fin n) k)) :=
   LTSeries.mk n
     (fun j => ⟨RingHom.ker (specializeFirst k n a j.val),RingHom.ker_isPrime _⟩)
-    (by intro j; exact step_strict k n a j)
+    (by
+      apply Fin.strictMono_iff_lt_succ.mpr
+      intro j
+      exact step_strict k n a j)
 
 theorem chain_last (a : Fin n → k) :
     (chain k n a).last.asIdeal = RingHom.ker (eval a) := by
@@ -63,6 +70,7 @@ theorem chain_last (a : Fin n → k) :
 
 theorem height_eval (a : Fin n → k) :
     (n : ℕ∞) ≤ (RingHom.ker (eval a)).height := by
+  letI : (RingHom.ker (eval a)).IsPrime := RingHom.ker_isPrime _
   have hh := Order.length_le_height_last (p := chain k n a)
   change (n : ℕ∞) ≤ Order.height (chain k n a).last at hh
   rw [Ideal.height_eq_primeHeight]
@@ -81,6 +89,9 @@ section AffineDomain
 variable {k A : Type*} [Field k] [CommRing A] [IsDomain A]
   [Algebra k A] [Algebra.FiniteType k A]
 
+local instance (ρ : A →ₐ[k] k) : (RingHom.ker ρ.toRingHom).IsPrime :=
+  RingHom.ker_isPrime _
+
 /-- Every rational closed point of an affine domain has the global
 Krull dimension, even when its local ring is singular. -/
 theorem local_eq_global (ρ : A →ₐ[k] k) :
@@ -92,16 +103,18 @@ theorem local_eq_global (ρ : A →ₐ[k] k) :
   let f : P →+* A := g.toRingHom
   letI : Algebra P A := f.toAlgebra
   letI : Algebra.IsIntegral P A := ⟨hint⟩
-  letI : FaithfulSMul P A := (faithfulSMul_iff_algebraMap_injective).2 hg
+  letI : FaithfulSMul P A := (faithfulSMul_iff_algebraMap_injective P A).2 hg
   let Q : Ideal A := RingHom.ker ρ.toRingHom
   letI : Q.IsPrime := RingHom.ker_isPrime _
   let a : Fin n → k := fun i => ρ (g (X i))
   have hcomp : ρ.toRingHom.comp f = eval a := by
     apply MvPolynomial.ringHom_ext
     · intro c
-      change ρ (g (C c))=c
-      rw [← algebraMap_eq,g.commutes,ρ.commutes]
-      rfl
+      change ρ (g (C c))=eval a (C c)
+      rw [eval_C]
+      change ρ (g (algebraMap k P c))=c
+      rw [g.commutes]
+      simpa using ρ.commutes c
     · intro i
       simp [a,f]
   have hQ : Q.under P = RingHom.ker (eval a) := by
@@ -128,7 +141,9 @@ theorem local_eq_global (ρ : A →ₐ[k] k) :
   have hP : ringKrullDim P = n := by
     simp [P,MvPolynomial.ringKrullDim_of_isNoetherianRing]
   rw [hP] at hupper
-  rw [IsLocalization.AtPrime.ringKrullDim_eq_height]
+  rw [IsLocalization.AtPrime.ringKrullDim_eq_height (RingHom.ker ρ.toRingHom)
+    (Localization.AtPrime (RingHom.ker ρ.toRingHom))]
+  change (Q.height : WithBot ℕ∞) = ringKrullDim A
   apply le_antisymm
   · exact Ideal.height_le_ringKrullDim_of_ne_top Ideal.IsPrime.ne_top'
   · exact hupper.trans (by exact_mod_cast hheight)

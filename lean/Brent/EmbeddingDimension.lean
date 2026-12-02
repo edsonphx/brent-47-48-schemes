@@ -131,8 +131,7 @@ theorem maximalIdeal_pointLocalRing (p : Decomposition k α ι) (hp : p.Solves) 
   have hP : pointIdeal p hp =
       (RingHom.ker (eval p.coordinates)).map (Ideal.Quotient.mk (brentIdeal k α ι)) := by
     rw [← Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective (pointIdeal p hp),
-      RingHom.comap_ker]
-    rfl
+      pointIdeal, RingHom.comap_ker] <;> rfl
   conv_lhs => arg 2; rw [hP]
   rw [Ideal.map_map]
   rfl
