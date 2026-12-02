@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.Agent70GraphAxisCertificateCompatibility
-import Brent.Paper2.Nonlinear.Agent65CyclicClosure
+import Brent.Paper2.Nonlinear.CubicBalance
 
 /-! Agent 100: exact reference descent on the physical graph plane.
 C161/C192 transport supplies commutation with the moved donor as
@@ -34,17 +34,16 @@ theorem rebase (A : Fin 4 → Mat) (D : Mat) (hd : D.det ≠ 0)
     calc
       _ = D * (inv (A 1) * A 1) * inv D := by noncomm_ring
       _ = 1 := by rw [inv_left _ hr,mul_one,inv_right _ hd]
-  have hT : T.det ≠ 0 := by
-    intro hz
-    have he := congrArg Matrix.det hTU
-    rw [Matrix.det_mul,hz,zero_mul,Matrix.det_one] at he
-    exact zero_ne_one he
-  have hU : inv T = U := by
-    apply inv_of_right
-    exact hTU
   have hcomm (k : Fin 4) : Commute U (A k * inv D) := by
-    rw [← hU]
-    exact Agent65CyclicClosure.inverse_commutes T _ hT (hc 1 k)
+    let V := A k * inv D
+    have hTV : Commute T V := hc 1 k
+    show U * V = V * U
+    calc
+      _ = U * V * (T * U) := by rw [hTU,mul_one]
+      _ = U * (V * T) * U := by noncomm_ring
+      _ = U * (T * V) * U := by rw [hTV.eq]
+      _ = (U * T) * V * U := by noncomm_ring
+      _ = _ := by rw [hUT,one_mul]
   have hbind (k : Fin 4) : A k * inv (A 1) = (A k * inv D) * U := by
     dsimp [U]
     calc
@@ -129,8 +128,9 @@ theorem graph_plane_receiver_cofactor [CharZero K]
         rw [mul_assoc,inv_right _ hr,mul_one]
       _ = _ := by rw [Matrix.adjugate_mul,Matrix.smul_mul,one_mul]
   change R i * (R 1).adjugate * R j - R j * (R 1).adjugate * R i = 0
-  rw [ha,Matrix.mul_smul,Matrix.mul_smul,Matrix.smul_mul,Matrix.smul_mul,
-    graph_plane_receiver_triple b u a t hQ hu ht hl hp hg hd hr i j,sub_self]
+  rw [ha]
+  simp only [Matrix.mul_smul,Matrix.smul_mul]
+  rw [graph_plane_receiver_triple b u a t hQ hu ht hl hp hg hd hr i j,sub_self]
 
 end
 end Brent.Paper2.Nonlinear.Agent136FinalTheorem
