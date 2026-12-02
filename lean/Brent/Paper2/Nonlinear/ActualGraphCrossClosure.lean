@@ -1,4 +1,8 @@
-import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
+import Brent.Paper2.Nonlinear.MovingDiagonalCross
+import Brent.Paper2.Nonlinear.GraphEvenPencilBalance
+import Brent.Paper2.Nonlinear.MovingCrossMixedDegree
+import Brent.Paper2.Nonlinear.MovingArchiveAxisTransport
+import Brent.Paper2.Nonlinear.GraphCertificateClosure
 import Brent.Paper2.Nonlinear.CrossJetWeightedRows
 import Brent.Paper2.Nonlinear.DerivativeClosureDescent
 import Brent.Paper2.Nonlinear.MarkedEvenCentralizer
