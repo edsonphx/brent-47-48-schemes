@@ -60,7 +60,8 @@ theorem cofactor_gauge (D C O Z P Q : M4 (K:=K)) (a b rho : K)
   simp only [Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,
     smul_smul,Matrix.trace_smul,smul_eq_mul]
   rw [hinner,hrow,hcol]
-  simp only [Matrix.mul_smul,Matrix.smul_mul,smul_smul,mul_one]
+  simp only [Matrix.mul_smul,Matrix.smul_mul,smul_smul,mul_one,
+    Matrix.trace_smul,smul_eq_mul]
   have hcycle :
       Matrix.trace (adj4 C*P*padj O'*Q.transpose*Z*C)=
       C.det*Matrix.trace (P*padj O'*Q.transpose*Z) := by
