@@ -150,3 +150,4 @@ import Brent.Paper2.Spectral.TransferFromGraph
 import Brent.Paper2.Spectral.TransferJacobian
 import Brent.RankCertificate
 import Brent.RankReplay
+import Brent.Paper2.Nonlinear.OriginalFrameData
