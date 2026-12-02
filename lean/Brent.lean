@@ -201,3 +201,4 @@ import Brent.Paper2.Nonlinear.RootFreeEven
 import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Nonlinear.OriginalFrames
+import Brent.Paper2.Nonlinear.Pairing0
