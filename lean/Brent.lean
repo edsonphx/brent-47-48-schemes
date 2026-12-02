@@ -611,3 +611,8 @@ import Brent.Paper2.Residual.ActualOddReferenceCyclicity
 import Brent.Paper2.Nonlinear.OddReferenceCorrection
 import Brent.Paper2.Nonlinear.PhysicalParityInvolution
 import Brent.Paper2.Nonlinear.ParityBoundaryCoefficients
+import Brent.Paper2.Nonlinear.ParityGraphFrames
+import Brent.Paper2.Nonlinear.GraphParityInvolution
+import Brent.Paper2.Nonlinear.ParityGaugeAlgebra
+import Brent.Paper2.Nonlinear.PfaffianInsertionWords
+import Brent.Paper2.Nonlinear.PoleDonorCancellation
