@@ -67,7 +67,9 @@ theorem eval_column {L : Type*} [CommRing L] (c d : L)
       exact ⟨Fin.ext h0.symm,Fin.ext h1.symm,Fin.ext h2.symm⟩
     · rintro ⟨rfl,rfl,rfl⟩
       exact ⟨rfl,rfl,rfl⟩
-  rw [if_congr h rfl rfl]
+  -- Rewrite the proposition itself; no dependent branch congruence
+  -- proof is required for this ordinary scalar if-expression.
+  simp only [h]
 
 /-- The actual archived evaluation row sums exactly seven entries
 from one chart and parity block, or the two cubic entries at infinity. -/
