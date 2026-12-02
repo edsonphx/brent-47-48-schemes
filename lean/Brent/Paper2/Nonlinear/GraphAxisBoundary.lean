@@ -12,7 +12,7 @@ open PhysicalReference (refR refU refJ0 refJ1)
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def boundaryNumerator (b : GraphBase K) (m : K) (h : Fin 2) : M8 :=
+def boundaryNumerator (b : GraphBase K) (m : K) (h : Fin 2) : M8 (K:=K) :=
   (m*Ea b-Ec b) • R b.physical (oddIndex h)+m • Ba b h-Bc b h
 
 theorem graph_axisT (b : GraphBase K) (a d l m : K)

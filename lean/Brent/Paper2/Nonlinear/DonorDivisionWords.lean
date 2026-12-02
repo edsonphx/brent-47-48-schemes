@@ -9,7 +9,7 @@ open PhysicalSource SourceAlternating
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K]
 
-def JRed (p : Base K) : M4 :=
+def JRed (p : Base K) : M4 (K:=K) :=
   let A:=p.A; let T:=p.T; let s:=p.s; let r:=p.r; let z:=p.z; let w:=p.w
   let j5:=(A-T)*z-2*T; let j6:=(A-T)*z+2*A
   let j12:=(T+1)*z+2; let j13:=(T+1)*z+2*T
@@ -30,7 +30,7 @@ def JRed (p : Base K) : M4 :=
     -2*r*(A*j5*(jE+2*T*z)+T*(jE-2*A*z)*j6*s),
     -2*s*(jC+T*jD*r),-4*s*r*z*(1+A)*k p*PhysicalSource.L p,0]
 
-def L0Red (p : Base K) : M4 :=
+def L0Red (p : Base K) : M4 (K:=K) :=
   let A:=p.A; let T:=p.T; let s:=p.s; let r:=p.r; let z:=p.z; let w:=p.w
   let j5:=(A-T)*z-2*T; let j6:=(A-T)*z+2*A
   let j12:=(T+1)*z+2; let j13:=(T+1)*z+2*T
@@ -53,7 +53,7 @@ def L0Red (p : Base K) : M4 :=
     -r*z*(z+2)*(j12*(w-2*T+T*w)+j13*(-2+w+T*w)*r)*A*G p,
     r*z*G p,0]
 
-def L1Red (p : Base K) : M4 :=
+def L1Red (p : Base K) : M4 (K:=K) :=
   let A:=p.A; let T:=p.T; let s:=p.s; let r:=p.r; let z:=p.z; let w:=p.w
   let j5:=(A-T)*z-2*T; let j6:=(A-T)*z+2*A
   let j12:=(T+1)*z+2; let j13:=(T+1)*z+2*T
@@ -74,7 +74,7 @@ def L1Red (p : Base K) : M4 :=
     r*z*(z+2)*(j12+j13*r)*w*A*(A-T)*G p,0,0]
 
 def srUnit (p : Base K) : K := (p.s+p.r)*(p.s*p.r+1)
-def tinyAdj (p : Base K) : M4 :=
+def tinyAdj (p : Base K) : M4 (K:=K) :=
   PfaffianAdjugate.adj (entries (tiny p))
 
 theorem tiny_entries (p : Base K) :

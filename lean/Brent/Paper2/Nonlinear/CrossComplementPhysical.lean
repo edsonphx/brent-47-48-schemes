@@ -14,16 +14,16 @@ open PhysicalReference (refR refU refJ0 refJ1 refB weightedZ rulingRatio)
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def fixedGauge (b : GraphBase K) : M8 :=
+def fixedGauge (b : GraphBase K) : M8 (K:=K) :=
   inv (R b.physical 1)*inv (Om b.physical)
 
-def fixedK (b : GraphBase K) : M8 :=
+def fixedK (b : GraphBase K) : M8 (K:=K) :=
   Q b*D b.physical 1*fixedGauge b
 
-def fixedY (b : GraphBase K) (h : Fin 2) : M8 :=
+def fixedY (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   (D b.physical (ActualNumerators.oddIndex h)*inv (D b.physical 1)).transpose
 
-def fixedV (b : GraphBase K) (y : K) (h : Fin 2) : M8 :=
+def fixedV (b : GraphBase K) (y : K) (h : Fin 2) : M8 (K:=K) :=
   V b y h*inv (D b.physical 1)
 
 def blockF (b : GraphBase K) (x : K) (g : Fin 2) : K :=

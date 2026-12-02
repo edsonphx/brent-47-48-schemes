@@ -106,10 +106,10 @@ theorem detDiff_zero (A : M8 (K:=K)) (h : balanced A) : detDiff A=0 := by
   unfold detDiff balanced at *
   rw [SmallDet.det4_eq,SmallDet.det4_eq,h,sub_self]
 
-def chartConstant (b : GraphBase K) (l m : K) : M8 :=
+def chartConstant (b : GraphBase K) (l m : K) : M8 (K:=K) :=
   PhysicalReference.refR b m-PhysicalReference.refR b l
 
-def chart (b : GraphBase K) (l m c d : K) : M8 :=
+def chart (b : GraphBase K) (l m c d : K) : M8 (K:=K) :=
   chartConstant b l m+c • (-PhysicalReference.refU b l)+d • PhysicalReference.refU b m
 
 def chartCoeff (b : GraphBase K) (l m : K) : CubicReduction.Coeff K :=

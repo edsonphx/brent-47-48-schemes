@@ -115,7 +115,7 @@ theorem plane_odd_frame (b : GraphBase K) (u : GraphOpen b) (a t : K)
         ← graphN_add]
       rfl
 
-def receiverCorrection (b : GraphBase K) (a t : K) (h : Fin 4) : M2 :=
+def receiverCorrection (b : GraphBase K) (a t : K) (h : Fin 4) : M2 (K:=K) :=
   if h.val<2 then planeAe b a t else
     (qo (EtaArchive.actualSource b) (planeInput b a t))⁻¹ • planeAo b a t
 

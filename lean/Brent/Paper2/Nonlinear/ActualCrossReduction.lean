@@ -129,14 +129,14 @@ theorem five_eval (n : CubicReduction.Coeff K) (hn : Five n) (c d : K) :
     Fin.sum_univ_succ,h0,h1,h2,h3] <;> ring
 
 def leftMatrix (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2)
-    (k : Fin 5) : M8 :=
+    (k : Fin 5) : M8 (K:=K) :=
   fun i j => fiveVector (leftReduced b v l m h i j) k
 
 def rightMatrix (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2)
-    (k : Fin 5) : M8 :=
+    (k : Fin 5) : M8 (K:=K) :=
   fun i j => fiveVector (rightReduced b v l m h i j) k
 
-def evalFive (a : Fin 5 → M8 (K:=K)) (c d : K) : M8 :=
+def evalFive (a : Fin 5 → M8 (K:=K)) (c d : K) : M8 (K:=K) :=
   ∑ k : Fin 5, CrossCoefficient.mon c d k • a k
 
 theorem affine_even_left (b : GraphBase K) (l c d : K) :

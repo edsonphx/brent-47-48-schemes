@@ -44,9 +44,9 @@ theorem physical_shift_graph (b : GraphBase K) (u : GraphOpen b) (h : Fin 4) :
     (graph_y_ne b u) u.physical.w u.physical.wz u.physical.G
     (graph_c_ne b u) u.g1 h
 
-def transitionW (b : GraphBase K) (a t : K) (h : Fin 4) : M2 :=
+def transitionW (b : GraphBase K) (a t : K) (h : Fin 4) : M2 (K:=K) :=
   if h.val<2 then evenW b a t else oddW b a t
-def transitionS (b : GraphBase K) (a t : K) (h : Fin 4) : M2 :=
+def transitionS (b : GraphBase K) (a t : K) (h : Fin 4) : M2 (K:=K) :=
   if h.val<2 then evenS b a t else oddS b a t
 
 /-- The moving graph shift, before any donor normalization. Both
@@ -95,7 +95,7 @@ theorem moved_donor (b : GraphBase K) (u : GraphOpen b) (a t : K)
       mix2 (transitionW b a t h) (OriginalTotal.shiftFromPhysical b.physical) h := by
   rw [donor_upper_shift,moved_upper,moved_shift b u a t hu ht hp hg]
 
-def transported (b : GraphBase K) (a t : K) (h : Fin 4) : M8 :=
+def transported (b : GraphBase K) (a t : K) (h : Fin 4) : M8 (K:=K) :=
   mix2 (transitionS b a t h) (D (movedBase b a t).physical) h
 
 theorem mix2_right_mul (M : M2 (K:=K)) (f : Fin 4 → M8 (K:=K))

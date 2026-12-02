@@ -15,46 +15,46 @@ open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def oddA (b : GraphBase K) (h : Fin 2) : M8 :=
+def oddA (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   Ea b • R b.physical (oddIndex h) + Ba b h
 
-def oddB (b : GraphBase K) (h : Fin 2) : M8 :=
+def oddB (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   Ec b • R b.physical (oddIndex h) + Bc b h
 
-def oddU (b : GraphBase K) (h : Fin 2) : M8 :=
+def oddU (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   (-cg b.physical) • oddA b h - oddB b h
 
-def oddV (b : GraphBase K) (h : Fin 2) : M8 :=
+def oddV (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   -oddA b h
 
-def constantOdd (b : GraphBase K) (h : Fin 2) : M8 :=
+def constantOdd (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   Lrow b 0 * oddU b h + b.A • (Lrow b 1 * oddV b h)
 
-def linearOdd (b : GraphBase K) (h : Fin 2) : M8 :=
+def linearOdd (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   Lrow b 0 * oddV b h + Lrow b 1 * oddU b h -
     cg b.physical • (Lrow b 1 * oddV b h)
 
-def Zadj (b : GraphBase K) : M8 :=
+def Zadj (b : GraphBase K) : M8 (K:=K) :=
   padj (PhysicalReference.weightedZ b)
 
-def raw00 (b : GraphBase K) : M8 :=
+def raw00 (b : GraphBase K) : M8 (K:=K) :=
   constantOdd b 0 * Zadj b * constantOdd b 1 -
     constantOdd b 1 * Zadj b * constantOdd b 0
 
-def raw01 (b : GraphBase K) : M8 :=
+def raw01 (b : GraphBase K) : M8 (K:=K) :=
   constantOdd b 0 * Zadj b * linearOdd b 1 +
     linearOdd b 0 * Zadj b * constantOdd b 1 -
     constantOdd b 1 * Zadj b * linearOdd b 0 -
     linearOdd b 1 * Zadj b * constantOdd b 0
 
-def raw11 (b : GraphBase K) : M8 :=
+def raw11 (b : GraphBase K) : M8 (K:=K) :=
   linearOdd b 0 * Zadj b * linearOdd b 1 -
     linearOdd b 1 * Zadj b * linearOdd b 0
 
-def remainder0 (b : GraphBase K) : M8 :=
+def remainder0 (b : GraphBase K) : M8 (K:=K) :=
   raw00 b + b.A • raw11 b
 
-def remainder1 (b : GraphBase K) : M8 :=
+def remainder1 (b : GraphBase K) : M8 (K:=K) :=
   raw01 b - cg b.physical • raw11 b
 
 /-- This calculation uses the actual boundary mixing, not an

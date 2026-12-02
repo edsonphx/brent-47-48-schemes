@@ -9,11 +9,11 @@ open DonorDivisionBoundary GraphReflection EtaDivisionData
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def etaMatrix (b : GraphBase K) : M2 :=
+def etaMatrix (b : GraphBase K) : M2 (K:=K) :=
   !![EtaArchive.correction b 0,EtaArchive.correction b 1;
     EtaArchive.correction b 2,-EtaArchive.correction b 0]
 
-def boundaryMatrix (b : GraphBase K) (i : Fin 3) : M2 :=
+def boundaryMatrix (b : GraphBase K) (i : Fin 3) : M2 (K:=K) :=
   let v:=boundaryRow b (gauge b) i
   !![v 1,v 2;v 3,-v 1]
 

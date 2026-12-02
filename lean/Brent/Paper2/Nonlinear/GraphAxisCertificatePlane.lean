@@ -40,7 +40,7 @@ def newZ (b : GraphBase K) (a t : K) : K :=
   b.z*(a+planeE b a t)/planeD b a t
 def newY (b : GraphBase K) (a t : K) : K :=
   (b.y*(a+planeE b a t)+t)/planeD b a t
-def evenW (b : GraphBase K) (a t : K) : M2 :=
+def evenW (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   (planeD b a t)⁻¹ • ((a+planeE b a t) • (1 : M2)+t • (gauge b).B)
 
 theorem graph_B_mul_Y (b : GraphBase K) (u : GraphOpen b) :

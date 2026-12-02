@@ -60,7 +60,7 @@ theorem diagonal_eq_shift (b : GraphBase K)
     ← ActualDonorCompatibility.shift_difference b u h]
   abel
 
-def slice (b : GraphBase K) (h : Fin 4) : M8 :=
+def slice (b : GraphBase K) (h : Fin 4) : M8 (K:=K) :=
   receiving (EtaArchive.actualSource b) (diagonalInput b) h
 
 theorem diagonal_commutes (b : GraphBase K)
@@ -70,7 +70,7 @@ theorem diagonal_commutes (b : GraphBase K)
   rw [diagonal_eq_shift b u hQ h, diagonal_eq_shift b u hQ k]
   exact physical_shift_commutes b h k
 
-def pencil (b : GraphBase K) (x : K) : M8 :=
+def pencil (b : GraphBase K) (x : K) : M8 (K:=K) :=
   slice b 0+x • slice b 1
 
 theorem slice_pencil_commutes (b : GraphBase K)

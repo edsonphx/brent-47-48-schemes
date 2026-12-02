@@ -19,15 +19,15 @@ def endpointGraphY (b : GraphBase K) (m : K) : K :=
 def endpointBase (b : GraphBase K) (m : K) : GraphBase K :=
   {b with z := endpointZ b m, y := endpointGraphY b m}
 
-def endpointEvenW (b : GraphBase K) (m : K) : M2 :=
+def endpointEvenW (b : GraphBase K) (m : K) : M2 (K:=K) :=
   (endpointD b m)⁻¹ •
     ((endpointAlpha b m+endpointE b m) • (1:M2)+
       endpointBeta b m • (gauge b).B)
-def endpointOddW (b : GraphBase K) (m : K) : M2 :=
+def endpointOddW (b : GraphBase K) (m : K) : M2 (K:=K) :=
   ((b.z+1)/endpointDt b m) •
     ((endpointAlpha b m+endpointE b m) • (1:M2)+
       endpointBeta b m • (gauge b).Bo)
-def endpointOddS (b : GraphBase K) (m : K) : M2 :=
+def endpointOddS (b : GraphBase K) (m : K) : M2 (K:=K) :=
   (endpointLg b m)⁻¹ • adj (endpointN b m)
 
 theorem endpoint_even_pullback (b : GraphBase K) (u : GraphOpen b) (m : K) :
@@ -219,7 +219,7 @@ structure EndpointSourceOpen (b : GraphBase K) (m : K) : Prop where
   physical : UnitOpen (endpointBase b m).physical
   g1 : ActualGraph.g1 b.A b.T (endpointZ b m) (endpointGraphY b m)≠0
 
-def endpointW (b : GraphBase K) (m : K) (h : Fin 4) : M2 :=
+def endpointW (b : GraphBase K) (m : K) (h : Fin 4) : M2 (K:=K) :=
   if h.val<2 then endpointEvenW b m else endpointOddW b m
 
 theorem endpoint_shift_pullback (b : GraphBase K) (u : GraphOpen b) (m : K)

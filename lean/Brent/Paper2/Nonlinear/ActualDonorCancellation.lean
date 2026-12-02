@@ -19,16 +19,16 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 def qscalar (b : GraphBase K) (x : K) : K :=
   x*x+cg b.physical*x-b.A
 
-def Ba (b : GraphBase K) (h : Fin 2) : M8 :=
+def Ba (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   fullMix b (boundaryMatrix b 0) h
 
-def Bc (b : GraphBase K) (h : Fin 2) : M8 :=
+def Bc (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   fullMix b (boundaryMatrix b 2) h
 
-def E (b : GraphBase K) (h : Fin 2) : M8 :=
+def E (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   fullMix b (etaMatrix b) h
 
-def V (b : GraphBase K) (x : K) (h : Fin 2) : M8 :=
+def V (b : GraphBase K) (x : K) (h : Fin 2) : M8 (K:=K) :=
   x • E b h+Ba b h+cg b.physical • E b h-X b*E b h
 
 /-- The actual polynomial odd donor pencil has a right quotient
@@ -57,7 +57,7 @@ theorem donor_factor (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     add_smul,sub_smul,← mul_assoc,hQ]
   module
 
-def tf (p : Fin 4 → K) : M2 := !![p 1,p 2;p 3,-p 1]
+def tf (p : Fin 4 → K) : M2 (K:=K) := !![p 1,p 2;p 3,-p 1]
 
 theorem tf_fullMix (b : GraphBase K) (p : Fin 4 → K) (h : Fin 2) :
     fullMix b (tf p) h=
@@ -259,7 +259,7 @@ def rulingN (b : GraphBase K) (p x : K) : K := -(x+cg b.physical+b.A*p)
 
 /-- The pole-cleared coefficient F_h(x) of C195-I, with all matrix
 factors fixed by the physical source. There are no inverses in x. -/
-def rulingF (b : GraphBase K) (p x : K) (h : Fin 2) : M8 :=
+def rulingF (b : GraphBase K) (p x : K) (h : Fin 2) : M8 (K:=K) :=
   ((p*cg b.physical+b.A*p^2-1)*Ec b) •
     ((Lrow b 0+x • Lrow b 1)*R b.physical (oddIndex h))+
   Lrow b 0*(rulingN b p x • Ba b h-rulingD p x • Bc b h)+

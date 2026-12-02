@@ -75,8 +75,8 @@ theorem physical_k3_jet (b : GraphBase K) (u : GraphReflection.GraphOpen b)
   unfold physicalCubic
   rw [ht 0,ht 1]
 
-def jetValue (M : JM (K:=K)) : M8 := fun i j => (M i j).fst
-def jetTangent (M : JM (K:=K)) : M8 := fun i j => (M i j).snd
+def jetValue (M : JM (K:=K)) : M8 (K:=K) := fun i j => (M i j).fst
+def jetTangent (M : JM (K:=K)) : M8 (K:=K) := fun i j => (M i j).snd
 
 theorem split_matrix (M : JM (K:=K)) :
     dj (jetValue M) (jetTangent M)=M := by

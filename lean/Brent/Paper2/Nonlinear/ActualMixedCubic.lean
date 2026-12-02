@@ -166,10 +166,10 @@ theorem Q_inverse_trace (b : GraphBase K) (u : UnitOpen b.physical)
     linear_combination h l hl hlR hlL hbl-h m hm hmR hmL hbm
   exact (mul_eq_zero.mp hh).resolve_left (sub_ne_zero.mpr hne)
 
-def direction (b : GraphBase K) (p : K) : M8 :=
+def direction (b : GraphBase K) (p : K) : M8 (K:=K) :=
   1-p • X b
 
-def fixedPencil (b : GraphBase K) (p : K) : M8 :=
+def fixedPencil (b : GraphBase K) (p : K) : M8 (K:=K) :=
   D b.physical 1-p • D b.physical 0
 
 theorem fixedPencil_binding (b : GraphBase K) (p : K)

@@ -91,7 +91,7 @@ theorem actual_intertwiner {b : GraphBase K} {v : Input K} {l m : K}
     block_inv _ he o.shiftL g]
   exact hh
 
-def oddDonorAxis (b : GraphBase K) (l m : K) (h : Fin 2) : M8 :=
+def oddDonorAxis (b : GraphBase K) (l m : K) (h : Fin 2) : M8 (K:=K) :=
   (m-l)⁻¹ • (Q b*inv (shift (X b) l)*V b m h)
 
 theorem axisT_split {b : GraphBase K} {v : Input K} {l m : K}

@@ -11,11 +11,11 @@ open GraphReflection (GraphOpen Epair EprimePair)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def extra (b : GraphBase K) : Fin 4 → M8 :=
+def extra (b : GraphBase K) : Fin 4 → M8 (K:=K) :=
   ![-D b.physical 1,b.A⁻¹ • D b.physical 0,
     -D b.physical 3,b.A⁻¹ • D b.physical 2]
 
-def reflectedShift (p : Base K) (h : Fin 4) : M8 :=
+def reflectedShift (p : Base K) (h : Fin 4) : M8 (K:=K) :=
   graded p h (fun x k => diag (Eprime x k))
 
 theorem mix2_comp (a c : M2 (K:=K)) (t : Fin 4 → M8) (h : Fin 4) :
@@ -55,7 +55,7 @@ theorem E_flip (p : Base K) (h j : Fin 4) : E (flip p) h j=E p h j := rfl
 theorem Eprime_flip (p : Base K) (h j : Fin 4) :
     Eprime (flip p) h j=Eprime p h j := rfl
 
-def Vpair (b : GraphBase K) (h : Fin 4) : M2 :=
+def Vpair (b : GraphBase K) (h : Fin 4) : M2 (K:=K) :=
   if h.val<2 then (gauge b).V else (gauge b).Vo
 
 /-- The exact physical lift of all sixteen reflected graph equations. -/

@@ -10,7 +10,7 @@ open PhysicalSource GraphReflection CubicBalance
 open FirstJetResolvent FirstJetPhysical FirstJetPath
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def scaledEvenDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+def scaledEvenDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 (K:=K) :=
   ∑ k : Fin 2, (gauge b).V h k • fullStar b t (Fin.castLE (by decide : 2≤4) k)+
     ((if k=1 then EtaDivisionData.etaDen b.physical/b.A else 0)*
       (gauge b).V h k-ell b t*(gauge b).V h k) •
@@ -118,11 +118,11 @@ def evenIndex (h : Fin 2) : Fin 4 := Fin.castLE (by decide : 2≤4) h
 
 /-- Derivative of the even receiving slices before applying the
 constant vertex gauge. The constant R contributes no derivative. -/
-def evenReceivingDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+def evenReceivingDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 (K:=K) :=
   (-(inv (Q b)*dir b t))*mix2 (even0 b) (D b.physical) (evenIndex h)+
     mix2 (even1 b (slope b t)) (D b.physical) (evenIndex h)
 
-def evenTransformedDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+def evenTransformedDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 (K:=K) :=
   mix2 ((gauge b).V*(gauge b).J)
     (fun k => evenReceivingDot b t (Fin.ofNat 2 k.val)) (evenIndex h)
 

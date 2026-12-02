@@ -34,15 +34,15 @@ theorem archive_D (p : Base K) :
     RulingDeterminant.j12,RulingDeterminant.j13,k,Fin.prod_univ_succ]
   ring
 
-def Wdirection (p : Base K) (t : K) : M4 :=
+def Wdirection (p : Base K) (t : K) : M4 (K:=K) :=
   (p.w+p.z) • L1Red p-(t*p.A*p.w) • L0Red p
 
-def Wnumer (p : Base K) (t : K) (h : Fin 4) : M4 :=
+def Wnumer (p : Base K) (t : K) (h : Fin 4) : M4 (K:=K) :=
   JRed p*Wdirection p t*DonorPolynomial.P p h
 
 /-- The archived scaled W, after undoing chi*g_H*e*C (not D).
 This version uses the reduced gauge and only scalar denominators. -/
-def Wstar (p : Base K) (t : K) (h : Fin 4) : M4 :=
+def Wstar (p : Base K) (t : K) (h : Fin 4) : M4 (K:=K) :=
   (cgDen p/(donDen p*scale p)) • (don p*Wnumer p t h*col p)
 
 theorem srUnit_ne (p : Base K) (u : UnitOpen p) : srUnit p≠0 :=
@@ -167,7 +167,7 @@ theorem weighted_Wstar (p : Base K) (u : UnitOpen p)
         ring
   convert hscalar using 1 <;> ring
 
-def fullStar (b : GraphBase K) (t : K) (h : Fin 4) : M8 :=
+def fullStar (b : GraphBase K) (t : K) (h : Fin 4) : M8 (K:=K) :=
   fun i j => if (i.val/4+j.val/4)%2=h.val/2 then
     (if i.val<4 then Wstar b.physical t h else -Wstar (flip b.physical) t h)
       (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val)

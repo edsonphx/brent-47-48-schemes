@@ -15,7 +15,7 @@ open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def symmetryDefect (d : AxisData K) (p n : K) : M4 :=
+def symmetryDefect (d : AxisData K) (p n : K) : M4 (K:=K) :=
   b10 d-b01 d+d.ec • (p • c0 d-c1 d-n • c2 d)
 
 /-- The antisymmetric part of the common quadratic on the graph

@@ -254,10 +254,10 @@ theorem residual_zero (b : GraphBase K) (u : GraphOpen b) (t : K)
     (mul_ne_zero (scalarClear_ne b u hs hr htd hm)
       (mul_ne_zero (graphEntry1_nonzero _ i hc) (graphEntry1_nonzero _ j hc)))
 
-def referenceDot (b : GraphBase K) (t : K) (g : Fin 2) : M4 :=
+def referenceDot (b : GraphBase K) (t : K) (g : Fin 2) : M4 (K:=K) :=
   blockAt (FirstJetTrace.scaledEvenDot b t 1) g g
 
-def evenNormDot (b : GraphBase K) (t : K) (g : Fin 2) : M4 :=
+def evenNormDot (b : GraphBase K) (t : K) (g : Fin 2) : M4 (K:=K) :=
   (blockAt (FirstJetTrace.scaledEvenDot b t 0) g g-
     evenDiag b.physical*referenceDot b t g)*invDiag b.physical
 

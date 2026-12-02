@@ -14,10 +14,10 @@ open ActualAffineInverse (block_left_inv)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def fullMix (b : GraphBase K) (M : M2) (h : Fin 2) : M8 :=
+def fullMix (b : GraphBase K) (M : M2 (K:=K)) (h : Fin 2) : M8 (K:=K) :=
   M h 0 • D b.physical 2+M h 1 • D b.physical 3
 
-def Lrow (b : GraphBase K) (i : Fin 4) : M8 :=
+def Lrow (b : GraphBase K) (i : Fin 4) : M8 (K:=K) :=
   (R b.physical i).transpose*Om b.physical
 
 theorem Lrow_even (b : GraphBase K) (i : Fin 4) (hi : i.val<2) :

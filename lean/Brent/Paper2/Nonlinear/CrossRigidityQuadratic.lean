@@ -13,7 +13,7 @@ noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 /-- Fixed coefficient, not a quotient chosen in the graph extension. -/
-def leading (b : GraphBase K) (h g k : Fin 2) : M4 :=
+def leading (b : GraphBase K) (h g k : Fin 2) : M4 (K:=K) :=
   coeff2 (actualAxisData b h g k) (rulingRatio b)
 
 theorem quadratic_coefficients (a d c l m s A : K)

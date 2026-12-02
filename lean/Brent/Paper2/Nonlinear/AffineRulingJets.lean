@@ -9,7 +9,7 @@ open ActualOddJetTransport FirstJetPath
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def slope (b : GraphBase K) (p : K) (h : Fin 2) : M8 :=
+def slope (b : GraphBase K) (p : K) (h : Fin 2) : M8 (K:=K) :=
   rulingF b p 1 h-rulingF b p 0 h
 
 theorem fPoly_derivative (b : GraphBase K) (p x : K) (h : Fin 2)

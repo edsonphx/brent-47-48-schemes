@@ -11,9 +11,9 @@ open PhysicalReference (refR weightedZ)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def col (b : Base K) : M4 := Matrix.diagonal (DonorPolynomial.colScale b)
-def rec (b : Base K) : M4 := Matrix.diagonal (SourceEvenDet.recvRow b)
-def don (b : Base K) : M4 := Matrix.diagonal (DonorPolynomial.rowScale b)
+def col (b : Base K) : M4 (K:=K) := Matrix.diagonal (DonorPolynomial.colScale b)
+def rec (b : Base K) : M4 (K:=K) := Matrix.diagonal (SourceEvenDet.recvRow b)
+def don (b : Base K) : M4 (K:=K) := Matrix.diagonal (DonorPolynomial.rowScale b)
 def recDen (b : Base K) : K := b.A*SourceEvenDet.recvDen b
 def donDen (b : Base K) : K := DonorPolynomial.denominator b
 def gScale (b : Base K) : K := rrFactor b/(recDen b)^2
@@ -89,7 +89,7 @@ theorem raw_gram (b : Base K) (u : UnitOpen b) (x : K) :
     div_eq_mul_inv,pow_two,mul_inv_rev]
   module
 
-def rawZ (b : Base K) : M4 :=
+def rawZ (b : Base K) : M4 (K:=K) :=
   gram (receiver b 0) (omega b) (donor b 0)-
     cg b • gram (receiver b 0) (omega b) (donor b 1)-
     b.A • gram (receiver b 1) (omega b) (donor b 1)
@@ -209,7 +209,7 @@ theorem reference_even (b : GraphBase K) (x : K) : even (refR b x) := by
   exact even_add (receiver_even _ 0 (by decide))
     (even_smul x (receiver_even _ 1 (by decide)))
 
-def Gfull (b : GraphBase K) (x : K) : M8 :=
+def Gfull (b : GraphBase K) (x : K) : M8 (K:=K) :=
   (refR b x).transpose*Om b.physical*refR b x
 
 theorem G_even (b : GraphBase K) (x : K) : even (Gfull b x) :=

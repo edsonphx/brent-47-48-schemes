@@ -59,10 +59,12 @@
   {
     "name": "donor-cofactor-words",
     "targets": [
-      "Brent.Paper2.Nonlinear.DonorPolynomial"
+      "Brent.Paper2.Nonlinear.DonorPolynomial",
+      "Brent.Paper2.Nonlinear.DonorAlgebra"
     ],
     "audits": [
-      "DonorCofactorWordsAudit"
+      "DonorCofactorWordsAudit",
+      "PhysicalDonorAlgebraAudit"
     ]
   },
   {

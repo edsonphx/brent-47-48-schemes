@@ -82,10 +82,10 @@ theorem Msum_factor (p : Base K) (h i : Fin 4) :
       DonorPolynomial.rowWeight,DonorPolynomial.graphPoly,flip,flipT,k,G,G0,f,W,
       PhysicalSource.L] <;> ring
 
-def Lword (p : Base K) (d : Fin 2) : M4 :=
+def Lword (p : Base K) (d : Fin 2) : M4 (K:=K) :=
   if d=0 then L0Red p else L1Red p
 
-def zword (p : Base K) (d : Fin 2) (h : Fin 4) : M4 :=
+def zword (p : Base K) (d : Fin 2) (h : Fin 4) : M4 (K:=K) :=
   JRed p*Lword p d*DonorPolynomial.P p h
 
 def Zsum (p : Base K) (d : Fin 2) (h i : Fin 4) : K :=
@@ -146,11 +146,11 @@ theorem D_slots (p : Base K) :
 def etaProjection : Matrix (Fin 4) (Fin 4) Int :=
   !![6,-2,-2,0;6,2,0,-2;-3,1,0,2;-3,-1,2,0]
 
-def etaSamples (p : Base K) : Fin 4 → M2 :=
+def etaSamples (p : Base K) : Fin 4 → M2 (K:=K) :=
   ![etaNumer (atDonor p 1 1),etaNumer (atDonor p 1 (-1)),
     etaNumer (atDonor p 2 1),etaNumer (atDonor p 1 2)]
 
-def etaSlot (p : Base K) (j : Fin 4) : M2 :=
+def etaSlot (p : Base K) (j : Fin 4) : M2 (K:=K) :=
   ∑ l : Fin 4, (etaProjection j l : K) • etaSamples p l
 
 theorem eta_projection_exact :
@@ -185,7 +185,7 @@ def wslot (p : Base K) (h i j : Fin 4) : K :=
   ratioD p*(p.w+p.z)*zslot p 1 h i j-
     ratioN p*p.A*p.w*zslot p 0 h i j
 
-def Wclear (p : Base K) (h : Fin 4) : M4 :=
+def Wclear (p : Base K) (h : Fin 4) : M4 (K:=K) :=
   JRed p*((ratioD p*(p.w+p.z)) • L1Red p-
     (ratioN p*p.A*p.w) • L0Red p)*DonorPolynomial.P p h
 

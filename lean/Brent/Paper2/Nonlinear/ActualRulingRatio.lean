@@ -111,7 +111,7 @@ theorem remainder_actual1 (b : GraphBase K) (u : UnitOpen b.physical)
   field_simp [hc]
   ring
 
-def rulingMatrix (b : GraphBase K) : M2 :=
+def rulingMatrix (b : GraphBase K) : M2 (K:=K) :=
   let t := (gauge b).tg 1 1
   let e := -(gauge b).tg 1 0
   !![t,b.A*e;e,t-cg b.physical*e]

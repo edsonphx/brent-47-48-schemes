@@ -16,7 +16,7 @@ variable {K : Type*} [Field K] [CharZero K]
 
 def col2 (M : M4 (K:=K)) : Fin 4 → K := fun i => M i 2
 
-def columns (p q x y : Fin 4 → K) : M4 :=
+def columns (p q x y : Fin 4 → K) : M4 (K:=K) :=
   fun i j => ![p i,q i,x i,y i] j
 
 def p (b : Base K) := col2 (P b 1)
@@ -24,7 +24,7 @@ def q (b : Base K) := col2 (P b 0)
 def x (b : Base K) := col2 (word b 0 0)
 def y (b : Base K) (h k : Fin 4) := col2 (word b h k)
 
-def cleared (b : Base K) (h k : Fin 4) : M4 :=
+def cleared (b : Base K) (h k : Fin 4) : M4 (K:=K) :=
   columns (p b) (q b) (x b) (y b h k)
 
 -- The first two coordinates of the reference column vanish
@@ -89,7 +89,7 @@ variable [DecidableEq K]
 
 open DonorAlgebra (P8 J8 delta)
 
-def N (b : Base K) (h : Fin 4) : M8 := P8 b h*J8 b
+def N (b : Base K) (h : Fin 4) : M8 (K:=K) := P8 b h*J8 b
 
 theorem N_commute (b : Base K) (h k : Fin 4) : Commute (N b h) (N b k) := by
   show (P8 b h*J8 b)*(P8 b k*J8 b)=(P8 b k*J8 b)*(P8 b h*J8 b)
@@ -106,10 +106,10 @@ def vq (b : Base K) : Fin 8 → K := lift4 (q b)
 def vx (b : Base K) : Fin 8 → K := lift4 (x b)
 def vz (b : Base K) : Fin 8 → K := (N b 0).mulVec (vx b)
 
-def cyclic4 (b : Base K) : M4 :=
+def cyclic4 (b : Base K) : M4 (K:=K) :=
   columns (p b) (q b) (x b) (fun i => vz b (Fin.castLE (by decide : 4≤8) i))
 
-def cyclic8 (b : Base K) : M8 :=
+def cyclic8 (b : Base K) : M8 (K:=K) :=
   fun i j =>
     let w : Fin 4 → Fin 8 → K := ![v b,vq b,vx b,vz b]
     if j.val<4 then w (Fin.ofNat 4 j.val) i

@@ -16,7 +16,7 @@ open FirstJetPhysical (q0)
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def graphDonor (b : GraphBase K) (m : K) (h : Fin 2) : M8 :=
+def graphDonor (b : GraphBase K) (m : K) (h : Fin 2) : M8 (K:=K) :=
   m • Ba b h-Bc b h
 
 theorem graph_U_factor (b : GraphBase K) (u : UnitOpen b.physical)

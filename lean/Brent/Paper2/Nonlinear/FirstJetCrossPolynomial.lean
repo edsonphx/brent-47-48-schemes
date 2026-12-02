@@ -45,7 +45,7 @@ def traceN (p : Base K) : K :=
 
 def traceD (p : Base K) : K := p.A*wd p*tm p
 
-def etaPart (p : Base K) : M2 := adj (NN p)*Jgraph p*etaNumer p
+def etaPart (p : Base K) : M2 (K:=K) := adj (NN p)*Jgraph p*etaNumer p
 
 def scalarClear (p : Base K) : K :=
   p.A^2*(p.z+1)^2*F p*lvN p*wd p*tm p

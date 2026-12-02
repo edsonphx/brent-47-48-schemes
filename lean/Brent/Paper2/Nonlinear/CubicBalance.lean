@@ -67,7 +67,7 @@ theorem even_inv {A : M8 (K:=K)} (hA : even A) (hu : A.det≠0) :
     even (inv A) :=
   (even_commute _).mpr (commute_inverse _ _ hu ((even_commute _).mp hA))
 
-def blockAt (A : M8 (K:=K)) (g h : Fin 2) : M4 :=
+def blockAt (A : M8 (K:=K)) (g h : Fin 2) : M4 (K:=K) :=
   fun i j => A (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
 
 theorem off_zero (A : M8 (K:=K)) (hA : even A) (g h : Fin 2) (hgh : g≠h) :
@@ -150,7 +150,7 @@ theorem balanced_intertwiner (A N : M8 (K:=K)) (hA : even A)
   change (blockAt A 0 0).det=(blockAt A 1 1).det
   exact mul_right_cancel₀ hN (hd.trans (mul_comm _ _))
 
-def intertwiner (b : GraphBase K) : M8 :=
+def intertwiner (b : GraphBase K) : M8 (K:=K) :=
   D b.physical 2*inv (D b.physical 1)
 
 theorem donorRefUnit (b : GraphBase K) (u : UnitOpen b.physical)

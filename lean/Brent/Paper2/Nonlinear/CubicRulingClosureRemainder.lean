@@ -14,17 +14,17 @@ open PhysicalReference (rulingRatio)
 noncomputable section
 variable {F : Type*} [Field F] [CharZero F] [DecidableEq F]
 
-def f0 (b : GraphBase F) (p : F) (h : Fin 2) : M8 := rulingF b p 0 h
-def f1 (b : GraphBase F) (p : F) (h : Fin 2) : M8 :=
+def f0 (b : GraphBase F) (p : F) (h : Fin 2) : M8 (K:=F) := rulingF b p 0 h
+def f1 (b : GraphBase F) (p : F) (h : Fin 2) : M8 (K:=F) :=
   rulingF b p 1 h-rulingF b p 0 h
-def Z (b : GraphBase F) : M8 := padj (PhysicalReference.weightedZ b)
+def Z (b : GraphBase F) : M8 (K:=F) := padj (PhysicalReference.weightedZ b)
 
-def k0 (b : GraphBase F) (p : F) : M8 :=
+def k0 (b : GraphBase F) (p : F) : M8 (K:=F) :=
   f0 b p 0*Z b*f0 b p 1-f0 b p 1*Z b*f0 b p 0
-def k1 (b : GraphBase F) (p : F) : M8 :=
+def k1 (b : GraphBase F) (p : F) : M8 (K:=F) :=
   f1 b p 0*Z b*f0 b p 1+f0 b p 0*Z b*f1 b p 1-
     (f1 b p 1*Z b*f0 b p 0+f0 b p 1*Z b*f1 b p 0)
-def k2 (b : GraphBase F) (p : F) : M8 :=
+def k2 (b : GraphBase F) (p : F) : M8 (K:=F) :=
   f1 b p 0*Z b*f1 b p 1-f1 b p 1*Z b*f1 b p 0
 
 theorem affine_binding (b : GraphBase F) (p x : F) (h : Fin 2) :
@@ -41,9 +41,9 @@ theorem cubic_expansion (b : GraphBase F) (p x : F) :
     Matrix.mul_smul,smul_smul,smul_add,smul_sub]
   module
 
-def rem0 (b : GraphBase F) (p : F) : M8 := k0 b p+b.A • k2 b p
-def rem1 (b : GraphBase F) (p : F) : M8 := k1 b p-cg b.physical • k2 b p
-def obstruction (b : GraphBase F) (p : F) : M8 := rem1 b p-p • rem0 b p
+def rem0 (b : GraphBase F) (p : F) : M8 (K:=F) := k0 b p+b.A • k2 b p
+def rem1 (b : GraphBase F) (p : F) : M8 (K:=F) := k1 b p-cg b.physical • k2 b p
+def obstruction (b : GraphBase F) (p : F) : M8 (K:=F) := rem1 b p-p • rem0 b p
 
 /-- Exact quotient/remainder identity, without specialization of
 an arbitrary fraction field at an algebraic root. -/
@@ -154,7 +154,7 @@ theorem obstruction_graph_factor (b : GraphBase F) (p x y : F)
 
 /-- The final fixed graph matrix contains no ruling ratio, no eta,
 no root, and no reference inverse in the root variable. -/
-def fixedGraphObstruction (b : GraphBase F) : M8 :=
+def fixedGraphObstruction (b : GraphBase F) : M8 (K:=F) :=
   (-Ea b) • OddCubicGraph.remainder0 b+
     (Ec b+Ea b*cg b.physical) • OddCubicGraph.remainder1 b
 

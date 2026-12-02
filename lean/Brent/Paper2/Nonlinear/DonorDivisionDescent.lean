@@ -9,10 +9,10 @@ open DonorDivisionWords DonorDivisionPolynomial DonorDivisionActualCoefficients
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def rawMix (p : Base K) (M : M2) (h : Fin 2) : M4 :=
+def rawMix (p : Base K) (M : M2 (K:=K)) (h : Fin 2) : M4 (K:=K) :=
   M h 0 • donor p 2+M h 1 • donor p 3
 
-def weightedMix (p : Base K) (Ba Bc : M2) (h : Fin 2) : M4 :=
+def weightedMix (p : Base K) (Ba Bc : M2 (K:=K)) (h : Fin 2) : M4 (K:=K) :=
   ((p0 p).transpose*rd p)*mix p Ba h+
   ((p1 p).transpose*rd p)*mix p Bc h
 
@@ -38,7 +38,7 @@ theorem raw_cross_mix (p : Base K) (u : UnitOpen p)
     Matrix.smul_mul,smul_smul,smul_add]
   module
 
-def colInverse (p : Base K) : M4 :=
+def colInverse (p : Base K) : M4 (K:=K) :=
   Matrix.diagonal (fun i => (DonorPolynomial.colScale p i)⁻¹)
 
 theorem col_right (p : Base K) (u : UnitOpen p) :

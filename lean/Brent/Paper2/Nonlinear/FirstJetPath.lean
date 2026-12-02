@@ -48,7 +48,7 @@ def epsU (b : GraphBase K) : DualNumber K := ⟨0,(p0 b)⁻¹⟩
 def epsA (_ : GraphBase K) : DualNumber K := 0
 def epsB (b : GraphBase K) (l : K) : DualNumber K := ⟨b.A⁻¹,l/b.A⟩
 
-def dir (b : GraphBase K) (t : K) : M8 := 1-t • X b
+def dir (b : GraphBase K) (t : K) : M8 (K:=K) := 1-t • X b
 
 def epsS (b : GraphBase K) (t : K) :
     Matrix (Fin 8) (Fin 8) (DualNumber K) := dj (Q b) (dir b t)
@@ -77,8 +77,8 @@ theorem L_binding (b : GraphBase K) (t : K)
   rw [epsS,epsL,dj_mul,mul_one,mul_neg,← mul_assoc,inv_right _ hQ,
     one_mul,neg_add_cancel]
 
-def even0 (b : GraphBase K) : M2 := !![0,-1;b.A⁻¹,0]
-def even1 (b : GraphBase K) (l : K) : M2 := !![0,b.A⁻¹-l;l/b.A,0]
+def even0 (b : GraphBase K) : M2 (K:=K) := !![0,-1;b.A⁻¹,0]
+def even1 (b : GraphBase K) (l : K) : M2 (K:=K) := !![0,b.A⁻¹-l;l/b.A,0]
 
 def mnJet (b : GraphBase K) (l : K) : DualNumber K :=
   epsA b*((⟨-cg b.physical,0⟩ : DualNumber K)-
@@ -92,9 +92,9 @@ theorem mn_binding (b : GraphBase K) (ha : b.A≠0) (hp : p0 b≠0) (l : K) :
       DualNumber.snd_mul,smul_eq_mul,ha,hp,div_eq_mul_inv] <;>
     field_simp [ha,hp] <;> ring
 
-def odd0 (b : GraphBase K) : M2 := q0 b • even0 b
+def odd0 (b : GraphBase K) : M2 (K:=K) := q0 b • even0 b
 
-def odd1 (b : GraphBase K) (l : K) : M2 :=
+def odd1 (b : GraphBase K) (l : K) : M2 (K:=K) :=
   (l/b.A) • boundaryMatrix b 2+b.A⁻¹ • etaMatrix b
 
 def qo1 (b : GraphBase K) (l : K) : K :=
@@ -102,7 +102,7 @@ def qo1 (b : GraphBase K) (l : K) : K :=
 
 def epsQO (b : GraphBase K) (l : K) : DualNumber K := ⟨q0 b,qo1 b l⟩
 
-def normOdd1 (b : GraphBase K) (l : K) : M2 :=
+def normOdd1 (b : GraphBase K) (l : K) : M2 (K:=K) :=
   (-l/(q0 b)) • (-(even0 b))+
     (1/(b.A*q0 b)) • etaMatrix b
 
@@ -191,11 +191,11 @@ def slope (b : GraphBase K) (t : K) : K :=
 /-- This is the odd slice derivative of R+L*(Ao/qo)*D before
 the fixed graph-vertex transformation. The base Ao/qo and its
 derivative have been certified by odd_quotient_binding. -/
-def receivingDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+def receivingDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 (K:=K) :=
   (-(inv (Q b)*dir b t))*mix2 (even0 b) (D b.physical) (oddIndex h)+
     mix2 (normOdd1 b (slope b t)) (D b.physical) (oddIndex h)
 
-def transformedDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+def transformedDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 (K:=K) :=
   mix2 ((gauge b).Vo*(gauge b).J)
     (fun k => receivingDot b t (Fin.ofNat 2 k.val)) (oddIndex h)
 

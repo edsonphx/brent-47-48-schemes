@@ -13,7 +13,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 /-- Derivative in the original physical graph gauge, multiplied by
 the common nonzero archive denominator D_trace. -/
-def oddDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 :=
+def oddDot (b : GraphBase K) (t : K) (h : Fin 2) : M8 (K:=K) :=
   ∑ k : Fin 2, (gauge b).Vo h k • fullStar b t (oddIndex k)+
     (Y b h k-ell b t/q0 b*(gauge b).Vo h k) •
       D b.physical (oddIndex k)
@@ -76,24 +76,24 @@ theorem residual_binding (b : GraphBase K) (t : K) (i : Fin 4) :
     kPhysical,yPhysical]
   ring
 
-def Ndiag (p : Base K) (h : Fin 2) : M4 :=
+def Ndiag (p : Base K) (h : Fin 2) : M4 (K:=K) :=
   Matrix.diagonal (normWeight p h)
 
-def invDiag (p : Base K) : M4 :=
+def invDiag (p : Base K) : M4 (K:=K) :=
   Matrix.diagonal (fun i => (E p 1 i)⁻¹)
 
 /-- Quotient rule for the normalized off-diagonal block.
 Rdot is the derivative of the common even normalizer; g is the row
 parity, so the normalizer derivative belongs to the opposite block. -/
 def normalizedDot (b : GraphBase K) (t : K)
-    (Rdot : Fin 2 → M4 (K:=K)) (h g : Fin 2) : M4 :=
+    (Rdot : Fin 2 → M4 (K:=K)) (h g : Fin 2) : M4 (K:=K) :=
   (blockAt (oddDot b t h) g (1-g)-
     Ndiag b.physical h*Rdot (1-g))*invDiag b.physical
 
 /-- Leibniz derivative of the upper diagonal block of the odd
 commutator. The base normalized odd blocks are paired diagonals. -/
 def commutatorDot (b : GraphBase K) (t : K)
-    (Rdot : Fin 2 → M4 (K:=K)) : M4 :=
+    (Rdot : Fin 2 → M4 (K:=K)) : M4 (K:=K) :=
   normalizedDot b t Rdot 0 0*Ndiag b.physical 1+
     Ndiag b.physical 0*normalizedDot b t Rdot 1 1-
     normalizedDot b t Rdot 1 0*Ndiag b.physical 0-
@@ -135,12 +135,12 @@ both parity blocks. The two odd normalized graph operators exchange
 the blocks with the paired weights Ndiag. -/
 def evenWeight (p : Base K) (i : Fin 4) : K := E p 0 i/E p 1 i
 
-def evenDiag (p : Base K) : M4 := Matrix.diagonal (evenWeight p)
+def evenDiag (p : Base K) : M4 (K:=K) := Matrix.diagonal (evenWeight p)
 
 /-- Keep both parity blocks of the derivative. The second block is
 not a new independent diagonal certificate. -/
 def commutatorDotAt (b : GraphBase K) (t : K)
-    (Rdot : Fin 2 → M4 (K:=K)) (g : Fin 2) : M4 :=
+    (Rdot : Fin 2 → M4 (K:=K)) (g : Fin 2) : M4 (K:=K) :=
   normalizedDot b t Rdot 0 g*Ndiag b.physical 1+
     Ndiag b.physical 0*normalizedDot b t Rdot 1 (1-g)-
     normalizedDot b t Rdot 1 g*Ndiag b.physical 0-

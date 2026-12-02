@@ -12,13 +12,13 @@ open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def endpointA (b : GraphBase K) (m : K) : M2 :=
+def endpointA (b : GraphBase K) (m : K) : M2 (K:=K) :=
   m • boundaryVector b 0-boundaryVector b 2
 
-def endpointC (b : GraphBase K) (m : K) : M2 :=
+def endpointC (b : GraphBase K) (m : K) : M2 (K:=K) :=
   !![b.A,b.A*m;m,m*m]
 
-def endpointY (b : GraphBase K) (m : K) : M2 :=
+def endpointY (b : GraphBase K) (m : K) : M2 (K:=K) :=
   (gauge b).V*(gauge b).J*endpointA b m
 
 theorem endpoint_J (b : GraphBase K) (m : K)
@@ -122,7 +122,7 @@ def endpointDt (b : GraphBase K) (m : K) : K :=
 def endpointLg (b : GraphBase K) (m : K) : K :=
   2*endpointAlpha b m+b.z*(gauge b).h*endpointBeta b m/(b.z+1)
 
-def endpointN (b : GraphBase K) (m : K) : M2 :=
+def endpointN (b : GraphBase K) (m : K) : M2 (K:=K) :=
   (endpointAlpha b m+(gauge b).h*endpointBeta b m) • (1 : M2)-
     ((b.z+1)*endpointBeta b m) • (gauge b).Bo
 

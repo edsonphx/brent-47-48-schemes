@@ -13,9 +13,9 @@ open Spectral.CanonicalTargets (adj4 adj4_eq)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def P8 (b : Base K) (h : Fin 4) : M8 := graded b h P
+def P8 (b : Base K) (h : Fin 4) : M8 (K:=K) := graded b h P
 
-def J8 (b : Base K) : M8 :=
+def J8 (b : Base K) : M8 (K:=K) :=
   graded b 0 (fun x _ => adj4 (P x 1))
 
 def delta (b : Base K) : K := (P b 1).det
@@ -26,11 +26,11 @@ def leftWeight (b : Base K) (i : Fin 8) : K :=
 def rightWeight (b : Base K) (i : Fin 8) : K :=
   colScale b (Fin.ofNat 4 i.val)
 
-def leftGauge (b : Base K) : M8 := Matrix.diagonal (leftWeight b)
-def rightGauge (b : Base K) : M8 := Matrix.diagonal (rightWeight b)
-def leftInverse (b : Base K) : M8 :=
+def leftGauge (b : Base K) : M8 (K:=K) := Matrix.diagonal (leftWeight b)
+def rightGauge (b : Base K) : M8 (K:=K) := Matrix.diagonal (rightWeight b)
+def leftInverse (b : Base K) : M8 (K:=K) :=
   Matrix.diagonal (fun i => (leftWeight b i)⁻¹)
-def rightInverse (b : Base K) : M8 :=
+def rightInverse (b : Base K) : M8 (K:=K) :=
   Matrix.diagonal (fun i => (rightWeight b i)⁻¹)
 
 theorem leftWeight_ne (b : Base K) (u : UnitOpen b) (i : Fin 8) :
@@ -119,7 +119,7 @@ theorem word_full (b : Base K) (h k : Fin 4) :
       Fin.sum_univ_succ,Fin.ofNat] at hp hm ⊢ <;>
     first | exact hp | exact hm | rfl
 
-def invP (b : Base K) : M8 := (delta b)⁻¹ • J8 b
+def invP (b : Base K) : M8 (K:=K) := (delta b)⁻¹ • J8 b
 
 theorem invP_right (b : Base K) (hδ : delta b≠0) :
     P8 b 1*invP b=1 := by

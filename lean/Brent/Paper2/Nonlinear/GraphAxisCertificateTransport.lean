@@ -13,12 +13,12 @@ def planeDt (b : GraphBase K) (a t : K) : K :=
   graphDt b.z (gauge b).h (gauge b).d a t
 def planeLg (b : GraphBase K) (a t : K) : K :=
   graphLg b.z (gauge b).h a t
-def oddW (b : GraphBase K) (a t : K) : M2 :=
+def oddW (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   ((b.z+1)/planeDt b a t) •
     ((a+planeE b a t) • (1 : M2)+t • (gauge b).Bo)
-def evenS (b : GraphBase K) (a t : K) : M2 :=
+def evenS (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   (1+a) • (1 : M2)+t • (gauge b).B
-def oddS (b : GraphBase K) (a t : K) : M2 :=
+def oddS (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   (planeLg b a t)⁻¹ • adj (graphN b a t)
 
 theorem graph_Bo_mul_hadY (b : GraphBase K) (u : GraphOpen b) :

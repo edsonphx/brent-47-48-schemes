@@ -20,12 +20,12 @@ def sign (i : Fin 8) : K := if i.val<6 then 1 else -1
 def upperSign (h : Fin 4) (j : Fin 8) : K :=
   if h.val<2 then 1 else PhysicalSource.columnSign (Fin.ofNat 4 j.val)
 
-def gaugedUpper (A T s r c : K) (h : Fin 4) : M8 :=
+def gaugedUpper (A T s r c : K) (h : Fin 4) : M8 (K:=K) :=
   fun i j => diagonalG A T s r i *
     pencil (graphModuli A T s r c) 0 h i j /
     (diagonalG A T s r j*diagonalC c j)*sign i*sign j
 
-def gaugedLower (A T s r c : K) (h : Fin 4) : M8 :=
+def gaugedLower (A T s r c : K) (h : Fin 4) : M8 (K:=K) :=
   fun i j => diagonalG A T s r i *
     pencil (graphModuli A T s r c) 1 h i j /
     (diagonalG A T s r j*diagonalC c j)*sign i*sign j

@@ -46,7 +46,7 @@ def ellNum (p : Base K) (j : Fin 4) : K :=
 def ellDen (p : Base K) : K :=
   48*p.A*(p.z+1)*scale0 p*ratioD p*traceM p
 
-def Jgraph (p : Base K) : M2 := !![0,-p.A;1,0]
+def Jgraph (p : Base K) : M2 (K:=K) := !![0,-p.A;1,0]
 
 def kWeight (p : Base K) (i : Fin 4) (h : Fin 2) : K :=
   graphEntry p 3 i*adj (NN p) 0 h-graphEntry p 2 i*adj (NN p) 1 h

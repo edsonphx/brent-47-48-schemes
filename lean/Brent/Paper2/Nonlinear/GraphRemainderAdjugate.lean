@@ -17,14 +17,14 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 def paritySource (b : GraphBase K) (g : Fin 2) : PhysicalSource.Base K :=
   if g=0 then b.physical else flip b.physical
 
-def rawNormalized (b : GraphBase K) (M : M2 (K:=K)) (h g k : Fin 2) : M4 :=
+def rawNormalized (b : GraphBase K) (M : M2 (K:=K)) (h g k : Fin 2) : M4 (K:=K) :=
   DonorDivisionDescent.rawMix (paritySource b g) M h*
     inv (block (D b.physical 1) k)
 
-def rawA (b : GraphBase K) (h g k : Fin 2) : M4 :=
+def rawA (b : GraphBase K) (h g k : Fin 2) : M4 (K:=K) :=
   rawNormalized b (aScale b.physical • oddAN b.physical) h g k
 
-def rawC (b : GraphBase K) (h g k : Fin 2) : M4 :=
+def rawC (b : GraphBase K) (h g k : Fin 2) : M4 (K:=K) :=
   rawNormalized b (aScale b.physical • cNumer b.physical) h g k
 
 theorem rawNormalized_exact (b : GraphBase K) (M : M2 (K:=K))
@@ -63,12 +63,12 @@ private theorem at_smul (a : K) (M : M8 (K:=K)) (g k : Fin 2) :
     blockAt (a • M) g k=a • blockAt M g k := rfl
 
 /-- Four-dimensional numerator of the constant donor term. -/
-def v0Num (b : GraphBase K) (h g k : Fin 2) : M4 :=
+def v0Num (b : GraphBase K) (h g k : Fin 2) : M4 (K:=K) :=
   block (X b) g*(-rawC b h g k)+cg b.physical • rawC b h g k-
     b.A • rawA b h g k
 
 /-- Four-dimensional numerator of the linear donor term. -/
-def v1Num (b : GraphBase K) (h g k : Fin 2) : M4 :=
+def v1Num (b : GraphBase K) (h g k : Fin 2) : M4 (K:=K) :=
   block (X b) g*rawA b h g k+rawC b h g k
 
 theorem boundaryV0_block (b : GraphBase K) (u : GraphReflection.GraphOpen b)

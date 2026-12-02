@@ -15,7 +15,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 def s0 (b : GraphBase K) (u a : K) : Source K :=
   EtaArchive.actualSource b
 
-def evenS (b : GraphBase K) (u a : K) : M8 :=
+def evenS (b : GraphBase K) (u a : K) : M8 (K:=K) :=
   S (s0 b u a) ⟨u,a,0⟩
 
 def t0 (b : GraphBase K) (u a : K) : K :=
@@ -27,24 +27,24 @@ def q0 (b : GraphBase K) (a : K) : K :=
   1+a*boundaryRow b (gauge b) 0 0
 def q1 (b : GraphBase K) : K := boundaryRow b (gauge b) 2 0
 
-def combination (b : GraphBase K) (h : Fin 2) : M8 :=
+def combination (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   p b 0 • B b 0 h+p b 1 • B b 2 h
 
-def odd0 (b : GraphBase K) (u a : K) (h : Fin 2) : M8 :=
+def odd0 (b : GraphBase K) (u a : K) (h : Fin 2) : M8 (K:=K) :=
   q0 b a • (evenS b u a*R b.physical (ActualNumerators.oddIndex h))+
     evenS b u a*(a • B b 0 h)-(u*a) • combination b h
 
-def odd1 (b : GraphBase K) (u a : K) (h : Fin 2) : M8 :=
+def odd1 (b : GraphBase K) (u a : K) (h : Fin 2) : M8 (K:=K) :=
   q1 b • (evenS b u a*R b.physical (ActualNumerators.oddIndex h))+
     evenS b u a*B b 2 h+u • (X b*combination b h)
 
-def A (b : GraphBase K) (u a : K) (h : Fin 4) : M8 :=
+def A (b : GraphBase K) (u a : K) (h : Fin 4) : M8 (K:=K) :=
   if h=0 then evenS b u a*R b.physical 0+
     Q b*(a • D b.physical 0+t0 b u a • D b.physical 1)
   else if h=1 then evenS b u a*R b.physical 1-Q b*(a • D b.physical 1)
   else odd0 b u a (if h=2 then 0 else 1)
 
-def C (b : GraphBase K) (u a : K) (h : Fin 4) : M8 :=
+def C (b : GraphBase K) (u a : K) (h : Fin 4) : M8 (K:=K) :=
   if h=0 then Q b*(t1 b u • D b.physical 1)
   else if h=1 then Q b*D b.physical 0
   else odd1 b u a (if h=2 then 0 else 1)

@@ -16,11 +16,11 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 /-- The two normalized donor coefficients in terms of boundary rows
 alone. In particular neither expression contains etaMatrix. -/
-def boundaryV0 (b : GraphBase K) (h : Fin 2) : M8 :=
+def boundaryV0 (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   inv (Q b)*(X b*(-Bc b h)+cg b.physical • Bc b h-b.A • Ba b h)*
     inv (D b.physical 1)
 
-def boundaryV1 (b : GraphBase K) (h : Fin 2) : M8 :=
+def boundaryV1 (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   inv (Q b)*(X b*Ba b h+Bc b h)*inv (D b.physical 1)
 
 theorem boundaryV0_exact (b : GraphBase K) (u : GraphReflection.GraphOpen b)
@@ -61,17 +61,17 @@ theorem boundaryData_exact (b : GraphBase K) (u : GraphReflection.GraphOpen b)
 
 /-- Companion-root substitution y=-s-x, x²=A-sx, in the adjugate
 quadratic. This removes the Mobius substitution from the remainder. -/
-def graphAdj0 (d : AxisData K) (s A : K) : M4 :=
+def graphAdj0 (d : AxisData K) (s A : K) : M4 (K:=K) :=
   c0 d-s • c1 d+(s^2+A) • c2 d
 
-def graphAdj1 (d : AxisData K) (s : K) : M4 :=
+def graphAdj1 (d : AxisData K) (s : K) : M4 (K:=K) :=
   -c1 d+s • c2 d
 
-def graphR0 (d : AxisData K) (s A : K) : M4 :=
+def graphR0 (d : AxisData K) (s A : K) : M4 (K:=K) :=
   b00 d-s • b01 d-A • b11 d+
     d.ec • graphAdj0 d s A-(A*d.ea) • graphAdj1 d s
 
-def graphR1 (d : AxisData K) (s : K) (A : K) : M4 :=
+def graphR1 (d : AxisData K) (s : K) (A : K) : M4 (K:=K) :=
   b10 d-b01 d+d.ec • graphAdj1 d s-
     d.ea • graphAdj0 d s A+(s*d.ea) • graphAdj1 d s
 

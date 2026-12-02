@@ -86,9 +86,9 @@ theorem quad_line (A B Z : M4 (K:=K)) (x : K) :
     Matrix.add_apply,Matrix.smul_apply,Matrix.submatrix_apply,smul_eq_mul,
     Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
-def rawW0 (b : Base K) : M4 := gram (p0 b) (rr b) (p1 b)
-def rawW1 (b : Base K) : M4 := gram (p1 b) (rr b) (p1 b)
-def rawW (b : Base K) (x : K) : M4 := gram (pencil b x) (rr b) (p1 b)
+def rawW0 (b : Base K) : M4 (K:=K) := gram (p0 b) (rr b) (p1 b)
+def rawW1 (b : Base K) : M4 (K:=K) := gram (p1 b) (rr b) (p1 b)
+def rawW (b : Base K) (x : K) : M4 (K:=K) := gram (pencil b x) (rr b) (p1 b)
 
 theorem rawW_expand (b : Base K) (x : K) :
     rawW b x=rawW0 b+x • rawW1 b := by

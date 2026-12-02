@@ -40,7 +40,7 @@ theorem cross_gauge_clear (L H J N B : M8 (K:=K)) (a : K)
 subtraction are cleared simultaneously. Hm and Um still depend on
 the second root; the complementary-minor cancellation is NOT
 encoded as an assumption in this definition. -/
-def clearedAxis (b : GraphBase K) (l m : K) (h : Fin 2) : M8 :=
+def clearedAxis (b : GraphBase K) (l m : K) (h : Fin 2) : M8 (K:=K) :=
   let L := Lfull b l
   let z := padj (weightedZ b)
   let g := padj (Gfull b l)

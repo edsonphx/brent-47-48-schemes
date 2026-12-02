@@ -10,7 +10,7 @@ open FirstJetPath RulingPolynomialJets
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def tripleDot (A B C a b c : M8 (K:=K)) : M8 :=
+def tripleDot (A B C a b c : M8 (K:=K)) : M8 (K:=K) :=
   A*B*c+(A*b+a*B)*C
 
 theorem dj_triple (A B C a b c : M8 (K:=K)) :
@@ -22,11 +22,11 @@ theorem dj_sub (A B C D : M8 (K:=K)) :
   ext i j
   rfl
 
-def gramDot (b : GraphBase K) (x : K) : M8 :=
+def gramDot (b : GraphBase K) (x : K) : M8 (K:=K) :=
   padj (ActualAffineInverse.Lfull b x*R b.physical 1+
     ActualDonorDivision.Lrow b 1*PhysicalReference.refR b x)
 
-def k2Dot (b : GraphBase K) (p x : K) : M8 :=
+def k2Dot (b : GraphBase K) (p x : K) : M8 (K:=K) :=
   let F := ActualDonorCancellation.rulingF b p x
   let f := AffineRulingJets.slope b p
   let G := padj (ActualAffineInverse.Lfull b x*PhysicalReference.refR b x)

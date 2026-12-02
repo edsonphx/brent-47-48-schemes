@@ -72,7 +72,7 @@ theorem subtraction_gauge_cancel
 and multiplication on the left by Omega. The scalar b is the
 physical scalar refB(x); the scalar a is the subtraction factor
 ell_d/refB(y). -/
-def gaugedLinear (d : AxisData K) (x y b a : K) : M4 :=
+def gaugedLinear (d : AxisData K) (x y b a : K) : M4 (K:=K) :=
   let A := shifted d x
   let Ar := shiftedR d x
   let B := shifted d y

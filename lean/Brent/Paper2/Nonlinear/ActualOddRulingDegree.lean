@@ -19,7 +19,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 in the actual full eight-dimensional gauge. -/
 def pg (b : GraphBase K) (x : K) : K := pf (block (Gfull b x) 0)
 
-def padj (a : M8 (K:=K)) : M8 :=
+def padj (a : M8 (K:=K)) : M8 (K:=K) :=
   fun i j => if i.val/4=j.val/4 then
     PfaffianAdjugate.adj (entries (block a (Fin.ofNat 2 (i.val/4))))
       (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val) else 0
@@ -98,20 +98,20 @@ theorem full_J1 (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   · rw [off_zero _ (even_smul _ (J1_even b u x hd hR hL)) _ _ he,
         off_zero _ (even_mul (padj_even _) (L_even b x)) _ _ he]
 
-def T (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 :=
+def T (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 (K:=K) :=
   oddCoefficient (EtaArchive.actualSource b) v
     (mixLeft (EtaArchive.actualSource b) l m) h
 
-def Gslice (b : GraphBase K) (x : K) (h : Fin 2) : M8 :=
+def Gslice (b : GraphBase K) (x : K) (h : Fin 2) : M8 (K:=K) :=
   Lfull b x*R b.physical (oddIndex h)
 
 def e (b : GraphBase K) (p x : K) : K := rulingN b p x-x*rulingD p x
 
-def cubicAxis (b : GraphBase K) (v : Input K) (l m : K) : M8 :=
+def cubicAxis (b : GraphBase K) (v : Input K) (l m : K) : M8 (K:=K) :=
   T b v l m 0*PhysicalReference.refJ1 b l*T b v l m 1-
     T b v l m 1*PhysicalReference.refJ1 b l*T b v l m 0
 
-def quadraticAxis (b : GraphBase K) (v : Input K) (l m : K) : M8 :=
+def quadraticAxis (b : GraphBase K) (v : Input K) (l m : K) : M8 (K:=K) :=
   T b v l m 0*PhysicalReference.refJ0 b l*T b v l m 1+
   T b v l m 0*PhysicalReference.refJ1 b l*R b.physical 3+
   R b.physical 2*PhysicalReference.refJ1 b l*T b v l m 1-
@@ -135,11 +135,11 @@ theorem quadraticAxis_coeff (b : GraphBase K) (v : Input K) (l m : K) (i j : Fin
     if_true,if_false,Matrix.add_apply,Matrix.sub_apply]
   ring
 
-def K3 (b : GraphBase K) (p x : K) : M8 :=
+def K3 (b : GraphBase K) (p x : K) : M8 (K:=K) :=
   rulingF b p x 0*padj (PhysicalReference.weightedZ b)*rulingF b p x 1-
   rulingF b p x 1*padj (PhysicalReference.weightedZ b)*rulingF b p x 0
 
-def K2 (b : GraphBase K) (p x : K) : M8 :=
+def K2 (b : GraphBase K) (p x : K) : M8 (K:=K) :=
   rulingF b p x 0*padj (Gfull b x)*rulingF b p x 1-
   rulingF b p x 1*padj (Gfull b x)*rulingF b p x 0+
   e b p x •
@@ -255,7 +255,7 @@ def k2Poly (b : GraphBase K) (p : K) : PM :=
       (fPoly b p 0*Z*gsPoly b 1+gsPoly b 0*Z*fPoly b p 1-
        fPoly b p 1*Z*gsPoly b 0-gsPoly b 1*Z*fPoly b p 0)
 
-def evaluate (a : PM) (x : K) : M8 := a.map (Polynomial.evalRingHom x)
+def evaluate (a : PM) (x : K) : M8 (K:=K) := a.map (Polynomial.evalRingHom x)
 
 theorem eval_affinePoly (a d : M8 (K:=K)) (x : K) :
     evaluate (affinePoly a d) x=a+x • d := by

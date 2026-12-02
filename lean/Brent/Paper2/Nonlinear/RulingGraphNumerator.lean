@@ -57,10 +57,10 @@ theorem vertex_product (B : M2 (K:=K)) (z : K)
   simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul]
   linear_combination (1 : M2) i j*h0+B i j*h1
 
-def jNumer (b : Base K) : M2 := !![0,b.A;-1,0]
+def jNumer (b : Base K) : M2 (K:=K) := !![0,b.A;-1,0]
 def aNumer (b : Base K) := -4*dn b*hn b*(b.z+1)
 def bNumer (b : Base K) := 4*dn b*(b.z+1)^2-hn b*hn b*b.z^2
-def tgNumer (b : Base K) : M2 :=
+def tgNumer (b : Base K) : M2 (K:=K) :=
   jNumer b*(aNumer b • (1 : M2)+bNumer b • BN b)
 def tgDen (b : Base K) := b.A*denB b*F b
 

@@ -18,13 +18,13 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 def scalarA (b : GraphBase K) (p : K) : K :=
   (p*cg b.physical+b.A*p^2-1)*Ec b
 
-def receiverPart (b : GraphBase K) (x : K) (h : Fin 2) : M8 :=
+def receiverPart (b : GraphBase K) (x : K) (h : Fin 2) : M8 (K:=K) :=
   (Lrow b 0+x • Lrow b 1)*R b.physical (oddIndex h)
 
-def donorW (b : GraphBase K) (p x : K) (h : Fin 2) : M8 :=
+def donorW (b : GraphBase K) (p x : K) (h : Fin 2) : M8 (K:=K) :=
   rulingD p x • V b 0 h+rulingN b p x • E b h
 
-def donorPart (b : GraphBase K) (p x : K) (h : Fin 2) : M8 :=
+def donorPart (b : GraphBase K) (p x : K) (h : Fin 2) : M8 (K:=K) :=
   weightedZ b*inv (D b.physical 1)*donorW b p x h
 
 /-- The original physical affine numerator has this exact split.
@@ -159,7 +159,7 @@ theorem donorPart_cancels (b : GraphBase K) (u : UnitOpen b.physical)
 
 /-- The only surviving physical cubic term is linear in the
 donor coefficients. The full donor-donor term is eliminated. -/
-def mixedResidual (b : GraphBase K) (p x : K) : M8 :=
+def mixedResidual (b : GraphBase K) (p x : K) : M8 (K:=K) :=
   let G := receiverPart b x
   let B := donorPart b p x
   let J := padj (weightedZ b)

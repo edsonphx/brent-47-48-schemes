@@ -17,7 +17,7 @@ open GraphReflection DonorDivisionBoundary
 open RulingGraphNumerator
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def rowChoose (B C : M4 (K:=K)) (v : Fin 4 → Bool) : M4 :=
+def rowChoose (B C : M4 (K:=K)) (v : Fin 4 → Bool) : M4 (K:=K) :=
   fun i j => if v i then C i j else B i j
 
 def coefficient (B C : M4 (K:=K)) (i : Fin 5) : K :=

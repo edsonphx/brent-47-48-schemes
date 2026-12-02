@@ -50,7 +50,7 @@ theorem correction_pair (b : GraphBase K) (a t : K) (h : Fin 4) (j : Fin 2) :
       receiverCorrection b a t h := by
   fin_cases h <;> fin_cases j <;> rfl
 
-def fixedFrame (b : GraphBase K) (h : Fin 4) : M2 :=
+def fixedFrame (b : GraphBase K) (h : Fin 4) : M2 (K:=K) :=
   ActualDonorCompatibility.Vpair b h*(gauge b).J
 
 theorem fixedFrame_pair (b : GraphBase K) (h : Fin 4) (j : Fin 2) :

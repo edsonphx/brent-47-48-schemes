@@ -18,16 +18,16 @@ open RulingDeterminant
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def rawPencil (b : Base K) : M4 :=
+def rawPencil (b : Base K) : M4 (K:=K) :=
   ratioDen b • DonorPolynomial.P b 1-ratioNum b • DonorPolynomial.P b 0
 
-def rawW (b : Base K) : M4 :=
+def rawW (b : Base K) : M4 (K:=K) :=
   Matrix.diagonal (SourceEvenDet.recvWeight b)*rawPencil b
 
-def rawR (b : Base K) : M4 :=
+def rawR (b : Base K) : M4 (K:=K) :=
   Matrix.diagonal (DonorPolynomial.rowWeight b)*SourceEvenDet.recvP b 0
 
-def rawD (b : Base K) : M4 :=
+def rawD (b : Base K) : M4 (K:=K) :=
   Matrix.diagonal (SourceEvenDet.recvWeight b)*DonorPolynomial.P b 0
 
 def delta (b : Base K) (i : Fin 4) : K :=
@@ -134,10 +134,10 @@ theorem raw_polarization (b : Base K) :
     _+(∑ i : Fin 4,delta (flip b) i*cof (flip b) i)
   rw [diagonal_certificate]
 
-def rowGauge (b : Base K) : M4 :=
+def rowGauge (b : Base K) : M4 (K:=K) :=
   Matrix.diagonal (fun i => DonorPolynomial.rowScale b i/SourceEvenDet.recvWeight b i)
 
-def colGauge (b : Base K) : M4 :=
+def colGauge (b : Base K) : M4 (K:=K) :=
   Matrix.diagonal (DonorPolynomial.colScale b)
 
 theorem recvWeight_ne (b : Base K) (u : UnitOpen b) (i : Fin 4) :

@@ -17,7 +17,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def endpointEll (b : GraphBase K) (m : K) : K :=
   endpointLg b m/(gauge b).lv
-def endpointAO (b : GraphBase K) (m : K) : M2 :=
+def endpointAO (b : GraphBase K) (m : K) : M2 (K:=K) :=
   planeAo b (endpointAlpha b m+(gauge b).av) (endpointBeta b m+(gauge b).bv)
 
 theorem endpoint_slots (b : GraphBase K) (u : GraphOpen b) (m : K)
@@ -60,7 +60,7 @@ theorem endpoint_AO_frame (b : GraphBase K) (u : GraphOpen b) (m : K) :
   rw [planeAo_frame b u]
   simp [deltaN,planeEll,endpointN,endpointEll,endpointLg]
 
-def endpointBoundaryFamily (b : GraphBase K) (m : K) (k : Fin 4) : M8 :=
+def endpointBoundaryFamily (b : GraphBase K) (m : K) (k : Fin 4) : M8 (K:=K) :=
   endpointEll b m • R b.physical k+mix2 (endpointAO b m) (D b.physical) k
 
 theorem endpoint_boundary_family (b : GraphBase K) (u : GraphOpen b)
@@ -175,7 +175,7 @@ theorem endpoint_boundary_as_donor (b : GraphBase K) (u : GraphOpen b)
           exact endpoint_boundary_in_frame b u m hm hL hu ht hl hg 1
     _ = _ := by rw [mix2_scale_family,ActualDonorCompatibility.mix2_comp]
 
-def endpointReference (b : GraphBase K) (m : K) : M8 :=
+def endpointReference (b : GraphBase K) (m : K) : M8 (K:=K) :=
   D b.physical 0+m • D b.physical 1
 
 theorem endpointScale_ne (b : GraphBase K) (u : GraphOpen b) (m : K)

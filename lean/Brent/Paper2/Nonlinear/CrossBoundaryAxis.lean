@@ -12,15 +12,15 @@ open ActualDonorCancellation CubicBalance
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def axisT (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 :=
+def axisT (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 (K:=K) :=
   oddCoefficient (EtaArchive.actualSource b) v
     (mixLeft (EtaArchive.actualSource b) l m) h
 
-def axisLinear (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 :=
+def axisLinear (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 (K:=K) :=
   CommutatorIdentities.cross (refR b m) (refJ1 b l) (R b.physical (oddIndex h))+
   CommutatorIdentities.cross (refR b m) (refJ0 b l) (axisT b v l m h)
 
-def axisCubic (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 :=
+def axisCubic (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 (K:=K) :=
   CommutatorIdentities.cross (refU b m) (refJ1 b l) (axisT b v l m h)
 
 theorem axisLinear_coeff (b : GraphBase K) (v : Input K) (l m : K)

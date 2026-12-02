@@ -35,7 +35,7 @@ theorem right_support {b : GraphBase K} {v : Input K} {l m : K}
     RightChartNumeratorTransport.rightOdd_ccc,(cubic_coeffs o).1]
 
 def oddMatrix (b : GraphBase K) (v : Input K) (l m : K)
-    (ch : Fin 2) (k : Fin 7) : M8 :=
+    (ch : Fin 2) (k : Fin 7) : M8 (K:=K) :=
   fun i j => CubicReduction.vector
     (if ch=0 then oddLeft b v l m i j else oddRight b v l m i j) ch.val k
 

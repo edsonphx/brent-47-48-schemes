@@ -51,7 +51,7 @@ def physicalAxisJet (b : GraphBase K) (p l m : K) (h s : Fin 2) :
   fun i j => if s=0 then (movingReduced b p l m h s i j).c
     else (movingReduced b p l m h s i j).d
 
-def physicalAxisDot (b : GraphBase K) (p l m : K) (h s : Fin 2) : M8 :=
+def physicalAxisDot (b : GraphBase K) (p l m : K) (h s : Fin 2) : M8 (K:=K) :=
   fun i j => (physicalAxisJet b p l m h s i j).snd
 
 theorem physicalAxisDot_entries (b : GraphBase K) (p l m : K)

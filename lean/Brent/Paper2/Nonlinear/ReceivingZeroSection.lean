@@ -13,15 +13,15 @@ open PhysicalSource GraphReflection ActualDonorCompatibility
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def evenCorrection (b : GraphBase K) : M2 :=
+def evenCorrection (b : GraphBase K) : M2 (K:=K) :=
   inv ((gauge b).V*(gauge b).J)*(1-(gauge b).V)
 
 def input (b : GraphBase K) : Input K :=
   ⟨0,evenCorrection b 0 0,evenCorrection b 1 0⟩
 
-def evenMatrix (s : Source K) (v : Input K) : M2 :=
+def evenMatrix (s : Source K) (v : Input K) : M2 (K:=K) :=
   !![v.a,mn s v;v.b,-v.a]
-def oddMatrix (s : Source K) (v : Input K) : M2 :=
+def oddMatrix (s : Source K) (v : Input K) : M2 (K:=K) :=
   !![oddMix s v 1,oddMix s v 2;oddMix s v 3,-oddMix s v 1]
 
 theorem even_displacement (b : GraphBase K) (h : GraphOpen b) :
@@ -84,7 +84,7 @@ theorem evenMatrix_eq (s : Source K) (h : GraphOpen s.base) :
 
 /-- Evaluation of the exact boundary-row operator on an arbitrary
 even displacement image. It is linear in Y with base fixed. -/
-def rowImage (b : GraphBase K) (Y : M2) : Fin 4 → K :=
+def rowImage (b : GraphBase K) (Y : M2 (K:=K)) : Fin 4 → K :=
   let g := gauge b
   let beta := Y 0 1/g.B 0 1
   let alpha := Y 0 0-beta*g.B 0 0
@@ -129,7 +129,7 @@ theorem Bo_cross (b : GraphBase K) (h : GraphOpen b) :
   simp [ON,Matrix.smul_apply,smul_eq_mul]
   ring
 
-def Nvertex (b : GraphBase K) : M2 :=
+def Nvertex (b : GraphBase K) : M2 (K:=K) :=
   let g := gauge b
   (1+g.av+g.h*g.bv) • (1 : M2)-((b.z+1)*g.bv) • g.Bo
 

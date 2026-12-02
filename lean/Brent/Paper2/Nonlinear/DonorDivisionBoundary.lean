@@ -26,7 +26,7 @@ theorem J_square (b : GraphBase K) :
     simp [gauge,Matrix.mul_apply,Matrix.smul_apply,Matrix.one_apply,
       Fin.sum_univ_two,smul_eq_mul]
 
-def Jinv (b : GraphBase K) : M2 := !![0,1;-b.A⁻¹,0]
+def Jinv (b : GraphBase K) : M2 (K:=K) := !![0,1;-b.A⁻¹,0]
 
 theorem J_right (b : GraphBase K) (ha : b.A≠0) :
     (gauge b).J*Jinv b=1 := by
@@ -46,7 +46,7 @@ theorem frame_cancel (b : GraphBase K) (u : GraphOpen b) :
         ((gauge b).Vo*(gauge b).J) (Jinv b),
         inv_left _ u.oddFrame,one_mul]
 
-def rawN (g : Gauge K) (z : K) : M2 :=
+def rawN (g : Gauge K) (z : K) : M2 (K:=K) :=
   (1+g.av+g.h*g.bv) • (1 : M2)-((z+1)*g.bv) • g.Bo
 
 theorem Vo_formula (b : GraphBase K) :

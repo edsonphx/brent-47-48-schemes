@@ -56,7 +56,7 @@ theorem VN_boundary_product (p : Base K) :
     simp [det,Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,
       Matrix.smul_apply,Matrix.one_apply,Fin.sum_univ_two,smul_eq_mul] <;> ring
 
-def boundaryAY (b : GraphBase K) : M2 :=
+def boundaryAY (b : GraphBase K) : M2 (K:=K) :=
   cache ((gauge b).V*(gauge b).J*boundaryVector b 0)
 
 theorem boundaryAY_clear (b : GraphBase K) (u : GraphOpen b) :
@@ -99,7 +99,7 @@ theorem ell_clear (b : GraphBase K) (u : GraphOpen b) :
   field_simp [denB_ne _ u.physical u.plus,u.refl,xN_ne b u,u.oddScalar,
     u.physical.z1] <;> ring
 
-def boundaryAOddN (b : GraphBase K) : M2 :=
+def boundaryAOddN (b : GraphBase K) : M2 (K:=K) :=
   (boundaryAAlpha b+(gauge b).h*boundaryABeta b) • (1 : M2)-
     ((b.z+1)*boundaryABeta b) • (gauge b).Bo
 

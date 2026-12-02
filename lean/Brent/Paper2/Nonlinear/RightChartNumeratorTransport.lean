@@ -8,7 +8,7 @@ open PhysicalSource ActualNumerators
 open ActualDonorCancellation (mix_swap)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def swapSlots (A : Fin 3 → M8 (K:=K)) : Fin 3 → M8 :=
+def swapSlots (A : Fin 3 → M8 (K:=K)) : Fin 3 → M8 (K:=K) :=
   ![A 0,A 2,A 1]
 
 def swapCoeff (a : CubicReduction.Coeff K) : CubicReduction.Coeff K :=

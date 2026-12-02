@@ -28,41 +28,41 @@ structure AxisData (K : Type*) where
   ea : K
   ec : K
 
-def shifted (d : AxisData K) (x : K) : M4 := d.A+x • (1 : M4)
+def shifted (d : AxisData K) (x : K) : M4 (K:=K) := d.A+x • (1 : M4)
 
-def shiftedR (d : AxisData K) (x : K) : M4 := d.Ar+x • (1 : M4)
+def shiftedR (d : AxisData K) (x : K) : M4 (K:=K) := d.Ar+x • (1 : M4)
 
-def mixV (d : AxisData K) (y : K) : M4 := d.V0+y • d.V1
+def mixV (d : AxisData K) (y : K) : M4 (K:=K) := d.V0+y • d.V1
 
-def first (d : AxisData K) (A B Ar Br : M4 (K:=K)) : M4 :=
+def first (d : AxisData K) (A B Ar Br : M4 (K:=K)) : M4 (K:=K) :=
   d.rho • (B*d.Zi*A*d.Oi*d.Y-d.Y*d.Zir*Ar*d.Oir*Br)
 
-def pair0 (d : AxisData K) (V : M4 (K:=K)) : M4 :=
+def pair0 (d : AxisData K) (V : M4 (K:=K)) : M4 (K:=K) :=
   compound0 d.A.transpose d.O*V*d.Zr-d.O*V*compound0 d.Ar d.Zr
 
-def pair1 (d : AxisData K) (V : M4 (K:=K)) : M4 :=
+def pair1 (d : AxisData K) (V : M4 (K:=K)) : M4 (K:=K) :=
   compound1 d.A.transpose d.O*V*d.Zr-d.O*V*compound1 d.Ar d.Zr
 
-def adjDiff (d : AxisData K) (B Br : M4 (K:=K)) : M4 :=
+def adjDiff (d : AxisData K) (B Br : M4 (K:=K)) : M4 (K:=K) :=
   d.O*B*d.Oi*d.Y-d.Y*d.Zir*Br*d.Zr
 
-def b00 (d : AxisData K) : M4 :=
+def b00 (d : AxisData K) : M4 (K:=K) :=
   first d d.A d.A.transpose d.Ar d.Ar.transpose+pair0 d d.V0
-def b10 (d : AxisData K) : M4 :=
+def b10 (d : AxisData K) : M4 (K:=K) :=
   first d 1 d.A.transpose 1 d.Ar.transpose+pair1 d d.V0
-def b01 (d : AxisData K) : M4 :=
+def b01 (d : AxisData K) : M4 (K:=K) :=
   first d d.A 1 d.Ar 1+pair0 d d.V1
-def b11 (d : AxisData K) : M4 :=
+def b11 (d : AxisData K) : M4 (K:=K) :=
   first d 1 1 1 1+pair1 d d.V1
 
-def c0 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 0) (adjCoeff d.Ar 1 0)
-def c1 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 1) (adjCoeff d.Ar 1 1)
-def c2 (d : AxisData K) : M4 := adjDiff d (adjCoeff d.A 1 2) (adjCoeff d.Ar 1 2)
+def c0 (d : AxisData K) : M4 (K:=K) := adjDiff d (adjCoeff d.A 1 0) (adjCoeff d.Ar 1 0)
+def c1 (d : AxisData K) : M4 (K:=K) := adjDiff d (adjCoeff d.A 1 1) (adjCoeff d.Ar 1 1)
+def c2 (d : AxisData K) : M4 (K:=K) := adjDiff d (adjCoeff d.A 1 2) (adjCoeff d.Ar 1 2)
 
-def bilinear (d : AxisData K) (x y : K) : M4 :=
+def bilinear (d : AxisData K) (x y : K) : M4 (K:=K) :=
   b00 d+x • b10 d+y • b01 d+(x*y) • b11 d
 
-def adjQuadratic (d : AxisData K) (y : K) : M4 :=
+def adjQuadratic (d : AxisData K) (y : K) : M4 (K:=K) :=
   c0 d+y • c1 d+y^2 • c2 d
 
 /-- The quadratic leading compounds cancel identically, including
@@ -116,7 +116,7 @@ theorem adjDiff_expand (d : AxisData K) (y : K)
 /-- Equation (5) with the determinant f(x)=det(A+xI), in its
 literal archived gauge. In particular rho is the Pfaffian product,
 not the ruling slope p. -/
-def archiveExpression (d : AxisData K) (x y : K) : M4 :=
+def archiveExpression (d : AxisData K) (x y : K) : M4 (K:=K) :=
   let U := shifted d x
   let Ur := shiftedR d x
   first d U (shifted d y).transpose Ur (shiftedR d y).transpose+
@@ -151,14 +151,14 @@ theorem archive_reduced (d : AxisData K) (x y : K)
 
 /-- n is -(cg+A*p). The companion root is (n-x)/(1+p*x).
 The following are the exact coefficients of D(x) times (5). -/
-def coeff0 (d : AxisData K) (n : K) : M4 :=
+def coeff0 (d : AxisData K) (n : K) : M4 (K:=K) :=
   b00 d+n • b01 d+d.ec • (c0 d+n • c1 d+n^2 • c2 d)
 
-def coeff1 (d : AxisData K) (p n : K) : M4 :=
+def coeff1 (d : AxisData K) (p n : K) : M4 (K:=K) :=
   p • b00 d+b10 d-b01 d+n • b11 d+
     d.ec • ((2*p) • c0 d+(p*n-1) • c1 d-(2*n) • c2 d)
 
-def coeff2 (d : AxisData K) (p : K) : M4 :=
+def coeff2 (d : AxisData K) (p : K) : M4 (K:=K) :=
   p • b10 d-b11 d+d.ec • (p^2 • c0 d-p • c1 d+c2 d)
 
 def commonPoly (d : AxisData K) (p n : K) : Matrix (Fin 4) (Fin 4) (Polynomial K) :=

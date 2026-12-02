@@ -287,7 +287,7 @@ theorem q0_binding (b : GraphBase K) (u : GraphOpen b) :
 
 /-- This is C195's Y = D V_o J eta/(A q0). The matrix eta is
 exactly EtaArchive.correction through eta_binding. -/
-def Y (b : GraphBase K) : M2 :=
+def Y (b : GraphBase K) : M2 (K:=K) :=
   (EtaDivisionData.etaDen b.physical/(b.A*q0 b)) •
     ((gauge b).Vo*(gauge b).J*etaMatrix b)
 

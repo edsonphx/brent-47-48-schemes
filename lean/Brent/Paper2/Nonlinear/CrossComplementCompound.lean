@@ -49,10 +49,10 @@ theorem inverse_compound_transpose (A W : M4 (K:=K)) (hA : A.det ≠ 0)
 
 /-- Direct coefficients of the complementary compound, without
 interpolation or determinant division. -/
-def compound0 (A W : M4 (K:=K)) : M4 :=
+def compound0 (A W : M4 (K:=K)) : M4 (K:=K) :=
   padj (A.transpose * padj W * A)
 
-def compound1 (A W : M4 (K:=K)) : M4 :=
+def compound1 (A W : M4 (K:=K)) : M4 (K:=K) :=
   padj (A.transpose * padj W + padj W * A)
 
 theorem compound_expand (A W : M4 (K:=K)) (hW : W.transpose = -W)

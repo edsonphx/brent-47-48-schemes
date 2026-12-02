@@ -13,10 +13,10 @@ open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def axisH (b : GraphBase K) (g : Fin 2) : M4 := block (R b.physical 1) g
-def axisF (b : GraphBase K) (g : Fin 2) : M4 :=
+def axisH (b : GraphBase K) (g : Fin 2) : M4 (K:=K) := block (R b.physical 1) g
+def axisF (b : GraphBase K) (g : Fin 2) : M4 (K:=K) :=
   block (fixedK b) g*block (Om b.physical) g
-def axisShift (b : GraphBase K) (x : K) (g : Fin 2) : M4 :=
+def axisShift (b : GraphBase K) (x : K) (g : Fin 2) : M4 (K:=K) :=
   block (shift (X b) x) g
 def axisSigma (b : GraphBase K) (g : Fin 2) : K :=
   SkewProduct.s (entries (block (fixedK b) g)) (entries (block (Om b.physical) g))

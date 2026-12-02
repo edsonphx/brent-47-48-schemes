@@ -32,7 +32,7 @@ theorem linear_remainder_symmetry (d : AxisData K) (s A p : K)
 /-- A single fixed-source matrix, with the donor inverse removed.
 The remaining inverse factors are only those of the fixed reference
 gauge and raw donor reference; no graph-root evaluation occurs. -/
-def symmetryNumerator (b : GraphBase K) (h g k : Fin 2) : M4 :=
+def symmetryNumerator (b : GraphBase K) (h g k : Fin 2) : M4 (K:=K) :=
   let d := boundaryData b h g k
   let s := cg b.physical
   let A := b.A

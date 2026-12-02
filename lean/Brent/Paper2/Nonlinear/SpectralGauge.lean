@@ -77,7 +77,7 @@ theorem cofactor_gauge (D C O Z P Q : M4 (K:=K)) (a b rho : K)
   rw [hcycle]
   ring
 
-def rawAdj (p : Base K) (i : Fin 4) : M4 :=
+def rawAdj (p : Base K) (i : Fin 4) : M4 (K:=K) :=
   adjCoeff (p0 p) (p1 p) i
 
 def rawForm (p : Base K) (i j : Fin 4) : K :=

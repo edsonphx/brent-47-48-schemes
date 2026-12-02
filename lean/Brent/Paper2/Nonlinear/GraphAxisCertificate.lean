@@ -54,7 +54,7 @@ def graphPhi (z h d a t : K) : K :=
 def graphDt (z h d a t : K) : K :=
   graphD h d a t+z*(a+graphE h d a t)
 def graphLg (z h a t : K) : K := 1+2*a+z*h*t/(z+1)
-def graphN (b : GraphBase K) (a t : K) : M2 :=
+def graphN (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   (1+a+(gauge b).h*t) • (1 : M2) -
     ((b.z+1)*t) • (gauge b).Bo
 

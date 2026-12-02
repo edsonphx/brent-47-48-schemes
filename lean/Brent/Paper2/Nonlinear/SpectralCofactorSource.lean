@@ -13,7 +13,7 @@ open SpectralCofactorBilinear
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def adj4 (A : M4 (K:=K)) : M4 :=
+def adj4 (A : M4 (K:=K)) : M4 (K:=K) :=
   fun i j => (-1)^(i.val+j.val)*SmallDet.det3 (A.submatrix j.succAbove i.succAbove)
 
 set_option maxHeartbeats 0 in
@@ -49,7 +49,7 @@ theorem minor_expansion (A B : Matrix (Fin 3) (Fin 3) K) (x : K) :
   simp [minorCoeff,row,SmallDet.det3,Matrix.add_apply,Matrix.smul_apply,
     smul_eq_mul,Fin.sum_univ_succ] <;> ring
 
-def adjCoeff (A B : M4 (K:=K)) (i : Fin 4) : M4 :=
+def adjCoeff (A B : M4 (K:=K)) (i : Fin 4) : M4 (K:=K) :=
   fun j k => (-1)^(j.val+k.val)*
     minorCoeff (A.submatrix k.succAbove j.succAbove)
       (B.submatrix k.succAbove j.succAbove) i
@@ -68,7 +68,7 @@ theorem adj_expand (A B : M4 (K:=K)) (x : K) :
   intro i _
   ring
 
-def padj (O : M4 (K:=K)) : M4 := PfaffianAdjugate.adj (entries O)
+def padj (O : M4 (K:=K)) : M4 (K:=K) := PfaffianAdjugate.adj (entries O)
 
 theorem padj_skew (O : M4 (K:=K)) : (padj O).transpose= -padj O := by
   ext i j
@@ -122,7 +122,7 @@ theorem cofactor_diagonal (O Z A : M4 (K:=K))
   rw [hh]
   ring
 
-def sourceCoeff (b : GraphBase K) (g i : Fin 4) : M4 :=
+def sourceCoeff (b : GraphBase K) (g i : Fin 4) : M4 (K:=K) :=
   adjCoeff (block (R b.physical 0) (Fin.ofNat 2 g.val))
     (block (R b.physical 1) (Fin.ofNat 2 g.val)) i
 

@@ -31,16 +31,16 @@ theorem mixing_root_binding (s : Source K) (v : Input K) (l m : K)
 
 def oddIndex (h : Fin 2) : Fin 4 := if h=0 then 2 else 3
 
-def oddCoefficient (s : Source K) (v : Input K) (p : Fin 4 → K) (h : Fin 2) : M8 :=
+def oddCoefficient (s : Source K) (v : Input K) (p : Fin 4 → K) (h : Fin 2) : M8 (K:=K) :=
   p 0 • R s.base.physical (oddIndex h)+L s v*
     (if h=0 then p 1 • D s.base.physical 2+p 2 • D s.base.physical 3
      else p 3 • D s.base.physical 2-p 1 • D s.base.physical 3)
 
-def oddAffine (s : Source K) (v : Input K) (l m : K) (h : Fin 2) : Fin 3 → M8 :=
+def oddAffine (s : Source K) (v : Input K) (l m : K) (h : Fin 2) : Fin 3 → M8 (K:=K) :=
   ![R s.base.physical (oddIndex h),
     oddCoefficient s v (mixLeft s l m) h,oddCoefficient s v (mixRight s l m) h]
 
-def affine (A : Fin 3 → M8 (K:=K)) (c d : K) : M8 :=
+def affine (A : Fin 3 → M8 (K:=K)) (c d : K) : M8 (K:=K) :=
   A 0+c • A 1+d • A 2
 
 /-- Exact equality to the original nonlinear map, not just an
@@ -70,10 +70,10 @@ theorem odd_binding (s : Source K) (v : Input K) (l m : K)
       add_smul,sub_smul,smul_add,smul_sub,smul_smul,one_smul]
     module
 
-def evenAffine (b : GraphBase K) (x : K) (right : Bool) : Fin 3 → M8 :=
+def evenAffine (b : GraphBase K) (x : K) (right : Bool) : Fin 3 → M8 (K:=K) :=
   ![refR b x,if right then 0 else refU b x,if right then refU b x else 0]
 
-def inverseAffine (b : GraphBase K) (x : K) (right : Bool) : Fin 3 → M8 :=
+def inverseAffine (b : GraphBase K) (x : K) (right : Bool) : Fin 3 → M8 (K:=K) :=
   ![refJ0 b x,if right then 0 else refJ1 b x,if right then refJ1 b x else 0]
 
 def tripleCoeff (A B C : Fin 3 → M8 (K:=K)) (i j : Fin 8) :

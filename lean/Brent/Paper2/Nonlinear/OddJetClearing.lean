@@ -16,7 +16,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 abbrev JM := Matrix (Fin 8) (Fin 8) (DualNumber K)
 
-def gramVelocity (b : GraphBase K) (x v : K) : M8 :=
+def gramVelocity (b : GraphBase K) (x v : K) : M8 (K:=K) :=
   Lfull b x*(v • R b.physical 1)+
     (v • ActualDonorDivision.Lrow b 1)*PhysicalReference.refR b x
 

@@ -13,7 +13,7 @@ open PhysicalReference (refR refJ0 refJ1)
 open OddJetCoefficients (physIndex column)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def inverseSlots (b : GraphBase K) (l m : K) (ch : Fin 2) : Fin 3 → M8 :=
+def inverseSlots (b : GraphBase K) (l m : K) (ch : Fin 2) : Fin 3 → M8 (K:=K) :=
   if ch=0 then inverseAffine b l false else inverseAffine b m true
 
 def unreduced (b : GraphBase K) (v : Input K) (l m : K) (ch : Fin 2)
@@ -26,7 +26,7 @@ def reduced (b : GraphBase K) (v : Input K) (l m : K) (ch : Fin 2)
   CubicReduction.reduce (unreduced b v l m ch i j) (ActualCubic.chartCoeff b l m)
 
 def coefficient (b : GraphBase K) (v : Input K) (l m : K) (ch : Fin 2)
-    (k : Fin 7) : M8 :=
+    (k : Fin 7) : M8 (K:=K) :=
   fun i j => CubicReduction.vector (reduced b v l m ch i j) ch.val k
 
 theorem left_pure {b : GraphBase K} {v : Input K} {l m : K}

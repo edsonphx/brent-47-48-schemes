@@ -13,7 +13,7 @@ open scoped BigOperators
 
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def donorMix (s : Source K) (p : Fin 4 → K) (h : Fin 2) : M8 :=
+def donorMix (s : Source K) (p : Fin 4 → K) (h : Fin 2) : M8 (K:=K) :=
   if h=0 then p 1 • normD s 2+p 2 • normD s 3
   else p 3 • normD s 2-p 1 • normD s 3
 
@@ -41,14 +41,14 @@ theorem donorMix_binding (s : Source K) (p : Fin 4 → K) (h : Fin 2)
 /-- The pure leading odd matrix after imposing the homogeneous
 scalar equation. No finite-chart value of the odd denominator is
 assumed nonzero here. -/
-def leading (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) : M8 :=
+def leading (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) : M8 (K:=K) :=
   c • oddCoefficient s v (mixLeft s l m) h+
     d • oddCoefficient s v (mixRight s l m) h
 
 def combined (s : Source K) (l m c d : K) (j : Fin 4) : K :=
   c*mixLeft s l m j+d*mixRight s l m j
 
-def leadingNorm (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) : M8 :=
+def leadingNorm (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) : M8 (K:=K) :=
   L s v*donorMix s (combined s l m c d) h
 
 theorem leading_binding (s : Source K) (v : Input K) (l m c d : K)
@@ -97,7 +97,7 @@ theorem normalized_commutes (s : Source K) (v : Input K)
     change Commute (L s v*B h) (X s.base)
     exact (hLX.symm.mul_right (hBX h).symm).symm
 
-def resolventNorm (b : GraphBase K) (x : K) : M8 :=
+def resolventNorm (b : GraphBase K) (x : K) : M8 (K:=K) :=
   Q b*inv (shift (X b) x)
 
 theorem resolventNorm_commutes (b : GraphBase K) (x : K) (A : M8 (K:=K))
@@ -182,7 +182,7 @@ retaining the eliminated monomial until after reduction. -/
 def top (n : CubicReduction.Coeff K) (c d : K) : K :=
   n.ccc*c^3+n.ccd*c^2*d+n.cdd*c*d^2+n.ddd*d^3
 
-def lin (a : Fin 3 → M8 (K:=K)) (c d : K) : M8 :=
+def lin (a : Fin 3 → M8 (K:=K)) (c d : K) : M8 (K:=K) :=
   c • a 1+d • a 2
 
 theorem triple_top (A B C : Fin 3 → M8 (K:=K)) (c d : K) (i j : Fin 8) :

@@ -13,13 +13,13 @@ open PhysicalSource GraphReflection
 open DonorDivisionActualCoefficients ActualDonorDivision
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def B (b : GraphBase K) (i : Fin 3) (h : Fin 2) : M8 :=
+def B (b : GraphBase K) (i : Fin 3) (h : Fin 2) : M8 (K:=K) :=
   fullMix b (boundaryMatrix b i) h
 
-def E (b : GraphBase K) (h : Fin 2) : M8 :=
+def E (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   fullMix b (etaMatrix b) h
 
-def oddMixMatrix (s : Source K) (v : Input K) : M2 :=
+def oddMixMatrix (s : Source K) (v : Input K) : M2 (K:=K) :=
   !![oddMix s v 1,oddMix s v 2;oddMix s v 3,-oddMix s v 1]
 
 def p (b : GraphBase K) (i : Fin 2) : K := ruling b (gauge b) i
@@ -102,7 +102,7 @@ theorem cleared_odd (b : GraphBase K) (v : Input K) (h : Fin 2)
     smul_add,smul_sub,smul_smul]
   module
 
-def reducedOdd (b : GraphBase K) (v : Input K) (h : Fin 2) : M8 :=
+def reducedOdd (b : GraphBase K) (v : Input K) (h : Fin 2) : M8 (K:=K) :=
   v.a • B b 0 h+v.b • B b 2 h+
     v.u • (inv (S (EtaArchive.actualSource b) v)*
       ((v.b • X b-v.a • (1 : M8))*

@@ -13,9 +13,9 @@ open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def planeDelta (b : GraphBase K) (a t : K) : M2 :=
+def planeDelta (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   (a-(gauge b).av) • (1 : M2)+(t-(gauge b).bv) • (gauge b).B
-def planeAe (b : GraphBase K) (a t : K) : M2 :=
+def planeAe (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   inv ((gauge b).V*(gauge b).J)*planeDelta b a t
 
 theorem adj_frame_trace (A v0 v1 x y : K) (B : M2 (K:=K))
@@ -151,10 +151,10 @@ theorem graph_plane_oddMix (b : GraphBase K) (u : GraphOpen b)
 
 def planeEll (b : GraphBase K) (a t : K) : K :=
   (2*(a-(gauge b).av)+b.z*(gauge b).h*(t-(gauge b).bv)/(b.z+1))/(gauge b).lv
-def deltaN (b : GraphBase K) (a t : K) : M2 :=
+def deltaN (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   ((a-(gauge b).av)+(gauge b).h*(t-(gauge b).bv)) • (1 : M2)-
     ((b.z+1)*(t-(gauge b).bv)) • (gauge b).Bo
-def planeAo (b : GraphBase K) (a t : K) : M2 :=
+def planeAo (b : GraphBase K) (a t : K) : M2 (K:=K) :=
   inv ((gauge b).Vo*(gauge b).J)*
     ((gauge b).lv⁻¹ • adj (deltaN b a t)-planeEll b a t • (gauge b).Vo)
 
