@@ -432,6 +432,7 @@ import Brent.Paper2.Nonlinear.FiniteBoundaryCubic
 import Brent.Paper2.Nonlinear.CubicHomogeneousPolarization
 import Brent.Paper2.Nonlinear.MovingRootInverseJets
 import Brent.Paper2.Nonlinear.ActualPureCubic
+import Brent.Paper2.Nonlinear.CubicAdjugatePolarization
 import Brent.Paper2.Nonlinear.GraphMixingObstruction
 import Brent.Paper2.Nonlinear.ActualMixedCubic
 import Brent.Paper2.Nonlinear.FixedRulingPolarization

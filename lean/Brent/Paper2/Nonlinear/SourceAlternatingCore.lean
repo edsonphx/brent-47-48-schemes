@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.AlternatingScalarForms
 import Brent.Paper2.Nonlinear.SourceGraphScalars
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.PfaffianAdjugate
@@ -15,14 +16,6 @@ open PhysicalSource
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K]
 
-def entries (M : M4 (K:=K)) : Fin 6 → K :=
-  ![M 0 1,M 0 2,M 0 3,M 1 2,M 1 3,M 2 3]
-
-def pf (M : M4 (K:=K)) : K := SkewProduct.pf (entries M)
-def mixed (M N : M4 (K:=K)) : K :=
-  M 0 1*N 2 3+N 0 1*M 2 3-M 0 2*N 1 3-N 0 2*M 1 3+
-    M 0 3*N 1 2+N 0 3*M 1 2
-
 theorem pf_add (M N : M4 (K:=K)) (x : K) :
     pf (M+x • N)=pf M+x*mixed M N+x^2*pf N := by
   simp [pf,entries,SkewProduct.pf,mixed,Matrix.add_apply,
@@ -38,14 +31,6 @@ theorem mixed_smul (a b : K) (M N : M4 (K:=K)) :
 theorem pf_congruence (M : M4 (K:=K)) (o : Fin 6 → K) :
     pf (M.transpose*SkewProduct.skew o*M)=M.det*SkewProduct.pf o := by
   exact PfaffianCongruenceWords.pf_congruence M o
-
-theorem skew_of_transpose (M : M4 (K:=K)) (h : M.transpose= -M) :
-    M=SkewProduct.skew (entries M) := by
-  ext i j
-  have he := congrArg (fun X : M4 (K := K) => X j i) h
-  fin_cases i <;> fin_cases j <;>
-    simp [entries,SkewProduct.skew,Matrix.transpose_apply,Matrix.neg_apply] at he ⊢ <;>
-    first | rfl | linear_combination he | linear_combination he / 2
 
 def rrFactor (b : Base K) : K :=
   b.z*(b.w+b.z)*b.w*(b.z+1)^2*(b.z+2)^2*b.T^3*b.A^2*
