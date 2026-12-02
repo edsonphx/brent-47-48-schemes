@@ -164,5 +164,59 @@ theorem actual_axis_equation4_closed {b : GraphBase K} {v : Input K} {l m : K}
   actual_axis_equation4 o h hR hO href he hq (actual_refB_units o).2
     (actual_cubic_identity o hR hO)
 
+
+/-- All three fixed reference units follow from the *existing* Gram
+unit of a single physical chart. No extra marked nonvanishing premise
+is needed for the fixed-gauge determinant identities. -/
+theorem fixed_reference_units_of_open {b : GraphBase K} {v : Input K}
+    {l m : K} (o : OpenChart b v l m) :
+    (R b.physical 1).det ≠ 0 ∧ (Om b.physical).det ≠ 0 ∧
+      (ActualDonorDivision.Lrow b 1).det ≠ 0 := by
+  have hd := donorRefUnit b o.graph.physical o.donor
+  have hf : Lfull b l=ActualDonorDivision.Lrow b 1*shift (X b) l := by
+    rw [ActualDonorCancellation.Lfull_affine,
+      ActualDonorCancellation.Lrow_X b o.graph.physical hd,
+      shift,Matrix.mul_add,Matrix.mul_smul,mul_one]
+  have hg := o.gramL
+  rw [hf,Matrix.det_mul] at hg
+  have hrow : (ActualDonorDivision.Lrow b 1).det ≠ 0 := by
+    intro hz
+    apply hg
+    rw [hz,zero_mul]
+  have hp := hrow
+  rw [ActualDonorDivision.Lrow,Matrix.det_mul,Matrix.det_transpose] at hp
+  refine ⟨?_,?_,hrow⟩
+  · intro hz
+    apply hp
+    rw [hz,zero_mul]
+  · intro hz
+    apply hp
+    rw [hz,mul_zero]
+
+/-- Both root orders, with no separately assumed fixed reference
+determinants. Retain the older theorem for downstream source compatibility. -/
+theorem actual_cubic_identity_both_of_open {b : GraphBase K} {v : Input K}
+    {l m : K} (o : OpenChart b v l m) :
+    (chartCoeff b l m).cdd=refB b m*(chartCoeff b l m).c ∧
+    (chartCoeff b l m).ccd=refB b l*(chartCoeff b l m).d := by
+  obtain ⟨hR,hO,_⟩ := fixed_reference_units_of_open o
+  exact actual_cubic_identity_both o hR hO
+
+/-- The axis equation now requires only the eta denominator and
+the original mixed cubic pivot in addition to OpenChart. -/
+theorem actual_axis_equation4_of_open {b : GraphBase K} {v : Input K}
+    {l m : K} (o : OpenChart b v l m) (h : Fin 2)
+    (he : EtaDivisionData.etaDen b.physical ≠ 0)
+    (hq : (chartCoeff b l m).ccd ≠ 0) :
+    leftMatrix b v l m h 0=
+      CommutatorIdentities.cross (refR b m) (refJ1 b l)
+        (R b.physical (oddIndex h))+
+      CommutatorIdentities.cross (refR b m) (refJ0 b l) (oddDonorAxis b l m h)-
+      (mixRight (EtaArchive.actualSource b) l m 0/refB b m) •
+        CommutatorIdentities.cross (refU b m) (refJ1 b l)
+          (R b.physical (oddIndex h)) := by
+  obtain ⟨hR,hO,href⟩ := fixed_reference_units_of_open o
+  exact actual_axis_equation4_closed o h hR hO href he hq
+
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent37CubicIdentity
