@@ -21,6 +21,7 @@ import Brent.Paper2.Nonlinear.ReducedEvenPencil
 import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.EtaArchive
 import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
+import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.OddJetOperator
 
 -- Explicit trust receipts for the repaired foundation modules. This is not
@@ -306,6 +307,30 @@ import Brent.Paper2.Nonlinear.OddJetOperator
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.correction_at_anchor
 #check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.source_at_anchor
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.source_at_anchor
+
+-- The original slice-zero pairing and its sparse source certificates.
+#check @Brent.Paper2.Nonlinear.PhysicalSource.shifted_alternating_entry
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.shifted_alternating_entry
+#check @Brent.Paper2.Nonlinear.PhysicalSource.H0_scalar
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.H0_scalar
+#check @Brent.Paper2.Nonlinear.PhysicalSource.H1_scalar
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.H1_scalar
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_H0_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_H0_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_H1_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_H1_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.even_gram_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.even_gram_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.evenPairingGraphCoefficient_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairingGraphCoefficient_zero
+#check @Brent.Paper2.Nonlinear.PhysicalSource.evenPairingDefect_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairingDefect_zero
+#check @Brent.Paper2.Nonlinear.PhysicalSource.evenPairing_weighted_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairing_weighted_zero
+#check @Brent.Paper2.Nonlinear.PhysicalSource.pairing0_from_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing0_from_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.pairing0
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing0
 
 -- Original modular cross roots and odd jet scalar values.
 #check @Brent.Paper2.Nonlinear.CrossRuling.root_checks
