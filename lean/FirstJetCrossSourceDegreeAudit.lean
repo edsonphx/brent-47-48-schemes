@@ -1,0 +1,17 @@
+import Brent.Paper2.Nonlinear.FirstJetCrossSourceDegree
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.pencil_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.resolvent_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.eta_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.slot_combination_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.etaDen_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.trace_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.reducedW_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.reducedWEntry_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.mRed_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.etaPart_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.even_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.odd_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.cross_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.quotient_zero_of_grid
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree.cross_zero_of_grid
