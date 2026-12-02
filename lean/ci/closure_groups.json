@@ -749,5 +749,14 @@
       "ActualAnchorNaturalMinorFirstRowAudit",
       "ActualAnchorNaturalMinorEntryRowsAudit"
     ]
+  },
+  {
+    "name": "packed-natural-dot",
+    "targets": [
+      "Brent.Arithmetic.PackedNaturalDot"
+    ],
+    "audits": [
+      "PackedNaturalDotAudit"
+    ]
   }
 ]
