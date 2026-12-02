@@ -1,6 +1,6 @@
 import Brent.Paper2.Geometry.ActualCoreDimension
 import Brent.Paper2.Geometry.MovingCoreNormalization
-import Brent.Paper2.Geometry.CatalogueSparseEquiv
+import Brent.Paper2.Geometry.CatalogueSparseTransfer
 
 /-! The actual moving substitution from the archived normalized
 slice to the raw centered formal coordinate ring. All 141 symmetry

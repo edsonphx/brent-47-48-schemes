@@ -154,13 +154,7 @@ theorem strict_pull (ht : TotalIdentity) :
       PrimeSpectrum.comap q (PrimeSpectrum.comap c.f p') := by
     simpa only [PrimeSpectrum.comap_comp_apply] using he'
   have hq : Function.Injective (PrimeSpectrum.comap q) := by
-    intro x y hxy
-    apply PrimeSpectrum.ext
-    ext a
-    obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective a
-    change b ∈ (PrimeSpectrum.comap q x).asIdeal ↔
-      b ∈ (PrimeSpectrum.comap q y).asIdeal
-    rw [hxy]
+    exact PrimeSpectrum.comap_injective_of_surjective q Ideal.Quotient.mk_surjective
   exact (c.strict h).ne (hq hqeq)
 
 theorem core_dimension (ht : TotalIdentity) :
