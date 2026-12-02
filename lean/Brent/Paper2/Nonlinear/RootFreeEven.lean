@@ -107,6 +107,16 @@ theorem S_unit (s : Source K) (v : Input K) (l m : K)
   rw [hS,Matrix.det_mul]
   exact mul_ne_zero hl hm
 
+/-- The two resolvent denominators follow from the single root-free
+unit condition. No additional open conditions are necessary. -/
+theorem shift_units_of_S (s : Source K) (v : Input K) (l m : K)
+    (hS : S s v=shift (X s.base) l*shift (X s.base) m)
+    (hu : (S s v).det≠0) :
+    (shift (X s.base) l).det≠0 ∧ (shift (X s.base) m).det≠0 := by
+  rw [hS, Matrix.det_mul] at hu
+  exact ⟨fun h => hu (by rw [h, zero_mul]),
+    fun h => hu (by rw [h, mul_zero])⟩
+
 theorem inverse_split (s : Source K) (v : Input K) (l m c d : K)
     (hS : S s v=shift (X s.base) l*shift (X s.base) m)
     (hl : (shift (X s.base) l).det≠0)
@@ -166,7 +176,7 @@ theorem receiving_zero_roots (s : Source K) (v : Input K) (l m : K)
       (v.a • X s.base+mn s v • (1 : M8))*D s.base.physical 1 := by
     rw [Matrix.add_mul,Matrix.smul_mul,Matrix.smul_mul,donor_zero _ hd,Matrix.one_mul]
   simp only [receiving,cache_eq,if_true,L]
-  rw [hD,mn_roots s v l m hs hp,← mul_assoc v.b l m,← hn,← mul_assoc (Q s.base*inv (S s v)),
+  rw [hD,mn_roots s v l m hs hp,← hn,← mul_assoc (Q s.base*inv (S s v)),
     mul_assoc (Q s.base),inverse_split s v l m _ _ hS hl hm]
   simp only [Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,Matrix.smul_mul,resolvent]
   abel
