@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ReceivingCyclicReduction
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
 import Brent.Paper2.Residual.GradedKrylovBasis
 import Brent.Paper2.Residual.GradedMatrixSpecialization
@@ -41,7 +42,8 @@ theorem gen_regular : MatAt ctx gen anchorGenerator :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem anchor_cyclic : (krylov anchorGenerator).det≠0 := by decide
+theorem anchor_cyclic : (krylov anchorGenerator).det≠0 := by
+  simpa only [anchorGenerator,anchorReference] using ReceivingCyclicReduction.anchor_cyclic
 
 theorem cyclic : IsUnit (krylov gen) :=
   det_unit_of_regular ctx (krylov_regular ctx gen_regular) anchor_cyclic
