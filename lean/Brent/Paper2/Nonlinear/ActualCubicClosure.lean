@@ -45,12 +45,8 @@ theorem actual_cubic_coefficients (b : GraphBase K) (v : Input K)
   obtain ⟨ha,he⟩ := Worker19.actual_mix_units_iff b v l m u hδ hM h0 hs hp hne hn
   have hau : a≠0 := ha.mpr hE
   have hdu : d≠0 := he.mpr hE
-  have hbl : balanced (refU b l) := by
-    have h := top_balanced s v l m (-1) 0 u.physical hδ hN hS hl hm hlL hmL
-    simpa only [neg_smul,one_smul,neg_neg,zero_smul,add_zero] using h
-  have hbm : balanced (refU b m) := by
-    have h := top_balanced s v l m 0 1 u.physical hδ hN hS hl hm hlL hmL
-    simpa only [zero_smul,one_smul,zero_add] using h
+  have hbl := reference_direction_balanced b u.physical hd hc hr l hlL
+  have hbm := reference_direction_balanced b u.physical hd hc hr m hmL
   have hq := Q_inverse_trace b u.physical hd hQ hc hr l m hne hl hm
     hlR hmR hlL hmL hbl hbm
   have hf := actual_fixed_trace b u (rulingRatio b) hratio hE hW
