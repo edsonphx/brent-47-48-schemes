@@ -1,4 +1,5 @@
 import Brent.Paper2.Archive.Transport.Decode
+import Brent.Paper2.Archive.Transport.ParserMarkEvaluation
 
 /-! Original normalized five-base section and coordinate map, with
 the exact archive coefficients. The sixth exponent is unused. -/
@@ -70,15 +71,82 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem data_sizes : dictionary.size=28 ∧ fractions.size=384 ∧ coordinates.size=6 := by decide +kernel
 
+-- A compact table of marked values is useful for closed fraction checks.
+-- Its entries are checked against the original parsed polynomial dictionary.
+private def dictionaryMarks : Array Rat :=
+  #[1,1,1,2,1,0,-1,1,1,0,-1,0,-1,-1,-1,1,1,2,-1,1,2,1,1,1,0,1,1,1]
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+private theorem dictionary_marks_checked : ∀ i : Fin 28,
+    mark (dictionary.getD i.val [])=dictionaryMarks.getD i.val 0 := by
+  decide +kernel
+
+/-- Retain the original lookup for every index outside the certified table. -/
+def dictionaryMark (i : Nat) : Rat :=
+  if i<28 then dictionaryMarks.getD i 0 else mark (dictionary.getD i [])
+
+theorem dictionary_mark (i : Nat) :
+    mark (dictionary.getD i [])=dictionaryMark i := by
+  by_cases h : i<28
+  · simpa only [dictionaryMark, if_pos h] using dictionary_marks_checked ⟨i,h⟩
+  · simp only [dictionaryMark, if_neg h]
+
+def factorMarks (fs : List Nat) : Rat := (fs.map dictionaryMark).prod
+
+private theorem mark_fold (p : Poly) (fs : List Nat) :
+    mark (fs.foldl (fun p i => ActualTransport.normal (mul p (dictionary.getD i []))) p) =
+      mark p * (fs.map (fun i => mark (dictionary.getD i []))).prod := by
+  induction fs generalizing p with
+  | nil => simp only [List.foldl_nil, List.map_nil, List.prod_nil, mul_one]
+  | cons i rest ih =>
+    simp only [List.foldl_cons, List.map_cons, List.prod_cons]
+    rw [ih, ActualTransport.ParserMarkEvaluation.mark_normal,
+      ActualTransport.ParserMarkEvaluation.mark_mul, mul_assoc]
+
+/-- Exact evaluation at the all-one mark commutes with the original
+normalization and multiplication; no expanded product is needed. -/
+theorem mark_expand (q : Rat) (fs : List Nat) :
+    mark (expand q fs) = q * factorMarks fs := by
+  by_cases hq : q=0
+  · simp [expand, hq, mark]
+  · rw [expand, if_neg hq, mark_fold]
+    have hinit : mark ([(fun _ : Fin 6 => 0,q)] : Poly)=q := by
+      simp only [mark, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+    rw [hinit]
+    simp only [dictionary_mark, factorMarks]
+
+theorem num_mark (x : Factored) :
+    mark (num x)=x.scalar*factorMarks x.numerator :=
+  mark_expand _ _
+
+theorem den_mark (x : Factored) :
+    mark (den x)=factorMarks x.denominator :=
+  (mark_expand 1 _).trans (one_mul _)
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem factor_units_factored : ∀ s : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
+    factorMarks (factor s m i).denominator≠0 := by decide +kernel
+
 theorem factor_units : ∀ s : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
-    mark (den (factor s m i))≠0 := by decide +kernel
+    mark (den (factor s m i))≠0 := by
+  intro s m i
+  rw [den_mark]
+  exact factor_units_factored s m i
 
-theorem coordinate_units : ∀ i : Fin 6, mark (den (coordinate i))≠0 := by decide +kernel
+private theorem coordinate_units_factored : ∀ i : Fin 6,
+    factorMarks (coordinate i).denominator≠0 := by decide +kernel
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem common_unit : mark commonDen≠0 := by decide +kernel
+theorem coordinate_units : ∀ i : Fin 6, mark (den (coordinate i))≠0 := by
+  intro i
+  rw [den_mark]
+  exact coordinate_units_factored i
+
+private theorem common_unit_factored : factorMarks commonFactors≠0 := by decide +kernel
+
+theorem common_unit : mark commonDen≠0 := by
+  rw [commonDen, mark_expand, one_mul]
+  exact common_unit_factored
 
 end Brent.Paper2.Archive.NormalizedSection
