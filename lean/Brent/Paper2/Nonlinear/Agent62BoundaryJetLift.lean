@@ -9,11 +9,17 @@ namespace Brent.Paper2.Nonlinear.Agent62BoundaryJet
 
 open Agent31GraphRankLocal Agent51GraphBoundary
 open Agent31GraphRankBoundary (bs bt d0 d1 boundary_discriminant_ne)
-open Receiving.Agent26CrossBoundary (jetFst)
 noncomputable section
 
 section SquareZero
 variable {A B : Type*} [CommRing A] [CommRing B]
+
+def valueHom : DualNumber A →+* A where
+  toFun x := x.fst
+  map_one' := rfl
+  map_zero' := rfl
+  map_add' _ _ := rfl
+  map_mul' _ _ := rfl
 
 def dualMap (f : A →+* B) : DualNumber A →+* DualNumber B where
   toFun x := ⟨f x.fst,f x.snd⟩
@@ -29,10 +35,8 @@ theorem dual_inverse {a b ai : A} (h : a*ai=1) :
     (⟨a,b⟩ : DualNumber A)*⟨ai,-(ai^2*b)⟩=1 := by
   apply TrivSqZeroExt.ext
   · exact h
-  · simp only [DualNumber.snd_mul,smul_eq_mul,TrivSqZeroExt.snd_one]
-    calc
-      a * -(ai ^ 2 * b) + b * ai = (1-a*ai)*ai*b := by ring
-      _ = 0 := by rw [h,sub_self,zero_mul,zero_mul]
+  · simp [DualNumber.snd_mul,smul_eq_mul] <;>
+      linear_combination -(ai*b)*h
 
 theorem dual_unit (x : DualNumber A) (h : IsUnit x.fst) : IsUnit x := by
   obtain ⟨ai,ha⟩ := isUnit_iff_exists_inv.mp h
@@ -40,10 +44,10 @@ theorem dual_unit (x : DualNumber A) (h : IsUnit x.fst) : IsUnit x := by
   exact dual_inverse ha
 
 theorem dual_matrix_unit {n : Nat} (M : Matrix (Fin n) (Fin n) (DualNumber A))
-    (h : IsUnit (M.map jetFst)) : IsUnit M := by
+    (h : IsUnit (M.map valueHom)) : IsUnit M := by
   apply Matrix.isUnit_iff_isUnit_det.mpr
   apply dual_unit
-  change IsUnit (jetFst M.det)
+  change IsUnit (valueHom M.det)
   rw [RingHom.map_det,RingHom.mapMatrix_apply]
   exact Matrix.isUnit_iff_isUnit_det.mp h
 
@@ -115,7 +119,9 @@ theorem moving_quadratic_zero (sd td : L o) :
   · simpa [movingFirst,liftCoeffs,dualMap,pow_two,TrivSqZeroExt.fst_mul]
       using graph_z_relation o
   · simp [movingFirst,liftCoeffs,dualMap,pow_two,DualNumber.snd_mul,smul_eq_mul]
-    linear_combination first_tangent_equation o sd td
+    have h := first_tangent_equation o sd td
+    unfold slope at h
+    linear_combination h
 
 def movingSecond (sd td u' w' : L o) : BJ o :=
   liftCoeffs o ⟨d0 o,u'⟩+
