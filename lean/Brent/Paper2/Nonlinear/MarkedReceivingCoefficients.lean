@@ -12,7 +12,7 @@ open Receiving
 noncomputable section
 local instance : DecidableEq K := Classical.decEq K
 
-abbrev FormalSource := Source
+abbrev FormalSource := RelativeSourceSubstitution.Source
 abbrev FormalField := K
 def p0 : FormalField := ruling movingBase (gauge movingBase) 0
 def p1 : FormalField := ruling movingBase (gauge movingBase) 1
