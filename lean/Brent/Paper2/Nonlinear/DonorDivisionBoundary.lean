@@ -39,7 +39,12 @@ theorem frame_cancel (b : GraphBase K) (u : GraphOpen b) :
   calc
     _ = inv ((gauge b).Vo*(gauge b).J)*((gauge b).Vo*((gauge b).J*Jinv b)) := by
       rw [J_right b u.physical.A,mul_one]
-    _ = _ := by rw [← mul_assoc,← mul_assoc,inv_left _ u.oddFrame,one_mul]
+    _ = inv ((gauge b).Vo*(gauge b).J)*(((gauge b).Vo*(gauge b).J)*Jinv b) := by
+      rw [mul_assoc ((gauge b).Vo) ((gauge b).J) (Jinv b)]
+    _ = _ := by
+      rw [← mul_assoc (inv ((gauge b).Vo*(gauge b).J))
+        ((gauge b).Vo*(gauge b).J) (Jinv b),
+        inv_left _ u.oddFrame,one_mul]
 
 def rawN (g : Gauge K) (z : K) : M2 :=
   (1+g.av+g.h*g.bv) • (1 : M2)-((z+1)*g.bv) • g.Bo
