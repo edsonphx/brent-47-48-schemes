@@ -133,6 +133,68 @@ def scaledTerm (s : Fin 16) (e : Equation) : Poly :=
 def scaledTensor (e : Equation) : Poly :=
   ActualTransport.normal (sumFin (fun s : Fin 16 => scaledTerm s e))
 
+-- The 24 support masks describe exactly which original scalar
+-- coefficients are nonzero. The original tensor remains unchanged.
+private def factorSupportMask : Fin 3 → Fin 8 → Nat :=
+  ![![44022,36839,63323,33034,42826,39168,39911,44015],
+    ![44669,33801,42743,42749,46080,46882,65450,40984],
+    ![55320,25649,17151,18882,28529,30932,16575,23749]]
+
+private def factorSupport (s : Fin 16) (m : Fin 3) (i : Fin 8) : Bool :=
+  (factorSupportMask m i).testBit s.val
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem factor_support_checked : ∀ (s : Fin 16) (m : Fin 3) (i : Fin 8),
+    factorSupport s m i = decide ((factor s m i).scalar ≠ 0) := by
+  decide +kernel
+
+private def activeTerm (s : Fin 16) (e : Equation) : Bool :=
+  factorSupport s 0 e.1 && factorSupport s 1 e.2.1 &&
+    factorSupport s 2 e.2.2
+
+private theorem scaledTerm_inactive (s : Fin 16) (e : Equation)
+    (h : activeTerm s e = false) : scaledTerm s e = [] := by
+  have hz : (term s e).scalar = 0 := by
+    by_contra hn
+    have ha : (factor s 0 e.1).scalar ≠ 0 := by
+      intro hh
+      apply hn
+      simp [term, hh]
+    have hb : (factor s 1 e.2.1).scalar ≠ 0 := by
+      intro hh
+      apply hn
+      simp [term, hh]
+    have hc : (factor s 2 e.2.2).scalar ≠ 0 := by
+      intro hh
+      apply hn
+      simp [term, hh]
+    simp [activeTerm, factor_support_checked, ha, hb, hc] at h
+  simp only [scaledTerm, expand, hz, if_pos]
+
+private theorem flatten_active_eq (xs : List (Fin 16)) (e : Equation) :
+    ((xs.filter (fun s => activeTerm s e)).map
+      (fun s => scaledTerm s e)).flatten =
+      (xs.map (fun s => scaledTerm s e)).flatten := by
+  induction xs with
+  | nil => rfl
+  | cons s xs ih =>
+    cases hs : activeTerm s e
+    · simp [List.filter_cons, hs, scaledTerm_inactive s e hs, ih]
+    · simp [List.filter_cons, hs, ih]
+
+/-- Replay the exact original tensor using only its supported terms. -/
+def scaledTensorReplay (e : Equation) : Poly :=
+  ActualTransport.normal (sums
+    (((List.ofFn fun s : Fin 16 => s).filter (fun s => activeTerm s e)).map
+      (fun s => scaledTerm s e)))
+
+theorem scaledTensorReplay_eq (e : Equation) :
+    scaledTensorReplay e = scaledTensor e := by
+  unfold scaledTensorReplay scaledTensor sumFin sums
+  rw [flatten_active_eq, ← List.ofFn_comp']
+
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem data_sizes : dictionary.size=28 ∧ fractions.size=384 ∧ coordinates.size=6 := by decide +kernel
