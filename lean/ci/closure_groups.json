@@ -921,5 +921,25 @@
     "audits": [
       "PhysicalResolventUnitsAudit"
     ]
+  },
+  {
+    "name": "physical-eta-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalEtaUnits"
+    ],
+    "audits": [
+      "RulingSourceSquareDataAudit",
+      "RulingSourceEtaAudit",
+      "PhysicalEtaUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-cubic-chart-eta",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CubicIdentityClosure"
+    ],
+    "audits": [
+      "CubicIdentityChartEtaAudit"
+    ]
   }
 ]

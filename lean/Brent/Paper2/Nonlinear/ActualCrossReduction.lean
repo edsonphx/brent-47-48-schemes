@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalEtaUnits
 import Brent.Paper2.Nonlinear.PhysicalResolventUnits
 import Brent.Paper2.Nonlinear.PhysicalReferenceUnits
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
@@ -58,6 +59,13 @@ theorem OpenChart.Qunit {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : (Q b).det≠0 :=
   PhysicalResolventUnits.resolvent_nonzero b o.graph.physical o.donor
     o.intertwiner o.ruling o.p0 o.mobius
+
+/-- The nonzero ruling pivot forces the unchanged archived eta denominator
+to be a unit through the two actual donor determinant remainders. -/
+theorem OpenChart.etaDen {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : EtaDivisionData.etaDen b.physical≠0 :=
+  PhysicalEtaUnits.etaDen_nonzero b o.graph.physical o.donor
+    (ActualRulingRatio.cgDen_ne b o.graph) o.p0
 
 /-- The weighted reference already supplies its matrix unit. -/
 theorem OpenChart.refL {b : GraphBase K} {v : Input K} {l m : K}

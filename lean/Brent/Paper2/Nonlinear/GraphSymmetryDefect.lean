@@ -121,15 +121,7 @@ local instance : DecidableEq (L o) := Classical.decEq _
 fixed-source field embedding, not through a moving-root evaluation. -/
 theorem graph_etaDen_ne :
     EtaDivisionData.etaDen (physicalBase o).physical≠0 := by
-  let f := baseFieldMap o
-  change EtaDivisionData.etaDen (mapGraph f base).physical≠0
-  rw [← EtaDivisionData.etaDen_binding]
-  have hw : f base.physical.w=(mapGraph f base).physical.w :=
-    congrArg PhysicalSource.Base.w (physical_map f base)
-  change EtaArchive.denominator (f base.A) (f base.T) (f base.s)
-    (f base.r) (f base.z) (mapGraph f base).physical.w≠0
-  rw [← hw,← MarkedDescentPencils.denominator_map]
-  exact mapped_ne f _ OrderedCoverPhysicalUnits.eta_den_nonzero
+  exact (GraphAxis.physical_graph_chart o 0 0).etaDen
 
 /-- No graph-open or pivot hypotheses remain on the actual two graph
 components. This supplies an eta-free expression for the *actual*

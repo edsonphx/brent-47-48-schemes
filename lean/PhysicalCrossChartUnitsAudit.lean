@@ -8,3 +8,4 @@ import Brent.Paper2.Nonlinear.ActualCrossReduction
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.r
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.receiver
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.Qunit
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.etaDen

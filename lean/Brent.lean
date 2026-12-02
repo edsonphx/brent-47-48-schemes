@@ -655,3 +655,5 @@ import Brent.Paper2.Nonlinear.SingularPhysicalResolvent
 import Brent.Paper2.Nonlinear.PhysicalCrossRatio
 import Brent.Paper2.Nonlinear.QuadraticRemainderUnits
 import Brent.Paper2.Nonlinear.PhysicalResolventUnits
+import Brent.Paper2.Nonlinear.RulingSourceEta
+import Brent.Paper2.Nonlinear.PhysicalEtaUnits

@@ -86,3 +86,30 @@ name = "BrentAxiomAudit"
 
 [[lean_lib]]
 name = "GraphCoordinateAxiomAudit"
+
+[[lean_lib]]
+name = "QuadraticRemainderUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalResolventUnitsAudit"
+
+[[lean_lib]]
+name = "SingularPhysicalSourceAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossRatioAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossChartUnitsAudit"
+
+[[lean_lib]]
+name = "RulingSourceSquareDataAudit"
+
+[[lean_lib]]
+name = "RulingSourceEtaAudit"
+
+[[lean_lib]]
+name = "PhysicalEtaUnitsAudit"
+
+[[lean_lib]]
+name = "CubicIdentityChartEtaAudit"
