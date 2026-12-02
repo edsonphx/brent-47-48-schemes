@@ -18,12 +18,12 @@ def lowerRow (A T c : K) (h : Fin 4) : Fin 4 → K :=
     ![1/4,0,(A+T)/(4*c*(A+1)),-T*(T-1)/(4*c*(A+T^2))],
     ![0,1/4,A*(T-1)/(4*c*(A+T^2)),T*(A+1)*(A+T)/(4*c*(A+T^2)^2)]] h
 
-def lower (A T c : K) (h : Fin 4) : M8 :=
+def lower (A T c : K) (h : Fin 4) : M8 (K := K) :=
   fun i j => if j.val=(i.val+4*(h.val/2))%8 then
     lowerRow A T c h (Fin.ofNat 4 i.val)
   else 0
 
-def upper (b : Base K) (h : Fin 4) : M8 :=
+def upper (b : Base K) (h : Fin 4) : M8 (K := K) :=
   graded b h H
 
 def graphEven (A T c z y : K) : Matrix (Fin 2) (Fin 2) K :=
@@ -38,13 +38,13 @@ def graph (A T c z y : K) : Matrix (Fin 4) (Fin 4) K :=
       (Fin.ofNat 2 i.val) (Fin.ofNat 2 j.val)
   else 0
 
-def mix (V : Matrix (Fin 4) (Fin 4) K) (t : Fin 4 → M8) (h : Fin 4) : M8 :=
+def mix (V : Matrix (Fin 4) (Fin 4) K) (t : Fin 4 → M8 (K := K)) (h : Fin 4) : M8 (K := K) :=
   ∑ j : Fin 4,V h j • t j
 
-def graphShift (A T c z y : K) (h : Fin 4) : M8 :=
+def graphShift (A T c z y : K) (h : Fin 4) : M8 (K := K) :=
   mix (graph A T c z y) (lower A T c) h
 
-def shiftFromPhysical (b : Base K) (h : Fin 4) : M8 :=
+def shiftFromPhysical (b : Base K) (h : Fin 4) : M8 (K := K) :=
   graded b h (fun t h => diag (E t h))
 
 /-- Generic graph-shift identity. This is checked entrywise as a

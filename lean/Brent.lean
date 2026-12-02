@@ -627,3 +627,6 @@ import Brent.Paper2.Nonlinear.SourceParityInvolution
 import Brent.Paper2.Nonlinear.SourceParityMatrix
 import Brent.Paper2.Nonlinear.ParityEtaCoefficients
 import Brent.Paper2.Nonlinear.WeightedReferenceUnitTransport
+import Brent.Paper2.Nonlinear.NormalizedOddJetMatrices
+import Brent.Paper2.Nonlinear.PfaffianReferenceJetTransport
+import Brent.Paper2.Nonlinear.MovingDiagonalOdd

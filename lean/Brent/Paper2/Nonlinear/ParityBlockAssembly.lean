@@ -76,6 +76,13 @@ def offDiagonal (A : Fin 2 → Matrix (Fin 4) (Fin 4) R) : Matrix (Fin 8) (Fin 8
   funext g k
   fin_cases g <;> fin_cases k <;> simp [Fin.sum_univ_two]
 
+@[simp] theorem offDiagonal_mul (A B : Fin 2 → Matrix (Fin 4) (Fin 4) R) :
+    offDiagonal A*offDiagonal B=diagonal (fun g => A g*B (1-g)) := by
+  rw [offDiagonal,offDiagonal,assemble_mul]
+  congr 1
+  funext g k
+  fin_cases g <;> fin_cases k <;> simp [Fin.sum_univ_two]
+
 theorem diagonal_one : diagonal (fun _ : Fin 2 => (1 : Matrix (Fin 4) (Fin 4) R))=1 :=
   assemble_one
 
@@ -86,5 +93,14 @@ theorem commute_of_intertwining (A B : Fin 2 → Matrix (Fin 4) (Fin 4) R)
   show diagonal A*offDiagonal B=offDiagonal B*diagonal A
   rw [diagonal_offDiagonal,offDiagonal_diagonal]
   exact congrArg offDiagonal (funext h)
+
+/-- The two diagonal products determine commutation of full odd
+operators, including both parity blocks over a square-zero ring. -/
+theorem commute_odd_of_products (A B : Fin 2 → Matrix (Fin 4) (Fin 4) R)
+    (h : ∀ g, A g*B (1-g)=B g*A (1-g)) :
+    Commute (offDiagonal A) (offDiagonal B) := by
+  show offDiagonal A*offDiagonal B=offDiagonal B*offDiagonal A
+  rw [offDiagonal_mul,offDiagonal_mul]
+  exact congrArg diagonal (funext h)
 
 end Brent.Paper2.Nonlinear.ParityBlockAssembly

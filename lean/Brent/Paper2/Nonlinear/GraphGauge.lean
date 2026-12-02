@@ -66,28 +66,28 @@ def gauge (b : GraphBase K) : Gauge K :=
   let den := 4*d*(z+1)^2-h*h*z*(z+2)
   let av := -2*d*(z+1)*(z+2)/den
   let bv := h*z*(z+2)/den
-  let V := cache ((1+av) • (1 : M2)+bv • B)
-  let J : M2 := !![0,-A;1,0]
+  let V := cache ((1+av) • (1 : M2 (K := K))+bv • B)
+  let J : M2 (K := K) := !![0,-A;1,0]
   let e := av*av+h*av*bv+d*bv*bv
   let ea := 2*av+h*bv
   let eb := h*av+2*d*bv
   let ll := 1+2*av+h*bv
   let fa := z*((1+ea)*ll+2*(av+e))+2*(ll+e)+2*av*(2+ea)
   let fb := z*(eb*ll+h*(av+e))+2*av*(h+eb)
-  let tg := cache (inv (V*J)*(fb • (1 : M2)-fa • B))
+  let tg := cache (inv (V*J)*(fb • (1 : M2 (K := K))-fa • B))
   let Had := MarkedGraph.had A T
   let Bo := cache ((fun i j => Q i j*Had i j)*inv (fun i j => Y i j*Had i j))
   let lv := 1+2*av+z*h*bv/(z+1)
-  let N := cache ((1+av+h*bv) • (1 : M2)-((z+1)*bv) • Bo)
+  let N := cache ((1+av+h*bv) • (1 : M2 (K := K))-((z+1)*bv) • Bo)
   let Vo := cache (lv⁻¹ • adj N)
   ⟨B,Bo,V,Vo,J,tg,h,d,av,bv,lv⟩
-def mix2 (a : M2 (K:=K)) (t : Fin 4 → M8 (K:=K)) (h : Fin 4) : M8 :=
+def mix2 (a : M2 (K:=K)) (t : Fin 4 → M8 (K:=K)) (h : Fin 4) : M8 (K := K) :=
   ∑ j : Fin 2,a (Fin.ofNat 2 h.val) j • t (Fin.ofNat 4 (2*(h.val/2)+j.val))
-def blockdiag (a b : M2 (K:=K)) : M4 :=
+def blockdiag (a b : M2 (K:=K)) : M4 (K := K) :=
   fun i j => if i.val/2=j.val/2 then
     (if i.val<2 then a else b) (Fin.ofNat 2 i.val) (Fin.ofNat 2 j.val) else 0
-def vertexFrame (g : Gauge K) : M4 := blockdiag (g.V*g.J) (g.Vo*g.J)
-def shiftInPhysical (b : GraphBase K) (g : Gauge K) (h : Fin 4) : M8 :=
+def vertexFrame (g : Gauge K) : M4 (K := K) := blockdiag (g.V*g.J) (g.Vo*g.J)
+def shiftInPhysical (b : GraphBase K) (g : Gauge K) (h : Fin 4) : M8 (K := K) :=
   cache (mix2 (if h.val<2 then inv (g.V*g.J) else inv (g.Vo*g.J))
     (OriginalTotal.shiftFromPhysical b.physical) h)
 end Brent.Paper2.Nonlinear.Receiving

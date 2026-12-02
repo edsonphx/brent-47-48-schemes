@@ -4,12 +4,12 @@ namespace Brent.Paper2.Nonlinear.Receiving
 open PhysicalSource
 open scoped BigOperators
 variable {K : Type*} [Field K] [DecidableEq K]
-def block (m : M8 (K:=K)) (g : Fin 2) : M4 :=
+def block (m : M8 (K:=K)) (g : Fin 2) : M4 (K := K) :=
   fun i j => m (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*g.val+j.val))
-def X (b : GraphBase K) : M8 := cache (D b.physical 0*inv (D b.physical 1))
-def Q (b : GraphBase K) : M8 :=
+def X (b : GraphBase K) : M8 (K := K) := cache (D b.physical 0*inv (D b.physical 1))
+def Q (b : GraphBase K) : M8 (K := K) :=
   let x := X b
-  cache (x*x-cg b.physical • x-b.A • (1 : M8))
+  cache (x*x-cg b.physical • x-b.A • (1 : M8 (K := K)))
 def powers (A c : K) : Nat → K × K
   | 0 => (1,0)
   | n+1 => let v := powers A c n; (A*v.2,v.1-c*v.2)
@@ -20,8 +20,8 @@ def quarticRemainder (b : GraphBase K) : Fin 2 → K :=
 def ruling (b : GraphBase K) (g : Gauge K) : Fin 2 → K :=
   let b0 := g.tg 1 1
   let b1 := -g.tg 1 0
-  (inv (!![b0,b.A*b1;b1,b0-cg b.physical*b1] : M2)).mulVec (quarticRemainder b)
-def boundaryVector (b : GraphBase K) (i : Fin 3) : M2 :=
+  (inv (!![b0,b.A*b1;b1,b0-cg b.physical*b1] : M2 (K := K))).mulVec (quarticRemainder b)
+def boundaryVector (b : GraphBase K) (i : Fin 3) : M2 (K := K) :=
   if i=0 then !![1,-cg b.physical;0,-1] else if i=2 then !![0,-b.A;1,0] else 0
 def boundaryRow (b : GraphBase K) (g : Gauge K) (i : Fin 3) : Fin 4 → K :=
   if i=1 then 0 else
@@ -29,7 +29,7 @@ def boundaryRow (b : GraphBase K) (g : Gauge K) (i : Fin 3) : Fin 4 → K :=
   let beta := Y 0 1/g.B 0 1
   let alpha := Y 0 0-beta*g.B 0 0
   let ell := (2*alpha+b.z*g.h*beta/(b.z+1))/g.lv
-  let N := (alpha+g.h*beta) • (1 : M2)-((b.z+1)*beta) • g.Bo
+  let N := (alpha+g.h*beta) • (1 : M2 (K := K))-((b.z+1)*beta) • g.Bo
   let Ao := cache (inv (g.Vo*g.J)*(g.lv⁻¹ • adj N-ell • g.Vo))
   ![ell,Ao 0 0,Ao 0 1,Ao 1 0]
 def xi (b : GraphBase K) : Fin 3 → K := ![cg b.physical,1,b.A]

@@ -26,7 +26,7 @@ def d (v : Moduli K) : K := v.a-2*v.b
 def e (v : Moduli K) : K := v.a*v.r^2-v.a+2*v.b
 def n (v : Moduli K) : K := -v.a*(d v)^2+(v.a-2)*v.q^2*v.r^4
 
-def frame0 (v : Moduli K) : M :=
+def frame0 (v : Moduli K) : M (K := K) :=
   let a := v.a; let r := v.r; let q := v.q; let c := v.c
   let d := d v; let n := n v
   let x := 4*q*r^2*d/n
@@ -42,7 +42,7 @@ def frame0 (v : Moduli K) : M :=
      0,0,0,0,-w,z,w,-z;
      2,0,2,0,-2*c,0,-2*c,0]
 
-def frame1 (v : Moduli K) : M :=
+def frame1 (v : Moduli K) : M (K := K) :=
   let a := v.a; let b := v.b; let r := v.r; let d := d v; let e := e v
   let x := 2*a*r/d
   let y := 2*b*r/d
@@ -57,7 +57,7 @@ def frame1 (v : Moduli K) : M :=
      0,0,-e/(r*d),e/d,0,0,e/(r*d),e/d;
      w,w,0,0,-w,-w,0,0]
 
-def frame2 (v : Moduli K) : M :=
+def frame2 (v : Moduli K) : M (K := K) :=
   let a := v.a; let b := v.b; let c := v.c; let r := v.r; let q := v.q
   let d := d v; let e := e v; let n := n v
   let x := -2*d^2*e/(r^2*n)
@@ -78,7 +78,7 @@ def frame2 (v : Moduli K) : M :=
      u,1,2*d/(c*e),p,u,1,2*d/(c*e),p;
      u,1,2*a*r^2/(c*e),p,u,1,2*a*r^2/(c*e),p]
 
-def frame (v : Moduli K) (m : Fin 3) : M :=
+def frame (v : Moduli K) (m : Fin 3) : M (K := K) :=
   ![frame0 v,frame1 v,frame2 v] m
 
 def mark : Moduli Rat := ⟨1,1,1,1,1⟩
