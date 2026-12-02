@@ -131,3 +131,9 @@ lean_lib PackedNaturalDotAudit
 
 @[default_target]
 lean_lib GaussianInverseUniquenessAudit
+
+@[default_target]
+lean_lib EvenPencilFrameAudit
+
+@[default_target]
+lean_lib EvenPencilCoreAudit
