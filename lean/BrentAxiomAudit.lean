@@ -1,5 +1,7 @@
 import Brent
+import SingularPhysicalSourceAudit
 import MatrixQuadraticResolventAudit
+import ActualAnchorSchurComplementAudit
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
 import SpectralDescentAxiomAudit
@@ -23,6 +25,9 @@ import OddGraphJetRowsAudit
 import SparseAlternatingInverseAudit
 import OrderedEigenframeAudit
 import OrderedJacobianAudit
+import EvenPencilFrameAudit
+import HomogeneousGraphParityAudit
+import MatrixPencilSpectralTransferAudit
 import GaussianEliminationBlocksAudit
 import GaussianEliminationCompatibilityAudit
 import GaussianEliminationInvariantAudit
@@ -38,7 +43,6 @@ import GaussianPivotAudit
 import GaussianPivotNormalizationAudit
 import InverseReplayKernelAudit
 import MatrixRowOperationsAudit
-import MatrixPencilSpectralTransferAudit
 import RelativeMovingRegularAudit
 import RelativeReceivingRootAudit
 import PackedNaturalDotAudit
@@ -49,12 +53,14 @@ import GraphFrameDeterminantsAudit
 import FrameContractionAudit
 import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
+import Lean.Util.CollectAxioms
 import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
 import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
-import SingularPhysicalSourceAudit
-import Lean.Util.CollectAxioms
+import GraphIntertwinerFoundationsAudit
+import PhysicalAnchorBindingAudit
+import RootFreeEvenAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 
