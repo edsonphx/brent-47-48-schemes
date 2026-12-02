@@ -99,10 +99,29 @@ theorem weighted_axis_tangent
   ext i j
   have he := congrArg (fun M : Matrix (Fin 4) (Fin 4) (DualNumber K) =>
     (M i j).snd) hb
+  -- Expose the scalar product rule before rewriting the constant matrix.
+  -- This retains f.snd until hz has actually been established.
+  change (r • (-D • C)) i j =
+    (f.fst • (O*tangent a*G)+f.snd • (O*constantPart a*G)) i j at he
   rw [hz,hf] at he
-  simp [dj,Matrix.smul_apply,smul_eq_mul] at he ⊢
+  simp only [smul_zero,add_zero,Matrix.smul_apply,smul_eq_mul,neg_mul] at he ⊢
   apply mul_left_cancel₀ hD
   linear_combination -he
+
+/-- The two ruling denominators are consequences of the single
+Möbius determinant and the graph Vieta identities. No additional
+root-dependent nonvanishing certificate is needed. -/
+theorem ruling_denominators_of_mobius (p s A l m : K)
+    (hs : l+m= -s) (hp : l*m= -A)
+    (hu : p*s+A*p^2-1≠0) :
+    1+p*l≠0 ∧ 1+p*m≠0 := by
+  have he : (1+p*l)*(1+p*m)= -(p*s+A*p^2-1) := by
+    linear_combination p*hs+p^2*hp
+  have hn : (1+p*l)*(1+p*m)≠0 := by
+    rw [he]
+    exact neg_ne_zero.mpr hu
+  exact ⟨fun h => hn (by rw [h,zero_mul]),
+    fun h => hn (by rw [h,mul_zero])⟩
 
 /-- The actual common quadratic and both exact determinant-weighted
 dual identities imply the archived ruling row group. No assumption of
