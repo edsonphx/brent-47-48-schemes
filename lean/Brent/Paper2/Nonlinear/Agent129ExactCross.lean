@@ -1,5 +1,4 @@
 import Brent.Paper2.Nonlinear.Agent103TwoCrossGraphSymmetry
-import Brent.Paper2.Nonlinear.Agent92CrossPoleWords
 
 /-! Exact characteristic-zero clearing of the remaining C195-G graph
 symmetry numerator. The raw odd donor reference and all four inverse
@@ -10,7 +9,8 @@ graph roots, eta correction, or modular zero test. This is a numerator
 binding, not a claim that the resulting polynomial is identically zero.
 -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent129ExactCross
-open PhysicalSource CubicBalance ActualDonorCancellation
+open PhysicalSource CubicBalance ActualDonorCancellation ActualCrossReduction
+open ActualMixedCubic (block_det_ne)
 open Agent35CrossComplement Agent78GraphRemainder Agent103TwoCrossGraph
 open SpectralCofactorSource (adj4 adj4_inverse adjCoeff)
 open DonorDivisionActualCoefficients DonorDivisionPolynomial
@@ -137,7 +137,7 @@ def clearedSymmetry (b : GraphBase K) (h g k : Fin 2) : M4 :=
 graph-root evaluation. All inverse-slot units are supplied by the
 existing actual chart, not by additional compatibility assumptions. -/
 theorem clearedSymmetry_exact {b : GraphBase K} {v : Input K} {l m : K}
-    (o : Agent26CrossBoundary.OpenChart b v l m)
+    (o : OpenChart b v l m)
     (hR : (R b.physical 1).det≠0)
     (hO : (Om b.physical).det≠0) (h g k : Fin 2) :
     clearedSymmetry b h g k=
@@ -171,6 +171,29 @@ theorem clearedSymmetry_exact {b : GraphBase K} {v : Input K} {l m : K}
     pair1_scale,pair0_scale]
   simp only [smul_add,smul_sub,smul_smul]
   module
+
+/-- The polynomial target has exactly the same vanishing locus on
+the original regular chart. The clearing factor is a proved unit,
+including on both physical parity blocks. -/
+theorem clearedSymmetry_zero_iff {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m)
+    (hR : (R b.physical 1).det≠0)
+    (hO : (Om b.physical).det≠0) (h g k : Fin 2) :
+    clearedSymmetry b h g k=0 ↔ symmetryNumerator b h g k=0 := by
+  let d := boundaryData b h g k
+  have hd := donorRefUnit b o.graph.physical o.donor
+  have hD : donorDen b k≠0 :=
+    block_det_ne _ (donor_even _ _ (by decide)) hd k
+  have hu := fixedK_unit b hd o.Qunit hR hO
+  have hev := fixedK_even b hd hR hO
+  have hz : d.Z.det≠0 := block_det_ne _ hev hu g
+  have ho : d.O.det≠0 := block_det_ne _ (SourceAffineBinding.omega_even _) hO g
+  have hzr : d.Zr.det≠0 := block_det_ne _ hev hu k
+  have hor : d.Or.det≠0 := block_det_ne _ (SourceAffineBinding.omega_even _) hO k
+  have hw : gaugeDen d≠0 :=
+    mul_ne_zero (mul_ne_zero (mul_ne_zero hz ho) hzr) hor
+  rw [clearedSymmetry_exact o hR hO h g k]
+  exact nonzero_smul_matrix_iff _ _ (mul_ne_zero hD hw)
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent129ExactCross
