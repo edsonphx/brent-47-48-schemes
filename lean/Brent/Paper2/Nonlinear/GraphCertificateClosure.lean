@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.GraphCertificateMovedRegular
+import Brent.Paper2.Nonlinear.GraphSecantCurveMembership
 import Brent.Paper2.Nonlinear.GraphSymmetryDefect
 import Brent.Paper2.Nonlinear.GraphPivot
 
@@ -58,39 +59,20 @@ theorem graph_sample_certificate (o : Fin 2) :
   have h1 : PointAt (context o) (p1 : L o × L o) (p1 : E × E) := p1_at _
   have h2 : PointAt (context o) (p2 z) (p2 z0) := p2_at _ hz (by decide)
   have h3 : PointAt (context o) (p3 h) (p3 h0) := p3_at _ hh (by decide)
-  have ha4 := chordA_at (context o) hz hh hd h2 h3
   have h4 : PointAt (context o) (p4 z h d) (p4 z0 h0 d0) :=
     third_at _ hz hh hd h2 h3 (by decide)
-  have ha5 := chordA_at (context o) hz hh hd h1 h4
   have h5 : PointAt (context o) (p5 z h d) (p5 z0 h0 d0) :=
     third_at _ hz hh hd h1 h4 (by decide)
-  have ha6 := chordA_at (context o) hz hh hd h2 h5
   have h6 : PointAt (context o) (p6 z h d) (p6 z0 h0 d0) :=
     third_at _ hz hh hd h2 h5 (by decide)
-  have ha7 := chordA_at (context o) hz hh hd h1 h6
   have h7 : PointAt (context o) (p7 z h d) (p7 z0 h0 d0) :=
     third_at _ hz hh hd h1 h6 (by decide)
-  have u2 : 2*(z+1)≠0 := regular_ne o
-    (ModularRegularAt.mul (context o) (ModularRegularAt.nat (context o) 2)
-      (ModularRegularAt.add (context o) hz (ModularRegularAt.one (context o)))) (by decide)
-  have u3 : h≠0 := regular_ne o hh (by decide)
-  have q1 := p1_on z h d
-  have q2 := p2_on z h d u2
-  have q3 := p3_on z h d u3
-  have q4 : onCurve z h d (p4 z h d) :=
-    third_on z h d _ _ q2 q3 (regular_ne o ha4 (by decide))
-  have q5 : onCurve z h d (p5 z h d) :=
-    third_on z h d _ _ q1 q4 (regular_ne o ha5 (by decide))
-  have q6 : onCurve z h d (p6 z h d) :=
-    third_on z h d _ _ q2 q5 (regular_ne o ha6 (by decide))
-  have q7 : onCurve z h d (p7 z h d) :=
-    third_on z h d _ _ q1 q6 (regular_ne o ha7 (by decide))
   have hs : ∀ i : Fin 6, PointAt (context o) (samples z h d i) (samples z0 h0 d0 i) := by
     intro i
     fin_cases i <;> first | exact h2 | exact h3 | exact h4 | exact h5 | exact h6 | exact h7
   refine ⟨hs,?_,?_⟩
   · intro i
-    fin_cases i <;> first | exact q2 | exact q3 | exact q4 | exact q5 | exact q6 | exact q7
+    exact samples_onCurve z h d i
   · exact regular_ne o (matrix_det (context o) (sampleMatrix_at (context o) hs)) (by decide)
 
 theorem gp_at (o : Fin 2) (n : Fin 6) : PointAt (context o) (gp o n) (gp0 n) :=
@@ -98,7 +80,8 @@ theorem gp_at (o : Fin 2) (n : Fin 6) : PointAt (context o) (gp o n) (gp0 n) :=
 
 theorem gp_phi (o : Fin 2) (n : Fin 6) :
     planePhi (physicalBase o) (gp o n).1 (gp o n).2=0 :=
-  (graph_sample_certificate o).2.1 n
+  samples_onCurve (physicalBase o).z (gauge (physicalBase o)).h
+    (gauge (physicalBase o)).d n
 
 theorem gp_E_at (o : Fin 2) (n : Fin 6) :
     At (context o) (planeE (physicalBase o) (gp o n).1 (gp o n).2)
