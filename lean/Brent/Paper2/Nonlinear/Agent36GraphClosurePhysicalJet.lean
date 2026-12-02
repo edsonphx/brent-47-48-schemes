@@ -74,10 +74,10 @@ theorem movingU_physical (b : GraphBase K) (u : UnitOpen b.physical)
   change Worker17.inverseJet A B*dj (weightedZ b) 0=N
   rw [← hN,← mul_assoc,Worker17.inverseJet,
     inverseJet_left A B (inv A) (inv_left A hl)]
-  rw [dj_mul,one_mul,one_mul,zero_mul,add_zero]
-  -- The remaining expression is the entrywise eta expansion of N.
-  ext i j
-  apply TrivSqZeroExt.ext <;> rfl
+  have hI : dj (1 : M8 (K:=K)) 0=(1 : Jet8 K) := by
+    ext i j
+    by_cases h : i=j <;> simp [dj,Matrix.one_apply,h]
+  rw [hI,one_mul]
 
 def diagonalSlots (b : GraphBase K) (j : Fin 4) : DualNumber K :=
   ⟨b.A⁻¹*boundaryRow b (gauge b) 2 j,
