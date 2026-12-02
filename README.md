@@ -18,9 +18,11 @@ The manuscript gives the binary lifting obstruction (including ramified lifts), 
 make paper
 ```
 
-The [Actions workflow](https://github.com/edsonphx/brent-47-48-schemes/actions/workflows/verify.yml) builds the manuscript and publishes the matching `paper.pdf` on `main` after a successful build. The PDF is also available as a workflow artifact.
+The [Actions workflow](https://github.com/edsonphx/brent-47-48-schemes/actions/workflows/verify.yml) builds a fresh manuscript and publishes the `manuscript` artifact containing `paper.pdf`, `paper.pdf.sha256`, and `source-commit.txt`. Download the artifact from the run for the revision you want. Check the PDF with `sha256sum -c paper.pdf.sha256`. The protected `main` branch is never modified by the build. To refresh the tracked `paper.pdf`, submit it and the updated `paper.pdf` entry in `SHA256SUMS.txt` through a pull request; the required Lean kernel check remains enforced.
 
 ## Verification
+
+The required `kernel` job always runs on pull requests to `main`. Only changes limited to `README.md`, `paper.tex`, `paper.pdf` and their matching SHA-256 entries use the document-only path: the production naming and checkout integrity checks still run, and the manuscript is rebuilt. This path does not claim a new Lean compilation or mathematical certificate replay; it relies on unchanged proof inputs in the production baseline. Any Lean, dependency, CI, verification-script, non-document manifest, or unfamiliar change (including manual dispatch) requires full verification. An unavailable or ambiguous Git baseline also selects full verification. Both workflows record the classification and exact revisions.
 
 ```sh
 python3 -m pip install numpy sympy
