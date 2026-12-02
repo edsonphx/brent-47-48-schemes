@@ -109,13 +109,63 @@ theorem rawTuple_unit1 (s : Fin 16) : IsUnit (rawTuple s 1 (rb s)) := by
   rw [rawTuple_anchor1]
   exact (isUnit_iff_ne_zero.mpr (raw_anchor_units s).2).map C
 
+-- Certify the marked values of the original frame coefficients once,
+-- rather than evaluating the polynomial coefficients for every term.
+-- The original moving polynomial matrices remain unchanged.
+private def markedFrameDen : Fin 3 → Rat := ![-256,32,256]
+
+private def markedFrameNum : Fin 3 → Fin 8 → Fin 8 → Rat :=
+  ![![![256,256,0,256,0,-512,512,-512],
+      ![0,0,0,0,0,-256,0,0],
+      ![-128,-128,128,-128,-128,128,0,256],
+      ![0,0,0,0,-256,0,0,0],
+      ![0,0,0,0,0,0,-256,0],
+      ![-256,0,0,0,0,0,0,0],
+      ![0,0,0,0,0,0,0,-256],
+      ![-256,0,0,-256,0,512,-512,512]],
+    ![![16,-16,32,16,-16,0,-32,0],
+      ![32,0,0,0,0,0,0,0],
+      ![0,0,0,32,0,0,0,0],
+      ![-16,16,0,16,16,0,0,0],
+      ![0,0,0,0,0,32,0,0],
+      ![0,0,0,0,0,0,32,0],
+      ![0,0,16,16,0,-16,-32,16],
+      ![0,32,0,0,0,0,0,0]],
+    ![![256,0,0,0,0,0,0,0],
+      ![0,256,0,0,0,0,0,0],
+      ![256,0,-256,-256,-256,-512,-256,-256],
+      ![0,0,0,256,0,0,0,0],
+      ![-256,0,256,0,0,512,512,0],
+      ![0,256,0,256,0,256,256,256],
+      ![0,0,0,0,0,0,0,256],
+      ![0,0,0,0,0,256,0,0]]]
+
 open MovingCoreFrameData in
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+private theorem markedFrameDen_eq : ∀ m : Fin 3,
+    mark (frameMatrix m).den=markedFrameDen m := by decide +kernel
+
+open MovingCoreFrameData in
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem markedFrameNum_eq : ∀ (m : Fin 3) (i j : Fin 8),
+    mark (matNum (frameMatrix m) i j)=markedFrameNum m i j := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem transformed_mark_factored : ∀ (s : Fin 16) (m : Fin 3) (i : Fin 8),
+    (∑ j : Fin 8, markedFrameNum m i j / markedFrameDen m *
+      ActualCore.markFactor (s,mode m,j))=coreMark s m i := by decide +kernel
+
+open MovingCoreFrameData in
 theorem transformed_mark_data : ∀ s m i,
     (∑ j : Fin 8, mark (matNum (frameMatrix m) i j) /
       mark (frameMatrix m).den * ActualCore.markFactor (s,mode m,j))=
-      coreMark s m i := by decide +kernel
+      coreMark s m i := by
+  intro s m i
+  simp only [markedFrameNum_eq,markedFrameDen_eq]
+  exact transformed_mark_factored s m i
 
 def transformed := transform (frame rawContext) rawTuple
 

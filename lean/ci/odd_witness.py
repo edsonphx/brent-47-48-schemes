@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Regenerate the left-inverse certificate modules of the 448-square odd minors.
+"""Regenerate the left-inverse certificate modules of the large modular minors.
 
 `OddJet.minor 0`, `OddJet.minor 1` (ZMod 1021), `OddRuling.minor` and
-`OddRuling.alternativeMinor` (ZMod 1013) used to be inverted by Gaussian
+`OddRuling.alternativeMinor` (ZMod 1013, 448 square) and
+`GenericCrossRank128.restrictedMinor 0/1` (ZMod 1013, 128 square) used to be
+inverted by Gaussian
 elimination inside `decide`. Instead, this script writes an untrusted packed
 witness (the minor and a left inverse, base-1024 digits per row) and the
 kernel checks it in bounded chunks. For a target with file prefix `X`:
@@ -26,6 +28,7 @@ from typing import Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oddjet_model  # noqa: E402
 import oddruling_model  # noqa: E402
+import cross128_model  # noqa: E402
 
 N = 448
 BIND = 8      # minor rows per binding theorem
@@ -52,6 +55,7 @@ class Target:
     residue: int       # determinant residue, checked here only
     model: Callable
     prime_proof: str
+    size: int = N
 
 
 def oddjet(o):
@@ -76,6 +80,12 @@ TARGETS = [
            "Brent.Paper2.Nonlinear.OddRuling.AlternativeWitness",
            "OddRuling.alternativeMinor", "Brent.Paper2.Nonlinear.OddRulingAlternativeMinor",
            1013, 1012, oddruling_model.alternative_minor, "by norm_num"),
+    *[Target(f"Cross128WitnessData{g}", f"Cross128Binding{g}_", f"Cross128Product{g}_",
+             f"Cross128Certificate{g}", f"Brent.Paper2.Nonlinear.GenericCrossRank128.Witness{g}",
+             f"GenericCrossRank128.restrictedMinor {g}",
+             "Brent.Paper2.Nonlinear.GenericCrossRank128Minor",
+             1013, (996, 674)[g], (lambda g=g: cross128_model.restricted_minor(g)),
+             "by norm_num", 128) for g in range(2)],
 ]
 
 MODULE = "Brent.Paper2.Nonlinear."
@@ -106,9 +116,9 @@ def minorRows : Array Nat := {array(minor)}
 
 def inverseRows : Array Nat := {array(left)}
 
-def minorTable : Matrix (Fin {N}) (Fin {N}) (ZMod {t.prime}) := matrixOfRows {t.prime} minorRows
+def minorTable : Matrix (Fin {t.size}) (Fin {t.size}) (ZMod {t.prime}) := matrixOfRows {t.prime} minorRows
 
-def leftInverse : Matrix (Fin {N}) (Fin {N}) (ZMod {t.prime}) := matrixOfRows {t.prime} inverseRows
+def leftInverse : Matrix (Fin {t.size}) (Fin {t.size}) (ZMod {t.prime}) := matrixOfRows {t.prime} inverseRows
 
 end {t.namespace}
 """
@@ -120,12 +130,12 @@ def parts(count):
 
 
 def binding_stmt(t, b):
-    return (f"∀ i : Fin {N}, i.val / {BIND} = {b} → ∀ j : Fin {N},\n"
+    return (f"∀ i : Fin {t.size}, i.val / {BIND} = {b} → ∀ j : Fin {t.size},\n"
             f"    {t.minor} i j = minorTable i j")
 
 
 def product_stmt(t, b):
-    return (f"∀ i : Fin {N}, i.val / {PROD} = {b} → ∀ j : Fin {N},\n"
+    return (f"∀ i : Fin {t.size}, i.val / {PROD} = {b} → ∀ j : Fin {t.size},\n"
             f"    PackedModular.naturalProduct inverseRows minorRows i j % {t.prime} =\n"
             f"      if i = j then 1 else 0")
 
@@ -163,11 +173,11 @@ import Brent.Paper2.Residual.MatrixCertificate
 namespace {t.namespace}
 local instance : Fact (Nat.Prime {t.prime}) := ⟨{t.prime_proof}⟩
 
-{dispatch("minor_rows", N // BIND, binding_stmt(t, "b"))}
+{dispatch("minor_rows", t.size // BIND, binding_stmt(t, "b"))}
 theorem minor_eq_table : {t.minor} = minorTable :=
   Matrix.ext fun i j => minor_rows (i.val / {BIND}) (by have := i.isLt; omega) i rfl j
 
-{dispatch("natural_rows", N // PROD, product_stmt(t, "b"))}
+{dispatch("natural_rows", t.size // PROD, product_stmt(t, "b"))}
 theorem left_inverse_mul : leftInverse * minorTable = 1 :=
   Matrix.ext fun i j => PackedModular.row_of_natural_residue inverseRows minorRows i
     (natural_rows (i.val / {PROD}) (by have := i.isLt; omega) i rfl) j
@@ -214,13 +224,13 @@ def modules():
         assert p == t.prime
         assert oddjet_model.det(minor) == t.residue, (t.minor, oddjet_model.det(minor))
         left = oddjet_model.inverse(minor)
-        assert oddjet_model.mul(left, minor) == oddjet_model.eye(N)
+        assert oddjet_model.mul(left, minor) == oddjet_model.eye(t.size)
         out[f"{t.data}.lean"] = data_module(t, minor, left)
-        for k, chunks in enumerate(parts(N // BIND)):
+        for k, chunks in enumerate(parts(t.size // BIND)):
             out[f"{t.binding}{k}.lean"] = chunk_module(
                 t, [t.source, MODULE + t.data], f"entries of `{t.minor}` equal the packed table",
                 chunks, BIND, "minor_rows", binding_stmt)
-        for k, chunks in enumerate(parts(N // PROD)):
+        for k, chunks in enumerate(parts(t.size // PROD)):
             out[f"{t.product}{k}.lean"] = chunk_module(
                 t, [MODULE + t.data], f"the natural left-inverse product modulo {t.prime}",
                 chunks, PROD, "natural_rows", product_stmt)

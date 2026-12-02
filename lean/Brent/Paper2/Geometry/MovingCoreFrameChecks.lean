@@ -61,16 +61,29 @@ set_option maxHeartbeats 0
 theorem raw_checked : ∀ s m i, check (rawError s m i)=true := by decide +kernel
 theorem norm_checked : ∀ s m i, check (normError s m i)=true := by decide +kernel
 theorem moving_checked : ∀ s m i, check (movingError s m i)=true := by decide +kernel
-theorem scale_checked : ∀ s, check (scaleError s)=true := by decide
-theorem inverse_checked : ∀ b m i j, check (inverseError b m i j)=true := by decide
+theorem scale_checked : ∀ s, check (scaleError s)=true := by decide +kernel
+/- The two inverse products are independent closed certificates. Keep
+their kernel reductions in separate declarations, so neither check
+needs to elaborate the complete two-direction product. -/
+private theorem inverse_checked_forward : ∀ m i j,
+    check (inverseError false m i j)=true := by decide +kernel
 
-theorem raw_den_unit : ∀ s m, mark (rawVector s m).den≠0 := by decide
-theorem norm_den_unit : ∀ s m, mark (normVector s m).den≠0 := by decide
-theorem frame_den_unit : ∀ m, mark (frameMatrix m).den≠0 := by decide
-theorem inverse_den_unit : ∀ m, mark (inverseMatrix m).den≠0 := by decide
-theorem weight_den_unit : ∀ s m, mark (weight s m).den≠0 := by decide
-theorem weight_num_unit : ∀ s m, mark (weight s m).num≠0 := by decide
-theorem raw_dictionary_den_unit : ∀ i, mark (raw i).den≠0 := by decide
+private theorem inverse_checked_reverse : ∀ m i j,
+    check (inverseError true m i j)=true := by decide +kernel
+
+theorem inverse_checked : ∀ b m i j, check (inverseError b m i j)=true := by
+  intro b
+  cases b
+  · exact inverse_checked_forward
+  · exact inverse_checked_reverse
+
+theorem raw_den_unit : ∀ s m, mark (rawVector s m).den≠0 := by decide +kernel
+theorem norm_den_unit : ∀ s m, mark (normVector s m).den≠0 := by decide +kernel
+theorem frame_den_unit : ∀ m, mark (frameMatrix m).den≠0 := by decide +kernel
+theorem inverse_den_unit : ∀ m, mark (inverseMatrix m).den≠0 := by decide +kernel
+theorem weight_den_unit : ∀ s m, mark (weight s m).den≠0 := by decide +kernel
+theorem weight_num_unit : ∀ s m, mark (weight s m).num≠0 := by decide +kernel
+theorem raw_dictionary_den_unit : ∀ i, mark (raw i).den≠0 := by decide +kernel
 
 theorem raw_identity (s : Fin 16) (m : Fin 3) (i : Fin 8) :
     let a := raw (rawPair s m i).1
