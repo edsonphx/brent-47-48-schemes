@@ -87,5 +87,87 @@ theorem row_of_four_divisibilities
     rowData (defect 3) 0 = 0 :=
   four_entries_iff.mpr (fun j => eval_dvd _ (h j))
 
+/-- Polynomial off-diagonal extraction does not require a field
+structure on the polynomial ring. -/
+def pencilBlock (P : ActualReceiverRemainder.PM) (g h : Fin 2) : P4 :=
+  fun i j => P (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
+
+open ActualReceiverAffine (N)
+open ActualReceiverRemainder (M PM N_value value)
+open ActualReceiverBlockCertificate (blockAdj blockAdj_map blockAdj_even
+  blockAdj_diagonal)
+open CubicBalance (blockAt blockAt_mul off_zero)
+
+theorem pencilBlock_eval (P : PM) (g h : Fin 2) :
+    (pencilBlock P g h).map ev = blockAt (P.map ev) g h := rfl
+
+theorem odd_value_diag (h : Fin 4) (hh : h.val / 2 = 1) (g : Fin 2) :
+    block (value h) g = 0 := by
+  ext i j
+  change value h (Fin.ofNat 8 (4*g.val+i.val))
+    (Fin.ofNat 8 (4*g.val+j.val)) = 0
+  apply RelativeActualPair.receiving_grade h
+  rw [hh]
+  fin_cases g <;> fin_cases i <;> fin_cases j <;> decide
+
+theorem odd_pencil_diag (h : Fin 4) (hh : h.val / 2 = 1) (g : Fin 2) :
+    blockAt ((N h).map ev) g g = 0 := by
+  change block ((N h).map ev) g = 0
+  rw [N_value, CubicBalance.block_smul,
+    CubicBalance.block_mul _ _ left_even, odd_value_diag h hh g,
+    mul_zero, smul_zero]
+
+/-- Only one of the two parity paths contributes to the upper block
+of the actual odd-even-odd product. -/
+theorem upper_triple (U J V : M)
+    (hU : blockAt U 0 0 = 0) (hJ : CubicBalance.even J) :
+    block (U*J*V) 0 =
+      blockAt U 0 1 * block J 1 * blockAt V 1 0 := by
+  change blockAt (U*J*V) 0 0 = _
+  rw [blockAt_mul, blockAt_mul U J 0 0, blockAt_mul U J 0 1,
+    hU, off_zero J hJ 1 0 (by decide), zero_mul, mul_zero,
+    zero_add, zero_mul, zero_add]
+  <;> rfl
+
+/-- Explicit four-block polynomial. The reference cofactor now has
+only one block: the lower four-by-four affine reference pencil.
+No full eight-by-eight polynomial matrix product is required. -/
+def oddUpper : P4 :=
+  pencilBlock (N 2) 0 1 * (block4 (N 1) 1).adjugate *
+      pencilBlock (N 3) 1 0 -
+    pencilBlock (N 3) 0 1 * (block4 (N 1) 1).adjugate *
+      pencilBlock (N 2) 1 0
+
+theorem oddUpper_eval :
+    oddUpper.map ev = block ((blockNumerator 2 3).map ev) 0 := by
+  have hb : (block4 (N 1) 1).map ev = block ((N 1).map ev) 1 := rfl
+  have ha : (block4 (N 1) 1).adjugate.map ev =
+      (block ((N 1).map ev) 1).adjugate := by
+    rw [← hb]
+    simp only [Matrix.adjugate_map]
+  simp only [oddUpper, blockNumerator, Matrix.map_sub, Matrix.map_mul,
+    pencilBlock_eval, blockAdj_map, CubicBalance.block_sub, ha]
+  rw [upper_triple _ _ _ (odd_pencil_diag 2 (by decide) 0) (blockAdj_even _),
+    upper_triple _ _ _ (odd_pencil_diag 3 (by decide) 0) (blockAdj_even _),
+    blockAdj_diagonal]
+
+def compactNumerator : P4 :=
+  leftBlock.adjugate.map (Polynomial.C : K →+* Polynomial K) * oddUpper
+
+def compactEntry (j : Fin 4) : Polynomial K := compactNumerator 0 j
+
+theorem compactNumerator_eval :
+    compactNumerator.map ev =
+      smallWeight • block (defect 3 * iRef) 0 := by
+  rw [← smallNumerator_eval]
+  simp only [compactNumerator, smallNumerator, Matrix.map_mul, oddUpper_eval]
+  rfl
+
+theorem compactEntry_eval (j : Fin 4) :
+    ev (compactEntry j) = smallWeight * rowData (defect 3 * iRef) 0 j := by
+  have h := congrFun (congrFun compactNumerator_eval 0) j
+  simpa only [compactEntry, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul,
+    Receiving.block, rowData, Fin.val_zero, mul_zero, zero_add, add_zero] using h
+
 end
 end Brent.Paper2.Nonlinear.Agent130MarkedRows
