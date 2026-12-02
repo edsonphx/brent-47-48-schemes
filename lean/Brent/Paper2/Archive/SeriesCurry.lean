@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.Data.Finsupp.Antidiagonal
 import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.Tactic
 
 /-! Coefficientwise equivalence between iterated formal power
 series and formal power series in the disjoint union of variables.

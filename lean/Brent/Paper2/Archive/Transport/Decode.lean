@@ -1,4 +1,5 @@
 import Brent.Paper2.Archive.TransportCheck
+import Brent.Paper2.Archive.Transport.DecompressionCore
 import Brent.Paper2.Archive.Transport.Base64Certificate
 import Brent.Paper2.Archive.Transport.Packed0
 import Brent.Paper2.Archive.Transport.Packed1
@@ -16,26 +17,6 @@ polynomials. Compression affects only data representation: every
 algebraic identity is independently checked by SparseRat in Lean. -/
 namespace Brent.Paper2.Archive.ActualTransport
 open SparseRat TransportCheck
-
-def decompress (a : Array Nat) : Array Nat := Id.run do
-  let mut out : Array Nat := #[]
-  let mut i := 0
-  for _ in List.range a.size do
-    if i≥a.size then break
-    let tag := a.getD i 0
-    i := i+1
-    if tag<128 then
-      for _ in List.range tag do
-        out := out.push (a.getD i 0)
-        i := i+1
-    else
-      let d := 256*a.getD i 0+a.getD (i+1) 0
-      i := i+2
-      for _ in List.range (tag-128+4) do
-        out := out.push (out.getD (out.size-d) 0)
-  return out
-
-def raw : Array Nat := decompress (decode64 payload)
 
 /-- Process the bytes from right to left using a tail-recursive left fold.
 This retains empty fields (including a trailing delimiter) and exactly the

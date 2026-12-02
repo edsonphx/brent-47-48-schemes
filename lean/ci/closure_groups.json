@@ -318,7 +318,7 @@
   {
     "name": "reduced-source-pairing",
     "targets": [
-      "Brent.Paper2.Nonlinear.ReducedSourcePairing"
+      "Brent.Paper2.Nonlinear.ReducedSourceRowFactors"
     ],
     "audits": [
       "ReducedSourcePairingAudit"
@@ -327,11 +327,32 @@
   {
     "name": "transport-byte-foundations",
     "targets": [
-      "Brent.Paper2.Archive.Transport.Base64Certificate"
+      "Brent.Paper2.Archive.Transport.Base64Certificate",
+      "Brent.Paper2.Archive.Transport.DecompressionEvaluation"
     ],
     "audits": [
       "ArchiveTransportCharactersAudit",
-      "ArchiveTransportBase64Audit"
+      "ArchiveTransportBase64Audit",
+      "ArchiveTransportDecompressionAudit"
+    ]
+  },
+  {
+    "name": "series-coefficient-equivalence",
+    "targets": [
+      "Brent.Paper2.Archive.SeriesCurry"
+    ],
+    "audits": [
+      "SeriesCurryAudit"
+    ]
+  },
+  {
+    "name": "cofactor-transport-foundations",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CofactorPairing",
+      "Brent.Paper2.Nonlinear.WeightedReferenceCommutation"
+    ],
+    "audits": [
+      "CofactorCommutationAudit"
     ]
   },
   {
@@ -414,6 +435,16 @@
     ],
     "audits": [
       "SparseExpressionAudit"
+    ]
+  },
+  {
+    "name": "vertex-inverse-foundations",
+    "targets": [
+      "Brent.Paper2.Nonlinear.VertexData",
+      "Brent.Paper2.Nonlinear.DonorInverse"
+    ],
+    "audits": [
+      "VertexInverseFoundationsAudit"
     ]
   }
 ]
