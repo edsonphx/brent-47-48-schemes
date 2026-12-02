@@ -67,6 +67,8 @@ import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
 import Brent.Paper2.Nonlinear.DonorInverse
 import Brent.Paper2.Nonlinear.DotSeparatedList
 import Brent.Paper2.Nonlinear.DotSeparatedString
+import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
 import Brent.Paper2.Nonlinear.EtaCorrectionData
 import Brent.Paper2.Nonlinear.EtaDivisionData
 import Brent.Paper2.Nonlinear.EtaPolynomialData
@@ -79,9 +81,11 @@ import Brent.Paper2.Nonlinear.MatrixPairing
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.OddGraphJetRows
+import Brent.Paper2.Nonlinear.OddJetOperator
 import Brent.Paper2.Nonlinear.OddRulingData
 import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
 import Brent.Paper2.Nonlinear.OriginalTotal
+import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Nonlinear.PhysicalSource
