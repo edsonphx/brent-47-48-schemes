@@ -5,7 +5,7 @@ import Brent.Paper2.Nonlinear.ActualOddInfinity
 the pure-axis cubic numerator. This is independent of the
 remaining C195-E scalar complementary-edge coefficient identity. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent35CrossComplement
-open PhysicalSource ActualDonorCancellation ActualNumerators
+open PhysicalSource ActualDonorCancellation ActualDonorDivision ActualNumerators
 open ActualOddInfinity ActualMixedCubic CubicBalance
 open ActualCrossReduction Agent26CrossBoundary
 open PhysicalReference (refR refU refJ0 refJ1 refB)
