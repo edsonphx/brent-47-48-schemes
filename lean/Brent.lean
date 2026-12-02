@@ -696,3 +696,4 @@ import Brent.Paper2.Nonlinear.DonorDivisionSamplesNegativeOne
 import Brent.Paper2.Nonlinear.DonorDivisionSamplesTwo
 import Brent.Paper2.Nonlinear.DonorDivisionSamplesNegativeTwo
 import Brent.Paper2.Nonlinear.DonorDivisionResidue
+import Brent.Paper2.Nonlinear.SourceAlternatingEtaScale

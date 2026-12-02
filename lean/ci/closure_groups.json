@@ -1069,5 +1069,14 @@
       "DonorDivisionSourceDegreeAudit",
       "DonorDivisionResidueAudit"
     ]
+  },
+  {
+    "name": "source-alternating-eta-scale",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAlternatingEtaScale"
+    ],
+    "audits": [
+      "SourceAlternatingEtaScaleAudit"
+    ]
   }
 ]

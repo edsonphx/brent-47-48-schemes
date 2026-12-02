@@ -230,3 +230,6 @@ name = "DonorDivisionSourceDegreeAudit"
 
 [[lean_lib]]
 name = "DonorDivisionResidueAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingEtaScaleAudit"

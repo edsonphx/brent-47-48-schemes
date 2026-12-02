@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SourceAlternatingEtaScale
 import Brent.Paper2.Nonlinear.SourceAffineBinding
 import Brent.Paper2.Nonlinear.SourceAlternatingWeighted
 import Brent.Paper2.Nonlinear.SourceTangentWeightedData
@@ -7,32 +8,6 @@ import Brent.Paper2.Nonlinear.Pairing0
 /-! Bind the original weighted source to its compact alternating form.
 The archived eta denominator may vanish. No r unit is used in this
 binding; the scalar identity is proved before any source cancellation. -/
-namespace Brent.Paper2.Nonlinear.SourceAlternating
-open PhysicalSource ReducedSourcePairing
-open Receiving.EtaDivisionData Receiving.EtaPolynomialFactorization
-variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-set_option Elab.async false
-set_option maxRecDepth 100000
-set_option maxHeartbeats 1000000
-
-theorem eta_coefficient (b : Base K) :
-    cgDen b*sumCoefficient b-cgNum b*squareCoefficient b+
-      sourceFactor b*graphScalar b = etaDen b := by
-  rw [etaDen_factorization]
-  simp only [sumCoefficient, squareCoefficient, sourceFactor,
-    graphScalar, cgNum, cgDen, PhysicalSource.L,
-    denominatorPiece10, denominatorPiece16, denominatorPiece17,
-    denominatorPiece18, commonQuadratic, j5, j6, j12, j13, k]
-  ring
-
-theorem polynomialScale_eta (b : Base K) :
-    polynomialScale b =
-      b.A*sourceFactor b*pairingScalar b*etaDen b := by
-  unfold polynomialScale
-  rw [eta_coefficient]
-
-end Brent.Paper2.Nonlinear.SourceAlternating
-
 namespace Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero
 open PhysicalSource GraphReflection SourceAlternating
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]

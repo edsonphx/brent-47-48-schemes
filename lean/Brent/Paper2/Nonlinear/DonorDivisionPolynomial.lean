@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SourceAlternatingEtaScale
 import Brent.Paper2.Nonlinear.DonorDivisionResidue
 import Brent.Paper2.Nonlinear.EtaNumeratorPolynomials
 import Brent.Paper2.Nonlinear.DonorDivisionWords
@@ -251,13 +252,10 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem z_unit_factor (p : Base K) :
     zNumer p 2 3=p.r*zUnit p*etaDen p := by
-  simp [zNumer,zUnit,srUnit,etaDen,denomDataP,denomDataTerms,value,
-    Fin.prod_univ_succ,p0,p1,gram,rd,cgNum,cgDen,DonorPolynomial.P,
-    DonorPolynomial.rowWeight,DonorPolynomial.smallH,DonorPolynomial.smallH0,
-    DonorPolynomial.smallH1,DonorPolynomial.graphPoly,SourceEvenDet.recvP,
-    SourceEvenDet.recvGraph,SourceEvenDet.recvWeight,G,G0,k,f,W,PhysicalSource.L,
-    Matrix.mul_apply,Matrix.transpose_apply,Matrix.smul_apply,Matrix.add_apply,
-    Matrix.sub_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;> ring
+  rw [zNumer_eta]
+  change (p.A*ReducedSourcePairing.sourceFactor p*pairingScalar p*etaDen p)*p.r=_
+  unfold zUnit srUnit ReducedSourcePairing.sourceFactor pairingScalar
+  ring
 
 theorem scale_relation (p : Base K) :
     zUnit p*pf (tiny p)=(srUnit p*srUnit p*(p.z+1))*scale p := by
