@@ -29,32 +29,6 @@ def rowWeight (b : Base K) : Fin 4 → K :=
   ![G b*(b.z+1),b.z+1,(b.w+b.z)*(b.z+1)*(b.z+2),
     b.w*(b.z+1)*(b.z+2)]
 
-def smallH0 (b : Base K) : M4 (K := K) :=
-  let A := b.A; let T := b.T; let s := b.s; let r := b.r
-  let k := A+T^2
-  !![2*r*(s-1)*(A*s+T),2*A*r*(T+r)*(s-1),-r*(s-1),0;
-     -2*s*(r+1)*(A*s+T),-2*A*s*(T+r)*(r+1),s*(r+1),0;
-     4*r*s*(A+1)*(A-T)*k*(s-1),4*A*r*s*(A+1)*k*(T+1)*(r+1),
-     -2*(A^2*r*s-A^2*r+A*T^2*r^2*s+A*T^2*r*s+A*T*r^2*s+
-       A*T*r*s^2+A*T*r+A*T*s+A*r*s+A*s-T^2*r*s^2+T^2*r*s),
-     2*A*r*(A*T*r*s+A*T+A*r+A*s+T^2*r+T^2*s+T*r*s+T);
-     4*s^2*(A+1)*(A-T)*k*(r+1),-4*A*r*s*(A+1)*k*(T+1)*(s-1),
-     2*s*(-A^2*r-A^2+A*T^2*r*s-A*T^2*r+A*s-A+T^2*r*s+T^2*s),
-     -2*A*(A*T*r*s^2+A*T*s+A*r^2*s+A*r*s^2-T^2*r-T^2*s-T*r^2*s-T*r)]
-
-def smallH1 (b : Base K) : M4 (K := K) :=
-  let A := b.A; let T := b.T; let s := b.s; let r := b.r
-  let k := A+T^2
-  !![-2*s*(r+1)*(T*r+1),2*r*(A+T*s)*(r+1),0,r*(r+1);
-     -2*s*(s-1)*(T*r+1),2*r*(A+T*s)*(s-1),0,r*(s-1);
-     4*r*s*(A+1)*k*(T+1)*(s-1),-4*r*s*(A+1)*(A-T)*k*(r+1),
-     2*(A*T*r^2*s+A*T*r+A*r+A*s-T^2*r^2*s-T^2*r*s^2-T*r*s^2-T*s),
-     -2*r*(A^2*r*s+A^2*s+A*T^2*s-A*T^2+A*r*s-A*r-T^2*r-T^2);
-     4*s^2*(A+1)*k*(T+1)*(r+1),4*r*s*(A+1)*(A-T)*k*(s-1),
-     -2*s*(A*T*r*s+A*T+A*r+A*s+T^2*r+T^2*s+T*r*s+T),
-     -2*(-A^2*r*s^2+A^2*r*s+A*T^2*r*s+A*T^2*s+A*T*r^2*s+
-       A*T*r*s^2+A*T*r+A*T*s+A*r^2*s+A*r*s+T^2*r*s-T^2*r)]
-
 def smallH (b : Base K) (h : Fin 4) : M4 (K := K) :=
   if h=0 then smallH0 b else if h=1 then smallH1 b else
     fun i j => (if j=2 then 1 else -1) *

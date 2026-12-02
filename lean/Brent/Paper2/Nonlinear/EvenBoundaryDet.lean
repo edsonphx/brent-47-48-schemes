@@ -51,16 +51,9 @@ theorem H_pencil_det (b : Base K) (u : UnitOpen b) (x y : K) :
 /-- The original even reference has a constant determinant throughout the
 physical source open; this unit does not depend on an anchor computation. -/
 theorem H_reference_det (b : Base K) (u : UnitOpen b) :
-    (H b 0+H b 1).det = (256 : K)⁻¹ := by
-  have h := H_pencil_det b u 1 1
-  simp only [one_smul] at h
-  rw [h]
-  unfold evenPencilProduct
-  field_simp [u.T,u.A1]
-  ring
+    (H b 0+H b 1).det = (256 : K)⁻¹ :=
+  H_reference_det_of_sourceDen b (sourceDen_ne_zero b u)
 
-/-- No separate determinant hypothesis is needed for the original total
-reference in the canonical source chart. -/
 theorem H_reference_nonzero (b : Base K) (u : UnitOpen b) :
     (H b 0+H b 1).det ≠ 0 := by
   rw [H_reference_det b u]
