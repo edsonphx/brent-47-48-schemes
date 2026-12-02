@@ -36,7 +36,7 @@ theorem cross_gauge_clear (L H J N B : M8 (K:=K)) (a : K)
     _ = _ := by rw [ha]; simp only [CommutatorIdentities.cross,
       Matrix.mul_sub,mul_assoc]
 
-/-- All poles of the left-axis inverse, donor quotient and cubic
+/-- The poles of the left-axis inverse, donor quotient and cubic
 subtraction are cleared simultaneously. Hm and Um still depend on
 the second root; the complementary-minor cancellation is NOT
 encoded as an assumption in this definition. -/
@@ -94,8 +94,11 @@ theorem clearedAxis_binding {b : GraphBase K} {v : Input K} {l m : K}
     (t*p*a) • (L*CommutatorIdentities.cross (refR b m) (refJ1 b l) N)+
     (t*p*a) • (L*CommutatorIdentities.cross (refR b m) (refJ0 b l) T)-
     (t*p*c) • (L*CommutatorIdentities.cross (refU b m) (refJ1 b l) T) at hh
-  rw [hh]
-  module
+  calc
+    _ = (t*p*a) • (L*leftMatrix b v l m h 0) := by
+      rw [hh]
+      module
+    _ = _ := by module
 
 /-- The common Pfaffian converts to the determinant of the ACTUAL
 parity block, not the determinant of the eight-by-eight reference. -/
