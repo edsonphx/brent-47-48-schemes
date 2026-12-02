@@ -5,7 +5,7 @@ operator. No non-zero-divisor hypothesis on the cubic quotient
 is used: the middle coefficient defect is computed before
 quotienting, then all four coefficients are transported. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent25SpectralDescent
-open PhysicalSource ActualCubic ActualCrossReduction
+open PhysicalSource ActualCubic ActualCrossReduction ActualNumerators CubicBalance
 open ActualCrossQuotient ActualCrossSpectralRows Agent25SpectralDet
 open Agent25SpectralComplement Agent25SpectralTrace
 open CrossProjectorBinding
@@ -78,6 +78,8 @@ theorem free_cubic {b : GraphBase K} {v : Input K} {l m : K}
     abel
   have hx (i : Fin 2) : e (MvPolynomial.X i)=a i := by simp [e]
   rw [hx,hx,hchart]
+  unfold detGap
+  rw [← SmallDet.det4_eq,← SmallDet.det4_eq]
   change detDiff (chart b l m (a 0) (a 1))=e _
   rw [h]
   simp [e,cubicPoly,CubicReduction.eval,CubicReduction.mapCoeff]
@@ -98,7 +100,7 @@ theorem free_coefficients {b : GraphBase K} {v : Input K} {l m : K}
     SmallDet.c3 (blk T 0)=SmallDet.c3 (blk T 1) ∧
     SmallDet.c1 (blk T 0)=SmallDet.c1 (blk T 1) ∧
     SmallDet.c2 (blk T 0)-SmallDet.c2 (blk T 1)=
-      f ((CubicBalance.block (refR b l) 0).det⁻¹)*detGap (M-H) := by
+      f ((PhysicalSource.block (refR b l) 0).det⁻¹)*detGap (M-H) := by
   dsimp only
   let f : K →+* Free K := MvPolynomial.C
   let c := MvPolynomial.X i
@@ -111,7 +113,7 @@ theorem free_coefficients {b : GraphBase K} {v : Input K} {l m : K}
   let U := H*I
   let q := referenceQ f b l c
   let r := referenceQ f b m d
-  let e := f ((CubicBalance.block (refR b l) 0).det⁻¹)
+  let e := f ((PhysicalSource.block (refR b l) 0).det⁻¹)
   have hd := CubicBalance.donorRefUnit b o.graph.physical o.donor
   have hc := ActualRulingRatio.cgDen_ne b o.graph
   have hH := referenceH_even f b o.graph.physical l c hd o.gramL
@@ -169,7 +171,7 @@ theorem mapped_cubic (f : K →+* A) {b : GraphBase K} {v : Input K} {l m : K}
   let e := MvPolynomial.eval₂Hom f (![c,d] : Fin 2 → A)
   have he : e.comp MvPolynomial.C=f := by ext x; simp [e]
   have h := congrArg e (free_cubic o)
-  rw [mapGap,Matrix.map_sub,mapH,mapH,he] at h
+  simp only [mapGap,Matrix.map_sub,mapH,he] at h
   simpa [e,cubicPoly,CubicReduction.eval,CubicReduction.mapCoeff] using h
 
 theorem charpoly_of_cubic_det (f : K →+* A)
@@ -186,16 +188,10 @@ theorem charpoly_of_cubic_det (f : K →+* A)
   have k3 := congrArg e h3
   have k1 := congrArg e h1
   have k2 := congrArg e h2
-  rw [mapDet,mapDet,CrossPolynomialOperator.map_block,CrossPolynomialOperator.map_block,
-    Matrix.map_mul,Matrix.map_mul,mapH,mapJ,mapH,mapJ,he] at k0
-  rw [mapC3,mapC3,CrossPolynomialOperator.map_block,CrossPolynomialOperator.map_block,
-    Matrix.map_mul,Matrix.map_mul,mapH,mapJ,mapH,mapJ,he] at k3
-  rw [mapC1,mapC1,CrossPolynomialOperator.map_block,CrossPolynomialOperator.map_block,
-    Matrix.map_mul,Matrix.map_mul,mapH,mapJ,mapH,mapJ,he] at k1
-  rw [map_sub,mapC2,mapC2,CrossPolynomialOperator.map_block,CrossPolynomialOperator.map_block,
-    Matrix.map_mul,Matrix.map_mul,mapH,mapJ,mapH,mapJ,
-    map_mul,mapGap,Matrix.map_sub,mapH,mapH,he] at k2
-  simp only [e,MvPolynomial.eval₂Hom_X,Matrix.cons_val_zero,Matrix.cons_val_one] at k0 k3 k1 k2
+  simp only [mapDet,mapC3,mapC1,mapC2,map_sub,map_mul,mapGap,
+    CrossPolynomialOperator.map_block,Matrix.map_mul,Matrix.map_sub,
+    mapH,mapJ,he] at k0 k3 k1 k2
+  simp [e] at k0 k3 k1 k2
   rw [hz,mul_zero] at k2
   rw [SmallDet.charpoly_formula,SmallDet.charpoly_formula,SmallDet.det4_eq,
     SmallDet.det4_eq,k0,k3,k1,sub_eq_zero.mp k2]
