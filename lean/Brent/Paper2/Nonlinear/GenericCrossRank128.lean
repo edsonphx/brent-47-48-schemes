@@ -8,8 +8,8 @@ already eliminated pure-axis blocks (32 scalar coordinates).
 
 At the archived F_1013 moving-root mark (1,803), the selected
 128 x 128 restricted minors have determinant residues 996 and
-674, respectively. The Lean certificate checks the equivalent
-160 x 160 system with the missing unit-coordinate rows appended.
+674, respectively. The canonical Lean certificate checks the 128-square restricted
+minors; the 32 axis coordinates are eliminated symbolically.
 No graph diagonal or graph ruling equation occurs in this operator. -/
 namespace Brent.Paper2.Nonlinear.GenericCrossRank128
 open scoped BigOperators
@@ -79,28 +79,159 @@ theorem map_row80 {R S : Type*} [CommRing R] [CommRing S]
   · rw [dif_neg ‹¬i.val<48›]
     split <;> simp
 
-/-- Cache all rows before replaying Gaussian inversion. -/
-def minor (g : Fin 2) : OddRuling.M 160 :=
-  OddRuling.cache fun i k =>
-    row80 witness g (coords i).1 (coords i).2 (rowIndex i) k
+def retained (i : Fin 128) : Fin 160 :=
+  ⟨if i.val < 80 then i.val + 16 else i.val + 32, by
+    have h := i.isLt
+    split <;> omega⟩
 
-def inverse (g : Fin 2) : OddRuling.M 160 := OddRuling.inv (minor g)
+def splitColumn (j : Fin 160) : Fin 128 ⊕ Fin 32 :=
+  if h : j.val < 16 then
+    .inr ⟨j.val, by omega⟩
+  else if h' : j.val < 96 then
+    .inl ⟨j.val - 16, by omega⟩
+  else if h'' : j.val < 112 then
+    .inr ⟨j.val - 80, by omega⟩
+  else
+    .inl ⟨j.val - 32, by have hj := j.isLt; omega⟩
+
+theorem partition_left : Function.LeftInverse splitColumn
+    (Sum.elim retained axisColumn) := by decide
+
+theorem partition_right : Function.RightInverse splitColumn
+    (Sum.elim retained axisColumn) := by decide
+
+def partition : (Fin 128 ⊕ Fin 32) ≃ Fin 160 :=
+  ⟨Sum.elim retained axisColumn, splitColumn, partition_left, partition_right⟩
+
+theorem selected_injective : Function.Injective selected := by decide
+
+def restrictedMinor (g : Fin 2) : OddRuling.M 128 :=
+  OddRuling.cache fun i k =>
+    row80 witness g (coords ⟨i.val, by omega⟩).1
+      (coords ⟨i.val, by omega⟩).2
+      (rowIndex ⟨i.val, by omega⟩) (retained k)
+
+def restrictedInverse (g : Fin 2) : OddRuling.M 128 :=
+  OddRuling.inv (restrictedMinor g)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 160,
-    (inverse g*minor g) i j=(1 : OddRuling.M 160) i j := by decide
+theorem restricted_inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 128,
+    (restrictedInverse g * restrictedMinor g) i j =
+      (1 : OddRuling.M 128) i j := by decide
 
-theorem minor_nonzero (g : Fin 2) : (minor g).det≠0 := by
+theorem restricted_det_ne (g : Fin 2) : (restrictedMinor g).det ≠ 0 := by
   intro hz
-  have h := congrArg Matrix.det (Matrix.ext (inverse_entries g))
-  rw [Matrix.det_mul,hz,mul_zero,Matrix.det_one] at h
+  have h := congrArg Matrix.det (Matrix.ext (restricted_inverse_entries g))
+  rw [Matrix.det_mul, hz, mul_zero, Matrix.det_one] at h
   exact zero_ne_one h
+
+theorem restricted_entry (g : Fin 2) (i k : Fin 128) :
+    restrictedMinor g i k =
+      row80 witness g (coords ⟨i.val, by omega⟩).1
+        (coords ⟨i.val, by omega⟩).2
+        (rowIndex ⟨i.val, by omega⟩) (retained k) := by
+  unfold restrictedMinor
+  rw [Agent30OddRankWitness.cache_eq]
+
+/-- Direct residue kernel: first eliminate the exact axis coordinates,
+then apply the true 128-square minor. No padded inverse is consumed. -/
+theorem residue_kernel (g : Fin 2) (w : Fin 160 → E)
+    (hw : ∀ i : Fin 160,
+      (∑ k : Fin 160, row80 witness g (coords i).1 (coords i).2
+        (rowIndex i) k * w k) = 0) : w = 0 := by
+  have ha (i : Fin 32) : w (axisColumn i) = 0 := by
+    let j : Fin 160 := ⟨128+i.val, by have hi := i.isLt; omega⟩
+    have hj0 : ¬j.val < 128 := by dsimp [j]; omega
+    have hj : rowIndex j = ⟨48+i.val, by have hi := i.isLt; omega⟩ := by
+      apply Fin.ext
+      unfold rowIndex
+      simp only [dif_neg hj0]
+      change 48+(128+i.val)-128=48+i.val
+      omega
+    have hrow (k : Fin 160) :
+        row80 witness g (coords j).1 (coords j).2 (rowIndex j) k =
+          (if k=axisColumn i then 1 else 0) := by
+      rw [hj]
+      unfold row80
+      have hn : ¬(48+i.val)<48 := by omega
+      simp only [dif_neg hn]
+      have hidx : (⟨48+i.val-48, by have hi := i.isLt; omega⟩ : Fin 32)=i := by
+        apply Fin.ext
+        omega
+      rw [hidx]
+    have h := hw j
+    simp only [hrow, ite_mul, one_mul, zero_mul] at h
+    rw [Finset.sum_eq_single (axisColumn i)] at h
+    · simpa using h
+    · intro k _ hk
+      simp [hk]
+    · simp
+  have hr : (restrictedMinor g).mulVec (fun k => w (retained k)) = 0 := by
+    funext i
+    let j : Fin 160 := ⟨i.val, by omega⟩
+    let f : Fin 160 → E := fun k =>
+      row80 witness g (coords j).1 (coords j).2 (rowIndex j) k * w k
+    have hsum : (∑ k : Fin 160, f k) = 0 := hw j
+    have hp : (∑ k : Fin 128 ⊕ Fin 32, f (partition k)) = 0 := by
+      rw [Equiv.sum_comp partition f]
+      exact hsum
+    rw [Fintype.sum_sum_type] at hp
+    have haxis : (∑ k : Fin 32, f (partition (.inr k))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro k _
+      change row80 witness g (coords j).1 (coords j).2 (rowIndex j)
+        (axisColumn k) * w (axisColumn k) = 0
+      rw [ha, mul_zero]
+    rw [haxis, add_zero] at hp
+    change (∑ k : Fin 128, restrictedMinor g i k * w (retained k)) = 0
+    change (∑ k : Fin 128,
+      row80 witness g (coords j).1 (coords j).2 (rowIndex j)
+        (retained k) * w (retained k)) = 0 at hp
+    simpa only [restricted_entry, j] using hp
+  have hz := Closure.mulVec_zero_of_unit_det (restrictedMinor g)
+    (Ne.isUnit (restricted_det_ne g)) _ hr
+  funext j
+  obtain ⟨k, rfl⟩ := partition.surjective j
+  cases k with
+  | inl k => exact congrFun hz k
+  | inr k => exact ha k
+
+/-- Padded matrix retained as an interface, not as a second
+computational rank certificate. -/
+def minor (g : Fin 2) : OddRuling.M 160 :=
+  OddRuling.cache fun i k =>
+    row80 witness g (coords i).1 (coords i).2 (rowIndex i) k
 
 theorem minor_entry (g : Fin 2) (i k : Fin 160) :
     minor g i k=row80 witness g (coords i).1 (coords i).2 (rowIndex i) k := by
   unfold minor
   rw [Agent30OddRankWitness.cache_eq]
+
+theorem minor_kernel (g : Fin 2) (v : Fin 160 → E)
+    (hv : (minor g).mulVec v = 0) : v = 0 := by
+  apply residue_kernel g v
+  intro i
+  have h := congrFun hv i
+  change (∑ k : Fin 160, minor g i k * v k) = 0 at h
+  simpa only [minor_entry] using h
+
+theorem minor_nonzero (g : Fin 2) : (minor g).det ≠ 0 := by
+  have hi : Function.Injective (minor g).mulVec := by
+    intro v w h
+    apply sub_eq_zero.mp
+    apply minor_kernel g
+    rw [Matrix.mulVec_sub, h, sub_self]
+  exact (Matrix.isUnit_iff_isUnit_det.mp
+    (Matrix.mulVec_injective_iff_isUnit.mp hi)).ne_zero
+
+noncomputable def inverse (g : Fin 2) : OddRuling.M 160 := (minor g)⁻¹
+
+theorem inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 160,
+    (inverse g*minor g) i j=(1 : OddRuling.M 160) i j := by
+  intro g i j
+  exact congrFun (congrFun
+    (Matrix.nonsing_inv_mul (minor g) (Ne.isUnit (minor_nonzero g))) i) j
 
 theorem cubic_binding (c d : E) :
     cubic witness c d=RankWitnessCubic.Odd.cubic c d :=
@@ -137,13 +268,10 @@ theorem kernel {R L : Type*} [CommRing R] [Field L]
     rw [eval_polyCubic,ha]
     exact witness_points i
   · intro w hw
-    apply Closure.mulVec_zero_of_unit_det (minor g)
-      (Ne.isUnit (minor_nonzero g)) w
-    funext i
+    apply residue_kernel g w
+    intro i
     have h := hw i
-    simp only [point,eval_row80,ha] at h
-    change (∑ k : Fin 160,minor g i k*w k)=0
-    simpa only [minor_entry] using h
+    simpa only [point,eval_row80,ha] using h
 
 noncomputable section
 
