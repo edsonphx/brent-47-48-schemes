@@ -249,15 +249,6 @@
     ]
   },
   {
-    "name": "cross-rank-10",
-    "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank10"
-    ],
-    "audits": [
-      "CrossRank10Audit"
-    ]
-  },
-  {
     "name": "odd-ruling-rank",
     "targets": [
       "Brent.Paper2.Nonlinear.OddRulingRank"
@@ -496,6 +487,25 @@
     ],
     "audits": [
       "BorderedMatrixAudit"
+    ]
+  },
+  {
+    "name": "first-spectral-gaussian-row",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorSpectralEliminationRowFirst",
+      "Brent.Paper2.Residual.ActualAnchorSpectralStageShape"
+    ],
+    "audits": [
+      "ActualAnchorSpectralFirstRowsAudit"
+    ]
+  },
+  {
+    "name": "donor-sparse-coefficient",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorGraphSparseCoefficient"
+    ],
+    "audits": [
+      "DonorGraphSparseCoefficientAudit"
     ]
   }
 ]
