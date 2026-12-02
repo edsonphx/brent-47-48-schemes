@@ -32,7 +32,7 @@ theorem raw_W_binding (b : Base K) (u : UnitOpen b) (x : K) :
     gram (receiver b 0+x • receiver b 1) (omega b) (receiver b 1)=
       gScale b • (col b*rawW b x*col b) := by
   rw [raw_pencil b u x,rec1 b u]
-  unfold gram rawW
+  unfold rawW gram
   simp only [Matrix.transpose_smul,Matrix.transpose_mul,col_transpose,
     rec_transpose,Matrix.smul_mul,Matrix.mul_smul,smul_smul]
   have he : (col b*(pencil b x).transpose*rec b)*omega b*
@@ -143,7 +143,7 @@ open Agent30OddRankSource (K base firstRoot secondRoot)
 open Agent44OddClosure
 open Agent30OddRankActual (physical physicalRef)
 open Agent30OddRankPolynomial (rulingM)
-open Receiving.ActualOddRulingDegree
+open Receiving.ActualOddRulingDegree Receiving.ActualDonorCancellation
 open Receiving.Agent42OddDivisibility
 local instance : DecidableEq Agent30OddRankSource.K := Classical.decEq _
 
