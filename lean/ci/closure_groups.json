@@ -811,5 +811,35 @@
     "audits": [
       "GraphReflectionAudit"
     ]
+  },
+  {
+    "name": "physical-witness-natural-border",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
+    ],
+    "audits": [
+      "RangeSumSupportAudit",
+      "ActualAnchorNaturalWitnessBorderAudit",
+      "ActualAnchorNaturalWitnessBorderSumAudit"
+    ]
+  },
+  {
+    "name": "actual-donor-division",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualDonorDivision"
+    ],
+    "audits": [
+      "ActualDonorDivisionAudit"
+    ]
+  },
+  {
+    "name": "relative-receiving-root",
+    "targets": [
+      "Brent.Paper2.Residual.RelativeReceivingRoot"
+    ],
+    "audits": [
+      "RelativeMovingRegularAudit",
+      "RelativeReceivingRootAudit"
+    ]
   }
 ]
