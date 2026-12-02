@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.Agent42OddDivisibilityPhysicalRows
+import Brent.Paper2.Nonlinear.Agent83QuadraticDet
 
 /-! The physical numerator factorization implies the actual 448-column
 ruling rows, with no additional coordinate or determinant-weight premise. -/
@@ -61,6 +62,29 @@ theorem physical_operator_quadratic {b : GraphBase K} {v : Input K} {l m : K}
     coefficient_quadratic_right b v l m o.distinct hdd]
   simpa only [rulingM,if_false,if_true,hl,hm,ho,blocks_agree,
     SmallDet.det4_eq,one_mul,← Lfull,Matrix.smul_mul] using h
+
+
+/-- The two pure-quadratic pivot coefficients are physical consequences
+of the exact alternating determinant polarization on the open chart.
+The caller only supplies the remaining K2 factorization, not two
+additional coefficient-zero hypotheses. The legacy interface above
+is retained for existing callers. -/
+theorem physical_operator_quadratic_open
+    {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m)
+    (href : (ActualDonorDivision.Lrow b 1).det ≠ 0)
+    (he : EtaDivisionData.etaDen b.physical ≠ 0)
+    (hOm : (Om b.physical).det ≠ 0)
+    (hf : ∃ C : M8 (K:=K), ∀ x, K2 b (rulingRatio b) x=qscalar b x^2 • C)
+    (a : Data K) (hl : a.left.r=refR b l)
+    (hm : a.right.r=refR b m) (ho : a.om=Om b.physical)
+    (r : Fin 32) :
+    ∑ j : Fin 448,packed b v l m j*rulingRow a true r j=0 := by
+  have h := Agent83QuadraticDet.actual_pure_quadratic b o.graph.physical
+    (donorRefUnit b o.graph.physical o.donor)
+    (ActualRulingRatio.cgDen_ne b o.graph) o.r l m
+    o.refL o.gramL o.refR o.gramR
+  exact physical_operator_quadratic o href he hOm hf h.1 h.2 a hl hm ho r
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent42OddDivisibility
