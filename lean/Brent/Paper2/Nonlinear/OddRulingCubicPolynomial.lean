@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.SmallDetCore
 import Brent.Paper2.Nonlinear.OddRulingReferenceBlocks
 import Mathlib.Tactic.ReduceModChar
 
