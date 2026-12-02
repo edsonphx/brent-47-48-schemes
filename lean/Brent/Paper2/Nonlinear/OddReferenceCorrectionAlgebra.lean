@@ -78,6 +78,53 @@ theorem multiplier_transport (C C' : M) (E H u : F)
     _ = ((u * E) • C' + (u * H) • (1 : M) + u • C) - (1 + u • C) := by module
     _ = _ := by rw [hh]; simp
 
+/-- Relate the boundary-normalized correction to the original ruling
+without dividing by either ruling coefficient or boundary scalar. -/
+theorem ruling_transport (qInv X : M) (l₀ l₁ p₀ p₁ : F)
+    (h : l₀ * p₀ + l₁ * p₁ = 0) :
+    l₁ • (qInv * (p₀ • (1 : M) - p₁ • X)) =
+      p₀ • (qInv * (l₁ • (1 : M) + l₀ • X)) := by
+  apply sub_eq_zero.mp
+  calc
+    _ = -((l₀ * p₀ + l₁ * p₁) • (qInv * X)) := by
+      simp only [Matrix.mul_add, Matrix.mul_sub, Matrix.mul_smul,
+        Matrix.mul_one, smul_add, smul_sub, smul_smul]
+      module
+    _ = 0 := by rw [h]; simp
+
+/-- The reverse second donor-division row has a direct syzygy in
+the original two rows.  Products are kept in their original order,
+so even this reverse-row identity needs no commutation of `X` and `Y`. -/
+theorem reverse_second_row (Q X Y : M)
+    (A σ α β γ δ η₀ η₁ η₂ : F)
+    (h₀ : Q * (η₀ • Y + η₁ • (1 : M)) =
+      X * (α • Y + β • (1 : M)) - (A * δ) • (1 : M))
+    (h₁ : Q * (η₂ • Y - η₀ • (1 : M)) =
+      X * (γ • Y - α • (1 : M)) + δ • Y)
+    (hplane : β + σ * α + A * γ = 0) :
+    ((γ * η₀ - α * η₂) • X + (δ * η₀) • (1 : M)) *
+        (Y^2 - σ • Y - A • (1 : M)) +
+      (γ * (η₁ + σ * η₀ + A * η₂)) • (X * Y) +
+      (δ * (η₁ + σ * η₀ + A * η₂)) • Y -
+      (α * (η₁ + σ * η₀ + A * η₂)) • X = 0 := by
+  let D₀ := Q * (η₀ • Y + η₁ • (1 : M)) -
+    X * (α • Y + β • (1 : M)) + (A * δ) • (1 : M)
+  let D₁ := Q * (η₂ • Y - η₀ • (1 : M)) -
+    X * (γ • Y - α • (1 : M)) - δ • Y
+  have hd₀ : D₀ = 0 := by dsimp [D₀]; rw [h₀]; abel
+  have hd₁ : D₁ = 0 := by dsimp [D₁]; rw [h₁]; abel
+  calc
+    _ = D₀ * (η₂ • Y - η₀ • (1 : M)) -
+        D₁ * (η₀ • Y + η₁ • (1 : M)) +
+        (β + σ * α + A * γ) •
+          (X * (η₂ • Y - η₀ • (1 : M))) := by
+      simp only [D₀, D₁, pow_two, Matrix.mul_add, Matrix.add_mul,
+        Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+        Matrix.mul_one, Matrix.one_mul, smul_add, smul_sub, smul_smul,
+        add_smul, sub_smul, ← mul_assoc]
+      module
+    _ = 0 := by rw [hd₀, hd₁, hplane]; simp
+
 /-- The transformed even trace relation follows directly from the
 two odd boundary rows and the original eta coefficients. -/
 theorem receiving_plane_transport

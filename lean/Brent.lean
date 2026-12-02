@@ -606,3 +606,6 @@ import Brent.Paper2.Nonlinear.MovingCubicIdentity
 import Brent.Paper2.Nonlinear.RegularPolynomialTransport
 import Brent.Paper2.Nonlinear.RegularReferenceSandwich
 import Brent.Paper2.Nonlinear.MovingArchiveAxisTransport
+import Brent.Paper2.Nonlinear.PhysicalResolventPolynomial
+import Brent.Paper2.Residual.ActualOddReferenceCyclicity
+import Brent.Paper2.Nonlinear.OddReferenceCorrection
