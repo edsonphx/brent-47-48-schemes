@@ -1,5 +1,4 @@
-import Brent.Paper2.Nonlinear.Agent48WeightedCyclicity
-import Brent.Paper2.Nonlinear.Agent46FinalTheoremOneCross
+import Brent.Paper2.Nonlinear.Agent65CyclicClosure
 
 /-! Agent 12: replace both-chart odd vanishing by one physical
 odd evaluation, using the actual weighted cyclicity certificate.
@@ -26,31 +25,7 @@ polynomial coefficients from the inverse Krylov matrix; this is
 not an assumption about a spectrum or diagonalizability. -/
 theorem centralizer_commutes (T B C : M) (ht : IsUnit (krylov T))
     (hb : Commute T B) (hc : Commute T C) : Commute B C := by
-  let K := krylov T
-  have hk : K.det≠0 := (Matrix.isUnit_iff_isUnit_det.mp ht).ne_zero
-  let a : Fin 8 → Extension := fun i => (B*inv K) 0 i
-  let X : M := ∑ i : Fin 8,a i • T^i.val
-  have hx : Commute T X := by
-    show T*X=X*T
-    simp only [X,Finset.mul_sum,Finset.sum_mul,Matrix.mul_smul,Matrix.smul_mul]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [((Commute.refl T).pow_right i.val).eq]
-  have hr : ∀ j : Fin 8,B 0 j=X 0 j := by
-    intro j
-    have h := congrArg (fun Y : M => Y 0 j)
-      (show (B*inv K)*K=B by rw [mul_assoc,inv_left _ hk,mul_one])
-    simpa only [X,a,K,krylov,Matrix.mul_apply,Matrix.sum_apply,
-      Matrix.smul_apply,smul_eq_mul] using h.symm
-  have he : B=X :=
-    eq_of_cyclic_row T (1 : M) (1 : M) B X (by simp) (by simp) ht
-      (by simpa using hb) (by simpa using hx) hr
-  rw [he]
-  show X*C=C*X
-  simp only [X,Finset.sum_mul,Finset.mul_sum,Matrix.smul_mul,Matrix.mul_smul]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [(hc.pow_left i.val).eq]
+  exact Agent65CyclicClosure.cyclic_centralizer_commutes T B C ht hb hc
 
 /-- Single left-chart odd relation and a single cross relation
 give both original commutators, without invertibility of either
@@ -60,99 +35,7 @@ theorem original_commutes_single_odd
     (ho : CommutatorIdentities.odd (N 0) (N 1) Jl=0) :
     Commute (V 0*Fref) (V 2*Fref) ∧
       Commute (V 2*Fref) (V 3*Fref) := by
-  let W : M := A+ell • (1 : M)
-  let H : M := A+emm • (1 : M)
-  let J := Iref*Jl
-  let B := V 2*Fref
-  let C := V 3*Fref
-  have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
-  have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
-  have hW : Hl*Fref=W := by
-    rw [← even_binding.1,Matrix.add_mul,Matrix.smul_mul,hIF]
-    exact congrArg (fun X : M => X+ell • (1 : M)) A_binding.symm
-  have hH : Hm*Fref=H := by
-    rw [← even_binding.2,Matrix.add_mul,Matrix.smul_mul,hIF]
-    exact congrArg (fun X : M => X+emm • (1 : M)) A_binding.symm
-  have hshift : H=W+(emm-ell) • (1 : M) := by
-    dsimp [H,W]
-    module
-  have hWJ : W*J=ql • (1 : M) := by
-    rw [← hW]
-    dsimp [J]
-    calc
-      _ = Hl*(Fref*Iref)*Jl := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one,inverse_left.1]
-  have hJW : J*W=ql • (1 : M) := by
-    rw [← hW]
-    dsimp [J]
-    calc
-      _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
-      _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hB : N 0*Fref=qoActual • B := by
-    simpa [B,ActualNumerators.oddIndex,Matrix.smul_mul] using
-      congrArg (fun X : M => X*Fref) (odd_binding_actual 0)
-  have hC : N 1*Fref=qoActual • C := by
-    simpa [C,ActualNumerators.oddIndex,Matrix.smul_mul] using
-      congrArg (fun X : M => X*Fref) (odd_binding_actual 1)
-  have hTriple (X Y : M) :
-      (X*Fref)*J*(Y*Fref)=(X*Jl*Y)*Fref := by
-    dsimp [J]
-    calc
-      _ = (X*(Fref*Iref)*Jl*Y)*Fref := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one]
-  have hx : CommutatorIdentities.cross H J (qoActual • B)=0 := by
-    rw [← hH,← hB]
-    have he : Hm*Jl*N 0=N 0*Jl*Hm := sub_eq_zero.mp hc
-    change (Hm*Fref)*J*(N 0*Fref)-(N 0*Fref)*J*(Hm*Fref)=0
-    simp only [hTriple,he,sub_self]
-  have hscaled := single_cross W H J (qoActual • B) ql (emm-ell)
-    ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hshift hWJ hJW hx
-  have hb : Commute W B := by
-    show W*B=B*W
-    apply cancel_scalar qoActual qo_nonzero
-    simpa only [Matrix.mul_smul,Matrix.smul_mul] using hscaled.eq
-  have hdet : W.det≠0 := Aell_nonzero
-  have hJ : J=ql • inv W := by
-    calc
-      J = inv W*(W*J) := by rw [← mul_assoc,inv_left _ hdet,one_mul]
-      _ = _ := by rw [hWJ,Matrix.mul_smul,mul_one]
-  have hi : Commute (inv W) B := by
-    show inv W*B=B*inv W
-    calc
-      _ = inv W*(B*W)*inv W := by
-        rw [mul_assoc (inv W) (B*W) (inv W),mul_assoc B W (inv W),
-          inv_right _ hdet,mul_one]
-      _ = inv W*(W*B)*inv W := by rw [hb.eq]
-      _ = _ := by rw [← mul_assoc (inv W) W B,inv_left _ hdet,one_mul]
-  have hgen : gen.map inclusion=B := by
-    unfold gen B V Fref Iref
-    rw [Matrix.map_mul,inv_map] <;> rfl
-  have hweight : weighted=B*inv W := by
-    rw [weighted_binding,hgen]
-  have hTB : Commute weighted B := by
-    rw [hweight]
-    show (B*inv W)*B=B*(B*inv W)
-    rw [mul_assoc,hi.eq]
-  have hy : (N 0*Fref)*J*(N 1*Fref)=(N 1*Fref)*J*(N 0*Fref) := by
-    have he : N 0*Jl*N 1=N 1*Jl*N 0 := sub_eq_zero.mp ho
-    rw [hTriple,hTriple,he]
-  rw [hB,hC,hJ] at hy
-  have hy' : (qoActual*ql*qoActual) • (B*inv W*C)=
-      (qoActual*ql*qoActual) • (C*inv W*B) := by
-    simpa only [Matrix.smul_mul,Matrix.mul_smul,smul_smul,mul_assoc] using hy
-  have hy'' := cancel_scalar _ (mul_ne_zero (mul_ne_zero qo_nonzero ql_nonzero)
-    qo_nonzero) _ _ hy'
-  have hTC : Commute weighted C := by
-    rw [hweight]
-    show (B*inv W)*C=C*(B*inv W)
-    rw [hy'',mul_assoc,hi.eq]
-  have hBC := centralizer_commutes weighted B C weighted_krylov hTB hTC
-  have hAB : Commute A B := by
-    have he := hb.eq
-    simp only [W,Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,
-      Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one] at he
-    exact add_right_cancel he
-  exact ⟨A_binding ▸ hAB,hBC⟩
+  exact Agent65CyclicClosure.original_commutes_one_odd hc ho
 
 /-- Only 224 left-chart coefficients are requested. The other 224
 entries of the full packed vector are not assumptions of this result. -/
@@ -196,9 +79,7 @@ theorem marked_receiving_of_single_odd
     (hc : CommutatorIdentities.cross Hm Jl (N 0)=0)
     (ho : CommutatorIdentities.odd (N 0) (N 1) Jl=0) :
     ActualPhysicalClosure.ReceivingCompatible := by
-  obtain ⟨h02,h23⟩ := original_commutes_single_odd hc ho
-  exact ActualReceiverFinalComposition.receiving_of_two_commutes
-    (descend_commute 0 2 h02) (descend_commute 2 3 h23)
+  exact Agent65CyclicClosure.marked_receiving_of_one_cross_one_odd hc ho
 
 theorem dimension_rank_of_one_axes_left_odd (ha : OneAxes) (ho : LeftOddRows) :
     ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
