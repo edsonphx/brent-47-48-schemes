@@ -811,5 +811,16 @@
     "audits": [
       "GraphReflectionAudit"
     ]
+  },
+  {
+    "name": "physical-witness-natural-border",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
+    ],
+    "audits": [
+      "RangeSumSupportAudit",
+      "ActualAnchorNaturalWitnessBorderAudit",
+      "ActualAnchorNaturalWitnessBorderSumAudit"
+    ]
   }
 ]
