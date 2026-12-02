@@ -156,5 +156,42 @@ theorem odd_jet_constant_zero
   rw [hz] at h
   exact h
 
+
+/-- The actual constant vector requires only the independent pure-axis
+identities, finite boundary and cubic ruling. All physical chart units
+are constructed before rank elimination; the full cross families are
+then obtained from the separate 160-column certificate. -/
+theorem oddConstant_zero_of_physical_axes
+    (hL : ∀ h : Fin 2,leftMatrix (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) h 0=0)
+    (hM : ∀ h : Fin 2,rightMatrix (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) h 1=0)
+    (hb : GraphBoundaryClosure o)
+    (h3 : ∀ i : Fin 328,232≤i.val → i.val<264 →
+      ∑ j : Fin 448,oddConstant o j*row (graphOddData o) 0 0 i j=0) :
+    oddConstant o=0 := by
+  have op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) :=
+    Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  obtain ⟨hx,hy⟩ := graph_pencils_nonzero o op
+  have hR := Agent57GraphAxis.physical_graph_receiver o
+  have hO := Agent57GraphAxis.physical_graph_omega o
+  have hl : ∀ h : Fin 2,leftMatrix (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) h=0 := by
+    intro h
+    funext k
+    simpa only [ActualGenericCrossRows.coefficients,if_pos rfl,Pi.zero_apply] using
+      cross_matrices_zero_of_physical_axes o h (hL h) (hM h) 0 k
+  have hm : ∀ h : Fin 2,rightMatrix (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) h=0 := by
+    intro h
+    funext k
+    simpa [ActualGenericCrossRows.coefficients] using
+      cross_matrices_zero_of_physical_axes o h (hL h) (hM h) 1 k
+  exact oddConstant_zero o op hx hy hR hO
+    (oddConstant_interior o op hR hO hl hm)
+    (oddConstant_boundary o op hR hO hb) h3
+
+
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent58GraphConstant
