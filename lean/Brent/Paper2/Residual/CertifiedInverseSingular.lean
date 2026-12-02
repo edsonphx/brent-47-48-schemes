@@ -31,7 +31,8 @@ theorem det_nonzero_of_submatrix_mul_certified
     B.det ≠ 0 := by
   intro hz
   rw [certified_eq_zero_of_det_eq_zero B hz, mul_zero] at h
-  exact h (by simp)
+  rw [Matrix.submatrix_zero] at h
+  exact h (Matrix.det_zero ⟨0⟩)
 
 /-- The executable fast path changes no mathematical value, including
 on singular matrices. -/
