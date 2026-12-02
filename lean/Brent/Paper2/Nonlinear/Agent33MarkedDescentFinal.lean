@@ -62,7 +62,7 @@ theorem norm_anchor_nonzero : normMatrix0.det≠0 := by
   decide
 
 theorem norm_nonzero : normMatrix.det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det normMatrix).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx norm_regular norm_anchor_nonzero)).ne_zero
 
 def A : M := Z.map inclusion
