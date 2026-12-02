@@ -27,3 +27,22 @@ theorem sparse_vector_application {K : Type*} [Field K] [CharZero K] (a t s r : 
 #print axioms Brent.Paper2.Archive.SparseExpression.equal_of_check
 #print axioms sparse_binomial_identity
 #print axioms sparse_vector_application
+
+/-- Equal keys do not imply equal exponent vectors: (0,1) and
+(64,0) both have key 64. The cached sort must preserve their stable
+order, and normalization must not cancel them as equal monomials. -/
+private def sparseCollisionInput : Brent.Paper2.Archive.SparseRat.Sparse 2 :=
+  [(![0,1],1),(![0,0],3),(![64,0],2),(![0,1],-1)]
+
+theorem sparse_cached_key_stable :
+    (sortWithCachedKey sparseCollisionInput).map Prod.snd = [3,1,2,-1] := by
+  decide +kernel
+
+theorem sparse_cached_key_distinct_exponents :
+    (normalize sparseCollisionInput).map Prod.snd = [3,1,2,-1] := by
+  decide +kernel
+
+#print axioms Brent.Paper2.Archive.SparseExpression.sortWithCachedKey_eq
+#print axioms Brent.Paper2.Archive.SparseExpression.normalize_eq
+#print axioms sparse_cached_key_stable
+#print axioms sparse_cached_key_distinct_exponents
