@@ -332,6 +332,27 @@ private theorem physicalJac_entry (i : Fin 256) (j : Fin 176) :
         (col (parity (Fin.ofNat 8 (i.val/32))) (Fin.ofNat 32 i.val)) := by
   simp [RationalAnchor.physicalJac,Array.getD,Fin.isLt]
 
+/-- The additional augmented coordinate is a retained coefficient of slice
+seven. Other output slices have zero derivative independently of all anchor
+matrix entries and inverses. -/
+theorem physicalJac_augmented_column_zero (i : Fin 256) (hi : i.val/32≠7) :
+    RationalAnchor.physicalJac i (172 : Fin 176)=0 := by
+  have hk : (Fin.ofNat 8 (i.val/32) : I)≠7 := by
+    intro he
+    have hv := congrArg Fin.val he
+    change (i.val/32)%8=7 at hv
+    have := i.isLt
+    omega
+  rw [physicalJac_entry]
+  change RationalAnchor.direction 1 (84 : Fin 88)
+    (Fin.ofNat 8 (i.val/32)) _ _=0
+  have hd : RationalAnchor.direction 1 (84 : Fin 88)
+      (Fin.ofNat 8 (i.val/32))=0 := by
+    rw [RationalAnchor.direction,if_neg (by decide : ¬(84 : Fin 88).val<64)]
+    exact if_neg hk
+  rw [hd]
+  rfl
+
 private theorem packedTotal_index_dual (i : Fin 256) (g : Fin 2) (j : Fin 88) :
     (packedTotal (Brent.Jets.constant Rat) (dual (index g j)) i).snd=
       RationalAnchor.physicalJac i (index g j) := by

@@ -15,3 +15,5 @@ import Brent.Paper2.Residual.RelativePairChart
 #print axioms Brent.Paper2.Residual.RelativePairChart.initial_weight
 #print axioms Brent.Paper2.Residual.RelativePairChart.initial_slice_zero
 #print axioms Brent.Paper2.Residual.RelativePairChart.initial_dual_slice_zero
+
+#print axioms Brent.Paper2.Residual.RelativePairChart.physicalJac_augmented_column_zero

@@ -121,6 +121,35 @@ theorem derivative_leading_binding (i j : Fin 172) :
   rw [hd, hs]
   exact RationalAnchor.physical_minor_binding i j
 
+/-- All but the final eight selected rows belong to other output slices. -/
+theorem derivative_border_zero (i : Fin 172) (hi : i.val<164) :
+    derivative i.castSucc (Fin.last 172)=0 := by
+  rw [derivative,dif_pos i.isLt]
+  change RationalAnchor.physicalJac (ActualAnchor.selected i) (172 : Fin 176)=0
+  apply RelativePairChart.physicalJac_augmented_column_zero
+  exact (by decide : ∀ k : Fin 172, k.val<164 →
+    (ActualAnchor.selected k).val/32≠7) i hi
+
+/-- The unchanged literal augmented column vanishes on those same rows. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem scaledAugmented_border_zero (i : Fin 172) (hi : i.val<164) :
+    scaledAugmented i.castSucc (Fin.last 172)=0 := by
+  have hl : ∀ k : Fin 172, k.val<164 →
+      ActualAnchor.lit k.castSucc (Fin.last 172)=0 := by decide +kernel
+  have hz := hl i hi
+  simp [scaledAugmented,i.isLt,ActualAnchor.augmented_eq_lit,hz]
+
+/-- The eight remaining entries in the original additional column. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem derivative_border_active_binding : ∀ l : Fin 8,
+    let i : Fin 172 := ⟨164+l.val,by have := l.isLt; omega⟩
+    RationalReduction.good (p:=3943) (derivative i.castSucc (Fin.last 172)) ∧
+      RationalReduction.red (p:=3943) (derivative i.castSucc (Fin.last 172))=
+        scaledAugmented i.castSucc (Fin.last 172) := by
+  decide +kernel
+
 /-- The additional original column, with the leading rows only. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -128,7 +157,19 @@ theorem derivative_border_binding : ∀ i : Fin 172,
     RationalReduction.good (p:=3943) (derivative i.castSucc (Fin.last 172)) ∧
       RationalReduction.red (p:=3943) (derivative i.castSucc (Fin.last 172))=
         scaledAugmented i.castSucc (Fin.last 172) := by
-  decide +kernel
+  intro i
+  by_cases hi : i.val<164
+  · rw [derivative_border_zero i hi,scaledAugmented_border_zero i hi]
+    exact ⟨by decide,by decide⟩
+  · let l : Fin 8 := ⟨i.val-164,by have := i.isLt; omega⟩
+    have he : (⟨164+l.val,by have := l.isLt; omega⟩ : Fin 172)=i := by
+      apply Fin.ext
+      change 164+(i.val-164)=i.val
+      omega
+    have hl := derivative_border_active_binding l
+    dsimp only at hl
+    rw [he] at hl
+    exact hl
 
 /-- The original zero slice forces every other characteristic-zero
 five-minor derivative to vanish without evaluating a matrix inverse. -/
