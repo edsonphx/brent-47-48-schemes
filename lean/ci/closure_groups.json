@@ -195,7 +195,8 @@
   {
     "name": "transport-decoding",
     "targets": [
-      "Brent.Paper2.Archive.Transport.Coefficient00"
+      "Brent.Paper2.Archive.Transport.Coefficient00",
+      "Brent.Paper2.Archive.Transport.Coefficient01Entry00"
     ],
     "audits": [
       "ArchiveTransportBase64Audit",
@@ -217,7 +218,10 @@
       "ArchiveTransportDataAudit",
       "ArchiveTransportSourceDataAudit",
       "ArchiveTransportSourceReaderAudit",
-      "ArchiveTransportCoefficient00Audit"
+      "ArchiveTransportCoefficient00Audit",
+      "ArchiveSparseExponentTableAudit",
+      "ArchiveTransportCoefficient18DataAudit",
+      "ArchiveTransportCoefficient18Audit"
     ]
   },
   {
@@ -723,12 +727,14 @@
   {
     "name": "donor-boundary-algebra",
     "targets": [
-      "Brent.Paper2.Nonlinear.RulingGraphNumerator"
+      "Brent.Paper2.Nonlinear.RulingGraphNumerator",
+      "Brent.Paper2.Nonlinear.DonorDivisionBoundaryA"
     ],
     "audits": [
       "Brent/Paper2/PhysicalGraphGaugeAudit",
       "Brent/Paper2/DonorDivisionBoundaryAudit",
-      "Brent/Paper2/RulingGraphNumeratorAudit"
+      "Brent/Paper2/RulingGraphNumeratorAudit",
+      "Brent/Paper2/DonorDivisionBoundaryAAudit"
     ]
   },
   {
@@ -757,6 +763,15 @@
     ],
     "audits": [
       "PackedNaturalDotAudit"
+    ]
+  },
+  {
+    "name": "donor-division-word-data",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorDivisionWordData"
+    ],
+    "audits": [
+      "DonorDivisionWordDataAudit"
     ]
   }
 ]
