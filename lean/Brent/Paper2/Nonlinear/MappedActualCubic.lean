@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.ActualCrossSpectralRows
 import Brent.Paper2.Nonlinear.WeightedCrossRank
 
 /-! Identify the actual determinant equation in every target

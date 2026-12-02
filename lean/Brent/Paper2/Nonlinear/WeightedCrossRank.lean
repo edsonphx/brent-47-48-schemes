@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossPolynomialOperator
 import Brent.Paper2.Nonlinear.WeightedCrossProjector
 
 /-! Weighting a polynomial constraint by an affine scalar does not

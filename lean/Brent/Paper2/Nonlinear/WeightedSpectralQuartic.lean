@@ -1,4 +1,7 @@
-import Brent.Paper2.Nonlinear.ActualCrossSpectralRows
+import Brent.Paper2.Nonlinear.SpectralProjectorBinding
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.LinearCombination
 
 /-! Division-free spectral gate. The affine scalars can be zero
 divisors in the cubic quotient. Rather than cancel them there,
@@ -13,14 +16,15 @@ abbrev M := Matrix (Fin 4) (Fin 4) R
 def adj (A : M (R:=R)) : M :=
   fun i j => (-1)^(i.val+j.val)*SmallDet.det3 (A.submatrix j.succAbove i.succAbove)
 
-set_option maxHeartbeats 0 in
-theorem adj_left (A : M (R:=R)) : adj A*A=A.det • (1 : M) := by
-  rw [← SmallDet.det4_eq]
+/-- The archived cofactor entries are the ordinary adjugate. -/
+theorem adj_eq_adjugate (A : M (R:=R)) : adj A=Matrix.adjugate A := by
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [adj,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,Matrix.smul_apply,
-      Matrix.one_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,
-      Fin.succ,Fin.castSucc,smul_eq_mul] <;> ring
+  simp only [adj,Matrix.adjugate_fin_succ_eq_det_submatrix,
+    SmallDet.det3_eq,Nat.add_comm]
+
+theorem adj_left (A : M (R:=R)) : adj A*A=A.det • (1 : M) := by
+  rw [adj_eq_adjugate]
+  exact Matrix.adjugate_mul A
 
 theorem c1_trace (A : M (R:=R)) : SmallDet.c1 A= -Matrix.trace (adj A) := by
   simp [SmallDet.c1,adj,Matrix.trace,Matrix.diag,Fin.sum_univ_succ] <;> ring
@@ -53,17 +57,20 @@ theorem weighted_inverse_det (H0 H1 J0 J1 : M (R:=R)) (q : R)
   rw [← hd] at b
   linear_combination J0.det*(a-b)-(J0.det-J1.det)*a
 
-/-- Evaluate the characteristic quartic at an arbitrary scalar.
-The explicit principal-minor expansion works in every commutative
-ring and avoids an additional polynomial-to-matrix map API. -/
-set_option maxHeartbeats 0 in
+/-- Evaluate the characteristic quartic through its already established
+principal-minor formula, without expanding the determinant again. -/
 theorem quartic_at (A : M (R:=R)) (x : R) :
     (x • (1 : M)-A).det =
       x^4+SmallDet.c3 A*x^3+SmallDet.c2 A*x^2+SmallDet.c1 A*x+A.det := by
-  simp [← SmallDet.det4_eq,SmallDet.det4,SmallDet.det3,SmallDet.c1,
-    SmallDet.c2,SmallDet.c3,SmallDet.principal2,Matrix.sub_apply,
-    Matrix.one_apply,Matrix.smul_apply,smul_eq_mul,Matrix.submatrix_apply,
-    Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+  have h := congrArg (Polynomial.eval x) (SmallDet.charpoly_formula A)
+  rw [Matrix.eval_charpoly] at h
+  have hs : Matrix.scalar (Fin 4) x=x • (1 : M) := by
+    ext i j
+    by_cases hij : i=j <;>
+      simp [Matrix.scalar_apply,Matrix.diagonal_apply,Matrix.smul_apply,
+        Matrix.one_apply,smul_eq_mul,hij]
+  simpa only [hs,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_pow,
+    Polynomial.eval_X,Polynomial.eval_C,SmallDet.det4_eq] using h
 
 structure Pair (H0 H1 B0 B1 J0 J1 I0 I1 : M (R:=R)) (q r : R) : Prop where
   HJ0 : H0*J0=q • (1 : M)

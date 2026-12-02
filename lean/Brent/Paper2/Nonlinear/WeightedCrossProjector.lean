@@ -1,5 +1,4 @@
 import Brent.Paper2.Nonlinear.WeightedSpectralQuartic
-import Brent.Paper2.Nonlinear.ActualSpectralReferenceDet
 
 /-! The weighted characteristic-coefficient gate acts on the
 actual 16-component projector row without dividing by a scalar in
