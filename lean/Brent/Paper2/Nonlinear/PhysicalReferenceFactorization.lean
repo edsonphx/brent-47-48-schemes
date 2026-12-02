@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.RootFreeEven
 import Brent.Paper2.Nonlinear.PhysicalReferenceMap
 import Brent.Paper2.Nonlinear.PhysicalPairingAssembly
 import Brent.Paper2.Nonlinear.Pairing0
