@@ -18,6 +18,8 @@ open Agent27RankSource (base firstRoot secondRoot)
 open scoped BigOperators
 noncomputable section
 local instance : DecidableEq Extension := Classical.decEq _
+local instance : DecidableEq GenericField := Classical.decEq _
+local instance : DecidableEq FormalField := Classical.decEq _
 
 /-- A cyclic row implies a commutative centralizer. Construct the
 polynomial coefficients from the inverse Krylov matrix; this is
@@ -124,8 +126,7 @@ theorem original_commutes_single_odd
       _ = _ := by rw [← mul_assoc (inv W) W B,inv_left _ hdet,one_mul]
   have hgen : gen.map inclusion=B := by
     unfold gen B V Fref Iref
-    rw [Matrix.map_mul,inv_map]
-    rfl
+    rw [Matrix.map_mul,inv_map] <;> rfl
   have hweight : weighted=B*inv W := by
     rw [weighted_binding,hgen]
   have hTB : Commute weighted B := by
