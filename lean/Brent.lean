@@ -638,3 +638,9 @@ import Brent.Paper2.Nonlinear.WeightedReferenceUnitTransport
 import Brent.Paper2.Nonlinear.NormalizedOddJetMatrices
 import Brent.Paper2.Nonlinear.PfaffianReferenceJetTransport
 import Brent.Paper2.Nonlinear.MovingDiagonalOdd
+import Brent.Paper2.Nonlinear.SourceEvenSpectrum
+import Brent.Paper2.Nonlinear.SourceDiagonalPlane
+import Brent.Paper2.Nonlinear.ParityCorrectionInvolution
+import Brent.Paper2.Nonlinear.EtaPolynomialFactorization
+import Brent.Paper2.Nonlinear.GraphParityScalar
+import Brent.Paper2.Nonlinear.TangentPolynomialCertificate

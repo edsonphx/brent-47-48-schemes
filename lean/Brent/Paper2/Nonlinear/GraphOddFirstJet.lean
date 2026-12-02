@@ -1,8 +1,9 @@
 import Brent.Paper2.Nonlinear.GraphPhysicalFirstJet
+import Brent.Paper2.Nonlinear.SourceEvenSpectrum
 
 /-! The original four odd scalar certificates imply the full odd
 commutator derivative on the selected graph field. Simple spectrum
-is transferred through the regular source by nonzero differences;
+follows from the exact physical spectral-gap factorizations;
 the zero identities themselves are the characteristic-zero physical
 polynomial certificates. -/
 namespace Brent.Paper2.Nonlinear.Receiving.GraphOddFirstJet
@@ -44,11 +45,12 @@ theorem even_weight_map (i : Fin 4) :
   rw [physicalBase, GraphRankPhysical.physical_map]
   simp only [evenWeight, map_div₀, MarkedDescentNaturality.E_map]
 
-theorem actual_even_weight_injective : Function.Injective (evenWeight b.physical) := by
-  intro i j he
-  apply source_even_weight_injective o
-  apply (RankGraph.baseFieldMap o).injective
-  simpa only [← even_weight_map o] using he
+/-- The exact physical spectral-gap formulas give simple spectrum
+using only the already available source and reference units. -/
+theorem actual_even_weight_injective : Function.Injective (evenWeight b.physical) :=
+  evenDiagonalRatio_injective b.physical
+    (GraphAxis.physical_graph_open o).physical
+    (GraphPhysicalFirstJet.E1_nonzero o)
 
 /-- Both parity blocks of the actual odd commutator derivative
 vanish, with the moving even normalizer retained. -/

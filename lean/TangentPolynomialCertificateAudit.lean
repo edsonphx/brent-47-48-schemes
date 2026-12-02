@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.TangentPolynomialCertificate
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPolynomialCertificate.reference_resolvent
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPolynomialCertificate.resolvedNumerator_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPolynomialCertificate.clearedCertificate_binding
+#print axioms Brent.Paper2.Nonlinear.TangentPolynomialCertificate.marked_binding
+#print axioms Brent.Paper2.Nonlinear.TangentPolynomialCertificate.marked_zero_iff
