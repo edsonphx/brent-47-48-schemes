@@ -592,4 +592,5 @@ import Brent.Paper2.Nonlinear.Agent111FinalIntegration
 import Brent.Paper2.Nonlinear.AffineReceivingNormalization
 import Brent.Paper2.Nonlinear.RegularMatrixTransport
 import Brent.Paper2.Nonlinear.Agent2MovingTransport
-import Brent.Paper2.Nonlinear.Agent1ActualAffineNormalization
+import Brent.Paper2.Nonlinear.ActualAffineReceivingNormalization
+import Brent.Paper2.Nonlinear.ActualSparseSourceInverse

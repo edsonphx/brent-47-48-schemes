@@ -14,7 +14,7 @@ uses the single physical multiplier u*(x*p0-a*p1), with no division
 by that multiplier or either ruling coefficient. It is not a claim
 that the remaining commutator entries vanish.
 -/
-namespace Brent.Paper2.Nonlinear.Agent1ActualAffineNormalization
+namespace Brent.Paper2.Nonlinear.ActualAffineReceivingNormalization
 open Residual Receiving
 open RelativeSourceSubstitution (K ctx)
 open RelativeGraphSource (movingBase)
@@ -185,4 +185,4 @@ theorem recover_original (x : K) (h : Fin 4) :
   rw [← normal_at x h, ← mul_assoc, qInv_right, one_mul]
 
 end
-end Brent.Paper2.Nonlinear.Agent1ActualAffineNormalization
+end Brent.Paper2.Nonlinear.ActualAffineReceivingNormalization
