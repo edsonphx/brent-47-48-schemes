@@ -62,6 +62,8 @@ import Brent.Paper2.Nonlinear.CommutatorIdentities
 import Brent.Paper2.Nonlinear.CubicSmooth
 import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
 import Brent.Paper2.Nonlinear.DonorInverse
+import Brent.Paper2.Nonlinear.DotSeparatedList
+import Brent.Paper2.Nonlinear.DotSeparatedString
 import Brent.Paper2.Nonlinear.EtaCorrectionData
 import Brent.Paper2.Nonlinear.EtaDivisionData
 import Brent.Paper2.Nonlinear.EtaPolynomialData

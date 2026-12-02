@@ -181,3 +181,13 @@ import Brent.Paper2.Nonlinear.EtaDivisionData
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_factor
 #check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.etaDen_binding
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.etaDen_binding
+
+-- Structural character-list decoding preserves each original archived string.
+#check @Brent.Paper2.Nonlinear.DotSeparatedString.splitFuel_exact
+#print axioms Brent.Paper2.Nonlinear.DotSeparatedString.splitFuel_exact
+#check @Brent.Paper2.Nonlinear.DotSeparatedString.split_eq_splitOn
+#print axioms Brent.Paper2.Nonlinear.DotSeparatedString.split_eq_splitOn
+#check @Brent.Paper2.Nonlinear.DotSeparatedList.splitOn_eq_list
+#print axioms Brent.Paper2.Nonlinear.DotSeparatedList.splitOn_eq_list
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_list
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_list
