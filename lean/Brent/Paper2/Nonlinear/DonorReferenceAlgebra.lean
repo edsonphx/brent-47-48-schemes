@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorIntertwinerData
 import Brent.Paper2.Nonlinear.DonorPolynomialBinding
 import Brent.Paper2.Nonlinear.DonorReferenceDeterminant
 import Brent.Paper2.Spectral.CanonicalTargets
@@ -146,8 +147,5 @@ end Brent.Paper2.Nonlinear.DonorAlgebra
 namespace Brent.Paper2.Nonlinear.Receiving.CubicBalance
 open PhysicalSource
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def intertwiner (b : GraphBase K) : M8 (K:=K) :=
-  D b.physical 2*inv (D b.physical 1)
 
 end Brent.Paper2.Nonlinear.Receiving.CubicBalance

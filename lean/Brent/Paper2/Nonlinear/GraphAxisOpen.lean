@@ -75,38 +75,15 @@ theorem odd_scalar_map (b : PhysicalSource.Base F) :
 
 theorem graph_open_map (b : GraphBase F) (u : GraphOpen b) :
     GraphOpen (mapGraph f b) := by
-  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨?_,?_,?_,?_,?_⟩
   · rw [← physical_map]
     exact physical_open_map f _ u.physical
-  · simpa [mapGraph] using mapped_ne f _ u.plus
   · simpa [mapGraph] using mapped_ne f _ u.minus
   · simpa [mapGraph] using mapped_ne f _ u.Tp
-  · simpa [mapGraph,ActualGraph.g1,ActualGraph.q,ActualGraph.κbase,ActualGraph.pencil] using
-      mapped_ne f _ u.g1
-  · rw [← graphY_map]
-    exact mapped_det_ne f _ u.evenGraph
-  · rw [← graphY_map,← physical_map,← reflected_had_map]
-    exact mapped_det_ne f _ u.oddGraph
   · rw [← physical_map,← reflection_map]
     exact mapped_ne f _ u.refl
   · rw [← physical_map,← odd_scalar_map]
     exact mapped_ne f _ u.oddScalar
-  · have h := mapped_det_ne f _ u.evenFrame
-    rw [Matrix.map_mul] at h
-    have hg := gauge_map f b
-    have hv := congrArg Gauge.V hg
-    have hj := congrArg Gauge.J hg
-    change (gauge b).V.map f=(gauge (mapGraph f b)).V at hv
-    change (gauge b).J.map f=(gauge (mapGraph f b)).J at hj
-    rwa [hv,hj] at h
-  · have h := mapped_det_ne f _ u.oddFrame
-    rw [Matrix.map_mul] at h
-    have hg := gauge_map f b
-    have hv := congrArg Gauge.Vo hg
-    have hj := congrArg Gauge.J hg
-    change (gauge b).Vo.map f=(gauge (mapGraph f b)).Vo at hv
-    change (gauge b).J.map f=(gauge (mapGraph f b)).J at hj
-    rwa [hv,hj] at h
 
 theorem rulingMatrix_map (b : GraphBase F) :
     (ActualRulingRatio.rulingMatrix b).map f=
@@ -215,7 +192,7 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
     intro hz
     rw [hz,mul_zero] at h
     exact (mul_ne_zero hM hO) h
-  refine ⟨hu,ActualDonorUnits.delta_of_reference _ hu.physical hD,?_,
+  refine ⟨hu,?_,
     hQ,?_,?_,?_,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
     hSl,hSm,hL,hM,?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0

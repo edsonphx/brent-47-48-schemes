@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorIntertwinerUnits
 import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.ActualCubicClosure
 import Brent.Paper2.Nonlinear.RightChartNumeratorTransport
@@ -16,7 +17,6 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
   graph : GraphReflection.GraphOpen b
-  donor : DonorAlgebra.delta b.physical≠0
   intertwiner : (blockAt (CubicBalance.intertwiner b) 0 1).det≠0
   Qunit : (Q b).det≠0
   ruling : (ActualRulingRatio.rulingMatrix b).det≠0
@@ -35,9 +35,15 @@ structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
   gramL : (ActualAffineInverse.Lfull b l).det≠0
   gramR : (ActualAffineInverse.Lfull b m).det≠0
 
+/-- The existing intertwiner-block unit forces the original donor
+reference determinant to be nonzero. -/
+theorem OpenChart.donor {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : DonorAlgebra.delta b.physical≠0 :=
+  DonorIntertwinerUnits.delta_nonzero b o.graph.physical o.intertwiner
+
 theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : OpenChart b v m l := by
-  exact ⟨o.graph,o.donor,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
+  exact ⟨o.graph,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
     o.fixed,o.mobius,o.distinct.symm,by simpa [add_comm] using o.sum,
     by simpa [mul_comm] using o.prod,o.shiftR,o.shiftL,o.refR,o.refL,o.gramR,o.gramL⟩
 
