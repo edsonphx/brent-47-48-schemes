@@ -24,5 +24,13 @@ lean_lib SpectralGraphReductionAxiomAudit
 lean_lib InverseFactorCancellationAudit
 lean_lib SpectralGraphOperatorsAudit
 
+lean_lib ParityBlockAssemblyAudit
+lean_lib RationalClosedPointAudit
+lean_lib RegularMatrixJetTransportAudit
+lean_lib RegularPolynomialTransportAudit
+lean_lib RegularReferenceSandwichAudit
+lean_lib SpectralSimpleRootProjectorsAudit
+lean_lib SpectralTransferFromGraphAudit
+
 @[default_target]
 lean_lib BrentAxiomAudit

@@ -8,6 +8,13 @@ import ResidualOperatorAxiomAudit
 import SpectralGraphReductionAxiomAudit
 import InverseFactorCancellationAudit
 import SpectralGraphOperatorsAudit
+import ParityBlockAssemblyAudit
+import RationalClosedPointAudit
+import RegularMatrixJetTransportAudit
+import RegularPolynomialTransportAudit
+import RegularReferenceSandwichAudit
+import SpectralSimpleRootProjectorsAudit
+import SpectralTransferFromGraphAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
