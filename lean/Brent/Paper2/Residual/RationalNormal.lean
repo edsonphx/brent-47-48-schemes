@@ -70,15 +70,18 @@ def normal (g : Fin 2) : Slices := fun k => cache (velocityOf normalVector g k)
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem normal_pivot_checked : ∀ i j : Fin 60,
-    (inv normalPivot*normalPivot) i j=(1 : Matrix (Fin 60) (Fin 60) Rat) i j := by decide
+    (inv normalPivot*normalPivot) i j=(1 : Matrix (Fin 60) (Fin 60) Rat) i j := by
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem all_reduced_residuals : ∀ i : Fin 144, jacobian.mulVec normalVector i=0 := by decide
+theorem all_reduced_residuals : ∀ i : Fin 144, jacobian.mulVec normalVector i=0 := by
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem total_normal_zero : ∀ k i j : I, (normal 0 k+normal 1 k) i j=0 := by decide
+theorem total_normal_zero : ∀ k i j : I, (normal 0 k+normal 1 k) i j=0 := by
+  decide +kernel
 
 def frameDerivative : Matrix (Fin 4) I Rat :=
   !![0,0,0,0,-83100732975/2298956558528,-1180501204389/2298956558528,0,0;
