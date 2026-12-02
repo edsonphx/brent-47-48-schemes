@@ -93,7 +93,7 @@ theorem endpoint_odd_transport (b : GraphBase K) (u : GraphOpen b) (m : K)
     (hm : m*m+cg b.physical*m=b.A)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0) (hl : endpointLg b m≠0)
-    (hg : GraphOpen (endpointBase b m)) (h : Fin 2) :
+    (hg : EndpointSourceOpen b m) (h : Fin 2) :
     mix2 (endpointOddS b m) (D (endpointBase b m).physical) (oddIndex h)=
       OriginalTotal.upper b.physical (oddIndex h)+
       mix2 (endpointOddS b m-1) (D b.physical) (oddIndex h) := by
@@ -119,7 +119,7 @@ theorem endpoint_boundary_in_frame (b : GraphBase K) (u : GraphOpen b)
     (m : K) (hm : m*m+cg b.physical*m=b.A)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0) (hl : endpointLg b m≠0)
-    (hg : GraphOpen (endpointBase b m)) (h : Fin 2) :
+    (hg : EndpointSourceOpen b m) (h : Fin 2) :
     mix2 ((gauge b).Vo*(gauge b).J) (endpointBoundaryFamily b m) (oddIndex h)=
       endpointEll b m •
         mix2 (endpointOddS b m) (D (endpointBase b m).physical) (oddIndex h) := by
@@ -152,7 +152,7 @@ theorem endpoint_boundary_as_donor (b : GraphBase K) (u : GraphOpen b)
     (m : K) (hm : m*m+cg b.physical*m=b.A)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0) (hl : endpointLg b m≠0)
-    (hg : GraphOpen (endpointBase b m)) (h : Fin 2) :
+    (hg : EndpointSourceOpen b m) (h : Fin 2) :
     Agent57GraphAxis.boundaryNumerator b m h =
       endpointEll b m • mix2 (inv ((gauge b).Vo*(gauge b).J)*endpointOddS b m)
         (D (endpointBase b m).physical) (oddIndex h) := by
@@ -196,7 +196,7 @@ theorem endpoint_reference_as_donor (b : GraphBase K) (u : GraphOpen b)
     (m : K) (hm : m*m+cg b.physical*m=b.A)
     (hL : b.z*endpointH b m+2*endpointAlpha b m≠0)
     (hu : endpointD b m≠0) (ht : endpointDt b m≠0)
-    (hg : GraphOpen (endpointBase b m)) :
+    (hg : EndpointSourceOpen b m) :
     endpointReference b m =
       (endpointScale b m*m)⁻¹ •
         mix2 (endpointY b m) (D (endpointBase b m).physical) 1 := by
