@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorPhysical
 import Brent.Paper2.Nonlinear.PolynomialMatrixExtension
 import Brent.Paper2.Nonlinear.QuinticCofactorPencil
 import Brent.Paper2.Nonlinear.QuinticCoefficientSampling
