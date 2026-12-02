@@ -23,8 +23,11 @@ theorem reconstruct_X (b : GraphBase K) (u : UnitOpen b.physical)
   have h := NormalizedPairing.all_normalized b.physical u
     (inv (D b.physical 1)) (inv (R b.physical 1)) (inv (Om b.physical))
     (inv_right _ hd) (inv_right _ hr) (inv_left _ ho) 0
-  change R b.physical 0*inv (R b.physical 1)=
-    inv (Om b.physical)*(X b).transpose*Om b.physical at h
+  -- X is cached, so the normalized pairing must be rewritten by
+  -- the proved cache identity, not by definitional equality.
+  have hX : X b=D b.physical 0*inv (D b.physical 1) := by
+    rw [X,cache_eq]
+  rw [← hX] at h
   have h' : Om b.physical*R b.physical 0*inv (R b.physical 1)*
       inv (Om b.physical)=(X b).transpose := by
     calc
@@ -159,6 +162,6 @@ theorem finite_boundary_odd
     change (N 0*inv (N 1))*N 1=(block B 0 0 0 • (1 : M8))*N 1 at h
     simpa only [mul_assoc,inv_left _ hN,mul_one,Matrix.smul_mul,one_mul] using h
   change N 0*J*N 1-N 1*J*N 0=0
-  rw [hrel,Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_smul,sub_self]
+  simp only [hrel,Matrix.smul_mul,Matrix.mul_smul,sub_self]
 
 end Brent.Paper2.Nonlinear.Receiving.ActualFiniteBoundaryClosure
