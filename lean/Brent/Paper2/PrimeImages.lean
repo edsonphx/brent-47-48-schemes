@@ -61,6 +61,32 @@ theorem dimension_of_strict_image {B : Type*} [CommRing B] [IsDomain B]
   have h := dim_ge_of_strict_below_chain P c' hlt
   simpa only [c',LTSeries.map_length] using h
 
+/-- A strict inclusion of prime images increases any finite lower
+bound on the smaller image dimension. The chosen chain may begin at
+any prime of the image ring. -/
+theorem dimension_succ_of_strict_image {B C : Type*}
+    [CommRing B] [CommRing C] [IsDomain B] [IsDomain C]
+    (fB : A →+* B) (hfB : Function.Surjective fB)
+    (fC : A →+* C) (hdom : RingHom.ker fC ≤ RingHom.ker fB)
+    (w : A) (hwB : fB w=0) (hwC : fC w≠0)
+    (n : Nat) (hn : (n : WithBot ℕ∞) ≤ ringKrullDim B) :
+    ((n+1 : Nat) : WithBot ℕ∞) ≤ ringKrullDim A := by
+  obtain ⟨c,hc⟩ := Order.le_krullDim_iff.mp hn
+  have hm : StrictMono (PrimeSpectrum.comap fB) :=
+    Monotone.strictMono_of_injective (fun _ _ h => Ideal.comap_mono h)
+      (PrimeSpectrum.comap_injective_of_surjective fB hfB)
+  let d := c.map (PrimeSpectrum.comap fB) hm
+  have hk : imagePrimeB fB ≤ d.head := by
+    change RingHom.ker fB ≤ d.head.asIdeal
+    simp only [d,LTSeries.head_map,PrimeSpectrum.comap_asIdeal]
+    intro x hx
+    change fB x ∈ c.head.asIdeal
+    rw [RingHom.mem_ker.mp hx]
+    exact Ideal.zero_mem _
+  have hs := strict_image_primes fB fC hdom w hwB hwC
+  have h := dim_ge_of_strict_below_chain (imagePrimeC fC) d (hs.trans_le hk)
+  simpa only [d,LTSeries.map_length,hc] using h
+
 /-- The actual marked local ring requires the prime-chain certificates
 after localization at the marked maximal ideal, not a chain in a remote
 component that might disappear upon localization. -/
