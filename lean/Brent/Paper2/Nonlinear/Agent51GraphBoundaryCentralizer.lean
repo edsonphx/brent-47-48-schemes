@@ -121,12 +121,12 @@ theorem common_scalar_unit (B Y : Mat8 R) (he : Even8 B)
 to the earlier field-only argument it applies directly to any dual
 extension of the boundary algebra, if its actual source identities
 have been lifted. -/
-theorem finite_odd_of_units
+theorem finite_odd_of_units_ratio_even
     (X Y A J N0 N1 T0 T1 D : Mat8 R)
     (hT1 : IsUnit T1) (hD : IsUnit D) (hJ : IsUnit J)
     (hN0 : N0=T0*D) (hN1 : N1=T1*D)
     (ho0 : Odd8 N0) (ho1 : Odd8 N1)
-    (hXe : Even8 X) (hAe : Even8 A)
+    (hXe : Even8 X)
     (hY : IsUnit (blockAt8 Y 0 1))
     (hX0 : Commute X T0) (hX1 : Commute X T1)
     (hY0 : Commute Y T0) (hY1 : Commute Y T1)
@@ -154,13 +154,31 @@ theorem finite_odd_of_units
       rw [← blockAt8_left _ _ hXe,← blockAt8_left _ _ hBe,hXB.eq]
     · show block A g*block B g=block B g*block A g
       change block A g*blockAt8 B g g=block B g*blockAt8 A g g
-      rw [← blockAt8_left _ _ hAe,← blockAt8_left _ _ hBe,hAB.eq]
+      rw [← blockAt8_right _ _ hBe,← blockAt8_left _ _ hBe,hAB.eq]
   have hs := common_scalar_unit B Y hBe hY hYB.symm _ _ (hb 0) (hb 1)
   have hr : N0=block B 0 0 0 • N1 := by
     have he := congrArg (fun M : Mat8 R => M*N1) hs
     exact hBN.symm.trans (by simpa only [Matrix.smul_mul,one_mul] using he)
   unfold CommutatorIdentities.odd
   rw [hr,Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_smul,sub_self]
+
+
+/-- Compatibility interface; parity of A is not needed because the donor ratio is even. -/
+theorem finite_odd_of_units
+    (X Y A J N0 N1 T0 T1 D : Mat8 R)
+    (hT1 : IsUnit T1) (hD : IsUnit D) (hJ : IsUnit J)
+    (hN0 : N0=T0*D) (hN1 : N1=T1*D)
+    (ho0 : Odd8 N0) (ho1 : Odd8 N1)
+    (hXe : Even8 X) (hAe : Even8 A)
+    (hY : IsUnit (blockAt8 Y 0 1))
+    (hX0 : Commute X T0) (hX1 : Commute X T1)
+    (hY0 : Commute Y T0) (hY1 : Commute Y T1)
+    (hA0 : Commute A (N0*J)) (hA1 : Commute A (N1*J))
+    (hminor : ∀ g : Fin 2,IsUnit (BoundaryCentralizerRank.minor
+      (block X g) (block A g)).det) :
+    CommutatorIdentities.odd N0 N1 J=0 := by
+  exact finite_odd_of_units_ratio_even X Y A J N0 N1 T0 T1 D
+    hT1 hD hJ hN0 hN1 ho0 ho1 hXe hY hX0 hX1 hY0 hY1 hA0 hA1 hminor
 
 end Ring
 end
