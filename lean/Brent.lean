@@ -2,6 +2,7 @@ import Brent.AffineGerm
 import Brent.Census.Minors
 import Brent.Deformations
 import Brent.Differential
+import Brent.Formal.BaseChange
 import Brent.Formal.PowerSeriesAdic
 import Brent.Formal.PowerSeriesNoetherian
 import Brent.Formal.SeriesJet
@@ -35,6 +36,7 @@ import Brent.Paper2.Core
 import Brent.Paper2.CoreData.Dictionary
 import Brent.Paper2.CoreData.Section
 import Brent.Paper2.Data
+import Brent.Paper2.Formal.SmoothPoint
 import Brent.Paper2.Geometry.CommonTotalFrame
 import Brent.Paper2.Geometry.CoordinatePrimeChain
 import Brent.Paper2.Geometry.FormalFamilyChain

@@ -189,5 +189,23 @@ import Brent.Paper2.Nonlinear.EtaDivisionData
 #print axioms Brent.Paper2.Nonlinear.DotSeparatedString.split_eq_splitOn
 #check @Brent.Paper2.Nonlinear.DotSeparatedList.splitOn_eq_list
 #print axioms Brent.Paper2.Nonlinear.DotSeparatedList.splitOn_eq_list
-#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_list
-#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_list
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_chars
+
+-- Exact character representations of the original archived strings.
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.alphabet_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.alphabet_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f7_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f7_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f9_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f9_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f10_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f10_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f16_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f16_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f17_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f17_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f18_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f18_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.denomData_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.denomData_chars
