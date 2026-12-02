@@ -11,6 +11,7 @@ namespace Brent.Paper2.Residual.ActualAnchor.PhysicalWitness
 open Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate
 open scoped BigOperators
 
+set_option maxRecDepth 16384 in
 private theorem last_column_eq : minorCols.getD 172 #[] = minorCol172 := rfl
 
 /-- The original supplied inverse sends the original final column to the
