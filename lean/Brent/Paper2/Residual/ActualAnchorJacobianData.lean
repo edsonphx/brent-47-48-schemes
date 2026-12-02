@@ -1,6 +1,7 @@
-import Brent.Paper2.Residual.ActualAnchorPhysicalData
-import Brent.Paper2.Residual.ActualAnchorSchurComplement
+import Brent.Paper2.Residual.ActualAnchorCyclicData
+import Brent.Paper2.Residual.ActualAnchorSchurData
 import Brent.Paper2.Residual.ActualAnchorWitnessMatrices
+import Brent.Paper2.Spectral.TransferJacobian
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.NormNum.Prime
 

@@ -1,4 +1,6 @@
 import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
+import Brent.Paper2.Residual.ActualAnchorPhysicalData
+import Brent.Paper2.Residual.ActualAnchorSchurComplement
 import Brent.Paper2.Residual.ActualAnchorWitnessBorderBinding
 import Brent.Paper2.Residual.MatrixCertificate
 import Brent.Census.Minors
