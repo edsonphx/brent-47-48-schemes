@@ -52,7 +52,7 @@ theorem cyclic : IsUnit (krylov gen) :=
 
 theorem basis_nonzero (e : Fin 2) :
     (rowBasis gen iRef e).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det (rowBasis gen iRef e)).mp
     (det_unit_of_regular ctx (rowBasis_regular ctx gen_regular ref_regular e)
       (anchor_basis e))).ne_zero
 
