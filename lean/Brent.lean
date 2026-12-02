@@ -89,6 +89,7 @@ import Brent.Paper2.Nonlinear.OddGraphJetRows
 import Brent.Paper2.Nonlinear.OddRulingData
 import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
 import Brent.Paper2.Nonlinear.OriginalTotal
+import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Nonlinear.PhysicalSource
