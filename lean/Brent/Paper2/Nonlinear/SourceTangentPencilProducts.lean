@@ -139,7 +139,6 @@ theorem adjugate2_row1_polynomial (b : Base K) (X : M4 (K := K))
         pfaffianCoefficient b 4 • X := by
   have he : adjugate3 b*row b 0=pfaffianCoefficient b 4 • X := by
     rw [hX, ← mul_assoc, adjugate3_row1, Matrix.smul_mul, one_mul]
-    rfl
   have h := adjugate_row_coefficient_three b
   rw [he] at h
   exact eq_sub_of_add_eq h

@@ -74,6 +74,6 @@ theorem weighted_donor_resolvent (b : Base K) (u : UnitOpen b)
   have h := congrArg (fun M : M4 (K := K) => M*inv S) hp
   simp only [mul_assoc, inv_right S hx, mul_one,
     Matrix.smul_mul, one_mul] at h
-  exact h
+  simpa only [mul_assoc] using h
 
 end Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder
