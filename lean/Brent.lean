@@ -667,3 +667,5 @@ import Brent.Paper2.Nonlinear.SourceTangentAtInfinity
 import Brent.Paper2.Nonlinear.SourceTangentGraphFactors
 import Brent.Paper2.Nonlinear.SourceTangentWeightedData
 import Brent.Paper2.Nonlinear.SourceTangentInfinityGraph
+import Brent.Paper2.Nonlinear.SourceTangentRemainder
+import Brent.Paper2.Nonlinear.PfaffianPencilCoefficients
