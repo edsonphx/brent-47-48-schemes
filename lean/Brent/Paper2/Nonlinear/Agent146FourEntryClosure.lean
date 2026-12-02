@@ -29,12 +29,12 @@ theorem reference_pencil_exact :
   have ha : ReceiverAffine.A b u a 1 =
       RelativeReceivingRoot.offset actualSource u a := by
     simp only [ReceiverAffine.A, show (1 : Fin 4) ≠ 0 by decide,
-      if_false, if_true, ReceiverAffine.evenS]
+      if_false, if_pos rfl, ReceiverAffine.evenS]
     <;> rfl
   have hc : ReceiverAffine.C b u a 1 =
       RelativeReceivingRoot.slope actualSource := by
     simp only [ReceiverAffine.C, show (1 : Fin 4) ≠ 0 by decide,
-      if_false, if_true]
+      if_false, if_pos rfl]
     <;> rfl
   rw [N, ReceiverAffine.P, ha, hc]
 
@@ -95,7 +95,7 @@ private theorem correction_odd (i : Fin 3) (h : Fin 2) :
     OddDiag (Receiving.ActualOddElimination.B b i h) := by
   intro g
   change CubicBalance.blockAt
-    (ActualDonorDivision.fullMix b (boundaryMatrix b i) h) g g = 0
+    (ActualDonorDivision.fullMix b (DonorDivisionActualCoefficients.boundaryMatrix b i) h) g g = 0
   rw [ActualDonorDivision.fullMix_block, if_pos rfl]
 
 private theorem combination_odd (h : Fin 2) :
@@ -149,7 +149,7 @@ theorem odd_pencil_diag_exact (h : Fin 2) (g : Fin 2) :
   · change pencilBlock (N 2) g g = 0
     simpa only [N, ReceiverAffine.P, ReceiverAffine.A, ReceiverAffine.C,
       show (2 : Fin 4) ≠ 0 by decide, show (2 : Fin 4) ≠ 1 by decide,
-      if_false, if_true] using
+      if_false, if_pos rfl] using
       pencil_diag_of_coeffs _ _ (odd0_diag 0) (odd1_diag 0) g
   · change pencilBlock (N 3) g g = 0
     simpa only [N, ReceiverAffine.P, ReceiverAffine.A, ReceiverAffine.C,
@@ -180,7 +180,7 @@ private theorem cofactor_lower (A : PM) :
     pencilBlock (blockAdj A) 1 1 = (block4 A 1).adjugate := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [pencilBlock, blockAdj, Fin.ofNat]
+    rfl
 
 private theorem upper_triple_exact (U V J : PM)
     (hU : pencilBlock U 0 0 = 0) :
