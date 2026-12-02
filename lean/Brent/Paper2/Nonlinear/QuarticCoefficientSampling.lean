@@ -1,3 +1,4 @@
+import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
