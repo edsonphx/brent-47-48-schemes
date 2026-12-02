@@ -36,8 +36,7 @@ theorem left_top_relation (i j : Fin 8) :
       ((Agent29FinalRemainder.unreduced base v firstRoot secondRoot 0 i j).ccd /
         (ActualCubic.chartCoeff base firstRoot secondRoot).ccd) *
         (ActualCubic.chartCoeff base firstRoot secondRoot).ccc = _
-    rw [(cubic_coeffs o).1,mul_zero,sub_zero]
-    rfl
+    rw [(cubic_coeffs o).1,mul_zero,sub_zero] <;> rfl
   have h := (Agent29FinalOddRows.actual_infinity_both o i j).1
   change top n aRight (-aLeft)=0 at h
   rw [left_top_row n _ _ hp hd,hc] at h
@@ -67,8 +66,7 @@ theorem axis_split (h : Fin 2) :
   have hd := Agent34PhysicalUnits.donor_reference 0
   change oddCoefficient s v (mixLeft s firstRoot secondRoot) h=_
   unfold oddCoefficient donorPart donorNormalized leadingNorm
-  rw [hP,mul_assoc,donorMix_binding s _ h hd]
-  rfl
+  rw [hP,mul_assoc,donorMix_binding s _ h hd] <;> rfl
 
 /-- Pure donor terms vanish at the actual left reference without
 imposing the homogeneous mixing equation (which would be false
@@ -156,6 +154,49 @@ theorem diagonal_iff :
   · intro hz
     rw [hz,mul_zero,neg_zero] at h
     exact (mul_eq_zero.mp h).resolve_left ha
+
+section AnchorObstruction
+open Agent30OddRankSource (ctx anchor)
+open ModularRegularAt
+local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+set_option maxRecDepth 1000000
+
+/-- The receiver-only diagonal is not a zero identity: the original
+physical anchor gives 453 mod 1013. This is a nonvanishing witness,
+not an inference of generic vanishing from modular samples. -/
+theorem receiver_term_anchor :
+    (R anchor.physical 2*refJ1 anchor OddRuling.ell*R anchor.physical 3-
+      R anchor.physical 3*refJ1 anchor OddRuling.ell*R anchor.physical 2) 7 7 =
+      (453 : OddRuling.F) := by
+  have hR (h : Fin 4) : R anchor.physical h=OddRuling.R h :=
+    Matrix.ext (Agent30OddRankReference.receiver_all_entries h)
+  have hJ : refJ1 anchor OddRuling.ell=OddRuling.leftRef.j1 := by
+    ext i j
+    exact (Agent30OddRankReference.anchor_ref_entries 0 i j).2.2.2
+  rw [hR 2,hR 3,hJ]
+  decide
+
+/-- Lift the actual receiver-only scalar through the existing common
+local ring. This rules out separate receiver-only cancellation in
+characteristic zero, regardless of the choice of proof architecture. -/
+theorem receiver_term_diagonal_nonzero : receiverTerm 7 7≠0 := by
+  have h2 := Agent30OddRankPhysical.receiver_regular () 2
+  have h3 := Agent30OddRankPhysical.receiver_regular () 3
+  have hJ := (Agent30OddRankReference.left_regular ()).j1
+  have h := matrix_sub (ctx ())
+    (matrix_mul (ctx ()) (matrix_mul (ctx ()) h2 hJ) h3)
+    (matrix_mul (ctx ()) (matrix_mul (ctx ()) h3 hJ) h2) 7 7
+  change At (ctx ()) (receiverTerm 7 7)
+    ((R anchor.physical 2*refJ1 anchor OddRuling.ell*R anchor.physical 3-
+      R anchor.physical 3*refJ1 anchor OddRuling.ell*R anchor.physical 2) 7 7) at h
+  rw [receiver_term_anchor] at h
+  obtain ⟨x,he,hm⟩ := h
+  intro hz
+  have hx : x=0 := (ctx ()).inj (by rw [he,hz,map_zero])
+  have hn : (453 : OddRuling.F)≠0 := by decide
+  exact hn (by rw [← hm,hx,map_zero])
+
+end AnchorObstruction
 
 end
 end Brent.Paper2.Nonlinear.Agent90LeftScalar6Diag
