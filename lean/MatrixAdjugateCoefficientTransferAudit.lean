@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.MatrixAdjugateCoefficientTransfer
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.MatrixAdjugateCoefficientTransfer.left_transfer
+#print axioms Brent.Paper2.Nonlinear.Receiving.MatrixAdjugateCoefficientTransfer.right_transfer
+#print axioms Brent.Paper2.Nonlinear.Receiving.MatrixAdjugateCoefficientTransfer.trace_product_of_transfers
