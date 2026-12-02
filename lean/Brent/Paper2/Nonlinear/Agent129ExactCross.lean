@@ -193,7 +193,98 @@ theorem clearedSymmetry_zero_iff {b : GraphBase K} {v : Input K} {l m : K}
   have hw : gaugeDen d≠0 :=
     mul_ne_zero (mul_ne_zero (mul_ne_zero hz ho) hzr) hor
   rw [clearedSymmetry_exact o hR hO h g k]
-  exact nonzero_smul_matrix_iff _ _ (mul_ne_zero hD hw)
+  constructor
+  · intro he
+    ext i j
+    have hh := congrArg (fun M : M4 (K:=K) => M i j) he
+    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.zero_apply] at hh ⊢
+    exact (mul_eq_zero.mp hh).resolve_left (mul_ne_zero hD hw)
+  · intro he
+    rw [he,smul_zero]
+
+/-- A single raw four-dimensional donor denominator suffices for
+the frozen X and its quadratic Q, without any eight-by-eight inverse. -/
+def xNum (b : GraphBase K) (g : Fin 2) : M4 :=
+  block (D b.physical 0) g*adj4 (block (D b.physical 1) g)
+
+theorem xNum_exact (b : GraphBase K) (hd : (D b.physical 1).det≠0)
+    (g : Fin 2) :
+    xNum b g=donorDen b g • block (X b) g := by
+  have he := donor_even b.physical 1 (by decide)
+  have hg := block_det_ne _ he hd g
+  unfold xNum donorDen
+  rw [adj4_inverse _ hg,Matrix.mul_smul,X,cache_eq,
+    block_mul _ _ (donor_even _ 0 (by decide)),← ActualMixedCubic.block_inv _ he hd]
+
+def qNum (b : GraphBase K) (g : Fin 2) : M4 :=
+  xNum b g*xNum b g-
+    (donorDen b g*cg b.physical) • xNum b g-
+    (donorDen b g^2*b.A) • (1 : M4 (K:=K))
+
+theorem qNum_exact (b : GraphBase K) (hd : (D b.physical 1).det≠0)
+    (g : Fin 2) :
+    qNum b g=donorDen b g^2 • block (Q b) g := by
+  unfold qNum
+  rw [xNum_exact b hd g,Q,cache_eq,block_sub,block_sub,
+    block_mul _ _ (even_X b hd),block_smul,block_smul,block_one]
+  simp only [Matrix.mul_smul,Matrix.smul_mul,smul_sub,smul_smul]
+  module
+
+/-- Clear the frozen gauge using only the original receiver, donor,
+and alternating blocks. The quadratic denominator of X is included. -/
+def fixedKDen (b : GraphBase K) (g : Fin 2) : K :=
+  donorDen b g^2*(block (R b.physical 1) g).det*
+    (block (Om b.physical) g).det
+
+def fixedKNum (b : GraphBase K) (g : Fin 2) : M4 :=
+  qNum b g*block (D b.physical 1) g*
+    adj4 (block (R b.physical 1) g)*adj4 (block (Om b.physical) g)
+
+theorem fixedKNum_exact (b : GraphBase K)
+    (hd : (D b.physical 1).det≠0) (hr : (R b.physical 1).det≠0)
+    (ho : (Om b.physical).det≠0) (g : Fin 2) :
+    fixedKNum b g=fixedKDen b g • block (fixedK b) g := by
+  have heR := receiver_even b.physical 1 (by decide)
+  have heO := SourceAffineBinding.omega_even b.physical
+  have heQ := even_Q b hd
+  have heD := donor_even b.physical 1 (by decide)
+  unfold fixedKNum fixedKDen fixedK fixedGauge
+  rw [qNum_exact b hd g,adj4_inverse _ (block_det_ne _ heR hr g),
+    adj4_inverse _ (block_det_ne _ heO ho g),
+    block_mul _ _ (even_mul heQ heD),block_mul _ _ heQ,
+    block_mul _ _ (even_inv heR hr),
+    ← ActualMixedCubic.block_inv _ heR hr,
+    ← ActualMixedCubic.block_inv _ heO ho]
+  simp only [Matrix.mul_smul,Matrix.smul_mul,smul_smul,mul_assoc]
+  module
+
+private theorem offBlock_transpose (M : M8 (K:=K)) (g k : Fin 2) :
+    blockAt M.transpose g k=(blockAt M k g).transpose := rfl
+
+private theorem offBlock_right_even (A B : M8 (K:=K)) (he : even B)
+    (g k : Fin 2) : blockAt (A*B) g k=blockAt A g k*block B k := by
+  rw [blockAt_mul]
+  fin_cases k
+  · rw [off_zero B he 1 0 (by decide),mul_zero,add_zero]
+    rfl
+  · rw [off_zero B he 0 1 (by decide),mul_zero,zero_add]
+    rfl
+
+/-- The frozen odd donor Y has the source block orientation k,g
+before transposition; its denominator is therefore indexed by g. -/
+def fixedYNum (b : GraphBase K) (h g k : Fin 2) : M4 :=
+  (blockAt (D b.physical (ActualNumerators.oddIndex h)) k g*
+    adj4 (block (D b.physical 1) g)).transpose
+
+theorem fixedYNum_exact (b : GraphBase K)
+    (hd : (D b.physical 1).det≠0) (h g k : Fin 2) :
+    fixedYNum b h g k=donorDen b g • blockAt (fixedY b h) g k := by
+  have he := donor_even b.physical 1 (by decide)
+  unfold fixedYNum fixedY donorDen
+  rw [adj4_inverse _ (block_det_ne _ he hd g),Matrix.mul_smul,
+    Matrix.transpose_smul,offBlock_transpose,
+    offBlock_right_even _ _ (even_inv he hd),
+    ← ActualMixedCubic.block_inv _ he hd]
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent129ExactCross
