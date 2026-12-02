@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.Agent38ComplementBindingClearing
 import Brent.Paper2.Nonlinear.RulingDegree
+import Brent.Paper2.Nonlinear.Agent56CubicClosure
 
 /-! One-root first-jet closure for the actual C195-G polynomial.
 After the two distinct graph zeros, only one first derivative is needed.
@@ -95,10 +96,6 @@ theorem axes_of_polynomial_zero {b : GraphBase K} {v : Input K} {l m : K}
     (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
     (he : EtaDivisionData.etaDen b.physical≠0)
     (hq : (ActualCubic.chartCoeff b l m).ccd≠0)
-    (hE : (ActualCubic.chartCoeff b l m).cdd=
-      refB b m*(ActualCubic.chartCoeff b l m).c)
-    (hE' : (ActualCubic.chartCoeff b m l).cdd=
-      refB b l*(ActualCubic.chartCoeff b m l).c)
     (hP : ∀ h g k : Fin 2, actualCommonPoly b h g k=0) :
     (∀ h : Fin 2, leftMatrix b v l m h 0=0) ∧
     (∀ h : Fin 2, rightMatrix b v l m h 1=0) := by
@@ -107,14 +104,16 @@ theorem axes_of_polynomial_zero {b : GraphBase K} {v : Input K} {l m : K}
     apply ungauge_zero b _ (actualAxisFactor b l)
       (actualAxisFactor_unit o) hR hO
     intro g k
-    have hh := actualCommonPoly_eval_left o h g k hR hO he hq hE
+    have hh := actualCommonPoly_eval_left o h g k hR hO he hq
+      (Agent56CubicClosure.actual_c195e o hR hO)
     rw [hP h g k] at hh
     simpa using hh.symm
   · intro h
     apply ungauge_zero b _ (actualAxisFactor b m)
       (actualAxisFactor_unit o.swapped) hR hO
     intro g k
-    have hh := actualCommonPoly_eval_right o h g k hR hO he hq hE'
+    have hh := actualCommonPoly_eval_right o h g k hR hO he hq
+      (Agent56CubicClosure.actual_c195e_swapped o hR hO)
     rw [hP h g k] at hh
     simpa using hh.symm
 
@@ -126,10 +125,6 @@ theorem axes_of_one_graph_jet {b : GraphBase K} {v : Input K} {l m : K}
     (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
     (he : EtaDivisionData.etaDen b.physical≠0)
     (hq : (ActualCubic.chartCoeff b l m).ccd≠0)
-    (hE : (ActualCubic.chartCoeff b l m).cdd=
-      refB b m*(ActualCubic.chartCoeff b l m).c)
-    (hE' : (ActualCubic.chartCoeff b m l).cdd=
-      refB b l*(ActualCubic.chartCoeff b m l).c)
     (a z velocity : K) (hne : a≠z) (hv : velocity≠0)
     (ha : ∀ h g k : Fin 2,
       (actualCommonPoly b h g k).map (Polynomial.evalRingHom a)=0)
@@ -139,7 +134,7 @@ theorem axes_of_one_graph_jet {b : GraphBase K} {v : Input K} {l m : K}
       velocity*(actualCommonPoly b h g k i j).derivative.eval a=0) :
     (∀ h : Fin 2, leftMatrix b v l m h 0=0) ∧
     (∀ h : Fin 2, rightMatrix b v l m h 1=0) :=
-  axes_of_polynomial_zero o hR hO he hq hE hE'
+  axes_of_polynomial_zero o hR hO he hq
     (physical_polynomial_zero b a z velocity hne hv ha hz hj)
 
 end
