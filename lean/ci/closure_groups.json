@@ -898,5 +898,19 @@
       "FormalReceivingNormalizationAudit",
       "ReceivingNormalizationCertificateAudit"
     ]
+  },
+  {
+    "name": "formal-source-coordinate-certificates",
+    "targets": [
+      "Brent.Paper2.Residual.RelativeGraphSourceCore",
+      "Brent.Paper2.Residual.ReceivingPencilAnchor"
+    ],
+    "audits": [
+      "PhysicalCoefficientRegularityAudit",
+      "ReceivingGaugeAnchorAudit",
+      "ReceivingPencilAnchorAudit",
+      "RelativeGraphSourceCoreAudit",
+      "RelativeSourceCoordinatesAudit"
+    ]
   }
 ]
