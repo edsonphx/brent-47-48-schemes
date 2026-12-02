@@ -170,3 +170,9 @@ lean_lib RangeSumSupportAudit
 
 @[default_target]
 lean_lib BorderedMatrixNonzeroAudit
+
+@[default_target]
+lean_lib RulingGraphNumeratorAudit
+
+@[default_target]
+lean_lib RulingMatrixUnitsAudit
