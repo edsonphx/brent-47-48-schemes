@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CyclicCommutatorRecovery
 import Brent.Paper2.Residual.ActualReceiverFinalComposition
 import Brent.Paper2.Nonlinear.BoundaryClosureIntegration
 import Brent.Paper2.Nonlinear.WeightedCyclicCompletionAlternative
@@ -13,58 +14,6 @@ open Residual Receiving
 open RelativeSpectralCoordinates
 noncomputable section
 
-section General
-variable {F : Type*} [CommRing F]
-local notation "Mat" => Matrix (Fin 8) (Fin 8) F
-
-/-- A cyclic row also detects an anti-centralizer element. Unlike
-ordinary cyclic-row recovery, the generator anticommutes with D. -/
-theorem anti_centralizer_row_zero (G D : Mat)
-    (hu : IsUnit (krylov G)) (ha : G*D= -(D*G))
-    (hr : ∀ j : Fin 8, D 0 j=0) : D=0 := by
-  have hpow (n : Nat) : ∀ j : Fin 8, (G^n*D) 0 j=0 := by
-    induction n with
-    | zero => simpa using hr
-    | succ n ih =>
-      intro j
-      have he : G^(n+1)*D= -((G^n*D)*G) := by
-        rw [pow_succ,mul_assoc,ha,mul_neg,← mul_assoc]
-      rw [he,Matrix.neg_apply,Matrix.mul_apply]
-      simp [ih]
-  have hk : krylov G*D=0 := by
-    ext i j
-    change (G^i.val*D) 0 j=0
-    exact hpow i.val j
-  obtain ⟨U,hU⟩ := hu
-  have h := congrArg (fun X : Mat => (↑U⁻¹ : Mat)*X) hk
-  rw [← hU,← mul_assoc,Units.inv_mul,one_mul,mul_zero] at h
-  exact h
-
-/-- If the square commutes, the ordinary commutator anticommutes.
-No semisimplicity, diagonalizability or invertibility of G is used. -/
-theorem commute_of_square_row (G T : Mat)
-    (hu : IsUnit (krylov G)) (hs : Commute (G^2) T)
-    (hr : ∀ j : Fin 8, (G*T-T*G) 0 j=0) :
-    Commute G T := by
-  let D := G*T-T*G
-  have ha : G*D= -(D*G) := by
-    have he : G*G*T=T*(G*G) := by
-      simpa only [pow_two] using hs.eq
-    dsimp [D]
-    calc
-      G*(G*T-T*G) = G*G*T-G*T*G := by noncomm_ring
-      _ = T*(G*G)-G*T*G := by rw [he]
-      _ = -((G*T-T*G)*G) := by noncomm_ring
-  exact sub_eq_zero.mp (anti_centralizer_row_zero G D hu ha hr)
-
-theorem commute_of_square_graded_row (G T : Mat) (e : Fin 2)
-    (hu : IsUnit (krylov G)) (hg : Graded e.val (G*T-T*G))
-    (hs : Commute (G^2) T) (hr : rowData (G*T-T*G) e=0) :
-    Commute G T :=
-  commute_of_square_row G T hu hs
-    (row_zero_of_grade _ e hg hr)
-
-end General
 
 section Marked
 open ActualReceiverCyclic (gen cyclic gen_grade ref_grade)

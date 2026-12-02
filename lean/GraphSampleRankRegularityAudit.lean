@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphSampleRankRegularity
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.samples_at_of_residue_rank
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.sample_det_ne_of_residue_rank

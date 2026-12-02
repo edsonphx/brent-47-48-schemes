@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CyclicCommutatorRecovery
 import Brent.Paper2.Nonlinear.MarkedDefect1
 import Brent.Paper2.Nonlinear.SquareRows
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -23,57 +24,6 @@ open MarkedCyclicClosure (slice defect defect0_grade defect3_grade)
 open SquareRows (clearedMatrix clearedMatrix_eval weight weight_nonzero q q_nonzero)
 noncomputable section
 
-section Trace
-variable {F : Type*} [CommRing F]
-local notation "Mat" => Matrix (Fin 8) (Fin 8) F
-
-/-- All moments vanish for a commutator, not just its ordinary trace. -/
-theorem trace_moment (G T : Mat) (n : Nat) :
-    Matrix.trace (G^n*(G*T-T*G))=0 := by
-  rw [Matrix.mul_sub,Matrix.trace_sub,sub_eq_zero]
-  calc
-    Matrix.trace (G^n*(G*T)) = Matrix.trace ((G^n*G)*T) := by rw [mul_assoc]
-    _ = Matrix.trace ((G*G^n)*T) := by rw [((Commute.refl G).pow_left n).eq]
-    _ = Matrix.trace (G*(G^n*T)) := by rw [mul_assoc]
-    _ = Matrix.trace ((G^n*T)*G) := Matrix.trace_mul_comm _ _
-    _ = Matrix.trace (G^n*(T*G)) := by rw [mul_assoc]
-
-/-- A commutator supported in the zeroth column must vanish if the
-zeroth row of the generator is cyclic. Unlike square-row recovery,
-this uses neither commutation with the square nor a second cyclic
-vector. It applies to the ordinary commutator itself. -/
-theorem commute_of_other_columns (G T : Mat) (hu : IsUnit (krylov G))
-    (hc : ∀ i j : Fin 8, j≠0 → (G*T-T*G) i j=0) :
-    Commute G T := by
-  let D := G*T-T*G
-  have hz (n : Nat) (i j : Fin 8) (hj : j≠0) : (G^n*D) i j=0 := by
-    rw [Matrix.mul_apply]
-    apply Finset.sum_eq_zero
-    intro k _
-    rw [show D k j=0 from hc k j hj,mul_zero]
-  have hm (n : Nat) : (G^n*D) 0 0=0 := by
-    have ht : Matrix.trace (G^n*D)=0 := trace_moment G T n
-    have he : Matrix.trace (G^n*D)=(G^n*D) 0 0 := by
-      unfold Matrix.trace
-      apply Finset.sum_eq_single 0
-      · intro i _ hi
-        exact hz n i i hi
-      · simp
-    rw [he] at ht
-    exact ht
-  have hk : krylov G*D=0 := by
-    ext i j
-    change (G^i.val*D) 0 j=0
-    by_cases hj : j=0
-    · subst j
-      exact hm i.val
-    · exact hz i.val 0 j hj
-  obtain ⟨U,hU⟩ := hu
-  have h := congrArg (fun X : Mat => (↑U⁻¹ : Mat)*X) hk
-  rw [← hU,← mul_assoc,Units.inv_mul,one_mul,mul_zero] at h
-  exact sub_eq_zero.mp h
-
-end Trace
 
 /-- The exact physical polynomial, with the original left gauge
 removed and the right reference denominator cleared by its
