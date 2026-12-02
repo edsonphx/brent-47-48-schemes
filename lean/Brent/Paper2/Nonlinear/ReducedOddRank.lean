@@ -1,3 +1,6 @@
+import Brent.Paper2.Nonlinear.ReducedOddRankMinor
+import Brent.Paper2.Nonlinear.ReducedOddCertificate
+import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Nonlinear.SingleOdd
 import Brent.Paper2.Nonlinear.OddClosureBoundary
 import Brent.Paper2.Nonlinear.OddRankAlternative
@@ -21,27 +24,6 @@ local instance : DecidableEq K := Classical.decEq K
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-/-- The two charts interleave by parity, not as contiguous halves. -/
-def chartEquiv : (Fin 2 × Fin 224) ≃ Fin 448 where
-  toFun x := ⟨224*(x.2.val/112)+112*x.1.val+x.2.val%112, by
-    have h := x.2.isLt
-    have h' := x.1.isLt
-    omega⟩
-  invFun j := (Fin.ofNat 2 (j.val/112),
-    Fin.ofNat 224 (112*(j.val/224)+j.val%112))
-  left_inv x := by
-    rcases x with ⟨ch,k⟩
-    have hc := ch.isLt
-    have hk := k.isLt
-    apply Prod.ext <;> apply Fin.ext <;>
-      simp [Fin.val_ofNat] <;> omega
-  right_inv j := by
-    have hj := j.isLt
-    apply Fin.ext
-    simp [Fin.val_ofNat] <;> omega
-
-def leftIndex (k : Fin 224) : Fin 448 := chartEquiv (0,k)
-def rightIndex (k : Fin 224) : Fin 448 := chartEquiv (1,k)
 def project {L : Type*} (v : Fin 448 → L) : Fin 224 → L :=
   fun k => v (leftIndex k)
 
@@ -144,17 +126,8 @@ theorem project_sum {L : Type*} [CommRing L] (a : Data L)
         (∑ k : Fin 224,v (rightIndex k) • polyRow a i (rightIndex k))=_
       simp [poly_right_zero a i hi]
 
-/-- Independent modular elimination, using the original row indices. -/
-def selected : Fin 220 → Fin 1504 :=
-  ![16,17,18,19,20,21,22,23,24,25,26,27,64,65,66,67,68,69,70,71,72,73,74,75,96,97,98,99,120,121,122,123,124,125,126,127,128,129,130,131,168,169,170,171,172,173,174,175,176,177,178,179,200,201,202,203,224,225,226,227,228,229,230,231,232,233,234,235,272,273,274,275,276,277,278,279,280,281,282,283,304,305,306,307,328,329,330,331,332,333,334,335,336,337,338,339,376,377,378,379,380,381,382,383,384,385,386,387,408,409,410,411,432,433,434,435,436,437,438,439,440,441,442,443,480,481,482,483,484,485,486,487,488,489,490,491,512,513,514,515,536,537,538,539,540,541,542,543,544,545,546,547,584,585,586,587,588,589,590,591,592,593,594,595,616,617,618,619,640,641,642,643,644,645,646,647,648,649,650,651,688,689,690,691,692,693,694,695,696,697,698,699,720,721,722,723,744,745,746,747,748,749,750,751,752,753,754,755,848,849,850,851,1248,1249,1250,1251,1312,1313,1376,1377]
-
-def extra : Fin 4 → Fin 224 := ![175,191,222,223]
-
-def sel (i : Fin 224) : Fin 1504 := selected (Fin.ofNat 220 i.val)
 def rowIndex (i : Fin 224) : Fin 296 :=
   OddRankWitness.rowIndex (sel i)
-def extraIndex (i : Fin 224) : Fin 224 := extra (Fin.ofNat 4 (i.val-220))
-
 theorem selected_left : ∀ i : Fin 224, i.val<220 → LeftRow (rowIndex i) := by decide
 
 def P {R : Type*} [CommRing R] (a : Data R)
@@ -168,14 +141,17 @@ def Q {R : Type*} [CommRing R] (a : Data R) (i : Fin 224) : MvPolynomial (Fin 2)
 def point (i : Fin 224) : Fin 2 → OddRuling.F :=
   if i.val<220 then OddRankWitness.point (sel i) else ![0,0]
 
-def minor : OddRuling.M 224 := OddRuling.cache (fun i k =>
-  if i.val<220 then OddRuling.operator (sel i) (leftIndex k)
-  else if k=extraIndex i then 1 else 0)
-
-def leftInverse : OddRuling.M 224 := OddRuling.inv minor
-
+/-- The original Gaussian inverse is a left inverse. The elimination is not
+run in the kernel: its correctness theorem is applied to the kernel-checked
+left inverse of `ReducedOddCertificate`. -/
 theorem inverse_entries : ∀ i k : Fin 224,
-    (leftInverse*minor) i k=(1 : OddRuling.M 224) i k := by decide
+    (leftInverse*minor) i k=(1 : OddRuling.M 224) i k := by
+  intro i k
+  have hB : Witness.leftInverse*minor=1 := by
+    rw [Witness.minor_eq_table]
+    exact Witness.left_inverse_mul
+  have h := Residual.GaussianEliminationStages.inverse_mul_of_left_inverse minor _ hB
+  exact congrFun (congrFun h i) k
 
 theorem minor_nonzero : minor.det≠0 := by
   intro hz

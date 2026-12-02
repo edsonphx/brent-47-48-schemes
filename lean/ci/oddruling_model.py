@@ -104,3 +104,30 @@ if __name__ == "__main__":
     a = minor()
     print("OddRuling.minor det", m.det(a))
     print("alternative det", m.det(alternative_minor()))
+
+
+def reduced_minor():
+    """`ReducedOddRank.minor`: 220 operator rows restricted to the left chart,
+    completed by the four unit coordinates `extra`."""
+    text = (m.NONLINEAR / "ReducedOddRankMinor.lean").read_text()
+    body = text.split("def selected : Fin 220 → Fin 1504 :=", 1)[1]
+    sel = [int(x) for x in body.split("![", 1)[1].split("]", 1)[0].split(",")]
+    extra = [int(x) for x in text.split("def extra : Fin 4 → Fin 224 := ![", 1)[1]
+             .split("]", 1)[0].split(",")]
+    assert len(sel) == 220 and len(extra) == 4
+    setup()
+    assert mu() == 803
+    points = _pairs("points")
+    boundary = _pairs("boundaryPoints")
+    L, Rr = m.ref(ELL), m.ref(mu())
+    m.POINTS["ruling"] = points
+    samples = [m.sample("ruling", i, L, Rr) for i in range(12)]
+    left = [224 * (k // 112) + k % 112 for k in range(224)]
+    rows = []
+    for i in range(224):
+        if i < 220:
+            full = operator_row(sel[i % 220], samples, L, Rr, points, boundary)
+            rows.append([full[c] for c in left])
+        else:
+            rows.append([int(k == extra[(i - 220) % 4]) for k in range(224)])
+    return rows
