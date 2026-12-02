@@ -219,8 +219,7 @@ theorem crossCoeff_map (b : GraphBase F) (v : Input F) (l m : F)
   change commCoeff (fun k => (evenAffine b m true k).map f)
     (fun k => (inverseAffine b l false k).map f)
     (fun k => (oddAffine (EtaArchive.actualSource b) v l m h k).map f) i j=_
-  rw [hE,hJ,hN]
-  rfl
+  rw [hE,hJ,hN] <;> rfl
 
 theorem reduce_map (n q : CubicReduction.Coeff F) :
     CubicReduction.mapCoeff f (CubicReduction.reduce n q)=
@@ -247,8 +246,7 @@ theorem leftMatrix_map (b : GraphBase F) (v : Input F) (l m : F)
       leftMatrix (mapGraph f b) (mapInput f v) (f l) (f m) h k := by
   ext i j
   change f (fiveVector (leftReduced b v l m h i j) k)=_
-  rw [fiveVector_map,leftReduced_map]
-  rfl
+  rw [fiveVector_map,leftReduced_map] <;> rfl
 end Naturality
 
 /-- Transport actual generic left-axis vanishing to the reversed
