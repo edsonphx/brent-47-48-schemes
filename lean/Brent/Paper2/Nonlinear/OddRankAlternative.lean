@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.OddRankActual
 import Brent.Paper2.Nonlinear.OddRankElimination
+import Brent.Paper2.Nonlinear.OddRulingAlternativeCertificate
 
 /-! Independent alternative to the final quadratic ruling row.
 
@@ -47,16 +48,13 @@ def minor : OddRuling.M 448 :=
     if i.val < 447 then OddRuling.minor i j
     else if j=0 then 1 else 0)
 
-def leftInverse : OddRuling.M 448 := OddRuling.inv minor
-
-theorem inverse_entries : ∀ i j : Fin 448,
-    (leftInverse*minor) i j=(1 : OddRuling.M 448) i j := by decide
+/-- The minor is `OddRuling.alternativeMinor`, whose left inverse is
+checked in the kernel by `OddRulingAlternativeCertificate`. -/
+theorem minor_eq_alternative : minor=OddRuling.alternativeMinor := rfl
 
 theorem minor_nonzero : minor.det≠0 := by
-  intro hz
-  have h := congrArg Matrix.det (Matrix.ext inverse_entries)
-  rw [Matrix.det_mul,hz,mul_zero,Matrix.det_one] at h
-  exact zero_ne_one h
+  rw [minor_eq_alternative]
+  exact OddRuling.AlternativeWitness.det_ne_zero
 
 theorem eval_P {R : Type*} [CommRing R] (s : R →+* OddRuling.F)
     (a : Data R) (ha : a.map s=OddRankWitness.witness)

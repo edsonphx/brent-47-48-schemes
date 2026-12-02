@@ -14,16 +14,21 @@ open RelativeGraphSource (movingBase rulingU receivingA rulingU_mark receivingA_
 open RelativeMovingRegular
 open PhysicalSource (M8)
 noncomputable section
+local instance : DecidableEq K := Classical.decEq K
 
 local notation "b₀" => Receiving.anchorBase
 local notation "b" => movingBase
 local notation "g" => Receiving.gauge b
 local notation "g₀" => Receiving.gauge b₀
 
-theorem X_regular : MatAt ctx (Receiving.X b) (Receiving.X b₀) :=
-  cache ctx (matrix_mul ctx (donor_regular 0)
-    (matrix_inv ctx (donor_regular 1)
-      (InverseReplay.det_nonzero _ Receiving.anchor_units.1)))
+theorem X_regular : MatAt ctx (Receiving.X b) (Receiving.X b₀) := by
+  have hu : (PhysicalSource.D Receiving.anchorBase.physical 1).det≠0 := by
+    intro hz
+    have hd := congrArg Matrix.det Receiving.anchor_donor_inverse_left
+    rw [Matrix.det_mul,hz,mul_zero,Matrix.det_one] at hd
+    exact zero_ne_one hd
+  exact cache ctx (matrix_mul ctx (donor_regular 0)
+    (matrix_inv ctx (donor_regular 1) hu))
 
 theorem Q_regular : MatAt ctx (Receiving.Q b) (Receiving.Q b₀) :=
   cache ctx (matrix_sub ctx
@@ -36,10 +41,10 @@ theorem neg_matrix_regular {I J : Type*} {A : Matrix I J K} {A₀ : Matrix I J R
   fun i j => RegularAt.neg ctx (h i j)
 
 theorem powers_regular (n : Nat) :
-    At ctx (Receiving.powers b.A (PhysicalSource.cg b.physical) n).1
-      (Receiving.powers b₀.A (PhysicalSource.cg b₀.physical) n).1 ∧
-    At ctx (Receiving.powers b.A (PhysicalSource.cg b.physical) n).2
-      (Receiving.powers b₀.A (PhysicalSource.cg b₀.physical) n).2 := by
+    At ctx (Receiving.powers (b).A (PhysicalSource.cg (b).physical) n).1
+      (Receiving.powers (b₀).A (PhysicalSource.cg (b₀).physical) n).1 ∧
+    At ctx (Receiving.powers (b).A (PhysicalSource.cg (b).physical) n).2
+      (Receiving.powers (b₀).A (PhysicalSource.cg (b₀).physical) n).2 := by
   induction n with
   | zero => exact ⟨RegularAt.one ctx,RegularAt.zero ctx⟩
   | succ n ih =>
@@ -69,11 +74,11 @@ theorem remainder_regular (j : Fin 2) :
   · exact (powers_regular i.val).1
   · exact (powers_regular i.val).2
 
-def rulingMatrix {F : Type*} [Field F] (b : Receiving.GraphBase F)
+def rulingMatrix {F : Type*} [Field F] (v : Receiving.GraphBase F)
     (G : Receiving.Gauge F) : Matrix (Fin 2) (Fin 2) F :=
   let p := G.tg 1 1
   let q := -G.tg 1 0
-  !![p,b.A*q;q,p-PhysicalSource.cg b.physical*q]
+  !![p,v.A*q;q,p-PhysicalSource.cg v.physical*q]
 
 theorem rulingMatrix_regular :
     MatAt ctx (rulingMatrix b g) (rulingMatrix b₀ g₀) := by
@@ -90,7 +95,9 @@ theorem rulingMatrix_regular :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem rulingMatrix_anchor_nonzero : (rulingMatrix b₀ g₀).det≠0 := by decide
+theorem rulingMatrix_anchor_nonzero : (rulingMatrix b₀ g₀).det≠0 := by
+  simp only [rulingMatrix,Receiving.anchor_gauge_tg,Receiving.anchor_cg]
+  norm_num [Matrix.det_fin_two,Receiving.anchorBase]
 
 theorem ruling_regular (i : Fin 2) :
     At ctx (Receiving.ruling b g i) (Receiving.ruling b₀ g₀ i) := by

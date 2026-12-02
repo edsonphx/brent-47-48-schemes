@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.GraphCertificateInterpolation
+import Brent.Paper2.Nonlinear.GraphCertificateSecants
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsGraph
 
 /-! Reuse the source regular-lift calculations at the six exact

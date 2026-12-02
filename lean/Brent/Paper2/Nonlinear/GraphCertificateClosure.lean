@@ -1,4 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphCertificateMovedRegular
+import Brent.Paper2.Nonlinear.GraphSampleRankRegularity
+import Brent.Paper2.Nonlinear.GraphSampleRankCoordinates
 import Brent.Paper2.Nonlinear.GraphSecantCurveMembership
 import Brent.Paper2.Nonlinear.GraphSymmetryDefect
 import Brent.Paper2.Nonlinear.GraphPivot
@@ -56,25 +58,13 @@ theorem graph_sample_certificate (o : Fin 2) :
   let d0 := (gauge anchor).d
   obtain ⟨_,_,_,_,_,hh,hd,_,_,_⟩ := originalGaugeAt o
   have hz := (originalAt o).z
-  have h1 : PointAt (context o) (p1 : L o × L o) (p1 : E × E) := p1_at _
-  have h2 : PointAt (context o) (p2 z) (p2 z0) := p2_at _ hz (by decide)
-  have h3 : PointAt (context o) (p3 h) (p3 h0) := p3_at _ hh (by decide)
-  have h4 : PointAt (context o) (p4 z h d) (p4 z0 h0 d0) :=
-    third_at _ hz hh hd h2 h3 (by decide)
-  have h5 : PointAt (context o) (p5 z h d) (p5 z0 h0 d0) :=
-    third_at _ hz hh hd h1 h4 (by decide)
-  have h6 : PointAt (context o) (p6 z h d) (p6 z0 h0 d0) :=
-    third_at _ hz hh hd h2 h5 (by decide)
-  have h7 : PointAt (context o) (p7 z h d) (p7 z0 h0 d0) :=
-    third_at _ hz hh hd h1 h6 (by decide)
-  have hs : ∀ i : Fin 6, PointAt (context o) (samples z h d i) (samples z0 h0 d0 i) := by
-    intro i
-    fin_cases i <;> first | exact h2 | exact h3 | exact h4 | exact h5 | exact h6 | exact h7
+  have hs : ∀ i : Fin 6, PointAt (context o) (samples z h d i) (samples z0 h0 d0 i) :=
+    samples_at_of_residue_rank (context o) hz hh hd
+      original_anchor_sample_det_ne (by decide)
   refine ⟨hs,?_,?_⟩
   · intro i
     exact samples_onCurve z h d i
-  · exact regular_ne o (matrix_det (context o) (sampleMatrix_at (context o) hs))
-      original_anchor_sample_det_ne
+  · exact sampleMatrix_det_ne_of_regular (context o) hs original_anchor_sample_det_ne
 
 theorem gp_at (o : Fin 2) (n : Fin 6) : PointAt (context o) (gp o n) (gp0 n) :=
   (graph_sample_certificate o).1 n
@@ -184,25 +174,43 @@ theorem gp_left_unit (o : Fin 2) (n : Fin 6) :
     (refR (physicalBase o) (graphRoot o)+
       coord (physicalBase o) (graphRoot o) (gp o n).1 (gp o n).2 •
         refU (physicalBase o) (graphRoot o)).det≠0 := by
-  have hr := (GraphRankCross.left_regular o).r
-  have hu := (GraphRankCross.left_regular o).u
-  rw [GraphPivot.physical_refR] at hr
-  rw [GraphPivot.physical_refU] at hu
-  have hc := gp_coord_at o n (GraphRankLocal.root_regular o)
-  exact regular_ne o (matrix_det (context o) (matrix_add (context o) hr
-    (matrix_smul (context o) hc hu))) (by fin_cases o <;> fin_cases n <;> decide)
+  by_cases hn : n=2
+  · subst n
+    let b := physicalBase o
+    have op : OpenChart b (diagonalInput b) (graphRoot o) (graphOther o) :=
+      GraphAxis.physical_graph_chart o 0 b.A⁻¹
+    exact central_reference_det_ne_of_rank b (graph_sample_certificate o).2.2
+      (graphRoot o) _ _ op.refL
+  · have hr := (GraphRankCross.left_regular o).r
+    have hu := (GraphRankCross.left_regular o).u
+    rw [GraphPivot.physical_refR] at hr
+    rw [GraphPivot.physical_refU] at hu
+    have hc := gp_coord_at o n (GraphRankLocal.root_regular o)
+    exact regular_ne o (matrix_det (context o) (matrix_add (context o) hr
+      (matrix_smul (context o) hc hu))) (by
+        fin_cases o <;> fin_cases n <;>
+          first | exact False.elim (hn rfl) | decide)
 
 theorem gp_right_unit (o : Fin 2) (n : Fin 6) :
     (refR (physicalBase o) (graphOther o)+
       coord (physicalBase o) (graphOther o) (gp o n).1 (gp o n).2 •
         refU (physicalBase o) (graphOther o)).det≠0 := by
-  have hr := (GraphRankCross.right_regular o).r
-  have hu := (GraphRankCross.right_regular o).u
-  rw [GraphPivot.physical_refR] at hr
-  rw [GraphPivot.physical_refU] at hu
-  have hc := gp_coord_at o n (GraphRankLocal.other_regular o)
-  exact regular_ne o (matrix_det (context o) (matrix_add (context o) hr
-    (matrix_smul (context o) hc hu))) (by fin_cases o <;> fin_cases n <;> decide)
+  by_cases hn : n=2
+  · subst n
+    let b := physicalBase o
+    have op : OpenChart b (diagonalInput b) (graphRoot o) (graphOther o) :=
+      GraphAxis.physical_graph_chart o 0 b.A⁻¹
+    exact central_reference_det_ne_of_rank b (graph_sample_certificate o).2.2
+      (graphOther o) _ _ op.refR
+  · have hr := (GraphRankCross.right_regular o).r
+    have hu := (GraphRankCross.right_regular o).u
+    rw [GraphPivot.physical_refR] at hr
+    rw [GraphPivot.physical_refU] at hu
+    have hc := gp_coord_at o n (GraphRankLocal.other_regular o)
+    exact regular_ne o (matrix_det (context o) (matrix_add (context o) hr
+      (matrix_smul (context o) hc hu))) (by
+        fin_cases o <;> fin_cases n <;>
+          first | exact False.elim (hn rfl) | decide)
 
 theorem odd_affine_swap {K : Type*} [Field K] [CharZero K] [DecidableEq K]
     (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) (hne : l≠m) :
@@ -226,9 +234,9 @@ theorem actual_graph_left_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) :
   let l := graphRoot o
   let m := graphOther o
   have op : OpenChart b (diagonalInput b) l m := physical_graph_chart o 0 b.A⁻¹
-  apply coefficients_of_six_points b op.graph l m op.distinct _
+  apply coefficients_of_five_points b op.graph l m op.distinct _
     (graph_sample_certificate o).2.2 _ k
-  intro n
+  intro n _
   exact graph_plane_reduced_cross op (gp o n).1 (gp o n).2
     (gp_D_ne o n) (gp_Dt_ne o n) (gp_Lg_ne o n) (gp_phi o n)
     (gm_open o n) (gm_delta o n) (gp_left_unit o n)
@@ -244,9 +252,9 @@ theorem actual_graph_right_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) :
   let l := graphRoot o
   let m := graphOther o
   have op : OpenChart b (diagonalInput b) l m := physical_graph_chart o 0 b.A⁻¹
-  apply coefficients_of_six_points b op.graph l m op.distinct _
+  apply coefficients_of_five_points b op.graph l m op.distinct _
     (graph_sample_certificate o).2.2 _ k
-  intro n
+  intro n _
   let a := (gp o n).1
   let t := (gp o n).2
   have hc := graph_plane_chart_cubic op a t (gp_D_ne o n) (gp_Dt_ne o n)

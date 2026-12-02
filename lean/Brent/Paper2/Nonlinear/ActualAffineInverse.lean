@@ -162,6 +162,12 @@ theorem actual_block (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     rw [hAC,Matrix.trace_mul_comm,show L*(Li*C)=C by rw [← mul_assoc,hLi,one_mul]]
     exact hCt
 
+/-- The physical trace coefficient is exactly the trace of its even block. -/
+theorem refS_trace (b : GraphBase K) (x : K) :
+    refS b x=Matrix.trace (block (refA b x) 0)/2 := by
+  simp only [refS, Matrix.trace, Matrix.diag, block, Fin.val_zero,
+    Nat.mul_zero, Nat.zero_add]
+
 theorem actual_quadratic (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
     (hr : b.r≠0) (hR : (refR b x).det≠0)
@@ -173,19 +179,19 @@ theorem actual_quadratic (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   let P := pf Z/pf G
   have h0 := actual_block b u x hd hc hr hR hL 0
   have h1 := actual_block b u x hd hc hr hR hL 1
+  dsimp only at h0 h1
   rw [← pfG_common b u x,← pfZ_common b u hd hc hr,
       ← mixed_common b u hd hc hr x] at h1
   have hS : refS b x=S := by
-    change Matrix.trace (block (refA b x) 0)/2=S
-    rw [h0.2]
+    rw [refS_trace, h0.2]
     change 2*S/2=S
     ring
   have hB : refB b x=P := by
     unfold refB
     rw [hS]
-    have h := congrArg (fun M : M4 => M 0 0) h0.1
-    change (block (refA b x) 0*block (refA b x) 0) 0 0=
-      (S • block (refA b x) 0-P • (1 : M4)) 0 0 at h
+    have hq0 : block (refA b x) 0*block (refA b x) 0=
+        S • block (refA b x) 0-P • (1 : M4) := h0.1
+    have h := congrArg (fun M : M4 => M 0 0) hq0
     rw [← block_mul _ _ (A_even b u x hd hR hL) 0] at h
     simp [block,Matrix.sub_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] at h ⊢
     linear_combination -h
@@ -212,8 +218,9 @@ theorem actual_left (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
     rw [AffineReferenceInverse.H,Matrix.add_mul,one_mul,Matrix.smul_mul,hAR]
   have hJ : AffineReferenceInverse.J (refA b x) (refJ0 b x) (refS b x) c=
       refJ0 b x+c • refJ1 b x := by
-    simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,
-      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul] <;> module
+    simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,Matrix.mul_add,
+      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul]
+    abel
   rw [← hH,← hJ]
   exact AffineReferenceInverse.left _ _ _ _ _ _
     (actual_quadratic b u x hd hc hr hR hL) (reference_inverse b x hR)
@@ -230,8 +237,9 @@ theorem actual_right (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
     rw [AffineReferenceInverse.H,Matrix.add_mul,one_mul,Matrix.smul_mul,hAR]
   have hJ : AffineReferenceInverse.J (refA b x) (refJ0 b x) (refS b x) c=
       refJ0 b x+c • refJ1 b x := by
-    simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,
-      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul] <;> module
+    simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,Matrix.mul_add,
+      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul]
+    abel
   rw [← hH,← hJ]
   exact AffineReferenceInverse.right _ _ _ _ _ _
     (actual_quadratic b u x hd hc hr hR hL) (reference_inverse_left b x hR)
@@ -316,10 +324,10 @@ theorem refS_pf_block (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   have h0 := (actual_block b u x hd hc hr hR hL 0).2
   have h : refS b x=mixed (block (Gfull b x) 0)
       (block (weightedZ b) 0)/pf (block (Gfull b x) 0) := by
-    change Matrix.trace (block (refA b x) 0)/2=_
-    rw [h0]
+    rw [refS_trace, h0]
     ring
-  fin_cases g
+  have hg : g = 0 ∨ g = 1 := by omega
+  rcases hg with rfl | rfl
   · exact h
   · rw [← pfG_common b u x,← mixed_common b u hd hc hr x]
     exact h
@@ -357,9 +365,9 @@ theorem pfAdj_J1 (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     rw [refU,cache_eq,cache_eq]
     exact even_mul (even_inv (L_even b x) hL) (Z_even b u hd)
   have hJ : J=Ri*(refS b x • (1 : M4)-A) := by
+    have hJe : even (refJ0 b x) := even_inv (reference_even b x) hR
     dsimp [J,refJ1]
-    rw [cache_eq,block_mul _ _ (even_inv (reference_even b x) hR),
-      block_sub,block_smul,block_one] <;> rfl
+    rw [cache_eq,block_mul _ _ hJe,block_sub,block_smul,block_one] <;> rfl
   have hGs : G.transpose= -G := by
     dsimp [G]
     rw [← block_transpose,G_skew] <;> rfl
@@ -369,14 +377,14 @@ theorem pfAdj_J1 (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   have hS : pf G*refS b x=mixed G Z := by
     rw [refS_pf_block b u x hd hc hr hR hL g]
     change pf G*(mixed G Z/pf G)=mixed G Z
-    field_simp [pfG_ne b x hR hL g]
+    have hp : pf G≠0 := pfG_ne b x hR hL g
+    rw [← mul_div_assoc, mul_div_cancel_left₀ _ hp]
   have hleft : G*(pf G • J)=
       (mixed G Z) • L-Z*(PfaffianAdjugate.adj (entries G)*L) := by
     calc
       _ = pf G • (L*(R*Ri)*(refS b x • (1 : M4)-A)) := by
         rw [hG,hJ,Matrix.mul_smul]
-        congr 1
-        noncomm_ring
+        simp only [mul_assoc]
       _ = pf G • (refS b x • L-Z*Ri) := by
         rw [hRi,mul_one,Matrix.mul_sub,Matrix.mul_smul,mul_one,hA,
           ← mul_assoc,hU]
@@ -385,6 +393,7 @@ theorem pfAdj_J1 (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   have heq : G*(pf G • J)=G*(PfaffianAdjugate.adj (entries Z)*L) := by
     rw [hleft,← mul_assoc Z,← mul_assoc G]
     have h := congrArg (fun M : M4 => M*L) (pfAdj_mixed G Z hGs hZs)
+    dsimp only at h
     rw [Matrix.add_mul,Matrix.smul_mul,one_mul] at h
     exact (eq_sub_of_add_eq h).symm
   have hGI : (Ri*Li)*G=1 := by

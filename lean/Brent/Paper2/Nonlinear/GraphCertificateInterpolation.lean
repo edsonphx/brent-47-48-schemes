@@ -1,5 +1,9 @@
 import Brent.Paper2.Nonlinear.GraphFivePointInterpolation
-import Brent.Paper2.Nonlinear.GraphCertificateSecants
+import Brent.Paper2.UnitDeterminantCancellation
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-! Six characteristic-zero graph points suffice for the actual
 quadratic cross remainder. The proof uses the affine coordinate
@@ -18,17 +22,17 @@ theorem coords_injective (b : GraphBase K) (u : GraphOpen b)
     (hc : coord b l a t=coord b l a' t')
     (hd : coord b m a t=coord b m a' t') :
     a=a' ∧ t=t' := by
-  unfold coord at hc hd
-  have hz : ((planeInput b a t).b-(planeInput b a' t').b)*(l-m)=0 := by
-    linear_combination hc-hd
-  have hb : (planeInput b a t).b=(planeInput b a' t').b :=
-    sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_right (sub_ne_zero.mpr hlm))
-  have ha : (planeInput b a t).a=(planeInput b a' t').a := by
-    linear_combination hc-l*hb
-  apply planeInput_injective b u
-  change Input.mk 0 (planeInput b a t).a (planeInput b a t).b =
-    Input.mk 0 (planeInput b a' t').a (planeInput b a' t').b
-  rw [ha,hb]
+  have hD := coordDet_ne b u l m hlm
+  rw [coord_line b l a t,coord_line b l a' t'] at hc
+  rw [coord_line b m a t,coord_line b m a' t'] at hd
+  have ha : (a-a')*coordDet b l m=0 := by
+    unfold coordDet
+    linear_combination (ct b m)*hc-(ct b l)*hd
+  have ht : (t-t')*coordDet b l m=0 := by
+    unfold coordDet
+    linear_combination (cx b l)*hd-(cx b m)*hc
+  exact ⟨sub_eq_zero.mp ((mul_eq_zero.mp ha).resolve_right hD),
+    sub_eq_zero.mp ((mul_eq_zero.mp ht).resolve_right hD)⟩
 
 /-- The two root coordinates really are arbitrary independent affine
 coordinates on the C161 plane. -/
@@ -121,11 +125,16 @@ theorem coefficients_of_six_points (b : GraphBase K) (u : GraphOpen b)
     CrossCoefficient.mon,Fin.sum_univ_succ] at h10 hN10 h01 h0N1 h11
   change M k i j=0
   fin_cases k
-  · linear_combination (h10-hN10)/2
-  · linear_combination (h01-h0N1)/2
-  · linear_combination (h10+hN10)/2
-  · linear_combination h11-h10-h01
-  · linear_combination (h01+h0N1)/2
+  · change M 0 i j=0
+    linear_combination (h10-hN10)/2
+  · change M 1 i j=0
+    linear_combination (h01-h0N1)/2
+  · change M 2 i j=0
+    linear_combination (h10+hN10)/2
+  · change M 3 i j=0
+    linear_combination h11-h10-h01
+  · change M 4 i j=0
+    linear_combination (h01+h0N1)/2
 
 end
 end Brent.Paper2.Nonlinear.Receiving.GraphCertificate
