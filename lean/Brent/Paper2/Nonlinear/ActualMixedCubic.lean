@@ -217,7 +217,7 @@ theorem actual_mixed_direction (b : GraphBase K) (v : Input K)
   obtain ⟨hs,ht⟩ := mix_moments b l m hne
   change a+d=Ea b at hs
   change l*a+m*d=Ec b at ht
-  have h1 : -a-d=p*Ec b := by linear_combination -hs+hp
+  have h1 : -a-d=p*Ec b := by linear_combination -hs-hp
   have h2 : -a*l-d*m= -Ec b := by linear_combination -ht
   change d • (-refU b l)+(-a) • refU b m=_
   rw [← PhysicalReference.resolvent_binding b u hd l hlL hl,
