@@ -1,3 +1,7 @@
+import CyclicAlternatingFormsAudit
+import CyclicBasisTransportAudit
+import TracefreeQuadraticDivisionAudit
+import QuadraticTangentReductionAudit
 import PolynomialMatrixExtensionAudit
 import QuinticCofactorPencilAudit
 import QuinticCoefficientSamplingAudit

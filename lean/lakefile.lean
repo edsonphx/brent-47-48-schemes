@@ -189,3 +189,15 @@ lean_lib QuarticQuadraticRemainderAudit
 
 @[default_target]
 lean_lib QuadraticRemainderUnitsAudit
+
+@[default_target]
+lean_lib CyclicAlternatingFormsAudit
+
+@[default_target]
+lean_lib CyclicBasisTransportAudit
+
+@[default_target]
+lean_lib TracefreeQuadraticDivisionAudit
+
+@[default_target]
+lean_lib QuadraticTangentReductionAudit
