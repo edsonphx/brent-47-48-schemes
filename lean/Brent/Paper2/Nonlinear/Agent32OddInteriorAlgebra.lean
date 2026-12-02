@@ -113,8 +113,8 @@ theorem centralizer_block_action (a j p : B8 (A:=A))
     (comm16 (block a g)*kron 1 (block j g).transpose).mulVec (vec (block p g))=0 := by
   apply centralizer_action
   have hb := congrArg (fun M : B8 (A:=A) => block M g) h.eq
-  rw [block_left_even _ _ ha,block_right_even _ _ ha,block_right_even _ _ hj,
-    block_right_even _ _ hj] at hb
+  simp only [block_left_even a (p*j) ha g,block_right_even (p*j) a ha g,
+    block_right_even p j hj g] at hb
   exact hb
 
 /-- The trace rows are four per chart, summed over both even
@@ -129,7 +129,7 @@ theorem trace_blocks (a p : B8 (A:=A)) (hp : Even8 p) :
     Matrix.trace (a*p)=
       ∑ g : Fin 2,∑ e : Fin 16,vec (block a.transpose g) e*vec (block p g) e := by
   rw [trace_entry]
-  simp [Fin.sum_univ_succ,vec,block,Matrix.transpose_apply,hp] <;> ring
+  norm_num [Fin.sum_univ_succ,vec,block,Matrix.transpose_apply,hp] <;> ring
 
 /-- The exact sample matrices in both archived odd operators,
 now over an arbitrary commutative ring. -/
