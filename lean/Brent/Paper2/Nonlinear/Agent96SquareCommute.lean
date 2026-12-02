@@ -9,7 +9,7 @@ No numerical vanishing is used. -/
 namespace Brent.Paper2.Nonlinear.Agent96SquareCommute
 open Residual Receiving
 open ActualReceiverCyclic (gen gen_grade ref_grade)
-open ActualReceiverRemainder (M value iRef iRef_nonzero)
+open ActualReceiverRemainder (value iRef iRef_nonzero)
 open Agent76FinalClosure (slice defect)
 open CubicBalance (blockAt blockAt_mul off_zero even_inv)
 open RelativeSpectralCoordinates (Graded rowData)
@@ -17,7 +17,7 @@ noncomputable section
 
 /-- Actual inverse reference is even. -/
 theorem inverse_even : CubicBalance.even (inv iRef) := by
-  apply even_inv _ _ iRef_nonzero
+  apply even_inv _ iRef_nonzero
   intro i j h
   apply ref_grade i j
   have hi := i.isLt
@@ -89,22 +89,22 @@ theorem original_first_of_cross
   let B := N 0*Fref
   have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
   have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
-  have hH : H=W+(emm-ell) • (1 : Agent33MarkedDescentField.M) := by
+  have hH : H=W+(emm-ell) • (1 : Agent33MarkedDescentChart.M) := by
     dsimp [H,W]
     rw [← even_binding.1,← even_binding.2,Matrix.add_mul,Matrix.add_mul,
       Matrix.smul_mul,Matrix.smul_mul,hIF]
     module
-  have hWJ : W*J=ql • (1 : Agent33MarkedDescentField.M) := by
+  have hWJ : W*J=ql • (1 : Agent33MarkedDescentChart.M) := by
     dsimp [W,J]
     calc
       _ = Hl*(Fref*Iref)*Jl := by noncomm_ring
       _ = _ := by rw [hFI,mul_one,inverse_left.1]
-  have hJW : J*W=ql • (1 : Agent33MarkedDescentField.M) := by
+  have hJW : J*W=ql • (1 : Agent33MarkedDescentChart.M) := by
     dsimp [J,W]
     calc
       _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
       _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hTriple (X Y : Agent33MarkedDescentField.M) :
+  have hTriple (X Y : Agent33MarkedDescentChart.M) :
       (X*Fref)*(Iref*Jl)*(Y*Fref)=(X*Jl*Y)*Fref := by
     calc
       _ = (X*(Fref*Iref)*Jl*Y)*Fref := by noncomm_ring
@@ -116,12 +116,12 @@ theorem original_first_of_cross
     simp only [hTriple,he,sub_self]
   have hb := Agent46FinalTheorem.single_cross W H J B ql (emm-ell)
     ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hH hWJ hJW hx
-  have hW : W=V 0*Fref+ell • (1 : Agent33MarkedDescentField.M) := by
+  have hW : W=V 0*Fref+ell • (1 : Agent33MarkedDescentChart.M) := by
     dsimp [W]
     rw [← even_binding.1,Matrix.add_mul,Matrix.smul_mul,hIF]
   have hB : B=qoActual • (V 2*Fref) := by
     simpa [B,ActualNumerators.oddIndex,Matrix.smul_mul] using
-      congrArg (fun X : Agent33MarkedDescentField.M => X*Fref) (odd_binding_actual 0)
+      congrArg (fun X : Agent33MarkedDescentChart.M => X*Fref) (odd_binding_actual 0)
   have he := hb.eq
   rw [hW,hB] at he
   simp only [Matrix.mul_smul,Matrix.smul_mul] at he
