@@ -490,3 +490,8 @@ import Brent.Paper2.Nonlinear.ActualSpectralReferenceDet
 import Brent.Paper2.Nonlinear.SpectralCofactorBilinear
 import Brent.Paper2.Nonlinear.SpectralCofactorSource
 import Brent.Paper2.Nonlinear.SpectralCofactorTraceBinding
+import Brent.Paper2.Nonlinear.WeightedSpectralQuartic
+import Brent.Paper2.Nonlinear.WeightedCrossProjector
+import Brent.Paper2.Nonlinear.WeightedCrossRank
+import Brent.Paper2.Nonlinear.MappedActualCubic
+import Brent.Paper2.Nonlinear.ActualWeightedSpectral
