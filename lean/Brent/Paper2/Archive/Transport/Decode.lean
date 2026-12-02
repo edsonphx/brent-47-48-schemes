@@ -59,12 +59,28 @@ def decompress (a : Array Nat) : Array Nat := Id.run do
 
 def raw : Array Nat := decompress (decode64 payload)
 
+/-- Process the bytes from right to left using a tail-recursive left fold.
+This retains empty fields (including a trailing delimiter) and exactly the
+same ordering as the original right fold. In particular the 32892-byte
+archive need not build a right-fold call stack. -/
 def split (delimiter : Nat) (xs : List Nat) : List (List Nat) :=
-  xs.foldr (fun c acc =>
+  xs.reverse.foldl (fun acc c =>
     if c=delimiter then []::acc
     else match acc with
       | [] => [[c]]
       | a::as => (c::a)::as) [[]]
+
+/-- The change of evaluation strategy preserves the decoder on every
+input, not just on the archived payload. -/
+theorem split_eq_foldr (delimiter : Nat) (xs : List Nat) :
+    split delimiter xs =
+      xs.foldr (fun c acc =>
+        if c=delimiter then []::acc
+        else match acc with
+          | [] => [[c]]
+          | a::as => (c::a)::as) [[]] := by
+  unfold split
+  exact List.foldl_reverse
 
 def lines : Array (List Nat) := (split 10 raw.toList).toArray
 
@@ -132,15 +148,48 @@ def valid (s x : Factored) : Bool :=
     x.denominator.all (fun i =>
       decide (x.denominator.count i ≤ (s.numerator++x.numerator).count i))
 
+-- Each closed check is reduced independently by the kernel. Avoid
+-- duplicating the full decision reduction in the tactic elaborator.
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem data_sizes : (decode64 payload).size=12263 ∧ raw.size=32892 ∧
-    lines.size=981 ∧ (dictionary.toList.map List.length).sum=4756 := by decide
+private theorem encoded_size : (decode64 payload).size=12263 := by
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+private theorem decoded_size : raw.size=32892 := by
+  decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem line_count : lines.size=981 := by
+  decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem dictionary_term_count :
+    (dictionary.toList.map List.length).sum=4756 := by
+  decide +kernel
+
+theorem data_sizes : (decode64 payload).size=12263 ∧ raw.size=32892 ∧
+    lines.size=981 ∧ (dictionary.toList.map List.length).sum=4756 :=
+  ⟨encoded_size, decoded_size, line_count, dictionary_term_count⟩
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem tensor_clearing_valid :
+    ∀ i : Fin 512, valid scaleFraction (tensorFractions.getD i.val ⟨0,[],[]⟩)=true := by
+  decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+private theorem coefficient_clearing_valid :
+    ∀ i : Fin 198, valid clearFraction (coeffFractions.getD i.val ⟨0,[],[]⟩)=true := by
+  decide +kernel
+
 theorem clearing_valid :
     (∀ i : Fin 512, valid scaleFraction (tensorFractions.getD i.val ⟨0,[],[]⟩)=true) ∧
-    (∀ i : Fin 198, valid clearFraction (coeffFractions.getD i.val ⟨0,[],[]⟩)=true) := by decide
+    (∀ i : Fin 198, valid clearFraction (coeffFractions.getD i.val ⟨0,[],[]⟩)=true) :=
+  ⟨tensor_clearing_valid, coefficient_clearing_valid⟩
 
 end Brent.Paper2.Archive.ActualTransport
