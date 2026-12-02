@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorGraphData
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.numerator03_trace
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.numerator13_trace
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.numerator02_trace
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.amplitude_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.ratioNum_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.ratioDen_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.cgNum_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorGraphData.cgDen_sourceBase
