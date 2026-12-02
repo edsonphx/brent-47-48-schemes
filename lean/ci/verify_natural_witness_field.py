@@ -874,9 +874,12 @@ def decode_dependency_json(text, count):
     entries = data["imports"]
     require(isinstance(entries, list) and len(entries) == count, "Incomplete dependency JSON")
     headers = []
-    for entry in entries:
-        require(isinstance(entry, dict) and entry.get("errors") == [] and "result" in entry,
-                "Compiler reported an import-header parse/read error")
+    for index, entry in enumerate(entries):
+        require(isinstance(entry, dict), f"Malformed compiler import-header result {index}")
+        diagnostic = json.dumps(entry.get("errors"), ensure_ascii=False).encode("utf-8")[:4096]
+        diagnostic = diagnostic.decode("utf-8", errors="replace")
+        require(entry.get("errors") == [] and "result" in entry,
+                f"Compiler import-header result {index} failed: " + diagnostic)
         header = entry["result"]
         require(isinstance(header, dict) and set(header) == {"imports", "isModule"}
                 and type(header["isModule"]) is bool and isinstance(header["imports"], list),
@@ -1211,6 +1214,8 @@ def prepare_dependencies(root, output, receipts, compiler, prefix, units):
             "download_url": EXTERNAL_PIN["cache"]["download_url"],
             "files": downloaded, "sha256": digest_json(downloaded),
         })
+        require(time.monotonic() <= SETUP_DEADLINE,
+                "Dependency setup exceeded its overall 1200-second deadline")
         print(f"External closure frozen: {initial_staged['module_count']} modules; "
               f"{len(staged_bundles)} selected package bundles. Fresh project compilation follows.",
               flush=True)
@@ -1262,6 +1267,33 @@ def final_dependency_guard(state, prefix, receipts, failure=False):
         "toolchain_runtime_sha256": final_runtime["sha256"],
     }
 
+
+def emit_resource_summary(resources_path, label, stream=None):
+    """Read a bounded GNU time excerpt; never alter its complete resource receipt."""
+    stream = sys.stdout if stream is None else stream
+    label = str(label).encode("utf-8")[:200].decode("utf-8", errors="replace")
+    summary = None
+    try:
+        with resources_path.open("rb") as source:
+            source.seek(0, os.SEEK_END)
+            source.seek(max(0, source.tell() - 16384))
+            text = source.read(16384).decode("utf-8", errors="replace")
+        patterns = (
+            r"^\s*Maximum resident set size \(kbytes\):\s*(\d+)\s*$",
+            r"^\s*User time \(seconds\):\s*(\d+(?:\.\d+)?)\s*$",
+            r"^\s*System time \(seconds\):\s*(\d+(?:\.\d+)?)\s*$",
+        )
+        matches = [re.search(pattern, text, re.M) for pattern in patterns]
+        if all(match is not None and len(match[1]) <= 40 for match in matches):
+            rss, user, system = [match[1] for match in matches]
+            summary = f"peak RSS {rss} KiB; user {user} s; system {system} s"
+    except (OSError, UnicodeError):
+        pass
+    if summary is None:
+        summary = "resource summary unavailable; complete receipt retained when present"
+    print(f"[resources] {label}: {summary}.", file=stream, flush=True)
+
+
 def dependency_self_tests():
     def rejects(call, message):
         rejected = False
@@ -1288,6 +1320,16 @@ def dependency_self_tests():
     rejects(lambda: decode_dependency_json(
         '{"imports":[{"errors":["parse error"]}]}', 1),
         "Zero-exit compiler JSON error was accepted")
+    large_error = {"imports": [{"errors": ["PARSE_ERROR_DETAIL " + "\u03bb" * 10000]}]}
+    try:
+        decode_dependency_json(json.dumps(large_error), 1)
+    except VerificationFailure as error:
+        message = str(error)
+        require("result 0" in message and "PARSE_ERROR_DETAIL" in message
+                and 0 < len(message.encode("utf-8")) < 4608,
+                "Per-entry compiler error diagnostic lost its index/detail or exceeded its bound")
+    else:
+        raise VerificationFailure("Bounded compiler JSON diagnostic fixture was accepted")
     rejects(lambda: decode_dependency_json('{"imports":[{"errors":[]}]}', 1),
             "Missing compiler result was accepted")
     rejects(lambda: decode_dependency_json(valid, 2), "Truncated header array was accepted")
@@ -1422,11 +1464,42 @@ def self_test():
                    "import sys; sys.stdout.buffer.write(" + repr(payload.encode("utf-8"))
                    + "); sys.exit(7)"]
         rejected = False
+        original_failure = None
+        resource_capture = io.StringIO()
+        diagnostic_input_hashes = {}
+        resource_diagnostic_error = None
         try:
-            execute(command, directory, clean_environment(), failure_directory, 5)
-        except VerificationFailure:
+            try:
+                execute(command, directory, clean_environment(), failure_directory, 5)
+            finally:
+                for relative in ("output.log", "resources.txt"):
+                    diagnostic_input_hashes[relative] = digest_file(failure_directory / relative)
+                try:
+                    emit_resource_summary(failure_directory / "resources.txt",
+                                          "exit7-fixture", resource_capture)
+                except BaseException as error:
+                    resource_diagnostic_error = error
+        except VerificationFailure as error:
             rejected = True
+            original_failure = error
         require(rejected, "Compiler-failure fixture did not fail closed")
+        require(str(original_failure) == "Nonzero command exit: " + " ".join(command),
+                "Resource diagnostic replaced the original compiler failure")
+        require(resource_diagnostic_error is None, "Resource diagnostic unexpectedly raised")
+        resource_text = resource_capture.getvalue()
+        require(re.search(r"peak RSS \d+ KiB; user \d+(?:\.\d+)? s; system \d+(?:\.\d+)? s",
+                          resource_text) is not None
+                and 0 < len(resource_text.encode("utf-8")) <= 768
+                and len(resource_text.splitlines()) == 1,
+                "Actual exit7 resource diagnostic is absent or unbounded")
+        for relative, digest in diagnostic_input_hashes.items():
+            require(digest_file(failure_directory / relative) == digest,
+                    "Resource diagnostic changed the original compiler/resource log")
+        unavailable_capture = io.StringIO()
+        emit_resource_summary(directory / "missing-resources.txt",
+                              "missing-fixture", unavailable_capture)
+        require("resource summary unavailable" in unavailable_capture.getvalue(),
+                "Unavailable resource diagnostic did not remain nonfatal")
         failure = json.loads((failure_directory / "process.json").read_text())
         require(failure["exit_code"] == 7 and not failure["timed_out"]
                 and not failure["completed_successfully"], "Compiler-failure receipt self-test")
@@ -1647,6 +1720,11 @@ def verify(args):
                     pass
                 raise
             finally:
+                try:
+                    emit_resource_summary(receipts / (tag + "-compile/resources.txt"), name)
+                except BaseException:
+                    # Diagnostics must never replace a mathematical failure or acceptance guard.
+                    pass
                 unit_result.setdefault("output_after", bundle(build_root, name, require_olean=False))
                 write_json(receipt_path, unit_result)
                 write_json(receipts / "result.json", result)

@@ -20,7 +20,7 @@
     "lean/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
     "lean/ci/check_axioms.py": "6cf9f56f8432a03721e6836341df2f8b91bd7333c499742a1149745b34de41b6",
     "lean/ci/test_check_axioms.py": "76c4660db47f95737b4d4bc5bd1e8aeea32152b28ecada28d0bbc79b51585c29",
-    "lean/ci/verify_natural_witness_field.py": "f0a430a1b71617ff68d39ba3276456155743a3f94924ce7b8de7be4e6341bc45",
+    "lean/ci/verify_natural_witness_field.py": "7c093b13e28cc902d6f16b4ea7ebaa8a26d8c32445526df8fbdcf43be61a3282",
     ".github/workflows/natural-witness-field-verification.yml": "16f093ea82e56627de0898d56595ee173235c4315045b02e61226a24beade1af"
   },
   "external": {
