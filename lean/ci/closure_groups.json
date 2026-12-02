@@ -451,10 +451,21 @@
     "name": "gaussian-inverse-stages",
     "targets": [
       "Brent.Paper2.Residual.InverseReplay",
-      "Brent.Paper2.Residual.GaussianEliminationStages"
+      "Brent.Paper2.Residual.GaussianEliminationStages",
+      "Brent.Paper2.Residual.GaussianEliminationRows"
     ],
     "audits": [
-      "GaussianEliminationStagesAudit"
+      "GaussianEliminationStagesAudit",
+      "GaussianEliminationRowsAudit"
+    ]
+  },
+  {
+    "name": "residual-anchor-references",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorResidualReferences"
+    ],
+    "audits": [
+      "ActualAnchorResidualReferencesAudit"
     ]
   }
 ]

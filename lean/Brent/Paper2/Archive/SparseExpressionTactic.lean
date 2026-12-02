@@ -13,7 +13,7 @@ private def finLiteral (n i : Nat) : MetaM Expr := do
   let proof ← mkDecideProof (← mkLt ni nn)
   mkAppOptM ``Fin.mk #[some nn,some ni,some proof]
 
-private partial def reify (xs : Array Expr) (e : Expr) : MetaM Expr := do
+private partial def reify (xs : Array Expr) (e : Expr) : MetaM Expr := withIncRecDepth do
   let e := e.consumeMData
   for i in [:xs.size] do
     if e==xs[i]! then
@@ -50,6 +50,40 @@ private partial def reify (xs : Array Expr) (e : Expr) : MetaM Expr := do
     for i in [:xs.size] do
       if ← isDefEq e xs[i]! then
         return ← mkAppM ``Expression.atom #[← finLiteral xs.size i]
+    -- Weak-head reduction may expose the underlying class projections.
+    -- Recognize them by definitional equality with the same ring operations.
+    let type ← inferType e
+    for (value,ctor) in #[(0,``Expression.zero),(1,``Expression.one)] do
+      if ← isDefEq e (← mkNumeral type value) then
+        return mkApp (mkConst ctor) n
+    if e.isApp && e.appFn!.isApp then
+      let a := e.appFn!.appArg!
+      let b := e.appArg!
+      let ta ← inferType a
+      let tb ← inferType b
+      if (← isDefEq ta type) && (← isDefEq tb type) then
+        for (op,ctor) in #[( ``HAdd.hAdd,``Expression.add),
+            (``HSub.hSub,``Expression.subtract),(``HMul.hMul,``Expression.multiply)] do
+          if ← isDefEq e (← mkAppM op #[a,b]) then
+            return ← mkAppM ctor #[← reify xs a,← reify xs b]
+      if (← isDefEq ta type) && (← isDefEq tb (mkConst ``Nat)) then
+        if let some degree ← getNatValue? (← whnf b) then
+          if ← isDefEq e (← mkAppM ``HPow.hPow #[a,b]) then
+            return ← mkAppM ``Expression.power #[← reify xs a,mkNatLit degree]
+      if (← isDefEq ta (mkConst ``Nat)) && (← isDefEq tb type) then
+        if let some degree ← getNatValue? (← whnf a) then
+          if ← isDefEq e (← mkAppM ``HPow.hPow #[b,a]) then
+            return ← mkAppM ``Expression.power #[← reify xs b,mkNatLit degree]
+    if e.isApp then
+      let a := e.appArg!
+      if ← isDefEq (← inferType a) type then
+        if ← isDefEq e (← mkAppM ``Neg.neg #[a]) then
+          return ← mkAppM ``Expression.negate #[← reify xs a]
+      if let some value ← getNatValue? (← whnf a) then
+        if ← isDefEq e (← mkNumeral type value) then
+          return mkApp2 (mkConst ``Expression.natural) n (mkNatLit value)
+    let reduced ← withTransparency .default <| whnf e
+    if reduced != e then return ← reify xs reduced
     throwError "Unsupported sparse polynomial expression: {e}"
 
 syntax (name := sparseRing) "sparse_ring" "[" term,* "]" : tactic
@@ -63,6 +97,7 @@ elab_rules : tactic
     let xs ← xs.mapM instantiateMVars
     let left ← reify xs lhs
     let right ← reify xs rhs
+    IO.eprintln "Sparse expression reflection completed"
     let values ← mkListLit type xs.toList
     let coordinates ← withLocalDeclD `i (mkApp (mkConst ``Fin) (mkNatLit xs.size)) fun i => do
       mkLambdaFVars #[i] (← mkAppM ``List.get #[values,i])
@@ -77,6 +112,7 @@ elab_rules : tactic
     goal.assign proof
     replaceMainGoal [certificate.mvarId!]
     logInfo m!"Sparse polynomial certificate: checking {xs.size} variables in the kernel"
+    IO.eprintln "Checking the closed sparse certificate in the kernel"
     evalTactic (← `(tactic| decide +kernel))
 
 end Brent.Paper2.Archive.SparseExpression
