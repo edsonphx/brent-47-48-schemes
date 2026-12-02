@@ -626,5 +626,16 @@
       "ActualAnchorPackedMinorProductAudit",
       "ActualAnchorPackedMinorFirstRowsAudit"
     ]
+  },
+  {
+    "name": "gaussian-matrix-pivot",
+    "targets": [
+      "Brent.LinearAlgebra.MatrixRowOperations",
+      "Brent.LinearAlgebra.GaussianPivot"
+    ],
+    "audits": [
+      "MatrixRowOperationsAudit",
+      "GaussianPivotAudit"
+    ]
   }
 ]
