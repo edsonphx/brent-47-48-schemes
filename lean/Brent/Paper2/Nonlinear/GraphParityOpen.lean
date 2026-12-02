@@ -38,6 +38,7 @@ private theorem gauge_frames_of_coefficients (b : GraphBase K)
       (gauge b).h*(gauge b).h*b.z*(b.z+2)=F b.physical/(denB b.physical)^2 := by
     rw [hh, hd]
     unfold F
+    simp only [physical_z]
     field_simp [hdB] <;> ring
   have hav : (gauge b).av= -2*dn b.physical*(b.z+1)*(b.z+2)/F b.physical := by
     change -2*(gauge b).d*(b.z+1)*(b.z+2)/
@@ -53,6 +54,7 @@ private theorem gauge_frames_of_coefficients (b : GraphBase K)
     change 1+2*(gauge b).av+b.z*(gauge b).h*(gauge b).bv/(b.z+1)=_
     rw [hav, hh, hbv]
     unfold lvN
+    simp only [physical_z]
     field_simp [hdB, hF, hz] <;> ring
   constructor
   · change cache ((1+(gauge b).av) • (1 : M2 (K:=K))+
@@ -115,11 +117,13 @@ theorem graph_open (b : GraphBase K) (o : GraphOpen b) (htm : b.T-1≠0) :
     exact div_ne_zero (neg_ne_zero.mpr o.refl) (pow_ne_zero 8 o.physical.z1)
   have hB : (gauge c).B=(denB c.physical)⁻¹ • BN c.physical := by
     have he := BN_binding c.physical u hp
+    simp only [physical_A, physical_T, physical_z] at he
     rw [← hY] at he
     change cache (MarkedGraph.rawQ c.A c.T*inv (cache (graphY c.A c.T c.z c.y c.c)))=_
     rw [cache_eq, cache_eq, ← he, mul_assoc, inv_right _ hy, mul_one]
   have hBo : (gauge c).Bo=(denB c.physical*(c.z+1)^2)⁻¹ • ON c.physical := by
     have he := ON_binding c.physical u hp hm ht
+    simp only [physical_A, physical_T, physical_z] at he
     rw [← hY] at he
     change cache (had c.physical (MarkedGraph.rawQ c.A c.T)*
       inv (had c.physical (cache (graphY c.A c.T c.z c.y c.c))))=_

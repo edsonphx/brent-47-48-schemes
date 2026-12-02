@@ -656,3 +656,7 @@ import Brent.Paper2.Nonlinear.GraphParityPhysicalMatrices
 import Brent.Paper2.Nonlinear.ActualParityGraphOpen
 import Brent.Paper2.Nonlinear.ActualParityEtaTransport
 import Brent.Paper2.Nonlinear.MatrixCubicBezoutian
+import Brent.Paper2.Nonlinear.RulingTangentRemainder
+import Brent.Paper2.Nonlinear.SourceTangentAtZero
+import Brent.Paper2.Nonlinear.SourceBoundaryReciprocity
+import Brent.Paper2.Nonlinear.TangentBezoutCertificate
