@@ -21,6 +21,7 @@ also expose the transitive dependencies in the compiler output.
 
 open Lean in
 run_cmd do
+  let env ← getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let declarations : List Name := [
     ``Brent.Paper2.Spectral.bracket,
@@ -173,9 +174,12 @@ run_cmd do
     ``Brent.Paper2.Spectral.CoefficientDescent.descend_constant,
     ``Brent.Paper2.Spectral.CoefficientDescent.matrix_membership
   ]
+  -- The imported environment is fixed, so visit shared dependencies only once.
+  let mut state : Lean.CollectAxioms.State := {}
   for declaration in declarations do
-    let dependencies ← Lean.collectAxioms declaration
-    for dependency in dependencies do
+    let (_, nextState) := ((Lean.CollectAxioms.collect declaration).run env).run state
+    state := nextState
+    for dependency in state.axioms do
       unless allowed.contains dependency do
         throwError "Unexpected axiom {dependency} in {declaration}"
   logInfo m!"Spectral audit passed for {declarations.length} declarations."
