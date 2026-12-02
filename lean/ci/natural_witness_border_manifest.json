@@ -12,7 +12,7 @@
     "lean/ActualAnchorNaturalWitnessBorderAudit.lean": "90fe36b25f7cf65aa8ca5afddd632e734b49f815b1bf62633cfeee124856634e",
     "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderSum.lean": "0b56b841db3eddb5a218d7a87df8b88cedf5249db230907089c10ed72ee6ca6e",
     "lean/ActualAnchorNaturalWitnessBorderSumAudit.lean": "7ecd70a9d5ea3ad70142d32b07f0b9594f5b8d59adabd6e1ce298d1285aeef86",
-    "lean/ci/verify_core_natural_border.py": "d43e59514e72e12623e48ee0066c7f7656b010cd4630f65ea4aa684426ec262c",
+    "lean/ci/verify_core_natural_border.py": "3be8579170570c989c2e6a6aa0402f5b71c908a288e8238f630758375caf3a35",
     ".github/workflows/natural-witness-border-verification.yml": "fb55deacc1ef5f70166730103006c311e439ca5f84cb1e4145417ad471b33445",
     "lean/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
     "lean/ci/check_axioms.py": "6cf9f56f8432a03721e6836341df2f8b91bd7333c499742a1149745b34de41b6",

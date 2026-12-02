@@ -6,6 +6,7 @@ manifest records data and sources, not trusted mathematical conclusions.
 """
 import argparse
 import hashlib
+import io
 import json
 import os
 import pathlib
@@ -491,6 +492,33 @@ def transitive_imports(name, graph):
     return sorted(seen)
 
 
+def compiler_log_tail(log_path, byte_limit=8192, line_limit=40):
+    """Read a bounded diagnostic tail without changing its original receipt."""
+    try:
+        with log_path.open("rb") as stream:
+            stream.seek(0, os.SEEK_END)
+            size = stream.tell()
+            stream.seek(max(0, size - byte_limit))
+            raw = stream.read(byte_limit)
+    except OSError as error:
+        return "<compiler output log unavailable: " + type(error).__name__ + ">"
+    text = "\n".join(raw.decode("utf-8", errors="replace").splitlines()[-line_limit:])
+    # A partial UTF-8 sequence may expand when decoded with replacement. Rebound
+    # encoded output as well as the read, keeping the diagnostic strictly small.
+    text = text.encode("utf-8")[-byte_limit:].decode("utf-8", errors="ignore").strip()
+    return text or "<compiler output log is empty>"
+
+
+def emit_compiler_failure_tail(log_path, stream=None):
+    if stream is None:
+        stream = sys.stderr
+    print("----- compiler output tail (at most 8192 bytes / 40 lines) -----",
+          file=stream, flush=True)
+    print(compiler_log_tail(log_path), file=stream, flush=True)
+    print("----- complete compiler log remains in the receipt artifact -----",
+          file=stream, flush=True)
+
+
 def self_test():
     require(len(FAMILY) == 8 and len(MATHEMATICS) == 3 and len(AUDIT_COUNTS) == 3
             and sum(AUDIT_COUNTS.values()) == 9, "Family inventory self-test")
@@ -528,6 +556,43 @@ def self_test():
         require(rejected, "Path self-test did not reject " + path)
     with tempfile.TemporaryDirectory(prefix="core-witness-timeout-") as temporary:
         directory = pathlib.Path(temporary)
+        failure_directory = directory / "compiler-failure-fixture"
+        payload = ("COMPILER_START_MARKER\n"
+                   + ("stale diagnostic " + "\u03bb" * 100 + "\n") * 100
+                   + "COMPILER_ERROR_TAIL\n")
+        command = [sys.executable, "-c",
+                   "import sys; sys.stdout.buffer.write(" + repr(payload.encode("utf-8"))
+                   + "); sys.exit(7)"]
+        rejected = False
+        try:
+            execute(command, directory, clean_environment(), failure_directory, 5)
+        except VerificationFailure:
+            rejected = True
+        require(rejected, "Compiler-failure fixture did not fail closed")
+        failure = json.loads((failure_directory / "process.json").read_text())
+        require(failure["exit_code"] == 7 and not failure["timed_out"]
+                and not failure["completed_successfully"], "Compiler-failure receipt self-test")
+        failure_log = failure_directory / "output.log"
+        original_log_digest = digest_file(failure_log)
+        capture = io.StringIO()
+        emit_compiler_failure_tail(failure_log, capture)
+        diagnostic = capture.getvalue()
+        require("COMPILER_ERROR_TAIL" in diagnostic and "COMPILER_START_MARKER" not in diagnostic,
+                "Failure diagnostic must retain the tail and omit old output")
+        require(0 < len(diagnostic.encode("utf-8")) <= 8704
+                and len(diagnostic.splitlines()) <= 42, "Failure diagnostic exceeds its bound")
+        require(digest_file(failure_log) == original_log_digest,
+                "Failure diagnostic changed the captured compiler log")
+        empty_log = directory / "empty-compiler.log"
+        empty_log.write_text("")
+        capture = io.StringIO()
+        emit_compiler_failure_tail(empty_log, capture)
+        require("compiler output log is empty" in capture.getvalue(),
+                "Empty compiler log must have a nonempty diagnostic")
+        capture = io.StringIO()
+        emit_compiler_failure_tail(directory / "missing-compiler.log", capture)
+        require("compiler output log unavailable" in capture.getvalue(),
+                "Missing compiler log must have a nonempty diagnostic")
         child_path = directory / "child-pid.txt"
         child_code = "import time; time.sleep(60)"
         parent_code = (
@@ -699,6 +764,11 @@ def verify(args):
                 provisional.append((receipt_path, unit_result))
             except BaseException as error:
                 unit_result["error"] = type(error).__name__ + ": " + str(error)
+                try:
+                    emit_compiler_failure_tail(receipts / (tag + "-compile/output.log"))
+                except BaseException:
+                    # A diagnostic failure must never replace the original unit failure.
+                    pass
                 raise
             finally:
                 unit_result.setdefault("output_after", bundle(build_root, name, require_olean=False))
