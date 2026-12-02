@@ -142,4 +142,10 @@ theorem block_receiver (b : Base K) (h : Fin 4) (hh : h.val<2) :
     fin_cases h <;> fin_cases i <;> fin_cases j <;>
     norm_num [block,R,graded,Fin.ofNat] at *
 
+/-- The original total inverse preserves the physical parity blocks,
+including at singular matrices. -/
+theorem even_inv_total {A : M8 (K:=K)} (hA : even A) : even (inv A) :=
+  (even_commute _).mpr
+    (DonorCompatibility.commute_inverse_total _ _ ((even_commute _).mp hA))
+
 end Brent.Paper2.Nonlinear.Receiving.CubicBalance

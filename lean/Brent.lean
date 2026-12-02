@@ -657,3 +657,12 @@ import Brent.Paper2.Nonlinear.QuadraticRemainderUnits
 import Brent.Paper2.Nonlinear.PhysicalResolventUnits
 import Brent.Paper2.Nonlinear.RulingSourceEta
 import Brent.Paper2.Nonlinear.PhysicalEtaUnits
+import Brent.Paper2.Nonlinear.DonorCofactorFrame
+import Brent.Paper2.Nonlinear.QuinticCofactorPencil
+import Brent.Paper2.Nonlinear.DonorCofactorSourceDegree
+import Brent.Paper2.Nonlinear.DonorCofactorGrid
+import Brent.Paper2.Nonlinear.PolynomialMatrixExtension
+import Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension
+import Brent.Paper2.Residual.CertifiedInverseSingular
+import Brent.Paper2.Nonlinear.DonorReferenceRegularity
+import Brent.Paper2.Nonlinear.DonorGradedAssembly

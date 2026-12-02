@@ -941,5 +941,37 @@
     "audits": [
       "CubicIdentityChartEtaAudit"
     ]
+  },
+  {
+    "name": "bounded-donor-source-words",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorPolynomial",
+      "Brent.Paper2.Nonlinear.DonorGradedAssembly",
+      "Brent.Paper2.Nonlinear.DonorAlgebra"
+    ],
+    "audits": [
+      "DonorCofactorFrameAudit",
+      "DonorCofactorGridAudit",
+      "DonorCofactorPolynomialExtensionAudit",
+      "DonorCofactorSourceDegreeAudit",
+      "DonorCofactorWordAudit",
+      "PolynomialMatrixExtensionAudit",
+      "QuinticCofactorPencilAudit",
+      "DonorGradedAssemblyAudit",
+      "QuinticCoefficientSamplingAudit"
+    ]
+  },
+  {
+    "name": "total-donor-commutation",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorAlgebra",
+      "Brent.Paper2.Nonlinear.CubicBalance",
+      "Brent.Paper2.Nonlinear.DonorCompatibility"
+    ],
+    "audits": [
+      "CertifiedInverseSingularAudit",
+      "DonorTotalCommutationAudit",
+      "TotalDonorBalanceAudit"
+    ]
   }
 ]

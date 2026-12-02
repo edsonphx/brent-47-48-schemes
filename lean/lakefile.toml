@@ -113,3 +113,39 @@ name = "PhysicalEtaUnitsAudit"
 
 [[lean_lib]]
 name = "CubicIdentityChartEtaAudit"
+
+[[lean_lib]]
+name = "CertifiedInverseSingularAudit"
+
+[[lean_lib]]
+name = "DonorCofactorFrameAudit"
+
+[[lean_lib]]
+name = "DonorCofactorGridAudit"
+
+[[lean_lib]]
+name = "DonorCofactorPolynomialExtensionAudit"
+
+[[lean_lib]]
+name = "DonorCofactorSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorCofactorWordAudit"
+
+[[lean_lib]]
+name = "DonorTotalCommutationAudit"
+
+[[lean_lib]]
+name = "PolynomialMatrixExtensionAudit"
+
+[[lean_lib]]
+name = "QuinticCofactorPencilAudit"
+
+[[lean_lib]]
+name = "TotalDonorBalanceAudit"
+
+[[lean_lib]]
+name = "DonorGradedAssemblyAudit"
+
+[[lean_lib]]
+name = "QuinticCoefficientSamplingAudit"

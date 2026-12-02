@@ -33,4 +33,26 @@ theorem det_nonzero_of_submatrix_mul_certified
   rw [certified_eq_zero_of_det_eq_zero B hz, mul_zero] at h
   exact h (by simp)
 
+/-- The executable fast path changes no mathematical value, including
+on singular matrices. -/
+theorem certified_eq_adjugate (A : M (K:=K) (n:=n)) :
+    certified A=adjInverse A := by
+  by_cases h : A.det=0
+  · rw [certified_eq_zero_of_det_eq_zero A h]
+    simp only [adjInverse,h,inv_zero,zero_smul]
+  · exact certified_of_left A (adjInverse A) (adjInverse_left A h)
+
+/-- Scalar extension of the original total inverse requires no
+reference-determinant premise. -/
+theorem map_certified_total {L : Type*} [Field L] [DecidableEq L]
+    (f : K →+* L) (A : M (K:=K) (n:=n)) :
+    (certified A).map f=certified (A.map f) := by
+  by_cases h : A.det=0
+  · have ht : (A.map f).det=0 := by
+      rw [← RingHom.mapMatrix_apply,← RingHom.map_det,h,map_zero]
+    rw [certified_eq_zero_of_det_eq_zero A h,certified_eq_zero_of_det_eq_zero (A.map f) ht]
+    ext i j
+    exact map_zero f
+  · exact map_certified f A h
+
 end Brent.Paper2.Residual.InverseReplay
