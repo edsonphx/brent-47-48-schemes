@@ -45,6 +45,7 @@ import PackedNaturalDotAudit
 import GaussianInverseUniquenessAudit
 import EvenPencilFrameAudit
 import EvenPencilCoreAudit
+import PhysicalSourceNaturalityAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

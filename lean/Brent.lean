@@ -180,3 +180,4 @@ import Brent.Paper2.Residual.GaussianPivotNormalization
 import Brent.Paper2.Residual.RelativeReceivingRoot
 import Brent.Arithmetic.PackedNaturalDot
 import Brent.Paper2.Residual.GaussianInverseUniqueness
+import Brent.Paper2.Nonlinear.MarkedDescentNaturality

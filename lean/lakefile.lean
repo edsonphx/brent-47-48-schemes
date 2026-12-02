@@ -137,3 +137,6 @@ lean_lib EvenPencilFrameAudit
 
 @[default_target]
 lean_lib EvenPencilCoreAudit
+
+@[default_target]
+lean_lib PhysicalSourceNaturalityAudit
