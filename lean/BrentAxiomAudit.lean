@@ -55,6 +55,9 @@ import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
 import PackedModularWitnessAudit
 import RationalReductionArithmeticAudit
+import RationalReductionInverseAudit
+import RationalReductionMatrixBindingAudit
+import RationalReductionDualNumbersAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

@@ -196,3 +196,6 @@ import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.RulingGraphDirection
 import Brent.Paper2.Nonlinear.PackedModularWitness
 import Brent.Paper2.Residual.RationalReductionArithmetic
+import Brent.Paper2.Residual.RationalReductionInverse
+import Brent.Paper2.Residual.RationalReductionMatrixBinding
+import Brent.Paper2.Residual.RationalReductionDualNumbers

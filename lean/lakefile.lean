@@ -176,3 +176,12 @@ lean_lib PackedModularWitnessAudit
 
 @[default_target]
 lean_lib RationalReductionArithmeticAudit
+
+@[default_target]
+lean_lib RationalReductionInverseAudit
+
+@[default_target]
+lean_lib RationalReductionMatrixBindingAudit
+
+@[default_target]
+lean_lib RationalReductionDualNumbersAudit
