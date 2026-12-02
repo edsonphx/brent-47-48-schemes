@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.GraphScalarCoordinates
 import Mathlib.LinearAlgebra.Matrix.Notation
 
@@ -19,3 +20,9 @@ def had (A T : F) : Matrix (Fin 2) (Fin 2) F :=
      -(T-1)/(T+1),(A+T)/(A-T)]
 
 end Brent.Paper2.MarkedGraph
+
+namespace Brent.Paper2.Nonlinear.Receiving
+variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
+def graphY (A T z y c : K) : M2 (K := K) :=
+  z • MarkedGraph.rawP A T c+y • MarkedGraph.rawQ A T
+end Brent.Paper2.Nonlinear.Receiving

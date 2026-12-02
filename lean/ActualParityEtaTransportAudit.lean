@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.ActualParityEtaTransport
+
+#print axioms Brent.Paper2.Residual.ActualParityEtaTransport.etaTrace_nonzero
+#print axioms Brent.Paper2.Residual.ActualParityEtaTransport.transformed_eta_den_nonzero
+#print axioms Brent.Paper2.Residual.ActualParityEtaTransport.dual_eta_matrix
+#print axioms Brent.Paper2.Residual.ActualParityEtaTransport.actual_eta_column_transport

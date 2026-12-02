@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.ActualParityGraphOpen
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphParityOpen.graph_open
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.original_T_minus_one_nonzero
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.dual_graph_open
+#print axioms Brent.Paper2.Residual.ActualParityReceivingCoefficients.actual_dual_boundary_weights

@@ -1,3 +1,4 @@
+import Brent.Paper2.GraphMatrixCoordinates
 import Brent.Paper2.Nonlinear.RootFreeEven
 import Brent.Paper2.Nonlinear.BoundaryPlane
 
@@ -24,8 +25,6 @@ theorem inv2 (M : M2 (K:=K)) (h : det M≠0) :
   apply inv_of_right
   rw [Matrix.mul_smul,adj_left,smul_smul,inv_mul_cancel₀ h,one_smul]
 
-def graphY (A T z y c : K) : M2 :=
-  z • MarkedGraph.rawP A T c+y • MarkedGraph.rawQ A T
 def graphNumer (A T z y c : K) : M2 :=
   MarkedGraph.rawQ A T*adj (graphY A T z y c)
 
