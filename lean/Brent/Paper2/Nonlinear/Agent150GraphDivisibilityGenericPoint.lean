@@ -14,7 +14,7 @@ variable {E : Type*} [Field E] [CharZero E] [DecidableEq E]
 def coeffEmbedding (g : SlopeField K →+* E) : K →+* E :=
   g.comp ((algebraMap (Polynomial K) (SlopeField K)).comp Polynomial.C)
 def slopeX (g : SlopeField K →+* E) : E :=
-  g (algebraMap (Polynomial K) (SlopeField K) X)
+  g (algebraMap (Polynomial K) (SlopeField K) Polynomial.X)
 def liftedCoord (b : GraphBase K) (l : K)
     (g : SlopeField K →+* E) (t : E) : E :=
   coeffEmbedding g (coord0 b l)+
@@ -60,8 +60,8 @@ theorem scalarFive_zero_at_slope (b : GraphBase K) (u : GraphOpen b)
     dsimp only [P0,P1,P2,P3,P4,P5]
     simp only [map_add,map_mul,map_pow,map_ofNat]
     linear_combination hzero
-  have hP : g (f (C P0))+g (f (C P1*X+C P2))*t+
-      g (f (C P3*X^2+C P4*X+C P5))*t^2=0 := by
+  have hP : g (f (Polynomial.C P0))+g (f (Polynomial.C P1*Polynomial.X+Polynomial.C P2))*t+
+      g (f (Polynomial.C P3*Polynomial.X^2+Polynomial.C P4*Polynomial.X+Polynomial.C P5))*t^2=0 := by
     simp only [map_add,map_mul,map_pow]
     change φ P0+(φ P1*x+φ P2)*t+
       (φ P3*x^2+φ P4*x+φ P5)*t^2=0
