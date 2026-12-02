@@ -835,11 +835,12 @@
   {
     "name": "relative-receiving-root",
     "targets": [
-      "Brent.Paper2.Residual.RelativeReceivingRoot"
+      "Brent.Paper2.Residual.RelativeAggregateRegular"
     ],
     "audits": [
       "RelativeMovingRegularAudit",
-      "RelativeReceivingRootAudit"
+      "RelativeReceivingRootAudit",
+      "RelativeAggregateRegularAudit"
     ]
   }
 ]

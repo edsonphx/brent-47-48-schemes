@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.RationalAnchorData
 import Brent.Paper2.Residual.GradedSpectralCoordinates
 import Brent.Paper2.Nonlinear.EtaArchive
 import Brent.Paper2.Residual.ActualAnchorPhysical
@@ -10,14 +11,10 @@ namespace Brent.Paper2.Residual.RationalAnchor
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
 open Brent.Paper2.Nonlinear.Receiving
-abbrev M := Matrix I I Rat
-abbrev Slices := I → M
 abbrev F := ActualAnchor.F
 local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
 
 def parity := ActualAnchor.parity
-def T (g : Fin 2) : Slices :=
-  fun k => cache (anchorAggregate g k)
 def packed (e : Nat) (A : M) (i : Fin 32) : Rat := A (row i) (col e i)
 def unpack (e : Nat) (v : Fin 32 → Rat) : M :=
   fun i j => if (i.val/4+j.val/4)%2=e then v (Fin.ofNat 32 (4*i.val+j.val%4)) else 0
