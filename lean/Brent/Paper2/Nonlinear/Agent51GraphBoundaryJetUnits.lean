@@ -70,7 +70,7 @@ theorem graphY_block_unit : IsUnit (blockAt8 (graphY o) 0 1) := by
 /-- Graph boundary cancellation to first order with the actual
 certified constant matrices. All determinants are supplied by the
 graph certificates; only genuine physical jet identities remain. -/
-theorem graph_finite_odd_jet
+theorem graph_finite_odd_jet_ratio_even
     (ch : Fin 2)
     (X Y H J N0 N1 T0 T1 D : Mat8 (DualNumber (GraphBoundary o)))
     (hx : X.map dualFst=graphX o)
@@ -81,7 +81,7 @@ theorem graph_finite_odd_jet
     (hd : D.map dualFst=graphD o)
     (hn0 : N0=T0*D) (hn1 : N1=T1*D)
     (ho0 : Odd8 N0) (ho1 : Odd8 N1)
-    (hXe : Even8 X) (hHe : Even8 H) (hJe : Even8 J)
+    (hXe : Even8 X)
     (hX0 : Commute X T0) (hX1 : Commute X T1)
     (hY0 : Commute Y T0) (hY1 : Commute Y T1)
     (hc0 : CommutatorIdentities.cross H J N0=0)
@@ -107,10 +107,32 @@ theorem graph_finite_odd_jet
     show (H*J)*(N*J)=(N*J)*(H*J)
     have he := sub_eq_zero.mp h
     simpa only [mul_assoc] using congrArg (fun M => M*J) he
-  exact finite_odd_of_units X Y (H*J) J N0 N1 T0 T1 D
+  exact finite_odd_of_units_ratio_even X Y (H*J) J N0 N1 T0 T1 D
     hTunit hDunit hJunit hn0 hn1 ho0 ho1 hXe
-    (CrossProjectorBinding.even8_mul hHe hJe) hYunit
+    hYunit
     hX0 hX1 hY0 hY1 (hcross N0 hc0) (hcross N1 hc1) hm
+
+
+/-- Compatibility interface; the moving reference parity assumptions are redundant. -/
+theorem graph_finite_odd_jet
+    (ch : Fin 2)
+    (X Y H J N0 N1 T0 T1 D : Mat8 (DualNumber (GraphBoundary o)))
+    (hx : X.map dualFst=graphX o)
+    (hy : Y.map dualFst=graphY o)
+    (hh : H.map dualFst=graphH o (other ch))
+    (hj : J.map dualFst=graphJ o ch)
+    (ht : T1.map dualFst=graphDonor o)
+    (hd : D.map dualFst=graphD o)
+    (hn0 : N0=T0*D) (hn1 : N1=T1*D)
+    (ho0 : Odd8 N0) (ho1 : Odd8 N1)
+    (hXe : Even8 X) (hHe : Even8 H) (hJe : Even8 J)
+    (hX0 : Commute X T0) (hX1 : Commute X T1)
+    (hY0 : Commute Y T0) (hY1 : Commute Y T1)
+    (hc0 : CommutatorIdentities.cross H J N0=0)
+    (hc1 : CommutatorIdentities.cross H J N1=0) :
+    CommutatorIdentities.odd N0 N1 J=0 := by
+  exact graph_finite_odd_jet_ratio_even o ch X Y H J N0 N1 T0 T1 D
+    hx hy hh hj ht hd hn0 hn1 ho0 ho1 hXe hX0 hX1 hY0 hY1 hc0 hc1
 
 end
 end Brent.Paper2.Nonlinear.Agent51GraphBoundary
