@@ -51,7 +51,7 @@ theorem matrix_sum_smul_binding {ι κ ν : Type*} [Fintype ν]
     ∀ i j, good (p:=p) ((∑ k, a k • A k) i j) ∧
       red (p:=p) ((∑ k, a k • A k) i j)=(∑ k, a' k • A' k) i j := by
   intro i j
-  simp only [Finset.sum_apply,Matrix.smul_apply,smul_eq_mul]
+  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
   have hg : ∀ k, good (p:=p) (a k*A k i j) :=
     fun k => good_mul (ha k).1 (hA k i j).1
   refine ⟨good_sum Finset.univ _ (fun k _ => hg k), ?_⟩
