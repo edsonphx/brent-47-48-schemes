@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.MarkedDescentChart
+import Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing
 
 /-! Final normalization. The chart unit is certified through a
 symmetric polynomial in the ORIGINAL normalized receiving matrix.
@@ -125,36 +126,16 @@ theorem ql_nonzero : ql≠0 := by
     rw [refA,cache_eq]
     change (U*RI)*R=U
     rw [mul_assoc,hIR,mul_one]
-  intro hz
-  have hzero : Hl*Jl=0 := by rw [inverse_left.1,hz,zero_smul]
-  have hJzero : Jl=0 := by
-    have he := congrArg (fun T : M => inv Hl*T) hzero
-    simpa only [← mul_assoc,inv_left _ Hl_nonzero,one_mul,mul_zero] using he
-  have he : (1 : M)+c • (s • (1 : M)-B)=0 := by
-    have he := congrArg (fun T : M => R*T) hJzero
-    rw [hJ,Matrix.mul_add,Matrix.mul_smul,← mul_assoc R RI,hRI,one_mul,mul_zero] at he
-    exact he
   have hs : (∑ i : Fin 4, B (Fin.ofNat 8 i.val) (Fin.ofNat 8 i.val))=2*s := by
     unfold s refS B
     ring
-  have ht := congrArg (fun T : M => ∑ i : Fin 4,
-      T (Fin.ofNat 8 i.val) (Fin.ofNat 8 i.val)) he
-  simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,
-    Matrix.one_apply_eq,Matrix.zero_apply,mul_one,Finset.sum_add_distrib,
-    Finset.mul_sum,Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,
-    Fintype.card_fin,nsmul_eq_mul,hs] at ht
-  have hc : 2+c*s=0 := by linear_combination ht/2
-  have hzH : (1 : M)+c • B=0 := by
-    have hscalar : ((2+c*s) • (1 : M))=0 := by rw [hc,zero_smul]
-    calc
-      _ = (2+c*s) • (1 : M)-((1 : M)+c • (s • (1 : M)-B)) := by module
-      _ = 0 := by rw [hscalar,he,sub_zero]
-  have hh : Hl=0 := by
-    -- Expand the factored form using the exact reference identity.
-    calc
-      Hl = ((1 : M)+c • B)*R := by rw [hH,Matrix.add_mul,one_mul,Matrix.smul_mul,hBR]
-      _ = 0 := by rw [hzH,zero_mul]
-  exact Hl_nonzero (by rw [hh,Matrix.det_zero])
+  apply AffineInverseScalarNonvanishing.scalar_nonzero_of_partial_trace
+    R RI B Hl Jl ql c s (fun i => Fin.ofNat 8 i.val) two_ne_zero
+    ?_ ?_ hRI inverse_left.1 Hl_nonzero hs
+  · rw [Matrix.add_mul,one_mul,Matrix.smul_mul,hBR]
+    exact hH
+  · rw [Matrix.mul_add,Matrix.mul_one,Matrix.mul_smul]
+    exact hJ
 
 theorem cancel_scalar (q : Extension) (hq : q≠0) (B C : M)
     (h : q • B=q • C) : B=C := by
