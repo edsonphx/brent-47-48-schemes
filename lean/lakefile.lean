@@ -4,6 +4,7 @@ open Lake DSL
 /- Run with: elan run leanprover/lean4:v4.29.1 lake build. -/
 package brent where
   version := v!"0.1.0"
+  moreLeanArgs := #["-s", "65536"]
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @
@@ -40,6 +41,12 @@ lean_lib SparseAlternatingInverseAudit
 
 lean_lib OrderedEigenframeAudit
 lean_lib OrderedJacobianAudit
+
+@[default_target]
+lean_lib GraphCoordinateAxiomAudit
+
+@[default_target]
+lean_lib FormalCoordinateFoundationsAudit
 
 @[default_target]
 lean_lib BrentAxiomAudit
