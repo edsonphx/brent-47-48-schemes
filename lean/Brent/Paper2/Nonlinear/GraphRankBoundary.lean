@@ -73,7 +73,7 @@ theorem scalar_source_regular (i : Fin 3) :
 
 theorem scalar_anchor (i : Fin 3) :
     Receiving.boundaryRow anchor (Receiving.gauge anchor) i 0=OddJet.mix i 0 := by
-  fin_cases i <;> decide
+  fin_cases i <;> decide +kernel
 
 def ea : L o :=
   baseFieldMap o (Receiving.ActualDonorCancellation.Ea base)
@@ -173,7 +173,7 @@ theorem coeff_regular :
     ModularRegularAt.sub (context o) (ModularRegularAt.add (context o) h1 hn) ht⟩
 
 theorem witness_coeff2_ne : coeff2 (witnessValue o)≠0 := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 def bs : L o := coeff1 (value o)/coeff2 (value o)
 def bt : L o := coeff0 (value o)/coeff2 (value o)
@@ -190,19 +190,19 @@ theorem bt_regular : At (context o) (bt o) (witnessBt o) :=
 theorem boundary_residue_line : ∀ t : Fin 2,
     -1/OddJet.em o+(-OddJet.el o/OddJet.em o)*(OddJet.boundaryPoints o t).1=
       (OddJet.boundaryPoints o t).2 := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem boundary_residue_quadratic : ∀ t : Fin 2,
     (OddJet.boundaryPoints o t).1^2+
       witnessBs o*(OddJet.boundaryPoints o t).1+witnessBt o=0 := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem boundary_discriminant_ne : (bs o)^2-4*bt o≠0 := by
   apply regular_ne o (ModularRegularAt.sub (context o)
     (ModularRegularAt.pow (context o) (bs_regular o) 2)
     (ModularRegularAt.mul (context o) (ModularRegularAt.nat (context o) 4)
       (bt_regular o)))
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 end
 end Brent.Paper2.Nonlinear.GraphRankBoundary

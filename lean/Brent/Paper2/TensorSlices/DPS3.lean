@@ -21,9 +21,9 @@ theorem dps_slice_3_1 :
 
 theorem dps_slice_3_2 :
     ∀ b c : MatEntry, dps48Int.entry (3, 2) b c =
-      16 * matrixMultiplicationEntry Int (3, 2) b c := by decide
+      16 * matrixMultiplicationEntry Int (3, 2) b c := by decide +kernel
 
 theorem dps_slice_3_3 :
     ∀ b c : MatEntry, dps48Int.entry (3, 3) b c =
-      16 * matrixMultiplicationEntry Int (3, 3) b c := by decide
+      16 * matrixMultiplicationEntry Int (3, 3) b c := by decide +kernel
 end Brent.Paper2

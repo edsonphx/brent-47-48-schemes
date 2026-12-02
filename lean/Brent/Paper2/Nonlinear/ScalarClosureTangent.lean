@@ -40,7 +40,7 @@ theorem weight_map {R S : Type*} [CommRing R] [CommRing S]
 
 theorem witness_slopes :
     qc OddRankWitness.witness=906 ∧
-    qd OddRankWitness.witness=257 := by decide
+    qd OddRankWitness.witness=257 := by decide +kernel
 
 def P {R : Type*} [CommRing R] (a : Data R)
     (i k : Fin 448) : MvPolynomial (Fin 2) R :=
@@ -57,7 +57,7 @@ The Lean check uses the actual weight and the actual normalized
 null vector, not the documentary residue. -/
 theorem tangent_pairing :
     (∑ j : Fin 448, weight OddRankWitness.witness j *
-      OddFunctional.nullVector j) = (153 : OddRuling.F) := by decide
+      OddFunctional.nullVector j) = (153 : OddRuling.F) := by decide +kernel
 
 /-- Reuse the coordinate-augmented certificate and the exact null
 direction; no second 448-square Gaussian inverse is necessary. -/
@@ -74,7 +74,7 @@ theorem minor_kernel (v : Fin 448 → OddRuling.F)
     exact h
   · have h := congrFun hv (447 : Fin 448)
     change (∑ j : Fin 448, minor 447 j * v j) = 0 at h
-    have hi : ¬(447 : Fin 448).val < 447 := by decide
+    have hi : ¬(447 : Fin 448).val < 447 := by decide +kernel
     simpa only [minor, OddRankWitness.cache_eq, hi, if_false] using h
 
 theorem minor_nonzero : minor.det ≠ 0 := by

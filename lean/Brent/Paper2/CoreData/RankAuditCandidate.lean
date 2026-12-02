@@ -7,16 +7,16 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 theorem candidate_steps : ∀ i : Fin 384,
-    checkStep 3 (original candidate) candidateTrace i = true := by decide
+    checkStep 3 (original candidate) candidateTrace i = true := by decide +kernel
 
 theorem candidate_pivots : ∀ i : Fin 348,
-    checkPivot 3 candidateTrace i = true := by decide
+    checkPivot 3 candidateTrace i = true := by decide +kernel
 
 theorem candidate_cover : ∀ i : Fin 384,
-    checkCover candidateTrace i = true := by decide
+    checkCover candidateTrace i = true := by decide +kernel
 
 theorem candidate_order : ∀ i : Fin 347,
-    checkOrder candidateTrace i = true := by decide
+    checkOrder candidateTrace i = true := by decide +kernel
 
 theorem candidate_rank_mod3 :
     Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range

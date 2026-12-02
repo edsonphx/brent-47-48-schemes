@@ -5,6 +5,6 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem km47_order_checked : ∀ i : Fin 2116, checkOrder (binaryTrace .km47) i = true := by decide
+theorem km47_order_checked : ∀ i : Fin 2116, checkOrder (binaryTrace .km47) i = true := by decide +kernel
 
 end Brent.Paper2

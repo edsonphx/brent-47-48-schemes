@@ -5,6 +5,6 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem aug_gamma47B_pivot : ∀ i : Fin 2118, checkPivot 2 (augmentedTrace .gamma47B) i = true := by decide
+theorem aug_gamma47B_pivot : ∀ i : Fin 2118, checkPivot 2 (augmentedTrace .gamma47B) i = true := by decide +kernel
 
 end Brent.Paper2

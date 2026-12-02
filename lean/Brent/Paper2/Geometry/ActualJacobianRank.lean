@@ -418,7 +418,7 @@ theorem scaled_rank_le : (JInt.map (Int.castRingHom Rat)).rank≤2153 := by
     Submodule.finrank_mono hsub
   have hdim : A.rank+Module.finrank Rat (LinearMap.ker A.mulVecLin)=2304 := by
     have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-    have hc : Fintype.card V48=2304 := by decide
+    have hc : Fintype.card V48=2304 := by decide +kernel
     simpa only [Matrix.rank,Module.finrank_pi,hc] using h
   rw [hB] at hle
   change A.rank≤2153

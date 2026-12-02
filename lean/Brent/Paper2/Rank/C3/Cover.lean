@@ -5,6 +5,6 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem c3_cover_checked : ∀ i : Fin 2256, checkCover (binaryTrace .c3) i = true := by decide
+theorem c3_cover_checked : ∀ i : Fin 2256, checkCover (binaryTrace .c3) i = true := by decide +kernel
 
 end Brent.Paper2

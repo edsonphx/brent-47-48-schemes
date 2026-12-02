@@ -70,7 +70,7 @@ theorem boundary_coordinate (t : Fin 2) :
 theorem boundary_equation (t : Fin 2) :
     (OddRuling.boundaryPoints t).1^2+witness.bs*(OddRuling.boundaryPoints t).1+
       witness.bt=0 := by
-  fin_cases t <;> decide
+  fin_cases t <;> decide +kernel
 
 theorem witness_row (i : Fin 1504) (j : Fin 448) :
     row witness (coordinates i).1 (coordinates i).2 (rowIndex i) j=
@@ -176,8 +176,8 @@ theorem witness_equation (i : Fin 1504) :
           have h1 : ¬264+i.val-1472<168 := by omega
           simp only [equation,Fin.val_ofNat,Nat.mod_eq_of_lt he,h0,h1,if_false]
 
-theorem cubic_nonzero : RankWitnessCubic.Odd.cubic 1 0=906 := by decide
-theorem boundary_constant : witness.bt=733 := by decide
+theorem cubic_nonzero : RankWitnessCubic.Odd.cubic 1 0=906 := by decide +kernel
+theorem boundary_constant : witness.bt=733 := by decide +kernel
 
 theorem equation_nonzero {R : Type*} [CommRing R] (f : R →+* F)
     (a : Data R) (ha : a.map f=witness) (i : Fin 296) :

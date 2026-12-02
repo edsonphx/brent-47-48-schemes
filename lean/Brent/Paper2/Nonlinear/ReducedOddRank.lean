@@ -128,7 +128,7 @@ theorem project_sum {L : Type*} [CommRing L] (a : Data L)
 
 def rowIndex (i : Fin 224) : Fin 296 :=
   OddRankWitness.rowIndex (sel i)
-theorem selected_left : ∀ i : Fin 224, i.val<220 → LeftRow (rowIndex i) := by decide
+theorem selected_left : ∀ i : Fin 224, i.val<220 → LeftRow (rowIndex i) := by decide +kernel
 
 def P {R : Type*} [CommRing R] (a : Data R)
     (i k : Fin 224) : MvPolynomial (Fin 2) R :=

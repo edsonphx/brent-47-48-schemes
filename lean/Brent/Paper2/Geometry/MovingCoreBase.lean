@@ -77,7 +77,7 @@ set_option maxHeartbeats 0
 theorem invDen_unit : ∀ j, mark (invDen j)≠0 := by decide +kernel
 theorem invMark : ∀ j, mark (invNum j)=mark (invDen j) := by decide +kernel
 theorem invCommon_unit : ∀ j, mark (common D (invBound j))≠0 := by decide +kernel
-theorem invChecked : ∀ j, check (invError j)=true := by decide
+theorem invChecked : ∀ j, check (invError j)=true := by decide +kernel
 
 def recoveredBase (j : Fin 5) : R :=
   fraction c (invNum j) (invDen j) (invDen_unit j)

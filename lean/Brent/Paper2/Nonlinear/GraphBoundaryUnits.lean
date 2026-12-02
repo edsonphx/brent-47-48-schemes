@@ -48,7 +48,7 @@ theorem cache_eq {n : Nat} (M : Matrix (Fin n) (Fin n) F) :
 theorem witness_minor_inverse : ∀ i ch g : Fin 2, ∀ a b : Fin 15,
     (CrossRuling.inv (witnessMinor o i ch g)*witnessMinor o i ch g) a b=
       (1 : Matrix (Fin 15) (Fin 15) F) a b := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem witness_minor_ne (i ch g : Fin 2) :
     (BoundaryCentralizerRank.minor (CrossPolynomialOperator.block witnessX g)
@@ -63,12 +63,12 @@ theorem witness_minor_ne (i ch g : Fin 2) :
 theorem witness_H_inverse : ∀ i ch : Fin 2, ∀ a b : Fin 8,
     (CrossRuling.inv (witnessH o i ch)*witnessH o i ch) a b=
       (1 : Matrix (Fin 8) (Fin 8) F) a b := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem witness_J_inverse : ∀ i ch : Fin 2, ∀ a b : Fin 8,
     (CrossRuling.inv (witnessJ o i ch)*witnessJ o i ch) a b=
       (1 : Matrix (Fin 8) (Fin 8) F) a b := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem witness_H_ne (i ch : Fin 2) : (witnessH o i ch).det≠0 := by
   have h := congrArg Matrix.det (Matrix.ext (witness_H_inverse o i ch))
@@ -167,7 +167,7 @@ theorem graphJ_unit (ch : Fin 2) : IsUnit (graphJ o ch) := by
 rather than by assuming that its reconstruction is regular. -/
 theorem X_regular : MatAt (context o) (Receiving.X (physicalBase o)) witnessX := by
   let C := RankSource.ctx o
-  have hd : (PhysicalSource.D RankSource.anchor.physical 1).det≠0 := by decide
+  have hd : (PhysicalSource.D RankSource.anchor.physical 1).det≠0 := by decide +kernel
   have h := ModularRegularAt.matrix_mul C
     (RankPhysical.donor_regular o 0)
     (ModularRegularAt.matrix_inv C (RankPhysical.donor_regular o 1) hd)
@@ -176,7 +176,7 @@ theorem X_regular : MatAt (context o) (Receiving.X (physicalBase o)) witnessX :=
     GraphRankPhysical.X_map _ _ (GraphRankPhysical.donor1_ne o)]
   have hx : Receiving.X RankSource.anchor=witnessX := by
     ext i j
-    fin_cases i <;> fin_cases j <;> decide
+    fin_cases i <;> fin_cases j <;> decide +kernel
   simpa only [Receiving.X,Receiving.cache_eq,← hx] using hh
 
 theorem centralizer_minor_unit (ch g : Fin 2) :

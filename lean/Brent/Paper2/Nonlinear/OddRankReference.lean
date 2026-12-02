@@ -134,23 +134,23 @@ theorem ratio_regular :
   ModularRegularAt.div (ctx o) (ruling_regular o 1) (ruling_regular o 0) (by decide)
 
 -- These are source evaluations, not assumptions about the witness.
-theorem A_binding : anchor.physical.A=OddRuling.A := by decide
-theorem cg_binding : PhysicalSource.cg anchor.physical=OddRuling.cg := by decide
-theorem ratio_binding : rulingRatio anchor=OddRuling.p := by decide
+theorem A_binding : anchor.physical.A=OddRuling.A := by decide +kernel
+theorem cg_binding : PhysicalSource.cg anchor.physical=OddRuling.cg := by decide +kernel
+theorem ratio_binding : rulingRatio anchor=OddRuling.p := by decide +kernel
 
 theorem receiver_binding : ∀ h i j : Fin 4,
     PhysicalSource.R anchor.physical h (Fin.ofNat 8 i.val)
       (Fin.ofNat 8 j.val)=OddRuling.R h (Fin.ofNat 8 i.val)
-      (Fin.ofNat 8 j.val) := by decide
+      (Fin.ofNat 8 j.val) := by decide +kernel
 
 theorem receiver_all_entries : ∀ h : Fin 4, ∀ i j : Fin 8,
-    PhysicalSource.R anchor.physical h i j=OddRuling.R h i j := by decide
+    PhysicalSource.R anchor.physical h i j=OddRuling.R h i j := by decide +kernel
 
 theorem omega_all_entries : ∀ i j : Fin 8,
-    PhysicalSource.Om anchor.physical i j=OddRuling.Om i j := by decide
+    PhysicalSource.Om anchor.physical i j=OddRuling.Om i j := by decide +kernel
 
 theorem weighted_all_entries : ∀ i j : Fin 8,
-    weightedZ anchor i j=OddRuling.Z i j := by decide
+    weightedZ anchor i j=OddRuling.Z i j := by decide +kernel
 
 theorem second_regular :
     At (ctx o) secondRoot (OddRuling.mu) := by

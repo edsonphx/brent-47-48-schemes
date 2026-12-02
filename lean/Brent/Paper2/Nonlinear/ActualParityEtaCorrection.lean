@@ -49,7 +49,7 @@ theorem trace_physical : etaTrace b = parityTrace p := by
 
 /-- The rational marking is used only for nonvanishing of the
 original trace, never as a substitute for a polynomial identity. -/
-theorem trace_anchor_nonzero : etaTrace anchorBase ≠ 0 := by decide
+theorem trace_anchor_nonzero : etaTrace anchorBase ≠ 0 := by decide +kernel
 
 theorem trace_regular : RegularAt.At ctx (etaTrace b) (etaTrace anchorBase) :=
   RegularAt.add ctx

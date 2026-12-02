@@ -78,11 +78,11 @@ theorem eta_den_regular (o : Fin 2) :
 
 theorem eta_f9_mark :
     Receiving.EtaArchive.eval ![anchor.A,anchor.T,anchor.z,anchor.physical.w]
-      Receiving.EtaArchive.f9 = (692 : E) := by decide
+      Receiving.EtaArchive.f9 = (692 : E) := by decide +kernel
 
 theorem eta_den_mark :
     Receiving.EtaArchive.denominator anchor.A anchor.T anchor.s anchor.r anchor.z
-      anchor.physical.w = (783 : E) := by decide
+      anchor.physical.w = (783 : E) := by decide +kernel
 
 theorem eta_f9_nonzero :
     Receiving.EtaArchive.eval ![base.A,base.T,base.z,base.physical.w]
@@ -165,13 +165,13 @@ theorem marked_eta_f9_unit :
     IsUnit (RegularAt.lift ctx marked_eta_f9_regular) := by
   apply ctx.unit
   rw [RegularAt.lift_mark]
-  decide
+  decide +kernel
 
 theorem marked_eta_den_unit :
     IsUnit (RegularAt.lift ctx marked_eta_den_regular) := by
   apply ctx.unit
   rw [RegularAt.lift_mark]
-  decide
+  decide +kernel
 
 end
 end Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsMarkedEta
