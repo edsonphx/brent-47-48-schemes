@@ -161,3 +161,6 @@ lean_lib EvenPencilCoreAudit
 
 @[default_target]
 lean_lib PhysicalSourceNaturalityAudit
+
+@[default_target]
+lean_lib ReceivingAnchorAudit
