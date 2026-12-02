@@ -14,6 +14,7 @@ import Brent.Paper2.Nonlinear.VertexFactorization
 import Brent.Paper2.Nonlinear.WeightedCofactor
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.PfaffianAdjugate
+import Brent.Paper2.Nonlinear.EtaDivisionData
 
 -- Explicit trust receipts for the repaired foundation modules. This is not
 -- the unconditional public DPS48 release audit.
@@ -142,3 +143,41 @@ import Brent.Paper2.Nonlinear.PfaffianAdjugate
 
 #check @Brent.Paper2.Nonlinear.PfaffianAdjugate.pencil_inverse
 #print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.pencil_inverse
+
+-- Original archived eta coefficients and their polynomial bindings.
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.eval_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.eval_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_factor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_factor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.etaDen_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.etaDen_binding

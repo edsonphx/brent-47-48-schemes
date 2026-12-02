@@ -1,4 +1,5 @@
 import Brent.Paper2.Archive.TransportCheck
+import Mathlib.Tactic.Ring
 
 /-! Exact homogeneous substitution of rational coordinates into a
 sparse polynomial. The soundness statement is over an arbitrary
