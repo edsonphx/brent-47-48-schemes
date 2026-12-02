@@ -1311,5 +1311,51 @@
       "FirstJetSlotRemainderAudit",
       "FirstJetSlotSupportAudit"
     ]
+  },
+  {
+    "name": "rational-dual-jets-and-reference-groups",
+    "targets": [
+      "Brent.Formal.DualPowerProduct",
+      "Brent.Paper2.Geometry.CyclicReceiverMinor",
+      "Brent.Paper2.Residual.ActualAnchorPhysicalData",
+      "Brent.Paper2.Residual.ActualAnchorSliceBinding",
+      "Brent.Paper2.Residual.ActualCyclicBasis",
+      "Brent.Paper2.Residual.ActualCyclicPair",
+      "Brent.Paper2.Residual.RationalAnchorBasis",
+      "Brent.Paper2.Residual.RationalAnchorCoefficient",
+      "Brent.Paper2.Residual.RationalAnchorCoefficientData",
+      "Brent.Paper2.Residual.RationalAnchorCoefficientReduction",
+      "Brent.Paper2.Residual.RationalAnchorGroupData",
+      "Brent.Paper2.Residual.RationalAnchorGroupReduction",
+      "Brent.Paper2.Residual.RationalAnchorGroups",
+      "Brent.Paper2.Residual.RationalAnchorPowerJets",
+      "Brent.Paper2.Residual.RationalAnchorSliceBinding",
+      "Brent.Paper2.Residual.RationalAnchorUnits",
+      "Brent.Paper2.Residual.RationalCyclicCoefficientTransport",
+      "Brent.Paper2.Residual.RationalCyclicPairTransport",
+      "Brent.Paper2.Residual.RationalReductionDualNumbers",
+      "Brent.Paper2.Residual.RationalReductionMatrixOperations",
+      "Brent.Paper2.Residual.RationalResidualMatrixReduction",
+      "Brent.Paper2.Residual.RelativeAugmentedChart",
+      "Brent.Paper2.Residual.RelativePairChart",
+      "Brent.Paper2.Residual.RelativePairJets"
+    ],
+    "audits": [
+      "ActualAnchorSliceBindingAudit",
+      "ActualCyclicBasisAudit",
+      "ActualCyclicPairAudit",
+      "CyclicReceiverMinorAudit",
+      "DualPowerProductAudit",
+      "RationalAnchorGroupReductionAudit",
+      "RationalAnchorSliceBindingAudit",
+      "RationalAnchorUnitsAudit",
+      "RationalCyclicCoefficientTransportAudit",
+      "RationalCyclicPairTransportAudit",
+      "RationalReductionDualNumbersAudit",
+      "RationalReductionMatrixOperationsAudit",
+      "RationalResidualMatrixReductionAudit",
+      "RelativeAugmentedChartJetsAudit",
+      "RelativePairChartJetsAudit"
+    ]
   }
 ]

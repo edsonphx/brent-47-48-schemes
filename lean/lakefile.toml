@@ -368,3 +368,48 @@ name = "FirstJetSlotRemainderAudit"
 
 [[lean_lib]]
 name = "FirstJetSlotSupportAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSliceBindingAudit"
+
+[[lean_lib]]
+name = "ActualCyclicBasisAudit"
+
+[[lean_lib]]
+name = "ActualCyclicPairAudit"
+
+[[lean_lib]]
+name = "CyclicReceiverMinorAudit"
+
+[[lean_lib]]
+name = "DualPowerProductAudit"
+
+[[lean_lib]]
+name = "RationalAnchorGroupReductionAudit"
+
+[[lean_lib]]
+name = "RationalAnchorSliceBindingAudit"
+
+[[lean_lib]]
+name = "RationalAnchorUnitsAudit"
+
+[[lean_lib]]
+name = "RationalCyclicCoefficientTransportAudit"
+
+[[lean_lib]]
+name = "RationalCyclicPairTransportAudit"
+
+[[lean_lib]]
+name = "RationalReductionDualNumbersAudit"
+
+[[lean_lib]]
+name = "RationalReductionMatrixOperationsAudit"
+
+[[lean_lib]]
+name = "RationalResidualMatrixReductionAudit"
+
+[[lean_lib]]
+name = "RelativeAugmentedChartJetsAudit"
+
+[[lean_lib]]
+name = "RelativePairChartJetsAudit"
