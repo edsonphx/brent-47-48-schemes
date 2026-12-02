@@ -26,7 +26,7 @@ theorem numerator_right (A : Mat) (s p c : K)
     (ha : A*A=s • A-p • (1 : Mat)) :
     ((1+c*s) • (1 : Mat)-c • A)*(1+c • A)=q s p c • (1 : Mat) := by
   simp only [Matrix.sub_mul,Matrix.mul_add,Matrix.mul_smul,Matrix.smul_mul,
-    Matrix.one_mul,Matrix.mul_one,smul_add,smul_sub,smul_smul,ha]
+    Matrix.one_mul,Matrix.mul_one,smul_sub,smul_smul,ha]
   unfold q
   module
 
@@ -60,8 +60,11 @@ theorem J1_of_unit (A R Ri Ui : Mat) (s p : K)
     (ha : A*A=s • A-p • (1 : Mat)) (hR : R*Ri=1)
     (hU : Ui*(A*R)=1) :
     Ri*(s • (1 : Mat)-A)=p • Ui := by
-  have h := congrArg (fun X : Mat => Ui*X) (linear_numerator A R Ri s p ha hR)
-  rw [← Matrix.mul_assoc,hU,Matrix.one_mul,Matrix.mul_smul,Matrix.mul_one] at h
-  exact h
+  calc
+    Ri*(s • (1 : Mat)-A) = (Ui*(A*R))*(Ri*(s • (1 : Mat)-A)) := by
+      rw [hU,one_mul]
+    _ = Ui*((A*R)*(Ri*(s • (1 : Mat)-A))) := mul_assoc _ _ _
+    _ = Ui*(p • (1 : Mat)) := by rw [linear_numerator A R Ri s p ha hR]
+    _ = p • Ui := by rw [Matrix.mul_smul,Matrix.mul_one]
 
 end Brent.Paper2.Nonlinear.AffineReferenceInverse

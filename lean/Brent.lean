@@ -644,3 +644,6 @@ import Brent.Paper2.Nonlinear.ParityCorrectionInvolution
 import Brent.Paper2.Nonlinear.EtaPolynomialFactorization
 import Brent.Paper2.Nonlinear.GraphParityScalar
 import Brent.Paper2.Nonlinear.TangentPolynomialCertificate
+import Brent.Paper2.Nonlinear.ActualMovingOddBoundary
+import Brent.Paper2.Nonlinear.ActualOddInfinityJet
+import Brent.Paper2.Nonlinear.MovingCubicRulingRows

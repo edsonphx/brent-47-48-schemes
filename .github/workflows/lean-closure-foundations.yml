@@ -1,0 +1,75 @@
+name: Lean closure foundations
+on:
+  push:
+    branches: ['lean/to-compile']
+    paths:
+      - '.github/workflows/lean-closure-foundations.yml'
+      - 'lean/Brent/Paper2/CoreData/**'
+      - 'lean/Brent/Paper2/MarkedGraph.lean'
+      - 'lean/Brent/Paper2/Nonlinear/AffineReferenceInverse.lean'
+      - 'lean/Brent/Paper2/Nonlinear/PhysicalWeightedInverse.lean'
+      - 'lean/Brent/Paper2/Nonlinear/GraphGauge.lean'
+      - 'lean/Brent/Paper2/Nonlinear/RulingParameters.lean'
+      - 'lean/Brent/Paper2/Nonlinear/ReceivingMap.lean'
+      - 'lean/Brent/Paper2/Nonlinear/OriginalFrames.lean'
+      - 'lean/Brent/Paper2/Nonlinear/OriginalTotal.lean'
+      - 'lean/Brent/Paper2/Nonlinear/ParityBlockAssembly.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical-foundations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install and verify the pinned toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          { git rev-parse HEAD; uname -a; free -h; df -h; } > receipts/environment.txt
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.29.1
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          sha256sum /tmp/elan.tar.gz > receipts/elan-download.sha256
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.29.1 2>&1 | tee receipts/toolchain.log
+      - name: Verify Mathlib and obtain its cache
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          python3 -c 'from pathlib import Path; assert "version 4.29.1," in Path("../receipts/lean-version.txt").read_text()'
+          lake update 2>&1 | tee ../receipts/lake-update.log
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          python3 -c 'import json; p=[x for x in json.load(open("lake-manifest.json"))["packages"] if x["name"]=="mathlib"]; assert len(p)==1 and p[0]["rev"]=="5e932f97dd25535344f80f9dd8da3aab83df0fe6"'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          lake exe cache get 2>&1 | tee ../receipts/cache.log
+      - name: Compile the original ordered source and inverse foundations
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake build +Brent.Paper2.CoreData.Section \
+            +Brent.Paper2.MarkedGraph \
+            +Brent.Paper2.Nonlinear.AffineReferenceInverse \
+            +Brent.Paper2.Nonlinear.PhysicalWeightedInverse \
+            +Brent.Paper2.Nonlinear.ParityBlockAssembly \
+            2>&1 | tee ../receipts/physical-foundations-build.log
+      - name: Audit transitive axioms of the compiled declarations
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          for audit in OrderedCoreSectionAudit MarkedGraphAudit AffineReferenceInverseAudit PhysicalWeightedInverseAudit ParityBlockAssemblyAudit; do
+            lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
+            python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: physical-foundations-receipts
+          path: receipts/
