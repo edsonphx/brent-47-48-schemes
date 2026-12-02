@@ -42,7 +42,7 @@ theorem matrix_factor (f : Data K) (x y P Q : K) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [matrix,leftFrame,rightFrame,Matrix.mul_apply,Matrix.mul_diagonal,
-      Fin.sum_univ_four] <;> ring
+      Matrix.vecMul,dotProduct,Fin.sum_univ_four] <;> ring
 
 theorem leftFrame_det (f : Data K) :
     (leftFrame f).det = 4*(volume f)^2 := by
