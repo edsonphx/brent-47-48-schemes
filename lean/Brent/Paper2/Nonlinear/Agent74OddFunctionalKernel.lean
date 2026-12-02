@@ -88,10 +88,19 @@ theorem selected_retained :
     ∀ i : Fin 448, i.val < 447 → (OddRuling.selected i).val < 1472 := by
   decide
 
-/-- The augmented minor proves that coordinate zero is injective
-on the retained kernel; the supplied null vector proves surjectivity. -/
-theorem retained_coordinate_injective (v : Fin 448 → F)
-    (h : retained v) (h0 : v 0 = 0) : v = 0 := by
+/-- The first 447 selected rows suffice. Keeping this predicate separate
+from the full retained operator avoids requiring all 1472 rows when
+only the selected polynomial equations are available. -/
+def selectedKernel (v : Fin 448 → F) : Prop :=
+  ∀ i : Fin 448, i.val < 447 → OddRuling.operator.mulVec v (OddRuling.selected i) = 0
+
+theorem retained_selected (v : Fin 448 → F) (h : retained v) :
+    selectedKernel v := by
+  intro i hi
+  exact h (OddRuling.selected i) (selected_retained i hi)
+
+theorem selected_coordinate_injective (v : Fin 448 → F)
+    (h : selectedKernel v) (h0 : v 0 = 0) : v = 0 := by
   apply Closure.mulVec_zero_of_unit_det Agent55OddRankAlternative.minor
     (Ne.isUnit Agent55OddRankAlternative.minor_nonzero) v
   funext i
@@ -99,7 +108,7 @@ theorem retained_coordinate_injective (v : Fin 448 → F)
   simp only [Agent55OddRankAlternative.minor, Agent30OddRankWitness.cache_eq]
   by_cases hi : i.val < 447
   · simp only [hi, if_true]
-    exact h (OddRuling.selected i) (selected_retained i hi)
+    exact h i hi
   · simp only [hi, if_false]
     rw [Finset.sum_eq_single (0 : Fin 448)]
     · simp [h0]
@@ -107,32 +116,43 @@ theorem retained_coordinate_injective (v : Fin 448 → F)
       simp [hj]
     · simp
 
+theorem retained_coordinate_injective (v : Fin 448 → F)
+    (h : retained v) (h0 : v 0 = 0) : v = 0 :=
+  selected_coordinate_injective v (retained_selected v h) h0
+
+/-- Rank 447 plus the normalized null vector identifies the kernel of
+the selected rows, without a second square inverse certificate. -/
+theorem selected_eq (v : Fin 448 → F) (h : selectedKernel v) :
+    v = fun j => v 0 * nullVector j := by
+  let w : Fin 448 → F := fun j => v j - v 0 * nullVector j
+  have hw : selectedKernel w := by
+    intro i hi
+    change (∑ j : Fin 448, OddRuling.operator (OddRuling.selected i) j *
+      (v j - v 0 * nullVector j)) = 0
+    have hv : (∑ j : Fin 448, OddRuling.operator (OddRuling.selected i) j * v j) = 0 := h i hi
+    have hn : (∑ j : Fin 448, OddRuling.operator (OddRuling.selected i) j * nullVector j) = 0 :=
+      null_retained (OddRuling.selected i) (selected_retained i hi)
+    simp only [mul_sub, Finset.sum_sub_distrib]
+    have e : (∑ j : Fin 448, OddRuling.operator (OddRuling.selected i) j *
+        (v 0 * nullVector j)) =
+        v 0 * (∑ j : Fin 448, OddRuling.operator (OddRuling.selected i) j * nullVector j) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      ring
+    rw [hv,e,hn,mul_zero,sub_zero]
+  have hz : w 0 = 0 := by simp [w,normalized]
+  have e := selected_coordinate_injective w hw hz
+  funext j
+  exact sub_eq_zero.mp (congrFun e j)
+
 /-- Exact one-dimensional kernel description, without relying on an
 integer rank receipt or a modular upper-bound transfer. -/
 theorem retained_iff (v : Fin 448 → F) :
     retained v ↔ v = fun j => v 0 * nullVector j := by
   constructor
   · intro h
-    let w : Fin 448 → F := fun j => v j - v 0 * nullVector j
-    have hw : retained w := by
-      intro i hi
-      change (∑ j : Fin 448, OddRuling.operator i j *
-        (v j - v 0 * nullVector j)) = 0
-      have hv : (∑ j : Fin 448, OddRuling.operator i j * v j) = 0 := h i hi
-      have hn : (∑ j : Fin 448, OddRuling.operator i j * nullVector j) = 0 :=
-        null_retained i hi
-      simp only [mul_sub, Finset.sum_sub_distrib]
-      have e : (∑ j : Fin 448, OddRuling.operator i j * (v 0 * nullVector j)) =
-          v 0 * (∑ j : Fin 448, OddRuling.operator i j * nullVector j) := by
-        rw [Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro j _
-        ring
-      rw [hv,e,hn,mul_zero,sub_zero]
-    have hz : w 0 = 0 := by simp [w,normalized]
-    have e := retained_coordinate_injective w hw hz
-    funext j
-    exact sub_eq_zero.mp (congrFun e j)
+    exact selected_eq v (retained_selected v h)
   · intro h i hi
     have e : (∑ j : Fin 448, OddRuling.operator i j * (v 0 * nullVector j)) =
         v 0 * (∑ j : Fin 448, OddRuling.operator i j * nullVector j) := by
@@ -151,14 +171,14 @@ theorem retained_iff (v : Fin 448 → F) :
       _ = 0 := by rw [show (∑ j : Fin 448, OddRuling.operator i j *
           nullVector j) = 0 from null_retained i hi,mul_zero]
 
-/-- Any coefficient functional with nonzero pairing against this
-explicit null direction replaces the last quadratic ruling row
-at the residue mark. Characteristic-zero physical vanishing and a
-legitimate common-ring lift must be supplied separately. -/
-theorem functional_closes (a v : Fin 448 → F)
+
+/-- A nonzero functional on the normalized null vector closes the
+selected 447 rows. The physical vanishing of the functional must
+still be established over characteristic zero independently. -/
+theorem selected_functional_closes (a v : Fin 448 → F)
     (ha : (∑ j : Fin 448, a j * nullVector j) ≠ 0)
-    (hv : retained v) (h : (∑ j : Fin 448, a j * v j) = 0) : v = 0 := by
-  have hv' := retained_iff v |>.mp hv
+    (hv : selectedKernel v) (h : (∑ j : Fin 448, a j * v j) = 0) : v = 0 := by
+  have hv' := selected_eq v hv
   have e : (∑ j : Fin 448, a j * v j) =
       v 0 * (∑ j : Fin 448, a j * nullVector j) := by
     rw [Finset.mul_sum]
@@ -167,8 +187,17 @@ theorem functional_closes (a v : Fin 448 → F)
     rw [congrFun hv' j]
     ring
   rw [h] at e
-  exact retained_coordinate_injective v hv
+  exact selected_coordinate_injective v hv
     ((mul_eq_zero.mp e.symm).resolve_right ha)
+
+/-- Any coefficient functional with nonzero pairing against this
+explicit null direction replaces the last quadratic ruling row
+at the residue mark. Characteristic-zero physical vanishing and a
+legitimate common-ring lift must be supplied separately. -/
+theorem functional_closes (a v : Fin 448 → F)
+    (ha : (∑ j : Fin 448, a j * nullVector j) ≠ 0)
+    (hv : retained v) (h : (∑ j : Fin 448, a j * v j) = 0) : v = 0 := by
+  exact selected_functional_closes a v ha (retained_selected v hv) h
 
 /-- Pure cubic functionals cannot supply the missing row at this
 specialization, even if their physical vanishing is established. -/
