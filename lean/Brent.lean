@@ -14,3 +14,14 @@ import Brent.Paper2.Spectral.BlockDilation
 import Brent.Paper2.Spectral.Recovery
 import Brent.Paper2.Spectral.RootPolynomial
 import Brent.Paper2.Nonlinear.RegularMatrixTransport
+import Brent.Paper2.GraphAlgebra.Basic
+import Brent.Paper2.Nonlinear.CommutatorIdentities
+import Brent.Paper2.Residual.AugmentedRank
+import Brent.Paper2.Residual.CommutatorVariation
+import Brent.Paper2.Residual.ModularMinor
+import Brent.Paper2.Residual.Pullback
+import Brent.Paper2.Residual.RationalReduction
+import Brent.Paper2.Spectral.CoefficientDescent
+import Brent.Paper2.Spectral.Projectors
+import Brent.Paper2.Spectral.Riccati
+import Brent.Paper2.Spectral.SplitRoots

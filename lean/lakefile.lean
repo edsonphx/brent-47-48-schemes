@@ -11,3 +11,10 @@ require mathlib from git
 
 @[default_target]
 lean_lib Brent
+
+lean_lib GraphCommutatorAxiomAudit
+lean_lib ResidualClosureAxiomAudit
+lean_lib SpectralDescentAxiomAudit
+
+@[default_target]
+lean_lib BrentAxiomAudit
