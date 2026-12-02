@@ -142,3 +142,7 @@ run_cmd do
       unless allowed.contains dependency do
         throwError "Unexpected axiom {dependency} in {declaration}"
   logInfo m!"Brent axiom and naming audit passed for {declarations.size} declarations in {modules.size} Brent modules."
+import CyclicAlternatingFormsAudit
+import CyclicBasisTransportAudit
+import QuadraticTangentReductionAudit
+import TracefreeQuadraticDivisionAudit
