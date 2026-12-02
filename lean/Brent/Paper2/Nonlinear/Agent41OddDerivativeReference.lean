@@ -22,8 +22,7 @@ private theorem smul_value (a : DualNumber K) (A : JM (K:=K)) :
     (a • A).map jetFst=a.fst • A.map jetFst := by
   ext i j
   change jetFst (a*A i j)=a.fst*jetFst (A i j)
-  rw [map_mul]
-  rfl
+  rw [map_mul] <;> rfl
 
 private theorem sub_value (A B : JM (K:=K)) :
     (A-B).map jetFst=A.map jetFst-B.map jetFst := by
@@ -36,8 +35,7 @@ theorem L_jet_value (b : GraphBase K) (x v : K) :
 
 theorem G_jet_value (b : GraphBase K) (x v : K) :
     (Gjet b x v).map jetFst=padj (Gfull b x) := by
-  rw [Gjet,Worker14.gram_adjugate_jet,Agent26CrossBoundary.jetFst_dj]
-  rfl
+  rw [Gjet,Worker14.gram_adjugate_jet,Agent26CrossBoundary.jetFst_dj] <;> rfl
 
 theorem J0_jet_value (b : GraphBase K) (u : UnitOpen b.physical)
     (x v : K) (hR : (refR b x).det≠0) (hL : (Lfull b x).det≠0) :
@@ -88,8 +86,7 @@ theorem graph_reference_value (b : GraphBase K) (u : UnitOpen b.physical)
     ((Ujet b p l m).map jetFst) ((J0jet b l v).map jetFst)
     ((J1jet b l v).map jetFst) (jetFst s) (jetFst ((s • A-A*A) 0 0))=_
   rw [reference_jet_value,U_jet_value,J0_jet_value b u l v hR hL,
-    J1_jet_value b u l v hd hc hr hR hL,hs,hb]
-  rfl
+    J1_jet_value b u l v hd hc hr hR hL,hs,hb] <;> rfl
 
 section Graph
 open Agent27RankGraph Agent31GraphRankLocal
