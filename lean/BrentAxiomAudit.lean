@@ -1,4 +1,5 @@
 import Brent
+import GraphFrameDeterminantsAudit
 import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
