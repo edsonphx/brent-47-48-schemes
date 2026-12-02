@@ -54,19 +54,19 @@ theorem quadratic_coefficients_zero (z h d : K)
       g (algebraMap (Polynomial K) (SlopeField K) (slopeC z h d))*t^2=0)
     (p0 p1 p2 p3 p4 p5 : K)
     (hP :
-      g (algebraMap (Polynomial K) (SlopeField K) (C p0))+
-      g (algebraMap (Polynomial K) (SlopeField K) (C p1*X+C p2))*t+
+      g (algebraMap (Polynomial K) (SlopeField K) (Polynomial.C p0))+
+      g (algebraMap (Polynomial K) (SlopeField K) (Polynomial.C p1*Polynomial.X+Polynomial.C p2))*t+
       g (algebraMap (Polynomial K) (SlopeField K)
-        (C p3*X^2+C p4*X+C p5))*t^2=0) :
+        (Polynomial.C p3*Polynomial.X^2+Polynomial.C p4*Polynomial.X+Polynomial.C p5))*t^2=0) :
     p0=0 ∧ p1=0 ∧ p2=0 ∧ p3=0 ∧ p4=0 ∧ p5=0 := by
   let f := algebraMap (Polynomial K) (SlopeField K)
   have hf : Function.Injective f := IsFractionRing.injective (Polynomial K) (SlopeField K)
   let A := f (slopeA z)
   let B := f (slopeB z h d)
   let D := f (slopeC z h d)
-  let q0 : Polynomial K := C p0
-  let q1 : Polynomial K := C p1*X+C p2
-  let q2 : Polynomial K := C p3*X^2+C p4*X+C p5
+  let q0 : Polynomial K := Polynomial.C p0
+  let q1 : Polynomial K := Polynomial.C p1*Polynomial.X+Polynomial.C p2
+  let q2 : Polynomial K := Polynomial.C p3*Polynomial.X^2+Polynomial.C p4*Polynomial.X+Polynomial.C p5
   let Q0 := f q0
   let Q1 := f q1
   let Q2 := f q2
@@ -94,9 +94,9 @@ theorem quadratic_coefficients_zero (z h d : K)
   have h01p : slopeA z*q1=q0*slopeB z h d := by
     apply hf
     simpa only [map_mul] using h01
-  have hconst := congrArg (fun p : Polynomial K => p.coeff 0) h01p
+  have hconst := congrArg (fun p : Polynomial K => p.eval 0) h01p
   have hconst' : 0=p0*(d*z) := by
-    simpa [slopeA,slopeB,q0,q1,coeff_zero_mul,coeff_C_mul] using hconst
+    simpa [slopeA,slopeB,q0,q1] using hconst
   have hp0 : p0=0 := (mul_eq_zero.mp hconst'.symm).resolve_right (mul_ne_zero hd hz)
   have hQ0 : Q0=0 := by simp [Q0,q0,hp0]
   rw [hQ0,zero_mul] at h01 h02
