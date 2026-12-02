@@ -236,8 +236,7 @@ theorem witness_row (o : Fin 2) (i : Fin 1536) (j : Fin 448) :
           simp only [row,OddJetCoefficient.operator,h,hb,hn,hr,if_false,if_true,
             Fin.val_ofNat,Nat.mod_eq_of_lt he,h0,h1,h2,h3]
           have hidx : 232+i.val-1440-232=i.val-1440 := by omega
-          rw [hidx,ruling_binding,← OddJetCoefficient.witness_operator]
-          rfl
+          rw [hidx,ruling_binding] <;> rfl
         · have he : 264+i.val-1472<328 := by omega
           have h0 : ¬264+i.val-1472<104 := by omega
           have h1 : ¬264+i.val-1472<168 := by omega
