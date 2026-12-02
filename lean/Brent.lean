@@ -53,6 +53,7 @@ import Brent.Paper2.Geometry.RationalClosedPoint
 import Brent.Paper2.Geometry.RationalMark
 import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Geometry.Specialization
+import Brent.Paper2.GermFamily
 import Brent.Paper2.Graph.MarkedBaseJacobian
 import Brent.Paper2.Graph.MarkedBaseLines
 import Brent.Paper2.Graph.RelativeDerivative
@@ -93,6 +94,7 @@ import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
+import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.ReducedEvenPencil
@@ -103,6 +105,7 @@ import Brent.Paper2.Nonlinear.RegularMatrixTransport
 import Brent.Paper2.Nonlinear.RegularPolynomialTransport
 import Brent.Paper2.Nonlinear.RegularReferenceSandwich
 import Brent.Paper2.Nonlinear.RegularValueTransport
+import Brent.Paper2.Nonlinear.RootFreeEven
 import Brent.Paper2.Nonlinear.RulingDegree
 import Brent.Paper2.Nonlinear.RulingEuclid
 import Brent.Paper2.Nonlinear.SkewDet
@@ -140,8 +143,10 @@ import Brent.Paper2.Spectral.GraphComplement
 import Brent.Paper2.Spectral.GraphOperators
 import Brent.Paper2.Spectral.GraphTransport
 import Brent.Paper2.Spectral.HenselStep
+import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.InvariantGraph
 import Brent.Paper2.Spectral.JointProjectors
+import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Spectral.MatrixPolynomial
 import Brent.Paper2.Spectral.OrderedRootLift
 import Brent.Paper2.Spectral.PairedFrames
