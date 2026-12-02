@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.NormalizedCrossJetMatrices
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedCrossJetMatrices.actual_inverse_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedCrossJetMatrices.actual_inverse_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedCrossJetMatrices.actual_normalized_cross

@@ -1,5 +1,4 @@
 import Mathlib.Data.Matrix.Mul
-import Mathlib.Tactic.NoncommRing
 
 /-! Change of a common matrix reference over an arbitrary commutative
 ring. Explicit inverse identities allow application to dual numbers
@@ -24,7 +23,7 @@ theorem sandwich_of_common_reference
   let Y := B * U
   have hWC : W * C = q • (1 : Matrix n n R) := by
     calc
-      _ = H * (U * P) * J := by dsimp [W, C]; noncomm_ring
+      _ = H * (U * P) * J := by simp only [W, C, mul_assoc]
       _ = _ := by rw [hUP, mul_one, hHJ]
   have hcentral (T : Matrix n n R) (hT : Commute W T) : Commute C T := by
     show C * T = T * C
@@ -39,14 +38,14 @@ theorem sandwich_of_common_reference
   have hy : Commute C Y := hcentral Y hHB
   have hz : X * C * Y = Y * C * X := by
     calc
-      _ = C * (X * Y) := by rw [← hx.eq]; noncomm_ring
+      _ = C * (X * Y) := by rw [← hx.eq, mul_assoc]
       _ = C * (Y * X) := by rw [hAB.eq]
-      _ = (C * Y) * X := by noncomm_ring
+      _ = (C * Y) * X := (mul_assoc C Y X).symm
       _ = _ := by rw [hy.eq]
   have hbind (E F : Matrix n n R) :
       (E * U) * C * (F * U) = (E * J * F) * U := by
     calc
-      _ = E * (U * P) * J * F * U := by dsimp [C]; noncomm_ring
+      _ = E * (U * P) * J * F * U := by simp only [C, mul_assoc]
       _ = _ := by rw [hUP, mul_one]
   change (A * U) * C * (B * U) = (B * U) * C * (A * U) at hz
   rw [hbind, hbind] at hz

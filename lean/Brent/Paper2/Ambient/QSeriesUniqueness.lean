@@ -28,7 +28,7 @@ theorem initial_value_unique (F : State K I → State K I) (hF : Causal F)
         have hxy := hF n x y ih i m (by omega)
         rw [← hx i,← hy i,PowerSeries.coeff_derivativeFun,
           PowerSeries.coeff_derivativeFun] at hxy
-        exact cancel_nat m hxy
+        exact cancel_nat m (by simpa only [Nat.cast_add,Nat.cast_one] using hxy)
   funext i
   ext n
   exact h (n+1) i n (by omega)

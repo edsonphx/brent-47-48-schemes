@@ -99,8 +99,13 @@ theorem anchor_constant (a : AnchorSlot) :
   obtain ⟨hd,hn⟩ := anchor_table s j
   constructor
   · simp [den,hd,poly]
-  · rcases hn with hn | hn <;>
-      norm_num [num,markFactor,hd,hn,valueAtMark,poly]
+  · rcases hn with hn | hn
+    · rw [num,markFactor,hn,hd]
+      change MvPolynomial.C (2 : Rat) = MvPolynomial.C ((2 : Rat) / 1)
+      rw [div_one]
+    · rw [num,markFactor,hn,hd]
+      change MvPolynomial.C (-2 : Rat) = MvPolynomial.C ((-2 : Rat) / 1)
+      rw [div_one]
 
 /-- The correction moves the entire rational entry, not just its
 evaluation at the mark. -/

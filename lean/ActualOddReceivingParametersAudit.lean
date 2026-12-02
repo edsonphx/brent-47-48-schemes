@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.ActualOddReceivingParameters
+
+#print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.lambdaOne_nonzero
+#print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.denominator_anchor
+#print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.denominator_nonzero
+#print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.original_multiplier
+#print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.transformed_multiplier

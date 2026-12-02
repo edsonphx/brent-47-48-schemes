@@ -616,3 +616,7 @@ import Brent.Paper2.Nonlinear.GraphParityInvolution
 import Brent.Paper2.Nonlinear.ParityGaugeAlgebra
 import Brent.Paper2.Nonlinear.PfaffianInsertionWords
 import Brent.Paper2.Nonlinear.PoleDonorCancellation
+import Brent.Paper2.Nonlinear.OddReceivingParameterTransport
+import Brent.Paper2.Nonlinear.ActualOddReceivingParameters
+import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
+import Brent.Paper2.Nonlinear.ActualGraphCrossClosure

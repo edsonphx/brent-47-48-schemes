@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.CrossJetWeightedRows.interior_weighted_divisibility
+#print axioms Brent.Paper2.Nonlinear.Receiving.CrossJetWeightedRows.weighted_derivative_divisibility
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphCrossClosure.actual_rank_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphCrossClosure.actual_cross_zeros
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphCrossClosure.actual_square_second

@@ -26,7 +26,8 @@ scoped instance : Pow S Nat := ⟨power⟩
 @[simp] theorem denote_add (a b : S) : denote (a+b)=denote a+denote b := by
   simp [HAdd.hAdd,Add.add,addP]
 @[simp] theorem denote_sub (a b : S) : denote (a-b)=denote a-denote b := by
-  simp [HSub.hSub,Sub.sub,subP,sub_eq_add_neg]
+  change denote (normal (a++neg b))=denote a-denote b
+  simp only [denote_normal,denote_append,denote_neg,sub_eq_add_neg]
 @[simp] theorem denote_negP (a : S) : denote (-a)=-denote a := SparseRat.denote_neg a
 @[simp] theorem denote_mulP (a b : S) : denote (a*b)=denote a*denote b :=
   denote_mulN a b
