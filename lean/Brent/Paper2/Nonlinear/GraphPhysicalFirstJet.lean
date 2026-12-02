@@ -90,10 +90,9 @@ theorem traceCommon_nonzero : traceCommon (physicalBase o).physical≠0 := by
   exact GraphAxis.mapped_ne (baseFieldMap o) _
     (OrderedCoverPhysicalUnits.generic_ne (traceCommon_regular o) (by decide))
 
-theorem traceM_nonzero : traceM (physicalBase o).physical≠0 := by
-  rw [physicalBase,GraphRankPhysical.physical_map,traceM_map]
-  exact GraphAxis.mapped_ne (baseFieldMap o) _
-    (OrderedCoverPhysicalUnits.generic_ne (traceM_regular o) (by decide))
+theorem traceM_nonzero : traceM (physicalBase o).physical≠0 :=
+  FirstJetTraceFactors.traceM_nonzero_of_traceCommon _
+    (GraphAxis.physical_graph_open o).physical (traceCommon_nonzero o)
 
 theorem ratioD_nonzero : ratioD (physicalBase o).physical≠0 := by
   rw [physicalBase,GraphRankPhysical.physical_map,ratioD_map]
@@ -153,7 +152,7 @@ theorem actual_cross_jet :
   FirstJetCrossPhysical.cross_jet (physicalBase o)
     (GraphAxis.physical_graph_open o) _ (ratio_binding o)
     (s_nonzero o) (r_nonzero o) (ratioD_nonzero o)
-    (traceCommon_nonzero o) (traceM_nonzero o) (GraphAxis.graph_etaDen_nonzero o)
+    (traceCommon_nonzero o) (GraphAxis.graph_etaDen_nonzero o)
 
 /-- The four scalar odd-commutator identities use the original
 physical correction and the same trace selector as the cross jet. -/
@@ -162,7 +161,7 @@ theorem actual_first_jet (i : Fin 4) :
       (PhysicalReference.rulingRatio (physicalBase o)) i=0 :=
   physical_first_jet (physicalBase o) (GraphAxis.physical_graph_open o) _
     (ratio_binding o) (s_nonzero o) (r_nonzero o) (ratioD_nonzero o)
-    (traceCommon_nonzero o) (traceM_nonzero o) (GraphAxis.graph_etaDen_nonzero o) i
+    (traceCommon_nonzero o) (GraphAxis.graph_etaDen_nonzero o) i
 
 theorem physicalTraceM_nonzero : physicalTraceM (physicalBase o)≠0 := by
   rw [traceM_binding (physicalBase o) (GraphAxis.physical_graph_open o)

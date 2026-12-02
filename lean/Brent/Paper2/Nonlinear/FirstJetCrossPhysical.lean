@@ -41,13 +41,14 @@ theorem scalarClear_ne (b : GraphBase K) (u : GraphOpen b)
 theorem traceSelector (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
-    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) :
+    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
     ell b t=traceN b.physical/traceD b.physical := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
   let p := b.physical
   have hD := ellDen_nonzero p u.physical htd hm
   have hL : ellDen p*ell b t=Ltotal p := by
-    rw [ell_binding b u t ht hs hr htd hc hm]
+    rw [ell_binding b u t ht hs hr htd hc]
     field_simp [hD]
   apply (eq_div_iff (traceD_ne p u.physical hs hr htd hm)).mpr
   apply mul_left_cancel₀ (show (12 : K)≠0 by norm_num)
@@ -148,17 +149,18 @@ theorem even_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0)
     (h g : Fin 2) (i j : Fin 4) :
     scalarClear b.physical*blockAt (FirstJetTrace.scaledEvenDot b t h) g g i j=
       colGauge b.physical i j*evenClear b.physical h g i j := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
   let p := b.physical
   have hgrade (k : Fin 2) : (g.val+g.val)%2=(evenIndex k).val/2 := by
     fin_cases g <;> fin_cases k <;> decide
   have hW (k : Fin 2) := W_red b u t ht hr htd (evenIndex k) g g i j (hgrade k)
   have hM (k : Fin 2) := donor_red p u.physical (evenIndex k) g g i j (hgrade k)
   rw [even_entry]
-  simp_rw [hW,hM,gaugeV_binding b u,traceSelector b u t ht hs hr htd hc hm]
+  simp_rw [hW,hM,gaugeV_binding b u,traceSelector b u t ht hs hr htd hc]
   simp only [Matrix.smul_apply,smul_eq_mul,evenClear,Fin.sum_univ_two,
     if_pos rfl,show (0 : Fin 2)≠1 by decide,if_false]
   unfold scalarClear traceD
@@ -172,10 +174,12 @@ theorem odd_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (he : EtaDivisionData.etaDen b.physical≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
     (h g : Fin 2) (i j : Fin 4) :
     scalarClear b.physical*blockAt (oddDot b t h) g (1-g) i j=
       colGauge b.physical i j*oddClear b.physical h g i j := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
   let p := b.physical
   have hgrade (k : Fin 2) : (g.val+(1-g).val)%2=(oddIndex k).val/2 := by
     fin_cases g <;> fin_cases k <;> decide
@@ -183,7 +187,7 @@ theorem odd_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
   have hM (k : Fin 2) := donor_red p u.physical (oddIndex k) g (1-g) i j (hgrade k)
   rw [odd_entry]
   simp_rw [hW,hM,gaugeVo_binding b u,Y_binding b u he,q0_binding b u,
-    traceSelector b u t ht hs hr htd hc hm]
+    traceSelector b u t ht hs hr htd hc]
   simp only [Matrix.smul_apply,smul_eq_mul,oddClear,etaPart,Fin.sum_univ_two]
   unfold scalarClear traceD
   have hw := wd_ne p u.physical hr htd
@@ -209,7 +213,7 @@ theorem residual_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (he : EtaDivisionData.etaDen b.physical≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
     (h g : Fin 2) (i j : Fin 4) :
     scalarClear b.physical*(graphEntry b.physical 1 i*graphEntry b.physical 1 j)*
       residual b t h g i j=
@@ -219,9 +223,9 @@ theorem residual_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
   have hj := graphEntry1_nonzero p j hc
   have hE (k e : Fin 2) :
       scalarClear p*evenValue b t k e i j=colGauge p i j*evenClear p k e i j :=
-    even_binding b u t ht hs hr htd hc hm k e i j
+    even_binding b u t ht hs hr htd hc k e i j
   have hO : scalarClear p*oddValue b t h g i j=colGauge p i j*oddClear p h g i j :=
-    odd_binding b u t ht hs hr htd hc hm he h g i j
+    odd_binding b u t ht hs hr htd hc he h g i j
   calc
     _ = (graphEntry p 0 i*graphEntry p 1 j-
           graphEntry p 0 j*graphEntry p 1 i)*(scalarClear p*oddValue b t h g i j)+
@@ -245,10 +249,12 @@ theorem residual_zero (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (he : EtaDivisionData.etaDen b.physical≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
     (h g : Fin 2) (i j : Fin 4) :
     residual b t h g i j=0 := by
-  have hres := residual_binding b u t ht hs hr htd hc hm he h g i j
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
+  have hres := residual_binding b u t ht hs hr htd hc he h g i j
   rw [cross_zero,mul_zero] at hres
   exact (mul_eq_zero.mp hres).resolve_left
     (mul_ne_zero (scalarClear_ne b u hs hr htd hm)
@@ -283,12 +289,12 @@ theorem cross_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (he : EtaDivisionData.etaDen b.physical≠0) :
+    (he : EtaDivisionData.etaDen b.physical≠0) :
     CrossJet b t (referenceDot b t) (evenNormDot b t) := by
   unfold CrossJet
   intro h g
   ext i j
-  have hres := residual_zero b u t ht hs hr htd hc hm he h g i j
+  have hres := residual_zero b u t ht hs hr htd hc he h g i j
   simp only [Matrix.sub_apply,evenDiag,Ndiag,Matrix.diagonal_mul,Matrix.mul_diagonal,
     normalizedDot_entry,evenNormDot_entry]
   unfold residual at hres

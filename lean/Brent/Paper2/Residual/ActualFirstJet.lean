@@ -61,7 +61,7 @@ theorem traceM_regular : At ctx (traceM p) (traceM p₀) := by
   reg
 
 theorem traceM_ne : traceM p≠0 :=
-  ne_of_regular traceM_regular (by decide)
+  FirstJetTraceFactors.traceM_nonzero_of_traceCommon p graph_open.physical traceCommon_ne
 
 theorem ratioD_regular : At ctx (ratioD p) (ratioD p₀) := by
   have hA := A_regular
@@ -110,7 +110,7 @@ theorem actual_first_jet (i : Fin 4) :
   physical_first_jet b graph_open _ ratio_binding
     (ne_of_regular s_regular (by decide))
     (ne_of_regular r_regular (by decide))
-    ratioD_ne traceCommon_ne traceM_ne
+    ratioD_ne traceCommon_ne
     ActualOddElimination.etaDen_nonzero i
 
 theorem actual_Q_nonzero : (Q b).det≠0 :=
@@ -240,7 +240,7 @@ theorem actual_cross_jet :
   FirstJetCrossPhysical.cross_jet b graph_open _ ratio_binding
     (ne_of_regular s_regular (by decide))
     (ne_of_regular r_regular (by decide))
-    ratioD_ne traceCommon_ne traceM_ne ActualOddElimination.etaDen_nonzero
+    ratioD_ne traceCommon_ne ActualOddElimination.etaDen_nonzero
 
 /-- Full normalized odd--odd first jet, without an external
 cross-tangent or simple-spectrum hypothesis. -/

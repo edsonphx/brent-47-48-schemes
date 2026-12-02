@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.FirstJetTraceFactors
 import Brent.Paper2.Nonlinear.FirstJetCertificate0
 import Brent.Paper2.Nonlinear.FirstJetCertificate1
 import Brent.Paper2.Nonlinear.FirstJetCertificate2
@@ -264,9 +265,10 @@ theorem Ltotal_binding (p : Base K) :
 theorem ell_binding (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
-    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) :
+    (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0) :
     ell b t=Ltotal b.physical/ellDen b.physical := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
   let p:=b.physical
   have hf:=traceFactor_nonzero p u rfl hs hr hc
   have hsc:=scale0_nonzero p u.physical
@@ -373,9 +375,11 @@ theorem physical_first_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (hd : EtaDivisionData.etaDen b.physical≠0)
+    (hd : EtaDivisionData.etaDen b.physical≠0)
     (i : Fin 4) :
     physicalResidual b t i=0 := by
+  have hm : traceM b.physical≠0 :=
+    FirstJetTraceFactors.traceM_nonzero_of_traceCommon _ u.physical hc
   let p:=b.physical
   have he:=graphEntry1_nonzero p i hc
   have hsc:=scale0_nonzero p u.physical
@@ -385,7 +389,7 @@ theorem physical_first_jet (b : GraphBase K) (u : GraphOpen b) (t : K)
   have hz:=u.physical.z1
   have hE:=ellDen_nonzero p u.physical htd hm
   have heq:=total_zero p i
-  have hell:=ell_binding b u t ht hs hr htd hc hm
+  have hell:=ell_binding b u t ht hs hr htd hc
   let B : K := ∑ h : Fin 2,
     kWeight p i h*wFactor p*Wtotal p (oddIndex h) i+
     (Ltotal p/ellDen p*lvN p/(F p*(p.z+1))*kWeight p i h-
