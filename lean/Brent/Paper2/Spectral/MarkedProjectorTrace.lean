@@ -1,4 +1,5 @@
 import Brent.Paper2.Spectral.IntertwinerDimension
+import Brent.Paper2.Spectral.InvariantProjectors
 
 /-! Trace binding for the actual marked joint projector decomposition.
 The upper block is the restriction to the marked graph; the lower

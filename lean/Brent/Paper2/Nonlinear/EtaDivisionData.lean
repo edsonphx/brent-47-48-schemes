@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.EtaPolynomialData
 import Brent.Paper2.Nonlinear.EtaCorrectionData
 import Brent.Paper2.Nonlinear.GraphReflectionPolynomials
+import Brent.Paper2.Nonlinear.DotSeparatedList
 import Mathlib.Tactic.Ring
 
 /-! Decode each original correction polynomial exactly. Closed list
@@ -18,6 +19,12 @@ def decodeTerm (n : Nat) (s : String) : Term n :=
 def decode (n : Nat) (s : String) : List (Term n) :=
   (s.splitOn ".").map (decodeTerm n)
 
+/-- The original string decoder evaluated by structural character-list splitting. -/
+theorem decode_eq_list (n : Nat) (s : String) :
+    decode n s = (List.splitOnP (Â· == '.') s.toList).map
+      (fun chars => decodeTerm n (String.ofList chars)) := by
+  simp only [decode, DotSeparatedList.splitOn_eq_list, List.map_map, Function.comp_def]
+
 theorem eval_decode {n : Nat} (x : Fin n â†’ K) (s : String) :
     EtaArchive.eval x s=((decode n s).map (value x)).sum := by
   simp only [EtaArchive.eval,decode,List.map_map,Function.comp_def]
@@ -25,7 +32,9 @@ theorem eval_decode {n : Nat} (x : Fin n â†’ K) (s : String) :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem f7_decode : decode 4 EtaArchive.f7=f7Terms := by decide
+theorem f7_decode : decode 4 EtaArchive.f7=f7Terms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem f7_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†’ K) EtaArchive.f7=f7P p := by
   rw [eval_decode,f7_decode]
@@ -33,7 +42,9 @@ theorem f7_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem f9_decode : decode 4 EtaArchive.f9=f9Terms := by decide
+theorem f9_decode : decode 4 EtaArchive.f9=f9Terms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem f9_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†’ K) EtaArchive.f9=f9P p := by
   rw [eval_decode,f9_decode]
@@ -41,7 +52,9 @@ theorem f9_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem f10_decode : decode 4 EtaArchive.f10=f10Terms := by decide
+theorem f10_decode : decode 4 EtaArchive.f10=f10Terms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem f10_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†’ K) EtaArchive.f10=f10P p := by
   rw [eval_decode,f10_decode]
@@ -49,7 +62,9 @@ theorem f10_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem f16_decode : decode 4 EtaArchive.f16=f16Terms := by decide
+theorem f16_decode : decode 4 EtaArchive.f16=f16Terms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem f16_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†’ K) EtaArchive.f16=f16P p := by
   rw [eval_decode,f16_decode]
@@ -57,7 +72,9 @@ theorem f16_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem f17_decode : decode 4 EtaArchive.f17=f17Terms := by decide
+theorem f17_decode : decode 4 EtaArchive.f17=f17Terms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem f17_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†’ K) EtaArchive.f17=f17P p := by
   rw [eval_decode,f17_decode]
@@ -65,7 +82,9 @@ theorem f17_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem f18_decode : decode 4 EtaArchive.f18=f18Terms := by decide
+theorem f18_decode : decode 4 EtaArchive.f18=f18Terms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem f18_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â†’ K) EtaArchive.f18=f18P p := by
   rw [eval_decode,f18_decode]
@@ -73,7 +92,9 @@ theorem f18_binding (p : Base K) : EtaArchive.eval (![p.A,p.T,p.z,p.w] : Fin 4 â
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem denomData_decode : decode 6 EtaArchive.denomData=denomDataTerms := by decide
+theorem denomData_decode : decode 6 EtaArchive.denomData=denomDataTerms := by
+  rw [decode_eq_list]
+  decide +kernel
 
 theorem denomData_binding (p : Base K) : EtaArchive.eval (![p.s,p.r,p.A,p.T,p.z,p.w] : Fin 6 â†’ K) EtaArchive.denomData=denomDataP p := by
   rw [eval_decode,denomData_decode]

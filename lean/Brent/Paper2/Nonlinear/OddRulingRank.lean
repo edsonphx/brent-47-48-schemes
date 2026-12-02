@@ -1,20 +1,21 @@
 import Brent.Paper2.Nonlinear.OddRulingOperator
 import Brent.Paper2.Closure
 import Brent.Census.Minors
+import Mathlib.Tactic.NormNum
 
 /-! The arithmetic replay of the selected 448-square minor gives
 462 modulo 1013. The Lean checker instead checks its entire left
 inverse, so the determinant receipt is not assumed. This proves
 injectivity of this specialized coefficient operator only. -/
 namespace Brent.Paper2.Nonlinear.OddRuling
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 def leftInverse : M 448 := inv (cache minor)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem inverse_entries : ∀ i j : Fin 448,
-    (leftInverse*minor) i j=(1 : M 448) i j := by decide
+    (leftInverse*minor) i j=(1 : M 448) i j := by decide +kernel
 
 theorem minor_nonzero : minor.det≠0 := by
   intro h

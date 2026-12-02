@@ -111,15 +111,14 @@ private theorem graph_row_physical [CharZero K] (p : Base K) (c y : K)
   rw [hy,hc]
   fin_cases h <;> fin_cases i <;>
     simp [shiftRow,graphEven,graphOdd,lowerRow,Fin.ofNat,MarkedGraph.rawP,MarkedGraph.rawQ,
-      MarkedGraph.had,ActualGraph.q,E,Eraw,columnSign,G,G0,k,f,W,L,
+      MarkedGraph.had,ActualGraph.q,E,Eraw,columnSign,k,f,W,L,
       Fin.sum_univ_two,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul] <;>
-    field_simp [ha,ht,ha1,hminus,hplus,htp,hk,hz,hz1,hz2,hw,hwz,hG] <;> ring
+    field_simp [ha,ht,ha1,hminus,hplus,htp,hk,hz,hz1,hz2,hw,hwz,hG] <;>
+    simp only [G,G0] <;> ring
 
 /-- Generic graph-shift identity. This is checked entrywise as a
 rational identity, retaining all six independent base parameters.
 The nonzero assumptions are precisely the generic denominator open. -/
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
 theorem graph_shift_binding [CharZero K] (A T s r z y : K)
     (hA : A≠0) (hT : T≠0) (hA1 : A+1≠0)
     (hAT : A-T≠0) (hATp : A+T≠0) (hTp : T+1≠0)

@@ -1,4 +1,3 @@
-import Brent.Paper2.Spectral.InvariantProjectors
 import Brent.Paper2.Spectral.GraphComplement
 
 /-! A concrete splitting of a complete marked graph-preserving

@@ -75,7 +75,7 @@ def closure(m):
         x=todo.pop()
         if x in graph and x not in seen: seen.add(x); todo.extend(graph[x])
     return sorted(seen)
-roots=["Brent","Brent.Paper2.Nonlinear.MarkedReceivingFrontier"]
+roots=["Brent","Brent.Paper2.Nonlinear.MarkedReceivingFrontier","Brent.Paper2.DPS48Closure"]
 closures={m:closure(m) for m in roots}
 blocked=[x for x in findings if x[2] in {"sorry","admit","sorryAx","axiom","axioms"}]
 report={"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=root,text=True).strip(),"files":len(files),"bytes":sum((root/f).stat().st_size for f in files),"graph":graph,"topological_order":order if not cycles else None,"closures":closures,"outside_closure":{m:sorted(set(mods)-set(c)) for m,c in closures.items()},"missing_project_imports":missing,"external_imports":sorted(external),"cycles":cycles,"duplicate_imports":dupimports,"duplicate_declaration_candidates":{k:v for k,v in decl.items() if len(v)>1},"findings":findings,"axiom_query_commands":audit_commands,"blocking_candidates":blocked,"counts":dict(collections.Counter(x[2] for x in findings))}

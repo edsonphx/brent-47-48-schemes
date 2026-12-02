@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorReferenceMinors
+import Brent.Paper2.Nonlinear.EvenPencilPrincipalMinors
 
 /-! Principal-minor certificates for the full original even source pencil.
 The source variables and both homogeneous pencil coordinates remain independent. -/
@@ -89,30 +90,34 @@ theorem minor_pair_two_three (b : Base K) (x y : K) :
 theorem minor_triple_omit_zero (b : Base K) (x y : K) :
     principal3 (pencil b x y) 0 + principal3 (pencil (flip b) x y) 0 =
       -16*b.A*b.T*b.r*b.s*firstDirection b x y*(secondDirection b x y)^2*(mixing b)^2 := by
-  simp [principal3, SmallDet.det3, pencil, smallH0, smallH1, PhysicalSource.flip,
-    firstDirection, secondDirection, mixing, Matrix.add_apply, Matrix.smul_apply,
-    smul_eq_mul, Matrix.submatrix_apply, Fin.succAbove, Fin.castSucc, Fin.succ] <;> ring
+  simpa only [principal3, EvenPencilParity.principalTriple, pencil,
+    EvenPencilParity.sourcePencil, firstDirection, EvenPencilParity.firstAxis,
+    secondDirection, EvenPencilParity.secondAxis, mixing, EvenPencilParity.frameScale,
+    mul_assoc, mul_left_comm, mul_comm] using EvenPencilParity.triple_sum_zero b x y
 
 theorem minor_triple_omit_one (b : Base K) (x y : K) :
     principal3 (pencil b x y) 1 + principal3 (pencil (flip b) x y) 1 =
       -16*b.A*b.T*b.r*b.s*(firstDirection b x y)^2*secondDirection b x y*(mixing b)^2 := by
-  simp [principal3, SmallDet.det3, pencil, smallH0, smallH1, PhysicalSource.flip,
-    firstDirection, secondDirection, mixing, Matrix.add_apply, Matrix.smul_apply,
-    smul_eq_mul, Matrix.submatrix_apply, Fin.succAbove, Fin.castSucc, Fin.succ] <;> ring
+  simpa only [principal3, EvenPencilParity.principalTriple, pencil,
+    EvenPencilParity.sourcePencil, firstDirection, EvenPencilParity.firstAxis,
+    secondDirection, EvenPencilParity.secondAxis, mixing, EvenPencilParity.frameScale,
+    mul_assoc, mul_left_comm, mul_comm] using EvenPencilParity.triple_sum_one b x y
 
 theorem minor_triple_omit_two (b : Base K) (x y : K) :
     principal3 (pencil b x y) 2 + principal3 (pencil (flip b) x y) 2 =
       -16*b.A*b.T*b.r*b.s*(b.A+1)*k b*x*y^2*(mixing b)^2 := by
-  simp [principal3, SmallDet.det3, pencil, smallH0, smallH1, PhysicalSource.flip,
-    k, mixing, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.submatrix_apply, Fin.succAbove, Fin.castSucc, Fin.succ] <;> ring
+  simpa only [principal3, EvenPencilParity.principalTriple, pencil,
+    EvenPencilParity.sourcePencil, mixing, EvenPencilParity.frameScale,
+    EvenPencilParity.axisScale, k,
+    mul_assoc, mul_left_comm, mul_comm] using EvenPencilParity.triple_sum_two b x y
 
 theorem minor_triple_omit_three (b : Base K) (x y : K) :
     principal3 (pencil b x y) 3 + principal3 (pencil (flip b) x y) 3 =
       -16*b.A*b.T*b.r*b.s*(b.A+1)*k b*x^2*y*(mixing b)^2 := by
-  simp [principal3, SmallDet.det3, pencil, smallH0, smallH1, PhysicalSource.flip,
-    k, mixing, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.submatrix_apply, Fin.succAbove, Fin.castSucc, Fin.succ] <;> ring
+  simpa only [principal3, EvenPencilParity.principalTriple, pencil,
+    EvenPencilParity.sourcePencil, mixing, EvenPencilParity.frameScale,
+    EvenPencilParity.axisScale, k,
+    mul_assoc, mul_left_comm, mul_comm] using EvenPencilParity.triple_sum_three b x y
 
 theorem pencil_det (b : Base K) (x y : K) :
     (pencil b x y).det =

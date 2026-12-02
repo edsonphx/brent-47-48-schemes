@@ -4,81 +4,37 @@ on:
     branches: ['lean/to-compile']
     paths:
       - '.github/workflows/lean-closure-foundations.yml'
-      - 'lean/Brent/Paper2/CoreData/**'
-      - 'lean/Brent/Paper2/MarkedGraph.lean'
-      - 'lean/Brent/Paper2/Nonlinear/AffineReferenceInverse.lean'
-      - 'lean/Brent/Paper2/Nonlinear/PhysicalWeightedInverse.lean'
-      - 'lean/Brent/Paper2/Nonlinear/GraphGauge.lean'
-      - 'lean/Brent/Paper2/Nonlinear/RulingParameters.lean'
-      - 'lean/Brent/Paper2/Nonlinear/ReceivingMap.lean'
-      - 'lean/Brent/Paper2/Nonlinear/OriginalFrames.lean'
-      - 'lean/Brent/Paper2/Nonlinear/OriginalTotal.lean'
-      - 'lean/Brent/Paper2/Nonlinear/ParityBlockAssembly.lean'
-      - 'lean/Brent/Paper2/Nonlinear/SourceEvenDet.lean'
-      - 'lean/Brent/Paper2/Nonlinear/EvenPencilParity.lean'
-      - 'lean/Brent/Paper2/Nonlinear/EvenPencilPrincipalMinors.lean'
-      - 'lean/Brent/Paper2/Nonlinear/PhysicalPencilParity.lean'
-      - 'lean/Brent/Paper2/Archive/SparseRat.lean'
-      - 'lean/Brent/Paper2/Archive/StructuralMergeSort.lean'
-      - 'lean/SourcePencilParityAudit.lean'
-      - 'lean/ArchiveAmbientCertificatesAudit.lean'
-      - 'lean/Brent/Paper2/Jacobian.lean'
-      - 'lean/Brent/Paper2/Spectral/**'
-      - 'lean/Brent/Paper2/PackedField.lean'
-      - 'lean/Brent/Paper2/Archive/Ambient/**'
-      - 'lean/Brent/Paper2/Ambient/QSeries*.lean'
-      - 'lean/OrderedJacobianAudit.lean'
-      - 'lean/OrderedEigenframeAudit.lean'
-      - 'lean/FormalTransportFoundationAudit.lean'
-      - 'lean/FormalNormalEliminationAudit.lean'
+      - 'lean/**'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  select_cones:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      has_work: ${{ steps.select.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Check exact audit selection and dependency coverage
+        run: |
+          python3 lean/ci/test_check_axioms.py
+          python3 lean/ci/test_closure_matrix.py
+      - name: Select affected dependency groups
+        id: select
+        run: python3 lean/ci/closure_matrix.py
   foundation-cones:
+    needs: select_cones
+    if: needs.select_cones.outputs.has_work == 'true'
     name: ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - name: physical-source-and-inverses
-            targets: >-
-              +Brent.Paper2.CoreData.Section
-              +Brent.Paper2.MarkedGraph
-              +Brent.Paper2.Nonlinear.AffineReferenceInverse
-              +Brent.Paper2.Nonlinear.PhysicalWeightedInverse
-              +Brent.Paper2.Nonlinear.ParityBlockAssembly
-            audits: OrderedCoreSectionAudit MarkedGraphAudit AffineReferenceInverseAudit PhysicalWeightedInverseAudit ParityBlockAssemblyAudit
-          - name: even-pencil-parity
-            targets: +Brent.Paper2.Nonlinear.SourceEvenDet +Brent.Paper2.Nonlinear.PhysicalPencilParity +Brent.Paper2.Nonlinear.HomogeneousGraphParity
-            audits: SourcePencilParityAudit HomogeneousGraphParityAudit
-          - name: generic-local-geometry
-            targets: >-
-              +Brent.Paper2.Geometry.AffinePrimeImage
-              +Brent.Paper2.Geometry.LocalSpectralRecovery
-              +Brent.EmbeddingDimension
-              +Brent.Paper2.Core
-              +Brent.Paper2.Geometry.FormalFamilyChain
-              +Brent.Paper2.Geometry.Specialization
-              +Brent.Paper2.Geometry.LocalArc
-              +Brent.Paper2.Formal.SmoothPoint
-              +Brent.Paper2.Spectral.ReferenceFrame
-              +Brent.Paper2.Spectral.PairedImage
-            audits: OrderedAlgebraicCoverAudit AffinePrimeImageAudit PowerSeriesDimensionAudit GeometryFamilyFoundationsAudit FormalCoordinateFoundationsAudit EmbeddingDimensionAudit PairedSpectralFramesAudit
-          - name: ordered-jacobian
-            targets: +Brent.Paper2.Jacobian
-            audits: OrderedJacobianAudit
-          - name: ordered-eigenframe
-            targets: +Brent.Paper2.PackedField +Brent.Paper2.Spectral.CompleteEigenframe
-            audits: OrderedEigenframeAudit
-          - name: formal-normal-elimination
-            targets: >-
-              +Brent.Paper2.Archive.Ambient.FormalElimination
-              +Brent.Paper2.Ambient.QSeriesRational
-              +Brent.Paper2.Ambient.QSeriesUniqueness
-            audits: FormalTransportFoundationAudit FormalNormalEliminationAudit StructuralMergeSortAudit ArchiveAmbientCertificatesAudit
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.select_cones.outputs.matrix) }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install and verify the pinned toolchain

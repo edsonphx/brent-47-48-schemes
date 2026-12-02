@@ -1,5 +1,6 @@
 import Brent.Paper2.PackedField
 import Brent.Paper2.Jacobian
+import Mathlib.Algebra.Field.ZMod
 
 /-! A reflected Gaussian-elimination certificate. Generation may be replaced
 by a fast external generator; the correctness statement checks earlier row

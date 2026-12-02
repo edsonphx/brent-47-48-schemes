@@ -26,7 +26,7 @@ theorem shear_triangular (P : B (A:=A)) (t : A)
       block (top P t) (P 0 1) 0 (P 1 1-t*P 0 1) := by
   rw [← block_eta P]
   simp [unshear,shear,block_mul,top,bottom,block] at h ⊢
-  congr 1
+  constructor
   · calc
       _ = (P 1 0+P 1 1*t)-t*(P 0 0+P 0 1*t) := by noncomm_ring
       _ = 0 := sub_eq_zero.mpr h
@@ -99,7 +99,7 @@ theorem split_projector (a b d : L → A)
   simp [block_mul,block] at h₁
   change a l*c=b l+c*d l at h₁
   simp only [splitFrame,diag,block_mul,one_mul,mul_one,mul_zero,
-    zero_mul,zero_add,add_zero,mul_neg,neg_mul]
+    zero_mul,zero_add,add_zero,mul_neg,neg_mul,neg_zero]
   congr 1
   change -(a l*c)+b l= -(c*d l)
   rw [h₁]

@@ -5,7 +5,7 @@ first-mode references and the four alternate-mode column divisions.
 The alternate normalization uses the UNDIVIDED receiver in U. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def cache {m n : Nat} (A : Matrix (Fin m) (Fin n) F) :
     Matrix (Fin m) (Fin n) F :=
   let a := Array.ofFn fun i : Fin m => Array.ofFn fun j : Fin n => A i j
@@ -20,7 +20,8 @@ def inverse {n : Nat} (A : Matrix (Fin n) (Fin n) F) :
   fun i j => (a.getD i.val #[]).getD j.val 0
 theorem inverse_eq {n : Nat} (A : Matrix (Fin n) (Fin n) F) :
     inverse A=Residual.InverseReplay.inverse A := by
-  simp [inverse,Residual.InverseReplay.inverse,cache_eq]
+  change Residual.InverseReplay.inverse (cache A) = Residual.InverseReplay.inverse A
+  rw [cache_eq]
 def mode (g : Fin 9) : Nat := if g.val<5 then 0 else if g.val<7 then 1 else 2
 def moving (g : Fin 9) : Bool := g.val==1 || g.val==2
 def permute (m : Nat) (t : Slices) : Slices :=
@@ -78,5 +79,5 @@ theorem reference_inverses : ∀ g : Fin 9, ∀ i j : I,
     (G.Rinv*G.R 0) i j=(1 : M) i j ∧
     (G.Sinv*G.S 0) i j=(1 : M) i j ∧
     (G.Binv*G.B) i j=(1 : M) i j ∧
-    (G.Cinv*G.C) i j=(1 : M) i j := by decide
+    (G.Cinv*G.C) i j=(1 : M) i j := by decide +kernel
 end Brent.Paper2.Residual.ActualAnchor

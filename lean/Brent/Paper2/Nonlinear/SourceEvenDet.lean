@@ -48,7 +48,7 @@ theorem recvDen_ne (b : Base K) (u : UnitOpen b) : recvDen b≠0 := by
   simp [recvDen,DonorPolynomial.denominator_ne b u,u.z,u.A,u.T,u.A1,k,u.k]
 
 theorem recvDen_flip (b : Base K) : recvDen (flip b)= -recvDen b := by
-  simp [recvDen,DonorPolynomial.denominator_flip,flip,k] <;> ring
+  simp [recvDen,DonorPolynomial.denominator_flip,PhysicalSource.flip,k] <;> ring
 
 theorem recvRow_flip (b : Base K) : recvRow (flip b)=recvRow b := rfl
 
