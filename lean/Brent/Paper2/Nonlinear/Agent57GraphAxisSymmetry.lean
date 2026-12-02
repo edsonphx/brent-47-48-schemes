@@ -10,6 +10,7 @@ open PhysicalSource Agent35CrossComplement ActualCrossReduction
 open Agent26CrossBoundary Agent58GraphConstant
 open FirstJetPath (diagonalInput)
 open CrossProjectorBinding (vec offBlock)
+open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -24,8 +25,8 @@ theorem weighted_common_difference (d : AxisData K) (p A c l m : K)
     (1+p*l) • (commonPoly d p (-(c+A*p))).map (Polynomial.evalRingHom m) =
       ((l-m)*(1+p*(-(c+A*p)))) • symmetryDefect d p (-(c+A*p)) := by
   rw [commonPoly_eval,commonPoly_eval]
-  have hc : c= -(l+m) := by linear_combination -hs
-  have ha : A= -(l*m) := by linear_combination -hp
+  have hc : c= -(l+m) := by linear_combination hs
+  have ha : A= -(l*m) := by linear_combination hp
   rw [hc,ha]
   unfold symmetryDefect coeff0 coeff1 coeff2
   ext i j
