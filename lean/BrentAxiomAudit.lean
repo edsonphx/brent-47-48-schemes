@@ -1,4 +1,5 @@
 import Brent
+import GraphCoordinateAxiomAudit
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
 import SpectralDescentAxiomAudit

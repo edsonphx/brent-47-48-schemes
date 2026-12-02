@@ -83,3 +83,6 @@ name = "OrderedJacobianAudit"
 
 [[lean_lib]]
 name = "BrentAxiomAudit"
+
+[[lean_lib]]
+name = "GraphCoordinateAxiomAudit"

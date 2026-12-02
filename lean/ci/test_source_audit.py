@@ -62,6 +62,11 @@ class SourceAuditTests(unittest.TestCase):
         self.assertEqual(code, 1)
         code, _ = self.audit(snippet + "axiom fake : True\n", "BrentAxiomAudit.lean")
         self.assertEqual(code, 1)
+        code, report = self.audit(snippet, "GraphCoordinateAxiomAudit.lean")
+        self.assertEqual(code, 0)
+        self.assertEqual(report["blocking_candidates"], [])
+        code, _ = self.audit(snippet + "axiom fake : True\n", "GraphCoordinateAxiomAudit.lean")
+        self.assertEqual(code, 1)
 
 if __name__ == "__main__":
     unittest.main()
