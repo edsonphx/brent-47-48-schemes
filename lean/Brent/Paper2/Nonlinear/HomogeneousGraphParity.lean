@@ -112,6 +112,79 @@ theorem receiver_quadric_factor (A B t U z w r x y a : K) :
       r*(B^2*(w+z)+A*t^2*w)-U := by ring
   rw [hl,hr,hb,hg,receiver_quadric_cancel]
 
+/-- The original donor coordinates in a form linear in the distinguished
+coordinate. This is an identity of the existing physical formulas. -/
+theorem donor_graph_normal_form (A B t u z w x y : K) :
+    let U := A*u
+    let r := z+2
+    let a := -A*w*t*x+B*(w+z)*y
+    donorGraph A B t u z w x y =
+      ![B*t*z*r*a-U*(B*w*x+t*(w+z)*y), a,
+        -z*(t*r*a+U*x), z*(-B*r*a+U*y)] := by
+  dsimp [donorGraph,reflected,base,lower]
+  apply congrArg₂ Matrix.vecCons
+  · ring
+  · apply congrArg₂ Matrix.vecCons
+    · ring
+    · apply congrArg₂ Matrix.vecCons
+      · ring
+      · apply congrArg₂ Matrix.vecCons
+        · ring
+        · rfl
+
+/-- The corresponding exact normal form for the original receiving
+coordinates, with the original source coefficients retained. -/
+theorem receiver_graph_normal_form (A B t u z w x y : K) :
+    let U := A*u
+    let r := z+2
+    let a := r*(B*(w+z)*x+t*w*y)
+    receiverGraph A B t u z w x y =
+      ![a,-A*B*t*z*r*a+U*r*(A*t*(w+z)*x-B*w*y),
+        B*a-U*x,-A*t*a+U*y] := by
+  dsimp [receiverGraph,reflected,base,lower]
+  apply congrArg₂ Matrix.vecCons
+  · ring
+  · apply congrArg₂ Matrix.vecCons
+    · ring
+    · apply congrArg₂ Matrix.vecCons
+      · ring
+      · apply congrArg₂ Matrix.vecCons
+        · ring
+        · rfl
+
+/-- The donor cubic with an independent chart scale has an exact square
+residual. The physical scale `r = z + 2` kills its remaining linear factor. -/
+theorem donor_cubic_factor (A B t u z w r x y : K) :
+    let S := B^2+A*t^2
+    let U := A*u
+    let a := -A*w*t*x+B*(w+z)*y
+    let v : Fin 4 → K := ![B^2*z*r-U+S*w*r,1,(w+z)*r,w*r]
+    let g : Fin 4 → K :=
+      ![B*t*z*r*a-U*(B*w*x+t*(w+z)*y), a,
+        -z*(t*r*a+U*x), z*(-B*r*a+U*y)]
+    cubic A B t u x y v g =
+      U*S*(z+2-r)*(-r*a*(B*(w+z)*x+t*w*y)+U*z*x*y)^2 := by
+  dsimp [cubic, firstAxis, secondAxis, polar, scale]
+  ring
+
+
+/-- The receiving cubic has the same square residual as the donor cubic.
+No division or restriction on the coefficient ring is used. -/
+theorem receiver_cubic_factor (A B t u z w r x y : K) :
+    let S := B^2+A*t^2
+    let U := A*u
+    let a := r*(B*(w+z)*x+t*w*y)
+    let v : Fin 4 → K := ![z,z*(B^2*z*r-U+S*w*r),w,w+z]
+    let g : Fin 4 → K :=
+      ![a,-A*B*t*z*r*a+U*r*(A*t*(w+z)*x-B*w*y),
+        B*a-U*x,-A*t*a+U*y]
+    cubic A B t u x y v g =
+      U*S*(z+2-r)*(-r*(-A*w*t*x+B*(w+z)*y)*
+        (B*(w+z)*x+t*w*y)+U*z*x*y)^2 := by
+  dsimp [cubic, firstAxis, secondAxis, polar, scale]
+  ring
+
+
 theorem donor_quadric (A B t u z w x y : K) :
     quadric A B t (donorWeight A B t u z w) (donorGraph A B t u z w x y)=0 := by
   let U := A*u
@@ -119,27 +192,16 @@ theorem donor_quadric (A B t u z w x y : K) :
   let a := -A*w*t*x+B*(w+z)*y
   have hv : donorWeight A B t u z w =
       ![B^2*z*r-U+(B^2+A*t^2)*w*r,1,(w+z)*r,w*r] := rfl
-  have hg : donorGraph A B t u z w x y =
-      ![B*t*z*r*a-U*(B*w*x+t*(w+z)*y), a,
-        -z*(t*r*a+U*x), z*(-B*r*a+U*y)] := by
-    dsimp [donorGraph,reflected,base,lower,U,r,a]
-    apply congrArg₂ Matrix.vecCons
-    · ring
-    · apply congrArg₂ Matrix.vecCons
-      · ring
-      · apply congrArg₂ Matrix.vecCons
-        · ring
-        · apply congrArg₂ Matrix.vecCons
-          · ring
-          · rfl
+  have hg := donor_graph_normal_form A B t u z w x y
   have he : a+A*t*w*x-B*(w+z)*y=0 := by dsimp [a]; ring
   rw [hv,hg,donor_quadric_factor,he,mul_zero,zero_mul]
 
 theorem donor_cubic (A B t u z w x y : K) :
     cubic A B t u x y (donorWeight A B t u z w) (donorGraph A B t u z w x y)=0 := by
-  dsimp [cubic,donorWeight,donorGraph,graph,base,reflected,lower,scale,
-    firstAxis,secondAxis,polar]
-  ring
+  rw [donor_graph_normal_form]
+  have h := donor_cubic_factor A B t u z w (z+2) x y
+  dsimp only at h
+  simpa only [sub_self,mul_zero,zero_mul] using h
 
 theorem receiver_quadric (A B t u z w x y : K) :
     quadric A B t (receiverWeight A B t u z w) (receiverGraph A B t u z w x y)=0 := by
@@ -148,27 +210,16 @@ theorem receiver_quadric (A B t u z w x y : K) :
   let a := r*(B*(w+z)*x+t*w*y)
   have hv : receiverWeight A B t u z w =
       ![z,z*(B^2*z*r-U+(B^2+A*t^2)*w*r),w,w+z] := rfl
-  have hg : receiverGraph A B t u z w x y =
-      ![a,-A*B*t*z*r*a+U*r*(A*t*(w+z)*x-B*w*y),
-        B*a-U*x,-A*t*a+U*y] := by
-    dsimp [receiverGraph,reflected,base,lower,U,r,a]
-    apply congrArg₂ Matrix.vecCons
-    · ring
-    · apply congrArg₂ Matrix.vecCons
-      · ring
-      · apply congrArg₂ Matrix.vecCons
-        · ring
-        · apply congrArg₂ Matrix.vecCons
-          · ring
-          · rfl
+  have hg := receiver_graph_normal_form A B t u z w x y
   rw [hv,hg,receiver_quadric_factor]
   change -U*z*(a-a)*_=0
   rw [sub_self,mul_zero,zero_mul]
 
 theorem receiver_cubic (A B t u z w x y : K) :
     cubic A B t u x y (receiverWeight A B t u z w) (receiverGraph A B t u z w x y)=0 := by
-  dsimp [cubic,receiverWeight,receiverGraph,graph,base,reflected,lower,scale,
-    firstAxis,secondAxis,polar]
-  ring
+  rw [receiver_graph_normal_form]
+  have h := receiver_cubic_factor A B t u z w (z+2) x y
+  dsimp only at h
+  simpa only [sub_self,mul_zero,zero_mul] using h
 
 end Brent.Paper2.Nonlinear.HomogeneousGraphParity
