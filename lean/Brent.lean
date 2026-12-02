@@ -180,3 +180,4 @@ import Brent.Paper2.Residual.GaussianPivotNormalization
 import Brent.Paper2.Residual.RelativeReceivingRoot
 import Brent.Paper2.Nonlinear.DonorReferenceMinors
 import Brent.Paper2.Nonlinear.WeightedDiagonalDeterminant
+import Brent.Paper2.Nonlinear.OriginalFrames
