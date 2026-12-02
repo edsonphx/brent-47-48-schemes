@@ -12,6 +12,8 @@ import Brent.Paper2.Nonlinear.VertexData
 import Brent.Paper2.Nonlinear.DonorInverse
 import Brent.Paper2.Nonlinear.VertexFactorization
 import Brent.Paper2.Nonlinear.WeightedCofactor
+import Brent.Paper2.Nonlinear.PairingOpen
+import Brent.Paper2.Nonlinear.PfaffianAdjugate
 
 -- Explicit trust receipts for the repaired foundation modules. This is not
 -- the unconditional public DPS48 release audit.
@@ -103,3 +105,40 @@ import Brent.Paper2.Nonlinear.WeightedCofactor
 #check @Brent.Paper2.Nonlinear.WeightedCofactor.raw_cross_left_factor
 #print axioms Brent.Paper2.Nonlinear.WeightedCofactor.adjugate_cancel_right
 #print axioms Brent.Paper2.Nonlinear.WeightedCofactor.raw_cross_left_factor
+
+-- Physical pairing units and the linear Pfaffian inverse numerator.
+#check @Brent.Paper2.Nonlinear.PhysicalSource.flip_twice
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.flip_twice
+
+#check @Brent.Paper2.Nonlinear.PhysicalSource.G_flip
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.G_flip
+
+#check @Brent.Paper2.Nonlinear.PhysicalSource.UnitOpen.flip
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.UnitOpen.flip
+
+#check @Brent.Paper2.Nonlinear.PhysicalSource.sourceDen_ne_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.sourceDen_ne_zero
+
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_pf
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_pf
+
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_det
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_det
+
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_unit
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_unit
+
+#check @Brent.Paper2.Nonlinear.PfaffianAdjugate.left
+#print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.left
+
+#check @Brent.Paper2.Nonlinear.PfaffianAdjugate.right
+#print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.right
+
+#check @Brent.Paper2.Nonlinear.PfaffianAdjugate.adj_add
+#print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.adj_add
+
+#check @Brent.Paper2.Nonlinear.PfaffianAdjugate.skew_add
+#print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.skew_add
+
+#check @Brent.Paper2.Nonlinear.PfaffianAdjugate.pencil_inverse
+#print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.pencil_inverse
