@@ -1,5 +1,5 @@
 import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Matrix.Notation
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
