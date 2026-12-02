@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.CyclicMatrixCentralizer
+
+#print axioms Brent.Paper2.Nonlinear.CyclicMatrixCentralizer.equal_of_cyclic_row
+#print axioms Brent.Paper2.Nonlinear.CyclicMatrixCentralizer.polynomial_of_cyclic
+#print axioms Brent.Paper2.Nonlinear.CyclicMatrixCentralizer.commute_of_cyclic
+#print axioms Brent.Paper2.Nonlinear.CyclicMatrixCentralizer.commute_of_changed_reference

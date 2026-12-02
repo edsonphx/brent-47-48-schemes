@@ -17,20 +17,30 @@ private theorem upper_reference_block (b : Base K) :
 private theorem lower_reference_block (b : Base K) :
     gradeBlock (target b.A b.T b.s b.r 0 0) 1= -(H0 (flip b)+H1 (flip b)) := by
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    change -(H0 (flip b) _ _)+ -(H1 (flip b) _ _)=
-      -(H0 (flip b) _ _+H1 (flip b) _ _)
-  all_goals ring
+  have he : gradeBlock (target b.A b.T b.s b.r 0 0) 1 i j=
+      -(H0 (flip b) i j)+ -(H1 (flip b) i j) := by
+    fin_cases i <;> fin_cases j <;> rfl
+  rw [he]
+  change -(H0 (flip b) i j)+ -(H1 (flip b) i j)=
+    -(H0 (flip b) i j+H1 (flip b) i j)
+  exact (neg_add _ _).symm
 
 /-- Both canonical parity blocks have the same explicit determinant. -/
 theorem reference_block_det (b : Base K) (g : Fin 2) :
     (gradeBlock (target b.A b.T b.s b.r 0 0) g).det=(sourceDen b)^4/256 := by
   fin_cases g
-  · rw [upper_reference_block,Hpoly_reference_det]
-  · rw [lower_reference_block,Matrix.det_neg,Fintype.card_fin,
+  · change (gradeBlock (target b.A b.T b.s b.r 0 0) (0 : Fin 2)).det = _
+    rw [upper_reference_block b,Hpoly_reference_det]
+  · change (gradeBlock (target b.A b.T b.s b.r 0 0) (1 : Fin 2)).det = _
+    rw [lower_reference_block b,Matrix.det_neg,Fintype.card_fin,
       Hpoly_reference_det]
-    simp only [sourceDen,flip,k]
-    ring
+    have hf : sourceDen (flip b)= -sourceDen b := by
+      simp [sourceDen,PhysicalSource.flip,k]
+      ring
+    rw [hf]
+    have hp : (-sourceDen b)^4=(sourceDen b)^4 := by ring
+    rw [hp]
+    norm_num
 
 /-- The canonical source reference is invertible throughout the original
 source-denominator open, without an anchor or a separate determinant input. -/

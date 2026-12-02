@@ -73,6 +73,15 @@ jobs:
           python3 ci/check_axioms.py InverseFactorCancellationAudit.lean ../receipts/inverse-factor-axioms.log
           lake env lean SpectralGraphOperatorsAudit.lean 2>&1 | tee ../receipts/spectral-graph-axioms.log
           python3 ci/check_axioms.py SpectralGraphOperatorsAudit.lean ../receipts/spectral-graph-axioms.log
+      - name: Restore incremental development artifacts
+        id: development-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: lean/.lake/build
+          key: ${{ runner.os }}-brent-lean4291-mathlib5e932f97-development-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ runner.os }}-brent-lean4291-mathlib5e932f97-development-${{ github.sha }}-
+            ${{ runner.os }}-brent-lean4291-mathlib5e932f97-development-
       - name: Complete project build
         working-directory: lean
         run: |
@@ -92,7 +101,7 @@ jobs:
           { /usr/bin/time -v lake env lean Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean; } 2>&1 | tee ../receipts/public-module.log
           lake env lean MarkedReceivingIntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
           python3 ci/check_axioms.py MarkedReceivingIntegrationAudit.lean ../receipts/integration-axioms.log | tee ../receipts/integration-axioms-check.txt
-          for audit in ActualOddDonorCorrectionAudit GraphPhysicalFirstJetAudit RegularMatrixJetTransportAudit RegularPolynomialTransportAudit RegularReferenceSandwichAudit MovingArchiveAxisTransportAudit ReceivingCertificateAudit GeometricPullbackAudit OrderedJacobianAudit SparseAlternatingInverseAudit SpectralTransferFromGraphAudit SpectralSimpleRootProjectorsAudit FormalTransportFoundationAudit ParityBlockAssemblyAudit OddReceivingParameterTransportAudit ActualOddReceivingParametersAudit ActualGraphDerivativeClosureAudit ActualGraphCrossClosureAudit; do
+          for audit in GraphMarkedCrossAudit RegularFractionTransportAudit UnitReferenceCommutationAudit EvenSourceReferenceAudit ActualOddDonorCorrectionAudit GraphPhysicalFirstJetAudit RegularMatrixJetTransportAudit RegularPolynomialTransportAudit RegularReferenceSandwichAudit MovingArchiveAxisTransportAudit ReceivingCertificateAudit GeometricPullbackAudit OrderedJacobianAudit SparseAlternatingInverseAudit SpectralTransferFromGraphAudit SpectralSimpleRootProjectorsAudit FormalTransportFoundationAudit ParityBlockAssemblyAudit OddReceivingParameterTransportAudit ActualOddReceivingParametersAudit ActualGraphDerivativeClosureAudit ActualGraphCrossClosureAudit CyclicMatrixCentralizerAudit MatrixReferenceExchangeAudit AlternatingPairingDiagonalAudit OddReferenceMarkedClosureAudit ArchiveInverseJetTransportAudit GraphOddDiagonalAudit; do
             lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
             python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
           done
@@ -111,6 +120,12 @@ jobs:
           python3 ci/check_axioms.py DPS48ReleaseAudit.lean ../receipts/release-axioms.log | tee ../receipts/release-axioms-check.txt
           test -f ../receipts/committed-lake-manifest.json
           cmp lake-manifest.json ../receipts/committed-lake-manifest.json
+      - name: Save checked development build progress
+        if: always() && github.ref == 'refs/heads/lean/to-compile' && steps.development-cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: lean/.lake/build
+          key: ${{ steps.development-cache.outputs.cache-primary-key }}
       - name: Extract failure candidates
         if: always()
         run: |
