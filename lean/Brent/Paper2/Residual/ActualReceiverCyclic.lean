@@ -1,4 +1,4 @@
-import Brent.Paper2.Residual.ReceivingCyclicReduction
+import Brent.Paper2.Residual.ActualReceiverCyclicity
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
 import Brent.Paper2.Residual.GradedKrylovBasis
 import Brent.Paper2.Residual.GradedMatrixSpecialization
@@ -21,32 +21,6 @@ open ActualReceiverRemainder (M value iRef iRef_nonzero)
 open ActualReceiverBlockCertificate (blockNumerator commute_of_block)
 open ActualReceiverAffine (cubic)
 noncomputable section
-
-def anchorReference : Matrix (Fin 8) (Fin 8) Rat :=
-  receiving anchorSource anchorInput 1
-
-def anchorGenerator : Matrix (Fin 8) (Fin 8) Rat :=
-  receiving anchorSource anchorInput 2*inv anchorReference
-
-def gen : M := value 2*inv iRef
-
-theorem anchor_reference_nonzero : anchorReference.det≠0 := by
-  exact RelativeCommuteTransport.old_anchor_nonzero 0
-
-theorem ref_regular : MatAt ctx iRef anchorReference :=
-  RelativeAggregateRegular.receiving_regular 1
-
-theorem gen_regular : MatAt ctx gen anchorGenerator :=
-  matrix_mul ctx (RelativeAggregateRegular.receiving_regular 2)
-    (matrix_inv ctx ref_regular anchor_reference_nonzero)
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem anchor_cyclic : (krylov anchorGenerator).det≠0 := by
-  simpa only [anchorGenerator,anchorReference] using ReceivingCyclicReduction.anchor_cyclic
-
-theorem cyclic : IsUnit (krylov gen) :=
-  det_unit_of_regular ctx (krylov_regular ctx gen_regular) anchor_cyclic
 
 theorem ref_grade : Graded 0 iRef := RelativeActualPair.receiving_grade 1
 

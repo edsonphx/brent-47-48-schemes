@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualReceiverAffine
+import Brent.Paper2.Residual.ActualReceivingValues
 
 /-! The direct certificate needs only three off-reference
 commutator matrices, with entries polynomial in the last
@@ -12,14 +13,11 @@ open RelativeReceivingRoot (actualSource actualInput)
 open ActualReceiverAffine
 noncomputable section
 
-abbrev M := Matrix (Fin 8) (Fin 8) K
 abbrev PM := Matrix (Fin 8) (Fin 8) (Polynomial K)
 
 def ev : Polynomial K →+* K := Polynomial.evalRingHom actualInput.b
 
-def iRef : M := receiving actualSource actualInput 1
 def left : M := S actualSource actualInput
-def value (i : Fin 4) : M := receiving actualSource actualInput i
 def scalar (i : Fin 4) : K := ReceiverAffine.scale actualSource actualInput i
 
 theorem iRef_nonzero : iRef.det≠0 := by
