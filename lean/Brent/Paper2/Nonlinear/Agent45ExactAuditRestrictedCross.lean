@@ -76,16 +76,31 @@ theorem residue_kernel (g : Fin 2) (w : Fin 160 → E)
         (rowIndex i) k * w k) = 0) : w = 0 := by
   have ha (i : Fin 32) : w (axisColumn i) = 0 := by
     let j : Fin 160 := ⟨128+i.val, by have hi := i.isLt; omega⟩
+    have hj0 : ¬j.val < 128 := by dsimp [j]; omega
     have hj : rowIndex j = ⟨48+i.val, by have hi := i.isLt; omega⟩ := by
       apply Fin.ext
-      have hi := i.isLt
-      simp [rowIndex, j] <;> omega
-    have hn : ¬(48+i.val)<48 := by omega
-    have hidx : 48+i.val-48=i.val := by omega
+      unfold rowIndex
+      simp only [dif_neg hj0]
+      change 48+(128+i.val)-128=48+i.val
+      omega
+    have hrow (k : Fin 160) :
+        row80 witness g (coords j).1 (coords j).2 (rowIndex j) k =
+          (if k=axisColumn i then 1 else 0) := by
+      rw [hj]
+      unfold row80
+      have hn : ¬(48+i.val)<48 := by omega
+      simp only [dif_neg hn]
+      have hidx : (⟨48+i.val-48, by have hi := i.isLt; omega⟩ : Fin 32)=i := by
+        apply Fin.ext
+        omega
+      rw [hidx]
     have h := hw j
-    rw [hj] at h
-    simp only [row80, hn, dif_neg, hidx, ite_mul, one_mul, zero_mul] at h
-    simpa using h
+    simp only [hrow, ite_mul, one_mul, zero_mul] at h
+    rw [Finset.sum_eq_single (axisColumn i)] at h
+    · simpa using h
+    · intro k _ hk
+      simp [hk]
+    · simp
   have hr : (restrictedMinor g).mulVec (fun k => w (retained k)) = 0 := by
     funext i
     let j : Fin 160 := ⟨i.val, by omega⟩
@@ -104,7 +119,10 @@ theorem residue_kernel (g : Fin 2) (w : Fin 160 → E)
       rw [ha, mul_zero]
     rw [haxis, add_zero] at hp
     change (∑ k : Fin 128, restrictedMinor g i k * w (retained k)) = 0
-    simpa only [restricted_entry, partition, f, j] using hp
+    change (∑ k : Fin 128,
+      row80 witness g (coords j).1 (coords j).2 (rowIndex j)
+        (retained k) * w (retained k)) = 0 at hp
+    simpa only [restricted_entry, j] using hp
   have hz := Closure.mulVec_zero_of_unit_det (restrictedMinor g)
     (Ne.isUnit (restricted_det_ne g)) _ hr
   funext j
