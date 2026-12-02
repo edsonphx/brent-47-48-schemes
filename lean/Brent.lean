@@ -54,6 +54,13 @@ import Brent.Paper2.Spectral.CoefficientDescent
 import Brent.Paper2.Spectral.Eigenframe
 import Brent.Paper2.Spectral.GraphOperators
 import Brent.Paper2.Spectral.GraphTransport
+import Brent.Paper2.Nonlinear.RegularDualNumberTransport
+import Brent.Paper2.Nonlinear.CofactorCommutation
+import Brent.Paper2.Nonlinear.MatrixPairing
+import Brent.Paper2.Nonlinear.CofactorPairing
+import Brent.Paper2.Nonlinear.WeightedReferenceCommutation
+import Brent.Paper2.Nonlinear.RegularFractionTransport
+import Brent.Paper2.Nonlinear.MatrixFractionTransport
 import Brent.Paper2.Spectral.InvariantGraph
 import Brent.Paper2.Spectral.MatrixPolynomial
 import Brent.Paper2.Spectral.ProjectorReduction

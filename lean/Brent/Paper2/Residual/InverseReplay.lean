@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
 
 /-! Untrusted Gaussian inverse generator plus a trusted algebraic
 checker. No assumption on the generator is used: its product with

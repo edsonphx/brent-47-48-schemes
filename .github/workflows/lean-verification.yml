@@ -67,7 +67,7 @@ jobs:
         working-directory: lean
         run: |
           set -euxo pipefail
-          for audit in AffineReceivingNormalizationAudit RegularTransportAudit PhysicalSourceAudit ClosureSpectralAudit; do
+          for audit in AffineReceivingNormalizationAudit RegularTransportAudit PhysicalSourceAudit ClosureSpectralAudit CertifiedInverseAudit DualNumberTransportAudit CofactorCommutationAudit RegularFractionTransportAudit; do
             lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
             python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log" | tee "../receipts/$audit-check.txt"
           done
