@@ -51,8 +51,7 @@ theorem pfG_ne (b : GraphBase K) (x : K)
   have h := congrArg Matrix.det (block_right_inv (Gfull b x) (G_even b x) hG g)
   rw [Matrix.det_mul,Matrix.det_one] at h
   have hs : (block (Gfull b x) g).transpose= -block (Gfull b x) g := by
-    rw [← block_transpose,G_skew]
-    rfl
+    rw [← block_transpose,G_skew] <;> rfl
   have hdet : (block (Gfull b x) g).det=
       pf (block (Gfull b x) g)*pf (block (Gfull b x) g) := by
     let M := block (Gfull b x) g
@@ -100,8 +99,7 @@ theorem actual_block (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     exact even_mul (even_inv (L_even b x) hL) (Z_even b u hd)
   have hGs : G.transpose= -G := by
     dsimp [G]
-    rw [← block_transpose,G_skew]
-    rfl
+    rw [← block_transpose,G_skew] <;> rfl
   have hZs : Z.transpose= -Z := Z_block_skew b u hd hc hr g
   have hp : pf G≠0 := pfG_ne b x hR hL g
   let J := PfaffianAdjugate.adj (entries G)
@@ -135,14 +133,12 @@ theorem actual_block (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     rw [Matrix.mul_smul,← skew_of_transpose Z hZs]
   have hT : T*T=mixed G Z • T-(pf Z*pf G) • (1 : M4) := by
     dsimp [T]
-    rw [SkewProduct.square_rewrite,star_mixed,SkewProduct.p,star_pf]
-    rfl
+    rw [SkewProduct.square_rewrite,star_mixed,SkewProduct.p,star_pf] <;> rfl
   have hCt : Matrix.trace C=2*(mixed G Z/pf G) := by
     rw [hC,Matrix.trace_smul]
     dsimp [T]
     rw [SkewProduct.trace_identity,star_mixed]
-    simp [smul_eq_mul,div_eq_mul_inv]
-    ring
+    simp [smul_eq_mul,div_eq_mul_inv] <;> ring
   have hCq : C*C=(mixed G Z/pf G) • C-(pf Z/pf G) • (1 : M4) := by
     rw [hC,Matrix.smul_mul,Matrix.mul_smul,hT]
     simp only [smul_sub,smul_smul]
@@ -161,8 +157,7 @@ theorem actual_block (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
         rw [hCq]
         simp only [Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
           Matrix.mul_one, hLi']
-        rw [mul_assoc Li C L]
-        rfl
+          <;> rfl
   · change Matrix.trace A=_
     rw [hAC,Matrix.trace_mul_comm,show L*(Li*C)=C by rw [← mul_assoc,hLi,one_mul]]
     exact hCt
@@ -218,8 +213,7 @@ theorem actual_left (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
   have hJ : AffineReferenceInverse.J (refA b x) (refJ0 b x) (refS b x) c=
       refJ0 b x+c • refJ1 b x := by
     simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,
-      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul]
-    module
+      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul] <;> module
   rw [← hH,← hJ]
   exact AffineReferenceInverse.left _ _ _ _ _ _
     (actual_quadratic b u x hd hc hr hR hL) (reference_inverse b x hR)
@@ -237,8 +231,7 @@ theorem actual_right (b : GraphBase K) (u : UnitOpen b.physical) (x c : K)
   have hJ : AffineReferenceInverse.J (refA b x) (refJ0 b x) (refS b x) c=
       refJ0 b x+c • refJ1 b x := by
     simp only [AffineReferenceInverse.J,refJ1,cache_eq,Matrix.mul_sub,
-      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul]
-    module
+      Matrix.mul_smul,Matrix.mul_one,smul_sub,smul_smul,add_smul,one_smul] <;> module
   rw [← hH,← hJ]
   exact AffineReferenceInverse.right _ _ _ _ _ _
     (actual_quadratic b u x hd hc hr hR hL) (reference_inverse_left b x hR)
@@ -299,8 +292,7 @@ theorem pfAdj_J0 (b : GraphBase K) (x : K)
   have hR' : R*Ri=1 := block_right_inv _ (reference_even b x) hR g
   have hs : G.transpose= -G := by
     dsimp [G]
-    rw [← block_transpose,G_skew]
-    rfl
+    rw [← block_transpose,G_skew] <;> rfl
   have ha := PfaffianAdjugate.right (entries G)
   rw [← skew_of_transpose G hs] at ha
   change PfaffianAdjugate.adj (entries G)*G=pf G • (1 : M4) at ha
@@ -367,12 +359,10 @@ theorem pfAdj_J1 (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   have hJ : J=Ri*(refS b x • (1 : M4)-A) := by
     dsimp [J,refJ1]
     rw [cache_eq,block_mul _ _ (even_inv (reference_even b x) hR),
-      block_sub,block_smul,block_one]
-    rfl
+      block_sub,block_smul,block_one] <;> rfl
   have hGs : G.transpose= -G := by
     dsimp [G]
-    rw [← block_transpose,G_skew]
-    rfl
+    rw [← block_transpose,G_skew] <;> rfl
   have hZs : Z.transpose= -Z := Z_block_skew b u hd hc hr g
   have h0 : pf G • Ri=PfaffianAdjugate.adj (entries G)*L :=
     pfAdj_J0 b x hR g
