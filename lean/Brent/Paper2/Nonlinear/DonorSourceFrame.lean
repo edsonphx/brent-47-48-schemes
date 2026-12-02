@@ -51,7 +51,7 @@ def shift (b : Base K) (h : Fin 4) : Fin 4 → K :=
 def reduced (b : Base K) (h : Fin 4) : M4 (K := K) :=
   sourceScale b •
     (Matrix.diagonal (rowWeight b)*left b*Matrix.diagonal (directions b h))-
-  parity h • (Matrix.diagonal (shift b h)*cofactor (next b h))
+  (parity h : K) • (Matrix.diagonal (shift b h)*cofactor (next b h))
 
 theorem parity_square (h : Fin 4) : (parity h : K)*(parity h : K)=1 := by
   by_cases hh : h.val<2 <;> simp [parity,hh]
@@ -64,7 +64,7 @@ theorem sourceScale_next (b : Base K) (h : Fin 4) :
 theorem sourceFactor_next (b : Base K) (h : Fin 4) :
     sourceFactor (next b h)=parity h*sourceFactor b := by
   by_cases hh : h.val<2 <;>
-    simp [next,parity,hh,sourceFactor,flip] <;> ring
+    simp [next,parity,hh,sourceFactor,PhysicalSource.flip] <;> ring
 
 /-- The original odd column signs turn the T-flipped frame into
 the original source-flipped right frame. No scalar is inverted. -/
@@ -73,7 +73,7 @@ theorem right_flipT (b : Base K) :
       Matrix.diagonal (![1,1,1,-1] : Fin 4 → K)*right (flip b) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [right,EvenPencilFrame.rightFrame,evenPencilFrame,flip,flipT,k,
+    simp [right,EvenPencilFrame.rightFrame,evenPencilFrame,PhysicalSource.flip,flipT,k,
       Matrix.mul_diagonal,Matrix.diagonal_mul,Matrix.of_apply] <;> ring
 
 /-- The reverse product of the explicit frame cofactor quotient. -/
@@ -107,13 +107,13 @@ theorem smallH_factor (b : Base K) (h : Fin 4) :
     fin_cases i <;> fin_cases j <;>
       simp [smallH,smallH0,smallH1,next,directions,left,right,
         EvenPencilFrame.leftFrame,EvenPencilFrame.rightFrame,evenPencilFrame,
-        flip,flipT,k,Matrix.mul_apply,Matrix.mul_diagonal,
+        PhysicalSource.flip,flipT,k,Matrix.mul_apply,Matrix.mul_diagonal,
         Matrix.vecMul,dotProduct,Matrix.of_apply,Fin.sum_univ_four] <;> ring
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [smallH,smallH0,smallH1,next,directions,left,right,
         EvenPencilFrame.leftFrame,EvenPencilFrame.rightFrame,evenPencilFrame,
-        flip,flipT,k,Matrix.mul_apply,Matrix.mul_diagonal,
+        PhysicalSource.flip,flipT,k,Matrix.mul_apply,Matrix.mul_diagonal,
         Matrix.vecMul,dotProduct,Matrix.of_apply,Fin.sum_univ_four] <;> ring
 
 theorem graphPoly_factor (b : Base K) (h : Fin 4) :
@@ -128,9 +128,10 @@ theorem coefficient_matrix (b : Base K) (h : Fin 4) :
   ext i j
   have hg := congrFun (graphPoly_factor b h) i
   simp only [Pi.smul_apply,smul_eq_mul] at hg
-  by_cases hij : i=j <;>
-    simp [P,Matrix.diagonal_mul,Matrix.sub_apply,Matrix.smul_apply,
-      Matrix.diagonal_apply,smul_eq_mul,hij,hg]
+  by_cases hij : i=j
+  · subst j
+    simp [P,Matrix.diagonal_mul,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,hg]
+  · simp [P,Matrix.diagonal_mul,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,hij]
 
 /-- All four original donor matrices share the right frame at their
 original parity destination; the source scale is retained explicitly. -/
@@ -150,17 +151,17 @@ theorem coefficient_factor (b : Base K) (h : Fin 4) :
     _ = sourceScale b •
         (Matrix.diagonal (rowWeight b)*
           (left b*Matrix.diagonal (directions b h)*right (next b h)))-
-      parity h • (Matrix.diagonal (shift b h)*
+      (parity h : K) • (Matrix.diagonal (shift b h)*
         (cofactor (next b h)*right (next b h))) := by
       simp only [reduced,Matrix.sub_mul,Matrix.smul_mul,Matrix.mul_assoc]
     _ = sourceScale b • (Matrix.diagonal (rowWeight b)*smallH b h)-
-      parity h • (Matrix.diagonal (shift b h)*
+      (parity h : K) • (Matrix.diagonal (shift b h)*
         ((sourceScale b*parity h*sourceFactor b) • (1 : M4))) := by
       rw [← smallH_factor,hc]
     _ = sourceScale b •
         (Matrix.diagonal (rowWeight b)*smallH b h-
           sourceFactor b • Matrix.diagonal (shift b h)) := by
-      simp only [Matrix.mul_smul,Matrix.mul_one,smul_smul,smul_sub,hs]
+      simp only [Matrix.mul_smul,Matrix.mul_one,smul_sub,← mul_smul,hs]
     _ = sourceScale b • P b h := by rw [← coefficient_matrix]
 
 end Brent.Paper2.Nonlinear.DonorSourceFrame

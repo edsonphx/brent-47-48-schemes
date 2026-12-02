@@ -66,7 +66,8 @@ class SourceAuditTests(unittest.TestCase):
 
     def test_production_collector_field_is_not_an_axiom_declaration(self):
         snippet = "  for dependency in state.axioms do\n"
-        for name in ["BrentAxiomAudit.lean", "GraphCoordinateAxiomAudit.lean",
+        for name in ["AnchorRankAxiomAudit.lean", "BrentAxiomAudit.lean",
+                     "GraphCoordinateAxiomAudit.lean",
                      "FormalCoordinateFoundationsAudit.lean",
                      "LocalGeometryFoundationsAxiomAudit.lean", "GermFamilyAudit.lean",
                      "FormalSliceGeometryAxiomAudit.lean",

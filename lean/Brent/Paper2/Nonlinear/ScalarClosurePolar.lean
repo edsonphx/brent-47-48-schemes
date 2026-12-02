@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.ScalarClosureTangent
+import Brent.Paper2.Nonlinear.ScalarTangentClosure
 import Brent.Paper2.Nonlinear.LeftScalar3Donor
 
 /-! development contributor: eliminate the receiver-rescaling part of the raw
