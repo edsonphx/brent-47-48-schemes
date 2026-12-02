@@ -84,7 +84,9 @@ theorem reference_det_square (f : K →+* A) (b : GraphBase K)
     _ = f (L⁻¹)*(f L*(CrossPolynomialOperator.block (referenceH f b x t) g).det) := by
       rw [← mul_assoc,hi,one_mul]
     _ = f (L⁻¹)*(f L*f D*(referenceQ f b x t)^2) := he
-    _ = _ := by rw [← mul_assoc (f (L⁻¹)),hi,one_mul]
+    _ = _ := by
+      rw [show f (L⁻¹)*(f L*f D*(referenceQ f b x t)^2)=
+        (f (L⁻¹)*f L)*(f D*(referenceQ f b x t)^2) by ring,hi,one_mul]
 
 /-- Extraction of either affine equation into a diagonal block. -/
 theorem block_inverse (H J : Mat8 A) (q : A)
