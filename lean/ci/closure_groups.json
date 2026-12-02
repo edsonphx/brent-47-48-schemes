@@ -1,23 +1,5 @@
 [
   {
-    "name": "physical-source-and-inverses",
-    "targets": [
-      "Brent.Paper2.CoreData.Section",
-      "Brent.Paper2.MarkedGraph",
-      "Brent.Paper2.Nonlinear.AffineReferenceInverse",
-      "Brent.Paper2.Nonlinear.PhysicalWeightedInverse",
-      "Brent.Paper2.Nonlinear.ParityBlockAssembly"
-    ],
-    "audits": [
-      "OrderedCoreSectionAudit",
-      "MarkedGraphAudit",
-      "AffineReferenceInverseAudit",
-      "PhysicalWeightedInverseAudit",
-      "ParityBlockAssemblyAudit",
-      "GraphCoordinateFoundationsAudit"
-    ]
-  },
-  {
     "name": "compact-pencil-cofactors",
     "targets": [
       "Brent.Paper2.Nonlinear.EvenPencilFrame",
@@ -61,6 +43,28 @@
     ]
   },
   {
+    "name": "exact-archive-certificates",
+    "targets": [
+      "Brent.Paper2.Archive.Ambient.Embedding",
+      "Brent.Paper2.Archive.Ambient.Lines",
+      "Brent.Paper2.Archive.Ambient.Outer"
+    ],
+    "audits": [
+      "ArchiveAmbientCertificatesAudit",
+      "ArchiveOuterCertificatesAudit",
+      "StructuralMergeSortAudit"
+    ]
+  },
+  {
+    "name": "eta-archive-decoding",
+    "targets": [
+      "Brent.Paper2.Nonlinear.EtaDivisionData"
+    ],
+    "audits": [
+      "EtaArchiveDecodingAudit"
+    ]
+  },
+  {
     "name": "ordered-jacobian",
     "targets": [
       "Brent.Paper2.Jacobian"
@@ -80,6 +84,33 @@
     ]
   },
   {
+    "name": "even-source-pencils",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceEvenDet"
+    ],
+    "audits": [
+      "SourceEvenPencilAudit"
+    ]
+  },
+  {
+    "name": "alternating-source-pairings",
+    "targets": [
+      "Brent.Paper2.Nonlinear.Pairing"
+    ],
+    "audits": [
+      "SourcePairingAudit"
+    ]
+  },
+  {
+    "name": "transport-decoding",
+    "targets": [
+      "Brent.Paper2.Archive.Transport.Decode"
+    ],
+    "audits": [
+      "ArchiveTransportDecodeAudit"
+    ]
+  },
+  {
     "name": "formal-normal-elimination",
     "targets": [
       "Brent.Paper2.Archive.Ambient.FormalElimination",
@@ -95,34 +126,21 @@
     ]
   },
   {
-    "name": "exact-archive-certificates",
+    "name": "physical-source-and-inverses",
     "targets": [
-      "Brent.Paper2.Archive.Ambient.Embedding",
-      "Brent.Paper2.Archive.Ambient.Lines",
-      "Brent.Paper2.Archive.Ambient.Outer"
+      "Brent.Paper2.CoreData.Section",
+      "Brent.Paper2.MarkedGraph",
+      "Brent.Paper2.Nonlinear.AffineReferenceInverse",
+      "Brent.Paper2.Nonlinear.PhysicalWeightedInverse",
+      "Brent.Paper2.Nonlinear.ParityBlockAssembly"
     ],
     "audits": [
-      "ArchiveAmbientCertificatesAudit",
-      "ArchiveOuterCertificatesAudit",
-      "StructuralMergeSortAudit"
-    ]
-  },
-  {
-    "name": "transport-decoding",
-    "targets": [
-      "Brent.Paper2.Archive.Transport.Decode"
-    ],
-    "audits": [
-      "ArchiveTransportDecodeAudit"
-    ]
-  },
-  {
-    "name": "eta-archive-decoding",
-    "targets": [
-      "Brent.Paper2.Nonlinear.EtaDivisionData"
-    ],
-    "audits": [
-      "EtaArchiveDecodingAudit"
+      "OrderedCoreSectionAudit",
+      "MarkedGraphAudit",
+      "AffineReferenceInverseAudit",
+      "PhysicalWeightedInverseAudit",
+      "ParityBlockAssemblyAudit",
+      "GraphCoordinateFoundationsAudit"
     ]
   }
 ]

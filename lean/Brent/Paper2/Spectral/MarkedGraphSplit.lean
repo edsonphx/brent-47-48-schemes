@@ -26,7 +26,7 @@ theorem tri_orthogonal (p : L → B (A:=A)) (t : A)
   calc
     _ = unshear t*p i*(shear t*unshear t)*p j*shear t := by noncomm_ring
     _ = unshear t*(p i*p j)*shear t := by
-      rw [shear_unshear,mul_one,mul_assoc]
+      simp only [shear_unshear,mul_one,mul_assoc]
     _ = _ := by rw [hp]; split <;> simp
 
 theorem tri_complete (p : L → B (A:=A)) (t : A)
@@ -116,15 +116,6 @@ theorem frame_intertwines (p : L → B (A:=A)) (t : A)
   rw [← tri_shape p t ht] at hsplit
   have h := congrArg (fun m : B (A:=A) => shear t*m) hsplit
   unfold tri at h
-  calc
-    _ = shear t*((unshear t*p l*shear t)*splitFrame (offset a b)) := by
-      unfold frame
-      change _ = _
-      rw [← mul_assoc,← mul_assoc,shear_unshear,one_mul]
-      noncomm_ring
-    _ = _ := by
-      rw [h]
-      unfold frame
-      noncomm_ring
+  simpa only [frame,a,b,d,← mul_assoc,shear_unshear,one_mul] using h
 
 end Brent.Paper2.Spectral.MarkedGraphSplit

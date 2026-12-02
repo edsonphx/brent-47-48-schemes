@@ -1,19 +1,8 @@
 name: Physical source algebra
+# Automatic source checks live in lean-closure-foundations.yml, whose matrix
+# selects both of these same targets from their actual transitive dependencies.
+# Retain this workflow for explicit focused replays without duplicate push runs.
 on:
-  push:
-    branches: ['lean/to-compile']
-    paths:
-      - '.github/workflows/lean-physical-algebra.yml'
-      - 'lean/Brent/Paper2/Nonlinear/EvenPencilMinors.lean'
-      - 'lean/Brent/Paper2/Nonlinear/ShiftedEvenPencilDeterminant.lean'
-      - 'lean/Brent/Paper2/Nonlinear/DonorEvenPencilDeterminant.lean'
-      - 'lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean'
-      - 'lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilDeterminant.lean'
-      - 'lean/Brent/Paper2/Nonlinear/ReceiverPolynomialBinding.lean'
-      - 'lean/Brent/Paper2/Nonlinear/SourceEvenDet.lean'
-      - 'lean/SourceEvenPencilAudit.lean'
-      - 'lean/Brent/Paper2/Nonlinear/*Pairing*.lean'
-      - 'lean/SourcePairingAudit.lean'
   workflow_dispatch:
 permissions:
   contents: read

@@ -20,6 +20,8 @@ class SourceAuditTests(unittest.TestCase):
             frontier = root / "lean/Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean"
             frontier.parent.mkdir(parents=True)
             frontier.write_text("theorem frontier : True := True.intro\n")
+            (root / "lean/Brent/Paper2/DPS48Closure.lean").write_text(
+                "import Brent.Paper2.Nonlinear.MarkedReceivingFrontier\n")
             (root / "lean/Brent.lean").write_text(
                 "import Brent.Paper2.Nonlinear.MarkedReceivingFrontier\n")
             (root / "lean/MarkedReceivingIntegrationAudit.lean").write_text(snippet)

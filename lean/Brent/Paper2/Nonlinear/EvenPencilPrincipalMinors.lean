@@ -19,7 +19,7 @@ def axisPolar (A T x y : K) : K := x*secondAxis A T x y-y*firstAxis A T x y
 def axisScale (A T : K) : K := (A+1)*(A+T^2)
 def frameCorrection (b : Base K) (x y : K) : K :=
   b.r*(b.s*b.r+1)*(b.A+1)*(b.T*x-y)*(b.A*x+b.T*y)+
-    (b.s+b.r)*axisScale b.A b.T*(x-y)*(b.A*x+y)
+    (b.s+b.r)*(b.A+b.T^2)*(x-y)*(b.A*x+y)
 
 def sourcePencil (b : Base K) (x y : K) : M4 (K := K) :=
   x • smallH0 b+y • smallH1 b
