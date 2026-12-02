@@ -1,5 +1,5 @@
 import Brent.Formal.DualPowerProduct
-import Brent.Paper2.Residual.RationalAnchorPhysical
+import Brent.Paper2.Residual.RationalPhysicalJacobianData
 import Mathlib.Data.Matrix.DualNumber
 
 /-! The original rational power-basis derivative is the exact dual-number

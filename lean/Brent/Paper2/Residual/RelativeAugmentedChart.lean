@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.RationalPhysicalJacobianReduction
 import Brent.Paper2.Residual.RelativeChartVariables
 import Brent.Paper2.Residual.RelativePairChart
 import Brent.Paper2.Geometry.ActualReceiverMinor
@@ -50,11 +51,14 @@ theorem map_minor {S : Type*} [CommRing S]
   rfl
 
 theorem minor_zero : receiverMinor (RingHom.id Rat) 0=0 := by
-  have h : receiver (RingHom.id Rat) 0=RationalAnchor.flatten (RationalAnchor.T 0) := by
-    ext i j
-    simp [receiver,RationalAnchor.flatten,RelativePairChart.pair_zero]
-  rw [receiverMinor,h]
-  decide
+  unfold receiverMinor minor
+  apply Matrix.det_eq_zero_of_row_eq_zero (4 : Fin 5)
+  intro j
+  change pair (RingHom.id Rat) 0 0 0
+    (Fin.ofNat 8 ((cols j).val/8)) (Fin.ofNat 8 (cols j).val)=0
+  exact congrFun (congrFun
+    (RelativePairChart.initial_slice_zero (RingHom.id Rat) 0 (by intro l; rfl))
+    (Fin.ofNat 8 ((cols j).val/8))) (Fin.ofNat 8 (cols j).val)
 
 def augCol (i : Aug) : Fin 176 := ⟨i.val,by omega⟩
 def pairVar (j : Fin 176) : Vars :=
@@ -103,23 +107,30 @@ def scaledAugmented : Matrix Aug Aug (ZMod 3943) :=
   fun i j => if i.val<172 then ActualAnchor.augmentedMinor i j
     else ActualAnchor.schurPivot.det*ActualAnchor.augmentedMinor i j
 
-/-- The leading block is the unchanged rational physical minor. Its existing
-entrywise reduction is reused before checking the additional column and row. -/
+/-- Every leading augmented row is the same original physical Jacobian
+entry, including the additional column 172. -/
+theorem derivative_physical_rows_binding (i : Fin 172) (j : Aug) :
+    RationalReduction.good (p:=3943) (derivative i.castSucc j) ∧
+      RationalReduction.red (p:=3943) (derivative i.castSucc j)=
+        scaledAugmented i.castSucc j := by
+  have hd : derivative i.castSucc j=
+      RationalAnchor.physicalJac (ActualAnchor.selected i) (augCol j) := by
+    simp only [derivative,dif_pos i.isLt]
+  have hs : scaledAugmented i.castSucc j=
+      ActualAnchor.physicalJac (ActualAnchor.selected i) (augCol j) := by
+    simp only [scaledAugmented,if_pos i.isLt,ActualAnchor.augmentedMinor,
+      ActualAnchor.cache_eq,Matrix.submatrix_apply,ActualAnchor.augmentedPhysical,
+      dif_pos i.isLt,augCol]
+  simp only [hd,hs]
+  exact RationalAnchorReduction.physicalJac_binding _ _
+
+/-- The leading block retains its original binding through the common
+entrywise physical-Jacobian transport. -/
 theorem derivative_leading_binding (i j : Fin 172) :
     RationalReduction.good (p:=3943) (derivative i.castSucc j.castSucc) ∧
       RationalReduction.red (p:=3943) (derivative i.castSucc j.castSucc)=
         scaledAugmented i.castSucc j.castSucc := by
-  have hd : derivative i.castSucc j.castSucc=RationalAnchor.physicalMinor i j := by
-    rw [derivative, dif_pos i.isLt, RationalAnchor.physicalMinor,
-      Nonlinear.Receiving.cache_eq]
-    rfl
-  have hs : scaledAugmented i.castSucc j.castSucc=ActualAnchor.physicalMinor i j := by
-    rw [scaledAugmented, if_pos i.isLt, ActualAnchor.augmentedMinor,
-      ActualAnchor.cache_eq, Matrix.submatrix_apply, ActualAnchor.augmentedPhysical,
-      dif_pos i.isLt, ActualAnchor.physicalMinor, ActualAnchor.cache_eq]
-    rfl
-  rw [hd, hs]
-  exact RationalAnchor.physical_minor_binding i j
+  exact derivative_physical_rows_binding i j.castSucc
 
 /-- All but the final eight selected rows belong to other output slices. -/
 theorem derivative_border_zero (i : Fin 172) (hi : i.val<164) :
@@ -148,7 +159,9 @@ theorem derivative_border_active_binding : ∀ l : Fin 8,
     RationalReduction.good (p:=3943) (derivative i.castSucc (Fin.last 172)) ∧
       RationalReduction.red (p:=3943) (derivative i.castSucc (Fin.last 172))=
         scaledAugmented i.castSucc (Fin.last 172) := by
-  decide +kernel
+  intro l
+  exact derivative_physical_rows_binding
+    ⟨164+l.val,by have := l.isLt; omega⟩ (Fin.last 172)
 
 /-- The additional original column, with the leading rows only. -/
 set_option maxRecDepth 1000000 in
@@ -158,18 +171,7 @@ theorem derivative_border_binding : ∀ i : Fin 172,
       RationalReduction.red (p:=3943) (derivative i.castSucc (Fin.last 172))=
         scaledAugmented i.castSucc (Fin.last 172) := by
   intro i
-  by_cases hi : i.val<164
-  · rw [derivative_border_zero i hi,scaledAugmented_border_zero i hi]
-    exact ⟨by decide,by decide⟩
-  · let l : Fin 8 := ⟨i.val-164,by have := i.isLt; omega⟩
-    have he : (⟨164+l.val,by have := l.isLt; omega⟩ : Fin 172)=i := by
-      apply Fin.ext
-      change 164+(i.val-164)=i.val
-      omega
-    have hl := derivative_border_active_binding l
-    dsimp only at hl
-    rw [he] at hl
-    exact hl
+  exact derivative_physical_rows_binding i (Fin.last 172)
 
 /-- The original zero slice forces every other characteristic-zero
 five-minor derivative to vanish without evaluating a matrix inverse. -/

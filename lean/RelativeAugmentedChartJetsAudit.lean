@@ -14,3 +14,5 @@ import Brent.Paper2.Residual.RelativeAugmentedChart
 #print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_border_zero
 #print axioms Brent.Paper2.Residual.RelativeAugmentedChart.scaledAugmented_border_zero
 #print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_border_active_binding
+
+#print axioms Brent.Paper2.Residual.RelativeAugmentedChart.derivative_physical_rows_binding

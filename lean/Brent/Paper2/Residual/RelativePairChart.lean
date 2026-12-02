@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.RationalAnchorBasis
 import Brent.Paper2.Residual.RationalAnchorPowerJets
 import Brent.Paper2.Archive.Ambient.SeriesJets
 import Brent.Formal.FormalInverse
