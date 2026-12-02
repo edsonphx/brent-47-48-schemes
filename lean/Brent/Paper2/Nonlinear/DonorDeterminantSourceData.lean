@@ -20,8 +20,8 @@ def evaluation (c : Fin 13 → R) (s r : R) : R :=
 
 /-- The rows give the coefficients of the mixing square, its products
 with the four pencil diagonals, and the six principal two-minors. -/
-def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
-  ![![1,
+@[simp] def mixingCoefficients (A T t : R) : Fin 13 → R :=
+  ![1,
     2,
     1,
     0,
@@ -33,8 +33,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     0,
     1,
     2,
-    1],
-    ![2*t*(-1),
+    1]
+
+@[simp] def diagonalZeroCoefficients (A T t : R) : Fin 13 → R :=
+  ![2*t*(-1),
     2*(-t-T),
     2*T*(-1),
     2*(A-T+(T+1)*t)*(-1),
@@ -46,8 +48,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     2*(A-T+(T+1)*t)*(-1),
     2*A,
     2*(-T*t+A),
-    2*T*t*(-1)],
-    ![2*A*T*(-1),
+    2*T*t*(-1)]
+
+@[simp] def diagonalOneCoefficients (A T t : R) : Fin 13 → R :=
+  ![2*A*T*(-1),
     2*A*(-t-T),
     2*A*t*(-1),
     2*(A*(T+1)-(A-T)*t)*(-1),
@@ -59,8 +63,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     2*(A*(T+1)-(A-T)*t)*(-1),
     2*T*t,
     2*(T*t-A),
-    2*A*(-1)],
-    ![2*(A*(T+1)-(A-T)*t)*(-1),
+    2*A*(-1)]
+
+@[simp] def diagonalTwoCoefficients (A T t : R) : Fin 13 → R :=
+  ![2*(A*(T+1)-(A-T)*t)*(-1),
     2*(A*T*t-T*t+2*A*t-2*A*T+A^2-A),
     2*(A-T+(T+1)*t)*A,
     2*(A+T^2)*(A+1)*(-1),
@@ -72,8 +78,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     2*(A+T^2)*(A+1)*(-1),
     2*(A-T+(T+1)*t)*T*(-1),
     2*T*(-2*T*t+A*t-t-A*T+T-2*A),
-    2*(A*(T+1)-(A-T)*t)*T*(-1)],
-    ![2*(A-T+(T+1)*t)*A*T*(-1),
+    2*(A*(T+1)-(A-T)*t)*T*(-1)]
+
+@[simp] def diagonalThreeCoefficients (A T t : R) : Fin 13 → R :=
+  ![2*(A-T+(T+1)*t)*A*T*(-1),
     2*T*(-A*T*t+T*t-2*A*t+2*A*T-A^2+A),
     2*(A*(T+1)-(A-T)*t)*T,
     2*(A+T^2)*(A+1)*t*(-1),
@@ -85,8 +93,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     2*(A+T^2)*(A+1)*t*(-1),
     2*(A*(T+1)-(A-T)*t)*A*(-1),
     2*A*(-2*T*t+A*t-t-A*T+T-2*A),
-    2*(A-T+(T+1)*t)*A*(-1)],
-    ![4*A*T*t,
+    2*(A-T+(T+1)*t)*A*(-1)]
+
+@[simp] def minorZeroOneCoefficients (A T t : R) : Fin 13 → R :=
+  ![4*A*T*t,
     8*A*T*t,
     4*A*T*t,
     4*(A+T^2)*(A+1)*t,
@@ -98,8 +108,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     4*(A+T^2)*(A+1)*t,
     4*A*T*t,
     8*A*T*t,
-    4*A*T*t],
-    ![4*(A*(T+1)-(A-T)*t)*t,
+    4*A*T*t]
+
+@[simp] def minorZeroTwoCoefficients (A T t : R) : Fin 13 → R :=
+  ![4*(A*(T+1)-(A-T)*t)*t,
     4*(-A*T*t^2-A*t^2+T^2*t-A^2*t+A*T^2+A*T),
     4*(A-T+(T+1)*t)*A*T*(-1),
     4*(T+1)*(T*t^2-A*t^2+2*A*T*t+2*A*t-A*T+A^2),
@@ -111,8 +123,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     4*(T+1)*T*(T*t^2-A*t^2+2*A*T*t+2*A*t-A*T+A^2),
     4*(A-T+(T+1)*t)*A*T*(-1),
     4*T*(T^2*t^2+T*t^2-T^2*t+A^2*t-A^2*T-A^2),
-    4*(A*(T+1)-(A-T)*t)*T^2*t],
-    ![4*(A-T+(T+1)*t)*A*T*t,
+    4*(A*(T+1)-(A-T)*t)*T^2*t]
+
+@[simp] def minorZeroThreeCoefficients (A T t : R) : Fin 13 → R :=
+  ![4*(A-T+(T+1)*t)*A*T*t,
     4*T*(-T*t^2+A*t^2+A*T^2*t-A*t-A*T^2+A^2*T),
     4*(A*(T+1)-(A-T)*t)*T^2*(-1),
     4*(A-T)*(T^2*t^2-A*T*t^2+A*T^2*t-T^2*t+2*A*T*t-A^2*t-A*t-A*T^2+A^2*T),
@@ -124,8 +138,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     4*(A-T)*(T*t^2-A*t^2-A*T^2*t-T^2*t+2*A*T*t-A^2*t+A*t-A*T+A^2),
     4*(A*(T+1)-(A-T)*t)*A^2*(-1),
     4*A*(T^2*t^2-A*T*t^2+A*T^2*t-A*t+A*T-A^2),
-    4*(A-T+(T+1)*t)*A*T*t],
-    ![4*(A*(T+1)-(A-T)*t)*A*T,
+    4*(A-T+(T+1)*t)*A*T*t]
+
+@[simp] def minorOneTwoCoefficients (A T t : R) : Fin 13 → R :=
+  ![4*(A*(T+1)-(A-T)*t)*A*T,
     4*A*(T*t^2-A*t^2-A*T^2*t+A*t+A*T^2-A^2*T),
     4*(A-T+(T+1)*t)*A^2*t*(-1),
     4*(A-T)*(-T*t^2+A*t^2+A*T^2*t+T^2*t-2*A*T*t+A^2*t-A*t+A*T-A^2),
@@ -137,8 +153,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     4*(A-T)*(-T^2*t^2+A*T*t^2-A*T^2*t+T^2*t-2*A*T*t+A^2*t+A*t+A*T^2-A^2*T),
     4*(A-T+(T+1)*t)*T^2*t*(-1),
     4*T*(-T^2*t^2+A*T*t^2-A*T^2*t+A*t-A*T+A^2),
-    4*(A*(T+1)-(A-T)*t)*A*T],
-    ![4*(A-T+(T+1)*t)*A^2*T^2,
+    4*(A*(T+1)-(A-T)*t)*A*T]
+
+@[simp] def minorOneThreeCoefficients (A T t : R) : Fin 13 → R :=
+  ![4*(A-T+(T+1)*t)*A^2*T^2,
     4*A*T*(A*T*t^2+A*t^2-T^2*t+A^2*t-A*T^2-A*T),
     4*(A*(T+1)-(A-T)*t)*A*T*t*(-1),
     4*(T+1)*A*T*(T*t^2-A*t^2+2*A*T*t+2*A*t-A*T+A^2),
@@ -150,8 +168,10 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     4*(T+1)*A*(T*t^2-A*t^2+2*A*T*t+2*A*t-A*T+A^2),
     4*(A*(T+1)-(A-T)*t)*A*T*t*(-1),
     4*A*(-T^2*t^2-T*t^2+T^2*t-A^2*t+A^2*T+A^2),
-    4*(A-T+(T+1)*t)*A^2],
-    ![4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T,
+    4*(A-T+(T+1)*t)*A^2]
+
+@[simp] def minorTwoThreeCoefficients (A T t : R) : Fin 13 → R :=
+  ![4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T,
     8*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T,
     4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T,
     4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*(A+T^2)*(A+1),
@@ -163,7 +183,20 @@ def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
     4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*(A+T^2)*(A+1),
     4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T,
     8*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T,
-    4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T]]
+    4*(A-T+(T+1)*t)*(A*(T+1)-(A-T)*t)*A*T]
+
+def coefficients (A T t : R) : Fin 11 → Fin 13 → R :=
+  ![mixingCoefficients A T t,
+    diagonalZeroCoefficients A T t,
+    diagonalOneCoefficients A T t,
+    diagonalTwoCoefficients A T t,
+    diagonalThreeCoefficients A T t,
+    minorZeroOneCoefficients A T t,
+    minorZeroTwoCoefficients A T t,
+    minorZeroThreeCoefficients A T t,
+    minorOneTwoCoefficients A T t,
+    minorOneThreeCoefficients A T t,
+    minorTwoThreeCoefficients A T t]
 
 theorem evaluation_sum {ι : Type*} (S : Finset ι)
     (c : ι → Fin 13 → R) (s r : R) :
@@ -182,11 +215,88 @@ theorem map_evaluation {S : Type*} [CommRing S] (f : R →+* S)
       evaluation (fun j => f (c j)) (f s) (f r) := by
   simp [evaluation]
 
+private theorem map_mixingCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (mixingCoefficients A T t j)) = mixingCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [mixingCoefficients]
+
+private theorem map_diagonalZeroCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (diagonalZeroCoefficients A T t j)) = diagonalZeroCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [diagonalZeroCoefficients]
+
+private theorem map_diagonalOneCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (diagonalOneCoefficients A T t j)) = diagonalOneCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [diagonalOneCoefficients]
+
+private theorem map_diagonalTwoCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (diagonalTwoCoefficients A T t j)) = diagonalTwoCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [diagonalTwoCoefficients]
+
+private theorem map_diagonalThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (diagonalThreeCoefficients A T t j)) = diagonalThreeCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [diagonalThreeCoefficients]
+
+private theorem map_minorZeroOneCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (minorZeroOneCoefficients A T t j)) = minorZeroOneCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [minorZeroOneCoefficients]
+
+private theorem map_minorZeroTwoCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (minorZeroTwoCoefficients A T t j)) = minorZeroTwoCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [minorZeroTwoCoefficients]
+
+private theorem map_minorZeroThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (minorZeroThreeCoefficients A T t j)) = minorZeroThreeCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [minorZeroThreeCoefficients]
+
+private theorem map_minorOneTwoCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (minorOneTwoCoefficients A T t j)) = minorOneTwoCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [minorOneTwoCoefficients]
+
+private theorem map_minorOneThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (minorOneThreeCoefficients A T t j)) = minorOneThreeCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [minorOneThreeCoefficients]
+
+private theorem map_minorTwoThreeCoefficients {S : Type*} [CommRing S] (f : R →+* S)
+    (A T t : R) :
+    (fun j => f (minorTwoThreeCoefficients A T t j)) = minorTwoThreeCoefficients (f A) (f T) (f t) := by
+  funext j
+  fin_cases j <;> simp [minorTwoThreeCoefficients]
+
 theorem map_coefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) :
     (fun i j => f (coefficients A T t i j)) =
       coefficients (f A) (f T) (f t) := by
   funext i j
-  fin_cases i <;> fin_cases j <;> simp [coefficients]
+  fin_cases i
+  · exact congrFun (map_mixingCoefficients f A T t) j
+  · exact congrFun (map_diagonalZeroCoefficients f A T t) j
+  · exact congrFun (map_diagonalOneCoefficients f A T t) j
+  · exact congrFun (map_diagonalTwoCoefficients f A T t) j
+  · exact congrFun (map_diagonalThreeCoefficients f A T t) j
+  · exact congrFun (map_minorZeroOneCoefficients f A T t) j
+  · exact congrFun (map_minorZeroTwoCoefficients f A T t) j
+  · exact congrFun (map_minorZeroThreeCoefficients f A T t) j
+  · exact congrFun (map_minorOneTwoCoefficients f A T t) j
+  · exact congrFun (map_minorOneThreeCoefficients f A T t) j
+  · exact congrFun (map_minorTwoThreeCoefficients f A T t) j
 
 end Brent.Paper2.Nonlinear.DonorDeterminantSourceData
