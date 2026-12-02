@@ -72,15 +72,56 @@ def m (p : Base K) (h : Fin 4) : Fin 4 → K :=
 def Msum (p : Base K) (h i : Fin 4) : K :=
   DonorPolynomial.P p h i i+DonorPolynomial.P (flip p) h i i
 
+/-- The even part of the original source diagonal, without the
+graph row weights. Separating this factor avoids expanding graph
+polynomials which cancel identically under the donor flip. -/
+def sourceDiagonalParity (p : Base K) (h : Fin 4) : Fin 4 → K :=
+  let A := p.A; let T := p.T
+  let v := (A+1)*k p
+  if h=0 then ![-(A-T),-A*(T+1),-v,0]
+  else if h=1 then ![-(T+1),A-T,0,-v]
+  else if h=2 then ![A+T,-A*(T-1),-v,0]
+  else ![-(T-1),-(A+T),0,v]
+
+theorem smallH_diagonal_parity (p : Base K) (h i : Fin 4) :
+    DonorPolynomial.smallH p h i i+
+      DonorPolynomial.smallH (flip p) h i i=
+      4*p.s*p.r*sourceDiagonalParity p h i := by
+  fin_cases h <;> fin_cases i <;>
+    simp [DonorPolynomial.smallH,DonorPolynomial.smallH0,
+      DonorPolynomial.smallH1,flip,flipT,sourceDiagonalParity,k] <;> ring
+
+theorem sourceDiagonal_weight (p : Base K) (h i : Fin 4) :
+    DonorPolynomial.rowWeight p i*sourceDiagonalParity p h i=
+      (p.z+1)*m p h i := by
+  fin_cases h <;> fin_cases i <;>
+    simp [DonorPolynomial.rowWeight,sourceDiagonalParity,m] <;> ring
+
+theorem graphEntry_flip (p : Base K) (h i : Fin 4) :
+    graphEntry (flip p) h i=graphEntry p h i := rfl
+
+theorem srUnit_donor_flip (p : Base K) : srUnit (flip p)= -srUnit p := by
+  simp [srUnit,flip] <;> ring
+
 /-- Exact common diagonal difference. The graph terms cancel under the
 donor flip, including the corrected final odd diagonal entry. -/
 theorem Msum_factor (p : Base K) (h i : Fin 4) :
     Msum p h i=4*p.s*p.r*(p.z+1)*m p h i := by
-  fin_cases h <;> fin_cases i <;>
-    simp [Msum,m,DonorPolynomial.P,DonorPolynomial.smallH,
-      DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-      DonorPolynomial.rowWeight,DonorPolynomial.graphPoly,flip,flipT,k,G,G0,f,W,
-      PhysicalSource.L] <;> ring
+  have hg := graphEntry_binding p h i
+  have hgf := graphEntry_binding (flip p) h i
+  rw [graphEntry_flip,srUnit_donor_flip] at hgf
+  have hw : DonorPolynomial.rowWeight (flip p) i=
+      DonorPolynomial.rowWeight p i := rfl
+  calc
+    _ = DonorPolynomial.rowWeight p i*
+        (DonorPolynomial.smallH p h i i+
+          DonorPolynomial.smallH (flip p) h i i) := by
+      simp only [Msum,DonorPolynomial.P,if_pos rfl,hg,hgf,hw]
+      ring
+    _ = 4*p.s*p.r*(DonorPolynomial.rowWeight p i*
+          sourceDiagonalParity p h i) := by
+      rw [smallH_diagonal_parity] <;> ring
+    _ = _ := by rw [sourceDiagonal_weight] <;> ring
 
 def Lword (p : Base K) (d : Fin 2) : M4 (K:=K) :=
   if d=0 then L0Red p else L1Red p
@@ -115,6 +156,76 @@ theorem projection_exact :
       Matrix (Fin 4) (Fin 4) Int)=12 • 1 := by
   decide
 
+/-- These six original entries have the stronger property that all
+four donor coefficients coincide. The remaining entries retain the
+general support certificate. -/
+abbrev HasCompactZFactor (d : Fin 2) (h i : Fin 4) : Prop :=
+  (d=0 ∧ (((h=0 ∨ h=2) ∧ i=3) ∨ ((h=1 ∨ h=3) ∧ i=2))) ∨
+    (d=1 ∧ (h=0 ∨ h=2) ∧ i=2)
+
+/-- Graph-only coefficient of the common source factor, used only
+on HasCompactZFactor. The original words and sample definitions
+are unchanged. -/
+def compactZFactor (p : Base K) (d : Fin 2) (h i : Fin 4) : K :=
+  let A := p.A; let T := p.T; let z := p.z; let w := p.w
+  let c := 4*A*(A+1)*k p*(w+z)*(z+2)^3
+  let q0 := (A-T)^2*(T+1)^2*(z+1)
+  let q1 := (A-T)*(A+T)*(T-1)*(T+1)
+  if d=0 then
+    if i=3 then
+      c*w*(w+z)^2*(z+2)*W p*(if h=0 then q0 else q1)
+    else
+      c*w^2*(w+z)*(z+2)*f p*(if h=1 then -q0 else q1)
+  else
+    c*A*w^2*f p*(if h=0 then -w*(z+2)*q0
+      else 4*T*G0 p-(A-T)^2*(T-1)^2*w*(z+2))
+
+theorem compactZFactor_atDonor (p : Base K) (a b : K)
+    (d : Fin 2) (h i : Fin 4) :
+    compactZFactor (atDonor p a b) d h i=compactZFactor p d h i := rfl
+
+/-- Verify the six factorizations directly from the original reduced
+matrices over characteristic zero. The proof does not infer support
+from samples and does not require srUnit to be nonzero. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem Zsum_compact_factor (p : Base K) (d : Fin 2) (h i : Fin 4)
+    (hc : HasCompactZFactor d h i) :
+    Zsum p d h i=p.s*p.r^2*srUnit p*compactZFactor p d h i := by
+  fin_cases d <;> fin_cases h <;> fin_cases i <;>
+    simp [HasCompactZFactor] at hc <;>
+    simp [Zsum,zword,Lword,JRed,L0Red,L1Red,DonorPolynomial.P,
+      DonorPolynomial.rowWeight,DonorPolynomial.smallH,
+      DonorPolynomial.smallH0,DonorPolynomial.smallH1,
+      DonorPolynomial.graphPoly,flip,flipT,srUnit,compactZFactor,
+      G,G0,k,f,W,PhysicalSource.L,Matrix.mul_apply,
+      Fin.sum_univ_succ,Matrix.smul_apply,smul_eq_mul] <;> ring
+
+/-- The existing integer projection sends the common factor to
+twelve times its graph coefficient in each of the four slots.
+Only the fixed integer source weights are evaluated here. -/
+theorem zslot_compact (p : Base K) (d : Fin 2) (h i j : Fin 4)
+    (hc : HasCompactZFactor d h i) :
+    zslot p d h i j=12*compactZFactor p d h i := by
+  have he (a b : K) :
+      Zsum (atDonor p a b) d h i=
+        a*b^2*((a+b)*(a*b+1))*compactZFactor p d h i := by
+    rw [Zsum_compact_factor (atDonor p a b) d h i hc,
+      compactZFactor_atDonor] <;> rfl
+  fin_cases j <;>
+    simp [zslot,Zsamples,projection,Fin.sum_univ_succ,he] <;> ring
+
+/-- An exact rewrite for downstream coefficient normalization. Use
+the compact factor where available and the unchanged sample
+projection otherwise. -/
+theorem zslot_eq_compact (p : Base K) (d : Fin 2) (h i j : Fin 4) :
+    zslot p d h i j=
+      if HasCompactZFactor d h i then 12*compactZFactor p d h i
+      else ∑ l : Fin 4, (projection j l : K)*Zsamples p d h i l := by
+  by_cases hc : HasCompactZFactor d h i
+  · simpa only [if_pos hc] using zslot_compact p d h i j hc
+  · simp only [if_neg hc,zslot]
+
 /-- Exact support of each of the 32 reduced parity-even words.
 In particular every forbidden donor coefficient vanishes. This is
 checked symbolically from the three actual polynomial matrices, not
@@ -123,13 +234,18 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem Zsum_slots (p : Base K) (d : Fin 2) (h i : Fin 4) :
     12*Zsum p d h i=p.s*p.r^2*∑ j : Fin 4,slot p j*zslot p d h i j := by
-  fin_cases d <;> fin_cases h <;> fin_cases i <;>
-    simp [Zsum,zword,Lword,zslot,Zsamples,projection,slot,atDonor,
-      JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
-      DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-      DonorPolynomial.graphPoly,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
-      Matrix.mul_apply,Fin.sum_univ_succ,Matrix.smul_apply,smul_eq_mul] <;>
-    ring
+  by_cases hc : HasCompactZFactor d h i
+  · rw [Zsum_compact_factor p d h i hc]
+    have hz (j : Fin 4) := zslot_compact p d h i j hc
+    simp [hz,slot,srUnit,Fin.sum_univ_succ] <;> ring
+  · fin_cases d <;> fin_cases h <;> fin_cases i <;>
+      simp [HasCompactZFactor] at hc <;>
+      simp [Zsum,zword,Lword,zslot,Zsamples,projection,slot,atDonor,
+        JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
+        DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
+        DonorPolynomial.graphPoly,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+        Matrix.mul_apply,Fin.sum_univ_succ,Matrix.smul_apply,smul_eq_mul] <;>
+      ring
 
 def dslot (p : Base K) (j : Fin 4) : K :=
   ![(p.T+1)*RulingDeterminant.j5 p*RulingDeterminant.qq p,
