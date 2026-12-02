@@ -3,6 +3,59 @@ import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
+function scanLean(s){
+  const parts=[];
+  let i=0,start=0;
+  while(i<s.length){
+    let kind=null;
+    if(s.startsWith("/-",i)||s.startsWith("--",i))kind="comment";
+    else if(s[i]==='"')kind="string";
+    if(!kind){i++;continue;}
+    if(start<i)parts.push({kind:"code",text:s.slice(start,i)});
+    const a=i;
+    if(s.startsWith("/-",i)){
+      i+=2;
+      let depth=1;
+      while(i<s.length&&depth){
+        if(s.startsWith("/-",i)){i+=2;depth++;}
+        else if(s.startsWith("-/",i)){i+=2;depth--;}
+        else i++;
+      }
+    }else if(s.startsWith("--",i)){
+      while(i<s.length&&s[i]!=="\n")i++;
+    }else{
+      i++;
+      while(i<s.length){
+        const c=s[i++];
+        if(c==='"')break;
+        if(c==="\\"&&i<s.length)i++;
+      }
+    }
+    parts.push({kind,text:s.slice(a,i)});
+    start=i;
+  }
+  if(start<s.length)parts.push({kind:"code",text:s.slice(start)});
+  return parts;
+}
+
+function transformLean(s,codeFn,commentFn){
+  return scanLean(s).map(p=>p.kind==="code"?codeFn(p.text):p.kind==="comment"?commentFn(p.text):p.text).join("");
+}
+
+function cleanAttribution(s){
+  return s.replace(/\bAgent[ \t]*#?[ \t]*\d+(?![\w])/gi,"development contributor")
+    .replace(/\bCoordinator(?:'s)?\b/g,"Integration")
+    .replace(/\bagent(s)?\b/gi,"development contributor$1");
+}
+
+function leanShape(s){
+  return scanLean(s).map(p=>p.kind==="comment"?" "+"\n".repeat((p.text.match(/\n/g)||[]).length):p.text).join("");
+}
+
+function maskLean(s){
+  return scanLean(s).map(p=>p.kind==="code"?p.text:p.text.replace(/[^\n]/g," ")).join("");
+}
+
 function migrate(files){
   const fixed={
     Agent1AffineNormalization:"AffineReceivingNormalization",
@@ -19,6 +72,7 @@ function migrate(files){
     Agent5IntegrationAudit:"MarkedReceivingIntegrationAudit",
     Agent6BaselineAudit:"DPS48BaselineAudit",
     Agent6ReleaseAudit:"DPS48ReleaseAudit",
+    Agent6Release:"DPS48Release",
     Agent111FinalIntegration:"MarkedReceivingFrontier",
     Agent100FinalProof:"MarkedEvenCentralizer",
     Agent34PhysicalUnits:"OrderedCoverPhysicalUnits",
@@ -36,56 +90,60 @@ function migrate(files){
   const numbered=t=>/^agent_?\d+[_\p{L}][\p{L}\p{N}\p{M}_]*$/iu.test(t);
   const stem=p=>p.split("/").at(-1).replace(/\.[^.]+$/,"");
   const tokens=s=>s.match(tok)||[];
-  function mask(s){
-    let o=[],i=0,d=0;
-    const blank=c=>c==="\n"?"\n":" ";
-    while(i<s.length){
-      if(d){
-        if(s.startsWith("/-",i)){o.push("  ");i+=2;d++;}
-        else if(s.startsWith("-/",i)){o.push("  ");i+=2;d--;}
-        else o.push(blank(s[i++]));
-      }else if(s.startsWith("/-",i)){o.push("  ");i+=2;d=1;}
-      else if(s.startsWith("--",i)){while(i<s.length&&s[i]!=="\n")o.push(blank(s[i++]));}
-      else if(s[i]==='"'){
-        o.push(" ");i++;
-        while(i<s.length){const c=s[i++];o.push(blank(c));if(c==='"')break;if(c==="\\"&&i<s.length)o.push(blank(s[i++]));}
-      }else o.push(s[i++]);
-    }
-    return o.join("");
-  }
+  const mask=maskLean;
   const lean=[...files].filter(([p])=>p.endsWith(".lean")),code=new Map(lean.map(([p,s])=>[p,mask(s)]));
   const names=new Set(),stems=new Set([...files.keys()].map(stem).filter(label)),reserved=new Set();
   for(const t of stems)names.add(t);
   for(const [p,s] of code)for(const t of tokens(s)){if(label(t))names.add(t);else reserved.add(t);}
   for(const p of files.keys())if(!label(stem(p)))reserved.add(stem(p));
   for(const [p,s] of files)for(const t of tokens(s))if(numbered(t)||Object.hasOwn(fixed,t)||/^Coordinator[A-Z]/.test(t))names.add(t);
-  const map=new Map(),used=new Set(reserved);
+  const map=new Map(),used=new Set(reserved),canonicalAliases=new Map();
   const suffixes=["Identities","Algebra","Certificate","Criterion","Lemmas","Reduction","Binding","Transport","Results","Proofs"];
   for(const old of [...names].sort((a,b)=>Number(production.has(b))-Number(production.has(a))||Number(Object.hasOwn(fixed,b))-Number(Object.hasOwn(fixed,a))||Number(stems.has(b))-Number(stems.has(a))||a.localeCompare(b))){
     const f=prefixes.find(k=>old.startsWith(k));
     const want=(f?fixed[f]+old.slice(f.length):old.replace(/^agent_?\d+_?/i,"").replace(/^coordinator_?/i,""))||"DevelopmentProof";
-    if(production.has(old)&&used.has(want))throw Error("Production naming conflict: "+old+" -> "+want);
+    if(production.has(old)&&used.has(want)){
+      // A concurrent production rename may already have installed the
+      // intended canonical module. Do not rename that module a second time.
+      const declared=v=>[...v.matchAll(/^\s*namespace\s+([^\s]+)/gm)]
+        .some(m=>m[1].split(".").includes(old));
+      if(stems.has(old)||![...files.keys()].some(p=>stem(p)===want)||
+          [...code.values()].some(declared))
+        throw Error("Production naming conflict: "+old+" -> "+want);
+      map.set(old,want);canonicalAliases.set(old,want);
+      continue;
+    }
     const next=[want,...suffixes.map(x=>want+x)].find(n=>!used.has(n)&&!label(n)&&/^[\p{L}_][\p{L}\p{N}\p{M}_]*$/u.test(n));
     if(!next)throw Error("Unresolved identifier collision: "+old);
     map.set(old,next);used.add(next);
   }
-  const rewrite=s=>s.replace(tok,t=>map.get(t)??t),rev=new Map([...map].map(([a,b])=>[b,a])),reverse=s=>s.replace(tok,t=>rev.get(t)??t);
+  const rewrite=s=>s.replace(tok,t=>map.get(t)??t);
+  const canonicalize=s=>s.replace(tok,t=>canonicalAliases.get(t)??t);
+  // Only newly allocated names are inverted globally. A canonicalized
+  // reference is intentionally identical to its already-renamed target.
+  const rev=new Map([...map].filter(([a])=>!canonicalAliases.has(a)).map(([a,b])=>[b,a]));
+  const reverse=s=>s.replace(tok,t=>rev.get(t)??t);
   const squash=s=>s.replace(/\s+/g," ").trim();
   const imports=s=>[...s.matchAll(/^\s*(?:(?:public|private|meta)\s+)*import[ \t]+([^\n]+)/gm)].flatMap(m=>m[1].trim().split(/\s+/));
   const result=new Map(),paths=new Map();
   for(const [p,old] of files){
     let s=old;
     if(p===".github/workflows/lean-audit.yml")s=s.replace("name: Lean verification (Agent 6)","name: Lean development verification").replace("'lean/agent6-production-audit', ","");
-    s=rewrite(s);
     if(p.endsWith(".lean")){
-      s=s.replace(/\bAgent\s*#?\s*\d+(?![\w])\s*[:.\u2013\u2014-]?\s*/gi,"Proof development: ")
-       .replace(/\bCoordinator(?:'s)?\b/g,"Integration")
-       .replace(/\bagent(s)?\b/gi,"development contributor$1");
+      // Identifier renaming is confined to code; strings remain unchanged.
+      // Cosmetic attribution cleanup is confined to comments and cannot
+      // consume the newline that terminates a line comment.
+      s=transformLean(old,rewrite,c=>cleanAttribution(rewrite(c)));
       const after=mask(s),before=code.get(p);
-      if(squash(after)!==squash(rewrite(before))||squash(reverse(after))!==squash(before))throw Error("Non-reversible Lean source change: "+p);
+      const restored=transformLean(s,reverse,c=>c);
+      if(squash(after)!==squash(rewrite(before))||
+          leanShape(restored)!==leanShape(transformLean(old,canonicalize,c=>c)))
+        throw Error("Non-reversible Lean source change: "+p);
       if(JSON.stringify(imports(after))!==JSON.stringify(imports(before).map(rewrite)))throw Error("Import changed: "+p);
       const remain=tokens(after).filter(label);
       if(remain.length)throw Error("Temporary Lean identifiers remain: "+p+" "+remain.join(","));
+    }else{
+      s=rewrite(s);
     }
     const q=rewrite(p);
     if(result.has(q))throw Error("Path collision: "+p+" -> "+q);
@@ -107,6 +165,41 @@ function migrate(files){
   if(beforeQ!==afterQ)throw Error("Axiom query count changed");
   return {result,paths,map,summary:{leanFiles:lean.length,activeModules:oldMods.size,renamedLeanFiles:lean.filter(([p])=>paths.get(p)!==p).length,changedFiles:[...files].filter(([p,s])=>paths.get(p)!==p||result.get(p)!==s).length,renamedIdentifiers:map.size,axiomQueries:beforeQ}};
 }
+
+
+/** Regression: a contributor reference at the end of a line comment
+ * must not swallow the next Lean declaration. Test the complete migration,
+ * including namespace references and literal strings. */
+function testMigration(){
+  const source="import Brent\nimport Brent.Paper2.Geometry.ActualJacobianRank\nimport Brent.Paper2.Residual.ActualPhysicalClosure\n\nnamespace Brent.Paper2.Agent6Release\ntheorem exactDimension : ringKrullDim DPS48LocalRing = 151 :=\n  Brent.Paper2.dps48_local_dimension\ntheorem exactCombined :\n    ringKrullDim DPS48LocalRing = 151 ∧ actualJacobian.rank = 2153 :=\n  Brent.Paper2.dps48_dimension_and_jacobian\n-- Proposed public API name, to be coordinated with Agent 5.\ntheorem exactReceiving : Residual.ActualPhysicalClosure.ReceivingCompatible :=\n  Brent.Paper2.dps48_receiving_compatible\nend Brent.Paper2.Agent6Release\n\n#print axioms Brent.Paper2.Agent6Release.exactDimension\n#print axioms Brent.Paper2.Agent6Release.exactCombined\n#print axioms Brent.Paper2.Agent6Release.exactReceiving\n";
+  const stringFixture="-- Agent 5.\ndef label := \"Agent 5.\\nCoordinator\"\n/- Agent 6.\n  /- Agent 7. -/\n-/\ntheorem good : True := True.intro\n";
+  const input=new Map([
+    ["lean/Agent6ReleaseAudit.lean",source],
+    ["lean/Example.lean",stringFixture]
+  ]);
+  const plan=migrate(input);
+  const audit=plan.result.get("lean/DPS48ReleaseAudit.lean");
+  if(!audit||!audit.includes("\ntheorem exactReceiving :")||
+      !audit.includes("#print axioms Brent.Paper2.DPS48Release.exactReceiving"))
+    throw Error("Release-audit line-comment regression");
+  if(leanShape(plan.result.get("lean/Example.lean"))!==leanShape(stringFixture))
+    throw Error("String/nested-comment regression");
+  if(plan.summary.axiomQueries!==3||plan.summary.renamedLeanFiles!==1)
+    throw Error("Regression changed the audit query or module count");
+  const canonical="lean/Brent/Paper2/Nonlinear/AffineReceivingNormalization.lean";
+  const partial=new Map([
+    [canonical,"namespace Brent.Paper2.Nonlinear.AffineReceivingNormalization\ntheorem ok : True := True.intro\nend Brent.Paper2.Nonlinear.AffineReceivingNormalization\n"],
+    ["lean/Agent1ActualAffineNormalizationAudit.lean","import Brent.Paper2.Nonlinear.Agent1AffineNormalization\n#print axioms Brent.Paper2.Nonlinear.AffineReceivingNormalization.ok\n"]
+  ]);
+  const merged=migrate(partial);
+  const expected="import Brent.Paper2.Nonlinear.AffineReceivingNormalization\n#print axioms Brent.Paper2.Nonlinear.AffineReceivingNormalization.ok\n";
+  if(merged.result.get(canonical)!==partial.get(canonical)||
+      merged.result.get("lean/ActualAffineReceivingNormalizationAudit.lean")!==expected)
+    throw Error("Concurrent canonical-name regression");
+  console.log("Naming migration regression tests passed.");
+}
+testMigration();
+if(process.argv.includes("--self-test"))process.exit(0);
 
 const script="lean/ci/normalize_lean_names.mjs",workflow=".github/workflows/normalize-lean-names.yml",receiptPath="lean/LEAN_NAME_MAP.json";
 const tracked=execFileSync("git",["ls-files","-z"],{encoding:"utf8"}).split("\0").filter(Boolean);

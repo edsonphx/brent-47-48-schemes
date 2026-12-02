@@ -33,8 +33,11 @@ jobs:
       - name: Rename modules and check reversible source migration
         run: |
           set -euxo pipefail
+          node lean/ci/normalize_lean_names.mjs --self-test
           node lean/ci/normalize_lean_names.mjs
-          git add -A -- lean tools .github/workflows README.md Makefile SHA256SUMS.txt
+          git add -A
+          git diff --cached --check
+          test -z "$(git diff --name-only)"
           python3 lean/ci/test_source_audit.py
           python3 lean/ci/source_audit.py /tmp/renamed-source-audit.json --strict
           git diff --cached --stat
