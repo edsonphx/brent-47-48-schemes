@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.BoundaryCorrectionPolynomials
+import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.DonorDivisionBoundary
 
 /-! Exact four-variable reduction of the a-boundary row used in
@@ -10,20 +11,18 @@ open PhysicalSource GraphReflection
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-/-- Independently checked exact determinant factors. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+/-- Exact determinant factors from the original graph invariants. -/
 theorem even_frame_factor (p : Base K) :
     det (VN p)=frameFactor p*F p := by
-  simp [VN,F,hn,dn,BN,det,tr,frameFactor,PhysicalSource.L,G,G0,k,
-    Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] <;> ring
+  rw [even_frame_determinant,SourceTangentAtZero.dn_physical]
+  unfold frameFactor
+  ring
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem odd_frame_factor (p : Base K) :
     det (NN p)= -frameFactor p*lvN p*(p.z+1)^2 := by
-  simp [NN,lvN,F,hn,dn,BN,ON,det,tr,frameFactor,PhysicalSource.L,G,G0,k,
-    Matrix.sub_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] <;> ring
+  rw [odd_frame_determinant,SourceTangentAtZero.dn_physical]
+  unfold frameFactor
+  ring
 
 theorem xN_ne (b : GraphBase K) (u : GraphOpen b) :
     xN b.physical≠0 := by
