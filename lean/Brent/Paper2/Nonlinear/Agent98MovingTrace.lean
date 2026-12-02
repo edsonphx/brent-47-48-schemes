@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.Agent79JetProjectorTrace
+import Brent.Paper2.Nonlinear.Agent79JetProjectorMoving
 import Brent.Paper2.Nonlinear.Agent59JetSpectralDerivative
 
 /-! Evaluate the actual four-variable cleared cofactor certificate
@@ -15,30 +15,15 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 theorem cancel_jet (a z : DualNumber K) (ha : a.fst ≠ 0)
     (h : a*z=0) : z=0 := by
-  have hf : a.fst*z.fst=0 := congrArg (fun w : DualNumber K => w.fst) h
-  have hz : z.fst=0 := (mul_eq_zero.mp hf).resolve_left ha
-  have hs : (a*z).snd=0 := congrArg (fun w : DualNumber K => w.snd) h
-  exact TrivSqZeroExt.ext hz (clearJet_cancel a z ha hz hs)
-
-def jetEval (p l m : K) (c d : DualNumber K) :
-    P4 K →+* DualNumber K :=
-  MvPolynomial.eval₂Hom Worker01.constHom
-    (![rootJet p l m,rootJet p m l,c,d] : Fin 4 → DualNumber K)
+  exact Agent79JetProjector.cancel_jet a z ha h
 
 theorem pencil_at (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
     (pencil b (MvPolynomial.X 0)).map (jetEval p l m c d)=
       movingR b l (rootDot p l m) ∧
     (pencil b (MvPolynomial.X 1)).map (jetEval p l m c d)=
       movingR b m (rootDot p m l) := by
-  constructor
-  · rw [Agent40CrossDerivative.movingR_affine,dj_constant_map,dj_constant_map]
-    ext i j
-    simp [pencil,jetEval,Matrix.map_apply,Matrix.add_apply,
-      Matrix.smul_apply,smul_eq_mul]
-  · rw [Agent40CrossDerivative.movingR_affine,dj_constant_map,dj_constant_map]
-    ext i j
-    simp [pencil,jetEval,Matrix.map_apply,Matrix.add_apply,
-      Matrix.smul_apply,smul_eq_mul]
+  exact ⟨Agent79JetProjector.pencil_jet_left b p l m c d,
+    Agent79JetProjector.pencil_jet_right b p l m c d⟩
 
 theorem constant_at (p l m : K) (c d : DualNumber K)
     {n : Nat} (A : Matrix (Fin n) (Fin n) K) :
@@ -52,16 +37,8 @@ theorem gram_at (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
       movingLref b l (rootDot p l m) ∧
     (gram b (MvPolynomial.X 1)).map (jetEval p l m c d)=
       movingLref b m (rootDot p m l) := by
-  obtain ⟨h0,h1⟩ := pencil_at b p l m c d
-  constructor
-  · rw [gram,Matrix.map_mul]
-    change ((pencil b (MvPolynomial.X 0)).map (jetEval p l m c d)).transpose*
-      ((Om b.physical).map MvPolynomial.C).map (jetEval p l m c d)=_
-    rw [h0,constant_at,movingLref_binding,dj_constant_map]
-  · rw [gram,Matrix.map_mul]
-    change ((pencil b (MvPolynomial.X 1)).map (jetEval p l m c d)).transpose*
-      ((Om b.physical).map MvPolynomial.C).map (jetEval p l m c d)=_
-    rw [h1,constant_at,movingLref_binding,dj_constant_map]
+  exact ⟨Agent79JetProjector.gram_jet_left b p l m c d,
+    Agent79JetProjector.gram_jet_right b p l m c d⟩
 
 theorem ruling_jet_zero (b : GraphBase K) (l m : K)
     (hne : l≠m) (hs : l+m= -cg b.physical) (hp : l*m= -b.A) :
@@ -69,21 +46,14 @@ theorem ruling_jet_zero (b : GraphBase K) (l m : K)
       constantJet (cg b.physical)+constantJet (rulingRatio b)*
         (rootJet (rulingRatio b) l m*rootJet (rulingRatio b) m l+
           constantJet b.A)=0 := by
-  rw [rootJet_sum _ _ _ _ hne hs,rootJet_prod _ _ _ _ hne hp]
-  apply TrivSqZeroExt.ext <;>
-    simp [constantJet,TrivSqZeroExt.fst_mul,DualNumber.snd_mul,smul_eq_mul]
+  exact Agent79JetProjector.moving_ruling_zero b (rulingRatio b) l m hne hs hp
 
 theorem actual_cofactor_jet {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
     (hs : l+m= -cg b.physical) (hp : l*m= -b.A) (hne : l≠m) :
     cofactorEval ((physicalCoeff b).map Worker01.constHom)
       (rootJet (rulingRatio b) l m) (rootJet (rulingRatio b) m l)=0 := by
-  rw [cofactor_factor_map Worker01.constHom o]
-  have h := ruling_jet_zero b l m hne hs hp
-  have hc (a : K) : Worker01.constHom a=constantJet a := by
-    change Worker01.jetHom (0 : K) 0 (Polynomial.C a)=_
-    rw [Worker01.jetHom_C]
-  rw [hc (cg b.physical),hc (rulingRatio b),hc b.A,h,mul_zero]
+  exact Agent79JetProjector.moving_cofactor_zero o hs hp
 
 theorem actual_certificate_jet {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
@@ -128,73 +98,7 @@ theorem trace_left {b : GraphBase K} {v : Input K} {l m : K}
     (c d : DualNumber K) :
     let a := movingData b (rulingRatio b) l m
     traceGap (H a.right d*J a.left c)=0 := by
-  dsimp only
-  let p := rulingRatio b
-  let x := rootDot p l m
-  let y := rootDot p m l
-  let Rx := movingR b l x
-  let Ry := movingR b m y
-  let Lx := movingLref b l x
-  let Ly := movingLref b m y
-  let Z := dj (weightedZ b) 0
-  let Li := Worker17.inverseJet ((refR b l).transpose*Om b.physical)
-    ((x • R b.physical 1).transpose*Om b.physical)
-  let Mi := Worker17.inverseJet ((refR b m).transpose*Om b.physical)
-    ((y • R b.physical 1).transpose*Om b.physical)
-  let Ri := movingJ0 b l x
-  have hl : Lx*Li=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ o.gramL,dj_one]
-  have hm : Ly*Mi=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ o.gramR,dj_one]
-  have hr : Rx*Ri=1 := by
-    rw [show Rx*Ri=dj 1 0 from movingJ0_inverse b l x o.refL,dj_one]
-  have h := actual_certificate_jet o hO hs hp hne c d
-  change traceCertificate Rx Ry Lx Ly Z (constantJet (1/2 : K)) c d
-    (constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))) 0=0 at h
-  unfold traceCertificate at h
-  rw [hnum_binding Ry Ly Z Mi d hm,jnum_binding Rx Lx Z Li Ri _ c hl hr] at h
-  change _ * (_ * traceGap
-    ((Ly.det • H (movingRef b m y) d)*
-      ((Lx.det*Rx.det^2) • J (movingRef b l x) c))-_)=0 at h
-  simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul,
-    Agent25SpectralTrace.gap_smul,mul_zero,sub_zero] at h
-  have hrx : Rx.det.fst≠0 := by
-    change jetFst Rx.det≠0
-    rw [RingHom.map_det,movingR_fst]
-    exact o.refL
-  have hry : Ry.det.fst≠0 := by
-    change jetFst Ry.det≠0
-    rw [RingHom.map_det,movingR_fst]
-    exact o.refR
-  have hlx : Lx.det.fst≠0 := by
-    change jetFst Lx.det≠0
-    rw [RingHom.map_det]
-    exact o.gramL
-  have hly : Ly.det.fst≠0 := by
-    change jetFst Ly.det≠0
-    rw [RingHom.map_det]
-    exact o.gramR
-  have hbx : ((block Rx 0).det).fst≠0 := by
-    change jetFst (block Rx 0).det≠0
-    rw [RingHom.map_det,map_block,movingR_fst]
-    exact ActualMixedCubic.block_det_ne _ (SourceAffineBinding.reference_even b l) o.refL 0
-  have hby : ((block Ry 0).det).fst≠0 := by
-    change jetFst (block Ry 0).det≠0
-    rw [RingHom.map_det,map_block,movingR_fst]
-    exact ActualMixedCubic.block_det_ne _ (SourceAffineBinding.reference_even b m) o.refR 0
-  have hpf := SpectralCofactorTraceBinding.omega_pf_unit b hO 0
-  have ha : (Rx.det*Ry.det*Lx.det*Ly.det).fst≠0 :=
-    mul_ne_zero (mul_ne_zero (mul_ne_zero hrx hry) hlx) hly
-  have hb : ((block Rx 0).det*(block Ry 0).det*
-      constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))).fst≠0 :=
-    mul_ne_zero (mul_ne_zero hbx hby) hpf
-  have hc : (Ly.det*(Lx.det*Rx.det^2)).fst≠0 := by
-    change jetFst (Ly.det*(Lx.det*Rx.det^2))≠0
-    rw [map_mul,map_mul,map_pow]
-    exact mul_ne_zero hly (mul_ne_zero hlx (pow_ne_zero 2 hrx))
-  exact cancel_jet _ _ hc (cancel_jet _ _ hb (cancel_jet _ _ ha h))
+  exact Agent79JetProjector.moving_normalized_trace o hO hs hp c d
 
 theorem moving_traces {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
