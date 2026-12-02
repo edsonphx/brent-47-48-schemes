@@ -84,7 +84,20 @@ theorem slot_regular (i j : Fin 4) :
   fin_cases i <;> fin_cases j <;>
     simp only [slot,Matrix.cons_val_zero,Matrix.cons_val_one,
       Matrix.head_cons,Matrix.head_fin_const] <;>
-    (repeat' first | apply hf | reg)
+    (repeat' first
+      | apply hf
+      | exact ModularRegularAt.zero _
+      | exact ModularRegularAt.one _
+      | apply ModularRegularAt.nat
+      | apply ModularRegularAt.int
+      | apply ModularRegularAt.add
+      | apply ModularRegularAt.sub
+      | apply ModularRegularAt.neg
+      | apply ModularRegularAt.mul
+      | apply ModularRegularAt.pow
+      | apply ModularRegularAt.div
+      | apply ModularRegularAt.inv
+      | decide)
 
 theorem denominator_regular :
     At (ctx o) (denominator base.A base.T base.s base.r base.z base.physical.w)
