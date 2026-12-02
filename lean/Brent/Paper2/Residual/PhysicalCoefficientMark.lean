@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Residual.PhysicalGroupPullback
 
 /-! Specialize every entry of the local-ring coefficient operator
@@ -106,7 +107,7 @@ theorem numerator_mark (mark : R →+* Rat) (g : Fin 9) (d : Data R)
     d.X*comm d.b (d.c+h • dc g d e) (db g d) (dc g d) (Pi.single j 1)-
     d.Z*comm d.b (d.a+h • da g d e) (db g d) (da g d) (Pi.single j 1)).map mark=_
   rw [comm_apply,comm_apply,comm_apply]
-  simp only [Matrix.map_sub,Matrix.map_add,Matrix.map_neg,Matrix.map_mul,
+  simp only [Matrix.map_sub,Matrix.map_add,MatrixScalarMap.map_neg,Matrix.map_mul,
     map_bracket,map_smul_matrix,h0,zero_smul,add_zero,ha,hb,hc,
     hm.a,hm.b,hm.c,hm.X,hm.Z,N0,RationalAnchor.commDiff]
   abel
@@ -146,12 +147,12 @@ theorem second_column_mark (mark : R →+* Rat) (g : Fin 9) (d : Data R)
   by_cases hh : RationalAnchor.moving g=true
   · simp only [hh,if_true,movingSecond,LinearMap.sub_apply,LinearMap.neg_apply,
       LinearMap.smul_apply,right,LinearMap.coe_mk,AddHom.coe_mk]
-    rw [Matrix.map_sub,Matrix.map_neg,Matrix.map_mul,
+    rw [Matrix.map_sub,MatrixScalarMap.map_neg,Matrix.map_mul,
       first_column_mark mark g d hm h h0 e j,hm.D,map_smul_matrix,h0,zero_smul]
     simp [B0,hh]
   · simp only [hh,if_false,ordinarySecond,LinearMap.sub_apply,LinearMap.neg_apply,
       right,LinearMap.coe_mk,AddHom.coe_mk]
-    rw [Matrix.map_sub,Matrix.map_neg,Matrix.map_mul,
+    rw [Matrix.map_sub,MatrixScalarMap.map_neg,Matrix.map_mul,
       second_mark mark g d hm j,first_column_mark mark g d hm h h0 e j,hm.D]
     simp [B0,hh]
     abel

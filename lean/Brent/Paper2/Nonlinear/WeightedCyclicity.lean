@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Nonlinear.FinalTheoremTwoPencils
 
 /-! development contributor: cyclicity of the actual weighted odd generator at a
@@ -190,7 +191,7 @@ theorem weighted_binding :
     weighted=gen.map inclusion*inv (A+ell • (1 : M)) := by
   rw [inverse_pencil]
   simp only [weighted,evalPair,P,Q,Matrix.map_mul,add_map,smul_map,Matrix.map_one,
-    Matrix.map_neg,← A]
+    MatrixScalarMap.map_neg,← A]
   rw [← root_sum]
   simp only [add_smul,Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,
     Matrix.smul_mul,smul_neg,mul_assoc]

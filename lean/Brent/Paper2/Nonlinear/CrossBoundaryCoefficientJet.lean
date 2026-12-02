@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Nonlinear.CrossBoundaryPhysicalJet
 
 /-! Moving dual coefficient operator. The ring expressions below
@@ -225,7 +226,7 @@ theorem movingCubic_fst (b : GraphBase K) (p l m : K) :
     CubicReduction.mapCoeff jetFst (movingCubic b p l m)=
       ActualCubic.chartCoeff b l m := by
   simp only [movingCubic,ringDiff_map,ringDetCoeff_map,
-    CrossPolynomialOperator.map_block,Matrix.map_sub,Matrix.map_neg,
+    CrossPolynomialOperator.map_block,Matrix.map_sub,MatrixScalarMap.map_neg,
     movingR_fst,movingU_fst]
   rfl
 

@@ -1,5 +1,14 @@
 [
   {
+    "name": "matrix-scalar-map",
+    "targets": [
+      "Brent.Paper2.MatrixScalarMap"
+    ],
+    "audits": [
+      "MatrixScalarMapAudit"
+    ]
+  },
+  {
     "name": "even-source-pencils",
     "targets": [
       "Brent.Paper2.Nonlinear.SourceEvenDet"
