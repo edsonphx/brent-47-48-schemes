@@ -91,7 +91,7 @@ jobs:
         working-directory: lean
         run: |
           set -euxo pipefail
-          lake env lean DPS48ClosureAudit.lean 2>&1 | tee ../receipts/dps48-closure-axioms.log
+          lake env lean -s 65536 DPS48ClosureAudit.lean 2>&1 | tee ../receipts/dps48-closure-axioms.log
           python3 ci/check_axioms.py DPS48ClosureAudit.lean ../receipts/dps48-closure-axioms.log | tee ../receipts/dps48-closure-axioms-check.txt
       - name: Complete project build
         working-directory: lean

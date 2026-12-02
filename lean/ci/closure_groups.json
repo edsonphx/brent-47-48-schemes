@@ -24,7 +24,8 @@
     ],
     "audits": [
       "PhysicalReceivingMapAudit",
-      "ReceivingAnchorAudit"
+      "ReceivingAnchorAudit",
+      "ActualAnchorPartitionAudit"
     ]
   },
   {
