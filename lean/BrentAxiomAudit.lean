@@ -51,8 +51,10 @@ import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
 import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
-import Lean.Util.CollectAxioms
+import RulingGraphAlgebraAudit
+import RulingGraphDirectionAudit
 import DonorDeterminantSourceCoordinatesAudit
+import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 
