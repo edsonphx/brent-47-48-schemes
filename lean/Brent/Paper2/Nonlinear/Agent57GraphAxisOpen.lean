@@ -50,8 +50,7 @@ theorem graphY_map (b : GraphBase F) :
     (graphY b.A b.T b.z b.y b.c).map f=
       graphY (mapGraph f b).A (mapGraph f b).T (mapGraph f b).z
         (mapGraph f b).y (mapGraph f b).c := by
-  simp only [graphY,Matrix.map_add,smul_map,rawP_map,rawQ_map,cgraph_map]
-  rfl
+  simp only [graphY,add_map,smul_map,rawP_map,rawQ_map,cgraph_map] <;> rfl
 
 theorem reflected_had_map (b : PhysicalSource.Base F) (M : M2 (K:=F)) :
     (GraphReflection.had b M).map f=
@@ -72,9 +71,7 @@ theorem reflection_map (b : PhysicalSource.Base F) :
 
 theorem odd_scalar_map (b : PhysicalSource.Base F) :
     f (lvN b)=lvN (mapPhysical f b) := by
-  simp only [lvN,map_add,map_sub,map_mul,map_pow,map_ofNat,map_one,
-    reflection_map,hn,dn,tr_map,det_map,BN_map]
-  rfl
+  simp [lvN,reflection_map,hn,dn,BN_map,mapPhysical]
 
 theorem graph_open_map (b : GraphBase F) (u : GraphOpen b) :
     GraphOpen (mapGraph f b) := by
@@ -118,10 +115,11 @@ theorem rulingMatrix_map (b : GraphBase F) :
   change (gauge b).tg.map f=(gauge (mapGraph f b)).tg at hg
   have he (i j : Fin 2) : f ((gauge b).tg i j)=
       (gauge (mapGraph f b)).tg i j := congrFun (congrFun hg i) j
+  have hc := cg_map f b.physical
+  rw [physical_map] at hc
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [ActualRulingRatio.rulingMatrix,he,cg_map,mapGraph,Matrix.map_apply] <;>
-    rw [← physical_map] <;> rfl
+    simp [ActualRulingRatio.rulingMatrix,he,hc,mapGraph,Matrix.map_apply]
 
 theorem Ec_map (b : GraphBase F) : f (Ec b)=Ec (mapGraph f b) := by
   unfold Ec
@@ -244,10 +242,10 @@ theorem physical_graph_chart (a d : Agent31GraphRankLocal.L o) :
   · simpa only [Input.u,zero_mul,sub_zero] using hs
   · simpa only [Input.u,zero_mul,zero_sub] using hp
   · unfold ActualAffineInverse.Lfull
-    rw [cache_eq,Matrix.det_mul,Matrix.det_transpose]
+    rw [Matrix.det_mul,Matrix.det_transpose]
     exact mul_ne_zero hL hO
   · unfold ActualAffineInverse.Lfull
-    rw [cache_eq,Matrix.det_mul,Matrix.det_transpose]
+    rw [Matrix.det_mul,Matrix.det_transpose]
     exact mul_ne_zero hM hO
 
 end Graph
