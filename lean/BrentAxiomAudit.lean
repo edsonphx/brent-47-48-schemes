@@ -37,8 +37,15 @@ run_cmd do
   let env ← getEnv
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let obsoleteMarkers := ["agent", "coordinator"]
+  let numberedWorker (name : Name) : Bool :=
+    ((name.toString.toLower.splitOn "worker").drop 1).any fun suffix =>
+      match suffix.toList with
+      | c :: _ => c.isDigit
+      | [] => false
   let modules := env.header.moduleNames.filter (fun name => name.getRoot == `Brent)
   for moduleName in modules do
+    if numberedWorker moduleName then
+      throwError "Obsolete development identifier in module {moduleName}"
     for marker in obsoleteMarkers do
       if (moduleName.toString.toLower.splitOn marker).length > 1 then
         throwError "Obsolete development identifier in module {moduleName}"
@@ -55,6 +62,8 @@ run_cmd do
   -- The imported environment is fixed, so each dependency need only be visited once.
   let mut state : Lean.CollectAxioms.State := {}
   for declaration in declarations do
+    if numberedWorker declaration then
+      throwError "Obsolete development identifier in declaration {declaration}"
     for marker in obsoleteMarkers do
       if (declaration.toString.toLower.splitOn marker).length > 1 then
         throwError "Obsolete development identifier in declaration {declaration}"
