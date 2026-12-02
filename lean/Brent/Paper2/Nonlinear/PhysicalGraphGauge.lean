@@ -55,13 +55,7 @@ theorem physical_c (b : GraphBase K) (u : GraphOpen b) :
   have hg : ActualGraph.g1 b.A b.T b.z b.y≠0 := u.g1
   have hz : b.z≠0 := u.physical.z
   have hG : G b.physical≠0 := u.physical.G
-  have h1 : ActualGraph.g1 b.A b.T b.z b.y=
-      -(b.A+b.T)^4*b.z*G b.physical/b.A := by
-    have ha : b.A≠0 := u.physical.A
-    have ht : b.T≠0 := u.physical.T
-    rw [physical_y b u]
-    simp [ActualGraph.g1,ActualGraph.q,ActualGraph.κbase,ActualGraph.pencil,G,G0,k]
-    field_simp [ha,ht] <;> ring
+  have h1 := GraphDenominatorUnits.denominator_identity b u.physical.A u.plus
   have h0 : ActualGraph.g0 b.A b.T b.z b.y=
       -(b.A+b.T)^4*(b.A+1)*k b.physical*b.physical.w*
         (b.physical.w+b.z)*(b.z+2)/b.A := by
