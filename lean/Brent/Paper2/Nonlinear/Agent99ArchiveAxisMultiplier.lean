@@ -146,7 +146,7 @@ theorem moving_slot_cancellation (b : GraphBase K) (u : GraphReflection.GraphOpe
     (hr : b.physical.r≠0) (he : EtaDivisionData.etaDen b.physical≠0)
     (p l m : K) (hne : l≠m) (hs : l+m= -cg b.physical)
     (hp : l*m= -b.A) (hQ : (Q b).det≠0)
-    (_hl : (shift (X b) l).det≠0) (h : Fin 2) :
+    (hl : (shift (X b) l).det≠0) (h : Fin 2) :
     (rootJet p m l-rootJet p l m) •
       oddSlotJet b p (mixLeftJet b p l m) h =
       mixNum constantHom b (rootJet p m l) 0 •
