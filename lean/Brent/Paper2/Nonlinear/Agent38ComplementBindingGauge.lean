@@ -111,12 +111,14 @@ theorem actual_gauged_axis {b : GraphBase K} {v : Input K} {l m : K}
     cross_fixed_right _ _ _ _ hG,hRfix,hUfix,hJ0fix,hJ1fix,hNfix,hTfix] at hEq
   have hBlock := congrArg (fun M : M8 (K:=K) => blockAt (Om b.physical*M) g k) hEq
   simp only [Matrix.mul_add,Matrix.mul_sub,Matrix.mul_smul,at_add,at_sub,at_smul] at hBlock
-  simp (disch := solve_by_elim [even_mul,even_transpose,even_smul]) only
-    [omega_cross_block,block_mul,block_smul,block_transpose,
-      blockAt_left_even,blockAt_right_even,at_smul] at hBlock
-  simp only [← block_inv _ hAe o.shiftL,← block_inv _ hBe o.shiftR,
-    ← block_inv _ hOe hO,← block_inv _ hKe hK,
-    shifted_block,← actual_mixV b h g k m] at hBlock
+  conv at hBlock =>
+    rhs
+    simp (disch := solve_by_elim [even_mul,even_transpose,even_smul]) only
+      [omega_cross_block,cross_block,block_mul,block_smul,block_transpose,
+        blockAt_left_even,blockAt_right_even,at_smul]
+    simp only [← block_inv _ hAe o.shiftL,← block_inv _ hBe o.shiftR,
+      ← block_inv _ hOe hO,← block_inv _ hKe hK,
+      shifted_block,← actual_mixV b h g k m]
   let d := actualAxisData b h g k
   have hO4 : d.O*d.Oi=1 := inv_right _ (block_det_ne _ hOe hO g)
   have hOr4 : d.Or*d.Oir=1 := inv_right _ (block_det_ne _ hOe hO k)
