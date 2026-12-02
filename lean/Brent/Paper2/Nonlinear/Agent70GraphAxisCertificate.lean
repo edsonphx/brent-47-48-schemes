@@ -13,32 +13,39 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 theorem odd_trace_numerator (p : Base K) :
     tr (ON p) = hn p := by
   simp [tr, ON, hn, BN, PhysicalSource.L]
-  ring
+  <;> ring
 
 theorem odd_det_numerator (p : Base K) :
     det (ON p) = (p.z+1)^2 * dn p := by
   simp [det, ON, dn, BN, PhysicalSource.L]
-  ring
+  <;> ring
 
 theorem graph_odd_trace (b : GraphBase K) (u : GraphOpen b) :
     tr (gauge b).Bo = (gauge b).h/(b.z+1)^2 := by
   rw [gaugeBo_binding b u, gauge_h b u]
-  have ht := odd_trace_numerator b.physical
-  simp only [tr, Matrix.smul_apply, smul_eq_mul] at ht ⊢
+  have ht (s : K) (O : M2 (K:=K)) :
+      tr (s • O) = s * tr O := by
+    simp [tr, Matrix.smul_apply, smul_eq_mul]
+    <;> ring
+  rw [ht, odd_trace_numerator]
   have hD := denB_ne b.physical u.physical u.plus
   have hz : b.z+1 ≠ 0 := u.physical.z1
-  field_simp [hD,hz]
-  linear_combination ht
+  field_simp [hD,hz] <;> ring
 
 theorem graph_odd_det (b : GraphBase K) (u : GraphOpen b) :
     det (gauge b).Bo = (gauge b).d/(b.z+1)^2 := by
   rw [gaugeBo_binding b u, gauge_d b u]
-  have hd := odd_det_numerator b.physical
-  simp only [det, Matrix.smul_apply, smul_eq_mul] at hd ⊢
+  have hd (s : K) (O : M2 (K:=K)) :
+      det (s • O) = s^2 * det O := by
+    simp [det, Matrix.smul_apply, smul_eq_mul]
+    <;> ring
+  rw [hd, odd_det_numerator]
   have hD := denB_ne b.physical u.physical u.plus
   have hz : b.z+1 ≠ 0 := u.physical.z1
-  field_simp [hD,hz]
-  nlinarith only [hd]
+  change (denB b.physical * (b.z+1)^2)⁻¹ ^ 2 *
+    ((b.z+1)^2 * dn b.physical) =
+      dn b.physical / denB b.physical ^ 2 / (b.z+1)^2
+  field_simp [hD,hz] <;> ring
 
 def graphE (h d a t : K) : K := a^2+h*a*t+d*t^2
 def graphD (h d a t : K) : K := 1+2*a+h*t+graphE h d a t
@@ -72,13 +79,13 @@ theorem odd_transition_det (b : GraphBase K) (u : GraphOpen b)
         (1+a+h*t)^2-(1+a+h*t)*((b.z+1)*t)*tr O+
           ((b.z+1)*t)^2*det O := by
     simp [det,tr,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,Matrix.one_apply]
-    ring
+    <;> ring
   change det ((1+a+h*t) • (1 : M2) - ((b.z+1)*t) • O) =
     graphLg b.z h a t * graphDt b.z h d a t - graphPhi b.z h d a t
   rw [hex,ht,hd]
   unfold graphLg graphDt graphPhi graphD graphE
   field_simp [hz]
-  ring
+  <;> ring
 
 /-- Exact denominator-cleared odd transition on the physical graph
 cubic. The only assumptions here are the original graph-open units
