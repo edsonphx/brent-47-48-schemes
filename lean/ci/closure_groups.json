@@ -866,5 +866,14 @@
     "audits": [
       "SparseExpressionCertificatesAudit"
     ]
+  },
+  {
+    "name": "physical-witness-border-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorWitnessBorder"
+    ],
+    "audits": [
+      "ActualAnchorWitnessBorderAudit"
+    ]
   }
 ]

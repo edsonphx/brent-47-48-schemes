@@ -617,13 +617,14 @@ set_option maxHeartbeats 0 in
 theorem border_entries : ∀ i : Fin 172, ∀ c : Fin 1,
     (litTop * borderSolution) i c =
       lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) i c := by
+  have hx : leftInverse *
+      lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) = borderSolution :=
+    PhysicalWitness.literal_inverse_border
+  have hright : litTop * leftInverse = 1 := mul_eq_one_comm.mp left_inverse_mul
+  have h := congrArg (fun M : Matrix (Fin 172) (Fin 1) F => litTop * M) hx
+  rw [← mul_assoc, hright, one_mul] at h
   intro i c
-  have hright : litTop * leftInverse = 1 :=
-    mul_eq_one_comm.mp left_inverse_mul
-  have hsolve : litTop * borderSolution =
-      lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) := by
-    rw [← inverse_border_binding, ← Matrix.mul_assoc, hright, Matrix.one_mul]
-  exact congrFun (congrFun hsolve i) c
+  exact congrFun (congrFun h.symm i) c
 
 theorem schur_scalar_ne_zero : lit (Fin.last 172) (Fin.last 172) -
     (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 ≠ 0 := by
