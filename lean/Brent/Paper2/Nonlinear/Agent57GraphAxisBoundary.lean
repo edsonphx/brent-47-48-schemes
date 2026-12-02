@@ -24,8 +24,7 @@ theorem graph_axisT (b : GraphBase K) (a d l m : K)
   unfold axisT oddCoefficient
   rw [← tf_fullMix, boundary_L _ a d hQ, one_mul, mixLeft_scalar,
     left_matrix, Agent36GraphClosure.graph_root_right b l m hs hp,
-    zero_smul,add_zero,fullMix_smul,fullMix_sub,fullMix_smul]
-  rfl
+    zero_smul,add_zero,fullMix_smul,fullMix_sub,fullMix_smul] <;> rfl
 
 theorem graph_axisT_clear (b : GraphBase K) (a d l m : K)
     (hs : l+m= -cg b.physical) (hp : l*m= -b.A)
