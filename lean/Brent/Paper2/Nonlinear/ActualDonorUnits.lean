@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.DonorReferenceAlgebra
+import Brent.Paper2.Nonlinear.DonorReferenceRegularity
 import Brent.Paper2.Nonlinear.ActualAffineInverse
 import Brent.Paper2.Nonlinear.PhysicalReference
 import Brent.Paper2.Nonlinear.RegularAt
@@ -8,17 +8,6 @@ from the corrected rational source. No modular zero test is used. -/
 namespace Brent.Paper2.Nonlinear.Receiving.ActualDonorUnits
 open PhysicalSource CubicBalance ActualAffineInverse
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-theorem delta_of_reference (b : Base K) (u : UnitOpen b)
-    (hd : (D b 1).det≠0) : DonorAlgebra.delta b≠0 := by
-  have e := congrArg Matrix.det
-    (block_right_inv (D b 1) (donor_even b 1 (by decide)) hd 0)
-  rw [Matrix.det_mul,Matrix.det_one,(block_donor b 1 (by decide)).1,
-    SourceEvenDet.donor_factor b u 1,Matrix.det_smul,
-    Matrix.det_mul,Matrix.det_mul] at e
-  intro h
-  change (DonorPolynomial.P b 1).det=0 at h
-  simp [h] at e
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

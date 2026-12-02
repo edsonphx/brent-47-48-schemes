@@ -1,0 +1,13 @@
+import Brent.Paper2.Nonlinear.CompanionPolarReduction
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.fixedV_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.firstHalf_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.secondPair_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.secondHalf_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.rightCoefficient_block_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.leftCoefficient_block_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.firstHalf_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.secondHalf_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.companion_polar_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.companionWord_diagonal
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionPolarReduction.companion_polar
