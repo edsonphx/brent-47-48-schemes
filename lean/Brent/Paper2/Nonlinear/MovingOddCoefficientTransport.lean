@@ -20,7 +20,7 @@ variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 
 theorem mixing_constant_map {F G : Type*} [Field F] [Field G]
-    [DecidableEq F] [DecidableEq G] (f : F →+* G)
+    [CharZero F] [CharZero G] [DecidableEq F] [DecidableEq G] (f : F →+* G)
     (b : GraphBase F) (i : Fin 3) (j : Fin 4) :
     f (mixConst b i j)=mixConst (mapGraph f b) i j := by
   have he : f ∘ EtaArchive.correction b=EtaArchive.correction (mapGraph f b) :=
