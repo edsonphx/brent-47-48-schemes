@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphPlaneCoordinates
 import Brent.Paper2.Nonlinear.GraphAxisCertificateSource
 import Brent.Paper2.Nonlinear.DonorDivisionBoundary
 import Brent.Paper2.Nonlinear.ActualBoundaryCorrection
@@ -12,11 +13,6 @@ open DonorDivisionBoundary
 open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def planeDelta (b : GraphBase K) (a t : K) : M2 (K:=K) :=
-  (a-(gauge b).av) • (1 : M2)+(t-(gauge b).bv) • (gauge b).B
-def planeAe (b : GraphBase K) (a t : K) : M2 (K:=K) :=
-  inv ((gauge b).V*(gauge b).J)*planeDelta b a t
 
 theorem adj_frame_trace (A v0 v1 x y : K) (B : M2 (K:=K))
     (hb : B 0 1=A*B 1 0) :
@@ -84,9 +80,6 @@ theorem planeAe_linear (b : GraphBase K) (u : GraphOpen b) (a t : K) :
   unfold planeDelta
   rw [adj_frame_plane _ _ _ _ _ _ _ (B_shape_entries b u).1
     (B_shape_entries b u).2,mul_zero]
-
-def planeInput (b : GraphBase K) (a t : K) : Input K :=
-  ⟨0,planeAe b a t 0 0,planeAe b a t 1 0⟩
 
 theorem planeAe_basis (b : GraphBase K) (u : GraphOpen b) (a t : K) :
     planeAe b a t=(planeInput b a t).a • boundaryVector b 0+
