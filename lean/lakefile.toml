@@ -233,3 +233,18 @@ name = "DonorDivisionResidueAudit"
 
 [[lean_lib]]
 name = "SourceAlternatingEtaScaleAudit"
+
+[[lean_lib]]
+name = "MarkedTangentPolarReductionAudit"
+
+[[lean_lib]]
+name = "TangentPolarReductionAudit"
+
+[[lean_lib]]
+name = "TangentPolynomialDataAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossSourceDegreeAudit"
+
+[[lean_lib]]
+name = "FirstJetTraceFactorsAudit"

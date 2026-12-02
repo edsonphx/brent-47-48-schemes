@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.NormalizedDonorQuotient
 import Brent.Paper2.Nonlinear.CrossComplementPolynomial
 import Brent.Paper2.Nonlinear.CrossBoundaryClearing
 import Brent.Paper2.Nonlinear.NormalizedPairing
@@ -22,9 +23,6 @@ def fixedK (b : GraphBase K) : M8 (K:=K) :=
 
 def fixedY (b : GraphBase K) (h : Fin 2) : M8 (K:=K) :=
   (D b.physical (ActualNumerators.oddIndex h)*inv (D b.physical 1)).transpose
-
-def fixedV (b : GraphBase K) (y : K) (h : Fin 2) : M8 (K:=K) :=
-  V b y h*inv (D b.physical 1)
 
 def blockF (b : GraphBase K) (x : K) (g : Fin 2) : K :=
   (block (shift (X b) x) g).det

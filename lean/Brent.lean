@@ -697,3 +697,12 @@ import Brent.Paper2.Nonlinear.DonorDivisionSamplesTwo
 import Brent.Paper2.Nonlinear.DonorDivisionSamplesNegativeTwo
 import Brent.Paper2.Nonlinear.DonorDivisionResidue
 import Brent.Paper2.Nonlinear.SourceAlternatingEtaScale
+import Brent.Paper2.Nonlinear.LeftScalar3Donor
+import Brent.Paper2.Nonlinear.MarkedTangentPolarReduction
+import Brent.Paper2.Nonlinear.NormalizedDonorQuotient
+import Brent.Paper2.Nonlinear.OddPolarizationData
+import Brent.Paper2.Nonlinear.TangentGramCoefficients
+import Brent.Paper2.Nonlinear.TangentPolarReduction
+import Brent.Paper2.Nonlinear.TangentPolynomialData
+import Brent.Paper2.Nonlinear.FirstJetCrossSourceDegree
+import Brent.Paper2.Nonlinear.FirstJetTraceFactors

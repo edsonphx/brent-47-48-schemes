@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.TangentPolynomialData
 import Brent.Paper2.Nonlinear.TangentIdentity
 import Brent.Paper2.Nonlinear.TangentPolynomialAlgebra
 import Brent.Paper2.Nonlinear.PhysicalReferencePolynomialProduct
@@ -17,15 +18,6 @@ open PhysicalReference (refR refJ0 refJ1 weightedZ rulingRatio)
 noncomputable section
 variable {F : Type*} [Field F] [CharZero F] [DecidableEq F]
 
-/-- A source polynomial linear in the second root. -/
-def donorCoefficient (b : GraphBase F) (y : F) (h : Fin 2) : M8 :=
-  Lrow b 0 * (y • Ba b h-Bc b h)+
-    Lrow b 1 * ((y+cg b.physical) • Bc b h-b.A • Ba b h)
-
-/-- The inverse-free, Pfaffian-cleared resolved donor. -/
-def resolvedNumerator (b : GraphBase F) (x y : F) (h : Fin 2) : M8 :=
-  refR b x * padj (Gfull b x) * donorCoefficient b y h
-
 theorem reference_resolvent (b : GraphBase F)
     (u : UnitOpen b.physical) (x : F)
     (hd : (D b.physical 1).det≠0) (hx : (shift (X b) x).det≠0) :
@@ -44,17 +36,6 @@ theorem resolvedNumerator_binding (b : GraphBase F)
     (refR b x) (padj (Gfull b x)) (Lrow b 0) (Lrow b 1) (X b)
     (inv (shift (X b) x)) (Ba b h) (Bc b h) (pg b x) b.A (cg b.physical) y
     (Lrow_X b u hd) (reference_resolvent b u x hd hx)
-
-/-- The exact cleared tangent scalar.  The two resolved donors use
-opposite ordered roots, while both middle factors retain the original
-left reference. -/
-def clearedCertificate (b : GraphBase F) (l m : F) (i j : Fin 8) : F :=
-  let A := receiverPart (EtaArchive.actualSource b)
-  let J := padj (Gfull b l)*Lfull b l
-  let Z := padj (weightedZ b)*Lfull b l
-  ((pg b l*rulingD (rulingRatio b) m*(m-l)) • bracket Z (A 0) (A 1)+
-    rulingD (rulingRatio b) m • polar J A (resolvedNumerator b l m)-
-    rulingD (rulingRatio b) l • polar J A (resolvedNumerator b m l)) i j
 
 /-- Every scalar factor is retained: the polynomial certificate is
 exactly one original left Pfaffian times the original tangent scalar. -/
