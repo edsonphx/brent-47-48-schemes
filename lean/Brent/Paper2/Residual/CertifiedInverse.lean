@@ -38,8 +38,7 @@ def certified (A : M (K:=K) (n:=n)) : M (K:=K) (n:=n) :=
 
 theorem certified_left (A : M (K:=K) (n:=n)) (h : A.det ≠ 0) :
     certified A * A = 1 := by
-  unfold certified
-  dsimp only
+  dsimp only [certified]
   split
   · exact Matrix.ext (by assumption)
   · exact adjInverse_left A h

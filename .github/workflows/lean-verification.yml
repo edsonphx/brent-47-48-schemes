@@ -1,0 +1,78 @@
+name: Lean production verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-verification.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Production module naming
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          paths = subprocess.check_output(["git", "ls-files", "-z", "--", "lean"]).decode().split("\0")
+          bad = []
+          for name in paths:
+              if not name.endswith(".lean"):
+                  continue
+              if re.search(r"agent|coordinator", name, re.I):
+                  bad.append(name)
+              for i, line in enumerate(pathlib.Path(name).read_text().splitlines(), 1):
+                  if re.search(r"\b(?:Agent|Coordinator)\w*", line):
+                      bad.append(f"{name}:{i}: {line}")
+          if bad:
+              raise SystemExit("Temporary development names in production:\n" + "\n".join(bad))
+          print("Production names verified.")
+          PY
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+      - name: Resolve pinned dependencies
+        working-directory: lean
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          lean --version | grep -E 'version 4\.29\.1([ ,]|$)'
+          lake update
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          lake exe cache get
+      - name: Build production library
+        working-directory: lean
+        run: |
+          set -euxo pipefail
+          lake build 2>&1 | tee ../receipts/build.log
+      - name: Verify transitive axiom receipts
+        working-directory: lean
+        run: |
+          set -euxo pipefail
+          for audit in AffineReceivingNormalizationAudit RegularTransportAudit PhysicalSourceAudit ClosureSpectralAudit CertifiedInverseAudit DualNumberTransportAudit CofactorCommutationAudit RegularFractionTransportAudit; do
+            lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
+            python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log" | tee "../receipts/$audit-check.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-production-receipts
+          path: receipts/

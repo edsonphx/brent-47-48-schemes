@@ -100,12 +100,12 @@ theorem anchor_constant (a : AnchorSlot) :
   constructor
   · simp [den,hd,poly]
   · rcases hn with hn | hn
-    · rw [num,markFactor,hn,hd]
-      change MvPolynomial.C (2 : Rat) = MvPolynomial.C ((2 : Rat) / 1)
-      rw [div_one]
-    · rw [num,markFactor,hn,hd]
-      change MvPolynomial.C (-2 : Rat) = MvPolynomial.C ((-2 : Rat) / 1)
-      rw [div_one]
+    · rw [num, hn, markFactor, hn, hd]
+      change (MvPolynomial.C (2 : Rat) : P) = MvPolynomial.C ((2 : Rat) / 1)
+      norm_num
+    · rw [num, hn, markFactor, hn, hd]
+      change (MvPolynomial.C (-2 : Rat) : P) = MvPolynomial.C ((-2 : Rat) / 1)
+      norm_num
 
 /-- The correction moves the entire rational entry, not just its
 evaluation at the mark. -/

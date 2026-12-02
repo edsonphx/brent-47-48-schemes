@@ -15,7 +15,7 @@ variable {K I : Type*} [CommRing K] [Algebra Rat K]
 abbrev PS := PowerSeries K
 abbrev Mat := Matrix I I (PowerSeries K)
 
-def field (A : Mat (K:=K) (I:=I)) : State K I → State K I := A.mulVec
+noncomputable def field (A : Mat (K:=K) (I:=I)) : State K I → State K I := A.mulVec
 
 theorem causal (A : Mat (K:=K) (I:=I)) : Causal (field A) := by
   intro n x y h i m hm
@@ -35,7 +35,7 @@ theorem initial (A : Mat (K:=K) (I:=I)) :
   have h := congrFun (solution_fixed (field A) (causal A) (axis j)) i
   change constantCoeff (solution (field A) (axis j) i)=_
   rw [h]
-  simp [step,axis,Matrix.one_apply,← coeff_zero_eq_constantCoeff_apply]
+  simp [step,axis,Matrix.one_apply]
 
 theorem derivative_entry (A : Mat (K:=K) (I:=I)) (i j : I) :
     (fundamental A i j).derivativeFun=(A*fundamental A) i j := by
@@ -69,6 +69,7 @@ theorem fundamental_solution (A : Mat (K:=K) (I:=I)) (a : I → K)
   · intro i
     change (PowerSeries.derivative K (∑ j, fundamental A i j*C (a j)))=_
     rw [map_sum]
+    change (∑ j, (fundamental A i j*C (a j)).derivativeFun)=_
     simp only [PowerSeries.derivativeFun_mul,smul_eq_mul,PowerSeries.derivativeFun_C,
       mul_zero,zero_add,derivative_entry]
     change _=A.mulVec ((fundamental A).mulVec (lifted a)) i

@@ -12,9 +12,9 @@ if [[ "${1-}" != "--collect" ]]; then
 from pathlib import Path
 from hashlib import sha256
 
-for line in Path("SHA256SUMS.txt").read_text().splitlines():
+for line in Path("../SHA256SUMS.txt").read_text().splitlines():
     digest, filename = line.split("  ", 1)
-    if sha256(Path(filename).read_bytes()).hexdigest() != digest:
+    if sha256((Path("..") / filename).read_bytes()).hexdigest() != digest:
         raise SystemExit("SHA-256 mismatch for " + filename)
 PY
 fi

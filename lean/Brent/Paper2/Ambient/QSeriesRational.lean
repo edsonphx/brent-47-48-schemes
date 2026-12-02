@@ -58,8 +58,7 @@ theorem inv_close {n : Nat} {x y : PowerSeries K}
   by_cases hn : n=0
   · intro m hm; omega
   have hc : constantCoeff x=constantCoeff y := by
-    exact (PowerSeries.coeff_zero_eq_constantCoeff_apply x).symm.trans
-      ((h 0 (by omega)).trans (PowerSeries.coeff_zero_eq_constantCoeff_apply y))
+    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using h 0 (by omega)
   by_cases hx : IsUnit (constantCoeff x)
   · have hy : IsUnit (constantCoeff y) := hc ▸ hx
     have hdiff : unitInv x-unitInv y=unitInv x*(y-x)*unitInv y := by

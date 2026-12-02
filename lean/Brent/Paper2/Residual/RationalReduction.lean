@@ -40,7 +40,7 @@ theorem cleared_rat (M : Matrix (Fin n) (Fin n) Rat) :
   ext i j
   have hd : ((M i j).den : Rat)≠0 := by exact_mod_cast (M i j).den_ne_zero
   have hp := congrArg (fun x : Nat => (x : Rat)) (quotient_product M i j)
-  simp only [Nat.cast_mul] at hp
+  push_cast at hp
   have hq := Rat.num_div_den (M i j)
   change ((M i j).num : Rat)/((M i j).den : Rat)=M i j at hq
   change (((M i j).num * ((denominator M / (M i j).den : Nat) : Int) : Int) : Rat) =
@@ -60,7 +60,7 @@ theorem cleared_mod (M : Matrix (Fin n) (Fin n) Rat)
       (denominator M : ZMod p) • M.map (red (p:=p)) := by
   ext i j
   have hp := congrArg (fun x : Nat => (x : ZMod p)) (quotient_product M i j)
-  simp only [Nat.cast_mul] at hp
+  push_cast at hp
   change (((M i j).num * ((denominator M / (M i j).den : Nat) : Int) : Int) : ZMod p) =
     (denominator M : ZMod p) * ((M i j).num / ((M i j).den : ZMod p))
   simp only [Int.cast_mul, Int.cast_natCast]
