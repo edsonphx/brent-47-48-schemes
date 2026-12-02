@@ -2,14 +2,8 @@ name: Lean production verification
 on:
   push:
     branches: [main]
-    paths:
-      - 'lean/**'
-      - '.github/workflows/lean-verification.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'lean/**'
-      - '.github/workflows/lean-verification.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +15,14 @@ jobs:
       ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test change-scope policy
+        run: python3 .github/ci/test_classify_changes.py
+      - name: Classify exact checkout
+        id: scope
+        run: python3 .github/ci/classify_changes.py
       - name: Production module naming
         run: |
           python3 - <<'PY'
@@ -39,7 +41,14 @@ jobs:
               raise SystemExit("Temporary development names in production:\n" + "\n".join(bad))
           print("Production names verified.")
           PY
+      - name: Document-only integrity verification
+        if: steps.scope.outputs.mode == 'docs-only'
+        run: |
+          set -euo pipefail
+          sha256sum --strict --check SHA256SUMS.txt
+          echo "Document-only check: production Lean inputs unchanged; kernel compilation not run."
       - name: Install pinned Lean
+        if: steps.scope.outputs.mode != 'docs-only'
         run: |
           set -euxo pipefail
           mkdir -p receipts
@@ -49,6 +58,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
       - name: Resolve pinned dependencies
+        if: steps.scope.outputs.mode != 'docs-only'
         working-directory: lean
         run: |
           set -euxo pipefail
@@ -59,11 +69,13 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
           lake exe cache get
       - name: Build production library
+        if: steps.scope.outputs.mode != 'docs-only'
         working-directory: lean
         run: |
           set -euxo pipefail
           lake build 2>&1 | tee ../receipts/build.log
       - name: Verify transitive axiom receipts
+        if: steps.scope.outputs.mode != 'docs-only'
         working-directory: lean
         run: |
           set -euxo pipefail
