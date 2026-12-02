@@ -215,7 +215,7 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
     intro hz
     rw [hz,mul_zero] at h
     exact (mul_ne_zero hM hO) h
-  refine ⟨hu,ActualDonorUnits.delta_of_reference _ hu.physical hD,?_,
+  refine ⟨hu,?_,
     hQ,?_,?_,?_,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
     hSl,hSm,hL,hM,?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
