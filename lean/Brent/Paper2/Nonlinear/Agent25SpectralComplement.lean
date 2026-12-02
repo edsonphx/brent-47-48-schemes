@@ -39,7 +39,7 @@ theorem complementary (A B : M4 (R:=R)) (t : R)
   have et := congrArg Matrix.trace e
   simp only [Matrix.trace_smul,smul_eq_mul] at et
   rw [c1_trace,c3_trace]
-  linear_combination -et
+  linear_combination et
 
 /-- The sign of the difference matrix is harmless in dimension four. -/
 theorem det_at (A : M4 (R:=R)) (q : R) :
