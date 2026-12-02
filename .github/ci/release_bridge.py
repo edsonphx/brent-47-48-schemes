@@ -64,22 +64,20 @@ def status(state, description, run=""):
 
 def current():
     p = api(PUBLIC, "pulls/" + PR, PUBLIC_TOKEN)
-    b = api(PUBLIC, "branches/main", PUBLIC_TOKEN)["commit"]["sha"]
     return (p["state"] == "open" and not p["draft"]
             and p["head"]["sha"] == HEAD and p["head"]["repo"]["full_name"] == PUBLIC
-            and p["head"]["ref"].startswith("release/") and p["base"]["ref"] == "main"
-            and b == BASE)
+            and p["head"]["ref"].startswith("release/") and p["base"]["ref"] == "main")
 
 def dispatch():
     status("pending", "Requesting exact-revision Google Cloud Batch build")
     if not PRIVATE_TOKEN:
         raise SystemExit("Set BRENT_CI_TOKEN in repository Actions secrets (private CI Actions read/write).")
     if not current():
-        raise SystemExit("PR or production base changed before dispatch")
+        raise SystemExit("Release PR head or eligibility changed before dispatch")
     api(PRIVATE, "actions/workflows/batch-lean.yml/dispatches", PRIVATE_TOKEN, {
         "ref": "main",
         "inputs": {"pr_number": PR, "request_id": REQUEST,
-                   "expected_head": HEAD, "expected_base": BASE, "retry": "false"},
+                   "expected_head": HEAD, "retry": "false"},
     })
     title = f"Release PR #{PR} / {REQUEST}"
     deadline = time.monotonic() + 180
@@ -129,10 +127,10 @@ def finish():
         a == "success" and b == "success" for a, b in zip(states, results)
     )
     if ok and current():
-        status("success", "Exact release compiled and audited on Google Cloud Batch", RUN)
+        status("success", "Release snapshot compiled and audited on Google Cloud Batch", RUN)
         print("Verified Google Cloud Batch result:", private_url(RUN))
     else:
-        status("failure", "Cloud build not verified, cancelled, or release/base changed", RUN)
+        status("failure", "Cloud build not verified, cancelled, or release head changed", RUN)
         raise SystemExit("Google Cloud Batch release not verified; see Details")
 
 if __name__ == "__main__":
