@@ -828,7 +828,8 @@
     "audits": [
       "RelativeMovingRegularAudit",
       "RelativeReceivingRootAudit",
-      "RelativeAggregateRegularAudit"
+      "RelativeAggregateRegularAudit",
+      "EtaAnchorCertificatesAudit"
     ]
   },
   {
