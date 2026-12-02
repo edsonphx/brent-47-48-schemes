@@ -204,6 +204,7 @@
       "ArchiveTransportByteAccessAudit",
       "ArchiveBoundedIterationAudit",
       "ArchiveBoundedIterationCompositionAudit",
+      "ArchiveByteBufferAudit",
       "ArchiveTransportDecompressionAudit",
       "ArchiveTransportLengthReaderAudit",
       "ArchiveTransportLengthCertificateAudit",
@@ -875,6 +876,15 @@
     ],
     "audits": [
       "ActualAnchorWitnessBorderAudit"
+    ]
+  },
+  {
+    "name": "modular-anchor-rank84",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorRank84"
+    ],
+    "audits": [
+      "AnchorRankAxiomAudit"
     ]
   }
 ]
