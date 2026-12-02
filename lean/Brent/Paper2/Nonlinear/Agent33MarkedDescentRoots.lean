@@ -103,13 +103,12 @@ theorem root_product_actual :
 
 def ratio : FormalField := p1/p0
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 private theorem ratio_regular :
     RegularAt.At ctx ratio
       (ruling anchorBase (gauge anchorBase) 1/ruling anchorBase (gauge anchorBase) 0) :=
-  RegularAt.div ctx p1_regular p0_regular (by
-    set_option maxRecDepth 1000000 in
-    set_option maxHeartbeats 0 in
-    decide)
+  RegularAt.div ctx p1_regular p0_regular (by decide)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -135,8 +134,8 @@ theorem companion_den_nonzero : 1+inclusion ratio*ell≠0 := by
   have hs := root_sum_actual
   have ht := root_product_actual
   linear_combination
-    (inclusion ratio)*hs -
-    (inclusion ratio)^2*ht -
+    (inclusion ratio)*hs +
+    (inclusion ratio)^2*ht +
     inclusion actualInput.u*inclusion ratio*hr -
     (1+inclusion ratio*emm)*hz
 
