@@ -89,8 +89,8 @@ theorem identity (e : Equation) :
     denote (NormalizedSection.scaledTensor e)*denote (den e)=
       denote NormalizedSection.commonDen*denote (num e) := by
   have h := zero_of_check _ (allChecks e)
-  simp only [error,NormalizedSection.scaledTensorReplay_eq,denote_append,denote_neg,
-    SparsePullback.denote_mulN,← sub_eq_add_neg] at h
+  simp only [error_original,NormalizedSection.scaledTensorReplay_eq,
+    denote_append,denote_neg,SparsePullback.denote_mulN,← sub_eq_add_neg] at h
   exact sub_eq_zero.mp h
 
 variable {R : Type*} [CommRing R]
