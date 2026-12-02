@@ -24,7 +24,8 @@ theorem chain_rule (f : Rat →+* K) (x : Base K) (p : P 6) :
       ∑ i : Fin 6, evaluation f x (MvPolynomial.pderiv i p)*(x i).derivativeFun := by
   classical
   let E := evaluation f x
-  change (E p).derivativeFun=_
+  change (E p).derivativeFun=
+    ∑ i : Fin 6, E (MvPolynomial.pderiv i p)*(x i).derivativeFun
   induction p using MvPolynomial.induction_on with
   | C a =>
     simp [E,evaluation,PowerSeries.derivativeFun_C,MvPolynomial.pderiv_C]
@@ -68,7 +69,6 @@ theorem constant_eval (f : Rat →+* K) (x : Base K) (p : P 6) :
     ext a
     simp
   rw [h]
-  rfl
 
 theorem eval_close (f : Rat →+* K) {n : Nat} {x y : Base K}
     (h : QSeriesODE.Agree n x y) (p : P 6) :
@@ -100,8 +100,8 @@ theorem base_causal (d : Data) (f : Rat →+* K) :
     QSeriesODE.Causal (baseField d f) := by
   intro n x y h i
   by_cases hi : i=2
-  · simp only [baseField,hi,if_true]
-    exact fun _ _ => rfl
+  · intro m hm
+    simp only [baseField,hi,if_true]
   · simp only [baseField,hi,if_false,velocity,denominator,value]
     exact QSeriesRational.neg_close
       (QSeriesRational.mul_close (eval_close f h _)
@@ -116,11 +116,11 @@ theorem denominator_at_start (d : Data) (f : Rat →+* K)
     (x : Base K) (a : Fin 6 → K) (hx : ∀ i, coeff 0 (x i)=a i)
     (hu : IsUnit (MvPolynomial.eval₂Hom f a (denote d.commonDen))) :
     IsUnit (constantCoeff (denominator d f x)) := by
-  change constantCoeff (evaluation f x (denote d.commonDen))≠0
+  change IsUnit (constantCoeff (evaluation f x (denote d.commonDen)))
   rw [constant_eval]
   have he : (fun i => constantCoeff (x i))=a := by
     funext i
-    simpa [← PowerSeries.coeff_zero_eq_constantCoeff_apply] using hx i
+    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hx i
   rw [he]
   exact hu
 

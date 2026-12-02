@@ -29,7 +29,8 @@
       "ActualAnchorPartitionAudit",
       "PhysicalAnchorBindingAudit",
       "PhysicalReferenceAudit",
-      "ActualAnchorGroupsAudit"
+      "ActualAnchorGroupsAudit",
+      "ActualAnchorPhysicalDataAudit"
     ]
   },
   {
@@ -149,7 +150,9 @@
       "FormalNormalEliminationAudit",
       "StructuralMergeSortAudit",
       "ArchiveAmbientCertificatesAudit",
-      "PackedTraceAudit"
+      "PackedTraceAudit",
+      "QRingTransportFlowAudit",
+      "QRingTransportFactorsAudit"
     ]
   },
   {
@@ -267,6 +270,15 @@
     ],
     "audits": [
       "RelativeGraphLiftAudit"
+    ]
+  },
+  {
+    "name": "physical-anchor-jacobians",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorPhysical"
+    ],
+    "audits": [
+      "ActualAnchorPhysicalAudit"
     ]
   }
 ]
