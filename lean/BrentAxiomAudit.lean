@@ -61,6 +61,11 @@ import RulingMatrixUnitsAudit
 import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
 import Lean.Util.CollectAxioms
+import ActualAnchorSchurComplementAudit
+import HomogeneousGraphParityAudit
+import GraphIntertwinerFoundationsAudit
+import PhysicalAnchorBindingAudit
+import RootFreeEvenAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

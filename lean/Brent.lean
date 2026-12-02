@@ -200,3 +200,9 @@ import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.LinearAlgebra.FiniteMatrixBorder
+import Brent.Paper2.Nonlinear.EvenBlockAlgebra
+import Brent.Paper2.Nonlinear.EvenPencilFrame
+import Brent.Paper2.Nonlinear.EvenPencilFrameDeterminant
+import Brent.Paper2.Nonlinear.GraphMatrixIdentities
+import Brent.Paper2.Nonlinear.ReducedSourceRowFactors
+import Brent.Paper2.Residual.ActualAnchorSchurComplement

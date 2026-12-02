@@ -194,3 +194,6 @@ lean_lib RootFreeEvenAudit
 
 @[default_target]
 lean_lib FiniteMatrixBorderAudit
+
+lean_lib HomogeneousGraphParityAudit
+lean_lib ActualAnchorSchurComplementAudit
