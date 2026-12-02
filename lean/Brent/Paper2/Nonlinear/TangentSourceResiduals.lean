@@ -30,7 +30,7 @@ def polarTerm (b : GraphBase K) (y : K) (i : Fin 3) : K :=
 def coefficients (b : GraphBase K) (h : Fin 2) (i : Fin 3) : K :=
   if h=0 then polarTerm b 0 i else polarTerm b 1 i-polarTerm b 0 i
 
-def bracketTerm (b : GraphBase K) (h : Fin 2) : K :=
+def bracketTerm (b : GraphBase K) (h : Fin 4) : K :=
   (bracket (padj (weightedZ b)*Lrow b h)
     (receiverPart (EtaArchive.actualSource b) 0)
     (receiverPart (EtaArchive.actualSource b) 1)) 0 0

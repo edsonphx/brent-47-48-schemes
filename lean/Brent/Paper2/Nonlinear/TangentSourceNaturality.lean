@@ -89,7 +89,7 @@ variable (e : F →+* G)
     simp only [coefficients,hh,if_true,if_false,map_sub,
       polarTerm_map,map_zero,map_one]
 
-@[simp] theorem bracketTerm_map (b : GraphBase F) (h : Fin 2) :
+@[simp] theorem bracketTerm_map (b : GraphBase F) (h : Fin 4) :
     e (bracketTerm b h)=bracketTerm (mapGraph e b) h := by
   have hm : (bracket (padj (weightedZ b)*Lrow b h)
       (receiverPart (EtaArchive.actualSource b) 0)
