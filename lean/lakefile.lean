@@ -62,3 +62,6 @@ lean_lib OriginalFrameDataAudit
 
 @[default_target]
 lean_lib PrimeImageSuccessorDimensionAudit
+
+@[default_target]
+lean_lib WeightedReferenceMinorsAudit
