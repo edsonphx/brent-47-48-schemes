@@ -600,5 +600,20 @@
     "audits": [
       "IdentityPrefixPivotAudit"
     ]
+  },
+  {
+    "name": "anchor-input-matrix-operations",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorInputData",
+      "Brent.Paper2.Residual.ActualAnchorMatrixOperations",
+      "Brent.Paper2.Residual.ActualAnchorData",
+      "Brent.Paper2.Residual.ActualAnchorGroups"
+    ],
+    "audits": [
+      "ActualAnchorInputDataAudit",
+      "ActualAnchorMatrixOperationsAudit",
+      "ActualAnchorPartitionAudit",
+      "ActualAnchorGroupsAudit"
+    ]
   }
 ]
