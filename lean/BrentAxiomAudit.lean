@@ -1,4 +1,6 @@
 import Brent
+import ReceivingNormalizationCertificateAudit
+import FormalReceivingNormalizationAudit
 import MatrixQuadraticResolventAudit
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
@@ -54,8 +56,6 @@ import RulingMatrixUnitsAudit
 import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
 import Lean.Util.CollectAxioms
-import ReceivingNormalizationCertificateAudit
-import FormalReceivingNormalizationAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

@@ -53,6 +53,15 @@ lean_lib FormalCoordinateFoundationsAudit
 lean_lib LocalGeometryFoundationsAxiomAudit
 
 @[default_target]
+lean_lib GraphIntertwinerFoundationsAudit
+
+@[default_target]
+lean_lib PhysicalAnchorBindingAudit
+
+@[default_target]
+lean_lib RootFreeEvenAudit
+
+@[default_target]
 lean_lib GermFamilyAudit
 
 @[default_target]
