@@ -1,4 +1,3 @@
-import GraphCoordinateAxiomAudit
 import PolynomialMatrixExtensionAudit
 import QuinticCofactorPencilAudit
 import QuinticCoefficientSamplingAudit

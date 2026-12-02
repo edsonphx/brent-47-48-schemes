@@ -1,12 +1,15 @@
 name = "brent"
 version = "0.1.0"
-defaultTargets = ["Brent"]
+defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit"]
 # Exact archive encoding certificates require a larger native kernel stack.
 # `Elab.async=false`: check the theorems of one file one after another. With
 # async elaboration every chunked `decide +kernel` certificate of a file is
 # checked at the same time, so splitting a check into chunks no longer bounds
 # its memory; 308 heavy files already set this, the flag covers the rest.
-moreLeanArgs = ["-s", "65536", "-DElab.async=false"]
+moreLeanArgs = ["-s", "65536"]
+# Elaboration scheduling changes memory use, not the mathematical input.
+# Lake deliberately excludes weakLeanArgs from module input hashes.
+weakLeanArgs = ["-DElab.async=false"]
 
 [[require]]
 name = "mathlib"
