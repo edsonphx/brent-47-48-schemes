@@ -53,6 +53,8 @@ import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
 import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
+import RulingGraphNormAudit
+import BoundaryScalarNormAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

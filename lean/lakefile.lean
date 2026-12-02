@@ -161,3 +161,9 @@ lean_lib RulingGraphAlgebraAudit
 
 @[default_target]
 lean_lib RulingGraphDirectionAudit
+
+@[default_target]
+lean_lib RulingGraphNormAudit
+
+@[default_target]
+lean_lib BoundaryScalarNormAudit
