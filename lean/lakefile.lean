@@ -123,3 +123,9 @@ lean_lib InverseReplayKernelAudit
 
 @[default_target]
 lean_lib MatrixRowOperationsAudit
+
+@[default_target]
+lean_lib RelativeMovingRegularAudit
+
+@[default_target]
+lean_lib RelativeReceivingRootAudit
