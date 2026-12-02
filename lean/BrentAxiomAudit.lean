@@ -42,6 +42,13 @@ import MatrixPencilSpectralTransferAudit
 import RelativeMovingRegularAudit
 import RelativeReceivingRootAudit
 import PackedNaturalDotAudit
+import GraphDenominatorUnitsAudit
+import GraphReferenceUnitsAudit
+import PhysicalGraphGaugeAudit
+import GraphFrameDeterminantsAudit
+import FrameContractionAudit
+import AdjugatePencilCoefficientsAudit
+import AdjugatePencilGaugeAudit
 import GaussianInverseUniquenessAudit
 import EvenPencilFrameAudit
 import EvenPencilCoreAudit
