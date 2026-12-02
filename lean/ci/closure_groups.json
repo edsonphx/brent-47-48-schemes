@@ -125,7 +125,8 @@
       "PairedSpectralFramesAudit",
       "GraphComplementAudit",
       "GraphIntertwinerFoundationsAudit",
-      "SpectralTransportFoundationsAudit"
+      "SpectralTransportFoundationsAudit",
+      "PrimeImageSuccessorDimensionAudit"
     ]
   },
   {
@@ -468,6 +469,33 @@
     ],
     "audits": [
       "ActualAnchorResidualReferencesAudit"
+    ]
+  },
+  {
+    "name": "cross-rank-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank01"
+    ],
+    "audits": [
+      "CrossRank01Audit"
+    ]
+  },
+  {
+    "name": "cross-rank-11",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank11"
+    ],
+    "audits": [
+      "CrossRank11Audit"
+    ]
+  },
+  {
+    "name": "bordered-matrix-determinants",
+    "targets": [
+      "Brent.LinearAlgebra.BorderedMatrix"
+    ],
+    "audits": [
+      "BorderedMatrixAudit"
     ]
   }
 ]
