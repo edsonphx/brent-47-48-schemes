@@ -9,6 +9,3 @@ import Brent.Paper2.Archive.Transport.DecompressedByteCertificate
 #print axioms Brent.Paper2.Archive.ActualTransport.DecompressedByteCertificate.final_stops
 #print axioms Brent.Paper2.Archive.ActualTransport.DecompressedByteCertificate.full_state
 #print axioms Brent.Paper2.Archive.ActualTransport.DecompressedByteCertificate.raw_eq_bytes
-
-set_option pp.all true in
-#print Brent.Paper2.Archive.ActualTransport.DecompressedByteCertificate.advance384._proof_1
