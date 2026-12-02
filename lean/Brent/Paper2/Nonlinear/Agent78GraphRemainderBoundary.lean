@@ -9,7 +9,7 @@ using the actual donor-division theorem, not a sampled identity.
 No assertion that either remaining matrix vanishes is made here. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent78GraphRemainder
 open PhysicalSource ActualDonorCancellation Agent35CrossComplement
-open ActualDonorDivision CubicBalance
+open ActualDonorDivision CubicBalance ActualCrossReduction
 open PhysicalReference (rulingRatio)
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -109,7 +109,7 @@ theorem remainder_zero_iff (d : AxisData K) (s A p : K)
       have ea := congrFun (congrFun ha i) j
       have eb := congrFun (congrFun hb i) j
       simp only [Matrix.add_apply,Matrix.smul_apply,Matrix.zero_apply,smul_eq_mul] at ea eb ⊢
-      apply (mul_eq_zero.mp (show (1-s*p-A*p^2)*graphR1 d s A i j=0 by
+      exact (mul_eq_zero.mp (show (1-s*p-A*p^2)*graphR1 d s A i j=0 by
         linear_combination eb-p*ea)).resolve_left hz
     have h0z : graphR0 d s A=0 := by
       simpa [h1z] using ha
