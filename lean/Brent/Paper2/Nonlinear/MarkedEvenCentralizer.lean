@@ -92,43 +92,9 @@ theorem square_polynomial_of_single_axis (ha : WeightedCyclicCompletion.SingleAx
 commutator is not used. -/
 theorem Z_commute_odd_of_cross (h : Fin 2)
     (hc : CommutatorIdentities.cross Hm Jl (N h)=0) :
-    Commute Z (value (ActualNumerators.oddIndex h)*inv iRef) := by
-  let W := Hl*Fref
-  let H := Hm*Fref
-  let J := Iref*Jl
-  have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
-  have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
-  have hH : H=W+(emm-ell) • (1 : MarkedDescentChart.M) := by
-    dsimp [H,W]
-    rw [← even_binding.1,← even_binding.2,Matrix.add_mul,Matrix.add_mul,
-      Matrix.smul_mul,Matrix.smul_mul,hIF]
-    module
-  have hWJ : W*J=ql • (1 : MarkedDescentChart.M) := by
-    dsimp [W,J]
-    calc
-      _ = Hl*(Fref*Iref)*Jl := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one,inverse_left.1]
-  have hJW : J*W=ql • (1 : MarkedDescentChart.M) := by
-    dsimp [W,J]
-    calc
-      _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
-      _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hx : CommutatorIdentities.cross H J (N h*Fref)=0 := by
-    change (Hm*Fref)*(Iref*Jl)*(N h*Fref)-
-      (N h*Fref)*(Iref*Jl)*(Hm*Fref)=0
-    rw [MarkedOdd.triple_binding,MarkedOdd.triple_binding,
-      sub_eq_zero.mp hc,sub_self]
-  have hb := FinalTheoremIdentities.single_cross W H J (N h*Fref)
-    ql (emm-ell) ql_nonzero (sub_ne_zero.mpr roots_distinct.symm)
-    hH hWJ hJW hx
-  have he := hb.eq
-  change (Hl*Fref)*(N h*Fref)=(N h*Fref)*(Hl*Fref) at he
-  rw [MarkedOdd.odd_binding h,Matrix.mul_smul,Matrix.smul_mul] at he
-  have hf := cancel_scalar _ qo_nonzero _ _ he
-  rw [MarkedOdd.pencil_binding,A_binding] at hf
-  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-    Matrix.one_mul,Matrix.mul_one] at hf
-  exact descend_commute 0 (ActualNumerators.oddIndex h) (add_right_cancel hf)
+    Commute Z (value (ActualNumerators.oddIndex h)*inv iRef) :=
+  MarkedDescentFinal.descend_commute 0 (ActualNumerators.oddIndex h)
+    (MarkedDescentFinal.original_cross_of_reduced h hc)
 
 theorem square_second_of_cross (hx : CrossZeros) :
     Commute (gen^2) (slice 3) := by
