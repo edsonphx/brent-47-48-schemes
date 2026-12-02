@@ -186,13 +186,15 @@ theorem equation_nonzero {R : Type*} [CommRing R] (f : R →+* F)
   by_cases h : i.val<104
   · have he := congrArg (eval (![1,0] : Fin 2 → F)) hz
     rw [eval_equation,ha,map_zero] at he
-    simp only [equation,h,if_true,cubic_binding,cubic_nonzero] at he
-    exact (by decide : (906 : F)≠0) he
+    have hbad : (906 : F)=0 := by
+      simpa [equation,h,cubic_binding,cubic_nonzero] using he
+    exact (by decide : (906 : F)≠0) hbad
   · by_cases hb : i.val<168
     · have he := congrArg (eval (![0,0] : Fin 2 → F)) hz
       rw [eval_equation,ha,map_zero] at he
-      simp [equation,h,hb,boundary_constant] at he
-      exact (by decide : (733 : F)≠0) he
+      have hbad : (733 : F)=0 := by
+        simpa [equation,h,hb,boundary_constant] using he
+      exact (by decide : (733 : F)≠0) hbad
     · have he := congrArg (eval (![1,0] : Fin 2 → F)) hz
       rw [eval_equation,ha,map_zero] at he
       simp [equation,h,hb] at he
