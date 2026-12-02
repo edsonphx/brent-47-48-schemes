@@ -90,16 +90,24 @@
     ]
   },
   {
+    "name": "even-block-algebra",
+    "targets": [
+      "Brent.Paper2.Nonlinear.EvenBlockAlgebra"
+    ],
+    "audits": [
+      "DonorCompatibilityAudit",
+      "EvenBlockAlgebraAudit"
+    ]
+  },
+  {
     "name": "donor-cofactor-words",
     "targets": [
       "Brent.Paper2.Nonlinear.DonorPolynomial",
-      "Brent.Paper2.Nonlinear.DonorAlgebra",
-      "Brent.Paper2.Nonlinear.DonorCompatibility"
+      "Brent.Paper2.Nonlinear.DonorAlgebra"
     ],
     "audits": [
       "DonorCofactorWordsAudit",
-      "PhysicalDonorAlgebraAudit",
-      "DonorCompatibilityAudit"
+      "PhysicalDonorAlgebraAudit"
     ]
   },
   {
@@ -336,7 +344,8 @@
       "Brent.Paper2.Archive.Transport.Base64Certificate",
       "Brent.Paper2.Archive.Transport.DecompressionCertificate",
       "Brent.Paper2.Archive.Transport.DecompressionByteAccess",
-      "Brent.Paper2.Archive.Transport.ParserConcatenation"
+      "Brent.Paper2.Archive.Transport.ParserConcatenation",
+      "Brent.Paper2.Archive.Transport.DecompressedByteCertificate"
     ],
     "audits": [
       "ArchiveTransportBase64Audit",
@@ -349,7 +358,9 @@
       "ArchiveTransportLengthCertificateAudit",
       "ArchiveTransportReaderAudit",
       "ArchiveTransportTextAudit",
-      "ArchiveTransportParserConcatenationAudit"
+      "ArchiveTransportParserConcatenationAudit",
+      "ArchiveChunkedDecompressionAudit",
+      "ArchiveTransportDecompressedBytesAudit"
     ]
   },
   {
