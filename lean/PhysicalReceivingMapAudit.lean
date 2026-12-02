@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.ReceivingMap
 
 #print axioms Brent.Paper2.Nonlinear.OriginalTotal.graph_shift_binding

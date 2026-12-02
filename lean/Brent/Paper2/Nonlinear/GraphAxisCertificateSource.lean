@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.GraphAxisCertificateTransport
 import Brent.Paper2.Nonlinear.ActualDonorCompatibility
 

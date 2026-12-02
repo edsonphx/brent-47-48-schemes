@@ -1,6 +1,8 @@
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.OddRulingData
 
+set_option Elab.async false
+
 /-! Exact binding of rational-input.txt to the original source
 at (A,T,t,r,v,k)=(3,5,2,3,2,-1), hence s=6,z=-6,w=117/32.
 The matrices are recomputed from the factored source expressions. -/

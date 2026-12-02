@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Geometry.AbsoluteFullTotal
 
 /-! Regularity of the actual reference base in the transverse hull.

@@ -1,7 +1,6 @@
 name: Physical source algebra
-# Automatic source checks live in lean-closure-foundations.yml, whose matrix
-# selects both of these same targets from their actual transitive dependencies.
-# Retain this workflow for explicit focused replays without duplicate push runs.
+# Automatic physical checks use the transitive dependency matrix.
+# Keep explicit replay separate from automatic push verification.
 on:
   workflow_dispatch:
 permissions:
@@ -17,8 +16,11 @@ jobs:
             target: Brent.Paper2.Nonlinear.SourceEvenDet
             audit: SourceEvenPencilAudit
           - name: alternating-source-pairings
-            target: Brent.Paper2.Nonlinear.Pairing
+            target: Brent.Paper2.Nonlinear.NormalizedPairing
             audit: SourcePairingAudit
+          - name: cross-ruling-data
+            target: Brent.Paper2.Nonlinear.CrossRuling
+            audit: CrossRulingDataAudit
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -59,7 +61,7 @@ jobs:
         shell: bash
         run: |
           set -euxo pipefail
-          lake env lean "${{ matrix.audit }}.lean" 2>&1 | tee "../receipts/${{ matrix.audit }}.log"
+          lake env lean -s 65536 "${{ matrix.audit }}.lean" 2>&1 | tee "../receipts/${{ matrix.audit }}.log"
           python3 ci/check_axioms.py "${{ matrix.audit }}.lean" "../receipts/${{ matrix.audit }}.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

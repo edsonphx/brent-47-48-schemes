@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.EtaDivisionData
 
-#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_list
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_chars
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_decode
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_decode
 #print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_decode

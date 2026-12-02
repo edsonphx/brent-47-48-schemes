@@ -14,11 +14,11 @@ theorem block_pairing (b : Base K) (u : UnitOpen b) (h : Fin 4) :
   · exact pairing2 b u
   · exact pairing3 b u
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Assemble upper and conjugate lower blocks into the original
 graded eight-by-eight identity, with the correct transpose swap
 for odd slices. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem full_pairing (b : Base K) (u : UnitOpen b) (h : Fin 4) :
     (D b h).transpose*Om b*R b 1=(D b 1).transpose*Om b*R b h := by
   ext i j

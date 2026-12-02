@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.CubicObstructionEndpoint
 import Brent.Paper2.Nonlinear.GraphAxisCertificateCompatibility
 

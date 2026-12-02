@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Geometry.GenericCompatibleComponent
 import Brent.Paper2.Nonlinear.ReceivingZeroSection
 

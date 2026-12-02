@@ -1,6 +1,6 @@
+import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
 import Brent.Paper2.Nonlinear.EtaArchive
-import Brent.Paper2.Nonlinear.ModularRegularAt
 
 /-! The reference pencil is constructed directly from the actual
 receiving and donor source, before any choice of rank witness. -/

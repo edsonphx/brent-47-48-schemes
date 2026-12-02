@@ -9,6 +9,7 @@ unknowns are five coefficient matrices in each chart. The last 48 rows
 are the common-ruling constraint and the diagonal first-jet constraint. -/
 namespace Brent.Paper2.Nonlinear.CrossRuling
 open scoped BigOperators
+set_option Elab.async false
 set_option maxRecDepth 16384
 set_option maxHeartbeats 4000000
 abbrev F := ZMod 1021
@@ -140,6 +141,15 @@ def minor (o g : Fin 2) : M 160 := (operator o g).submatrix selected id
 theorem root_checks : ∀ o : Fin 2,
     ell o*ell o+cg*ell o-A=0 ∧ mu o*mu o+cg*mu o-A=0 ∧ ell o≠mu o := by decide +kernel
 
-theorem denominator_units : ∀ i : Fin 399, ((OddRuling.raw.getD i.val 0).den : F)≠0 := by decide +kernel
+theorem denominator_units : ∀ i : Fin 399, ((OddRuling.raw.getD i.val 0).den : F)≠0 := by
+  have h : OddRuling.raw.all (fun q => decide (¬ 1021 ∣ q.den)) = true := by
+    decide +kernel
+  intro i
+  have hi : i.val < OddRuling.raw.size := by
+    change i.val < 399
+    exact i.isLt
+  have hn : ¬ 1021 ∣ (OddRuling.raw[i.val]'hi).den :=
+    of_decide_eq_true (Array.all_eq_true.mp h i.val hi)
+  simpa only [Array.getElem_eq_getD (0 : Rat), ne_eq, ZMod.natCast_eq_zero_iff] using hn
 
 end Brent.Paper2.Nonlinear.CrossRuling
