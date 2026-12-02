@@ -13,6 +13,7 @@ open RelativeSourceSubstitution (ctx)
 open RelativeGraphSource (movingBase ne_of_regular)
 open ActualReceiverRemainder (value iRef iRef_nonzero)
 open PhysicalReference
+open Receiving.ActualCrossQuotient
 open scoped BigOperators
 noncomputable section
 local instance : DecidableEq Extension := Classical.decEq _
@@ -69,10 +70,10 @@ def Iref : M := V 1
 def Fref : M := inv Iref
 
 theorem Iref_nonzero : Iref.det≠0 := by
-  have h := fun hz => iRef_nonzero (inclusion_injective (by simpa using hz))
-  change ((iRef).map inclusion).det≠0
+  change (iRef.map inclusion).det≠0
   rw [← determinant_map]
-  exact h
+  intro hz
+  exact iRef_nonzero (inclusion_injective (by simpa using hz))
 theorem A_binding : A=V 0*Fref := by
   simp [A,Z,Iref,Fref,V,iRef,ActualReceiverRemainder.value,Matrix.map_mul]
 
@@ -90,7 +91,9 @@ theorem Aell_nonzero : (A+ell • (1 : M)).det≠0 := by
     intro hz
     exact norm_nonzero (inclusion_injective (by simpa using hz))
   rw [norm_factor,Matrix.det_mul] at h
-  exact left_ne_zero_of_mul h
+  intro hz
+  rw [hz,zero_mul] at h
+  exact h rfl
 theorem Hl_nonzero : Hl.det≠0 := by
   have h : (A+ell • (1 : M))*Iref=Hl := by
     rw [A_binding,Matrix.add_mul,Matrix.smul_mul,one_mul,mul_assoc,
@@ -118,7 +121,10 @@ theorem ql_nonzero : ql≠0 := by
   have hRI : R*RI=1 := PhysicalReference.reference_inverse extBase ell reference_left
   have hIR : RI*R=1 := PhysicalReference.reference_inverse_left extBase ell reference_left
   have hBR : B*R=U := by
-    simp only [B,refA,cache_eq,← R,← RI,← U,mul_assoc,hIR,mul_one]
+    change refA extBase ell * R=U
+    rw [refA,cache_eq]
+    change (U*RI)*R=U
+    rw [mul_assoc,hIR,mul_one]
   intro hz
   have hzero : Hl*Jl=0 := by rw [inverse_left.1,hz,zero_smul]
   have hJzero : Jl=0 := by
@@ -168,30 +174,39 @@ theorem normalization (W H J N0 N1 : M) (q t : Extension)
     (ho : CommutatorIdentities.odd N0 N1 J=0) :
     Commute W N0 ∧ Commute W N1 ∧ Commute N0 N1 := by
   have jcomm (N : M) (h : CommutatorIdentities.cross H J N=0) : Commute J N := by
-    have he := sub_eq_zero.mp h
-    rw [hH,Matrix.add_mul,Matrix.smul_mul,one_mul,hWJ,
-      Matrix.mul_add,Matrix.mul_smul,mul_one,hJW] at he
+    have he : H*J*N=N*J*H := sub_eq_zero.mp h
+    have hL : H*J=q • (1:M)+t • J := by
+      rw [hH,Matrix.add_mul,Matrix.smul_mul,one_mul,hWJ]
+    have hR : J*H=q • (1:M)+t • J := by
+      rw [hH,Matrix.mul_add,Matrix.mul_smul,mul_one,hJW]
+    rw [hL,mul_assoc N J H,hR] at he
     simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-      Matrix.one_mul,Matrix.mul_one,← mul_assoc] at he
-    have he' : t • (J*N)=t • (N*J) := by
-      apply add_left_cancel (a:=q • N)
-      exact he
-    exact cancel_scalar t ht _ _ he'
+      one_mul,mul_one] at he
+    exact cancel_scalar t ht _ _ (add_left_cancel he)
   have hJ0 := jcomm N0 h0
   have hJ1 := jcomm N1 h1
   have wcomm (N : M) (h : Commute J N) : Commute W N := by
+    show W*N=N*W
     apply cancel_scalar q hq
     calc
-      _ = W*(N*J)*W := by
-        rw [← h.eq,← mul_assoc,hWJ,Matrix.smul_mul,one_mul]
-      _ = _ := by
-        rw [mul_assoc N J W,hJW,Matrix.mul_smul,mul_one,Matrix.mul_smul]
+      q • (W*N) = W*(N*J)*W := by
+        rw [mul_assoc W (N*J) W,mul_assoc N J W,hJW,
+          Matrix.mul_smul,mul_one,Matrix.mul_smul]
+      _ = W*(J*N)*W := by rw [h.eq]
+      _ = q • (N*W) := by
+        rw [← mul_assoc W J N,hWJ,Matrix.smul_mul,one_mul,Matrix.smul_mul]
   refine ⟨wcomm N0 hJ0,wcomm N1 hJ1,?_⟩
+  show N0*N1=N1*N0
   apply cancel_scalar q hq
-  have he := sub_eq_zero.mp ho
-  have hh := congrArg (fun X : M => X*W) he
-  rw [← hJ1.eq,← hJ0.eq] at hh
-  simpa only [mul_assoc,hJW,Matrix.mul_smul,mul_one] using hh
+  have he : N0*J*N1=N1*J*N0 := sub_eq_zero.mp ho
+  calc
+    q • (N0*N1) = (N0*J*N1)*W := by
+      rw [mul_assoc N0 J N1,hJ1.eq,← mul_assoc N0 N1 J,
+        mul_assoc (N0*N1) J W,hJW,Matrix.mul_smul,mul_one]
+    _ = (N1*J*N0)*W := by rw [he]
+    _ = q • (N1*N0) := by
+      rw [mul_assoc N1 J N0,hJ0.eq,← mul_assoc N1 N0 J,
+        mul_assoc (N1*N0) J W,hJW,Matrix.mul_smul,mul_one]
 
 /-- Transport the two reduced coefficient families back to the
 original four matrices and the original receiving reference. -/
@@ -220,50 +235,44 @@ theorem original_commutes (hc : CrossZeros) (ho : OddZeros) :
     calc
       _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
       _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
+  have hTriple (X Y : M) :
+      (X*Fref)*(Iref*Jl)*(Y*Fref)=(X*Jl*Y)*Fref := by
+    calc
+      _ = (X*(Fref*Iref)*Jl*Y)*Fref := by noncomm_ring
+      _ = _ := by rw [hFI,mul_one]
   have hx (i : Fin 2) :
       CommutatorIdentities.cross H J (N i*Fref)=0 := by
-    unfold CommutatorIdentities.cross
-    have he := sub_eq_zero.mp (cross_left hc i)
-    apply sub_eq_zero.mpr
-    dsimp [H,J]
-    calc
-      _ = (Hm*(Fref*Iref)*Jl*N i)*Fref := by noncomm_ring
-      _ = (N i*Jl*Hm)*Fref := by rw [hFI,mul_one,he]
-      _ = _ := by calc
-        _ = (N i*(Fref*Iref)*Jl*Hm)*Fref := by rw [hFI,mul_one]
-        _ = _ := by noncomm_ring
+    have he : Hm*Jl*N i=N i*Jl*Hm := sub_eq_zero.mp (cross_left hc i)
+    change (Hm*Fref)*(Iref*Jl)*(N i*Fref)-
+      (N i*Fref)*(Iref*Jl)*(Hm*Fref)=0
+    simp only [hTriple,he,sub_self]
   have hy : CommutatorIdentities.odd B C J=0 := by
-    unfold CommutatorIdentities.odd
-    have he := sub_eq_zero.mp (odd_left ho)
-    apply sub_eq_zero.mpr
-    dsimp [B,C,J]
-    calc
-      _ = (N 0*(Fref*Iref)*Jl*N 1)*Fref := by noncomm_ring
-      _ = (N 1*Jl*N 0)*Fref := by rw [hFI,mul_one,he]
-      _ = _ := by rw [← hFI,mul_assoc]; noncomm_ring
+    have he : N 0*Jl*N 1=N 1*Jl*N 0 := sub_eq_zero.mp (odd_left ho)
+    change (N 0*Fref)*(Iref*Jl)*(N 1*Fref)-
+      (N 1*Fref)*(Iref*Jl)*(N 0*Fref)=0
+    simp only [hTriple,he,sub_self]
   obtain ⟨hb,_,hbc⟩ := normalization W H J B C ql (emm-ell)
     ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hH hWJ hJW (hx 0) (hx 1) hy
   have hW : W=V 0*Fref+ell • (1 : M) := by
     dsimp [W]
     rw [← even_binding.1,Matrix.add_mul,Matrix.smul_mul,hIF]
   have hB : B=qoActual • (V 2*Fref) := by
-    dsimp [B]
-    rw [odd_binding_actual,Matrix.smul_mul]
-    rfl
+    simpa [B,ActualNumerators.oddIndex,Matrix.smul_mul] using
+      congrArg (fun X : M => X*Fref) (odd_binding_actual 0)
   have hC : C=qoActual • (V 3*Fref) := by
-    dsimp [C]
-    rw [odd_binding_actual,Matrix.smul_mul]
-    rfl
+    simpa [C,ActualNumerators.oddIndex,Matrix.smul_mul] using
+      congrArg (fun X : M => X*Fref) (odd_binding_actual 1)
   constructor
   · have he := hb.eq
-    rw [hW,hB,Matrix.mul_smul,Matrix.smul_mul] at he
+    rw [hW,hB] at he
+    simp only [Matrix.mul_smul,Matrix.smul_mul] at he
     have he := cancel_scalar _ qo_nonzero _ _ he
     simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
       Matrix.one_mul,Matrix.mul_one] at he
     exact add_right_cancel he
   · have he := hbc.eq
-    rw [hB,hC,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
-      Matrix.smul_mul,Matrix.mul_smul,smul_smul] at he
+    rw [hB,hC] at he
+    simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul] at he
     exact cancel_scalar _ (mul_ne_zero qo_nonzero qo_nonzero) _ _ he
 
 theorem descend_commute (i j : Fin 4)
