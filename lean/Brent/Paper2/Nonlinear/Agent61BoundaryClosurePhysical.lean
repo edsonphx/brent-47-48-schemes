@@ -314,5 +314,73 @@ theorem boundaryClosure_of_cross (hx : Agent33MarkedDescentChart.CrossZeros) :
     Agent44OddClosure.BoundaryClosure :=
   boundaryClosure_of_left_cross hx.1
 
+
+/-- The finite-boundary donor coefficient determinant is the only
+scalar obstruction in the direct two-donor factorization. The
+formula does not use cross closure, matrix inverses, or a field
+structure on the quadratic algebra. -/
+theorem actual_odd_donor_wedge (J' : M) :
+    CommutatorIdentities.odd (N 0) (N 1) J' =
+      (-(mix 1^2+mix 2*mix 3)) •
+        CommutatorIdentities.odd (Lref*Dn 2*Dref) (Lref*Dn 3*Dref) J' := by
+  have h0 : donor 0=mix 1 • Dn 2+mix 2 • Dn 3 := by simp [donor]
+  have h1 : donor 1=mix 3 • Dn 2+(-mix 1) • Dn 3 := by
+    simp [donor,sub_eq_add_neg,neg_smul]
+  rw [numerator_binding 0,numerator_binding 1,h0,h1,odd_donor_wedge]
+  congr 1 <;> ring
+
+theorem boundaryClosure_of_donor_wedge (hw : mix 1^2+mix 2*mix 3=0) :
+    Agent44OddClosure.BoundaryClosure := by
+  intro ch
+  change CommutatorIdentities.odd (N 0) (N 1) (J ch)=0
+  rw [actual_odd_donor_wedge,hw,neg_zero,zero_smul]
+
+/-- Constant and linear coefficients of the actual mixing weights
+after eliminating the second finite-boundary coordinate. -/
+def mixLineConst (i : Fin 4) : K :=
+  Receiving.Agent29FinalBoundaryTransfer.line0 aRight*
+    mixRight s firstRoot secondRoot i
+
+def mixLineSlope (i : Fin 4) : K :=
+  mixLeft s firstRoot secondRoot i+
+    Receiving.Agent29FinalBoundaryTransfer.line1 aLeft aRight*
+      mixRight s firstRoot secondRoot i
+
+def donorWedgeTop : K :=
+  mixLineSlope 1^2+mixLineSlope 2*mixLineSlope 3
+
+def donorWedgeConst : K :=
+  mixLineConst 1^2+mixLineConst 2*mixLineConst 3-
+    Agent30OddRankActual.boundaryT*donorWedgeTop
+
+def donorWedgeLinear : K :=
+  2*mixLineConst 1*mixLineSlope 1+
+    mixLineConst 2*mixLineSlope 3+mixLineSlope 2*mixLineConst 3-
+    Agent30OddRankActual.boundaryS*donorWedgeTop
+
+/-- Exact reduction of the scalar obstruction to its two coefficients
+over the original characteristic-zero source field. This is a
+polynomial calculation, not a lift of modular vanishing. -/
+theorem donor_wedge_remainder :
+    mix 1^2+mix 2*mix 3=f donorWedgeConst+c*f donorWedgeLinear := by
+  have h (i : Fin 4) : mix i=f (mixLineConst i)+c*f (mixLineSlope i) :=
+    mix_line i
+  have hz : c^2+f Agent30OddRankActual.boundaryS*c+
+      f Agent30OddRankActual.boundaryT=0 :=
+    Agent43OddBoundary.actual_boundary_root_relation
+  rw [h 1,h 2,h 3]
+  simp only [donorWedgeConst,donorWedgeLinear,donorWedgeTop,
+    map_add,map_sub,map_mul,map_pow,map_ofNat]
+  linear_combination (f (mixLineSlope 1)^2+
+    f (mixLineSlope 2)*f (mixLineSlope 3))*hz
+
+/-- Two explicit source-field scalars suffice for all 64 generic
+finite-boundary equations, independently of the cross rows. -/
+theorem boundaryClosure_of_donor_coefficients
+    (h0 : donorWedgeConst=0) (h1 : donorWedgeLinear=0) :
+    Agent44OddClosure.BoundaryClosure := by
+  apply boundaryClosure_of_donor_wedge
+  rw [donor_wedge_remainder,h0,h1,map_zero,mul_zero,add_zero]
+
 end
 end Brent.Paper2.Nonlinear.Agent61BoundaryClosure
