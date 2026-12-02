@@ -1,5 +1,4 @@
 import Brent.Paper2.DPS48Closure
-import Brent.Paper2.Geometry.ActualJacobianRank
 import Brent.Paper2.Residual.ActualPhysicalClosure
 
 namespace Brent.Paper2.DPS48Release

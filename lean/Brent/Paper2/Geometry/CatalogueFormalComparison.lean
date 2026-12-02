@@ -1,6 +1,6 @@
 import Brent.Paper2.Geometry.MarkedRingPullback
 import Brent.Paper2.Geometry.MarkedDimensionComparison
-import Brent.Paper2.Formal.SmoothPoint
+import Brent.Paper2.Formal.CenteredEquations
 import Brent.Formal.PowerSeriesDimension
 
 /-! The actual centred equations of the ordered catalogue, not a
