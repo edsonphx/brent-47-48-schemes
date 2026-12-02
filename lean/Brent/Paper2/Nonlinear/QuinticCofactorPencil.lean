@@ -14,7 +14,7 @@ variable {R : Type*} [CommRing R]
 abbrev M (R : Type*) := Matrix (Fin 4) (Fin 4) R
 
 def pencil (A B : M R) : M (Polynomial R) :=
-  Polynomial.X • B.map Polynomial.C+A.map Polynomial.C
+  (Polynomial.X : Polynomial R) • B.map Polynomial.C+A.map Polynomial.C
 
 def word (A B C D E F : M R) : M (Polynomial R) :=
   pencil A B*(pencil C D).adjugate*pencil E F
@@ -41,7 +41,7 @@ theorem pencil_degree (A B : M R) (i j : Fin 4) :
 theorem adjugate_degree (A B : M R) (i j : Fin 4) :
     ((pencil A B).adjugate i j).natDegree≤3 := by
   have hs : (pencil A B).submatrix j.succAbove i.succAbove=
-      Polynomial.X • (B.submatrix j.succAbove i.succAbove).map Polynomial.C+
+      (Polynomial.X : Polynomial R) • (B.submatrix j.succAbove i.succAbove).map Polynomial.C+
         (A.submatrix j.succAbove i.succAbove).map Polynomial.C := by
     ext a b
     rfl
