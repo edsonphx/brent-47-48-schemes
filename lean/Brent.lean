@@ -64,3 +64,7 @@ import Brent.Paper2.Spectral.RiccatiExact
 import Brent.Paper2.Spectral.RootPolynomial
 import Brent.Paper2.Spectral.SplitRoots
 import Brent.RankReplay
+import Brent.Paper2.Ambient.TransportODE
+import Brent.Paper2.Graph.RelativeDerivative
+import Brent.Paper2.Graph.MarkedBaseLines
+import Brent.Paper2.Archive.Ambient.PolynomialJets
