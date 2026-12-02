@@ -39,8 +39,9 @@ theorem jnum_map (f : T →+* U) (R L Z : Agent59JetSpectral.M T) (half c : T) :
 
 theorem hnum_binding (R L Z Li : Agent59JetSpectral.M T) (d : T) (h : L*Li=1) :
     hnum R L Z d=L.det • (R+d • (Li*Z)) := by
-  rw [hnum,adj_of_right_inverse L Li h,Matrix.smul_mul,smul_add,smul_smul,
-    smul_smul,mul_comm d L.det]
+  rw [hnum,adj_of_right_inverse L Li h,Matrix.smul_mul,smul_add]
+  simp only [smul_smul]
+  rw [mul_comm d L.det]
 
 theorem jnum_binding (R L Z Li Ri : Agent59JetSpectral.M T) (half c : T)
     (hl : L*Li=1) (hr : R*Ri=1) :
@@ -89,7 +90,7 @@ theorem field_certificate (b : GraphBase K) (u : UnitOpen b.physical)
     traceCertificate (refR b x) (refR b y)
       (ActualAffineInverse.Lfull b x) (ActualAffineInverse.Lfull b y)
       (weightedZ b) (1/2) c d
-      (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))
+      (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0))
       (cofactorEval (physicalCoeff b) x y)=0 := by
   let Rx := refR b x
   let Ry := refR b y
@@ -123,13 +124,13 @@ theorem field_certificate (b : GraphBase K) (u : UnitOpen b.physical)
   change _ * (_ * traceGap
       ((Ly.det • (Ry+d • refU b y))*
         ((Lx.det*Rx.det^2) • (refJ0 b x+c • refJ1 b x)))-_)=0
-  rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,
-    Agent25SpectralTrace.gap_smul,gap_field,
+  simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
+  rw [Agent25SpectralTrace.gap_smul,gap_field,
     ActualSpectralTrace.spectral_trace_reduction b u hd hc hr x y c d hx hy hl hm]
   have hB := trace_binding b u x y hx hy hO hd hm
   change cofactorEval (physicalCoeff b) x y=
       ((block Rx 0).det*(block Ry 0).det*
-        SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))*
+        SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0))*
       traceDiff (refU b y*refJ0 b x) at hB
   rw [hB]
   ring
@@ -164,7 +165,7 @@ theorem polynomial_certificate (b : GraphBase K) (u : UnitOpen b.physical)
       (gram b (MvPolynomial.X 0)) (gram b (MvPolynomial.X 1))
       ((weightedZ b).map MvPolynomial.C) (MvPolynomial.C (1/2 : K))
       (MvPolynomial.X 2) (MvPolynomial.X 3)
-      (MvPolynomial.C (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0)))
+      (MvPolynomial.C (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0)))
       (cofactorEval ((physicalCoeff b).map MvPolynomial.C)
         (MvPolynomial.X 0) (MvPolynomial.X 1))=0 := by
   apply MvPolynomial.funext
