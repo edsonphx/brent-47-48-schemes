@@ -940,5 +940,20 @@
       "ReducedEvenPencilFactorizationAudit",
       "SourceAdjugateFrameAudit"
     ]
+  },
+  {
+    "name": "agent1-cyclic-tangent-foundations",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CyclicAlternatingForms",
+      "Brent.Paper2.Nonlinear.CyclicBasisTransport",
+      "Brent.Paper2.Nonlinear.QuadraticTangentReduction",
+      "Brent.Paper2.Nonlinear.TracefreeQuadraticDivision"
+    ],
+    "audits": [
+      "CyclicAlternatingFormsAudit",
+      "CyclicBasisTransportAudit",
+      "QuadraticTangentReductionAudit",
+      "TracefreeQuadraticDivisionAudit"
+    ]
   }
 ]

@@ -722,3 +722,7 @@ import Brent.Paper2.Nonlinear.ReducedEvenPencilFactorization
 import Brent.Paper2.Nonlinear.ReceivingAdjugateFrame
 import Brent.Paper2.Nonlinear.SourceAdjugateFrame
 import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
+import Brent.Paper2.Nonlinear.CyclicAlternatingForms
+import Brent.Paper2.Nonlinear.CyclicBasisTransport
+import Brent.Paper2.Nonlinear.QuadraticTangentReduction
+import Brent.Paper2.Nonlinear.TracefreeQuadraticDivision
