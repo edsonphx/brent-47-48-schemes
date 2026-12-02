@@ -58,6 +58,8 @@ import RangeSumSupportAudit
 import BorderedMatrixNonzeroAudit
 import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
+import RulingGraphAlgebraAudit
+import RulingGraphDirectionAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

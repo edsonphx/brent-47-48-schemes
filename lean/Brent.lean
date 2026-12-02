@@ -189,3 +189,4 @@ import Brent.Paper2.Nonlinear.MarkedDescentNaturality
 import Brent.Arithmetic.RangeSumSupport
 import Brent.LinearAlgebra.BorderedMatrixNonzero
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
+import Brent.Paper2.Nonlinear.RulingGraphDirection

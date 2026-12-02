@@ -176,3 +176,9 @@ lean_lib RulingGraphNumeratorAudit
 
 @[default_target]
 lean_lib RulingMatrixUnitsAudit
+
+@[default_target]
+lean_lib RulingGraphAlgebraAudit
+
+@[default_target]
+lean_lib RulingGraphDirectionAudit
