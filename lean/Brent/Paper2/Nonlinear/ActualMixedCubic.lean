@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
 import Brent.Paper2.Nonlinear.ActualPureCubic
 import Brent.Paper2.Nonlinear.GraphMixingObstruction
 
@@ -168,9 +169,6 @@ theorem Q_inverse_trace (b : GraphBase K) (u : UnitOpen b.physical)
 
 def direction (b : GraphBase K) (p : K) : M8 (K:=K) :=
   1-p • X b
-
-def fixedPencil (b : GraphBase K) (p : K) : M8 (K:=K) :=
-  D b.physical 1-p • D b.physical 0
 
 theorem fixedPencil_binding (b : GraphBase K) (p : K)
     (hd : (D b.physical 1).det≠0) :

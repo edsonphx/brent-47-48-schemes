@@ -204,7 +204,7 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
   have hs := physical_graph_sum o
   have hp := physical_graph_prod o
   refine ⟨hu,ActualDonorUnits.delta_of_reference _ hu.physical hD,?_,
-    hQ,?_,?_,?_,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
+    hQ,?_,?_,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
     ?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
     rw [← intertwiner_block_map]
@@ -218,7 +218,6 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
   · change Ec (mapGraph f base)≠0
     rw [← Ec_map]
     exact mapped_ne f _ (OrderedCoverPhysicalUnits.Ec_nonzero o)
-  · exact mapped_ne f _ (OrderedCoverPhysicalUnits.r_nonzero o)
   · change (ActualMixedCubic.fixedPencil (mapGraph f base)
       (rulingRatio (mapGraph f base))).det≠0
     rw [← fixedPencil_map]

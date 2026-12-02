@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
 import Brent.Paper2.Nonlinear.SourceAffineBinding
 import Brent.Paper2.Nonlinear.AffineReferenceInverse
 
@@ -27,9 +28,6 @@ theorem block_right_inv (M : M8 (K:=K)) (he : even M)
     (hd : M.det≠0) (g : Fin 2) :
     block M g*block (inv M) g=1 := by
   rw [← block_mul _ _ he,inv_right _ hd,block_one]
-
-def Lfull (b : GraphBase K) (x : K) : M8 (K:=K) :=
-  (refR b x).transpose*Om b.physical
 
 theorem L_even (b : GraphBase K) (x : K) : even (Lfull b x) :=
   even_mul (even_transpose (reference_even b x)) (omega_even _)

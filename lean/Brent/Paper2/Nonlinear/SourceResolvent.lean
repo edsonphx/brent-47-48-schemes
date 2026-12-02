@@ -24,8 +24,9 @@ theorem transpose_pairing (b : PhysicalSource.Base K) (u : UnitOpen b) :
   have h := congrArg Matrix.transpose
     (full_pairing_of_blocks b 0 (pairing0 b u) (pairing0 (flip b) u.flip))
   simp only [Matrix.transpose_mul,Matrix.transpose_transpose,omega_skew,
-    Matrix.mul_neg,Matrix.neg_mul,neg_inj] at h
-  simpa [mul_assoc] using h.symm
+    Matrix.mul_neg,Matrix.neg_mul] at h
+  apply neg_injective
+  simpa only [mul_assoc,Matrix.mul_neg,Matrix.neg_mul] using h.symm
 
 theorem reference_linear (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K) :
@@ -41,7 +42,6 @@ theorem reference_linear (b : GraphBase K) (u : UnitOpen b.physical)
   rw [refR,cache_eq,Matrix.transpose_add,Matrix.transpose_smul,
     Matrix.add_mul,Matrix.smul_mul,h0,shift,Matrix.mul_add,
     Matrix.mul_smul,mul_one]
-  rfl
 
 /-- The original physical reference factorization already forces the
 shifted donor pencil to be regular. No separate shift hypothesis is needed. -/
@@ -77,10 +77,14 @@ theorem matrix_division (b : GraphBase K) (x : K) :
     shift (X b) x *
       (X b - (cg b.physical+x) • (1 : M8)) =
       Q b - (x*x+cg b.physical*x-b.A) • (1 : M8) := by
-  simp only [shift,Q,cache_eq,Matrix.add_mul,Matrix.mul_sub,
-    Matrix.mul_smul,Matrix.smul_mul,Matrix.one_mul,Matrix.mul_one,
-    smul_smul,add_smul,sub_smul]
-  module
+  have hc : (X b-(cg b.physical+x) • (1 : M8))*shift (X b) x =
+      shift (X b) x*(X b-(cg b.physical+x) • (1 : M8)) := by
+    simpa only [shift,neg_smul,sub_eq_add_neg] using
+      shift_commute (X b) (-(cg b.physical+x)) x
+  apply eq_sub_iff_add_eq.mpr
+  rw [← hc]
+  simpa only [Q,cache_eq,shift] using
+    (MatrixQuadraticResolvent.polynomial_division (X b) b.A (cg b.physical) x).symm
 
 theorem root_resolvent (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K)
@@ -94,8 +98,7 @@ theorem root_resolvent (b : GraphBase K) (u : UnitOpen b.physical)
     unfold A N
     rw [reference_linear b u hd x, mul_assoc, ← mul_assoc (shift (X b) x),
       matrix_division b x,hx,zero_smul,sub_zero]
-    simp only [weightedZ,cache_eq]
-    noncomm_ring
+    simp only [weightedZ,cache_eq,mul_assoc]
   unfold refU
   rw [cache_eq,cache_eq]
   change inv A * weightedZ b=N
@@ -132,7 +135,7 @@ theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
   have hc : shift (X b) x*Q b=Q b*shift (X b) x := by
     simp only [shift,Q,cache_eq,Matrix.add_mul,Matrix.mul_add,
       Matrix.sub_mul,Matrix.mul_sub,Matrix.mul_smul,Matrix.smul_mul,
-      Matrix.one_mul,Matrix.mul_one,smul_smul]
+      Matrix.one_mul,Matrix.mul_one,smul_smul,smul_add,smul_sub,mul_assoc]
     module
   have he : A*resolvent b x=weightedZ b := by
     unfold A
@@ -140,11 +143,12 @@ theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
     unfold resolvent
     calc
       _ = ((R b.physical 1).transpose*Om b.physical)*
-        (shift (X b) x*Q b)*inv (shift (X b) x)*D b.physical 1 := by noncomm_ring
+        (shift (X b) x*Q b)*inv (shift (X b) x)*D b.physical 1 := by
+          simp only [mul_assoc]
       _ = ((R b.physical 1).transpose*Om b.physical)*
         Q b*(shift (X b) x*inv (shift (X b) x))*D b.physical 1 := by
           rw [hc]
-          noncomm_ring
+          simp only [mul_assoc]
       _ = _ := by rw [inv_right _ hs,mul_one,weightedZ,cache_eq]
   unfold refU
   rw [cache_eq,cache_eq]

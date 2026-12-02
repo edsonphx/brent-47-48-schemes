@@ -1,5 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Tactic
+import Mathlib.Tactic.NoncommRing
 
 /-! Universal full-matrix identities supplying the nonlinear
 coefficient rows. These are valid over the cubic quotient itself

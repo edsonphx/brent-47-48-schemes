@@ -55,7 +55,7 @@ private theorem evenPairingDefect_cleared (b : Base K) (u : UnitOpen b)
   have hA1 := u.A1
   have hk := u.k
   fin_cases i <;> fin_cases j <;>
-    dsimp [evenPairingClear,evenPairingCoefficient,
+    simp [evenPairingClear,evenPairingCoefficient,
       evenGram,omegaH0,omegaH1,omega,k] <;>
     field_simp [hA,hT,hA1,hk] <;> ring <;> simp -failIfUnchanged only [or_true]
 

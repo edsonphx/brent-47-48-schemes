@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
 import Brent.Paper2.Nonlinear.ActualDonorDivision
 import Brent.Paper2.Nonlinear.ActualDonorUnits
 import Brent.Paper2.Nonlinear.ActualNumerators
@@ -194,8 +195,6 @@ theorem Q_V (b : GraphBase K) (u : GraphReflection.GraphOpen b)
       module
 
 def Ea (b : GraphBase K) : K := boundaryRow b (gauge b) 0 0
-def Ec (b : GraphBase K) : K := boundaryRow b (gauge b) 2 0
-
 theorem mixLeft_scalar (b : GraphBase K) (l m : K) :
     mixLeft (EtaArchive.actualSource b) l m 0=(m*Ea b-Ec b)/(m-l) := by
   have hz : boundaryRow b (gauge b) 1 0=0 := rfl

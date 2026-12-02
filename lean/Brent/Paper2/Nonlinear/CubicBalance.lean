@@ -1,5 +1,7 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.SourceResolvent
+import Brent.Paper2.Nonlinear.DonorAlgebra
 import Brent.Paper2.Nonlinear.DonorCompatibility
 
 /-! Actual determinant balance of the even donor operators. The
@@ -66,9 +68,6 @@ theorem even_mul {A B : M8 (K:=K)} (hA : even A) (hB : even B) :
 theorem even_inv {A : M8 (K:=K)} (hA : even A) (hu : A.det≠0) :
     even (inv A) :=
   (even_commute _).mpr (commute_inverse _ _ hu ((even_commute _).mp hA))
-
-def blockAt (A : M8 (K:=K)) (g h : Fin 2) : M4 (K:=K) :=
-  fun i j => A (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
 
 theorem off_zero (A : M8 (K:=K)) (hA : even A) (g h : Fin 2) (hgh : g≠h) :
     blockAt A g h=0 := by
@@ -149,17 +148,6 @@ theorem balanced_intertwiner (A N : M8 (K:=K)) (hA : even A)
   unfold balanced
   change (blockAt A 0 0).det=(blockAt A 1 1).det
   exact mul_right_cancel₀ hN (hd.trans (mul_comm _ _))
-
-def intertwiner (b : GraphBase K) : M8 (K:=K) :=
-  D b.physical 2*inv (D b.physical 1)
-
-theorem donorRefUnit (b : GraphBase K) (u : UnitOpen b.physical)
-    (hδ : DonorAlgebra.delta b.physical≠0) : (D b.physical 1).det≠0 := by
-  have h := congrArg Matrix.det (DonorAlgebra.reference_right b.physical u hδ)
-  rw [Matrix.det_mul,Matrix.det_one] at h
-  intro hz
-  rw [hz,zero_mul] at h
-  exact zero_ne_one h
 
 theorem even_X (b : GraphBase K) (hd : (D b.physical 1).det≠0) : even (X b) := by
   rw [X,cache_eq]

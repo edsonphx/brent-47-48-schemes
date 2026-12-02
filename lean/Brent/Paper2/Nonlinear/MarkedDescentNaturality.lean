@@ -1,5 +1,4 @@
-import Brent.Paper2.Nonlinear.MarkedDescentIndependence
-import Brent.Paper2.Nonlinear.ActualCrossReduction
+import Brent.Paper2.Nonlinear.PhysicalReferenceMap
 
 /-! Naturality of the physical rational definitions under field
 embeddings. In particular the checked inverse is natural even at a
