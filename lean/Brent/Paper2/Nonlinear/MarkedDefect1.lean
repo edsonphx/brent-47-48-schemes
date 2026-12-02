@@ -41,45 +41,9 @@ theorem G_binding : G = -(B*inv normMatrix) := rfl
 consuming either odd defect. -/
 theorem cross_commutes_ZB
     (hc : CommutatorIdentities.cross Hm Jl (N 0)=0) :
-    Commute Z B := by
-  let W := Hl*Fref
-  let H := Hm*Fref
-  let J := Iref*Jl
-  let U := N 0*Fref
-  have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
-  have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
-  have hH : H=W+(emm-ell) • (1 : M) := by
-    dsimp [H,W]
-    rw [← even_binding.1,← even_binding.2,Matrix.add_mul,Matrix.add_mul,
-      Matrix.smul_mul,Matrix.smul_mul,hIF]
-    module
-  have hWJ : W*J=ql • (1 : M) := by
-    dsimp [W,J]
-    calc
-      _ = Hl*(Fref*Iref)*Jl := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one,inverse_left.1]
-  have hJW : J*W=ql • (1 : M) := by
-    dsimp [W,J]
-    calc
-      _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
-      _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hx : CommutatorIdentities.cross H J U=0 := by
-    have he : Hm*Jl*N 0=N 0*Jl*Hm := sub_eq_zero.mp hc
-    change (Hm*Fref)*(Iref*Jl)*(N 0*Fref)-
-      (N 0*Fref)*(Iref*Jl)*(Hm*Fref)=0
-    simp only [MarkedOdd.triple_binding,he,sub_self]
-  have h := FinalTheoremIdentities.single_cross W H J U ql (emm-ell)
-    ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hH hWJ hJW hx
-  have hu : U=qoActual • (V 2*Fref) := by
-    simpa [U,ActualNumerators.oddIndex] using MarkedOdd.odd_binding 0
-  have he := h.eq
-  rw [hu,Matrix.mul_smul,Matrix.smul_mul] at he
-  have he' := cancel_scalar _ qo_nonzero _ _ he
-  change (Hl*Fref)*(V 2*Fref)=(V 2*Fref)*(Hl*Fref) at he'
-  rw [MarkedOdd.pencil_binding,A_binding] at he'
-  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-    Matrix.one_mul,Matrix.mul_one] at he'
-  exact descend_commute 0 2 (add_right_cancel he')
+    Commute Z B :=
+  MarkedDescentFinal.descend_commute 0 2
+    (MarkedDescentFinal.original_cross_of_reduced 0 hc)
 
 theorem norm_commutes_B (h : Commute Z B) : Commute normMatrix B := by
   have h2 : Z*Z*B=B*(Z*Z) := by
