@@ -1,6 +1,6 @@
 import Brent.Paper2.Residual.ActualAnchorPhysicalData
 import Brent.Paper2.Residual.ActualAnchorSchurComplement
-import Brent.Paper2.Residual.ActualAnchorPhysicalWitness
+import Brent.Paper2.Residual.ActualAnchorWitnessMatrices
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.NormNum.Prime
 
@@ -44,20 +44,5 @@ def augmentedPhysical : Matrix (Fin 173) (Fin 176) F :=
 
 def augmentedMinor : Matrix (Fin 173) (Fin 173) F :=
   cache (augmentedPhysical.submatrix id (fun i => ⟨i.val,by omega⟩))
-
-/-! ### Certified determinants -/
-
-/-- The witness table as the augmented minor over `F`. -/
-def lit : Matrix (Fin 173) (Fin 173) F :=
-  fun i j => (((PhysicalWitness.minorCols.getD j.val #[]).getD i.val 0 : Nat) : F)
-
-/-- The leading block of the witness table. -/
-def litTop : Matrix (Fin 172) (Fin 172) F := lit.submatrix Fin.castSucc Fin.castSucc
-
-def leftInverse : Matrix (Fin 172) (Fin 172) F :=
-  fun i k => (((PhysicalWitness.leftRows.getD i.val #[]).getD k.val 0 : Nat) : F)
-
-def borderSolution : Matrix (Fin 172) (Fin 1) F :=
-  fun i _ => ((PhysicalWitness.borderValues.getD i.val 0 : Nat) : F)
 
 end Brent.Paper2.Residual.ActualAnchor

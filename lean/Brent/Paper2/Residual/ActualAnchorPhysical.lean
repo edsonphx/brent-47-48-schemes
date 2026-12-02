@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
+import Brent.Paper2.Residual.ActualAnchorWitnessBorderBinding
 import Brent.Paper2.Residual.MatrixCertificate
 import Brent.Census.Minors
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -614,13 +615,13 @@ set_option maxHeartbeats 0 in
 theorem border_entries : ∀ i : Fin 172, ∀ c : Fin 1,
     (litTop * borderSolution) i c =
       lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) i c := by
-  decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem schur_scalar_value : lit (Fin.last 172) (Fin.last 172) -
-    (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 = 2052 := by
-  decide +kernel
+  intro i c
+  have hright : litTop * leftInverse = 1 :=
+    mul_eq_one_comm.mp left_inverse_mul
+  have hsolve : litTop * borderSolution =
+      lit.submatrix Fin.castSucc (fun _ : Fin 1 => Fin.last 172) := by
+    rw [← inverse_border_binding, ← Matrix.mul_assoc, hright, Matrix.one_mul]
+  exact congrFun (congrFun hsolve i) c
 
 theorem schur_scalar_ne_zero : lit (Fin.last 172) (Fin.last 172) -
     (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 ≠ 0 := by
