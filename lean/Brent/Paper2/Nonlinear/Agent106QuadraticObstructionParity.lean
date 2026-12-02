@@ -6,7 +6,7 @@ from modular evaluations. The degree-four bound is used with five
 exact field evaluations solely after the physical parity proof. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent106QuadraticObstruction
 open PhysicalSource ActualNumerators ActualDonorCancellation ActualDonorDivision
-open ActualOddRulingDegree ActualAffineInverse CubicBalance
+open ActualOddRulingDegree ActualAffineInverse CubicBalance SourceAffineBinding
 open Agent86UltimateClosure
 open scoped BigOperators
 noncomputable section
