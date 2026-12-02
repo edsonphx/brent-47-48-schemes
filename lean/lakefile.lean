@@ -167,3 +167,6 @@ lean_lib ReceivingAnchorAudit
 
 @[default_target]
 lean_lib RangeSumSupportAudit
+
+@[default_target]
+lean_lib BorderedMatrixNonzeroAudit

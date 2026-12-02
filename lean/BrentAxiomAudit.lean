@@ -55,6 +55,7 @@ import EvenPencilCoreAudit
 import PhysicalSourceNaturalityAudit
 import ReceivingAnchorAudit
 import RangeSumSupportAudit
+import BorderedMatrixNonzeroAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
