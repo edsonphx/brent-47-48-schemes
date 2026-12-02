@@ -10,6 +10,10 @@ on:
     paths:
       - 'lean/**'
       - '.github/workflows/lean-verification.yml'
+      - '.github/workflows/verify.yml'
+      - 'paper.tex'
+      - 'paper.pdf'
+      - 'SHA256SUMS.txt'
   workflow_dispatch:
 permissions:
   contents: read

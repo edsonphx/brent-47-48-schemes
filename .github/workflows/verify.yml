@@ -9,38 +9,38 @@ permissions:
 jobs:
   manuscript:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Install LaTeX
         run: |
           sudo apt-get update
           sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended cm-super
       - name: Build manuscript
-        run: latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex
-      - uses: actions/upload-artifact@v4
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f paper.pdf
+          latexmk -pdf -halt-on-error -interaction=nonstopmode paper.tex
+          test -s paper.pdf
+      - name: Prepare manuscript publication artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum paper.pdf > paper.pdf.sha256
+          sha256sum -c paper.pdf.sha256
+          git rev-parse HEAD > source-commit.txt
+      - name: Publish manuscript artifact
+        uses: actions/upload-artifact@v4
         with:
           name: manuscript
-          path: paper.pdf
+          path: |
+            paper.pdf
+            paper.pdf.sha256
+            source-commit.txt
           if-no-files-found: error
-      - name: Publish the built PDF
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git fetch origin main
-          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
-            echo "A newer source revision exists; skipping PDF publication."
-            exit 0
-          fi
-          { grep -v '  paper\.pdf$' SHA256SUMS.txt; sha256sum paper.pdf; } | LC_ALL=C sort -k2 > SHA256SUMS.tmp
-          mv SHA256SUMS.tmp SHA256SUMS.txt
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add paper.pdf SHA256SUMS.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "Build PDF from current standalone manuscript"
-            git push origin HEAD:main
-          fi
+          overwrite: true
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 120
