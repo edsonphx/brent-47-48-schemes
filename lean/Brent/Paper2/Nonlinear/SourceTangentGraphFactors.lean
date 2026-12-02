@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.SourceTangentAtZero
 
 /-! Compact source factors in the constant-root tangent contraction.
@@ -20,11 +21,6 @@ def normalizedGraph (b : Base K) : K :=
 theorem hn_receiving (b : Base K) :
     hn b = -G b*(b.w+b.z)+b.A*b.w*f b := by
   simp [hn, tr, BN, PhysicalSource.L, G, G0, k, f]
-  ring
-
-theorem dn_physical (b : Base K) :
-    dn b = -4*b.A*b.T*b.w*(b.w+b.z)*G b := by
-  simp [dn, det, BN, PhysicalSource.L, G, G0, k]
   ring
 
 /-- The quartic boundary denominator is the exact residual of the
