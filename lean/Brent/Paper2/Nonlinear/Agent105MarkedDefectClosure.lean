@@ -10,9 +10,10 @@ divisibilities are not asserted. No vanishing follows from an anchor. -/
 namespace Brent.Paper2.Nonlinear.Agent105MarkedDefectClosure
 open scoped BigOperators
 open Residual Receiving
-open RelativeSourceSubstitution (K)
-open RelativeSpectralCoordinates (krylov)
-open ActualReceiverCyclic (gen cyclic)
+open RelativeSourceSubstitution (K ctx)
+open RelativeSpectralCoordinates (krylov krylov_regular det_unit_of_regular Graded graded_mul)
+open ActualReceiverCyclic (gen cyclic ref_grade gen_regular ref_regular
+  anchorGenerator anchorReference anchor_reference_nonzero)
 open ActualReceiverRemainder (M PM value iRef iRef_nonzero left left_nonzero ev
   ref_inverse ref_nonzero eval_dvd)
 open ActualReceiverAffine (N cubic)
@@ -167,6 +168,90 @@ theorem dimension_rank_of_two_certificates (h0 : FirstCertificate)
     ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 := by
   exact ActualReceiverFinalComposition.dimension_and_rank_of_two_commutes
     (first_commute_of_certificate h0).symm (commute_of_certificate h3)
+
+/-- Transport the missing-column argument to the right-reference gauge.
+The zeroth Krylov row must be checked again: cyclicity of a specified
+row is not invariant under arbitrary conjugation. The rational anchor
+test below is independent of either unknown physical commutator. -/
+def conjugatedGenerator : M := inv iRef*gen*iRef
+def anchorConjugatedGenerator : Matrix (Fin 8) (Fin 8) Rat :=
+  inv anchorReference*anchorGenerator*anchorReference
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem anchor_conjugated_cyclic :
+    (krylov anchorConjugatedGenerator).det≠0 := by decide
+
+theorem conjugated_cyclic : IsUnit (krylov conjugatedGenerator) :=
+  det_unit_of_regular ctx
+    (krylov_regular ctx
+      (RegularAt.matrix_mul ctx
+        (RegularAt.matrix_mul ctx
+          (RegularAt.matrix_inv ctx ref_regular anchor_reference_nonzero)
+          gen_regular) ref_regular))
+    anchor_conjugated_cyclic
+
+theorem commute_of_reference_columns (i : Fin 4)
+    (h : ∀ a j : Fin 8, j≠0 → (defect i*iRef) a j=0) :
+    Commute gen (slice i) := by
+  let U : M := inv iRef*slice i*iRef
+  have hmul (A B : M) :
+      (inv iRef*A*iRef)*(inv iRef*B*iRef)=inv iRef*(A*B)*iRef := by
+    calc
+      _ = inv iRef*A*(iRef*inv iRef)*B*iRef := by noncomm_ring
+      _ = _ := by rw [inv_right _ iRef_nonzero,mul_one]; noncomm_ring
+  have he : conjugatedGenerator*U-U*conjugatedGenerator=
+      inv iRef*(defect i*iRef) := by
+    change (inv iRef*gen*iRef)*(inv iRef*slice i*iRef)-
+      (inv iRef*slice i*iRef)*(inv iRef*gen*iRef)=_
+    rw [hmul gen (slice i),hmul (slice i) gen]
+    unfold defect
+    noncomm_ring
+  have hc : Commute conjugatedGenerator U := by
+    apply commute_of_other_columns _ _ conjugated_cyclic
+    intro a j hj
+    rw [he,Matrix.mul_apply]
+    apply Finset.sum_eq_zero
+    intro k _
+    rw [h k j hj,mul_zero]
+  have hz : inv iRef*(defect i*iRef)=0 := by
+    rw [← he,sub_eq_zero.mpr hc.eq]
+  have hh := congrArg (fun A : M => iRef*A*inv iRef) hz
+  have hf : iRef*(inv iRef*(defect i*iRef))*inv iRef=defect i := by
+    calc
+      _ = (iRef*inv iRef)*defect i*(iRef*inv iRef) := by noncomm_ring
+      _ = _ := by rw [inv_right _ iRef_nonzero,one_mul,mul_one]
+  rw [hf,mul_zero,zero_mul] at hh
+  exact sub_eq_zero.mp hh
+
+/-- Two affine factors and one four-dimensional cofactor suffice.
+The extra right-reference cofactor is unnecessary: use the conjugated
+cyclic row instead. No formal vanishing is inferred from the anchor. -/
+def ReferenceCertificate (i : Fin 4) (e : Nat) : Prop :=
+  ∀ a j : Fin 8, j≠0 → (a.val/4+j.val/4)%2=e →
+    cubic∣clearedMatrix i a j
+
+theorem commute_of_reference_certificate (i : Fin 4) (e : Nat)
+    (hg : Graded e (defect i*iRef))
+    (h : ReferenceCertificate i e) : Commute gen (slice i) := by
+  apply commute_of_reference_columns
+  intro a j hj
+  by_cases hp : (a.val/4+j.val/4)%2=e
+  · have hv := eval_dvd _ (h a j hj hp)
+    have he := congrFun (congrFun (clearedMatrix_eval i) a) j
+    change ev (clearedMatrix i a j)=weight i*(defect i*iRef) a j at he
+    rw [hv] at he
+    exact (mul_eq_zero.mp he.symm).resolve_left (weight_nonzero i)
+  · exact hg a j hp
+
+theorem dimension_rank_of_low_degree_certificates
+    (h0 : ReferenceCertificate 0 1) (h3 : ReferenceCertificate 3 0) :
+    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
+  ActualReceiverFinalComposition.dimension_and_rank_of_two_commutes
+    (commute_of_reference_certificate 0 1
+      (graded_mul defect0_grade ref_grade) h0).symm
+    (commute_of_reference_certificate 3 0
+      (graded_mul defect3_grade ref_grade) h3)
 
 section Marked
 open Agent33MarkedDescentRoots Agent33MarkedDescentField
