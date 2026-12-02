@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.PolynomialRankTransfer
 import Brent.Paper2.Nonlinear.CrossCoefficient
 import Brent.Paper2.Nonlinear.RankWitnessCubic
+import Brent.Paper2.Nonlinear.CrossRulingCubicNonvanishing
 import Brent.Paper2.Nonlinear.ActualNumerators
 
 /-! The cross-rank certificate is the specialization of a polynomial
@@ -289,10 +290,9 @@ theorem witness_row (o g : Fin 2) (i : Fin 1008) (k : Fin 160) :
       rfl
 
 -- At (1,0) the two orders give 48 and 646 modulo 1021.
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cubic_nonzero_witness : ∀ o : Fin 2,
-    RankWitnessCubic.Cross.cubic o 1 0≠0 := by decide
+    RankWitnessCubic.Cross.cubic o 1 0≠0 :=
+  CrossRulingCubicNonvanishing.original_axis_cubic_nonzero
 
 /-- Direct coefficient descent from the actual polynomial row
 expressions. The characteristic-zero vector may have arbitrary

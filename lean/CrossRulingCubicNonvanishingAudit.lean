@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossRulingCubicNonvanishing
+
+#print axioms Brent.Paper2.Nonlinear.CrossRulingCubicNonvanishing.original_axis_cubic_value
+#print axioms Brent.Paper2.Nonlinear.CrossRulingCubicNonvanishing.original_axis_cubic_nonzero

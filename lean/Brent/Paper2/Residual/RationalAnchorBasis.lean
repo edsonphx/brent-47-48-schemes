@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.GradedSpectralCoordinates
 import Brent.Paper2.Nonlinear.EtaArchive
 import Brent.Paper2.Residual.ActualAnchorPhysical
 import Brent.Paper2.Residual.RationalReduction
@@ -9,7 +10,6 @@ namespace Brent.Paper2.Residual.RationalAnchor
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
 open Brent.Paper2.Nonlinear.Receiving
-abbrev I := Fin 8
 abbrev M := Matrix I I Rat
 abbrev Slices := I → M
 abbrev F := ActualAnchor.F
