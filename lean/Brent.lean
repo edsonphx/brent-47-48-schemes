@@ -86,4 +86,25 @@ import Brent.Paper2.Nonlinear.RegularReferenceSandwich
 
 import Brent.Paper2.Nonlinear.ParityBlockAssembly
 import Brent.Paper2.Archive.Ambient.PolynomialJets
+
+import Brent.Paper2.Archive.SparsePullback
+
+import Brent.Paper2.Nonlinear.SparseAlternatingInverse
+
+import Brent.Paper2.Nonlinear.AffineReferenceInverse
+
+import Brent.Paper2.Nonlinear.RulingDegree
+
+import Brent.Paper2.Nonlinear.OddGraphJetRows
+
+import Brent.RankCertificate
+
 import Brent.Paper2.Spectral.PairedFrames
+
+import Brent.Paper2.Jacobian
+
+import Brent.Paper2.Spectral.CompleteEigenframe
+import Brent.Paper2.Spectral.TransferJacobian
+import Brent.Paper2.Residual.ActualAnchorData
+import Brent.Paper2.Residual.ActualAnchorGroups
+import Brent.Paper2.Residual.ActualAnchorPhysical

@@ -3,6 +3,9 @@ import Brent.Paper2.Residual.OmissionClosure
 import Brent.Paper2.Residual.LinearOperators
 import Brent.Paper2.Residual.CoefficientMatrix
 import Brent.Paper2.Residual.GroupBinding
+import Brent.Paper2.Residual.ActualAnchorData
+import Brent.Paper2.Residual.ActualAnchorGroups
+import Brent.Paper2.Residual.ActualAnchorPhysical
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust audit for certified matrix inverses and residual operators.
@@ -124,3 +127,73 @@ run_cmd do
 #print axioms Brent.Paper2.Residual.GroupBinding.entries
 #print axioms Brent.Paper2.Residual.GroupBinding.ordinary
 #print axioms Brent.Paper2.Residual.GroupBinding.moving
+
+#check @Brent.Paper2.Residual.ActualAnchor.partition
+#check @Brent.Paper2.Residual.ActualAnchor.cache_eq
+#check @Brent.Paper2.Residual.ActualAnchor.inverse_eq
+#check @Brent.Paper2.Residual.ActualAnchor.reference_inverses
+#check @Brent.Paper2.Residual.ActualAnchor.slice_binding
+#check @Brent.Paper2.Residual.ActualAnchor.physical_inverse_entries
+#check @Brent.Paper2.Residual.ActualAnchor.physical_minor_ne_zero
+#check @Brent.Paper2.Residual.ActualAnchor.schur_minor
+#check @Brent.Paper2.Residual.ActualAnchor.normal_derivative
+#check @Brent.Paper2.Residual.ActualAnchor.augmented_inverse_entries
+#check @Brent.Paper2.Residual.ActualAnchor.augmented_minor_ne_zero
+#print axioms Brent.Paper2.Residual.ActualAnchor.F
+#print axioms Brent.Paper2.Residual.ActualAnchor.I
+#print axioms Brent.Paper2.Residual.ActualAnchor.M
+#print axioms Brent.Paper2.Residual.ActualAnchor.Slices
+#print axioms Brent.Paper2.Residual.ActualAnchor.parity
+#print axioms Brent.Paper2.Residual.ActualAnchor.packedIndex
+#print axioms Brent.Paper2.Residual.ActualAnchor.unpack
+#print axioms Brent.Paper2.Residual.ActualAnchor.packedT
+#print axioms Brent.Paper2.Residual.ActualAnchor.packedVelocity
+#print axioms Brent.Paper2.Residual.ActualAnchor.packedW
+#print axioms Brent.Paper2.Residual.ActualAnchor.T
+#print axioms Brent.Paper2.Residual.ActualAnchor.velocity
+#print axioms Brent.Paper2.Residual.ActualAnchor.W
+#print axioms Brent.Paper2.Residual.ActualAnchor.omitted
+#print axioms Brent.Paper2.Residual.ActualAnchor.selected
+#print axioms Brent.Paper2.Residual.ActualAnchor.partition
+#print axioms Brent.Paper2.Residual.ActualAnchor.spectralRows
+#print axioms Brent.Paper2.Residual.ActualAnchor.spectralCols
+#print axioms Brent.Paper2.Residual.ActualAnchor.minorRows
+#print axioms Brent.Paper2.Residual.ActualAnchor.cache
+#print axioms Brent.Paper2.Residual.ActualAnchor.cache_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.inverse
+#print axioms Brent.Paper2.Residual.ActualAnchor.inverse_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.mode
+#print axioms Brent.Paper2.Residual.ActualAnchor.moving
+#print axioms Brent.Paper2.Residual.ActualAnchor.permute
+#print axioms Brent.Paper2.Residual.ActualAnchor.combine
+#print axioms Brent.Paper2.Residual.ActualAnchor.tt
+#print axioms Brent.Paper2.Residual.ActualAnchor.normalReceiver
+#print axioms Brent.Paper2.Residual.ActualAnchor.regularReceiver
+#print axioms Brent.Paper2.Residual.ActualAnchor.Group
+#print axioms Brent.Paper2.Residual.ActualAnchor.group
+#print axioms Brent.Paper2.Residual.ActualAnchor.reference_inverses
+#print axioms Brent.Paper2.Residual.ActualAnchor.coefficient
+#print axioms Brent.Paper2.Residual.ActualAnchor.ref
+#print axioms Brent.Paper2.Residual.ActualAnchor.gen
+#print axioms Brent.Paper2.Residual.ActualAnchor.powerBasis
+#print axioms Brent.Paper2.Residual.ActualAnchor.sliceFromBasis
+#print axioms Brent.Paper2.Residual.ActualAnchor.slice_binding
+#print axioms Brent.Paper2.Residual.ActualAnchor.retained
+#print axioms Brent.Paper2.Residual.ActualAnchor.basisDerivative
+#print axioms Brent.Paper2.Residual.ActualAnchor.direction
+#print axioms Brent.Paper2.Residual.ActualAnchor.physicalJac
+#print axioms Brent.Paper2.Residual.ActualAnchor.physicalCols
+#print axioms Brent.Paper2.Residual.ActualAnchor.physicalMinor
+#print axioms Brent.Paper2.Residual.ActualAnchor.physical_inverse_entries
+#print axioms Brent.Paper2.Residual.ActualAnchor.physical_minor_ne_zero
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurRows
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurCols
+#print axioms Brent.Paper2.Residual.ActualAnchor.flatten
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurPivot
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurDerivative
+#print axioms Brent.Paper2.Residual.ActualAnchor.schur_minor
+#print axioms Brent.Paper2.Residual.ActualAnchor.normal_derivative
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmentedPhysical
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmentedMinor
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmented_inverse_entries
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmented_minor_ne_zero
