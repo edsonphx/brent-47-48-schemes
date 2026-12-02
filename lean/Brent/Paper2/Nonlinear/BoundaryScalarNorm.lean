@@ -68,7 +68,9 @@ theorem boundary_scalar_norm (b : GraphBase K) (u : GraphOpen b) :
     rw [gauge_lv b u]
     dsimp only [D, e, p]
     simp only [physical_A, physical_z]
-    field_simp [u.refl, u.physical.z1, u.oddScalar, xN_ne b u] <;> ring
+    have hz1 : (1 : K) + b.z ≠ 0 := by
+      simpa only [physical_z, add_comm] using u.physical.z1
+    field_simp [u.refl, u.physical.z1, hz1, u.oddScalar, xN_ne b u] <;> ring
   have hn : cg p * N * D + b.A * N^2 - D^2 =
       b.A * dn p * b.z^2 * (F p)^2 := boundary_numerator_norm b u
   rw [ha, hc]
