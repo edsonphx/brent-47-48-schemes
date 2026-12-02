@@ -9,6 +9,8 @@ permissions:
   contents: read
 jobs:
   kernel:
+    # Release compilation and axiom verification are owned by Google Cloud Batch.
+    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/')) && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/release/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
