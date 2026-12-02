@@ -28,7 +28,8 @@
       "ReceivingAnchorAudit",
       "ActualAnchorPartitionAudit",
       "PhysicalAnchorBindingAudit",
-      "PhysicalReferenceAudit"
+      "PhysicalReferenceAudit",
+      "ActualAnchorGroupsAudit"
     ]
   },
   {

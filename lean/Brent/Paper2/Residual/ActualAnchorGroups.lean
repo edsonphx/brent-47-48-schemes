@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorData
+import Mathlib.Algebra.Field.ZMod
 
 /-! Recompose the nine reference groups, including both divided
 first-mode references and the four alternate-mode column divisions.
