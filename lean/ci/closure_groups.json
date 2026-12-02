@@ -1213,5 +1213,14 @@
       "RationalReductionInverseAudit",
       "RationalReductionMatrixBindingAudit"
     ]
+  },
+  {
+    "name": "rational-normal-linear-map",
+    "targets": [
+      "Brent.Paper2.Residual.RationalNormalJacobian"
+    ],
+    "audits": [
+      "RationalNormalJacobianAudit"
+    ]
   }
 ]

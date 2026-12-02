@@ -744,3 +744,5 @@ import Brent.Paper2.Residual.RationalPhysicalJacobianReduction
 import Brent.Paper2.Residual.RationalReductionArithmetic
 import Brent.Paper2.Residual.RationalReductionInverse
 import Brent.Paper2.Residual.RationalReductionMatrixBinding
+import Brent.Paper2.Residual.RationalNormalData
+import Brent.Paper2.Residual.RationalNormalJacobian

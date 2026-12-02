@@ -317,3 +317,6 @@ name = "RationalReductionInverseAudit"
 
 [[lean_lib]]
 name = "RationalReductionMatrixBindingAudit"
+
+[[lean_lib]]
+name = "RationalNormalJacobianAudit"
