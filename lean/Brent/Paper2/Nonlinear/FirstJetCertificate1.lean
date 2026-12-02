@@ -17,7 +17,8 @@ set_option maxHeartbeats 0 in
 theorem cert_1_0 (p : Base K) : coefficient p 1 0=0 := by
     simp [coefficient,traceM,traceB,traceW,traceWeight,ellNum,
       sumM,sumW,sumEta,kWeight,etaWeight,oddIndex,Jgraph,
-      m,wslot,zslot,Zsamples,projection,Zsum,zword,Lword,atDonor,
+      m,wslot,zslot_eq_compact,HasCompactZFactor,compactZFactor,
+      Zsamples,projection,Zsum,zword,Lword,atDonor,
       etaSlot_eq_direct,etaCoefficient,
       EtaDivisionData.f10P,EtaDivisionData.f16P,EtaDivisionData.f17P,
       EtaDivisionData.f18P,EtaDivisionData.f10Terms,EtaDivisionData.f16Terms,
@@ -41,7 +42,8 @@ set_option maxHeartbeats 0 in
 theorem cert_1_1 (p : Base K) : coefficient p 1 1=0 := by
     simp [coefficient,traceM,traceB,traceW,traceWeight,ellNum,
       sumM,sumW,sumEta,kWeight,etaWeight,oddIndex,Jgraph,
-      m,wslot,zslot,Zsamples,projection,Zsum,zword,Lword,atDonor,
+      m,wslot,zslot_eq_compact,HasCompactZFactor,compactZFactor,
+      Zsamples,projection,Zsum,zword,Lword,atDonor,
       etaSlot_eq_direct,etaCoefficient,
       EtaDivisionData.f10P,EtaDivisionData.f16P,EtaDivisionData.f17P,
       EtaDivisionData.f18P,EtaDivisionData.f10Terms,EtaDivisionData.f16Terms,
@@ -65,7 +67,8 @@ set_option maxHeartbeats 0 in
 theorem cert_1_2 (p : Base K) : coefficient p 1 2=0 := by
     simp [coefficient,traceM,traceB,traceW,traceWeight,ellNum,
       sumM,sumW,sumEta,kWeight,etaWeight,oddIndex,Jgraph,
-      m,wslot,zslot,Zsamples,projection,Zsum,zword,Lword,atDonor,
+      m,wslot,zslot_eq_compact,HasCompactZFactor,compactZFactor,
+      Zsamples,projection,Zsum,zword,Lword,atDonor,
       etaSlot_eq_direct,etaCoefficient,
       EtaDivisionData.f10P,EtaDivisionData.f16P,EtaDivisionData.f17P,
       EtaDivisionData.f18P,EtaDivisionData.f10Terms,EtaDivisionData.f16Terms,
@@ -89,7 +92,8 @@ set_option maxHeartbeats 0 in
 theorem cert_1_3 (p : Base K) : coefficient p 1 3=0 := by
     simp [coefficient,traceM,traceB,traceW,traceWeight,ellNum,
       sumM,sumW,sumEta,kWeight,etaWeight,oddIndex,Jgraph,
-      m,wslot,zslot,Zsamples,projection,Zsum,zword,Lword,atDonor,
+      m,wslot,zslot_eq_compact,HasCompactZFactor,compactZFactor,
+      Zsamples,projection,Zsum,zword,Lword,atDonor,
       etaSlot_eq_direct,etaCoefficient,
       EtaDivisionData.f10P,EtaDivisionData.f16P,EtaDivisionData.f17P,
       EtaDivisionData.f18P,EtaDivisionData.f10Terms,EtaDivisionData.f16Terms,
