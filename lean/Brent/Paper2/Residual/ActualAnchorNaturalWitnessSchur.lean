@@ -7,6 +7,7 @@ namespace Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate
 
 open scoped BigOperators
 
+set_option maxRecDepth 16384 in
 theorem natural_border_row_sum :
     (∑ k : Fin 172,
       (PhysicalWitness.minorCols.getD k.val #[]).getD 172 0 *
@@ -56,6 +57,7 @@ theorem border_row_pairing_residue :
       (1891 : ZMod 3943) := by
   rw [border_row_pairing_eq_cast, ← ZMod.natCast_mod,
     PhysicalWitness.NaturalBorder.row_product_residue]
+  exact Nat.cast_ofNat
 
 theorem border_corner_zero :
     (PhysicalWitness.minorCol172.getD 172 0 : ZMod 3943) = 0 := by

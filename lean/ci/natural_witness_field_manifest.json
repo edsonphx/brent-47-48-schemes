@@ -15,7 +15,7 @@
     "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorData.lean": "dbf45ec19c78cd5cbbdb6cd465bc94993eb06d8a0b0cefa9cf466d6325cdbb2c",
     "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderCast.lean": "176c5ae1f908f17dabe1fa6934f79c5dc5d16e606e44dbd3bf4da87c352cdd9e",
     "lean/ActualAnchorNaturalWitnessBorderCastAudit.lean": "d5a20bd508923d591c57f0d043c77a6cba9bb0386a8cf58e9f1cee098c27be05",
-    "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean": "42343ae118768478581f4aed22df598d3b703d2c9c04ef23d923061350178f31",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean": "2c1b8be221ad9ddc002c1058cc52638e0831b542f5d9fcb9d2b707b84056ac6f",
     "lean/ActualAnchorNaturalWitnessSchurAudit.lean": "85b14e79dabb77accc090770d592ec02f16baa8cebe59320c9855f14d9b0ac46",
     "lean/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
     "lean/ci/check_axioms.py": "6cf9f56f8432a03721e6836341df2f8b91bd7333c499742a1149745b34de41b6",
@@ -244,7 +244,7 @@
     },
     {
       "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean",
-      "sha256": "42343ae118768478581f4aed22df598d3b703d2c9c04ef23d923061350178f31",
+      "sha256": "2c1b8be221ad9ddc002c1058cc52638e0831b542f5d9fcb9d2b707b84056ac6f",
       "memory_mb": 4000,
       "timeout_s": 240
     },
