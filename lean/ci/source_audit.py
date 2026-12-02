@@ -63,6 +63,7 @@ for m,f in mods.items():
                                "lean/FormalSliceGeometryAxiomAudit.lean",
                                "lean/ResidualOperatorAxiomAudit.lean",
                                "lean/SpectralGraphReductionAxiomAudit.lean",
+                               "lean/SpectralDescentAxiomAudit.lean",
                            } else None)
         for x in tokens.finditer(l):
             if collector_field and x.span()==collector_field.span(1):

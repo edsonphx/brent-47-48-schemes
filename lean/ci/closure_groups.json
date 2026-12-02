@@ -326,5 +326,25 @@
       "ArchiveTransportCharactersAudit",
       "ArchiveTransportBase64Audit"
     ]
+  },
+  {
+    "name": "original-physical-frames",
+    "targets": [
+      "Brent.Paper2.Nonlinear.OriginalFrameData",
+      "Brent.Paper2.Nonlinear.OriginalFrames"
+    ],
+    "audits": [
+      "OriginalFrameDataAudit",
+      "OriginalPhysicalFramesAudit"
+    ]
+  },
+  {
+    "name": "spectral-descent",
+    "targets": [
+      "Brent.Paper2.Spectral.Riccati"
+    ],
+    "audits": [
+      "SpectralDescentAxiomAudit"
+    ]
   }
 ]

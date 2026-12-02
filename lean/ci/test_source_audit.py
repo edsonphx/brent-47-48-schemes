@@ -57,7 +57,8 @@ class SourceAuditTests(unittest.TestCase):
         snippet = "  for dependency in state.axioms do\n"
         for name in ["BrentAxiomAudit.lean", "GraphCoordinateAxiomAudit.lean",
                      "FormalSliceGeometryAxiomAudit.lean",
-                     "ResidualOperatorAxiomAudit.lean", "SpectralGraphReductionAxiomAudit.lean"]:
+                     "ResidualOperatorAxiomAudit.lean", "SpectralGraphReductionAxiomAudit.lean",
+                     "SpectralDescentAxiomAudit.lean"]:
             with self.subTest(audit=name):
                 code, report = self.audit(snippet, name)
                 self.assertEqual(code, 0)
