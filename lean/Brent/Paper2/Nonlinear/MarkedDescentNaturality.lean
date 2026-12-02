@@ -103,8 +103,16 @@ open PhysicalSource in
   have h1 (a : Base F) (i j : Fin 4) :
       f (H1 a i j) = H1 (mapPhysical f a) i j :=
     congrFun (congrFun (H1_map f a) i) j
+  have hs (i j : Fin 4) : f (oddSign (K:=F) i j) = oddSign (K:=G) i j := by
+    by_cases hi : i.val < 3 <;> by_cases hj : j = 3 <;>
+      simp only [oddSign,hi,hj,ite_true,ite_false,map_mul,map_neg,map_one]
+  have hc (j : Fin 4) : f (columnSign (K:=F) j) = columnSign (K:=G) j := by
+    by_cases hj : j.val < 2 <;>
+      simp only [columnSign,hj,ite_true,ite_false,map_neg,map_one]
   ext i j
-  fin_cases h <;> simp [Hpoly,oddSign,columnSign,apply_ite,h0,h1]
+  by_cases hz : h = 0 <;> by_cases ho : h = 1 <;> by_cases ht : h = 2 <;>
+    simp only [Matrix.map_apply,Hpoly,hz,ho,ht,ite_true,ite_false,
+      map_mul,hs,hc,h0,h1,flipT_map]
 
 open PhysicalSource in
 @[simp] theorem H_map (b : Base F) (h : Fin 4) :
@@ -115,6 +123,7 @@ open PhysicalSource in
   simp [H,he,sourceDen,k,mapPhysical]
 
 open PhysicalSource in
+set_option maxHeartbeats 1000000 in
 @[simp] theorem Eraw_map (b : Base F) :
     (Eraw b).map f=Eraw (mapPhysical f b) := by
   have hG : f (PhysicalSource.G b) = PhysicalSource.G (mapPhysical f b) := by
@@ -243,8 +252,19 @@ theorem gauge_map (b : GraphBase F) :
         Matrix.of (fun i j => (A.map f) i j * (B.map f) i j) := by
     ext i j
     exact map_mul f _ _
+  have hQ (A T : F) (i j : Fin 2) :
+      f (MarkedGraph.rawQ A T i j) =
+        MarkedGraph.rawQ (f A) (f T) i j :=
+    congrFun (congrFun (rawQ_map f A T) i) j
+  have hH (A T : F) (i j : Fin 2) :
+      f (MarkedGraph.had A T i j) =
+        MarkedGraph.had (f A) (f T) i j :=
+    congrFun (congrFun (had_map f A T) i) j
+  have hC (A : M2 (K:=F)) (i j : Fin 2) :
+      f (cache A i j) = cache (A.map f) i j :=
+    congrFun (congrFun (cache_map f A) i) j
   simp [mapGauge,gauge,mapGraph,Matrix.map_mul,Matrix.map_add,Matrix.map_sub,
-    Matrix.map_one,map_ofNat,hHad]
+    Matrix.map_one,map_ofNat,hHad,hQ,hH,hC]
 
 @[simp] theorem powers_map (a c : F) (n : Nat) :
     (f (powers a c n).1,f (powers a c n).2)=powers (f a) (f c) n := by
