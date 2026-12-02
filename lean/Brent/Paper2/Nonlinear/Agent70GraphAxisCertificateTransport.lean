@@ -79,15 +79,13 @@ theorem evenS_det (b : GraphBase K) (a t : K) :
 
 theorem evenS_complement (b : GraphBase K) (a t : K) (hu : planeD b a t≠0) :
     (1 : M2)-evenW b a t=(planeD b a t)⁻¹ • adj (evenS b a t) := by
+  have htr : (gauge b).h=(gauge b).B 0 0+(gauge b).B 1 1 := rfl
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [evenS,evenW,adj,Matrix.sub_apply,Matrix.add_apply,Matrix.smul_apply,
       Matrix.one_apply,smul_eq_mul] <;>
-    change _ = _ <;>
     field_simp [hu] <;>
-    unfold planeD graphD <;>
-    change _ = _ <;>
-    simp [tr,planeE,graphE] <;> ring
+    simp only [planeD,graphD,planeE,graphE,htr] <;> ring
 
 theorem evenS_inverse (b : GraphBase K) (a t : K) (hu : planeD b a t≠0) :
     evenS b a t*((1 : M2)-evenW b a t)=1 := by
@@ -120,8 +118,8 @@ theorem oddS_inverse (b : GraphBase K) (u : GraphOpen b) (a t : K)
   rw [oddW_complement b a t ht]
   unfold oddS
   rw [Matrix.smul_mul,Matrix.mul_smul,adj_right_two,hd,smul_smul,smul_smul]
-  have h : (planeLg b a t)⁻¹*((planeDt b a t)⁻¹*
-      (planeLg b a t*planeDt b a t))=1 := by
+  have h : (planeLg b a t)⁻¹*(planeDt b a t)⁻¹*
+      (planeLg b a t*planeDt b a t)=1 := by
     field_simp [ht,hl] <;> ring
   rw [h,one_smul]
 
