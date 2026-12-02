@@ -150,6 +150,38 @@ theorem commutes_of_defect1 (h : Commute Z B) (hd : defect1=0) :
     Agent65CyclicClosure.cyclic_centralizer_commutes G Z C
       norm_cyclic (G_commutes_Z h) hC⟩
 
+/-- Exact characterization of the remaining physical condition.
+The converse uses the original unweighted cyclic generator, not
+a new anchor test or a specialization of a vanishing identity. -/
+theorem defect1_iff_original_commute (h : Commute Z B) :
+    defect1=0 ↔ Commute B C := by
+  constructor
+  · intro hd
+    exact (commutes_of_defect1 h hd).1
+  · intro hBC
+    have hZC : Commute Z C :=
+      ActualReceiverCyclic.remaining_cross h hBC
+    have h2 : Z*Z*C=C*(Z*Z) := by
+      simpa only [pow_two] using (hZC.pow_left 2).eq
+    have hNC : Commute normMatrix C := by
+      show normMatrix*C=C*normMatrix
+      simp only [normMatrix,Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,
+        Matrix.mul_smul,Matrix.one_mul,Matrix.mul_one,hZC.eq,h2]
+    have hiC := Agent65CyclicClosure.inverse_commutes normMatrix C
+      norm_nonzero hNC
+    rw [defect1_exact h]
+    have hGC : Commute G C := by
+      show G*C=C*G
+      rw [G_binding,neg_mul,mul_neg]
+      congr 1
+      calc
+        (B*inv normMatrix)*C = B*(inv normMatrix*C) := by noncomm_ring
+        _ = B*(C*inv normMatrix) := by rw [hiC.eq]
+        _ = (B*C)*inv normMatrix := by noncomm_ring
+        _ = (C*B)*inv normMatrix := by rw [hBC.eq]
+        _ = _ := by noncomm_ring
+    rw [← hGC.eq,sub_self,smul_zero]
+
 /-- A relation between the actual two coefficient matrices, with
 only the first cross and the newly recovered second cross needed. -/
 theorem defect0_eq_Z_defect1 (hB : Commute Z B) (hC : Commute Z C) :
