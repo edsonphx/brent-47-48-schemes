@@ -114,14 +114,17 @@ theorem shift_difference (b : GraphBase K) (u : GraphOpen b) (h : Fin 4) :
     calc
       _ = mix2 (inv a) (fun k => mix2 a
         (fun l => R b.physical l+extra b l) k) h := by
-          unfold mix2
+          change (∑ j : Fin 2, (inv a) (Fin.ofNat 2 h.val) j •
+              OriginalTotal.shiftFromPhysical b.physical
+                (Fin.ofNat 4 (2*(h.val/2)+j.val))) =
+            ∑ j : Fin 2, (inv a) (Fin.ofNat 2 h.val) j •
+              mix2 a (fun l => R b.physical l+extra b l)
+                (Fin.ofNat 4 (2*(h.val/2)+j.val))
           apply Finset.sum_congr rfl
           intro j _
-          rw [hv]
-          have hj := j.isLt
-          have hh := h.isLt
-          simp [Fin.ofNat]
-          omega
+          have hidx : (Fin.ofNat 4 (2*(h.val/2)+j.val)).val/2=h.val/2 := by
+            fin_cases h <;> fin_cases j <;> decide
+          rw [hv _ hidx]
       _ = mix2 (inv a*a) (fun l => R b.physical l+extra b l) h :=
         mix2_comp _ _ _ _
       _ = _ := by rw [inv_left a ha,mix2_one]
