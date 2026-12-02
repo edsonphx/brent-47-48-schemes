@@ -40,17 +40,49 @@ theorem exteriorAt_label : ∀ q : Fin 32,
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+private theorem mark_section_factored : ∀ q : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
+    let f := NormalizedSection.factor q m i
+    coreMark q m i =
+      f.scalar*NormalizedSection.factorMarks f.numerator /
+        NormalizedSection.factorMarks f.denominator := by decide +kernel
+
 theorem mark_section : ∀ q : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
     coreMark q m i =
       fractionMark (NormalizedSection.num (NormalizedSection.factor q m i))
-        (NormalizedSection.den (NormalizedSection.factor q m i)) := by decide +kernel
+        (NormalizedSection.den (NormalizedSection.factor q m i)) := by
+  intro q m i
+  unfold fractionMark
+  rw [NormalizedSection.num_mark, NormalizedSection.den_mark]
+  exact mark_section_factored q m i
 
+-- The existing parser certificate evaluates the same polynomial at the
+-- all-one mark by multiplying factor values instead of expanding products.
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+private theorem mark_tensor_factored : ∀ e : Equation,
+    coreAggregate coreMark e =
+      ActualTransport.ParserMarkedCertificate.numeratorMark
+        (267+(ActualTransport.encode e).val) /
+      ActualTransport.ParserMarkedCertificate.denominatorMark
+        (267+(ActualTransport.encode e).val) := by decide +kernel
+
 theorem mark_tensor : ∀ e : Equation,
     coreAggregate coreMark e =
       fractionMark (ActualTransport.actual.tensorNum e)
-        (ActualTransport.actual.tensorDen e) := by decide +kernel
+        (ActualTransport.actual.tensorDen e) := by
+  intro e
+  change coreAggregate coreMark e =
+    mark (ActualTransport.numerator (ActualTransport.tfrac e)) /
+      mark (ActualTransport.denominatorPoly (ActualTransport.tfrac e))
+  have hs := ActualTransport.ParserMarkEvaluation.tensorFraction_source
+    (ActualTransport.encode e)
+  change ActualTransport.tfrac e =
+    ActualTransport.ParserMarkedCertificate.sourceFraction
+      (267+(ActualTransport.encode e).val) at hs
+  rw [hs]
+  simp only [ActualTransport.numerator, ActualTransport.denominatorPoly,
+    ActualTransport.ParserMarkEvaluation.mark_expand, one_mul]
+  exact mark_tensor_factored e
 
 theorem sparse_core (q : Fin 16) (m : Fin 3) (i : Fin 16) :
     sparseMark (coreLabels q) m i=mappedCore vMark coreMark q m i := by
