@@ -1222,5 +1222,56 @@
     "audits": [
       "RationalNormalJacobianAudit"
     ]
+  },
+  {
+    "name": "compact-cross-remainder-and-companion-polar",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorEvenExchange",
+      "Brent.Paper2.Nonlinear.DonorEvenResolvent",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventData",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesNegOne",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesNegTwo",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesOne",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesTwo",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesZero",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSourceDegree",
+      "Brent.Paper2.Nonlinear.FirstJetGraphDirections",
+      "Brent.Paper2.Nonlinear.SourceAlternatingCore",
+      "Brent.Paper2.Nonlinear.SourceGraphScalars",
+      "Brent.Paper2.Nonlinear.DonorGraphEntries",
+      "Brent.Paper2.Nonlinear.EtaLinearForm",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainder",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderData",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderDegree",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesNegOne",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesNegTwo",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesOne",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesTwo",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesZero",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSplit",
+      "Brent.Paper2.Nonlinear.FirstJetSlots",
+      "Brent.Paper2.Nonlinear.FirstJetTraceEta",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderBinding",
+      "Brent.Paper2.Nonlinear.FirstJetCrossClosure",
+      "Brent.Paper2.Nonlinear.FirstJetCrossPolynomial",
+      "Brent.Paper2.Nonlinear.DonorTracefreeContractions",
+      "Brent.Paper2.Nonlinear.QuadraticTangentReduction",
+      "Brent.Paper2.Nonlinear.CompanionAlternatingBlocks",
+      "Brent.Paper2.Nonlinear.CompanionPolarReduction",
+      "Brent.Paper2.Nonlinear.TangentReferenceNormalization"
+    ],
+    "audits": [
+      "DonorEvenExchangeAudit",
+      "DonorEvenResolventAudit",
+      "FirstJetGraphDirectionsAudit",
+      "FirstJetCrossRemainderAudit",
+      "FirstJetCrossRemainderBindingAudit",
+      "FirstJetCrossPolynomialAudit",
+      "DonorTracefreeContractionsAudit",
+      "QuadraticTangentReductionAudit",
+      "CompanionAlternatingBlocksAudit",
+      "CompanionPolarReductionAudit",
+      "TangentReferenceNormalizationAudit"
+    ]
   }
 ]

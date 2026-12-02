@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SourceGraphScalars
 import Brent.Paper2.Nonlinear.AlternatingScalarForms
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.PfaffianAdjugate
@@ -73,11 +74,6 @@ def p0 (b : Base K) : M4 (K := K) := b.A • SourceEvenDet.recvP b 1
 def p1 (b : Base K) : M4 (K := K) := -SourceEvenDet.recvP b 0
 def pencil (b : Base K) (x : K) : M4 (K := K) := p0 b+x • p1 b
 def gram (a o b : M4 (K:=K)) : M4 (K := K) := a.transpose*o*b
-
-def cgNum (b : Base K) : K :=
-  (b.A-b.T)^2*(b.w+b.z)^2*(b.z+2)-
-    b.A*(b.T+1)^2*b.w^2*(b.z+2)-4*b.A*b.T*b.z
-def cgDen (b : Base K) : K := b.w*(b.A-b.T)*(b.T+1)*(b.w+b.z)*(b.z+2)
 
 def zNumer (b : Base K) : M4 (K := K) :=
   cgDen b • gram (p0 b) (rd b) (DonorPolynomial.P b 0)-

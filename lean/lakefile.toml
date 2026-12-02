@@ -320,3 +320,36 @@ name = "RationalReductionMatrixBindingAudit"
 
 [[lean_lib]]
 name = "RationalNormalJacobianAudit"
+
+[[lean_lib]]
+name = "DonorEvenExchangeAudit"
+
+[[lean_lib]]
+name = "DonorEvenResolventAudit"
+
+[[lean_lib]]
+name = "FirstJetGraphDirectionsAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossRemainderAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossRemainderBindingAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossPolynomialAudit"
+
+[[lean_lib]]
+name = "DonorTracefreeContractionsAudit"
+
+[[lean_lib]]
+name = "QuadraticTangentReductionAudit"
+
+[[lean_lib]]
+name = "CompanionAlternatingBlocksAudit"
+
+[[lean_lib]]
+name = "CompanionPolarReductionAudit"
+
+[[lean_lib]]
+name = "TangentReferenceNormalizationAudit"
