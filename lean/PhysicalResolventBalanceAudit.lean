@@ -14,3 +14,14 @@ import Brent.Paper2.Nonlinear.ActualCrossReduction
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCubicClosure.actual_cubic_coefficients_of_reference
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCubicClosure.actual_cubic_coefficients
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.cubic_coeffs
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualCubicClosure.actual_cubic_coefficients_of_unit_reference
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.homogeneous_adjugate
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.adjugate_zero_of_pf_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.homogeneous_left_product_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.even_diagonal
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.even_unit_of_block_units
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.weighted_pf_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.reference_direction_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.mixed_polarization_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.chart_cubic_coefficients_zero
