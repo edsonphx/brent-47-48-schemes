@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.DonorResolventSourceDegree
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.sourceAt_self
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.jCoefficient_second_constant
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.lCoefficient_second_constant
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.jCoefficient_first_affine
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.lCoefficient_first_affine
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.productQuotient_affine
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.quotient_first
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourceDegree.quotient_second
