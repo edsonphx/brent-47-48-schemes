@@ -178,10 +178,14 @@ the constant coefficient and the second cross family are eliminated.
 The actual axis and D1 vanishing remain mathematical obligations. -/
 theorem dimension_rank_of_single_axis_defect1
     (ha : Agent66Completion.SingleAxis) (hd : defect1=0) :
-    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
-  Agent66Completion.dimension_rank_of_single_axis_left_evaluation ha
-    (marked_odd_of_cross_defect1
-      (Agent46FinalTheorem.one_cross (Agent66Completion.one_axes_of_single ha)) hd)
+    ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 := by
+  have hz : Commute Z B := cross_commutes_ZB
+    (Agent46FinalTheorem.one_cross (Agent66Completion.one_axes_of_single ha))
+  -- Both commutators are already over the original formal field.
+  -- Do not lift back to the ordered-root field and invoke a second
+  -- independent weighted-pencil Krylov certificate.
+  exact ActualReceiverFinalComposition.dimension_and_rank_of_two_commutes
+    hz (commutes_of_defect1 hz hd).1
 
 end
 end Brent.Paper2.Nonlinear.Agent95MarkedDefect1
