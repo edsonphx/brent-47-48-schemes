@@ -140,10 +140,11 @@ theorem finite_odd_of_units
     rw [← hu]
     simp only [B,mul_assoc,Units.inv_mul,mul_one]
   have hBN : B*N1=N0 := by rw [hN0,hN1,← mul_assoc,hBT]
-  have hNu : IsUnit N1 := by rw [hN1]; exact u.isUnit.mul hD
+  have hTu : IsUnit T1 := ⟨u,hu⟩
+  have hNu : IsUnit N1 := by rw [hN1]; exact hTu.mul hD
   have hBe := ratio_even B N0 N1 ho0 ho1 hNu hBN
-  have hXB := commute_ratio_unit X B T0 T1 (hu ▸ u.isUnit) hBT hX0 hX1
-  have hYB := commute_ratio_unit Y B T0 T1 (hu ▸ u.isUnit) hBT hY0 hY1
+  have hXB := commute_ratio_unit X B T0 T1 hTu hBT hX0 hX1
+  have hYB := commute_ratio_unit Y B T0 T1 hTu hBT hY0 hY1
   have hAB := commute_ratio_unit A B (N0*J) (N1*J)
     (hNu.mul hJ) (by rw [← mul_assoc,hBN]) hA0 hA1
   have hb (g : Fin 2) : block B g=block B g 0 0 • (1 : Mat4 R) := by
@@ -156,7 +157,8 @@ theorem finite_odd_of_units
       rw [← blockAt8_left _ _ hAe,← blockAt8_left _ _ hBe,hAB.eq]
   have hs := common_scalar_unit B Y hBe hY hYB.symm _ _ (hb 0) (hb 1)
   have hr : N0=block B 0 0 0 • N1 := by
-    rw [← hBN,hs,Matrix.smul_mul,one_mul]
+    have he := congrArg (fun M : Mat8 R => M*N1) hs
+    exact hBN.symm.trans (by simpa only [Matrix.smul_mul,one_mul] using he)
   unfold CommutatorIdentities.odd
   rw [hr,Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_smul,sub_self]
 
