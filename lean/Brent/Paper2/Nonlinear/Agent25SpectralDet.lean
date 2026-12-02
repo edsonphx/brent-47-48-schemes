@@ -37,8 +37,9 @@ theorem gram_pf_square (b : GraphBase K) (x : K) (g : Fin 2) :
   rw [← skew_of_transpose _ hs,SmallDet.det4_eq] at he
   have hg : block (Gfull b x) g=block (Lfull b x) g*block (refR b x) g :=
     block_mul _ _ (L_even b x) g
-  rw [hg,Matrix.det_mul] at he
-  simpa [pf,pow_two] using he.symm
+  calc
+    _ = (block (Gfull b x) g).det := by simpa [pf,pow_two] using he.symm
+    _ = _ := by rw [hg,Matrix.det_mul]
 
 theorem reference_det_square (f : K →+* A) (b : GraphBase K)
     (u : UnitOpen b.physical) (x : K) (t : A)
@@ -60,11 +61,11 @@ theorem reference_det_square (f : K →+* A) (b : GraphBase K)
   have hs : p*refS b x=mixed G Z := by
     rw [refS_pf_block b u x hd hc hr hR hL g]
     change p*(mixed G Z/p)=mixed G Z
-    field_simp
+    field_simp [hp]
   have hb : p*refB b x=pf Z := by
     rw [refB_pf_block b u x hd hc hr hR hL g]
     change p*(pf Z/p)=pf Z
-    field_simp
+    field_simp [hp]
   have hdet := mapped_pfaffian_pencil f G Z hG hZ t
   change ((block (Gfull b x) g).map f+t • (block (weightedZ b) g).map f).det=
     (f p+t*f (mixed G Z)+t^2*f (pf Z))^2 at hdet
