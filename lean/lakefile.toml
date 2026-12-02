@@ -428,3 +428,12 @@ name = "TangentSourceResidualsAudit"
 
 [[lean_lib]]
 name = "RationalNormalSolveAudit"
+
+[[lean_lib]]
+name = "RationalReductionVectorOperationsAudit"
+
+[[lean_lib]]
+name = "ModularNormalModelAudit"
+
+[[lean_lib]]
+name = "RationalNormalReductionAudit"

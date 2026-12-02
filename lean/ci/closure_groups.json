@@ -1381,5 +1381,18 @@
     "audits": [
       "RationalNormalSolveAudit"
     ]
+  },
+  {
+    "name": "rational-normal-modular-transport",
+    "targets": [
+      "Brent.Paper2.Residual.RationalReductionVectorOperations",
+      "Brent.Paper2.Residual.ModularNormalModel",
+      "Brent.Paper2.Residual.RationalNormalReduction"
+    ],
+    "audits": [
+      "RationalReductionVectorOperationsAudit",
+      "ModularNormalModelAudit",
+      "RationalNormalReductionAudit"
+    ]
   }
 ]
