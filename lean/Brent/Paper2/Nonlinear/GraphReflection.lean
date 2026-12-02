@@ -17,8 +17,6 @@ def Epair (p : Base K) (e : Fin 2) : Matrix (Fin 2) (Fin 4) K :=
 def EprimePair (p : Base K) (e : Fin 2) : Matrix (Fin 2) (Fin 4) K :=
   fun i j => Eprime p (Fin.ofNat 4 (2*e.val+i.val)) j
 
-/-- All eight even reflection entries, cleared in the original
-physical coordinate polynomials. -/
 /-! Factor the original four physical columns before applying the
 reflection polynomial. The generic two-by-two identities below keep
 the high-degree trace/determinant expressions opaque in the source
@@ -139,6 +137,8 @@ private theorem odd_physical_core (p : Base K) :
   rw [odd_numerator,odd_scalar]
   exact odd_adjugate_core (ON p) p.z
 
+/-- All eight even reflection entries, cleared in the original
+physical coordinate polynomials. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem even_reflection (p : Base K) (u : UnitOpen p) :
@@ -161,6 +161,8 @@ theorem even_reflection (p : Base K) (u : UnitOpen p) :
   simpa only [Matrix.smul_apply,smul_eq_mul] using
     congrArg (fun M : Matrix (Fin 2) (Fin 4) K => M i j) h
 
+/-- All eight odd reflection entries, including the corrected Eraw(3,3).
+The integer coefficient identity does not invoke any modular rank. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem odd_reflection (p : Base K) (u : UnitOpen p) :
