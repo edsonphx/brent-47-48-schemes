@@ -85,24 +85,27 @@ theorem raw_diagonal_zero (g : Fin 2) :
   change pencilBlock (N 2 * blockAdj (N 1) * N 0) g g -
     pencilBlock (N 0 * blockAdj (N 1) * N 2) g g = 0
   fin_cases g
-  · rw [block_mul, block_mul, block_mul (N 2) (blockAdj (N 1)) 0 0,
-      block_mul (N 0) (blockAdj (N 1)) 0 0]
+  · rw [block_mul (N 2 * blockAdj (N 1)) (N 0) 0 0,
+      block_mul (N 0 * blockAdj (N 1)) (N 2) 0 0,
+      block_mul (N 2) (blockAdj (N 1)) 0 0,
+      block_mul (N 0) (blockAdj (N 1)) 0 1]
     simp only [odd_pencil_zero, even_pencil_zero 1 0 (by decide),
       even_pencil_zero 0 1 (by decide), cofactor_off _ 1 0 (by decide),
-      zero_mul, mul_zero, zero_add, add_zero, sub_zero]
-  · rw [block_mul, block_mul, block_mul (N 2) (blockAdj (N 1)) 1 1,
-      block_mul (N 0) (blockAdj (N 1)) 1 1]
+      cofactor_off _ 0 1 (by decide), zero_mul, mul_zero, zero_add, add_zero, sub_zero]
+  · rw [block_mul (N 2 * blockAdj (N 1)) (N 0) 1 1,
+      block_mul (N 0 * blockAdj (N 1)) (N 2) 1 1,
+      block_mul (N 2) (blockAdj (N 1)) 1 1,
+      block_mul (N 0) (blockAdj (N 1)) 1 0]
     simp only [odd_pencil_zero, even_pencil_zero 0 1 (by decide),
       even_pencil_zero 1 0 (by decide), cofactor_off _ 0 1 (by decide),
-      zero_mul, mul_zero, zero_add, add_zero, sub_zero]
+      cofactor_off _ 1 0 (by decide), zero_mul, mul_zero, zero_add, add_zero, sub_zero]
 
 /-- Explicit zero quotient for each of the 32 same-grade scalar
 entries of the original degree-five raw polynomial. -/
 theorem raw_diagonal_division (g : Fin 2) (i j : Fin 4) :
     cubic ∣ pencilBlock (blockNumerator 2 0) g g i j := by
   refine ⟨0, ?_⟩
-  rw [raw_diagonal_zero, mul_zero]
-  rfl
+  rw [raw_diagonal_zero, mul_zero] <;> rfl
 
 /-- Explicit four-dimensional block products for the surviving
 upper cross. No eight-dimensional cofactor is needed. -/
@@ -114,7 +117,9 @@ theorem raw_upper_exact :
         pencilBlock (N 2) 0 1 := by
   change pencilBlock (N 2 * blockAdj (N 1) * N 0) 0 1 -
     pencilBlock (N 0 * blockAdj (N 1) * N 2) 0 1 = _
-  rw [block_mul, block_mul, block_mul (N 2) (blockAdj (N 1)) 0 1,
+  rw [block_mul (N 2 * blockAdj (N 1)) (N 0) 0 1,
+    block_mul (N 0 * blockAdj (N 1)) (N 2) 0 1,
+    block_mul (N 2) (blockAdj (N 1)) 0 1,
     block_mul (N 0) (blockAdj (N 1)) 0 0]
   simp only [odd_pencil_zero, even_pencil_zero 0 1 (by decide),
     cofactor_off _ 1 0 (by decide), cofactor_diag, zero_mul,
@@ -128,7 +133,9 @@ theorem raw_lower_exact :
         pencilBlock (N 2) 1 0 := by
   change pencilBlock (N 2 * blockAdj (N 1) * N 0) 1 0 -
     pencilBlock (N 0 * blockAdj (N 1) * N 2) 1 0 = _
-  rw [block_mul, block_mul, block_mul (N 2) (blockAdj (N 1)) 1 0,
+  rw [block_mul (N 2 * blockAdj (N 1)) (N 0) 1 0,
+    block_mul (N 0 * blockAdj (N 1)) (N 2) 1 0,
+    block_mul (N 2) (blockAdj (N 1)) 1 0,
     block_mul (N 0) (blockAdj (N 1)) 1 1]
   simp only [odd_pencil_zero, even_pencil_zero 1 0 (by decide),
     cofactor_off _ 0 1 (by decide), cofactor_diag, zero_mul,
