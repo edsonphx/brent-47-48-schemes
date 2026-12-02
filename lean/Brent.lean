@@ -84,6 +84,7 @@ import Brent.Paper2.PolyCertificate
 import Brent.Paper2.Residual.ActualAnchorCoefficient
 import Brent.Paper2.Residual.ActualAnchorData
 import Brent.Paper2.Residual.ActualAnchorGroups
+import Brent.Paper2.Residual.ActualAnchorRank84
 import Brent.Paper2.Residual.AugmentedRank
 import Brent.Paper2.Residual.CertifiedInverse
 import Brent.Paper2.Residual.CoefficientMatrix

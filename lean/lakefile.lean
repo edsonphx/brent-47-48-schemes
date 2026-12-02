@@ -41,5 +41,7 @@ lean_lib SparseAlternatingInverseAudit
 lean_lib OrderedEigenframeAudit
 lean_lib OrderedJacobianAudit
 
+lean_lib AnchorRankAxiomAudit
+
 @[default_target]
 lean_lib BrentAxiomAudit

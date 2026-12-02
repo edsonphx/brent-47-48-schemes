@@ -22,6 +22,7 @@ import OddGraphJetRowsAudit
 import SparseAlternatingInverseAudit
 import OrderedEigenframeAudit
 import OrderedJacobianAudit
+import AnchorRankAxiomAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
