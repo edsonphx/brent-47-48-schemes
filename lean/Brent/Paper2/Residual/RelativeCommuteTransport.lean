@@ -155,7 +155,7 @@ theorem slices_linear (g : Fin 2) (k : Fin 8) :
     smul_eq_mul,full,entryIndex_left,entryIndex_right]
 
 theorem reference_nonzero (g : Fin 2) : (reference slices g).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det (reference slices g)).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx (slices_regular g 4)
       (RelativeCenteredPair.anchor_ref_nonzero g))).ne_zero
 
@@ -175,7 +175,7 @@ theorem old_anchor_nonzero (g : Fin 2) :
   fin_cases g <;> decide
 
 theorem oldReference_nonzero (g : Fin 2) : (oldReference g).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det (oldReference g)).mp
     (RelativeSpectralCoordinates.det_unit_of_regular ctx
       (RelativeAggregateRegular.aggregate_regular g (oldRefIndex g))
       (old_anchor_nonzero g))).ne_zero
