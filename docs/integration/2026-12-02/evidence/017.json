@@ -1,0 +1,1349 @@
+{
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "records": [
+    {
+      "id": "017-00",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuarticCoefficientSampling.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "f2f865ba070db47fd381db3efbf961d318b5746d"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/QuarticCoefficientSampling.lean",
+          "commit": "3666ad45fed3601803f3e25ebb3a8f22133347bd",
+          "blob": "f2f865ba070db47fd381db3efbf961d318b5746d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuarticCoefficientSampling.lean",
+        "commit": "3666ad45fed3601803f3e25ebb3a8f22133347bd",
+        "blob": "f2f865ba070db47fd381db3efbf961d318b5746d"
+      }
+    },
+    {
+      "id": "017-01",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuarticMatrixSampling.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "b5f251bf4e95fb24f284378004093c9bcb518dee"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained explicit K annotations and change-goal steps that repair elaboration before rewrites.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/QuarticMatrixSampling.lean",
+          "commit": "1b8ccc98a71fcf04915d959334563fc9bcdcd3fb",
+          "blob": "f9f8ec34890fa370742693852e36f37adc198777",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-02",
+      "source": {
+        "file": "lean/BrentAxiomAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "64fe752c8f15df3338ba4d9b069caacbef62525b"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-03",
+      "source": {
+        "file": "lean/DonorDivisionResidueAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "3ebc66d6d71d58a35d3c51cad82ff7c96c3d0fd2"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorDivisionResidueAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "3ebc66d6d71d58a35d3c51cad82ff7c96c3d0fd2",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorDivisionResidueAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "3ebc66d6d71d58a35d3c51cad82ff7c96c3d0fd2"
+      }
+    },
+    {
+      "id": "017-04",
+      "source": {
+        "file": "lean/DonorDivisionResidueQuotientAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "8683b4930d74eb769219455bcaac4aca69320afe"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorDivisionResidueQuotientAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "8683b4930d74eb769219455bcaac4aca69320afe",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorDivisionResidueQuotientAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "8683b4930d74eb769219455bcaac4aca69320afe"
+      }
+    },
+    {
+      "id": "017-05",
+      "source": {
+        "file": "lean/DonorDivisionSourceDegreeAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "493a698033999ae5876a57defee2f51e74275141"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorDivisionSourceDegreeAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "493a698033999ae5876a57defee2f51e74275141",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorDivisionSourceDegreeAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "493a698033999ae5876a57defee2f51e74275141"
+      }
+    },
+    {
+      "id": "017-06",
+      "source": {
+        "file": "lean/DonorResolventSourceDegreeAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "c26d14b61b357a2f9a8b6191a1b9dd55f8b86c61"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorResolventSourceDegreeAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "c26d14b61b357a2f9a8b6191a1b9dd55f8b86c61",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorResolventSourceDegreeAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "c26d14b61b357a2f9a8b6191a1b9dd55f8b86c61"
+      }
+    },
+    {
+      "id": "017-07",
+      "source": {
+        "file": "lean/DonorResolventSourcePolynomialAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "6042b9d58d8b94484841b459d49647b248058d4e"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorResolventSourcePolynomialAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "6042b9d58d8b94484841b459d49647b248058d4e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorResolventSourcePolynomialAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "6042b9d58d8b94484841b459d49647b248058d4e"
+      }
+    },
+    {
+      "id": "017-08",
+      "source": {
+        "file": "lean/QuarticCoefficientSamplingAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "1011d779e8c679ed14867d2adb26455e517c0e50"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/QuarticCoefficientSamplingAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "1011d779e8c679ed14867d2adb26455e517c0e50",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/QuarticCoefficientSamplingAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "1011d779e8c679ed14867d2adb26455e517c0e50"
+      }
+    },
+    {
+      "id": "017-09",
+      "source": {
+        "file": "lean/QuarticMatrixSamplingAudit.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "436aadbcacf1e3cfec098a202e4af06345d1d366"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/QuarticMatrixSamplingAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "436aadbcacf1e3cfec098a202e4af06345d1d366",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/QuarticMatrixSamplingAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "436aadbcacf1e3cfec098a202e4af06345d1d366"
+      }
+    },
+    {
+      "id": "017-10",
+      "source": {
+        "file": "lean/lakefile.lean",
+        "commit": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+        "blob": "798941824fd70120729a8d671879f03c2b81bf14"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-11",
+      "source": {
+        "file": ".github/workflows/lean-physical-source-verification.yml",
+        "commit": "4ae817eea796717a09922780e83c0ffd2d49dbd6",
+        "blob": "69ce0cef17dff64e48ef7fb919e66a3ba82c0c96"
+      },
+      "disposition": "historical_recipe_archived",
+      "reason": "Historical branch-specific verification source preserved byte-for-byte. Current build/audit coverage uses the central closure registry and unchanged trust gates. Original source pins are intentionally not relabeled as verification of this integration.",
+      "representatives": [
+        {
+          "file": "docs/integration/2026-12-02/historical-tools/69ce0cef17df/.github/workflows/lean-physical-source-verification.yml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "69ce0cef17dff64e48ef7fb919e66a3ba82c0c96",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-12",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/ActualCrossReduction.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "5bfdaf5a531ffef577fc0dd47e0baed86a7b8279"
+      },
+      "disposition": "source_integrated",
+      "reason": "Preserved the stronger nine-field OpenChart and all derived units, extracted them into PhysicalCrossChart; retained current reference-derived cubic coefficients and mixed-ratio proof.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/ActualCrossReduction.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "30e800038005de02c69d0dff81e0e9e910fb0be8",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossChart.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ee4d23fe9b47ce41e9cef3c65298bc230c9e877d",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossChartData.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "6c967e71e0bccdc592d09855462d3fdc75affdc1",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossRatio.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "e55d55ee81ca75c9a84b947473f8a33dcb4c316f",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceUnits.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "8fbfdab3d1a22d7a2996a1241042e8eb5d8a0f4c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-13",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145"
+      }
+    },
+    {
+      "id": "017-14",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8"
+      }
+    },
+    {
+      "id": "017-15",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerUnits.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "159b1eee3551ba77d25c0f4a9a14edf735d05d12"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerUnits.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "159b1eee3551ba77d25c0f4a9a14edf735d05d12",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerUnits.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "159b1eee3551ba77d25c0f4a9a14edf735d05d12"
+      }
+    },
+    {
+      "id": "017-16",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceAlgebra.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "a29397754e50b823053fe90f7c532365d072314c"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceAlgebra.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "a29397754e50b823053fe90f7c532365d072314c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceAlgebra.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "a29397754e50b823053fe90f7c532365d072314c"
+      }
+    },
+    {
+      "id": "017-17",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "93b5bdc1467bfd2d8ef4254dc725753cc7309339"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Source blockAt definition is already supplied by DonorIntertwinerData; current implementation avoids redeclaration.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "588575c788c43b80d0c05fb5ef1e13340bf5e70a",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-18",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "2820b77ad52644539b41df47faa1af1dcfff4efd"
+      },
+      "disposition": "source_integrated",
+      "reason": "Retained current constructors for the stronger nine-field OpenChart and five-field GraphOpen with derived units; older explicit unit hypotheses are superseded.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7aa481313b7abeda41e85b4d42e179f45c6d3e18",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossChart.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ee4d23fe9b47ce41e9cef3c65298bc230c9e877d",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-19",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "a897b9226c31fc354282c6e627f489e9a2d175e2"
+      },
+      "disposition": "source_integrated",
+      "reason": "Retained current constructors for the stronger nine-field OpenChart and five-field GraphOpen with derived units; older explicit unit hypotheses are superseded.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "0016426d7518b15439381dc61f98294fa6142391",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossChart.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ee4d23fe9b47ce41e9cef3c65298bc230c9e877d",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-20",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "c49045886237ea5b7fa994798e0fdeea20a27f87"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained the repaired Matrix.submatrix_zero / Matrix.det_zero proof and current generic inverse interfaces.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+          "commit": "ae41535845ed68b5817fd005cee3a5e7966833ea",
+          "blob": "e931d91c93a8cc62bb6265ea284df84efb316f1d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-21",
+      "source": {
+        "file": "lean/CertifiedInverseSingularAudit.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "73a26a8350289d4f18af9bd9368e1eb0a0808ee2"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Current audit retains the intended inverse interfaces with the corrected provider.",
+      "representatives": [
+        {
+          "file": "lean/CertifiedInverseSingularAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "a6a4e0d210fd6433a191414885ed8a5ae581ef1a",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+          "commit": "ae41535845ed68b5817fd005cee3a5e7966833ea",
+          "blob": "e931d91c93a8cc62bb6265ea284df84efb316f1d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-22",
+      "source": {
+        "file": "lean/DonorIntertwinerReferenceAudit.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorIntertwinerReferenceAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorIntertwinerReferenceAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a"
+      }
+    },
+    {
+      "id": "017-23",
+      "source": {
+        "file": "lean/DonorIntertwinerUnitsAudit.lean",
+        "commit": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+        "blob": "473a86d1632c3ad4b4b8ab004ca37383e0ead8e4"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorIntertwinerUnitsAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "473a86d1632c3ad4b4b8ab004ca37383e0ead8e4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorIntertwinerUnitsAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "473a86d1632c3ad4b4b8ab004ca37383e0ead8e4"
+      }
+    },
+    {
+      "id": "017-24",
+      "source": {
+        "file": ".github/workflows/lean-donor-polynomial-verification.yml",
+        "commit": "f1e9cde6bfecd55e54953284cc82d5dbf989d6f6",
+        "blob": "ef351a89ef3f2e759420ec27b5072db261ea4b42"
+      },
+      "disposition": "historical_recipe_archived",
+      "reason": "Historical branch-specific verification source preserved byte-for-byte. Current build/audit coverage uses the central closure registry and unchanged trust gates. Original source pins are intentionally not relabeled as verification of this integration.",
+      "representatives": [
+        {
+          "file": "docs/integration/2026-12-02/historical-tools/ef351a89ef3f/.github/workflows/lean-donor-polynomial-verification.yml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ef351a89ef3f2e759420ec27b5072db261ea4b42",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-25",
+      "source": {
+        "file": "lean/Brent.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "da785ae523d4e1bce3c2aba4e64b9bb1419b87e9"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-26",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145"
+      }
+    },
+    {
+      "id": "017-27",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8"
+      }
+    },
+    {
+      "id": "017-28",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "c49045886237ea5b7fa994798e0fdeea20a27f87"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained the repaired Matrix.submatrix_zero / Matrix.det_zero proof and current generic inverse interfaces.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+          "commit": "ae41535845ed68b5817fd005cee3a5e7966833ea",
+          "blob": "e931d91c93a8cc62bb6265ea284df84efb316f1d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-29",
+      "source": {
+        "file": "lean/BrentAxiomAudit.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "4442073c02d3ecab285a2b26691585479dc5cdee"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-30",
+      "source": {
+        "file": "lean/CertifiedInverseSingularAudit.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "73a26a8350289d4f18af9bd9368e1eb0a0808ee2"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Current audit retains the intended inverse interfaces with the corrected provider.",
+      "representatives": [
+        {
+          "file": "lean/CertifiedInverseSingularAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "a6a4e0d210fd6433a191414885ed8a5ae581ef1a",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+          "commit": "ae41535845ed68b5817fd005cee3a5e7966833ea",
+          "blob": "e931d91c93a8cc62bb6265ea284df84efb316f1d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-31",
+      "source": {
+        "file": "lean/DonorIntertwinerReferenceAudit.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/DonorIntertwinerReferenceAudit.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/DonorIntertwinerReferenceAudit.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a"
+      }
+    },
+    {
+      "id": "017-32",
+      "source": {
+        "file": "lean/lakefile.lean",
+        "commit": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+        "blob": "a18fd75468ce0031ff0e97f556d2f127c5313f84"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-33",
+      "source": {
+        "file": "lean/Brent.lean",
+        "commit": "a4583de3a8c6401317040b116ce47d4505a45aa0",
+        "blob": "000b1a7fd7236b7ba8d765bcbc5a3aa64a9763b8"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-34",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/CubicSmooth.lean",
+        "commit": "4f4baa2c1ce946ebad893a9f412ff8dd99f0eb3b",
+        "blob": "6d0ee12c4ff7ef6675c403317ffe8352efad9046"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/CubicSmooth.lean",
+          "commit": "57d65549aa4088d157255d63319dd76b3bdde7e1",
+          "blob": "6d0ee12c4ff7ef6675c403317ffe8352efad9046",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/CubicSmooth.lean",
+        "commit": "57d65549aa4088d157255d63319dd76b3bdde7e1",
+        "blob": "6d0ee12c4ff7ef6675c403317ffe8352efad9046"
+      }
+    },
+    {
+      "id": "017-35",
+      "source": {
+        "file": "lean/Brent/Paper2/OriginalJacobian.lean",
+        "commit": "4f4baa2c1ce946ebad893a9f412ff8dd99f0eb3b",
+        "blob": "e9a06f85d8f302093833d825fffe6fd428a8c372"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/OriginalJacobian.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "b333f330365e52897d5f279003b60a2bfa9c8716",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/OriginalJacobian.lean",
+        "commit": "0eb4c5475a8bacea15773e5665dcdedc1b059944",
+        "blob": "e9a06f85d8f302093833d825fffe6fd428a8c372"
+      }
+    },
+    {
+      "id": "017-36",
+      "source": {
+        "file": "lean/BrentAxiomAudit.lean",
+        "commit": "4f4baa2c1ce946ebad893a9f412ff8dd99f0eb3b",
+        "blob": "8b98ec99d7d663c5fb2b1c6e206a4ecf738b1f3a"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-37",
+      "source": {
+        "file": "lean/CubicSmoothCertificateAudit.lean",
+        "commit": "4f4baa2c1ce946ebad893a9f412ff8dd99f0eb3b",
+        "blob": "0ce9a12f63b48afb64b5e8cac4064f856005a599"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/CubicSmoothCertificateAudit.lean",
+          "commit": "57d65549aa4088d157255d63319dd76b3bdde7e1",
+          "blob": "0ce9a12f63b48afb64b5e8cac4064f856005a599",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/CubicSmoothCertificateAudit.lean",
+        "commit": "57d65549aa4088d157255d63319dd76b3bdde7e1",
+        "blob": "0ce9a12f63b48afb64b5e8cac4064f856005a599"
+      }
+    },
+    {
+      "id": "017-38",
+      "source": {
+        "file": "lean/EmbeddingDimensionAudit.lean",
+        "commit": "4f4baa2c1ce946ebad893a9f412ff8dd99f0eb3b",
+        "blob": "767bf49982645a51d7a749e3a1dde12249da8ccd"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "The branch-added localDimension_le_of_power_le_span_sup_pow audit is represented in FormalDimensionRankAxiomAudit.lean, including its existing stronger coverage; no duplicate audit needed.",
+      "representatives": [
+        {
+          "file": "lean/EmbeddingDimensionAudit.lean",
+          "commit": "0d74e5a1f1810bfbd1e66d5f1ca3d29b8810485e",
+          "blob": "020e06053de5b5376e839e7c2651b3579a95918f",
+          "exists": true
+        },
+        {
+          "file": "lean/FormalDimensionRankAxiomAudit.lean",
+          "commit": "3c3e9a21b1cdcf517f2bcc7d1684ec2a1e8ae02e",
+          "blob": "ca1cb01fd392cf9c1fbcf5261b825771166007d4",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/LocalDimension.lean",
+          "commit": "f551fbb0b54d1b3012ed8afde1c118b2a9111d89",
+          "blob": "4582d94e93f9fe0ab7ef6868d67166a86214be9f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-39",
+      "source": {
+        "file": "lean/OrderedJacobianAudit.lean",
+        "commit": "4f4baa2c1ce946ebad893a9f412ff8dd99f0eb3b",
+        "blob": "52824e5470611a75c3f3fd6d15737b9905ea1098"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/OrderedJacobianAudit.lean",
+          "commit": "0eb4c5475a8bacea15773e5665dcdedc1b059944",
+          "blob": "52824e5470611a75c3f3fd6d15737b9905ea1098",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/OrderedJacobianAudit.lean",
+        "commit": "0eb4c5475a8bacea15773e5665dcdedc1b059944",
+        "blob": "52824e5470611a75c3f3fd6d15737b9905ea1098"
+      }
+    },
+    {
+      "id": "017-40",
+      "source": {
+        "file": "lean/lakefile.lean",
+        "commit": "a4583de3a8c6401317040b116ce47d4505a45aa0",
+        "blob": "9ffadfa0266c518df933c2c6047458c4901636d8"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "017-41",
+      "source": {
+        "file": ".github/workflows/lean-verification.yml",
+        "commit": "6f8fc8ec88c55efb4e3f3c5f1502e9cbcb12dc4d",
+        "blob": "01140b670b0a47181aad54b6f7004ab7ad3288a8"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": ".github/workflows/lean-verification.yml",
+          "commit": "465465822a9f229c3ae806d6098431f5270b6e5c",
+          "blob": "aab11d0ca49837d4b3c72bab737ed225d54b9d1d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-42",
+      "source": {
+        "file": "lean/Brent.lean",
+        "commit": "0c86ec04a6b0b7cafd2bce0105b099910a99fcab",
+        "blob": "6ac50a93e6e4b21d4c6a9bbbe9bda8fcc2a26e7c"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-43",
+      "source": {
+        "file": "lean/Brent/Paper2/ActualGraph.lean",
+        "commit": "f088815304062034d64f7411e07bf03ed3e0cd7c",
+        "blob": "2b3b8254fb5986db859ad46d0dc96841e651b7cd"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/ActualGraph.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "2b3b8254fb5986db859ad46d0dc96841e651b7cd",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-44",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/AlternatingEvenPairingFactors.lean",
+        "commit": "a4a2d4ab388eb1849fe8616fe3e57abc59785775",
+        "blob": null
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/AlternatingEvenPairingFactors.lean",
+          "commit": "c2c2c9cd5e2a51853dd2bf52663410739242163b",
+          "blob": "9326ee5ef0dbdee30217159a895f30eac20afab4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-45",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/AlternatingPairingEntry.lean",
+        "commit": "a4a2d4ab388eb1849fe8616fe3e57abc59785775",
+        "blob": null
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/AlternatingPairingEntry.lean",
+          "commit": "c2c2c9cd5e2a51853dd2bf52663410739242163b",
+          "blob": "7b16f056f32797290a735b40cbe2e78d6386b5e1",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-46",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/BoundaryCorrectionPolynomials.lean",
+        "commit": "e8b84b87aa8a0d1a278518cb73623368e32b4587",
+        "blob": "5f212a140841b01699197c4d19bc61a9cf0eed15"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/BoundaryCorrectionPolynomials.lean",
+          "commit": "d932a455a0f378608855b021fb214f060039c331",
+          "blob": "5f212a140841b01699197c4d19bc61a9cf0eed15",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/BoundaryCorrectionPolynomials.lean",
+        "commit": "d932a455a0f378608855b021fb214f060039c331",
+        "blob": "5f212a140841b01699197c4d19bc61a9cf0eed15"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-47",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/EtaCorrectionValue.lean",
+        "commit": "e8b84b87aa8a0d1a278518cb73623368e32b4587",
+        "blob": "4c813c756aaae48b054517aab2757873e4aae874"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/EtaCorrectionValue.lean",
+          "commit": "8b7f93040e90170392dc94509adba592e1774b17",
+          "blob": "4c813c756aaae48b054517aab2757873e4aae874",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/EtaCorrectionValue.lean",
+        "commit": "8b7f93040e90170392dc94509adba592e1774b17",
+        "blob": "4c813c756aaae48b054517aab2757873e4aae874"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-48",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/EvenPairingAssembly.lean",
+        "commit": "a4a2d4ab388eb1849fe8616fe3e57abc59785775",
+        "blob": null
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/EvenPairingAssembly.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "cff48a9b73bf4a3689bb502bbbd5761d70f64f28",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "017-49",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/EvenPairingGraphCoefficients.lean",
+        "commit": "a4a2d4ab388eb1849fe8616fe3e57abc59785775",
+        "blob": null
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/EvenPairingGraphCoefficients.lean",
+          "commit": "c2c2c9cd5e2a51853dd2bf52663410739242163b",
+          "blob": "ccb12afcbc588dc5a27defdf69cc786cd795bdbf",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    }
+  ]
+}

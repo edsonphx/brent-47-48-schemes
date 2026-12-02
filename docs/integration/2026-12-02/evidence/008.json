@@ -1,0 +1,1274 @@
+{
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "records": [
+    {
+      "id": "008-00",
+      "source": {
+        "file": "verification/certificates/dps48/verify_integral_chart.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "fabc47b5b77f79b94da08e77243f93bface2538b"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/certificates/dps48/verify_integral_chart.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "fabc47b5b77f79b94da08e77243f93bface2538b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/certificates/dps48/verify_integral_chart.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "fabc47b5b77f79b94da08e77243f93bface2538b"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-01",
+      "source": {
+        "file": "verification/curve_grid.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "e28d0904483edcea9c3f5de0cd45d2fe7e6dbf29"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/curve_grid.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "e28d0904483edcea9c3f5de0cd45d2fe7e6dbf29",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/curve_grid.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "e28d0904483edcea9c3f5de0cd45d2fe7e6dbf29"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-02",
+      "source": {
+        "file": "verification/dps48-catalogue-maps.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "53f0c5f8e2dca692be6ccbc8b8a7b15eb650c14a"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48-catalogue-maps.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "53f0c5f8e2dca692be6ccbc8b8a7b15eb650c14a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48-catalogue-maps.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "53f0c5f8e2dca692be6ccbc8b8a7b15eb650c14a"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-03",
+      "source": {
+        "file": "verification/dps48-equivalence.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "cbd7fd577521491bbaee4668451b2f4f03bce0c5"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48-equivalence.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "cbd7fd577521491bbaee4668451b2f4f03bce0c5",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48-equivalence.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "cbd7fd577521491bbaee4668451b2f4f03bce0c5"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-04",
+      "source": {
+        "file": "verification/dps48-external-Q.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8eed5389d1b444dfcf056663260374146beb02b4"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48-external-Q.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "8eed5389d1b444dfcf056663260374146beb02b4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48-external-Q.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8eed5389d1b444dfcf056663260374146beb02b4"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-05",
+      "source": {
+        "file": "verification/dps48-external-curve-Q.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "369900b9f6fb1a47892e5a563f595eeb119628ef"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48-external-curve-Q.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "369900b9f6fb1a47892e5a563f595eeb119628ef",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48-external-curve-Q.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "369900b9f6fb1a47892e5a563f595eeb119628ef"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-06",
+      "source": {
+        "file": "verification/dps48-external-quarter-Q.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "3fb8d2fd7d2bb7a928ef834f52d77377c53946a2"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48-external-quarter-Q.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "3fb8d2fd7d2bb7a928ef834f52d77377c53946a2",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48-external-quarter-Q.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "3fb8d2fd7d2bb7a928ef834f52d77377c53946a2"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-07",
+      "source": {
+        "file": "verification/dps48-jets-Q.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "c34765cbf8e266d30bd6c290db640836831e4dec"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48-jets-Q.npz",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "c34765cbf8e266d30bd6c290db640836831e4dec",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48-jets-Q.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "c34765cbf8e266d30bd6c290db640836831e4dec"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-08",
+      "source": {
+        "file": "verification/dps48_catalogue.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "43f67c195e19ffd54d1e357f268cbdd7b41a809c"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48_catalogue.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "43f67c195e19ffd54d1e357f268cbdd7b41a809c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48_catalogue.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "43f67c195e19ffd54d1e357f268cbdd7b41a809c"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-09",
+      "source": {
+        "file": "verification/dps48_local.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8579088f430860673e59a3e26de79610ec980c8c"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48_local.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "8579088f430860673e59a3e26de79610ec980c8c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48_local.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8579088f430860673e59a3e26de79610ec980c8c"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-10",
+      "source": {
+        "file": "verification/dps48_superposition.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "eb0d42ace3667455c74cf207b954053bbf675bb3"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48_superposition.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "eb0d42ace3667455c74cf207b954053bbf675bb3",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48_superposition.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "eb0d42ace3667455c74cf207b954053bbf675bb3"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-11",
+      "source": {
+        "file": "verification/dps48_support.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "60a2c551c62038ab1fee841f3156bc05fff10067"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/dps48_support.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "60a2c551c62038ab1fee841f3156bc05fff10067",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/dps48_support.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "60a2c551c62038ab1fee841f3156bc05fff10067"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-12",
+      "source": {
+        "file": "verification/equivalence.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "7c0848f224aa23499cd554e6203bb570d87790d6"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/equivalence.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "7c0848f224aa23499cd554e6203bb570d87790d6",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/equivalence.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "7c0848f224aa23499cd554e6203bb570d87790d6"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-13",
+      "source": {
+        "file": "verification/families.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "7c5434da67c0d5a1b30a4b453a107f2fc00124fd"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/families.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "7c5434da67c0d5a1b30a4b453a107f2fc00124fd",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/families.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "7c5434da67c0d5a1b30a4b453a107f2fc00124fd"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-14",
+      "source": {
+        "file": "verification/fastmatrixf2-LICENSE",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "e9c00bfeaeb90ca0260fddde915288d932dd4d86"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/fastmatrixf2-LICENSE",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "e9c00bfeaeb90ca0260fddde915288d932dd4d86",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/fastmatrixf2-LICENSE",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "e9c00bfeaeb90ca0260fddde915288d932dd4d86"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-15",
+      "source": {
+        "file": "verification/flip_walk.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "a263635a5126ce0030f41c36e4b396b7400cf9ee"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/flip_walk.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "a263635a5126ce0030f41c36e4b396b7400cf9ee",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/flip_walk.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "a263635a5126ce0030f41c36e4b396b7400cf9ee"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-16",
+      "source": {
+        "file": "verification/formal_dps48.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "c5850e3cd0ed65aee26f68356eaae14f1601cfb8"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/formal_dps48.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "c5850e3cd0ed65aee26f68356eaae14f1601cfb8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/formal_dps48.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "c5850e3cd0ed65aee26f68356eaae14f1601cfb8"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-17",
+      "source": {
+        "file": "verification/gamma-equivalence.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "5ca0192e18c2080ff99a09afe4d6295cbb02c5c5"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/gamma-equivalence.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "5ca0192e18c2080ff99a09afe4d6295cbb02c5c5",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/gamma-equivalence.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "5ca0192e18c2080ff99a09afe4d6295cbb02c5c5"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-18",
+      "source": {
+        "file": "verification/hensel-witnesses.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "94e147abf4ddf0a236ec8e4f5022b24f2152f094"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/hensel-witnesses.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "94e147abf4ddf0a236ec8e4f5022b24f2152f094",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/hensel-witnesses.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "94e147abf4ddf0a236ec8e4f5022b24f2152f094"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-19",
+      "source": {
+        "file": "verification/hensel.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "fb6fbaebf6904ccfd10ad1335f53bb5c2cf22f26"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/hensel.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "fb6fbaebf6904ccfd10ad1335f53bb5c2cf22f26",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/hensel.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "fb6fbaebf6904ccfd10ad1335f53bb5c2cf22f26"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-20",
+      "source": {
+        "file": "verification/inputs.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8630b65d67d3810f95e4636c545aa31a9753da78"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/inputs.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "8630b65d67d3810f95e4636c545aa31a9753da78",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/inputs.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8630b65d67d3810f95e4636c545aa31a9753da78"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-21",
+      "source": {
+        "file": "verification/inputs.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "b00224274744026baf7c77c0269a24f91e623108"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/inputs.npz",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "b00224274744026baf7c77c0269a24f91e623108",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/inputs.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "b00224274744026baf7c77c0269a24f91e623108"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-22",
+      "source": {
+        "file": "verification/lwh-laurent.npy",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "d8684b12334e95bba5ff2958c3bd6223e7ade258"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/lwh-laurent.npy",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "d8684b12334e95bba5ff2958c3bd6223e7ade258",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/lwh-laurent.npy",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "d8684b12334e95bba5ff2958c3bd6223e7ade258"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-23",
+      "source": {
+        "file": "verification/numerical-slide.jsonl",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "26d047f2ea528a787e8e56f958bd1589bee09e62"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/numerical-slide.jsonl",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "26d047f2ea528a787e8e56f958bd1589bee09e62",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/numerical-slide.jsonl",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "26d047f2ea528a787e8e56f958bd1589bee09e62"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-24",
+      "source": {
+        "file": "verification/rational-DPS48-accurate.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "32ff0dcdc1ae238f78e24dd3c3159672eb115aa4"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/rational-DPS48-accurate.npz",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "32ff0dcdc1ae238f78e24dd3c3159672eb115aa4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/rational-DPS48-accurate.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "32ff0dcdc1ae238f78e24dd3c3159672eb115aa4"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-25",
+      "source": {
+        "file": "verification/rational-DPS48.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "4da1db440451524e82192d77f0eaf3348f9c8ec4"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/rational-DPS48.npz",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "4da1db440451524e82192d77f0eaf3348f9c8ec4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/rational-DPS48.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "4da1db440451524e82192d77f0eaf3348f9c8ec4"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-26",
+      "source": {
+        "file": "verification/rational-chart2.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "5161a7142aaa535e2ffbbda27ec59bffc16601b8"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/rational-chart2.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "5161a7142aaa535e2ffbbda27ec59bffc16601b8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/rational-chart2.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "5161a7142aaa535e2ffbbda27ec59bffc16601b8"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-27",
+      "source": {
+        "file": "verification/rational-chart3.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "0637d5c94fd2abe3a43e221d234012fb3b18ae33"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/rational-chart3.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "0637d5c94fd2abe3a43e221d234012fb3b18ae33",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/rational-chart3.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "0637d5c94fd2abe3a43e221d234012fb3b18ae33"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-28",
+      "source": {
+        "file": "verification/rational-chart4.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "3f59da5a47be7a3c743e4e81f220f0801f895ed8"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/rational-chart4.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "3f59da5a47be7a3c743e4e81f220f0801f895ed8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/rational-chart4.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "3f59da5a47be7a3c743e4e81f220f0801f895ed8"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-29",
+      "source": {
+        "file": "verification/rational12.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "ef917ac53b7467e4c215a70b36a6904bb8ca4579"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/rational12.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "ef917ac53b7467e4c215a70b36a6904bb8ca4579",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/rational12.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "ef917ac53b7467e4c215a70b36a6904bb8ca4579"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-30",
+      "source": {
+        "file": "verification/reference/LICENSE",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "7f5f12a2212c6c9e5541a6c3945bad328a7e0414"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/reference/LICENSE",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "7f5f12a2212c6c9e5541a6c3945bad328a7e0414",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/reference/LICENSE",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "7f5f12a2212c6c9e5541a6c3945bad328a7e0414"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-31",
+      "source": {
+        "file": "verification/reference/verify_certificate.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "72ec4f70efbba8efb65823ae0fe009847d8fe4ab"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/reference/verify_certificate.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "72ec4f70efbba8efb65823ae0fe009847d8fe4ab",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/reference/verify_certificate.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "72ec4f70efbba8efb65823ae0fe009847d8fe4ab"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-32",
+      "source": {
+        "file": "verification/regenerate_dps48_jets.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "00888840192a69736fa0e3a0233a1a3896f214d8"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/regenerate_dps48_jets.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "00888840192a69736fa0e3a0233a1a3896f214d8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/regenerate_dps48_jets.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "00888840192a69736fa0e3a0233a1a3896f214d8"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-33",
+      "source": {
+        "file": "verification/reproduce.sh",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "2a6b0446d86f207debbb016a9c30968baf002e9a"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/reproduce.sh",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "2a6b0446d86f207debbb016a9c30968baf002e9a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/reproduce.sh",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "2a6b0446d86f207debbb016a9c30968baf002e9a"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-34",
+      "source": {
+        "file": "verification/results.jsonl",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "3a5fc5da1ebd73ebcddb509cd36d24ac8fd6a944"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/results.jsonl",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "3a5fc5da1ebd73ebcddb509cd36d24ac8fd6a944",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/results.jsonl",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "3a5fc5da1ebd73ebcddb509cd36d24ac8fd6a944"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-35",
+      "source": {
+        "file": "verification/scan-inputs.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8d9068d0e9962ca7a0db4dd16f3f7540fd976858"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/scan-inputs.json",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "8d9068d0e9962ca7a0db4dd16f3f7540fd976858",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/scan-inputs.json",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "8d9068d0e9962ca7a0db4dd16f3f7540fd976858"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-36",
+      "source": {
+        "file": "verification/scan-inputs.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "9544b6952936710bf113afbd3f52f2d3d64c10fb"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/scan-inputs.npz",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "9544b6952936710bf113afbd3f52f2d3d64c10fb",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/scan-inputs.npz",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "9544b6952936710bf113afbd3f52f2d3d64c10fb"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-37",
+      "source": {
+        "file": "verification/scan.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "b47b502feccabdc4097c34557adfeb3dba026cb4"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/scan.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "b47b502feccabdc4097c34557adfeb3dba026cb4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/scan.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "b47b502feccabdc4097c34557adfeb3dba026cb4"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-38",
+      "source": {
+        "file": "verification/slide.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "2ee6d786bbf55a453b370648b654af7b4a946dce"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/slide.py",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "2ee6d786bbf55a453b370648b654af7b4a946dce",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/slide.py",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "2ee6d786bbf55a453b370648b654af7b4a946dce"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-39",
+      "source": {
+        "file": "verification/tomar-LICENSE",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/tomar-LICENSE",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/tomar-LICENSE",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-40",
+      "source": {
+        "file": "verification/tomar-LICENSE-CC-BY-4.0",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "83c537f377d48234f96c73cf37213364963220d9"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verification/tomar-LICENSE-CC-BY-4.0",
+          "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+          "blob": "83c537f377d48234f96c73cf37213364963220d9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verification/tomar-LICENSE-CC-BY-4.0",
+        "commit": "99ff7bce6f876ff5bdf50f0f822f415fc3c6efcf",
+        "blob": "83c537f377d48234f96c73cf37213364963220d9"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-41",
+      "source": {
+        "file": "verify.sh",
+        "commit": "268afb56ef428807a556350b4ab1a4f228c7edaf",
+        "blob": "e1cfc9ca85d46394eb1b330da1a300c5cb78cef6"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "verify.sh",
+          "commit": "268afb56ef428807a556350b4ab1a4f228c7edaf",
+          "blob": "e1cfc9ca85d46394eb1b330da1a300c5cb78cef6",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "verify.sh",
+        "commit": "268afb56ef428807a556350b4ab1a4f228c7edaf",
+        "blob": "e1cfc9ca85d46394eb1b330da1a300c5cb78cef6"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "008-42",
+      "source": {
+        "file": ".github/workflows/lean-verification.yml",
+        "commit": "7a915457146b79c5e437091edd3148ada8d5dc2e",
+        "blob": "42945abc80cd2e1dd756578e1382114d7eb1fdf8"
+      },
+      "disposition": "superseded_by_current_gate",
+      "reason": "Retained the newer production source/header/trust checks. The only collector extension is the exact AnchorGeometryAxiomAudit state.axioms field token; no permitted-axiom or receipt check was relaxed. Build/audit coverage is centralized.",
+      "representatives": [
+        {
+          "file": ".github/workflows/lean-verification.yml",
+          "commit": "465465822a9f229c3ae806d6098431f5270b6e5c",
+          "blob": "aab11d0ca49837d4b3c72bab737ed225d54b9d1d",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "008-43",
+      "source": {
+        "file": "lean/BorderedMatrixNonzeroAudit.lean",
+        "commit": "49f181e47a7926947dc19f12ada468a3d00a25a5",
+        "blob": "d3c0af210052789c0d9aa744252560d7f73e86bb"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/BorderedMatrixNonzeroAudit.lean",
+          "commit": "2907e1610ea66202b3aba1863033c072772c0017",
+          "blob": "d3c0af210052789c0d9aa744252560d7f73e86bb",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/BorderedMatrixNonzeroAudit.lean",
+        "commit": "2907e1610ea66202b3aba1863033c072772c0017",
+        "blob": "d3c0af210052789c0d9aa744252560d7f73e86bb"
+      }
+    },
+    {
+      "id": "008-44",
+      "source": {
+        "file": "lean/Brent.lean",
+        "commit": "7a915457146b79c5e437091edd3148ada8d5dc2e",
+        "blob": "d4218a463a4d43684750b3c37af7140e006c7000"
+      },
+      "disposition": "registrations_reconciled",
+      "reason": "Unioned current source/audit imports, library/default targets, and closure groups; retained the TOML build configuration and production trust gate. The removed legacy lakefile.lean is represented by lakefile.toml.",
+      "representatives": [
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "008-45",
+      "source": {
+        "file": "lean/Brent/Arithmetic/RangeSumSupport.lean",
+        "commit": "004048164740d1955cf0cc0421557c8abc47750c",
+        "blob": "c4234d985982b36ffd6aaa721751bf3175fb8b5f"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Arithmetic/RangeSumSupport.lean",
+          "commit": "ff527aa1e892822b781920ee2ee47f41f5c38522",
+          "blob": "c4234d985982b36ffd6aaa721751bf3175fb8b5f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Arithmetic/RangeSumSupport.lean",
+        "commit": "ff527aa1e892822b781920ee2ee47f41f5c38522",
+        "blob": "c4234d985982b36ffd6aaa721751bf3175fb8b5f"
+      }
+    },
+    {
+      "id": "008-46",
+      "source": {
+        "file": "lean/Brent/LinearAlgebra/BorderedMatrixNonzero.lean",
+        "commit": "e605a0c21be27c76053c5dc7b16ef37331de8698",
+        "blob": "1bca27a426c5af4d661bfce18c2766114b2e4397"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/LinearAlgebra/BorderedMatrixNonzero.lean",
+          "commit": "2907e1610ea66202b3aba1863033c072772c0017",
+          "blob": "1bca27a426c5af4d661bfce18c2766114b2e4397",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/LinearAlgebra/BorderedMatrixNonzero.lean",
+        "commit": "2907e1610ea66202b3aba1863033c072772c0017",
+        "blob": "1bca27a426c5af4d661bfce18c2766114b2e4397"
+      }
+    },
+    {
+      "id": "008-47",
+      "source": {
+        "file": "lean/Brent/LinearAlgebra/FiniteMatrixBorder.lean",
+        "commit": "dd9e56c8a3e5a042ed603abf3dc2ece82bf79010",
+        "blob": "a864967218987fb08bc843a7d07242783d333fa2"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/LinearAlgebra/FiniteMatrixBorder.lean",
+          "commit": "2907e1610ea66202b3aba1863033c072772c0017",
+          "blob": "a864967218987fb08bc843a7d07242783d333fa2",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/LinearAlgebra/FiniteMatrixBorder.lean",
+        "commit": "2907e1610ea66202b3aba1863033c072772c0017",
+        "blob": "a864967218987fb08bc843a7d07242783d333fa2"
+      }
+    },
+    {
+      "id": "008-48",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/MarkedDescentNaturality.lean",
+        "commit": "207da9e839191160604cc8ce08c6d3f86634a225",
+        "blob": "703d90fdd26172ea862a6a404bc7d23f9529d467"
+      },
+      "disposition": "source_integrated",
+      "reason": "Integrated matrix4_map proof factoring and optimized H0_map/H1_map without discarding existing naturality results.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/MarkedDescentNaturality.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "703d90fdd26172ea862a6a404bc7d23f9529d467",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "008-49",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/ReceivingAnchor.lean",
+        "commit": "a74a261c3609e734de8c7d401e9c05281b1544d6",
+        "blob": "542094ed77a3c8b347ac4f8baa61c24d051d0b1f"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/ReceivingAnchor.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "11f6eacf46239140dadbd0c832b6138d58a8bbc9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/ReceivingAnchor.lean",
+        "commit": "6aa67f7afbb40e764163062e2b87643c5462140d",
+        "blob": "542094ed77a3c8b347ac4f8baa61c24d051d0b1f"
+      }
+    }
+  ]
+}

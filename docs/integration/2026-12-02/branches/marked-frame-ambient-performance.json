@@ -1,0 +1,24 @@
+{
+  "branch": "lean/marked-frame-ambient-performance",
+  "source_tip": "d7cfc68366359eb4b7e5925ef574e52c1b34eed3",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "fb837b7944bb54d1d9294aabf883650d1981e382",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "already_represented_exact": 5
+  },
+  "evidence_ids": [
+    "025-40",
+    "025-41",
+    "025-42",
+    "025-43",
+    "025-44"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

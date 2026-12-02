@@ -1,0 +1,42 @@
+{
+  "branch": "lean/physical-scalar-entry-production",
+  "source_tip": "2c071fabe714be8365c0dbba825c797ef990787e",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 21,
+  "file_disposition_counts": {
+    "already_represented_exact": 15,
+    "registrations_reconciled": 3,
+    "represented_by_retained_source": 3
+  },
+  "evidence_ids": [
+    "035-08",
+    "035-09",
+    "035-10",
+    "035-11",
+    "035-12",
+    "035-13",
+    "035-14",
+    "035-15",
+    "035-16",
+    "035-17",
+    "035-18",
+    "035-19",
+    "035-20",
+    "035-21",
+    "035-22",
+    "035-23",
+    "035-24",
+    "035-25",
+    "035-26",
+    "035-27",
+    "035-28"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

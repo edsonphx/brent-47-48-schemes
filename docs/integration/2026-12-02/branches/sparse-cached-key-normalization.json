@@ -1,0 +1,22 @@
+{
+  "branch": "lean/sparse-cached-key-normalization",
+  "source_tip": "ebc7d0ced5b23dadddf1650ddcdf132580e87c75",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "ebc7d0ced5b23dadddf1650ddcdf132580e87c75",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 2,
+  "file_disposition_counts": {
+    "already_merged_exact": 2
+  },
+  "evidence_ids": [
+    "043-48",
+    "043-49"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "7312d67acc2046844adb05c10077afd6354e55ad"
+}

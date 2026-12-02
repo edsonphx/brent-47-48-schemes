@@ -1,0 +1,21 @@
+{
+  "branch": "lean/packed-witness-dimensions",
+  "source_tip": "39c688fb6879acbd2c339636e1e5e66820966bff",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "39c688fb6879acbd2c339636e1e5e66820966bff",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 1,
+  "file_disposition_counts": {
+    "already_merged_exact": 1
+  },
+  "evidence_ids": [
+    "031-40"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "e6de03647a8ab960e21d1dfa7d3c56a18e78810f"
+}

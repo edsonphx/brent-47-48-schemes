@@ -1,0 +1,23 @@
+{
+  "branch": "lean/rational-reduction-inverse",
+  "source_tip": "be77ba6fbaa20656e264b85d07875c7df723dde8",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "ab83c6648b9700f6c17e3f8640b6a8f12c8da132",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 4,
+  "file_disposition_counts": {
+    "already_represented_exact": 4
+  },
+  "evidence_ids": [
+    "010-39",
+    "010-41",
+    "011-02",
+    "011-04"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

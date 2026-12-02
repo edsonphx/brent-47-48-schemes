@@ -1,0 +1,26 @@
+{
+  "branch": "lean/receiving-normalization-production",
+  "source_tip": "e959a80cbcc88cb4db9df03374604eee9b2c8f7c",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "b4b6b45316048e696dd9261450d3a79d8894a66a",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 6,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 3
+  },
+  "evidence_ids": [
+    "042-03",
+    "023-45",
+    "023-46",
+    "042-04",
+    "024-00",
+    "042-05"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}
