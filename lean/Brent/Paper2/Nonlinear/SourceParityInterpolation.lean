@@ -62,7 +62,7 @@ theorem reconstruct (c : Fin 9 → K) (i : Fin 9) :
       ∑ j : Fin 9,(inverseNumerators i j : K)*sampleValue c j := by
   fin_cases i <;>
     norm_num [value,monomial,sDegree,rDegree,sampleS,sampleR,inverseNumerators,
-      sampleValue,Fin.sum_univ_succ] <;> ring
+      sampleValue,Fin.sum_univ_succ] <;> ring_nf <;> rfl
 
 end Ring
 
