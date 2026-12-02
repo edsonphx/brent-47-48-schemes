@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
 import Brent.Paper2.Nonlinear.CrossJetWeightedRows
-import Brent.Paper2.Nonlinear.DerivativeClosureRank
+import Brent.Paper2.Nonlinear.DerivativeClosureDescent
 import Brent.Paper2.Nonlinear.MarkedEvenCentralizer
 
 /-! Close both actual cross families by graph differentiation and exact
@@ -83,53 +83,14 @@ include o
 The descent uses a characteristic-zero common quadratic and its actual
 moving derivative, rather than a vanishing residue calculation. -/
 theorem actual_cross_zeros : MarkedDescentChart.CrossZeros := by
-  let b := physicalBase o
-  let l := graphRoot o
-  let m := graphOther o
-  let p := rulingRatio b
-  let op := GraphAxis.physical_graph_chart o 0 b.A⁻¹
-  have hO := GraphAxis.physical_graph_omega o
-  let f : Fin 2 → Fin 2 → DualNumber (L o) :=
-    fun _ g => movingDen p l m*movingShiftDet b p l m g
-  have hs : l+m= -cg b.physical := by
-    rw [← graphCg_binding o]
-    exact RankGraph.graph_sum o
-  have hp : l*m= -b.A := by
-    rw [← graphA_binding o]
-    exact RankGraph.graph_product o
-  have hD : 1+p*l≠0 := by
-    change 1+rulingRatio (physicalBase o)*graphRoot o≠0
-    rw [graph_ratio o]
-    exact GraphRankJet.left_den_ne o
-  have hd := donorRefUnit b op.graph.physical op.donor
-  have hf (h g : Fin 2) : (f h g).fst≠0 := by
-    have hdet : (movingDet b p l m g).fst≠0 := by
-      rw [movingDet_fst,SmallDet.det4_eq]
-      exact ActualMixedCubic.block_det_ne _
-        (reference_even b l) op.refL g
-    have hshift : (movingShiftDet b p l m g).fst≠0 := by
-      intro hz
-      rw [reference_det_jet b op.graph.physical hd hO p l m g] at hdet
-      simp [TrivSqZeroExt.fst_mul,hz] at hdet
-    change (movingDen p l m*movingShiftDet b p l m g).fst≠0
-    rw [TrivSqZeroExt.fst_mul,movingDen_fst]
-    exact mul_ne_zero hD hshift
-  apply crossZeros_of_graph_rank_and_binding o
+  obtain ⟨f,hf,hbind⟩ := DerivativeClosure.graph_archive_normalization o
+    (GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹)
+    (GraphAxis.physical_graph_omega o)
+  exact crossZeros_of_graph_rank_and_binding o
     (fun h g => (GraphCertificate.actual_graph_common_zeros o h g).1)
     (fun h g => (GraphCertificate.actual_graph_common_zeros o h g).2)
-    (actual_rank_zero o) f hf
-  intro h g
-  have hea : (actualAxisData b h g (CrossPolynomialOperator.other g)).ea+
-      p*(actualAxisData b h g (CrossPolynomialOperator.other g)).ec=0 :=
-    actual_boundary_ratio b op.graph op.donor op.ruling op.p0
-  change physicalCommonJet b h g l m=
-    f h g • (dj (block (Om b.physical) g) 0 *
-      axisJetBlock b (GraphRankJet.p o) l m h g *
-      dj (block (fixedGauge b) (CrossPolynomialOperator.other g)) 0)
-  rw [physical_common_mobius b h g l m op.distinct hs hp hea]
-  change movingDen p l m • archiveJet b h g l m=_
-  rw [(MovingArchiveAxisTransport.actual_archive_axis_binding o h g).1,smul_smul]
-  rw [← graph_ratio o] <;> rfl
+    (actual_rank_zero o) (fun _ g => f g) (fun _ g => hf g)
+    (fun h g => hbind h g (MovingArchiveAxisTransport.actual_archive_axis_binding o h g))
 
 /-- The second original odd slice commutes with the square of the
 actual cyclic generator, without an odd-commutator premise. -/
