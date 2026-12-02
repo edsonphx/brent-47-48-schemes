@@ -13,9 +13,13 @@ variable {F G : Type*} [Field F] [Field G] [CharZero F] [CharZero G]
 variable (f : F →+* G)
 
 @[simp] theorem add_map {I J : Type*} (A B : Matrix I J F) :
-    (A+B).map f=A.map f+B.map f := Matrix.map_add _ _ _
+    (A+B).map f=A.map f+B.map f := by
+  ext i j
+  exact map_add f _ _
 @[simp] theorem sub_map {I J : Type*} (A B : Matrix I J F) :
-    (A-B).map f=A.map f-B.map f := Matrix.map_sub _ _ _
+    (A-B).map f=A.map f-B.map f := by
+  ext i j
+  exact map_sub f _ _
 
 @[simp] theorem refR_map (b : GraphBase F) (x : F) :
     (refR b x).map f=refR (mapGraph f b) (f x) := by
@@ -119,13 +123,52 @@ theorem boundaryRow_map (b : GraphBase F) (g : Gauge F) (i : Fin 3) (j : Fin 4) 
     f (boundaryRow b g i j)=boundaryRow (mapGraph f b) (mapGauge f g) i j := by
   by_cases hi : i=1
   · simp [boundaryRow,hi]
-  · have hY : (cache (g.V*g.J*boundaryVector b i)).map f=
-        cache ((mapGauge f g).V*(mapGauge f g).J*boundaryVector (mapGraph f b) i) := by
-      simp [mapGauge,Matrix.map_mul,boundaryVector_map]
-    have hY0 (a c : Fin 2) := congrFun (congrFun hY a) c
-    simp only [entry_map] at hY0
-    fin_cases j <;> simp [boundaryRow,hi,mapGauge,mapGraph,
-      Matrix.map_mul,Matrix.map_one,← entry_map f,boundaryVector_map]
+  · let g' := mapGauge f g
+    let b' := mapGraph f b
+    let Y := cache (g.V*g.J*boundaryVector b i)
+    let Y' := cache (g'.V*g'.J*boundaryVector b' i)
+    have hY : Y.map f=Y' := by
+      simp [Y,Y',g',b',mapGauge,Matrix.map_mul,boundaryVector_map]
+    have hYij (a c : Fin 2) : f (Y a c)=Y' a c :=
+      congrFun (congrFun hY a) c
+    let beta := Y 0 1/g.B 0 1
+    let beta' := Y' 0 1/g'.B 0 1
+    have hbeta : f beta=beta' := by
+      unfold beta beta'
+      rw [map_div₀,hYij]
+      rfl
+    let alpha := Y 0 0-beta*g.B 0 0
+    let alpha' := Y' 0 0-beta'*g'.B 0 0
+    have halpha : f alpha=alpha' := by
+      unfold alpha alpha'
+      rw [map_sub,map_mul,hYij,hbeta]
+      rfl
+    let e := (2*alpha+b.z*g.h*beta/(b.z+1))/g.lv
+    let e' := (2*alpha'+b'.z*g'.h*beta'/(b'.z+1))/g'.lv
+    have he : f e=e' := by
+      simp only [e,e',map_div₀,map_add,map_mul,map_ofNat,map_one,halpha,hbeta]
+      rfl
+    let B := (alpha+g.h*beta) • (1 : M2)-((b.z+1)*beta) • g.Bo
+    let B' := (alpha'+g'.h*beta') • (1 : M2)-((b'.z+1)*beta') • g'.Bo
+    have hB : B.map f=B' := by
+      simp only [B,B',sub_map,smul_map,map_add,map_mul,map_one,Matrix.map_one,halpha,hbeta]
+      rfl
+    let Ao := cache (inv (g.Vo*g.J)*(g.lv⁻¹ • adj B-e • g.Vo))
+    let Ao' := cache (inv (g'.Vo*g'.J)*(g'.lv⁻¹ • adj B'-e' • g'.Vo))
+    have hAo : Ao.map f=Ao' := by
+      simp only [Ao,Ao',cache_map,Matrix.map_mul,inv_map,sub_map,smul_map,
+        map_inv₀,adj_map,hB,he]
+      rfl
+    have hAoij (a c : Fin 2) : f (Ao a c)=Ao' a c :=
+      congrFun (congrFun hAo a) c
+    simp only [boundaryRow,hi,if_false]
+    change f ((![e,Ao 0 0,Ao 0 1,Ao 1 0] : Fin 4 → F) j)=
+      (![e',Ao' 0 0,Ao' 0 1,Ao' 1 0] : Fin 4 → G) j
+    fin_cases j
+    · exact he
+    · exact hAoij 0 0
+    · exact hAoij 0 1
+    · exact hAoij 1 0
 
 theorem mixing_map (b : GraphBase F) (g : Gauge F) (eta : Fin 3 → F) (i : Fin 3) (j : Fin 4) :
     f (mixing b g eta i j)=mixing (mapGraph f b) (mapGauge f g) (f ∘ eta) i j := by
