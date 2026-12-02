@@ -41,13 +41,15 @@ def coefficient (B C : M4 (K:=K)) (i : Fin 5) : K :=
 def coeffP (p : Base K) := coefficient (DonorPolynomial.P p 0) (DonorPolynomial.P p 1)
 
 def polynomialP (p : Base K) : Polynomial K :=
-  SmallDet.det4 ((DonorPolynomial.P p 0).map Polynomial.C+
-    Polynomial.X • (DonorPolynomial.P p 1).map Polynomial.C)
+  SmallDet.det4 ((DonorPolynomial.P p 0).map (Polynomial.C : K →+* Polynomial K)+
+    (Polynomial.X : Polynomial K) •
+      (DonorPolynomial.P p 1).map (Polynomial.C : K →+* Polynomial K))
 
 /-- The full polynomial equality is verified by row multilinearity
 with the entries of the two matrices kept opaque. -/
 theorem pencil_expansion (B C : M4 (K:=K)) :
-    SmallDet.det4 (B.map Polynomial.C+Polynomial.X • C.map Polynomial.C)=
+    SmallDet.det4 (B.map (Polynomial.C : K →+* Polynomial K)+
+      (Polynomial.X : Polynomial K) • C.map (Polynomial.C : K →+* Polynomial K))=
       ∑ i : Fin 5,Polynomial.C (coefficient B C i)*Polynomial.X^i.val := by
   simp [coefficient,rowChoose,SmallDet.det4,SmallDet.det3,Fin.sum_univ_succ,
     Matrix.submatrix_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.map_apply,
@@ -103,11 +105,11 @@ def remainder1 (p : Base K) : K :=
     ((cgNum p)^2*cgDen p+p.A*(cgDen p)^3)*coeffP p 3-
     ((cgNum p)^3+2*p.A*cgNum p*(cgDen p)^2)*coeffP p 4
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Denominator-cleared remainder, constant coordinate.
 The square factorization is the compact form of the original
 nine source-coefficient identities. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem remainder0_factor (p : Base K) :
     remainder0 p=common p*prototype0 p := by
   simp [remainder0,common,prototype0,graphSquare,sourceSquareRoot,pp,qq,pqPlus,pqMinus,
@@ -118,9 +120,9 @@ theorem remainder0_factor (p : Base K) :
     Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ]
   ring
 
-/-- Denominator-cleared remainder, linear coordinate. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Denominator-cleared remainder, linear coordinate. -/
 theorem remainder1_factor (p : Base K) :
     remainder1 p=common p*prototype1 p := by
   simp [remainder1,common,prototype1,graphSquare,sourceSquareRoot,pp,qq,pqPlus,pqMinus,
@@ -141,9 +143,9 @@ def v1 (p : Base K) : K :=
   cgDen p*(ratioDen p*b1 p+ratioNum p*b0 p)-
     cgNum p*ratioNum p*b1 p
 
-/-- Only the four graph variables occur in this identity. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Only the four graph variables occur in this identity. -/
 theorem graph_proportionality (p : Base K) :
     prototype0 p*v1 p=prototype1 p*v0 p := by
   simp [prototype0,prototype1,graphSquare,v0,v1,ratioNum,ratioDen,

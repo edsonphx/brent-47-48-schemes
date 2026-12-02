@@ -773,5 +773,14 @@
     "audits": [
       "DonorDivisionWordDataAudit"
     ]
+  },
+  {
+    "name": "donor-determinant-remainder",
+    "targets": [
+      "Brent.Paper2.Nonlinear.RulingDeterminant"
+    ],
+    "audits": [
+      "RulingDeterminantAudit"
+    ]
   }
 ]
