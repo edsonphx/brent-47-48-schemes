@@ -96,7 +96,7 @@ theorem moving_certificate {b : GraphBase K} {v : Input K} {l m : K}
     traceCertificate (movingR b l (rootDot p l m)) (movingR b m (rootDot p m l))
       (movingLref b l (rootDot p l m)) (movingLref b m (rootDot p m l))
       (dj (weightedZ b) 0) (constantJet (1/2 : K)) c d
-      (constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))) 0=0 := by
+      (constantJet (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0))) 0=0 := by
   dsimp only
   let p := rulingRatio b
   let e := jetEval p l m c d
@@ -152,17 +152,17 @@ theorem moving_normalized_trace {b : GraphBase K} {v : Input K} {l m : K}
     rw [show Rx*Ri=dj 1 0 from movingJ0_inverse b l dx o.refL,dj_one]
   have he := moving_certificate o hO hs hp c d
   change traceCertificate Rx Ry Lx Ly Z (constantJet (1/2 : K)) c d
-    (constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))) 0=0 at he
+    (constantJet (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0))) 0=0 at he
   unfold traceCertificate at he
   rw [hnum_binding Ry Ly Z Lj d hm,
     jnum_binding Rx Lx Z Li Ri _ c hl hx] at he
   change (Rx.det*Ry.det*Lx.det*Ly.det)*
     (((block Rx 0).det*(block Ry 0).det*
-      constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0)))*
+      constantJet (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0)))*
       traceGap ((Ly.det • H (movingRef b m dy) d)*
         ((Lx.det*Rx.det^2) • J (movingRef b l dx) c))-
       (Ly.det*(Lx.det*Rx.det^2))*d*0)=0 at he
-  rw [mul_zero,sub_zero,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
+  simp only [mul_zero,sub_zero,Matrix.smul_mul,Matrix.mul_smul,smul_smul,
     Agent25SpectralTrace.gap_smul] at he
   have hRx : Rx.det.fst≠0 := by
     change jetFst Rx.det≠0
@@ -183,17 +183,17 @@ theorem moving_normalized_trace {b : GraphBase K} {v : Input K} {l m : K}
   have hbX : (block Rx 0).det.fst≠0 := by
     change jetFst (block Rx 0).det≠0
     rw [RingHom.map_det,map_block]
-    simpa [Rx] using CubicBalance.block_det_ne _ (SourceAffineBinding.reference_even b l) o.refL 0
+    simpa [Rx] using ActualMixedCubic.block_det_ne _ (SourceAffineBinding.reference_even b l) o.refL 0
   have hbY : (block Ry 0).det.fst≠0 := by
     change jetFst (block Ry 0).det≠0
     rw [RingHom.map_det,map_block]
-    simpa [Ry] using CubicBalance.block_det_ne _ (SourceAffineBinding.reference_even b m) o.refR 0
+    simpa [Ry] using ActualMixedCubic.block_det_ne _ (SourceAffineBinding.reference_even b m) o.refR 0
   have hpf := SpectralCofactorTraceBinding.omega_pf_unit b hO 0
   have h1 : (Rx.det*Ry.det*Lx.det*Ly.det).fst≠0 := by
     simp only [TrivSqZeroExt.fst_mul]
     exact mul_ne_zero (mul_ne_zero (mul_ne_zero hRx hRy) hLx) hLy
   have h2 : ((block Rx 0).det*(block Ry 0).det*
-      constantJet (SourceAlternating.pf (CubicBalance.block (Om b.physical) 0))).fst≠0 := by
+      constantJet (SourceAlternating.pf (CrossPolynomialOperator.block (Om b.physical) 0))).fst≠0 := by
     simp only [TrivSqZeroExt.fst_mul]
     exact mul_ne_zero (mul_ne_zero hbX hbY) hpf
   have h3 : (Ly.det*(Lx.det*Rx.det^2)).fst≠0 := by
