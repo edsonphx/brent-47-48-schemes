@@ -1184,5 +1184,34 @@
     "audits": [
       "ActualAnchorWitnessProductAudit"
     ]
+  },
+  {
+    "name": "rational-physical-entry-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualCyclicReference",
+      "Brent.Paper2.Residual.GradedSpectralCoordinates",
+      "Brent.Paper2.Residual.RationalAnchorBasis",
+      "Brent.Paper2.Residual.RationalAnchorCoefficientReduction",
+      "Brent.Paper2.Residual.RationalAnchorCyclicData",
+      "Brent.Paper2.Residual.RationalAnchorData",
+      "Brent.Paper2.Residual.RationalAnchorPhysical",
+      "Brent.Paper2.Residual.RationalAnchorPowerReduction",
+      "Brent.Paper2.Residual.RationalAnchorSlices",
+      "Brent.Paper2.Residual.RationalAnchorTypes",
+      "Brent.Paper2.Residual.RationalNormal",
+      "Brent.Paper2.Residual.RationalPhysicalJacobianData",
+      "Brent.Paper2.Residual.RationalPhysicalJacobianReduction",
+      "Brent.Paper2.Residual.RationalReductionArithmetic",
+      "Brent.Paper2.Residual.RationalReductionInverse",
+      "Brent.Paper2.Residual.RationalReductionMatrixBinding"
+    ],
+    "audits": [
+      "ActualCyclicReferenceAudit",
+      "RationalAnchorPowerReductionAudit",
+      "RationalPhysicalJacobianReductionAudit",
+      "RationalReductionArithmeticAudit",
+      "RationalReductionInverseAudit",
+      "RationalReductionMatrixBindingAudit"
+    ]
   }
 ]

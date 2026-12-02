@@ -730,3 +730,17 @@ import Brent.Paper2.Nonlinear.TangentPolarReduction
 import Brent.Paper2.Nonlinear.TangentPolynomialData
 import Brent.Paper2.Nonlinear.FirstJetCrossSourceDegree
 import Brent.Paper2.Nonlinear.FirstJetTraceFactors
+import Brent.Paper2.Residual.ActualCyclicReference
+import Brent.Paper2.Residual.GradedSpectralCoordinates
+import Brent.Paper2.Residual.RationalAnchorBasis
+import Brent.Paper2.Residual.RationalAnchorCoefficientReduction
+import Brent.Paper2.Residual.RationalAnchorCyclicData
+import Brent.Paper2.Residual.RationalAnchorData
+import Brent.Paper2.Residual.RationalAnchorPowerReduction
+import Brent.Paper2.Residual.RationalAnchorSlices
+import Brent.Paper2.Residual.RationalAnchorTypes
+import Brent.Paper2.Residual.RationalPhysicalJacobianData
+import Brent.Paper2.Residual.RationalPhysicalJacobianReduction
+import Brent.Paper2.Residual.RationalReductionArithmetic
+import Brent.Paper2.Residual.RationalReductionInverse
+import Brent.Paper2.Residual.RationalReductionMatrixBinding

@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.RationalPhysicalJacobianData
 import Brent.Paper2.Residual.RationalAnchorBasis
 
 /-! Recover the rational normal by solving the original 64-coordinate
@@ -38,7 +39,6 @@ def velocityOf (v : Fin 64 → Rat) (g : Fin 2) (k : I) : M :=
     ∑ j : Fin 4, correction v k (Fin.ofNat 8 (4*g.val+j.val)) •
       basis g (Fin.ofNat 8 (2*j.val+parity k)))
 
-def retained := ActualAnchor.retained
 def residualOf (v : Fin 64 → Rat) (i : Fin 144) : Rat :=
   let k := retained (Fin.ofNat 6 (i.val/24))
   let j : Fin 32 := ⟨8+i.val%24,by omega⟩

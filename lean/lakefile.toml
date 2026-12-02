@@ -299,3 +299,21 @@ name = "ActualAnchorPowerTableBindingAudit"
 
 [[lean_lib]]
 name = "ActualAnchorWitnessProductAudit"
+
+[[lean_lib]]
+name = "ActualCyclicReferenceAudit"
+
+[[lean_lib]]
+name = "RationalAnchorPowerReductionAudit"
+
+[[lean_lib]]
+name = "RationalPhysicalJacobianReductionAudit"
+
+[[lean_lib]]
+name = "RationalReductionArithmeticAudit"
+
+[[lean_lib]]
+name = "RationalReductionInverseAudit"
+
+[[lean_lib]]
+name = "RationalReductionMatrixBindingAudit"
