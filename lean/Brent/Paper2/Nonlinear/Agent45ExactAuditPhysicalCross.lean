@@ -10,6 +10,7 @@ open MvPolynomial CrossPolynomialOperator
 open Agent30OddRankSource
 open GenericCrossRank128 (axisColumn polyRow80 actual witness lift_actual actual_cubic actual_interior_row map_row80)
 noncomputable section
+local instance : DecidableEq K := Classical.decEq K
 
 theorem actual_kernel (g : Fin 2) (v : Fin 160 → K)
     (interior : ∀ i : Fin 48,
@@ -43,8 +44,6 @@ open Receiving PhysicalSource
 open Receiving.ActualCrossReduction Receiving.ActualCrossQuotient
 open Receiving.ActualGenericCrossRows
 open Agent34PhysicalUnits
-
-local instance : DecidableEq K := Classical.decEq K
 
 theorem physical_vector_zero (ha : ActualGenericCrossClosure.axes)
     (h g : Fin 2) :
