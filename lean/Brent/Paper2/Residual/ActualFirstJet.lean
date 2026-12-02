@@ -249,6 +249,81 @@ theorem actual_odd_jet_zero (g : Fin 2) :
       (PhysicalReference.rulingRatio b) actualReferenceDot g=0 :=
   actual_full_odd_jet actual_cross_jet g
 
+/-- Unscaled derivative of the actual even normalizing slice in
+the fixed vertex frame, not an independently chosen matrix. -/
+def vertexReferenceDot (g : Fin 2) : M4 (K:=K) :=
+  CubicBalance.blockAt
+    (FirstJetTrace.evenTransformedDot b (PhysicalReference.rulingRatio b) 1) g g
+
+/-- Actual quotient derivative. The right normalizer moves in the
+opposite parity block. Both unscaled terms are retained. -/
+def vertexOddNormalizedDot (h g : Fin 2) : M4 (K:=K) :=
+  (CubicBalance.blockAt
+      (FirstJetPath.transformedDot b (PhysicalReference.rulingRatio b) h) g (1-g)-
+    FirstJetNormalizedDiagonal.Ndiag p h*vertexReferenceDot (1-g))*
+    FirstJetNormalizedDiagonal.invDiag p
+
+private theorem block_smul_jet (a : K) (M : M8 (K:=K)) (g k : Fin 2) :
+    CubicBalance.blockAt (a • M) g k=a • CubicBalance.blockAt M g k := by
+  ext i j
+  rfl
+
+theorem vertexReferenceDot_scaled (g : Fin 2) :
+    EtaDivisionData.etaDen p • vertexReferenceDot g=actualReferenceDot g := by
+  unfold vertexReferenceDot actualReferenceDot
+  rw [← block_smul_jet,actual_even_transformed_binding]
+
+/-- The archive factor multiplies the entire quotient derivative
+including the derivative of the normalizer. -/
+theorem vertexOddNormalizedDot_scaled (h g : Fin 2) :
+    EtaDivisionData.etaDen p • vertexOddNormalizedDot h g=
+      FirstJetNormalizedDiagonal.normalizedDot b
+        (PhysicalReference.rulingRatio b) actualReferenceDot h g := by
+  unfold vertexOddNormalizedDot FirstJetNormalizedDiagonal.normalizedDot
+  rw [← Matrix.smul_mul,smul_sub,← Matrix.mul_smul,vertexReferenceDot_scaled,
+    ← block_smul_jet,actual_transformed_binding]
+
+/-- Leibniz derivative of the unscaled normalized odd commutator
+at the actual vertex. The same moving reference is used in all
+four products. -/
+def vertexOddCommutatorDot (g : Fin 2) : M4 (K:=K) :=
+  vertexOddNormalizedDot 0 g*FirstJetNormalizedDiagonal.Ndiag p 1+
+    FirstJetNormalizedDiagonal.Ndiag p 0*vertexOddNormalizedDot 1 (1-g)-
+    vertexOddNormalizedDot 1 g*FirstJetNormalizedDiagonal.Ndiag p 0-
+    FirstJetNormalizedDiagonal.Ndiag p 1*vertexOddNormalizedDot 0 (1-g)
+
+theorem vertexOddCommutatorDot_scaled (g : Fin 2) :
+    EtaDivisionData.etaDen p • vertexOddCommutatorDot g=
+      FirstJetNormalizedDiagonal.commutatorDotAt b
+        (PhysicalReference.rulingRatio b) actualReferenceDot g := by
+  have hl (h k e : Fin 2) :
+      EtaDivisionData.etaDen p •
+        (vertexOddNormalizedDot h e*FirstJetNormalizedDiagonal.Ndiag p k)=
+      FirstJetNormalizedDiagonal.normalizedDot b
+        (PhysicalReference.rulingRatio b) actualReferenceDot h e*
+        FirstJetNormalizedDiagonal.Ndiag p k := by
+    rw [← Matrix.smul_mul,vertexOddNormalizedDot_scaled]
+  have hr (h k e : Fin 2) :
+      EtaDivisionData.etaDen p •
+        (FirstJetNormalizedDiagonal.Ndiag p k*vertexOddNormalizedDot h e)=
+      FirstJetNormalizedDiagonal.Ndiag p k*
+        FirstJetNormalizedDiagonal.normalizedDot b
+          (PhysicalReference.rulingRatio b) actualReferenceDot h e := by
+    rw [← Matrix.mul_smul,vertexOddNormalizedDot_scaled]
+  simp only [vertexOddCommutatorDot,FirstJetNormalizedDiagonal.commutatorDotAt,
+    smul_sub,smul_add,hl,hr]
+
+/-- All entries of both unscaled physical diagonal parity blocks
+vanish. No extra ruling, cross-jet, or spectral hypothesis remains
+in this transport step. -/
+theorem vertex_odd_commutator_zero (g : Fin 2) :
+    vertexOddCommutatorDot g=0 := by
+  have hz := (vertexOddCommutatorDot_scaled g).trans (actual_odd_jet_zero g)
+  ext i j
+  have he := congrArg (fun M : M4 (K:=K) => M i j) hz
+  simp only [Matrix.smul_apply,smul_eq_mul,Matrix.zero_apply] at he
+  exact (mul_eq_zero.mp he).resolve_left ActualOddElimination.etaDen_nonzero
+
 /-- Constant point of the actual first-order family, in the same
 fixed vertex gauge as the two transformed derivative identities. -/
 theorem actual_diagonal_base (h : Fin 4) :
