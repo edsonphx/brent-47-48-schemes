@@ -1,4 +1,5 @@
 import Brent.Paper2.Archive.TransportCheck
+import Brent.Paper2.Archive.Transport.Base64Certificate
 import Brent.Paper2.Archive.Transport.Packed0
 import Brent.Paper2.Archive.Transport.Packed1
 import Brent.Paper2.Archive.Transport.Packed2
@@ -15,29 +16,6 @@ polynomials. Compression affects only data representation: every
 algebraic identity is independently checked by SparseRat in Lean. -/
 namespace Brent.Paper2.Archive.ActualTransport
 open SparseRat TransportCheck
-
-def payload : String :=
-  packed0 ++ packed1 ++ packed2 ++ packed3 ++ packed4 ++ packed5 ++ packed6 ++ packed7
-
-def digit64 (c : Nat) : Nat :=
-  if 65≤c ∧ c≤90 then c-65
-  else if 97≤c ∧ c≤122 then c-97+26
-  else if 48≤c ∧ c≤57 then c-48+52
-  else if c=43 then 62 else 63
-
-def decode64 (s : String) : Array Nat := Id.run do
-  let mut a : Array Nat := #[]
-  let mut x := 0
-  let mut n := 0
-  for c in s.toList do
-    if c != '=' then
-      x := 64*x+digit64 c.toNat
-      n := n+6
-      if n≥8 then
-        n := n-8
-        a := a.push (x / 2^n)
-        x := x % 2^n
-  return a
 
 def decompress (a : Array Nat) : Array Nat := Id.run do
   let mut out : Array Nat := #[]
@@ -150,10 +128,8 @@ def valid (s x : Factored) : Bool :=
 
 -- Each closed check is reduced independently by the kernel. Avoid
 -- duplicating the full decision reduction in the tactic elaborator.
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem encoded_size : (decode64 payload).size=12263 := by
-  decide +kernel
+private theorem encoded_size : (decode64 payload).size=12263 :=
+  Base64Certificate.encoded_size
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

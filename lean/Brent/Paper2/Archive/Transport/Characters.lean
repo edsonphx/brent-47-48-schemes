@@ -338,4 +338,36 @@ theorem payload_chars :
   simp only [String.toList_append, payloadChars,
     packed0_chars, packed1_chars, packed2_chars, packed3_chars, packed4_chars, packed5_chars, packed6_chars, packed7_chars]
 
+
+private theorem packed0_nonpadding :
+    (packed0Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed1_nonpadding :
+    (packed1Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed2_nonpadding :
+    (packed2Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed3_nonpadding :
+    (packed3Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed4_nonpadding :
+    (packed4Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed5_nonpadding :
+    (packed5Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed6_nonpadding :
+    (packed6Chars.filter (fun c => c != '=')).length = 2048 := by decide +kernel
+
+private theorem packed7_nonpadding :
+    (packed7Chars.filter (fun c => c != '=')).length = 2015 := by decide +kernel
+
+theorem payload_nonpadding_count :
+    ((packed0 ++ packed1 ++ packed2 ++ packed3 ++ packed4 ++ packed5 ++ packed6 ++ packed7).toList.filter
+      (fun c => c != '=')).length = 16351 := by
+  rw [payload_chars]
+  simp only [payloadChars, List.filter_append, List.length_append,
+    packed0_nonpadding, packed1_nonpadding, packed2_nonpadding, packed3_nonpadding, packed4_nonpadding, packed5_nonpadding, packed6_nonpadding, packed7_nonpadding]
+
 end Brent.Paper2.Archive.ActualTransport.Characters

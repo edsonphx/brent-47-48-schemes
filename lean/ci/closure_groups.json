@@ -318,12 +318,13 @@
     ]
   },
   {
-    "name": "transport-characters",
+    "name": "transport-byte-foundations",
     "targets": [
-      "Brent.Paper2.Archive.Transport.Characters"
+      "Brent.Paper2.Archive.Transport.Base64Certificate"
     ],
     "audits": [
-      "ArchiveTransportCharactersAudit"
+      "ArchiveTransportCharactersAudit",
+      "ArchiveTransportBase64Audit"
     ]
   }
 ]
