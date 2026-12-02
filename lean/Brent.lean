@@ -124,7 +124,6 @@ import Brent.Paper2.Spectral.JointProjectors
 import Brent.Paper2.Spectral.MatrixPolynomial
 import Brent.Paper2.Spectral.OrderedRootLift
 import Brent.Paper2.Spectral.PairedFrames
-import Brent.Paper2.Spectral.PairedImage
 import Brent.Paper2.Spectral.PolynomialCongruence
 import Brent.Paper2.Spectral.ProjectorReduction
 import Brent.Paper2.Spectral.ProjectorTransport

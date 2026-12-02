@@ -5,14 +5,13 @@ import Brent.Paper2.Geometry.AffinePrimeImage
 import Brent.Paper2.Geometry.LocalSpectralRecovery
 import Brent.EmbeddingDimension
 import Brent.Paper2.Spectral.ReferenceFrame
-import Brent.Paper2.Spectral.PairedImage
 import Lean.Util.CollectAxioms
 
 /-! Signature and transitive axiom checks for rational marked images,
 ordered algebraic root covers, local spectral recovery, embedding dimension,
 and paired matrix frames.
 
-Every public declaration in the eight modules has an explicit signature
+Every public declaration in the seven modules has an explicit signature
 check and axiom receipt. The module selection also includes private lemmas,
 structure projections, instances, and generated helpers. -/
 
@@ -80,7 +79,6 @@ structure projections, instances, and generated helpers. -/
 #check @Brent.Paper2.Spectral.ReferenceFrame.rightUnit_val
 #check @Brent.Paper2.Spectral.ReferenceFrame.reference_rows
 #check @Brent.Paper2.Spectral.ReferenceFrame.projector_reference_factor
-#check @Brent.Paper2.Spectral.PairedFrames.flatten_image_eq
 
 #print axioms Brent.Paper2.Geometry.imagePrimeB
 #print axioms Brent.Paper2.Geometry.imagePrimeC
@@ -146,7 +144,6 @@ structure projections, instances, and generated helpers. -/
 #print axioms Brent.Paper2.Spectral.ReferenceFrame.rightUnit_val
 #print axioms Brent.Paper2.Spectral.ReferenceFrame.reference_rows
 #print axioms Brent.Paper2.Spectral.ReferenceFrame.projector_reference_factor
-#print axioms Brent.Paper2.Spectral.PairedFrames.flatten_image_eq
 
 open Lean in
 run_cmd do
@@ -158,8 +155,7 @@ run_cmd do
     `Brent.Paper2.Geometry.AffinePrimeImage,
     `Brent.Paper2.Geometry.LocalSpectralRecovery,
     `Brent.EmbeddingDimension,
-    `Brent.Paper2.Spectral.ReferenceFrame,
-    `Brent.Paper2.Spectral.PairedImage
+    `Brent.Paper2.Spectral.ReferenceFrame
   ]
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let declarations := env.constants.fold (init := #[]) fun names name _ =>
