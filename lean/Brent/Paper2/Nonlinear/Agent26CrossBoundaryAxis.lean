@@ -8,7 +8,8 @@ No vanishing of the reduced coefficient is used. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent26CrossBoundary
 open PhysicalSource ActualNumerators ActualCubic ActualCrossReduction
 open PhysicalReference (refR refU refJ0 refJ1)
-open ActualDonorCancellation
+open ActualDonorCancellation CubicBalance
+noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def axisT (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2) : M8 :=
@@ -71,9 +72,10 @@ theorem left_axis_clear (b : GraphBase K) (v : Input K) (l m : K)
       (chartCoeff b l m).ccd • axisLinear b v l m h -
       (chartCoeff b l m).c • axisCubic b v l m h := by
   rw [left_axis,smul_sub,smul_smul]
-  congr 1
-  congr 1
-  field_simp [hq]
+  have hs : (chartCoeff b l m).ccd *
+      ((chartCoeff b l m).c/(chartCoeff b l m).ccd) =
+      (chartCoeff b l m).c := by field_simp [hq]
+  rw [hs]
 
 /-- Reuse the actual donor pole cancellation, including all four
 mixing slots. This is a binding of axisT, not a fitted coefficient. -/
@@ -92,4 +94,5 @@ theorem axisT_clear {b : GraphBase K} {v : Input K} {l m : K}
     (actual_boundary_ratio b o.graph o.donor o.ruling o.p0)
     (actual_ruling_roots b v l m o.p0 o.sum o.prod).1
 
+end
 end Brent.Paper2.Nonlinear.Receiving.Agent26CrossBoundary
