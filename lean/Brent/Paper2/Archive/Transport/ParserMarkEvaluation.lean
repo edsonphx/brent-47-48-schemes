@@ -223,6 +223,29 @@ theorem mark_dictionary_getD (i : Nat) : mark (dictionary.getD i []) = sourceMar
     exact congrArg (fun xs : List Nat => mark (parsePoly xs)) (lines_getD i)
   · simp only [dif_neg hi, if_neg hi, mark, List.map_nil, List.sum_nil]
 
+-- Replay the original decoded dictionary directly from its already
+-- certified delimiter-free text. This avoids re-running decompression
+-- whenever a polynomial product is reduced inside a finite certificate.
+def dictionaryReplay : Array Poly :=
+  Array.ofFn (fun i : Fin 266 =>
+    parsePoly (TransportLineData.lineList.toArray.getD i.val []))
+
+theorem dictionaryReplay_eq : dictionaryReplay = dictionary := by
+  unfold dictionaryReplay dictionary
+  rw [TransportTextCertificate.lines_eq]
+
+/-- The exact same normalization and multiplication, over the certified
+decoded dictionary instead of re-decoding the compressed source. -/
+def expandReplay (q : Rat) (factors : List Nat) : Poly :=
+  if q=0 then [] else
+    factors.foldl (fun p i => normal (mul p (dictionaryReplay.getD i [])))
+      [(fun _ => 0,q)]
+
+theorem expandReplay_eq (q : Rat) (factors : List Nat) :
+    expandReplay q factors = expand q factors := by
+  unfold expandReplay expand
+  rw [dictionaryReplay_eq]
+
 theorem mark_expand (q : Rat) (factors : List Nat) :
     mark (expand q factors) = q * (factors.map sourceMark).prod := by
   by_cases hq : q = 0
