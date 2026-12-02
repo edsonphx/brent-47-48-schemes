@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.FirstJetSlotSupport
 import Brent.Paper2.Nonlinear.FirstJetSlotData
 import Brent.Paper2.Nonlinear.DonorGraphEntries
 import Brent.Paper2.Nonlinear.FirstJetResolvent
@@ -74,22 +75,6 @@ theorem projection_exact :
     projection * (!![1,1,1,1;-1,1,1,-1;2,4,4,8;8,4,16,8] :
       Matrix (Fin 4) (Fin 4) Int)=12 • 1 := by
   decide
-
-/-- Exact support of each of the 32 reduced parity-even words.
-In particular every forbidden donor coefficient vanishes. This is
-checked symbolically from the three actual polynomial matrices, not
-deduced from the four extraction evaluations. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem Zsum_slots (p : Base K) (d : Fin 2) (h i : Fin 4) :
-    12*Zsum p d h i=p.s*p.r^2*∑ j : Fin 4,slot p j*zslot p d h i j := by
-  fin_cases d <;> fin_cases h <;> fin_cases i <;>
-    simp [Zsum,zword,Lword,zslot,Zsamples,projection,slot,atDonor,
-      JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
-      DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-      DonorPolynomial.graphPoly,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
-      Matrix.mul_apply,Fin.sum_univ_succ,Matrix.smul_apply,smul_eq_mul] <;>
-    ring
 
 def dslot (p : Base K) (j : Fin 4) : K :=
   ![(p.T+1)*RulingDeterminant.j5 p*RulingDeterminant.qq p,
