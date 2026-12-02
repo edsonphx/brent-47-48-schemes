@@ -9,6 +9,16 @@
     ]
   },
   {
+    "name": "root-free-even-resolvent",
+    "targets": [
+      "Brent.Paper2.Nonlinear.RootFreeResolvent"
+    ],
+    "audits": [
+      "RootFreeEvenAudit",
+      "RootFreeResolventAudit"
+    ]
+  },
+  {
     "name": "alternating-source-pairings",
     "targets": [
       "Brent.Paper2.Nonlinear.NormalizedPairing"
