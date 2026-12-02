@@ -57,7 +57,12 @@ for m,f in mods.items():
         # The production kernel audit reads the existing Lean collector field;
         # this exact field access is not a declaration or a trust-gate bypass.
         collector_field = (re.match(r"^\s*for dependency in state\.(axioms) do\s*$", l)
-                           if f == "lean/BrentAxiomAudit.lean" else None)
+                           if f in {
+                               "lean/BrentAxiomAudit.lean",
+                               "lean/FormalSliceGeometryAxiomAudit.lean",
+                               "lean/ResidualOperatorAxiomAudit.lean",
+                               "lean/SpectralGraphReductionAxiomAudit.lean",
+                           } else None)
         for x in tokens.finditer(l):
             if collector_field and x.span()==collector_field.span(1):
                 continue

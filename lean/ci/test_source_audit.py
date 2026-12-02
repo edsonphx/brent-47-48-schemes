@@ -55,12 +55,15 @@ class SourceAuditTests(unittest.TestCase):
 
     def test_production_collector_field_is_not_an_axiom_declaration(self):
         snippet = "  for dependency in state.axioms do\n"
-        code, report = self.audit(snippet, "BrentAxiomAudit.lean")
-        self.assertEqual(code, 0)
-        self.assertEqual(report["blocking_candidates"], [])
+        for name in ["BrentAxiomAudit.lean", "FormalSliceGeometryAxiomAudit.lean",
+                     "ResidualOperatorAxiomAudit.lean", "SpectralGraphReductionAxiomAudit.lean"]:
+            with self.subTest(audit=name):
+                code, report = self.audit(snippet, name)
+                self.assertEqual(code, 0)
+                self.assertEqual(report["blocking_candidates"], [])
+                code, _ = self.audit(snippet + "axiom fake : True\n", name)
+                self.assertEqual(code, 1)
         code, _ = self.audit(snippet)
-        self.assertEqual(code, 1)
-        code, _ = self.audit(snippet + "axiom fake : True\n", "BrentAxiomAudit.lean")
         self.assertEqual(code, 1)
 
 if __name__ == "__main__":

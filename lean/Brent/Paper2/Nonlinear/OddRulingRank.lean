@@ -1,5 +1,4 @@
 import Brent.Paper2.Nonlinear.OddRulingOperator
-import Brent.Paper2.Closure
 import Brent.Census.Minors
 import Mathlib.Tactic.NormNum
 
@@ -28,6 +27,9 @@ theorem kernel_zero (v : Fin 448 → F) (h : operator.mulVec v=0) : v=0 := by
     funext i
     change operator.mulVec v (selected i)=0
     exact congrFun h (selected i)
-  exact Closure.mulVec_zero_of_unit_det minor (isUnit_iff_ne_zero.mpr minor_nonzero) v hm
+  have hu : IsUnit minor := (Matrix.isUnit_iff_isUnit_det minor).mpr
+    (isUnit_iff_ne_zero.mpr minor_nonzero)
+  exact (Matrix.mulVec_injective_iff_isUnit.mpr hu)
+    (hm.trans (Matrix.mulVec_zero minor).symm)
 
 end Brent.Paper2.Nonlinear.OddRuling

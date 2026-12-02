@@ -1,5 +1,4 @@
 import Brent.Paper2.Nonlinear.CrossRuling
-import Brent.Paper2.Closure
 import Mathlib.Tactic.NormNum
 
 namespace Brent.Paper2.Nonlinear.CrossRuling
