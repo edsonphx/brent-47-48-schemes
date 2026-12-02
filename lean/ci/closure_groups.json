@@ -737,11 +737,13 @@
   {
     "name": "physical-minor-source-residues",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalMinorFirstRow"
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorFirstRow",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorResidues"
     ],
     "audits": [
       "ActualAnchorNaturalMinorFirstRowAudit",
-      "ActualAnchorNaturalMinorEntryRowsAudit"
+      "ActualAnchorNaturalMinorEntryRowsAudit",
+      "ActualAnchorNaturalMinorResiduesAudit"
     ]
   },
   {
