@@ -1,0 +1,13 @@
+import Brent.Paper2.Nonlinear.FirstJetDiagonalBinding
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.etaDiagonal
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.etaDiagonal_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.reducedW_diagonal
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.total_eta_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.total_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.total_zero_of_remainder
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.coefficient_sourceAt
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.total_source_coefficients
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.trace_zero_of_z_add_one_eq_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.coefficient_zero_of_z_add_one_eq_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetDiagonalRemainder.coefficient_zero_of_samples

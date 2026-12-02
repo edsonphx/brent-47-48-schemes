@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorSourceExpansion
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.difference03_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.difference13_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.difference02_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.coefficients03_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.coefficients13_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.coefficients02_sourceBase
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.sourceSquare_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourceExpansion.sourceSquareCoefficients_sourceBase
