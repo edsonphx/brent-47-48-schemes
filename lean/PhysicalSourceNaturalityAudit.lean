@@ -1,6 +1,8 @@
 import Brent.Paper2.Nonlinear.MarkedDescentNaturality
 
-/-! Audit every public declaration in the physical source naturality module. -/
+/-! Audit every public declaration in the physical source naturality module
+and its shared matrix-negation transport law. -/
+#print axioms Brent.Paper2.MatrixScalarMap.map_neg
 #print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.entry_map
 #print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.smul_map
 #print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.transpose_map

@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.PhysicalReferenceMap
 import Brent.Paper2.Nonlinear.NormalizedPairing
-import Brent.Paper2.Nonlinear.RootFreeEven
+import Brent.Paper2.Nonlinear.RootFreeResolvent
 
 /-! Direct full-field source resolvent. The alternating pairing
 eliminates the entire inverse of the reference pencil at a graph
@@ -22,8 +22,9 @@ theorem transpose_pairing (b : PhysicalSource.Base K) (u : UnitOpen b) :
       (R b 1).transpose * Om b * D b 0 := by
   have h := congrArg Matrix.transpose (full_pairing b u 0)
   simp only [Matrix.transpose_mul,Matrix.transpose_transpose,omega_skew,
-    Matrix.mul_neg,Matrix.neg_mul,neg_inj] at h
-  simpa [mul_assoc] using h.symm
+    Matrix.mul_neg,Matrix.neg_mul] at h
+  apply neg_inj.mp
+  simpa only [mul_assoc] using h.symm
 
 theorem reference_linear (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K) :
@@ -39,7 +40,6 @@ theorem reference_linear (b : GraphBase K) (u : UnitOpen b.physical)
   rw [refR,cache_eq,Matrix.transpose_add,Matrix.transpose_smul,
     Matrix.add_mul,Matrix.smul_mul,h0,shift,Matrix.mul_add,
     Matrix.mul_smul,mul_one]
-  rfl
 
 /-- Exact polynomial division in the actual donor algebra. No
 assumption on the value of any modular commutator is involved. -/
@@ -47,10 +47,15 @@ theorem matrix_division (b : GraphBase K) (x : K) :
     shift (X b) x *
       (X b - (cg b.physical+x) • (1 : M8)) =
       Q b - (x*x+cg b.physical*x-b.A) • (1 : M8) := by
-  simp only [shift,Q,cache_eq,Matrix.add_mul,Matrix.mul_sub,
-    Matrix.mul_smul,Matrix.smul_mul,Matrix.one_mul,Matrix.mul_one,
-    smul_smul,add_smul,sub_smul]
-  module
+  have hs : X b - (cg b.physical+x) • (1 : M8) =
+      shift (X b) (-(cg b.physical+x)) := by
+    simp only [shift,neg_smul,sub_eq_add_neg]
+  rw [hs,shift_product]
+  have hc : x + -(cg b.physical+x) = -cg b.physical := by ring
+  have hx : x * -(cg b.physical+x) = -(x*x+cg b.physical*x) := by ring
+  rw [hc,hx]
+  simp only [Q,cache_eq,neg_smul,sub_smul]
+  abel
 
 theorem root_resolvent (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K)
@@ -89,17 +94,8 @@ theorem root_resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
     (href : ((refR b x).transpose * Om b.physical).det ≠ 0)
     (hs : (shift (X b) x).det ≠ 0) :
     resolvent b x=refU b x := by
-  have h : Q b = (X b-(cg b.physical+x) • (1 : M8))*shift (X b) x := by
-    have h' := matrix_division b x
-    rw [hx,zero_smul,sub_zero] at h'
-    calc
-      _ = shift (X b) x * (X b-(cg b.physical+x) • (1 : M8)) := h'.symm
-      _ = _ := by
-        simp only [shift,Matrix.add_mul,Matrix.mul_sub,Matrix.mul_smul,
-          Matrix.smul_mul,Matrix.one_mul,Matrix.mul_one,smul_smul]
-        module
-  rw [resolvent,h,mul_assoc,inv_right _ hs,mul_one,
-    root_resolvent b u hd x hx href]
+  rw [resolvent_at_donor_root b x hx hd hs,
+    root_resolvent_linear b u hd x hx href]
 
 /-- The alternating pairing binds the actual resolvent throughout
 the regular domain, not just at the two unperturbed graph roots. -/
@@ -112,7 +108,7 @@ theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
   have hc : shift (X b) x*Q b=Q b*shift (X b) x := by
     simp only [shift,Q,cache_eq,Matrix.add_mul,Matrix.mul_add,
       Matrix.sub_mul,Matrix.mul_sub,Matrix.mul_smul,Matrix.smul_mul,
-      Matrix.one_mul,Matrix.mul_one,smul_smul]
+      Matrix.one_mul,Matrix.mul_one,smul_smul,mul_assoc]
     module
   have he : A*resolvent b x=weightedZ b := by
     unfold A
