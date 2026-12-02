@@ -211,13 +211,30 @@ theorem graph_vector_zero_of_weighted
       rw [← ht]
       exact cross_diagonal_constant op hx hy hp hR hO h g s 0 0 t
 
+/-- Transfer the original integer eta denominator through the
+injective graph-field embedding, not through specialization at a
+moving-root value. This discharges the regularity premise for the
+physical constant-vector elimination. -/
+theorem graph_etaDen_nonzero :
+    EtaDivisionData.etaDen (physicalBase o).physical≠0 := by
+  let f := Agent27RankGraph.baseFieldMap o
+  have hmap : f (EtaDivisionData.etaDen Agent27RankSource.base.physical)=
+      EtaDivisionData.etaDen (physicalBase o).physical := by
+    simp only [← EtaDivisionData.etaDen_binding,EtaArchive.denominator,
+      Agent34PhysicalUnits.eta_eval_map]
+    rw [Agent31GraphRankPhysical.physicalBase,Agent31GraphRankPhysical.physical_map]
+    congr 1
+    funext i
+    fin_cases i <;> rfl
+  rw [← hmap]
+  exact mapped_ne f _ ordered_etaDen_nonzero
+
 /-- The same constant-vector elimination now consumes the fixed-source
 defect itself, not a second independent weighted-ruling hypothesis.
-The eta and pencil opens remain explicitly visible. -/
+Only the two pencil opens and the actual fixed-source symmetry remain. -/
 theorem graph_vector_zero_of_symmetry
     (hx : (Agent39GraphZeros.pencil (physicalBase o) (graphRoot o)).det≠0)
     (hy : (Agent39GraphZeros.pencil (physicalBase o) (graphOther o)).det≠0)
-    (he : EtaDivisionData.etaDen (physicalBase o).physical≠0)
     (h g : Fin 2)
     (hz : symmetryDefect
       (actualAxisData (physicalBase o) h g (CrossPolynomialOperator.other g))
@@ -230,7 +247,7 @@ theorem graph_vector_zero_of_symmetry
   exact graph_weighted_ruling_of_symmetry
     (physical_graph_chart o 0 (physicalBase o).A⁻¹)
     (physical_graph_sum o) (physical_graph_prod o)
-    (physical_graph_receiver o) (physical_graph_omega o) he
+    (physical_graph_receiver o) (physical_graph_omega o) (graph_etaDen_nonzero o)
     (Agent52GraphPivot.graph_ccd_nonzero o) h g hz
 
 end ActualGraph
