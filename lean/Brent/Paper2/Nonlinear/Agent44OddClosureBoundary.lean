@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.Agent44OddClosureEvaluation
 import Brent.Paper2.Nonlinear.Agent30OddRankCentralizer
+import Brent.Paper2.Nonlinear.Agent43OddBoundaryCubic
 
 /-! The physical receiving cubic on the actual finite-boundary line
 is precisely a scalar multiple of the monic boundary quadratic.
@@ -18,6 +19,7 @@ open Agent30OddRankCentralizer (secondGeneric)
 open Agent30OddRankElimination (boundaryNumerator boundaryRow)
 noncomputable section
 local instance : DecidableEq K := Classical.decEq K
+local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
 set_option maxHeartbeats 0
 
 def boundaryCubic : Polynomial K :=
@@ -59,10 +61,10 @@ theorem boundaryCubic_factor :
   apply Polynomial.funext
   intro x
   rw [boundaryCubic_eval]
-  have h := actual_interpolation (Agent34PhysicalUnits.actual_openChart 0 0) x
   simp [genericQuadratic,BoundaryQuadraticRankTransfer.quad,boundaryS,boundaryT]
-  field_simp [boundary_q2_ne]
-  linear_combination q2 (actualValue base firstRoot secondRoot)*h
+  apply mul_left_cancel₀ (show (2 : K) ≠ 0 by norm_num)
+  rw [actual_interpolation (Agent34PhysicalUnits.actual_openChart 0 0) x]
+  field_simp [boundary_q2_ne] <;> ring
 
 def boundaryOf : K →+* GenericBoundary := AdjoinRoot.of genericQuadratic
 def boundaryX : GenericBoundary := AdjoinRoot.root genericQuadratic
@@ -72,12 +74,7 @@ algebra, without a field structure or any choice of one residue. -/
 theorem boundary_cubic_zero :
     CubicReduction.eval (CubicReduction.mapCoeff boundaryOf
       (chartCoeff base firstRoot secondRoot)) boundaryX secondGeneric=0 := by
-  have h := congrArg (AdjoinRoot.mk genericQuadratic) boundaryCubic_factor
-  have hq : AdjoinRoot.mk genericQuadratic genericQuadratic=0 :=
-    (Agent30OddRankBoundary.generic_zero_iff _).2 dvd_rfl
-  rw [map_mul,hq,mul_zero] at h
-  simpa [boundaryCubic,CubicReduction.eval,CubicReduction.mapCoeff,
-    boundaryOf,boundaryX,secondGeneric,AdjoinRoot.mk_C,AdjoinRoot.mk_X] using h
+  exact Agent43OddBoundary.actual_boundary_cubic_zero
 
 theorem boundary_eval_binding (i : Fin 64) (j : Fin 448) :
     AdjoinRoot.mk genericQuadratic (boundaryRow i j)=
