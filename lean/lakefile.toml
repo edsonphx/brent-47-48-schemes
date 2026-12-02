@@ -284,3 +284,15 @@ name = "DonorCyclicNaturalityAudit"
 
 [[lean_lib]]
 name = "MarkedDonorCyclicBasisAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalEntryTransportAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorAssemblyAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalEntryBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPowerTableBindingAudit"

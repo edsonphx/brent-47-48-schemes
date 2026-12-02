@@ -1,3 +1,7 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalEntryTransport
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorAssembly
+import Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding
+import Brent.Paper2.Residual.ActualAnchorPowerTableBinding
 import Brent.Paper2.Nonlinear.CyclicAlternatingForms
 import Brent.Paper2.Nonlinear.TracefreeQuadraticDivision
 import Brent.Paper2.Nonlinear.CyclicBasisTransport

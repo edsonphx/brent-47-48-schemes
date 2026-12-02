@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding
 import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
 import Brent.Paper2.Residual.ActualAnchorPhysicalData
 import Brent.Paper2.Residual.ActualAnchorSchurComplement
@@ -32,133 +33,155 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_0 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*0+o)) = litTop i (Fin.ofNat 172 (8*0+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*0+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_1 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*1+o)) = litTop i (Fin.ofNat 172 (8*1+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*1+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_2 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*2+o)) = litTop i (Fin.ofNat 172 (8*2+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*2+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_3 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*3+o)) = litTop i (Fin.ofNat 172 (8*3+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*3+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_4 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*4+o)) = litTop i (Fin.ofNat 172 (8*4+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*4+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_5 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*5+o)) = litTop i (Fin.ofNat 172 (8*5+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*5+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_6 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*6+o)) = litTop i (Fin.ofNat 172 (8*6+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*6+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_7 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*7+o)) = litTop i (Fin.ofNat 172 (8*7+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*7+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_8 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*8+o)) = litTop i (Fin.ofNat 172 (8*8+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*8+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_9 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*9+o)) = litTop i (Fin.ofNat 172 (8*9+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*9+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_10 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*10+o)) = litTop i (Fin.ofNat 172 (8*10+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*10+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_11 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*11+o)) = litTop i (Fin.ofNat 172 (8*11+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*11+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_12 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*12+o)) = litTop i (Fin.ofNat 172 (8*12+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*12+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_13 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*13+o)) = litTop i (Fin.ofNat 172 (8*13+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*13+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_14 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*14+o)) = litTop i (Fin.ofNat 172 (8*14+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*14+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_15 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*15+o)) = litTop i (Fin.ofNat 172 (8*15+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*15+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_16 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*16+o)) = litTop i (Fin.ofNat 172 (8*16+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*16+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_17 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*17+o)) = litTop i (Fin.ofNat 172 (8*17+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*17+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_18 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*18+o)) = litTop i (Fin.ofNat 172 (8*18+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*18+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_19 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*19+o)) = litTop i (Fin.ofNat 172 (8*19+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*19+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_20 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*20+o)) = litTop i (Fin.ofNat 172 (8*20+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*20+o))
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem physical_binding_21 : ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*21+o)) = litTop i (Fin.ofNat 172 (8*21+o)) := by
-  decide +kernel
+  intro o _ i
+  exact PhysicalMinorTransport.physical_entry_eq_literal i (Fin.ofNat 172 (8*21+o))
 
 theorem physical_binding : ∀ b, b < 22 → ∀ o, o < 8 → ∀ i : Fin 172,
     physicalMinor i (Fin.ofNat 172 (8*b+o)) = litTop i (Fin.ofNat 172 (8*b+o))

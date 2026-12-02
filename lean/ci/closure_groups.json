@@ -1160,5 +1160,20 @@
       "DonorCyclicNaturalityAudit",
       "MarkedDonorCyclicBasisAudit"
     ]
+  },
+  {
+    "name": "physical-entry-natural-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalEntryTransport",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorAssembly",
+      "Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding",
+      "Brent.Paper2.Residual.ActualAnchorPowerTableBinding"
+    ],
+    "audits": [
+      "ActualAnchorNaturalEntryTransportAudit",
+      "ActualAnchorNaturalMinorAssemblyAudit",
+      "ActualAnchorPhysicalEntryBindingAudit",
+      "ActualAnchorPowerTableBindingAudit"
+    ]
   }
 ]
