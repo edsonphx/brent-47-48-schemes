@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.GaussianEliminationPreparation
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.preparedRows_get_row
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.preparedRows_get_entry
