@@ -1,4 +1,5 @@
 import Brent.Paper2.Rank.DPS
+import Brent.Paper2.OriginalJacobian
 import Brent.EmbeddingDimension
 import Brent.Census.Minors
 
@@ -7,12 +8,6 @@ the characteristic-zero upper bound. A modular nonzero determinant is
 only used to prove nonvanishing, never to prove a polynomial zero. -/
 namespace Brent.Paper2
 open scoped BigOperators
-
-abbrev V48 := Variable Vertex Term48
-abbrev E48 := EquationIndex Vertex
-
-def JInt : Matrix E48 V48 Int :=
-  fun e x => dps48Int.jacobianColumn x e.1 e.2.1 e.2.2
 
 theorem exists_integral_minor :
     ∃ (eqn : Fin 2153 → E48) (col : Fin 2153 → V48),
@@ -62,17 +57,6 @@ theorem scaled_jacobian_rank_rat_ge :
   rw [hint]
   exact dvd_zero (3 : Int)
 
-def jacScale (x : V48) : Rat :=
-  match x.2.1 with | .u => 16 | .v => 16 | .w => 1
-
-theorem scaled_column_eq (x : V48) :
-    (JInt.map (Int.cast : Int → Rat)).col x =
-      jacScale x • (fun e : E48 => (dps48 Rat).jacobianColumn x e.1 e.2.1 e.2.2) := by
-  funext e
-  obtain ⟨s,m,a⟩ := x
-  cases m <;> simp [JInt,jacScale,Decomposition.jacobianColumn_eq,dps48,
-    Matrix.col,Matrix.map_apply,Pi.smul_apply,smul_eq_mul,apply_ite] <;> ring
-
 theorem dps48_jacobian_rank_rat_ge :
     2153 ≤ Module.finrank Rat (Submodule.span Rat (Set.range
       (fun x : V48 => fun e : E48 => (dps48 Rat).jacobianColumn x e.1 e.2.1 e.2.2))) := by
@@ -93,5 +77,17 @@ theorem dps48_localDimension_le_151 :
   rw [variable_count_48] at h
   exact h.trans (WithBot.coe_le_coe.mpr (ENat.coe_le_coe.mpr
     (by have := dps48_jacobian_rank_rat_ge; omega)))
+
+/-- Exact tangent rank follows once the local-dimension lower bound
+has been established. The opposite inequality is already modular. -/
+theorem dps48_rank_of_dimension (h : 151 ≤ ringKrullDim DPS48LocalRing) :
+    Module.finrank Rat (Submodule.span Rat (Set.range
+      (fun x : V48 => fun e : E48 => (dps48 Rat).jacobianColumn
+        x e.1 e.2.1 e.2.2))) = 2153 := by
+  have hu := h.trans (pointLocalDimension_le (dps48 Rat) dps48_rat_solves)
+  rw [variable_count_48] at hu
+  have hl := dps48_jacobian_rank_rat_ge
+  norm_cast at hu
+  omega
 
 end Brent.Paper2

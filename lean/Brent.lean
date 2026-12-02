@@ -329,6 +329,7 @@ import Brent.Paper2.Geometry.AbsoluteFullTotal
 import Brent.Paper2.Residual.ActualRulingClosed
 import Brent.Paper2.Geometry.ActualJacobianKernelData
 import Brent.Paper2.Geometry.ActualJacobianRank
+import Brent.Paper2.Geometry.JacobianTangent
 import Brent.Paper2.Geometry.MarkedCoreFrameBridge
 import Brent.Paper2.Geometry.MovingCoreFrameAnchors
 import Brent.Paper2.Geometry.ActualCoreDimension
