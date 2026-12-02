@@ -6,7 +6,7 @@ formal source. The companion root occurs only to degree one.
 This is a physical identity, not an assertion of vanishing. -/
 namespace Brent.Paper2.Nonlinear.Agent72MarkedOdd
 open Agent33MarkedDescentRoots Agent33MarkedDescentField
-open Agent33MarkedDescentNaturality Agent33MarkedDescentChart
+open Agent33MarkedDescentNaturality Agent33MarkedDescentPencils Agent33MarkedDescentChart
 open Agent33MarkedDescentFinal
 open Residual Receiving
 open Receiving.ActualCrossQuotient
