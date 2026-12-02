@@ -822,5 +822,14 @@
       "ActualAnchorNaturalWitnessBorderAudit",
       "ActualAnchorNaturalWitnessBorderSumAudit"
     ]
+  },
+  {
+    "name": "actual-donor-division",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualDonorDivision"
+    ],
+    "audits": [
+      "ActualDonorDivisionAudit"
+    ]
   }
 ]
