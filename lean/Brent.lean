@@ -8,7 +8,6 @@ import Brent.Formal.PowerSeriesAdic
 import Brent.Formal.PowerSeriesNoetherian
 import Brent.Formal.SeriesJet
 import Brent.LocalDimension
-import Brent.EmbeddingDimension
 import Brent.LocalHomDimension
 import Brent.Paper2.ActualGraph
 import Brent.Paper2.Ambient.CausalODE
@@ -54,6 +53,7 @@ import Brent.Paper2.Geometry.RationalClosedPoint
 import Brent.Paper2.Geometry.RationalMark
 import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Geometry.Specialization
+import Brent.Paper2.GermFamily
 import Brent.Paper2.Graph.MarkedBaseJacobian
 import Brent.Paper2.Graph.MarkedBaseLines
 import Brent.Paper2.Graph.RelativeDerivative

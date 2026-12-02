@@ -54,4 +54,7 @@ lean_lib FormalCoordinateFoundationsAudit
 lean_lib LocalGeometryFoundationsAxiomAudit
 
 @[default_target]
+lean_lib GermFamilyAudit
+
+@[default_target]
 lean_lib BrentAxiomAudit
