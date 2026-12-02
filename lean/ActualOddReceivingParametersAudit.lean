@@ -1,7 +1,16 @@
 import Brent.Paper2.Nonlinear.ActualOddReceivingParameters
+import Brent.Paper2.Nonlinear.ActualOddMixingTransport
 
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.lambdaOne_nonzero
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.denominator_anchor
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.denominator_nonzero
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.original_multiplier
 #print axioms Brent.Paper2.Residual.ActualOddReceivingParameters.transformed_multiplier
+
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.correction_weight_exact
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.mixing_matrix_exact
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.mixing_trace_transport
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.dual_middle_coefficient
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.common_scale_nonzero
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.odd_zero_dual_even
+#print axioms Brent.Paper2.Nonlinear.ActualOddMixingTransport.odd_one_dual_even
