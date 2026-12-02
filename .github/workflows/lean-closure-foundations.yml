@@ -63,6 +63,8 @@ jobs:
               +Brent.Paper2.Geometry.FormalFamilyChain
               +Brent.Paper2.Geometry.Specialization
               +Brent.Paper2.Geometry.LocalArc
+              +Brent.Formal.BaseChange
+              +Brent.Formal.SeriesJet
               +Brent.Paper2.Formal.SmoothPoint
               +Brent.Paper2.Spectral.ReferenceFrame
               +Brent.Paper2.Spectral.PairedImage
