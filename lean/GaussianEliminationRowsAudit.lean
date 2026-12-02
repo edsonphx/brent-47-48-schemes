@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.GaussianEliminationRows
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.size_preparedRows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminateAt_eq_mapIdx
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminateAt_eq_of_rows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.pivotStep_eq_of_rows

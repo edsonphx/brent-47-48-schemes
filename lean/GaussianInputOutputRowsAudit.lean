@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.GaussianInputOutputRows
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.initialRows_size
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.initialRows_get
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.initialRows_eq_of_rows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.extractRows_eq_of_rows
