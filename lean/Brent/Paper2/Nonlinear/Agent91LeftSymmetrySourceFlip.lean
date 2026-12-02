@@ -26,6 +26,10 @@ theorem gauge_flip [DecidableEq L] (b : GraphBase L) :
 def oddTerm (t : String) : Prop :=
   (digit (t.toList.getD 0 '0')+digit (t.toList.getD 1 '0'))%2=1
 
+instance (t : String) : Decidable (oddTerm t) := by
+  unfold oddTerm
+  infer_instance
+
 theorem archive_terms_odd :
     ((denomData.splitOn ".").all (fun t => decide (oddTerm t)))=true := by
   decide
