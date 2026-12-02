@@ -10,6 +10,7 @@ namespace Brent.Paper2.Nonlinear.Agent64OddPivot
 open PhysicalSource SourceAlternating
 open Receiving Receiving.ActualCubic Receiving.ActualAffineInverse
 open Receiving.SourceAffineBinding Receiving.CubicBalance
+open PhysicalReference (refR weightedZ)
 open Receiving.FirstJetPath Receiving.Agent28OddJetClearing
 open Receiving.Agent28OddJetCoefficients
 open Receiving.Agent28OddJetAxisBinding
@@ -23,10 +24,16 @@ def quadR (A B : Matrix (Fin 4) (Fin 4) S) : S :=
   (detCoeff A B 0).cc
 
 theorem quadR_cc (A B C : Matrix (Fin 4) (Fin 4) S) :
-    (detCoeff A B C).cc=quadR A B := rfl
+    (detCoeff A B C).cc=quadR A B := by
+  simp [quadR,detCoeff,Agent28OddJetCoefficients.rowDet,SmallDet.det4,
+    SmallDet.det3,Matrix.submatrix_apply,Fin.sum_univ_succ,
+    Fin.succAbove,Fin.castSucc,Fin.succ]
 
 theorem quadR_dd (A B C : Matrix (Fin 4) (Fin 4) S) :
-    (detCoeff A B C).dd=quadR A C := rfl
+    (detCoeff A B C).dd=quadR A C := by
+  simp [quadR,detCoeff,Agent28OddJetCoefficients.rowDet,SmallDet.det4,
+    SmallDet.det3,Matrix.submatrix_apply,Fin.sum_univ_succ,
+    Fin.succAbove,Fin.castSucc,Fin.succ]
 
 theorem quadR_map (f : S →+* T) (A B : Matrix (Fin 4) (Fin 4) S) :
     f (quadR A B)=quadR (A.map f) (B.map f) := by
