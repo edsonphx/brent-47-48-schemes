@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.SpectralCofactorBilinear
 
@@ -36,15 +37,10 @@ set_option maxRecDepth 1000000 in
 theorem adj_congruence (A O : M4 (K:=K)) (hO : O.transpose= -O) :
     adj4 A*padj O*(adj4 A).transpose=
       A.det • padj (A.transpose*O*A) := by
-  rw [← SmallDet.det4_eq]
-  rw [skew_of_transpose O hO]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [adj4,padj,entries,PfaffianAdjugate.adj,PfaffianAdjugate.star,
-      SkewProduct.skew,SmallDet.det3,SmallDet.det4,Matrix.mul_apply,
-      Matrix.transpose_apply,Matrix.smul_apply,smul_eq_mul,
-      Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,
-      Fin.castSucc,Fin.succ] <;> ring
+  simp only [adj4_eq_adjugate]
+  have h := PfaffianCongruenceWords.adjugate_congruence A (entries O)
+  rw [← skew_of_transpose O hO] at h
+  exact h
 
 def cofactorForm (O Z A B : M4 (K:=K)) : K :=
   Matrix.trace (A*padj O*B.transpose*Z)
