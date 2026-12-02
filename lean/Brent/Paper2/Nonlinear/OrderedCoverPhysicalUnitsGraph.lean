@@ -92,19 +92,12 @@ theorem odd_scalar_regular (o : Fin 2) :
   reg34
 
 theorem graph_open (o : Fin 2) : Receiving.GraphReflection.GraphOpen base := by
-  obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := gauge_regular o
   exact ⟨physical_open o,
-    generic_ne (ModularRegularAt.add (ctx o) (A_regular o) (T_regular o)) (by decide),
     generic_ne (ModularRegularAt.sub (ctx o) (A_regular o) (T_regular o)) (by decide),
     generic_ne (ModularRegularAt.add (ctx o) (T_regular o)
       (ModularRegularAt.one (ctx o))) (by decide),
-    generic_ne (graph_g1_regular o) (by decide),
-    generic_ne (matrix_det (ctx o) (graphY_regular o)) (by decide),
-    generic_ne (matrix_det (ctx o) (graphY_odd_regular o)) (by decide),
     generic_ne (reflection_regular o) (by decide),
-    generic_ne (odd_scalar_regular o) (by decide),
-    generic_ne (matrix_det (ctx o) (matrix_mul (ctx o) hV hJ)) (by decide),
-    generic_ne (matrix_det (ctx o) (matrix_mul (ctx o) hVo hJ)) (by decide)⟩
+    generic_ne (odd_scalar_regular o) (by decide)⟩
 
 theorem donor_delta_nonzero (o : Fin 2) : DonorAlgebra.delta base.physical ≠ 0 :=
   Receiving.ActualDonorUnits.delta_of_reference _ (physical_open o) (donor_reference o)
