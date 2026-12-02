@@ -153,7 +153,7 @@ theorem receiving_in_frame (b : GraphBase K) (u : GraphOpen b) (a t : K)
   change OriginalTotal.upper b.physical h+mix2 (V-1) (D b.physical) h+
     mix2 (F*C) (D b.physical) h=_
   have hsum : (V-1)+F*C=transitionS b a t h-1 := by rw [← hC]; abel
-  rw [← add_assoc,← mix2_add_matrix,hsum]
+  rw [add_assoc,← mix2_add_matrix,hsum]
 
 theorem receiving_as_transport (b : GraphBase K) (u : GraphOpen b) (a t : K)
     (hQ : (Q b).det≠0)
@@ -173,8 +173,7 @@ theorem receiving_as_transport (b : GraphBase K) (u : GraphOpen b) (a t : K)
       apply mix2_congr_pair
       intro j
       rw [← receiving_in_frame b u a t hQ hu ht hl hp hg,
-        fixedFrame_pair]
-      rfl
+        fixedFrame_pair] <;> rfl
 
 /-- Actual graph-plane compatibility in characteristic zero, normalized
 at the genuine second donor reference. The only conditions are
