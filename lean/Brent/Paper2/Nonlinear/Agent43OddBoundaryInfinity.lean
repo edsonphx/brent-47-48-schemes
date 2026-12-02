@@ -175,9 +175,38 @@ local instance : DecidableEq K := Classical.decEq K
 or rank premise. The coefficients are the actual packed numerators. -/
 theorem generic_infinity_rows (i : Fin 64) :
     ∑ j : Fin 448,OddJetCoefficient.evalRow aRight (-aLeft) i j true*
-      actualVector base (Agent27RankGraph.orderedInput 0 0) firstRoot secondRoot j=0 := by
+      actualVector base (Agent34PhysicalUnits.orderedInput 0 0) firstRoot secondRoot j=0 := by
   exact actual_infinity_rows (Agent34PhysicalUnits.actual_openChart 0 0)
     Agent34PhysicalUnits.actual_ccd_nonzero i
+
+/-- The infinity rows of the generic polynomial operator are constant
+in the chart variables. Thus the actual zero row is stronger than the
+divisibility by X₀ requested by physical_kernel. -/
+theorem generic_infinity_divisibility (i : Fin 296)
+    (hi : 168 ≤ i.val) (hj : i.val < 232) :
+    polyEquation physical i ∣
+      ∑ j : Fin 448,
+        actualVector base (Agent34PhysicalUnits.orderedInput 0 0)
+          firstRoot secondRoot j • polyRow physical i j := by
+  have h104 : ¬ i.val < 104 := by omega
+  have h168 : ¬ i.val < 168 := by omega
+  let t : Fin 64 := Fin.ofNat 64 (i.val-168)
+  have hrow (j : Fin 448) :
+      polyRow physical i j =
+        MvPolynomial.C (OddJetCoefficient.evalRow aRight (-aLeft) t j true) := by
+    simp only [polyRow,row,h104,h168,hj,if_false,if_true,Data.map]
+    rw [← map_neg,← OddJetCoefficient.map_evalRow]
+    rfl
+  have hzero : (∑ j : Fin 448,
+        actualVector base (Agent34PhysicalUnits.orderedInput 0 0)
+          firstRoot secondRoot j • polyRow physical i j)=0 := by
+    simp only [hrow,MvPolynomial.smul_eq_C_mul,← map_mul,← map_sum]
+    rw [show (∑ j : Fin 448,actualVector base
+        (Agent34PhysicalUnits.orderedInput 0 0) firstRoot secondRoot j *
+        OddJetCoefficient.evalRow aRight (-aLeft) t j true)=0 by
+      simpa only [mul_comm] using generic_infinity_rows t, map_zero]
+  rw [hzero]
+  exact dvd_zero _
 
 end
 end Brent.Paper2.Nonlinear.Agent43OddBoundary
