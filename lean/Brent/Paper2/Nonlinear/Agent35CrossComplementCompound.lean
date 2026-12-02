@@ -44,9 +44,8 @@ theorem inverse_compound_transpose (A W : M4 (K:=K)) (hA : A.det ≠ 0)
       padj (A * padj W * A.transpose) := by
   have h := inverse_compound A.transpose W (by
     rw [Matrix.det_transpose]; exact hA) hW
-  rw [Matrix.det_transpose, inverse_transpose A hA,
-    Matrix.transpose_transpose, Matrix.transpose_transpose] at h
-  exact h
+  simpa only [Matrix.det_transpose, inverse_transpose A hA,
+    Matrix.transpose_transpose] using h
 
 /-- Direct coefficients of the complementary compound, without
 interpolation or determinant division. -/
