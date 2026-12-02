@@ -1,12 +1,16 @@
 import Brent.Paper2.Spectral.GraphOperators
 import Brent.Paper2.Spectral.ProjectorReduction
+import Brent.Paper2.Spectral.CompleteEigenframe
+import Brent.Paper2.Spectral.GraphComplement
+import Brent.Paper2.Spectral.TransferJacobian
 import Lean.Util.CollectAxioms
 
 /-! Focused transitive trust audit for the spectral graph chart, exact Riccati
-identities, matrix polynomial calculus, eigenframe construction, and ordered
-projector reduction. All chart, separation, unit, and reduction hypotheses
-remain explicit. This audit does not assert physical receiving compatibility
-or the unconditional DPS48 dimension theorem.
+identities, matrix polynomial calculus, ordered projector reduction, formal
+root lifting, complete eigenframes, and joint-projector graph transport.
+All chart, separation, unit, reduction, and characteristic hypotheses remain
+explicit. This audit does not assert physical receiving compatibility or the
+unconditional DPS48 dimension theorem.
 -/
 
 #check @Brent.Paper2.Spectral.InvariantGraph.chart
@@ -19,6 +23,20 @@ or the unconditional DPS48 dimension theorem.
 #check @Brent.Paper2.Spectral.ProjectorReduction.reduces_to_ordered
 #check @Brent.Paper2.Spectral.Eigenframe.basis_isUnit_of_reduction
 #check @Brent.Paper2.Spectral.Eigenframe.diagonalize_basis
+#check @Brent.Paper2.Spectral.SquareZeroTaylor.eval_taylor
+#check @Brent.Paper2.Spectral.HenselStep.existsUnique_lift
+#check @Brent.Paper2.Spectral.AdicNewton.advance
+#check @Brent.Paper2.Spectral.AdicRoot.lift_simple_root
+#check @Brent.Paper2.Spectral.OrderedRootLift.lift_ordered
+#check @Brent.Paper2.Spectral.CharpolyLift.lift_charpoly
+#check @Brent.Paper2.Spectral.CompleteEigenframe.exists_frame
+#check @Brent.Paper2.Spectral.JointProjectors.lift_square_root
+#check @Brent.Paper2.Spectral.JointProjectors.projected_unit
+#check @Brent.Paper2.Spectral.ProjectorTransport.transport_unit
+#check @Brent.Paper2.Spectral.ProjectorTransport.move_joint_graph
+#check @Brent.Paper2.Spectral.GraphComplement.split_projector
+#check @Brent.Paper2.Spectral.GraphComplement.intertwiner_retract
+#check @Brent.Paper2.Spectral.TransferJacobian.second_expansion
 
 open Lean in
 run_cmd do
@@ -89,7 +107,101 @@ run_cmd do
     ``Brent.Paper2.Spectral.GraphOperators.commute_SJ,
     ``Brent.Paper2.Spectral.GraphOperators.J_graph,
     ``Brent.Paper2.Spectral.GraphOperators.S_graph,
-    ``Brent.Paper2.Spectral.GraphOperators.grading_inverse
+    ``Brent.Paper2.Spectral.GraphOperators.grading_inverse,
+    ``Brent.Paper2.Spectral.SquareZeroTaylor.pow_succ_taylor,
+    ``Brent.Paper2.Spectral.SquareZeroTaylor.pow_taylor,
+    ``Brent.Paper2.Spectral.SquareZeroTaylor.eval_taylor,
+    ``Brent.Paper2.Spectral.HenselStep.correction,
+    ``Brent.Paper2.Spectral.HenselStep.correction_square,
+    ``Brent.Paper2.Spectral.HenselStep.eval_corrected,
+    ``Brent.Paper2.Spectral.HenselStep.correction_mem,
+    ``Brent.Paper2.Spectral.HenselStep.existsUnique_lift,
+    ``Brent.Paper2.Spectral.PolynomialCongruence.eval_sub_mem,
+    ``Brent.Paper2.Spectral.PolynomialCongruence.eval_taylor_mod,
+    ``Brent.Paper2.Spectral.PolynomialCongruence.corrected_mem,
+    ``Brent.Paper2.Spectral.AdicNewton.Series,
+    ``Brent.Paper2.Spectral.AdicNewton.constant_of_mem_pow,
+    ``Brent.Paper2.Spectral.AdicNewton.derivative_constant,
+    ``Brent.Paper2.Spectral.AdicNewton.derivative_isUnit,
+    ``Brent.Paper2.Spectral.AdicNewton.Approx,
+    ``Brent.Paper2.Spectral.AdicNewton.Approx.mk,
+    ``Brent.Paper2.Spectral.AdicNewton.Approx.val,
+    ``Brent.Paper2.Spectral.AdicNewton.Approx.marked,
+    ``Brent.Paper2.Spectral.AdicNewton.Approx.residual,
+    ``Brent.Paper2.Spectral.AdicNewton.advance,
+    ``Brent.Paper2.Spectral.AdicNewton.advance_difference,
+    ``Brent.Paper2.Spectral.AdicNewton.approximations,
+    ``Brent.Paper2.Spectral.AdicRoot.zero_of_all_powers,
+    ``Brent.Paper2.Spectral.AdicRoot.exists_root,
+    ``Brent.Paper2.Spectral.AdicRoot.residual_mem_of_constant_zero,
+    ``Brent.Paper2.Spectral.AdicRoot.lift_simple_root,
+    ``Brent.Paper2.Spectral.OrderedRootLift.lift_ordered,
+    ``Brent.Paper2.Spectral.CharpolyLift.marked_charpoly,
+    ``Brent.Paper2.Spectral.CharpolyLift.lift_charpoly,
+    ``Brent.Paper2.Spectral.CompleteEigenframe.exists_frame,
+    ``Brent.Paper2.Spectral.JointProjectors.Label,
+    ``Brent.Paper2.Spectral.JointProjectors.side,
+    ``Brent.Paper2.Spectral.JointProjectors.P,
+    ``Brent.Paper2.Spectral.JointProjectors.side_mul,
+    ``Brent.Paper2.Spectral.JointProjectors.side_commute,
+    ``Brent.Paper2.Spectral.JointProjectors.orthogonal,
+    ``Brent.Paper2.Spectral.JointProjectors.side_sum,
+    ``Brent.Paper2.Spectral.JointProjectors.complete,
+    ``Brent.Paper2.Spectral.JointProjectors.positive,
+    ``Brent.Paper2.Spectral.JointProjectors.positive_eigen,
+    ``Brent.Paper2.Spectral.JointProjectors.positive_idempotent,
+    ``Brent.Paper2.Spectral.JointProjectors.side_eigen,
+    ``Brent.Paper2.Spectral.JointProjectors.positive_commute,
+    ``Brent.Paper2.Spectral.JointProjectors.projectedFrame,
+    ``Brent.Paper2.Spectral.JointProjectors.projected_eigen,
+    ``Brent.Paper2.Spectral.JointProjectors.projected_reduction,
+    ``Brent.Paper2.Spectral.JointProjectors.projected_unit,
+    ``Brent.Paper2.Spectral.JointProjectors.lift_square_root,
+    ``Brent.Paper2.Spectral.ProjectorTransport.transport,
+    ``Brent.Paper2.Spectral.ProjectorTransport.left_projector,
+    ``Brent.Paper2.Spectral.ProjectorTransport.right_projector,
+    ``Brent.Paper2.Spectral.ProjectorTransport.intertwines,
+    ``Brent.Paper2.Spectral.ProjectorTransport.transport_self,
+    ``Brent.Paper2.Spectral.ProjectorTransport.Mat,
+    ``Brent.Paper2.Spectral.ProjectorTransport.operator_intertwines,
+    ``Brent.Paper2.Spectral.ProjectorTransport.weighted,
+    ``Brent.Paper2.Spectral.ProjectorTransport.weighted_right,
+    ``Brent.Paper2.Spectral.ProjectorTransport.moving_operator,
+    ``Brent.Paper2.Spectral.ProjectorTransport.PS,
+    ``Brent.Paper2.Spectral.ProjectorTransport.constMatrix,
+    ``Brent.Paper2.Spectral.ProjectorTransport.constMatrix_mark,
+    ``Brent.Paper2.Spectral.ProjectorTransport.reduction,
+    ``Brent.Paper2.Spectral.ProjectorTransport.transport_unit,
+    ``Brent.Paper2.Spectral.ProjectorTransport.move_invariant,
+    ``Brent.Paper2.Spectral.ProjectorTransport.move_joint_graph,
+    ``Brent.Paper2.Spectral.GraphComplement.shear,
+    ``Brent.Paper2.Spectral.GraphComplement.unshear,
+    ``Brent.Paper2.Spectral.GraphComplement.unshear_shear,
+    ``Brent.Paper2.Spectral.GraphComplement.shear_unshear,
+    ``Brent.Paper2.Spectral.GraphComplement.shear_triangular,
+    ``Brent.Paper2.Spectral.GraphComplement.averaging,
+    ``Brent.Paper2.Spectral.GraphComplement.averaging_commutes,
+    ``Brent.Paper2.Spectral.GraphComplement.offset,
+    ``Brent.Paper2.Spectral.GraphComplement.averaging_shape,
+    ``Brent.Paper2.Spectral.GraphComplement.splitFrame,
+    ``Brent.Paper2.Spectral.GraphComplement.splitInverse,
+    ``Brent.Paper2.Spectral.GraphComplement.split_left,
+    ``Brent.Paper2.Spectral.GraphComplement.split_right,
+    ``Brent.Paper2.Spectral.GraphComplement.split_projector,
+    ``Brent.Paper2.Spectral.GraphComplement.intertwiner,
+    ``Brent.Paper2.Spectral.GraphComplement.intertwiner_relation,
+    ``Brent.Paper2.Spectral.GraphComplement.intertwiner_retract,
+    ``Brent.Paper2.Spectral.GraphComplement.invariant_intertwiner,
+    ``Brent.Paper2.Spectral.TransferJacobian.I,
+    ``Brent.Paper2.Spectral.TransferJacobian.M,
+    ``Brent.Paper2.Spectral.TransferJacobian.dfirst,
+    ``Brent.Paper2.Spectral.TransferJacobian.dsecond,
+    ``Brent.Paper2.Spectral.TransferJacobian.first_expansion,
+    ``Brent.Paper2.Spectral.TransferJacobian.second_expansion,
+    ``Brent.Paper2.Spectral.TransferJacobian.row,
+    ``Brent.Paper2.Spectral.TransferJacobian.col,
+    ``Brent.Paper2.Spectral.TransferJacobian.elementary,
+    ``Brent.Paper2.Spectral.TransferJacobian.jac
   ]
   let mut state : Lean.CollectAxioms.State := {}
   for declaration in declarations do
@@ -178,3 +290,121 @@ run_cmd do
 #print axioms Brent.Paper2.Spectral.GraphOperators.J_graph
 #print axioms Brent.Paper2.Spectral.GraphOperators.S_graph
 #print axioms Brent.Paper2.Spectral.GraphOperators.grading_inverse
+
+-- Brent.Paper2.Spectral.SquareZeroTaylor
+#print axioms Brent.Paper2.Spectral.SquareZeroTaylor.pow_succ_taylor
+#print axioms Brent.Paper2.Spectral.SquareZeroTaylor.pow_taylor
+#print axioms Brent.Paper2.Spectral.SquareZeroTaylor.eval_taylor
+
+-- Brent.Paper2.Spectral.HenselStep
+#print axioms Brent.Paper2.Spectral.HenselStep.correction
+#print axioms Brent.Paper2.Spectral.HenselStep.correction_square
+#print axioms Brent.Paper2.Spectral.HenselStep.eval_corrected
+#print axioms Brent.Paper2.Spectral.HenselStep.correction_mem
+#print axioms Brent.Paper2.Spectral.HenselStep.existsUnique_lift
+
+-- Brent.Paper2.Spectral.PolynomialCongruence
+#print axioms Brent.Paper2.Spectral.PolynomialCongruence.eval_sub_mem
+#print axioms Brent.Paper2.Spectral.PolynomialCongruence.eval_taylor_mod
+#print axioms Brent.Paper2.Spectral.PolynomialCongruence.corrected_mem
+
+-- Brent.Paper2.Spectral.AdicNewton
+#print axioms Brent.Paper2.Spectral.AdicNewton.Series
+#print axioms Brent.Paper2.Spectral.AdicNewton.constant_of_mem_pow
+#print axioms Brent.Paper2.Spectral.AdicNewton.derivative_constant
+#print axioms Brent.Paper2.Spectral.AdicNewton.derivative_isUnit
+#print axioms Brent.Paper2.Spectral.AdicNewton.Approx
+#print axioms Brent.Paper2.Spectral.AdicNewton.Approx.mk
+#print axioms Brent.Paper2.Spectral.AdicNewton.Approx.val
+#print axioms Brent.Paper2.Spectral.AdicNewton.Approx.marked
+#print axioms Brent.Paper2.Spectral.AdicNewton.Approx.residual
+#print axioms Brent.Paper2.Spectral.AdicNewton.advance
+#print axioms Brent.Paper2.Spectral.AdicNewton.advance_difference
+#print axioms Brent.Paper2.Spectral.AdicNewton.approximations
+
+-- Brent.Paper2.Spectral.AdicRoot
+#print axioms Brent.Paper2.Spectral.AdicRoot.zero_of_all_powers
+#print axioms Brent.Paper2.Spectral.AdicRoot.exists_root
+#print axioms Brent.Paper2.Spectral.AdicRoot.residual_mem_of_constant_zero
+#print axioms Brent.Paper2.Spectral.AdicRoot.lift_simple_root
+
+-- Brent.Paper2.Spectral.OrderedRootLift
+#print axioms Brent.Paper2.Spectral.OrderedRootLift.lift_ordered
+
+-- Brent.Paper2.Spectral.CharpolyLift
+#print axioms Brent.Paper2.Spectral.CharpolyLift.marked_charpoly
+#print axioms Brent.Paper2.Spectral.CharpolyLift.lift_charpoly
+
+-- Brent.Paper2.Spectral.CompleteEigenframe
+#print axioms Brent.Paper2.Spectral.CompleteEigenframe.exists_frame
+
+-- Brent.Paper2.Spectral.JointProjectors
+#print axioms Brent.Paper2.Spectral.JointProjectors.Label
+#print axioms Brent.Paper2.Spectral.JointProjectors.side
+#print axioms Brent.Paper2.Spectral.JointProjectors.P
+#print axioms Brent.Paper2.Spectral.JointProjectors.side_mul
+#print axioms Brent.Paper2.Spectral.JointProjectors.side_commute
+#print axioms Brent.Paper2.Spectral.JointProjectors.orthogonal
+#print axioms Brent.Paper2.Spectral.JointProjectors.side_sum
+#print axioms Brent.Paper2.Spectral.JointProjectors.complete
+#print axioms Brent.Paper2.Spectral.JointProjectors.positive
+#print axioms Brent.Paper2.Spectral.JointProjectors.positive_eigen
+#print axioms Brent.Paper2.Spectral.JointProjectors.positive_idempotent
+#print axioms Brent.Paper2.Spectral.JointProjectors.side_eigen
+#print axioms Brent.Paper2.Spectral.JointProjectors.positive_commute
+#print axioms Brent.Paper2.Spectral.JointProjectors.projectedFrame
+#print axioms Brent.Paper2.Spectral.JointProjectors.projected_eigen
+#print axioms Brent.Paper2.Spectral.JointProjectors.projected_reduction
+#print axioms Brent.Paper2.Spectral.JointProjectors.projected_unit
+#print axioms Brent.Paper2.Spectral.JointProjectors.lift_square_root
+
+-- Brent.Paper2.Spectral.ProjectorTransport
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.transport
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.left_projector
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.right_projector
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.intertwines
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.transport_self
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.Mat
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.operator_intertwines
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.weighted
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.weighted_right
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.moving_operator
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.PS
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.constMatrix
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.constMatrix_mark
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.reduction
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.transport_unit
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.move_invariant
+#print axioms Brent.Paper2.Spectral.ProjectorTransport.move_joint_graph
+
+-- Brent.Paper2.Spectral.GraphComplement
+#print axioms Brent.Paper2.Spectral.GraphComplement.shear
+#print axioms Brent.Paper2.Spectral.GraphComplement.unshear
+#print axioms Brent.Paper2.Spectral.GraphComplement.unshear_shear
+#print axioms Brent.Paper2.Spectral.GraphComplement.shear_unshear
+#print axioms Brent.Paper2.Spectral.GraphComplement.shear_triangular
+#print axioms Brent.Paper2.Spectral.GraphComplement.averaging
+#print axioms Brent.Paper2.Spectral.GraphComplement.averaging_commutes
+#print axioms Brent.Paper2.Spectral.GraphComplement.offset
+#print axioms Brent.Paper2.Spectral.GraphComplement.averaging_shape
+#print axioms Brent.Paper2.Spectral.GraphComplement.splitFrame
+#print axioms Brent.Paper2.Spectral.GraphComplement.splitInverse
+#print axioms Brent.Paper2.Spectral.GraphComplement.split_left
+#print axioms Brent.Paper2.Spectral.GraphComplement.split_right
+#print axioms Brent.Paper2.Spectral.GraphComplement.split_projector
+#print axioms Brent.Paper2.Spectral.GraphComplement.intertwiner
+#print axioms Brent.Paper2.Spectral.GraphComplement.intertwiner_relation
+#print axioms Brent.Paper2.Spectral.GraphComplement.intertwiner_retract
+#print axioms Brent.Paper2.Spectral.GraphComplement.invariant_intertwiner
+
+-- Brent.Paper2.Spectral.TransferJacobian
+#print axioms Brent.Paper2.Spectral.TransferJacobian.I
+#print axioms Brent.Paper2.Spectral.TransferJacobian.M
+#print axioms Brent.Paper2.Spectral.TransferJacobian.dfirst
+#print axioms Brent.Paper2.Spectral.TransferJacobian.dsecond
+#print axioms Brent.Paper2.Spectral.TransferJacobian.first_expansion
+#print axioms Brent.Paper2.Spectral.TransferJacobian.second_expansion
+#print axioms Brent.Paper2.Spectral.TransferJacobian.row
+#print axioms Brent.Paper2.Spectral.TransferJacobian.col
+#print axioms Brent.Paper2.Spectral.TransferJacobian.elementary
+#print axioms Brent.Paper2.Spectral.TransferJacobian.jac
