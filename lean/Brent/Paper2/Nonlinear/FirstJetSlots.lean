@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorGraphEntries
 import Brent.Paper2.Nonlinear.FirstJetResolvent
 import Brent.Paper2.PolyCertificate
 
@@ -23,26 +24,6 @@ def atDonor (p : Base K) (s r : K) : Base K := {p with s := s, r := r}
 def slot (p : Base K) (j : Fin 4) : K :=
   ![p.r,p.s,p.s*p.r^2,p.s^2*p.r] j
 
-def graphEntry (p : Base K) (h : Fin 4) : Fin 4 → K :=
-  let A := p.A; let T := p.T; let z := p.z; let w := p.w
-  if h=0 then
-    ![-A*w*(A-T)*(z+1)*f p,
-      -A*w*(T+1)*(z+1),
-      A*z*(z+1)*((T+1)^2*w*(z+2)-4*T),
-      A*w*z*(A-T)*(T+1)*(z+1)*(z+2)]
-  else if h=1 then
-    ![(T+1)*(w+z)*(z+1)*W p,
-      (A-T)*(w+z)*(z+1),
-      -z*(A-T)*(T+1)*(w+z)*(z+1)*(z+2),
-      -z*(z+1)*PhysicalSource.L p]
-  else if h=2 then
-    ![-A*w*(A+T)*f p,A*w*(T-1),
-      -A*z*((T-1)^2*w*(z+2)-4*T*(z+1)^2),
-      -A*w*z*(A+T)*(T-1)*(z+2)]
-  else
-    ![-(T-1)*(w+z)*W p,(A+T)*(w+z),
-      -z*(A+T)*(T-1)*(w+z)*(z+2),
-      -z*(PhysicalSource.L p+4*A*T*w*(z+2))]
 
 theorem graphEntry_binding (p : Base K) (h i : Fin 4) :
     DonorPolynomial.graphPoly p h i=srUnit p*graphEntry p h i := by

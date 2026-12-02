@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.EtaLinearForm
 import Brent.Paper2.Nonlinear.FirstJetCrossData
 import Brent.Paper2.Nonlinear.FirstJetTraceFactors
 import Mathlib.Tactic.LinearCombination
@@ -12,9 +13,6 @@ open DonorDivisionWords DonorDivisionPolynomial DonorDivisionBoundary
 open FirstJetSlots FirstJetCoefficient FirstJetCrossPolynomial FirstJetTraceFactors
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def etaLinearForm (p : Base K) : K :=
-  p.A*(p.z+1)^2*EtaDivisionData.etaDen p+
-    etaNumer p 0 1-p.A*etaNumer p 1 0
 
 def etaLinearSlot (p : Base K) (j : Fin 4) : K :=
   6*p.A*(p.z+1)^2*dslot p j+etaSlot p j 0 1-p.A*etaSlot p j 1 0
