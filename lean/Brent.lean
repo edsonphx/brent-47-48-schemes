@@ -587,3 +587,5 @@ import Brent.Paper2.Nonlinear.Agent36GraphClosureOddJet
 import Brent.Paper2.Nonlinear.Agent36GraphClosurePhysicalJet
 import Brent.Paper2.Nonlinear.CrossCommonPivotSwap
 import Brent.Paper2.Nonlinear.GenericCrossRank128
+
+import Brent.Paper2.Nonlinear.Agent111FinalIntegration
