@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.CubicIdentityClosure
 import Brent.Paper2.Nonlinear.ActualOddRulingDegree
-import Brent.Paper2.Nonlinear.ScalarClosureTangent
+import Brent.Paper2.Nonlinear.ScalarTangentClosure
 
 /-! development contributor: the physical cubic tangent direction in the ruling
 coordinates, with both determinant slopes replaced by Pfaffians.
