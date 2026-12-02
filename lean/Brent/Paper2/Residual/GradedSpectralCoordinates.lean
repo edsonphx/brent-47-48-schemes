@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.RationalAnchorTypes
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NoncommRing
@@ -8,10 +9,6 @@ rational anchor computations and relative transport construction.
 All existing qualified names, definitions and algebraic statements are
 preserved. The shared eight-dimensional anchor index is unchanged.
 -/
-namespace Brent.Paper2.Residual.RationalAnchor
-abbrev I := Fin 8
-end Brent.Paper2.Residual.RationalAnchor
-
 namespace Brent.Paper2.Residual.RelativeSpectralCoordinates
 open scoped BigOperators
 open RationalAnchor (I)
