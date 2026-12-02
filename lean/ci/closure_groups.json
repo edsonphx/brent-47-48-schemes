@@ -24,6 +24,15 @@
     ]
   },
   {
+    "name": "physical-source-naturality",
+    "targets": [
+      "Brent.Paper2.Nonlinear.MarkedDescentNaturality"
+    ],
+    "audits": [
+      "PhysicalSourceNaturalityAudit"
+    ]
+  },
+  {
     "name": "alternating-source-pairings",
     "targets": [
       "Brent.Paper2.Nonlinear.NormalizedPairing"

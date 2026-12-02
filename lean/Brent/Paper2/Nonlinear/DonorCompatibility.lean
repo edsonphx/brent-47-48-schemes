@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.ReceivingMap
 import Brent.Paper2.Nonlinear.CommutatorIdentities
 
 /-! Complementary donor compatibility in the actual root-free map.

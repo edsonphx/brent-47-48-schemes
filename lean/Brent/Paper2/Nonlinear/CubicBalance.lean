@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.SourceResolvent
+import Brent.Paper2.Nonlinear.DonorAlgebra
 import Brent.Paper2.Nonlinear.DonorCompatibility
 
 /-! Actual determinant balance of the even donor operators. The
