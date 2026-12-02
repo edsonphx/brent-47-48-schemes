@@ -45,4 +45,7 @@ lean_lib OrderedJacobianAudit
 lean_lib GraphCoordinateAxiomAudit
 
 @[default_target]
+lean_lib FormalCoordinateFoundationsAudit
+
+@[default_target]
 lean_lib BrentAxiomAudit
