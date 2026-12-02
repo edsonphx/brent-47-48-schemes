@@ -1,5 +1,6 @@
 import Brent.Paper2.Archive.NormalizedSection
 import Brent.Paper2.Archive.SparsePullback
+import Mathlib.Data.List.Count
 
 /-! Algebraic soundness of the actual normalized section's common
 denominator construction, including the term-by-term cancellations. -/
@@ -46,13 +47,81 @@ theorem term_den (s : Fin 16) (e : Equation) :
       denote (den (factor s 1 e.2.1))*denote (den (factor s 2 e.2.2)) := by
   simp [den,term,denote_expand,factorProduct_append,mul_assoc]
 
+-- The original common denominator covers all three factors of each
+-- term separately, even when a numerator vanishes. Check 384 factor
+-- budgets and 16 combined budgets instead of reparsing 8192 triples.
+private def denominatorBudget : Fin 16 → Fin 3 → List Nat :=
+  ![![[3,4,6],[8],[0,0,1,1,2,7]],
+    ![[7],[0,3,7],[12]],
+    ![[6],[1,2],[3,7]],
+    ![[14],[1,2,3],[0,3,4,7]],
+    ![[3,4],[1,2],[0,1,1,2,7]],
+    ![[6,17],[0],[0,1,1,2,3,7,16]],
+    ![[7],[1,2,12],[0,3]],
+    ![[6],[3],[7]],
+    ![[21],[1,7],[3,12]],
+    ![[0,17],[12],[1,1,2,3,7,16]],
+    ![[3,4,7],[8],[1,16]],
+    ![[7],[3],[0]],
+    ![[0,1,2],[3,7],[3,4]],
+    ![[3,4,7],[0,1,2],[1,16]],
+    ![[],[],[3,3,4]],
+    ![[0,1,2,14],[3,7],[3,4,7]]]
+
+private def termBudget (s : Fin 16) : List Nat :=
+  denominatorBudget s 0 ++ denominatorBudget s 1 ++ denominatorBudget s 2
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+private theorem factor_budget_valid : ∀ (s : Fin 16) (m : Fin 3) (i : Fin 8),
+    ((factor s m i).denominator ++
+      ActualTransport.cancel (denominatorBudget s m) (factor s m i).denominator).Perm
+        (denominatorBudget s m) := by decide +kernel
+
+private theorem term_budget_valid : ∀ s : Fin 16,
+    (termBudget s ++ ActualTransport.cancel commonFactors (termBudget s)).Perm
+      commonFactors := by decide +kernel
+
+private theorem count_le_of_cancel_perm (a b : List Nat)
+    (h : (b ++ ActualTransport.cancel a b).Perm a) (k : Nat) :
+    b.count k ≤ a.count k := by
+  have hk := (List.perm_iff_count.mp h) k
+  rw [List.count_append] at hk
+  omega
+
+private theorem cancel_eq_diff (a b : List Nat) :
+    ActualTransport.cancel a b = a.diff b := by
+  induction b generalizing a with
+  | nil => rfl
+  | cons x xs ih =>
+    change ActualTransport.cancel (a.erase x) xs = a.diff (x::xs)
+    rw [ih, List.diff_cons]
+
+private theorem cancel_perm_of_count_le (a b : List Nat)
+    (h : ∀ k : Nat, b.count k ≤ a.count k) :
+    (b ++ ActualTransport.cancel a b).Perm a := by
+  rw [cancel_eq_diff, List.perm_iff_count]
+  intro k
+  rw [List.count_append, List.count_diff]
+  have hk := h k
+  omega
+
 theorem term_cancel_valid : ∀ s : Fin 16, ∀ e : Equation,
     let f := term s e
     f.scalar=0 ∨
       (f.denominator++ActualTransport.cancel (commonFactors++f.numerator) f.denominator).Perm
-        (commonFactors++f.numerator) := by decide +kernel
+        (commonFactors++f.numerator) := by
+  intro s e
+  right
+  apply cancel_perm_of_count_le
+  intro k
+  have h0 := count_le_of_cancel_perm _ _ (factor_budget_valid s 0 e.1) k
+  have h1 := count_le_of_cancel_perm _ _ (factor_budget_valid s 1 e.2.1) k
+  have h2 := count_le_of_cancel_perm _ _ (factor_budget_valid s 2 e.2.2) k
+  have hc := count_le_of_cancel_perm _ _ (term_budget_valid s) k
+  simp only [termBudget, List.count_append] at hc
+  simp only [term, List.count_append]
+  omega
 
 theorem scaledTerm_binding (s : Fin 16) (e : Equation) :
     denote (den (term s e))*denote (scaledTerm s e)=
