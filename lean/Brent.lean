@@ -87,6 +87,7 @@ import Brent.Paper2.Nonlinear.MatrixPairing
 import Brent.Paper2.Nonlinear.MatrixPencilSpectralTransfer
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
+import Brent.Paper2.Nonlinear.NormalizedPairing
 import Brent.Paper2.Nonlinear.OddGraphJetRows
 import Brent.Paper2.Nonlinear.OddJetOperator
 import Brent.Paper2.Nonlinear.OddRulingData
