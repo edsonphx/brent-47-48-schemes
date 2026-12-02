@@ -20,13 +20,16 @@ theorem derivative_line (j i : Fin 6) :
     (line j i).derivative = if i=j then 1 else 0 := by
   by_cases h : i=j <;> simp [line,h]
 
+set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem denominators_nonzero (j i : Fin 6) : (den j i).eval 0≠0 := by
   fin_cases j <;> fin_cases i <;>
     norm_num [den,lineG1,lineQ,lineK,lineZ,linePencil,eval_line,coordinate,mark,
       Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const,
-      Fin.reduceFinMk,Fin.reduceEq]
+      Fin.reduceFinMk,Fin.reduceEq] <;>
+    norm_num [Matrix.vecCons,Fin.cons,line,mark]
 
+set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem jacobian_binding (i j : Fin 6) : slope j i=jacobian i j := by
   fin_cases j <;> fin_cases i <;>
@@ -35,7 +38,8 @@ theorem jacobian_binding (i j : Fin 6) : slope j i=jacobian i j := by
       Polynomial.derivative_add,Polynomial.derivative_sub,
       Polynomial.derivative_mul,Polynomial.derivative_pow,
       Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const,
-      Fin.reduceFinMk,Fin.reduceEq]
+      Fin.reduceFinMk,Fin.reduceEq] <;>
+    norm_num [Matrix.vecCons,Fin.cons,line,mark]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
