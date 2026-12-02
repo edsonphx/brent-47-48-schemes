@@ -2,6 +2,12 @@ import Brent
 import GraphCommutatorAxiomAudit
 import ResidualClosureAxiomAudit
 import SpectralDescentAxiomAudit
+import FormalDimensionRankAxiomAudit
+import FormalSliceGeometryAxiomAudit
+import ResidualOperatorAxiomAudit
+import SpectralGraphReductionAxiomAudit
+import InverseFactorCancellationAudit
+import SpectralGraphOperatorsAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

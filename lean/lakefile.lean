@@ -16,5 +16,13 @@ lean_lib GraphCommutatorAxiomAudit
 lean_lib ResidualClosureAxiomAudit
 lean_lib SpectralDescentAxiomAudit
 
+lean_lib FormalDimensionRankAxiomAudit
+lean_lib FormalSliceGeometryAxiomAudit
+lean_lib ResidualOperatorAxiomAudit
+lean_lib SpectralGraphReductionAxiomAudit
+
+lean_lib InverseFactorCancellationAudit
+lean_lib SpectralGraphOperatorsAudit
+
 @[default_target]
 lean_lib BrentAxiomAudit
