@@ -24,9 +24,9 @@ theorem physicalRho_unit (b : GraphBase K) (u : UnitOpen b.physical)
   have hp : pf (block (fixedK b) g) ≠ 0 := by
     intro hz
     apply hK
-    change (block (fixedK b) g).det = pf (block (fixedK b) g)^2 at hdet
-    rw [hdet,hz]
-    norm_num
+    rw [hdet]
+    change pf (block (fixedK b) g)*pf (block (fixedK b) g)=0
+    rw [hz,zero_mul]
   exact mul_ne_zero hp (SpectralCofactorTraceBinding.omega_pf_unit b hO g)
 
 theorem actual_refB_unit (b : GraphBase K) (u : UnitOpen b.physical)
