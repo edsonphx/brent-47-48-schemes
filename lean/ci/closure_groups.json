@@ -198,6 +198,21 @@
       "Brent.Paper2.Archive.Transport.Decode"
     ],
     "audits": [
+      "ArchiveTransportBase64Audit",
+      "ArchiveTransportByteBlocksAudit",
+      "ArchiveTransportByteAccessAudit",
+      "ArchiveBoundedIterationAudit",
+      "ArchiveBoundedIterationCompositionAudit",
+      "ArchiveTransportDecompressionAudit",
+      "ArchiveTransportLengthReaderAudit",
+      "ArchiveTransportLengthCertificateAudit",
+      "ArchiveTransportReaderAudit",
+      "ArchiveTransportTextAudit",
+      "ArchiveTransportParserConcatenationAudit",
+      "ArchiveChunkedDecompressionAudit",
+      "ArchiveTransportDecompressedBytesAudit",
+      "ArchiveTransportTextCertificateAudit",
+      "ArchiveTransportDictionaryAudit",
       "ArchiveTransportDecodeAudit"
     ]
   },
@@ -336,31 +351,6 @@
     ],
     "audits": [
       "ReducedSourcePairingAudit"
-    ]
-  },
-  {
-    "name": "transport-byte-foundations",
-    "targets": [
-      "Brent.Paper2.Archive.Transport.Base64Certificate",
-      "Brent.Paper2.Archive.Transport.DecompressionCertificate",
-      "Brent.Paper2.Archive.Transport.DecompressionByteAccess",
-      "Brent.Paper2.Archive.Transport.ParserConcatenation",
-      "Brent.Paper2.Archive.Transport.DecompressedByteCertificate"
-    ],
-    "audits": [
-      "ArchiveTransportBase64Audit",
-      "ArchiveTransportByteBlocksAudit",
-      "ArchiveTransportByteAccessAudit",
-      "ArchiveBoundedIterationAudit",
-      "ArchiveBoundedIterationCompositionAudit",
-      "ArchiveTransportDecompressionAudit",
-      "ArchiveTransportLengthReaderAudit",
-      "ArchiveTransportLengthCertificateAudit",
-      "ArchiveTransportReaderAudit",
-      "ArchiveTransportTextAudit",
-      "ArchiveTransportParserConcatenationAudit",
-      "ArchiveChunkedDecompressionAudit",
-      "ArchiveTransportDecompressedBytesAudit"
     ]
   },
   {
@@ -681,6 +671,24 @@
     "audits": [
       "GaussianEliminationPreparationAudit",
       "GaussianEliminationBlocksAudit"
+    ]
+  },
+  {
+    "name": "physical-affine-binding",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAffineBinding"
+    ],
+    "audits": [
+      "SourceAffineBindingAudit"
+    ]
+  },
+  {
+    "name": "donor-reference-algebra",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorReferenceAlgebra"
+    ],
+    "audits": [
+      "Brent/Paper2/DonorReferenceAlgebraAudit"
     ]
   }
 ]

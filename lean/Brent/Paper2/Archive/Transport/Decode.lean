@@ -1,3 +1,6 @@
+import Brent.Paper2.Archive.Transport.ParserClearingCertificate
+import Brent.Paper2.Archive.Transport.ParserDictionaryCertificate
+import Brent.Paper2.Archive.Transport.TransportTextCertificate
 import Brent.Paper2.Archive.Transport.TextCore
 import Brent.Paper2.Archive.TransportCheck
 import Brent.Paper2.Archive.Transport.DecompressionCore
@@ -19,58 +22,6 @@ algebraic identity is independently checked by SparseRat in Lean. -/
 namespace Brent.Paper2.Archive.ActualTransport
 open SparseRat TransportCheck
 
-def parseTerm (xs : List Nat) : Term 6 :=
-  let e := number (xs.take 3)
-  (fun i => e/8^i.val%8,(signed (number (xs.drop 3)) : Rat))
-
-def parsePoly (xs : List Nat) : Poly :=
-  ((split 46 xs).filter (fun s => !s.isEmpty)).map parseTerm
-
-def dictionary : Array Poly :=
-  Array.ofFn (fun i : Fin 266 => parsePoly (lines.getD i.val []))
-
-def ids (xs : List Nat) : List Nat :=
-  (List.range (xs.length/2)).map fun i => number ((xs.drop (2*i)).take 2)
-
-structure Factored where
-  scalar : Rat
-  numerator : List Nat
-  denominator : List Nat
-
-def parseFraction (xs : List Nat) : Factored :=
-  let p := (split 46 xs).toArray
-  ⟨(signed (number (p.getD 0 [])) : Rat)/(number (p.getD 1 []) : Rat),
-    ids (p.getD 2 []), ids (p.getD 3 [])⟩
-
-def tensorFractions : Array Factored :=
-  Array.ofFn (fun i : Fin 512 => parseFraction (lines.getD (267+i.val) []))
-
-def coeffFractions : Array Factored :=
-  Array.ofFn (fun i : Fin 198 => parseFraction (lines.getD (780+i.val) []))
-
-def scaleFraction : Factored := parseFraction (lines.getD 979 [])
-def clearFraction : Factored := parseFraction (lines.getD 980 [])
-
-def normal (p : Poly) : Poly := collapse (sortTerms p)
-
-def expand (q : Rat) (factors : List Nat) : Poly :=
-  if q=0 then [] else
-  factors.foldl (fun p i => normal (mul p (dictionary.getD i [])))
-    [(fun _ => 0,q)]
-
-def numerator (x : Factored) : Poly := expand x.scalar x.numerator
-def denominatorPoly (x : Factored) : Poly := expand 1 x.denominator
-
-def cancel (a b : List Nat) : List Nat := b.foldl List.erase a
-
-def cleared (s x : Factored) : Poly :=
-  expand (s.scalar*x.scalar) (cancel (s.numerator++x.numerator) x.denominator)
-
-def valid (s x : Factored) : Bool :=
-  s.denominator.isEmpty &&
-    x.denominator.all (fun i =>
-      decide (x.denominator.count i ≤ (s.numerator++x.numerator).count i))
-
 -- Each closed check is reduced independently by the kernel. Avoid
 -- duplicating the full decision reduction in the tactic elaborator.
 private theorem encoded_size : (decode64 payload).size=12263 :=
@@ -80,32 +31,24 @@ private theorem encoded_size : (decode64 payload).size=12263 :=
 private theorem decoded_size : raw.size=32892 :=
   DecompressionCertificate.decoded_size
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem line_count : lines.size=981 := by
-  decide +kernel
+private theorem line_count : lines.size=981 :=
+  TransportTextCertificate.line_count
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 private theorem dictionary_term_count :
-    (dictionary.toList.map List.length).sum=4756 := by
-  decide +kernel
+    (dictionary.toList.map List.length).sum=4756 :=
+  ParserDictionaryCertificate.dictionary_term_count
 
 theorem data_sizes : (decode64 payload).size=12263 ∧ raw.size=32892 ∧
     lines.size=981 ∧ (dictionary.toList.map List.length).sum=4756 :=
   ⟨encoded_size, decoded_size, line_count, dictionary_term_count⟩
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 private theorem tensor_clearing_valid :
-    ∀ i : Fin 512, valid scaleFraction (tensorFractions.getD i.val ⟨0,[],[]⟩)=true := by
-  decide +kernel
+    ∀ i : Fin 512, valid scaleFraction (tensorFractions.getD i.val ⟨0,[],[]⟩)=true :=
+  ParserClearingCertificate.tensor_clearing_valid
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 private theorem coefficient_clearing_valid :
-    ∀ i : Fin 198, valid clearFraction (coeffFractions.getD i.val ⟨0,[],[]⟩)=true := by
-  decide +kernel
+    ∀ i : Fin 198, valid clearFraction (coeffFractions.getD i.val ⟨0,[],[]⟩)=true :=
+  ParserClearingCertificate.coefficient_clearing_valid
 
 theorem clearing_valid :
     (∀ i : Fin 512, valid scaleFraction (tensorFractions.getD i.val ⟨0,[],[]⟩)=true) ∧

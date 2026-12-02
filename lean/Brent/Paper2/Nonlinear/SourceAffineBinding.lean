@@ -21,9 +21,9 @@ def gScale (b : Base K) : K := rrFactor b/(recDen b)^2
 def zWeight (b : Base K) : K := rdFactor b/(recDen b*donDen b*cgDen b)
 
 theorem col_transpose (b : Base K) : (col b).transpose=col b := by
-  simp [col,Matrix.transpose_diagonal]
+  simp [col,Matrix.diagonal_transpose]
 theorem rec_transpose (b : Base K) : (rec b).transpose=rec b := by
-  simp [rec,Matrix.transpose_diagonal]
+  simp [rec,Matrix.diagonal_transpose]
 
 theorem recDen_ne (b : Base K) (u : UnitOpen b) : recDen b≠0 :=
   mul_ne_zero u.A (SourceEvenDet.recvDen_ne b u)
@@ -31,7 +31,8 @@ theorem donDen_ne (b : Base K) (u : UnitOpen b) : donDen b≠0 :=
   DonorPolynomial.denominator_ne b u
 
 theorem recDen_flip (b : Base K) : recDen (flip b)= -recDen b := by
-  simp [recDen,SourceEvenDet.recvDen_flip,flip]
+  simp only [recDen, SourceEvenDet.recvDen_flip, mul_neg]
+  rfl
 theorem donDen_flip (b : Base K) : donDen (flip b)= -donDen b :=
   DonorPolynomial.denominator_flip b
 theorem col_flip (b : Base K) : col (flip b)=col b := rfl
@@ -79,7 +80,7 @@ theorem raw_gram (b : Base K) (u : UnitOpen b) (x : K) :
   unfold gram
   simp only [Matrix.transpose_smul,Matrix.transpose_mul,col_transpose,
     rec_transpose,Matrix.smul_mul,Matrix.mul_smul,smul_smul]
-  have he : (col b*(pencil b x).transpose*rec b)*omega b*
+  have he : (col b*((pencil b x).transpose*rec b))*omega b*
       (rec b*pencil b x*col b)=
       col b*((pencil b x).transpose*(rec b*omega b*rec b)*
         pencil b x)*col b := by noncomm_ring
@@ -108,13 +109,14 @@ theorem raw_cross (b : Base K) (u : UnitOpen b) (h : Fin 4)
     unfold gram
     simp only [Matrix.transpose_smul,Matrix.transpose_mul,col_transpose,
       rec_transpose,Matrix.smul_mul,Matrix.mul_smul,smul_smul]
-    have hh : (col b*a.transpose*rec b)*omega b*(don b*p*col b)=
+    have hh : (col b*(a.transpose*rec b))*omega b*(don b*p*col b)=
         col b*(a.transpose*(rec b*omega b*don b)*p)*col b := by noncomm_ring
     rw [hh,show rec b*omega b*don b=rdFactor b • rd b from rd_binding b]
     simp only [Matrix.mul_smul,Matrix.smul_mul,smul_smul,div_eq_mul_inv,mul_inv_rev]
     module
   rw [SourceEvenDet.donor_factor b u h]
-  fin_cases i
+  have hi : i = 0 ∨ i = 1 := by omega
+  rcases hi with rfl | rfl
   · rw [show (Fin.castLE (by decide : 2≤4) (0 : Fin 2))=0 by rfl,rec0 b u]
     exact he _ _
   · rw [show (Fin.castLE (by decide : 2≤4) (1 : Fin 2))=1 by rfl,rec1 b u]
@@ -127,7 +129,9 @@ theorem raw_z_binding (b : Base K) (u : UnitOpen b) (hc : cgDen b≠0) :
   have h00 := raw_cross b u 0 0
   have h01 := raw_cross b u 1 0
   have h11 := raw_cross b u 1 1
-  simp only [Fin.isValue,if_pos rfl,show (1 : Fin 2)≠0 by decide,if_false] at h00 h01 h11
+  have hz : Fin.castLE (by decide : 2 ≤ 4) (0 : Fin 2) = 0 := rfl
+  have ho : Fin.castLE (by decide : 2 ≤ 4) (1 : Fin 2) = 1 := rfl
+  simp only [hz, ho, ite_true, if_pos rfl, show (1 : Fin 2) ≠ 0 by decide, if_false] at h00 h01 h11
   rw [h00,h01,h11]
   simp only [Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
     smul_smul,smul_sub]
@@ -164,7 +168,7 @@ theorem even_eq_of_blocks (A B : M8 (K:=K)) (hA : even A) (hB : even B)
     have d := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val)
         (Fin.ofNat 4 j.val)) (h 1)
     fin_cases i <;> fin_cases j <;>
-      norm_num [block,Fin.ofNat] at hij a d ⊢ <;> first | exact a | exact d
+      norm_num [block,Fin.ofNat] at * <;> first | exact a | exact d
   · rw [hA i j hij,hB i j hij]
 
 /-- The full physical alternating pairing is a unit on the original
@@ -186,7 +190,8 @@ theorem omega_full_unit (b : Base K) (u : UnitOpen b) (hr : b.r≠0) :
     apply even_eq_of_blocks _ _ (even_mul (omega_even b) hB) even_one
     intro g
     rw [block_mul _ _ (omega_even b),block_one]
-    fin_cases g
+    have hg : g = 0 ∨ g = 1 := by omega
+    rcases hg with rfl | rfl
     · rw [(omega_block b).1,hb.1]
       exact inv_right _ (omega_unit b u hr)
     · rw [(omega_block b).2,hb.2]
@@ -357,7 +362,8 @@ theorem Z_block_skew (b : GraphBase K) (u : UnitOpen b.physical)
       Matrix.mul_neg,Matrix.neg_mul,smul_neg]
     noncomm_ring
   obtain ⟨h0,h1⟩ := Z_blocks b u hd hc
-  fin_cases g
+  have hg : g = 0 ∨ g = 1 := by omega
+  rcases hg with rfl | rfl
   · rw [h0]; exact h _ hr
   · rw [h1]; exact h _ (neg_ne_zero.mpr hr)
 
