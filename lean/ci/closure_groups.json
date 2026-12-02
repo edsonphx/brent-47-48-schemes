@@ -690,5 +690,14 @@
     "audits": [
       "Brent/Paper2/DonorReferenceAlgebraAudit"
     ]
+  },
+  {
+    "name": "gaussian-elimination-invariant",
+    "targets": [
+      "Brent.Paper2.Residual.GaussianEliminationInvariant"
+    ],
+    "audits": [
+      "GaussianEliminationInvariantAudit"
+    ]
   }
 ]
