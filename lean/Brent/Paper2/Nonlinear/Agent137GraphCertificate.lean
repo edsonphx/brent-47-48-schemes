@@ -160,15 +160,15 @@ theorem graph_plane_raw_cross {b : GraphBase K} {l m : K}
     exact (hF i 0).add_right (commute_smul _ _ x (hF i 1))
   have hPP : Commute ((f 0+l • f 1)*inv Dm) ((f 0+m • f 1)*inv Dm) := by
     apply Commute.symm
-    rw [Matrix.add_mul,Matrix.smul_mul]
-    exact (hP 0 m).symm.add_right (commute_smul _ _ l (hP 1 m).symm)
+    simpa only [Matrix.add_mul,Matrix.smul_mul] using
+      (hP 0 m).symm.add_right (commute_smul _ _ l (hP 1 m).symm)
   have hPN (x : K) : Commute ((f 0+x • f 1)*inv Dm)
       ((qo s v • f (oddIndex h))*inv Dm) := by
     rw [Matrix.smul_mul]
     exact commute_smul _ _ _ (hP (oddIndex h) x).symm
   change CommutatorIdentities.cross (refR b m+d • refU b m)
     (refJ0 b l+c • refJ1 b l) (affine (oddAffine s (diagonalInput b) l m h) c d)=0
-  rw [← hEl,← hEm,hN]
+  rw [← hEm,hN]
   apply cross_of_common_reference Dm (f 0+l • f 1) _ _ _
     (AffineReferenceInverse.q (refS b l) (refB b l) c) hDm
   · rw [hEl]
