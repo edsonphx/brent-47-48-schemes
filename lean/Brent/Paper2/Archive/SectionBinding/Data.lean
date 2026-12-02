@@ -18,7 +18,7 @@ def num (e : Equation) : Poly := SparsePullback.pullback N D (bounds e) (n e)
 def den (e : Equation) : Poly := SparsePullback.pullback N D (bounds e) (d e)
 
 def error (e : Equation) : Poly :=
-  SparsePullback.mulN (NormalizedSection.scaledTensor e) (den e)++
+  SparsePullback.mulN (NormalizedSection.scaledTensorReplay e) (den e)++
     neg (SparsePullback.mulN NormalizedSection.commonDen (num e))
 
 theorem n_bound (e : Equation) (t : Term 6) (ht : t∈n e) (i : Fin 6) :
