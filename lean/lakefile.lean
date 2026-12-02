@@ -191,3 +191,6 @@ lean_lib PhysicalAnchorBindingAudit
 
 @[default_target]
 lean_lib RootFreeEvenAudit
+
+@[default_target]
+lean_lib FiniteMatrixBorderAudit
