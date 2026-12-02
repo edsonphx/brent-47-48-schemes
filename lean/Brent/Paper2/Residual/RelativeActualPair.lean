@@ -135,12 +135,12 @@ local notation "v" => actualInput
 local notation "b" => actualSource.base
 
 theorem donor_det_nonzero : (PhysicalSource.D b.physical 1).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det (PhysicalSource.D b.physical 1)).mp
     (det_unit_of_regular ctx (RelativeMovingRegular.donor_regular 1)
       (InverseReplay.det_nonzero _ Receiving.anchor_units.1))).ne_zero
 
 theorem S_det_nonzero : (Receiving.S s v).det≠0 :=
-  (Matrix.isUnit_iff_isUnit_det.mp
+  ((Matrix.isUnit_iff_isUnit_det (Receiving.S s v)).mp
     (det_unit_of_regular ctx (RelativeReceivingRoot.S_regular v.b)
       RelativeAggregateRegular.S_anchor_nonzero)).ne_zero
 
