@@ -482,3 +482,5 @@ import Brent.Paper2.Nonlinear.FixedRulingPolarization
 import Brent.Paper2.Nonlinear.ActualCubicClosure
 import Brent.Paper2.Nonlinear.ActualCrossReduction
 import Brent.Paper2.Nonlinear.ActualCrossQuotient
+import Brent.Paper2.Nonlinear.CrossSpectralPencil
+import Brent.Paper2.Nonlinear.ActualCrossSpectralRows
