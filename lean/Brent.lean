@@ -660,3 +660,10 @@ import Brent.Paper2.Nonlinear.RulingTangentRemainder
 import Brent.Paper2.Nonlinear.SourceTangentAtZero
 import Brent.Paper2.Nonlinear.SourceBoundaryReciprocity
 import Brent.Paper2.Nonlinear.TangentBezoutCertificate
+import Brent.Paper2.Nonlinear.TangentRemainderEvaluation
+import Brent.Paper2.Nonlinear.SourceTangentBoundaryNormalization
+import Brent.Paper2.Nonlinear.SourceTangentAdjugateWords
+import Brent.Paper2.Nonlinear.SourceTangentAtInfinity
+import Brent.Paper2.Nonlinear.SourceTangentGraphFactors
+import Brent.Paper2.Nonlinear.SourceTangentWeightedData
+import Brent.Paper2.Nonlinear.SourceTangentInfinityGraph
