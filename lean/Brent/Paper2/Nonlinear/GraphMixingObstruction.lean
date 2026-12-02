@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.BoundaryScalarNorm
 import Brent.Paper2.Nonlinear.ActualDonorCancellation
 
 /-! The physical mixing factors have a common graph-only obstruction.
@@ -52,5 +53,18 @@ theorem ec_unit_iff (b : GraphBase K) (u : GraphReflection.GraphOpen b) :
     Ec b≠0 ↔ 1+(gauge b).lv≠0 := by
   rw [ec_factor b u]
   simp [div_ne_zero_iff,DonorDivisionBoundary.lv_ne b u,u.physical.A]
+
+/-- The original scalar boundary relation already supplies both
+nonzero factors used by the physical Mobius chart. -/
+theorem actual_scalar_units (b : GraphBase K)
+    (u : GraphReflection.GraphOpen b)
+    (hδ : DonorAlgebra.delta b.physical≠0)
+    (hM : (ActualRulingRatio.rulingMatrix b).det≠0)
+    (h0 : ruling b (gauge b) 0≠0) :
+    Ec b≠0 ∧
+      PhysicalReference.rulingRatio b*cg b.physical+
+        b.A*(PhysicalReference.rulingRatio b)^2-1≠0 :=
+  DonorDivisionBoundary.boundary_scalar_units b u
+    (PhysicalReference.rulingRatio b) (actual_boundary_ratio b u hδ hM h0)
 
 end Brent.Paper2.Nonlinear.Receiving.GraphMixingObstruction

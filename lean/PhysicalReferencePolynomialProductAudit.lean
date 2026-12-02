@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalReferencePolynomialProduct
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalReferencePolynomialProduct.reference_product
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalReferencePolynomialProduct.reference_resolvent

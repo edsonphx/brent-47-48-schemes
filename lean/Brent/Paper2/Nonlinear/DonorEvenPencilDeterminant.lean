@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorPencilPolynomialData
 import Brent.Paper2.Nonlinear.ShiftedEvenPencilDeterminant
 
 /-! Flip invariance of the complete homogeneous donor determinant, proved
@@ -9,15 +10,6 @@ variable {K : Type*} [Field K] [CharZero K]
 set_option Elab.async false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-
-def weights (b : Base K) : Fin 4 → K := DonorReferenceDeterminant.referenceWeights b
-
-def diagonal (b : Base K) (x y : K) : Fin 4 → K :=
-  ![-b.A*b.w*(b.A-b.T)*f b*x+(b.T+1)*(b.w+b.z)*W b*y,
-    -b.A*b.w*(b.T+1)*x+(b.A-b.T)*(b.w+b.z)*y,
-    b.A*b.z*((b.T+1)^2*b.w*(b.z+2)-4*b.T)*x -
-      b.z*(b.A-b.T)*(b.T+1)*(b.w+b.z)*(b.z+2)*y,
-    b.A*b.w*b.z*(b.A-b.T)*(b.T+1)*(b.z+2)*x-b.z*L b*y]
 
 def reducedPencil (b : Base K) (x y : K) : M4 (K := K) :=
   shifted (pencil b x y) (weights b) (fun i => mixing b*diagonal b x y i)
