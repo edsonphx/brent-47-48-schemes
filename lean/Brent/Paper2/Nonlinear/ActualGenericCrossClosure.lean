@@ -86,8 +86,8 @@ from this generic cross elimination. Both remaining geometric
 inputs are named explicitly, not hidden in a rank hypothesis. -/
 theorem dimension_rank_of_axes_odd (ha : axes)
     (ho : Agent33MarkedDescentChart.OddZeros) :
-    ringKrullDim Residual.DPS48LocalRing=151 ∧
-      Residual.actualJacobian.rank=2153 :=
+    ringKrullDim DPS48LocalRing=151 ∧
+      actualJacobian.rank=2153 :=
   Agent33MarkedDescentFinal.marked_dimension_rank (crossZeros_of_axes ha) ho
 
 end
