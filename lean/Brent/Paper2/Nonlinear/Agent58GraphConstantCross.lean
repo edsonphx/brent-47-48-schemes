@@ -2,6 +2,7 @@ import Brent.Paper2.Nonlinear.Agent39GraphZerosReduced
 import Brent.Paper2.Nonlinear.Agent31GraphRankElimination
 import Brent.Paper2.Nonlinear.ActualGenericCrossRows
 import Brent.Paper2.Nonlinear.Agent52GraphPivot
+import Brent.Paper2.Nonlinear.Agent57GraphAxisOpen
 
 /-! Constant graph cross elimination. The ruling rows are valid at
 order zero if the two physical pure-axis matrices vanish; no
@@ -139,6 +140,47 @@ local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 
+/-- Regularity of the actual diagonal pencil, with the graph root
+and the A-inverse lifted in the same local graph component. This
+uses the physical reference data, not rank or axis vanishing. -/
+private theorem diagonal_pencil_regular {x : L o} {a : Agent27RankSource.E}
+    (hx : ModularRegularAt.At (context o) x a)
+    (hr : Agent31GraphRankCross.RefAt o x a) :
+    ModularRegularAt.MatAt (context o)
+      (PhysicalReference.refR (physicalBase o) x +
+        Agent39GraphZeros.coord (physicalBase o) x •
+          PhysicalReference.refU (physicalBase o) x)
+      (PhysicalReference.refR Agent27RankSource.anchor a +
+        (CrossRuling.A⁻¹*a) • PhysicalReference.refU Agent27RankSource.anchor a) := by
+  have hA := Agent31GraphRankLocal.A_regular o
+  rw [Agent31GraphRankPhysical.graphA_binding] at hA
+  have hAi := ModularRegularAt.inv (context o) hA (by decide)
+  have hc := ModularRegularAt.mul (context o) hAi hx
+  have hR := hr.r
+  have hU := hr.u
+  rw [Agent52GraphPivot.physical_refR] at hR
+  rw [Agent52GraphPivot.physical_refU] at hU
+  exact ModularRegularAt.matrix_add (context o) hR
+    (ModularRegularAt.matrix_smul (context o) hc hU)
+
+/-- Both physical diagonal pencils are invertible. Only the
+nonvanishing of their marked determinants is transferred. No
+characteristic-zero zero identity is inferred from a residue. -/
+theorem graph_pencils_nonzero
+    (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o)) :
+    (Agent39GraphZeros.pencil (physicalBase o) (graphRoot o)).det≠0 ∧
+    (Agent39GraphZeros.pencil (physicalBase o) (graphOther o)).det≠0 := by
+  constructor
+  · rw [← Agent39GraphZeros.diagonal_chart_even op]
+    exact regular_ne o (ModularRegularAt.matrix_det (context o)
+      (diagonal_pencil_regular o (Agent31GraphRankLocal.root_regular o)
+        (Agent31GraphRankCross.left_regular o))) (by fin_cases o <;> decide)
+  · rw [← Agent39GraphZeros.diagonal_chart_even op.swapped]
+    exact regular_ne o (ModularRegularAt.matrix_det (context o)
+      (diagonal_pencil_regular o (Agent31GraphRankLocal.other_regular o)
+        (Agent31GraphRankCross.right_regular o))) (by fin_cases o <;> decide)
+
 /-- Reduction of all constant cross coefficients to the two actual
 pure-axis matrices (plus the physical graph open and pencil units).
 Uses the existing 160-column graph certificate, not the generic
@@ -202,6 +244,25 @@ theorem cross_matrices_zero_of_axes
       (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h s k=0 :=
   ActualGenericCrossRows.zero_of_packed op h
     (cross_vector_zero_of_axes o op hx hy hR hO h hL hM)
+
+/-- The constant cross vector now needs only the genuine axis
+identities. The chart and both diagonal-pencil units are supplied
+from the physical graph source independently of rank elimination. -/
+theorem cross_matrices_zero_of_physical_axes
+    (h : Fin 2)
+    (hL : leftMatrix (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) h 0=0)
+    (hM : rightMatrix (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) h 1=0) :
+    ∀ s k, ActualGenericCrossRows.coefficients (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h s k=0 := by
+  have op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o) :=
+    Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  obtain ⟨hx,hy⟩ := graph_pencils_nonzero o op
+  exact cross_matrices_zero_of_axes o op hx hy
+    (Agent57GraphAxis.physical_graph_receiver o)
+    (Agent57GraphAxis.physical_graph_omega o) h hL hM
 
 end ActualGraph
 end Brent.Paper2.Nonlinear.Receiving.Agent58GraphConstant
