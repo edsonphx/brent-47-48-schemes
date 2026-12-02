@@ -60,11 +60,15 @@
     "name": "compact-pencil-cofactors",
     "targets": [
       "Brent.Paper2.Nonlinear.EvenPencilFrame",
-      "Brent.Paper2.Nonlinear.HomogeneousGraphParity"
+      "Brent.Paper2.Nonlinear.HomogeneousGraphParity",
+      "Brent.Paper2.Nonlinear.DonorGraphPolynomial",
+      "Brent.Paper2.Nonlinear.DonorReferenceCofactors"
     ],
     "audits": [
       "EvenPencilFrameAudit",
-      "HomogeneousGraphParityAudit"
+      "HomogeneousGraphParityAudit",
+      "DonorGraphPolynomialAudit",
+      "DonorReferenceCofactorsAudit"
     ]
   },
   {
@@ -205,12 +209,12 @@
     ]
   },
   {
-    "name": "cross-rank-00",
+    "name": "first-cross-original-minor",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank00"
+      "Brent.Paper2.Nonlinear.CrossFirstOriginalMinorCertificate"
     ],
     "audits": [
-      "CrossRank00Audit"
+      "CrossFirstOriginalMinorAudit"
     ]
   },
   {
@@ -270,6 +274,15 @@
     ],
     "audits": [
       "RelativeGraphLiftAudit"
+    ]
+  },
+  {
+    "name": "modular-regular-transport",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ModularRegularAt"
+    ],
+    "audits": [
+      "ModularRegularTransportAudit"
     ]
   },
   {

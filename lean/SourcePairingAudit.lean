@@ -22,3 +22,6 @@ The audit is a pending compiler gate until its import and all queries pass. -/
 #print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing3
 #print axioms Brent.Paper2.Nonlinear.PhysicalSource.full_pairing
 #print axioms Brent.Paper2.Nonlinear.NormalizedPairing.all_normalized
+
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.graded_eq_assemble
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.full_pairing_of_blocks
