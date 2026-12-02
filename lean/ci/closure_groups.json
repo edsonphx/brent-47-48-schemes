@@ -851,5 +851,14 @@
     "audits": [
       "ArchiveTransportBlock01Audit"
     ]
+  },
+  {
+    "name": "graph-axis-certificate",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphAxisCertificate"
+    ],
+    "audits": [
+      "GraphAxisCertificateAudit"
+    ]
   }
 ]
