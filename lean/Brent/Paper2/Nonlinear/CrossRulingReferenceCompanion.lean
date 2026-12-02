@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.CrossRulingReferenceBlocks
-import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.SmallDetCore
 
 /-! Exact companion bases for the four original reference operators
 in the residue field of the graph-rank witness. Each basis consists of
