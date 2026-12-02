@@ -257,15 +257,6 @@
     ]
   },
   {
-    "name": "cross-rank-11",
-    "targets": [
-      "Brent.Paper2.Nonlinear.CrossRank11"
-    ],
-    "audits": [
-      "CrossRank11Audit"
-    ]
-  },
-  {
     "name": "odd-ruling-rank",
     "targets": [
       "Brent.Paper2.Nonlinear.OddRulingRank"
@@ -445,6 +436,25 @@
     ],
     "audits": [
       "VertexInverseFoundationsAudit"
+    ]
+  },
+  {
+    "name": "second-lower-cross-original-minor",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossSecondLowerOriginalMinorCertificate"
+    ],
+    "audits": [
+      "CrossSecondLowerOriginalMinorAudit"
+    ]
+  },
+  {
+    "name": "gaussian-inverse-stages",
+    "targets": [
+      "Brent.Paper2.Residual.InverseReplay",
+      "Brent.Paper2.Residual.GaussianEliminationStages"
+    ],
+    "audits": [
+      "GaussianEliminationStagesAudit"
     ]
   }
 ]
