@@ -24,7 +24,8 @@
     ],
     "audits": [
       "PhysicalReceivingMapAudit",
-      "ReceivingAnchorAudit"
+      "ReceivingAnchorAudit",
+      "ActualAnchorPartitionAudit"
     ]
   },
   {
@@ -185,6 +186,15 @@
     ],
     "audits": [
       "GraphCoordinateAxiomAudit"
+    ]
+  },
+  {
+    "name": "ruling-reference-certificates",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRankReferenceNormalization"
+    ],
+    "audits": [
+      "CrossRankReferenceAudit"
     ]
   }
 ]

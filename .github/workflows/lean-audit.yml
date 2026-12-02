@@ -82,6 +82,17 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-brent-lean4291-mathlib5e932f97-development-${{ github.sha }}-
             ${{ runner.os }}-brent-lean4291-mathlib5e932f97-development-
+      - name: Compile the complete unconditional DPS48 dependency closure
+        working-directory: lean
+        run: |
+          set -euxo pipefail
+          { /usr/bin/time -v lake build +Brent.Paper2.DPS48Closure; } 2>&1 | tee ../receipts/dps48-closure-build.log
+      - name: Audit the unconditional DPS48 declarations
+        working-directory: lean
+        run: |
+          set -euxo pipefail
+          lake env lean -s 65536 DPS48ClosureAudit.lean 2>&1 | tee ../receipts/dps48-closure-axioms.log
+          python3 ci/check_axioms.py DPS48ClosureAudit.lean ../receipts/dps48-closure-axioms.log | tee ../receipts/dps48-closure-axioms-check.txt
       - name: Complete project build
         working-directory: lean
         run: |
