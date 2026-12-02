@@ -178,6 +178,8 @@ import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Residual.GaussianInverseProgram
 import Brent.Paper2.Residual.GaussianPivotNormalization
 import Brent.Paper2.Residual.RelativeReceivingRoot
-import Brent.Paper2.Nonlinear.DonorReferenceMinors
+import Brent.Arithmetic.PackedNaturalDot
 import Brent.Paper2.Nonlinear.WeightedDiagonalDeterminant
+import Brent.Paper2.Nonlinear.DonorReferenceMinors
 import Brent.Paper2.Nonlinear.OriginalFrames
+import Brent.Paper2.Residual.MatrixCertificate
