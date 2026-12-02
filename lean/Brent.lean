@@ -159,3 +159,4 @@ import Brent.Paper2.Spectral.TransferJacobian
 import Brent.RankCertificate
 import Brent.RankReplay
 import Brent.Paper2.Nonlinear.MatrixQuadraticResolvent
+import Brent.Paper2.Nonlinear.OriginalFrameData

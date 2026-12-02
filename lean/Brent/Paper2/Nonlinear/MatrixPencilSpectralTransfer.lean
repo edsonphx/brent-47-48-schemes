@@ -34,10 +34,14 @@ theorem pencil_mul_char (H B J : M4 R) (q : R)
       (B*J).charmatrix.map (Polynomial.eval₂RingHom Polynomial.C
         (Polynomial.C q*Polynomial.X)) := by
   rw [pencil_mul H B J q h]
-  ext i j
+  apply Matrix.ext
+  intro i j
   by_cases hij : i=j <;>
-    simp [Matrix.charmatrix_apply,Matrix.map_apply,Matrix.diagonal_apply,
-      Matrix.one_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,hij]
+    simp only [Matrix.charmatrix_apply,Matrix.map_apply,Matrix.diagonal_apply,
+      Matrix.one_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,hij,
+      if_true,if_false,mul_one,mul_zero,zero_sub,
+      Polynomial.coe_eval₂RingHom,Polynomial.eval₂_sub,Polynomial.eval₂_neg,
+      Polynomial.eval₂_zero,Polynomial.eval₂_X,Polynomial.eval₂_C,Polynomial.X_mul_C]
 
 /-- The determinant of the right-hand side is the characteristic
 polynomial with X replaced by qX. No divisions occur. -/
@@ -71,7 +75,8 @@ theorem scaled_X_injective (q : R)
   apply hpow n
   change q^n*p.coeff n=q^n*r.coeff n
   have hc := congrArg (fun f : Polynomial R => f.coeff n) he
-  simpa only [Polynomial.comp_C_mul_X_coeff,mul_comm] using hc
+  simp only [Polynomial.comp_C_mul_X_coeff] at hc
+  simpa only [mul_comm] using hc
 
 /-- The top coefficient of the entire determinant pencil recovers the
 reference determinant, even when the reference is singular. -/

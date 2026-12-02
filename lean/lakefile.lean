@@ -59,3 +59,9 @@ lean_lib GermFamilyAudit
 lean_lib BrentAxiomAudit
 
 lean_lib MatrixQuadraticResolventAudit
+
+@[default_target]
+lean_lib OriginalFrameDataAudit
+
+@[default_target]
+lean_lib PrimeImageSuccessorDimensionAudit
