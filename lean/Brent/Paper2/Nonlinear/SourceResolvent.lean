@@ -1,6 +1,8 @@
 import Brent.Paper2.Nonlinear.PhysicalReferenceMap
-import Brent.Paper2.Nonlinear.NormalizedPairing
+import Brent.Paper2.Nonlinear.PhysicalPairingAssembly
+import Brent.Paper2.Nonlinear.Pairing0
 import Brent.Paper2.Nonlinear.RootFreeResolvent
+import Mathlib.Tactic.Module
 
 /-! Direct full-field source resolvent. The alternating pairing
 eliminates the entire inverse of the reference pencil at a graph
@@ -20,11 +22,11 @@ theorem omega_skew (b : PhysicalSource.Base K) :
 theorem transpose_pairing (b : PhysicalSource.Base K) (u : UnitOpen b) :
     (R b 0).transpose * Om b * D b 1 =
       (R b 1).transpose * Om b * D b 0 := by
-  have h := congrArg Matrix.transpose (full_pairing b u 0)
-  simp only [Matrix.transpose_mul,Matrix.transpose_transpose,omega_skew,
-    Matrix.mul_neg,Matrix.neg_mul] at h
-  apply neg_inj.mp
-  simpa only [mul_assoc] using h.symm
+  have hp := full_pairing_of_blocks b 0 (pairing0 b u) (pairing0 (flip b) u.flip)
+  ext i j
+  have h := congrArg (fun M : M8 => M i j) (congrArg Matrix.transpose hp).symm
+  simpa only [Matrix.transpose_mul,Matrix.transpose_transpose,omega_skew,
+    Matrix.mul_neg,Matrix.neg_mul,Matrix.neg_apply,neg_inj,mul_assoc] using h
 
 theorem reference_linear (b : GraphBase K) (u : UnitOpen b.physical)
     (hd : (D b.physical 1).det ≠ 0) (x : K) :
@@ -70,7 +72,7 @@ theorem root_resolvent (b : GraphBase K) (u : UnitOpen b.physical)
     rw [reference_linear b u hd x, mul_assoc, ← mul_assoc (shift (X b) x),
       matrix_division b x,hx,zero_smul,sub_zero]
     simp only [weightedZ,cache_eq]
-    noncomm_ring
+    simp only [mul_assoc]
   unfold refU
   rw [cache_eq,cache_eq]
   change inv A * weightedZ b=N
@@ -116,11 +118,11 @@ theorem resolvent_binding (b : GraphBase K) (u : UnitOpen b.physical)
     unfold resolvent
     calc
       _ = ((R b.physical 1).transpose*Om b.physical)*
-        (shift (X b) x*Q b)*inv (shift (X b) x)*D b.physical 1 := by noncomm_ring
+        (shift (X b) x*Q b)*inv (shift (X b) x)*D b.physical 1 := by simp only [mul_assoc]
       _ = ((R b.physical 1).transpose*Om b.physical)*
         Q b*(shift (X b) x*inv (shift (X b) x))*D b.physical 1 := by
           rw [hc]
-          noncomm_ring
+          simp only [mul_assoc]
       _ = _ := by rw [inv_right _ hs,mul_one,weightedZ,cache_eq]
   unfold refU
   rw [cache_eq,cache_eq]

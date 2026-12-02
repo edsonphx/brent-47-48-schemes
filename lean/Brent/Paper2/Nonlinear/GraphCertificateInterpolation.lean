@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphFivePointInterpolation
 import Brent.Paper2.Nonlinear.GraphCertificateSecants
 
 /-! Six characteristic-zero graph points suffice for the actual
@@ -11,17 +12,6 @@ open PhysicalSource GraphReflection GraphAxisCertificate
 open ActualCrossReduction
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def coord (b : GraphBase K) (l a t : K) : K :=
-  (planeInput b a t).a+(planeInput b a t).b*l
-
-theorem coord_affine (b : GraphBase K) (l a t : K) :
-    coord b l a t=coord b l 0 0+
-      a*(coord b l 1 0-coord b l 0 0)+
-      t*(coord b l 0 1-coord b l 0 0) := by
-  unfold coord planeInput planeAe planeDelta
-  simp [Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,
-    Matrix.one_apply,Fin.sum_univ_two,smul_eq_mul] <;> ring
 
 theorem coords_injective (b : GraphBase K) (u : GraphOpen b)
     {l m a t a' t' : K} (hlm : l≠m)
@@ -39,43 +29,6 @@ theorem coords_injective (b : GraphBase K) (u : GraphOpen b)
   change Input.mk 0 (planeInput b a t).a (planeInput b a t).b =
     Input.mk 0 (planeInput b a' t').a (planeInput b a' t').b
   rw [ha,hb]
-
-def cx (b : GraphBase K) (l : K) : K := coord b l 1 0-coord b l 0 0
-def ct (b : GraphBase K) (l : K) : K := coord b l 0 1-coord b l 0 0
-def coordDet (b : GraphBase K) (l m : K) : K :=
-  cx b l*ct b m-ct b l*cx b m
-
-theorem coord_line (b : GraphBase K) (l a t : K) :
-    coord b l a t=coord b l 0 0+a*cx b l+t*ct b l :=
-  coord_affine b l a t
-
-theorem coordDet_ne (b : GraphBase K) (u : GraphOpen b) (l m : K)
-    (hlm : l≠m) : coordDet b l m≠0 := by
-  intro hz
-  have h1 : coord b l (ct b l) (-cx b l)=coord b l 0 0 := by
-    rw [coord_line]
-    ring
-  have h2 : coord b m (ct b l) (-cx b l)=coord b m 0 0 := by
-    rw [coord_line]
-    unfold coordDet at hz
-    linear_combination -hz
-  obtain ⟨ht,hx⟩ := coords_injective b u hlm h1 h2
-  have hx' : cx b l=0 := neg_eq_zero.mp hx
-  have h3 : coord b l (ct b m) (-cx b m)=coord b l 0 0 := by
-    rw [coord_line,hx',ht]
-    ring
-  have h4 : coord b m (ct b m) (-cx b m)=coord b m 0 0 := by
-    rw [coord_line]
-    ring
-  obtain ⟨_,hm⟩ := coords_injective b u hlm h3 h4
-  have hm' : cx b m=0 := neg_eq_zero.mp hm
-  have h5 : coord b l 1 0=coord b l 0 0 := by
-    rw [coord_line,hx']
-    ring
-  have h6 : coord b m 1 0=coord b m 0 0 := by
-    rw [coord_line,hm']
-    ring
-  exact one_ne_zero (coords_injective b u hlm h5 h6).1
 
 /-- The two root coordinates really are arbitrary independent affine
 coordinates on the C161 plane. -/

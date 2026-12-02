@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorReferenceAlgebra
 import Brent.Paper2.Nonlinear.ActualAffineInverse
 import Brent.Paper2.Nonlinear.PhysicalReference
 import Brent.Paper2.Nonlinear.RegularAt

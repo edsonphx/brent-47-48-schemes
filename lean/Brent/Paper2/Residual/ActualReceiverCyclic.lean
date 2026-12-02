@@ -1,4 +1,6 @@
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
+import Brent.Paper2.Residual.GradedKrylovBasis
+import Brent.Paper2.Residual.GradedMatrixSpecialization
 import Brent.Paper2.Geometry.AbsoluteCommonTotal
 
 /-! The actual normalized odd receiving slice is cyclic over the
@@ -41,20 +43,8 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_cyclic : (krylov anchorGenerator).det≠0 := by decide
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-theorem anchor_basis (e : Fin 2) :
-    (rowBasis anchorGenerator anchorReference e).det≠0 := by
-  fin_cases e <;> decide
-
 theorem cyclic : IsUnit (krylov gen) :=
   det_unit_of_regular ctx (krylov_regular ctx gen_regular) anchor_cyclic
-
-theorem basis_nonzero (e : Fin 2) :
-    (rowBasis gen iRef e).det≠0 :=
-  ((Matrix.isUnit_iff_isUnit_det (rowBasis gen iRef e)).mp
-    (det_unit_of_regular ctx (rowBasis_regular ctx gen_regular ref_regular e)
-      (anchor_basis e))).ne_zero
 
 theorem ref_grade : Graded 0 iRef := RelativeActualPair.receiving_grade 1
 
@@ -62,6 +52,39 @@ theorem gen_grade : Graded 1 gen := by
   unfold gen
   exact graded_mul (RelativeActualPair.receiving_grade 2)
     (RelativeActualPair.graded_inv_even iRef ref_grade iRef_nonzero)
+
+private theorem anchor_graded_residue
+    {A F : Type*} [CommRing A] [Field F] (C : RegularAt.Context A F)
+    {G : Matrix (Fin 8) (Fin 8) F} {G₀ : Matrix (Fin 8) (Fin 8) Rat} {e : Nat}
+    (hG : RegularAt.MatAt C G G₀) (hg : Graded e G) : Graded e G₀ := by
+  obtain ⟨L,he,hm⟩ := RegularAt.matrix_lift C hG
+  rw [← hm]
+  apply GradedMatrixSpecialization.graded_of_injective_lift C.emb C.mark C.inj L
+  rwa [he]
+
+/-- Both original rational row bases follow from the one original
+cyclicity certificate and the receiving reference unit. No separate
+four-dimensional determinant replay is required. -/
+theorem anchor_basis (e : Fin 2) :
+    (rowBasis anchorGenerator anchorReference e).det≠0 := by
+  have hG := anchor_graded_residue ctx gen_regular gen_grade
+  have hR := anchor_graded_residue ctx ref_regular ref_grade
+  have hcyc : IsUnit (krylov anchorGenerator) :=
+    (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr anchor_cyclic)
+  have hu : IsUnit anchorReference :=
+    (Matrix.isUnit_iff_isUnit_det _).mpr
+      (isUnit_iff_ne_zero.mpr anchor_reference_nonzero)
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
+    (GradedKrylovBasis.rowBasis_isUnit anchorGenerator anchorReference hG hR hcyc hu e)).ne_zero
+
+/-- The actual marked row bases are units directly over the original
+formal field, with the unchanged generator, reference and row order. -/
+theorem basis_nonzero (e : Fin 2) :
+    (rowBasis gen iRef e).det≠0 := by
+  have hu : IsUnit iRef :=
+    (Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr iRef_nonzero)
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
+    (GradedKrylovBasis.rowBasis_isUnit gen iRef gen_grade ref_grade cyclic hu e)).ne_zero
 
 /-- The actual even or odd slice lies in the single normalized
 generator algebra once its commutator with the generator is zero. -/

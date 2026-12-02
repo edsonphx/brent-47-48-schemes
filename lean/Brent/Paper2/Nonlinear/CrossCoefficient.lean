@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.RankSpecialization
 
 /-! The 160-column cross operator before specialization. Its entries are
@@ -27,8 +28,6 @@ structure Data (R : Type*) where
   diagonalD : R
 
 variable {R S : Type*} [CommRing R] [CommRing S]
-
-def mon (c d : R) (k : Fin 5) : R := ![c,d,c*c,c*d,d*d] k
 
 def pointRow (s : Sample R) (i : Fin 48) (j : Fin 160) : R :=
   let ty := i.val/16

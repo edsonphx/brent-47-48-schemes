@@ -74,8 +74,6 @@ theorem block_pair {H B J I : M R 8} {q r : R}
       (block J 0) (block J 1) (block I 0) (block I 1) q r := by
   refine ⟨block_scalar H J q h.evenH h.HJ 0,
     block_scalar H J q h.evenH h.HJ 1,
-    block_scalar J H q h.evenJ h.JH 0,
-    block_scalar J H q h.evenJ h.JH 1,
     block_scalar B I r h.evenB h.BI 0,
     block_scalar B I r h.evenB h.BI 1,
     h.detH,h.detB,h.detDifference,?_,?_⟩

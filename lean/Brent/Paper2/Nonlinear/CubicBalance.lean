@@ -34,9 +34,6 @@ theorem balanced_intertwiner (A N : M8 (K:=K)) (hA : even A)
   change (blockAt A 0 0).det=(blockAt A 1 1).det
   exact mul_right_cancel₀ hN (hd.trans (mul_comm _ _))
 
-def intertwiner (b : GraphBase K) : M8 (K:=K) :=
-  D b.physical 2*inv (D b.physical 1)
-
 theorem donorRefUnit (b : GraphBase K) (u : UnitOpen b.physical)
     (hδ : DonorAlgebra.delta b.physical≠0) : (D b.physical 1).det≠0 := by
   have h := congrArg Matrix.det (DonorAlgebra.reference_right b.physical u hδ)

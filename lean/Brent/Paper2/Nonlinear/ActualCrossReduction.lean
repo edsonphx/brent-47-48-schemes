@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.ActualCubicClosure
 import Brent.Paper2.Nonlinear.RightChartNumeratorTransport
 import Brent.Paper2.Nonlinear.CrossProjectorBinding
@@ -135,9 +136,6 @@ def leftMatrix (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2)
 def rightMatrix (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2)
     (k : Fin 5) : M8 (K:=K) :=
   fun i j => fiveVector (rightReduced b v l m h i j) k
-
-def evalFive (a : Fin 5 → M8 (K:=K)) (c d : K) : M8 (K:=K) :=
-  ∑ k : Fin 5, CrossCoefficient.mon c d k • a k
 
 theorem affine_even_left (b : GraphBase K) (l c d : K) :
     affine (evenAffine b l false) c d=refR b l+c • refU b l := by

@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.SpectralProjectorBinding
+import Brent.Paper2.Nonlinear.MatrixScalarInverse
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.LinearCombination
@@ -72,11 +73,11 @@ theorem quartic_at (A : M (R:=R)) (x : R) :
   simpa only [hs,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_pow,
     Polynomial.eval_X,Polynomial.eval_C,SmallDet.det4_eq] using h
 
+/-- Forward scalar inverses suffice: the determinant weight used below
+also clears the reverse products over an arbitrary commutative ring. -/
 structure Pair (H0 H1 B0 B1 J0 J1 I0 I1 : M (R:=R)) (q r : R) : Prop where
   HJ0 : H0*J0=q • (1 : M)
   HJ1 : H1*J1=q • (1 : M)
-  JH0 : J0*H0=q • (1 : M)
-  JH1 : J1*H1=q • (1 : M)
   BI0 : B0*I0=r • (1 : M)
   BI1 : B1*I1=r • (1 : M)
   detH : H0.det=H1.det
@@ -105,23 +106,32 @@ theorem weighted_coefficients (H0 H1 B0 B1 J0 J1 I0 I1 : M (R:=R))
     dsimp [A,B]
     rw [Matrix.det_mul,Matrix.det_mul,← h.detB]
     linear_combination B0.det*hj
-  have hA : A*(H0*I0)=(q*r) • (1 : M) := by
+  have hJH0 : q^4 • (J0*H0)=q^5 • (1 : M) := by
+    simpa only [Fintype.card_fin] using
+      MatrixScalarInverse.weighted_reverse_product H0 J0 q h.HJ0
+  have hJH1 : q^4 • (J1*H1)=q^5 • (1 : M) := by
+    simpa only [Fintype.card_fin] using
+      MatrixScalarInverse.weighted_reverse_product H1 J1 q h.HJ1
+  have hA : A*(q^4 • (H0*I0))=(q^5*r) • (1 : M) := by
     dsimp [A]
     calc
-      _ = B0*(J0*H0)*I0 := by noncomm_ring
-      _ = _ := by rw [h.JH0,Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,
+      _ = B0*(q^4 • (J0*H0))*I0 := by
+        simp only [Matrix.mul_smul,Matrix.smul_mul,mul_assoc]
+      _ = _ := by rw [hJH0,Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,
           h.BI0,smul_smul]
-  have hB : B*(H1*I1)=(q*r) • (1 : M) := by
+  have hB : B*(q^4 • (H1*I1))=(q^5*r) • (1 : M) := by
     dsimp [B]
     calc
-      _ = B1*(J1*H1)*I1 := by noncomm_ring
-      _ = _ := by rw [h.JH1,Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,
+      _ = B1*(q^4 • (J1*H1))*I1 := by
+        simp only [Matrix.mul_smul,Matrix.smul_mul,mul_assoc]
+      _ = _ := by rw [hJH1,Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,
           h.BI1,smul_smul]
-  have h1a := adj_trace_inverse A (H0*I0) (q*r) hA
-  have h1b := adj_trace_inverse B (H1*I1) (q*r) hB
+  have h1a := adj_trace_inverse A (q^4 • (H0*I0)) (q^5*r) hA
+  have h1b := adj_trace_inverse B (q^4 • (H1*I1)) (q^5*r) hB
+  simp only [Matrix.trace_smul,smul_eq_mul] at h1a h1b
   rw [← h.reverseTrace] at h1b
   have h1 : q^5*r*(SmallDet.c1 A-SmallDet.c1 B)=0 := by
-    linear_combination q^4*(h1a-h1b)-Matrix.trace (H0*I0)*hD
+    linear_combination h1a-h1b-Matrix.trace (H0*I0)*hD
   have h3 : SmallDet.c3 A=SmallDet.c3 B := by
     rw [c3_trace,c3_trace]
     exact congrArg Neg.neg h.trace

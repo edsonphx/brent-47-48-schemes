@@ -109,9 +109,12 @@ open PhysicalSource in
   have hc (j : Fin 4) : f (columnSign (K:=F) j) = columnSign (K:=G) j := by
     by_cases hj : j.val < 2 <;>
       simp only [columnSign,hj,ite_true,ite_false,map_neg,map_one]
+  have h10 : (1 : Fin 4) ≠ 0 := by decide
+  have h20 : (2 : Fin 4) ≠ 0 := by decide
+  have h21 : (2 : Fin 4) ≠ 1 := by decide
   ext i j
   by_cases hz : h = 0 <;> by_cases ho : h = 1 <;> by_cases ht : h = 2 <;>
-    simp only [Matrix.map_apply,Hpoly,hz,ho,ht,ite_true,ite_false,
+    simp only [Matrix.map_apply,Hpoly,hz,ho,ht,h10,h20,h21,ite_true,ite_false,
       map_mul,hs,hc,h0,h1,flipT_map]
 
 open PhysicalSource in
