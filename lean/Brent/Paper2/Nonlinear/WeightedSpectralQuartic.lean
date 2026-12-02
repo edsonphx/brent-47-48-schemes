@@ -23,7 +23,7 @@ theorem adj_left (A : M (R:=R)) : adj A*A=A.det • (1 : M) := by
       Fin.succ,Fin.castSucc,smul_eq_mul] <;> ring
 
 theorem c1_trace (A : M (R:=R)) : SmallDet.c1 A= -Matrix.trace (adj A) := by
-  simp [SmallDet.c1,adj,Matrix.trace,Fin.sum_univ_succ] <;> ring
+  simp [SmallDet.c1,adj,Matrix.trace,Matrix.diag,Fin.sum_univ_succ] <;> ring
 
 theorem c3_trace (A : M (R:=R)) : SmallDet.c3 A= -Matrix.trace A := rfl
 
@@ -53,21 +53,17 @@ theorem weighted_inverse_det (H0 H1 J0 J1 : M (R:=R)) (q : R)
   rw [← hd] at b
   linear_combination J0.det*(a-b)-(J0.det-J1.det)*a
 
-/-- Evaluate the characteristic quartic at an arbitrary scalar. -/
+/-- Evaluate the characteristic quartic at an arbitrary scalar.
+The explicit principal-minor expansion works in every commutative
+ring and avoids an additional polynomial-to-matrix map API. -/
+set_option maxHeartbeats 0 in
 theorem quartic_at (A : M (R:=R)) (x : R) :
     (x • (1 : M)-A).det =
       x^4+SmallDet.c3 A*x^3+SmallDet.c2 A*x^2+SmallDet.c1 A*x+A.det := by
-  have h : A.charpoly.eval x=(x • (1 : M)-A).det := by
-    unfold Matrix.charpoly
-    change (Polynomial.evalRingHom x) A.charmatrix.det=_
-    rw [RingHom.map_det,RingHom.mapMatrix_apply]
-    congr 1
-    ext i j
-    by_cases hij : i=j <;>
-      simp [Matrix.charmatrix_apply,Matrix.map_apply,Matrix.one_apply,
-        Matrix.diagonal_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,hij]
-  rw [← h,SmallDet.charpoly_formula,SmallDet.det4_eq]
-  simp
+  simp [← SmallDet.det4_eq,SmallDet.det4,SmallDet.det3,SmallDet.c1,
+    SmallDet.c2,SmallDet.c3,SmallDet.principal2,Matrix.sub_apply,
+    Matrix.one_apply,Matrix.smul_apply,smul_eq_mul,Matrix.submatrix_apply,
+    Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
 structure Pair (H0 H1 B0 B1 J0 J1 I0 I1 : M (R:=R)) (q r : R) : Prop where
   HJ0 : H0*J0=q • (1 : M)
