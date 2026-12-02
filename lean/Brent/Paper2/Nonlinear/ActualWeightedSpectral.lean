@@ -16,9 +16,9 @@ variable {K A : Type*} [Field K] [CharZero K] [DecidableEq K] [CommRing A]
 
 theorem mapped_trace (f : K →+* A) (M : M8 (K:=K)) (g : Fin 2) :
     Matrix.trace (CrossPolynomialOperator.block (M.map f) g)=
-      f (Matrix.trace (CubicBalance.block M g)) := by
+      f (Matrix.trace (Receiving.block M g)) := by
   simp [Matrix.trace,Matrix.map_apply,CrossPolynomialOperator.block,
-    CubicBalance.block]
+    Receiving.block]
 
 /-- The coefficient-level trace equality survives base change.
 This is stronger than a field-valued specialization of the full
@@ -44,10 +44,10 @@ theorem trace_lift (f : K →+* A) (b : GraphBase K) (u : UnitOpen b.physical)
   have expand (g : Fin 2) :
       Matrix.trace (CrossPolynomialOperator.block
         (referenceH f b y d*referenceJ f b x c) g)=
-      f (Matrix.trace (CubicBalance.block (refR b y*refJ0 b x) g))+
-      c*f (Matrix.trace (CubicBalance.block (refR b y*refJ1 b x) g))+
-      d*f (Matrix.trace (CubicBalance.block (refU b y*refJ0 b x) g))+
-      d*c*f (Matrix.trace (CubicBalance.block (refU b y*refJ1 b x) g)) := by
+      f (Matrix.trace (Receiving.block (refR b y*refJ0 b x) g))+
+      c*f (Matrix.trace (Receiving.block (refR b y*refJ1 b x) g))+
+      d*f (Matrix.trace (Receiving.block (refU b y*refJ0 b x) g))+
+      d*c*f (Matrix.trace (Receiving.block (refU b y*refJ1 b x) g)) := by
     unfold referenceH referenceJ
     simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
       ← Matrix.map_mul,smul_smul]
