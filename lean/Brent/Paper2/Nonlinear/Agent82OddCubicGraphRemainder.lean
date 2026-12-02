@@ -10,7 +10,7 @@ This module establishes the reduction, not the vanishing of the two
 remainder matrices. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent82OddCubicGraph
 open PhysicalSource ActualNumerators ActualDonorCancellation
-open ActualDonorDivision ActualOddRulingDegree
+open ActualDonorDivision ActualOddRulingDegree CubicBalance
 open scoped BigOperators
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -166,6 +166,146 @@ theorem K3_graph_remainder (b : GraphBase K) (p x y : K)
       rw [hxx]
       simp only [remainder0,remainder1,smul_sub,sub_smul,smul_smul]
       module
+
+
+/-! The two fixed graph remainder matrices are block diagonal by
+physical parity. This proof works before division by any scalar
+and does not appeal to rank or sampled vanishing. -/
+private def oddSupport (A : M8 (K:=K)) : Prop :=
+  ∀ i j : Fin 8, i.val/4=j.val/4 → A i j=0
+
+private theorem odd_add {A B : M8 (K:=K)}
+    (ha : oddSupport A) (hb : oddSupport B) : oddSupport (A+B) := by
+  intro i j h
+  simp [Matrix.add_apply,ha i j h,hb i j h]
+
+private theorem odd_sub {A B : M8 (K:=K)}
+    (ha : oddSupport A) (hb : oddSupport B) : oddSupport (A-B) := by
+  intro i j h
+  simp [Matrix.sub_apply,ha i j h,hb i j h]
+
+private theorem odd_neg {A : M8 (K:=K)} (ha : oddSupport A) : oddSupport (-A) := by
+  intro i j h
+  simp [Matrix.neg_apply,ha i j h]
+
+private theorem odd_smul (c : K) {A : M8 (K:=K)}
+    (ha : oddSupport A) : oddSupport (c • A) := by
+  intro i j h
+  simp [Matrix.smul_apply,ha i j h]
+
+private theorem even_odd {A B : M8 (K:=K)}
+    (ha : even A) (hb : oddSupport B) : oddSupport (A*B) := by
+  intro i j hij
+  rw [Matrix.mul_apply]
+  apply Finset.sum_eq_zero
+  intro k _
+  by_cases hk : i.val/4=k.val/4
+  · rw [hb k j (hk.symm.trans hij),mul_zero]
+  · rw [ha i k hk,zero_mul]
+
+private theorem odd_even {A B : M8 (K:=K)}
+    (ha : oddSupport A) (hb : even B) : oddSupport (A*B) := by
+  intro i j hij
+  rw [Matrix.mul_apply]
+  apply Finset.sum_eq_zero
+  intro k _
+  by_cases hk : k.val/4=j.val/4
+  · rw [ha i k (hij.trans hk.symm),zero_mul]
+  · rw [hb k j hk,mul_zero]
+
+private theorem odd_odd {A B : M8 (K:=K)}
+    (ha : oddSupport A) (hb : oddSupport B) : even (A*B) := by
+  intro i j hij
+  rw [Matrix.mul_apply]
+  apply Finset.sum_eq_zero
+  intro k _
+  by_cases hk : i.val/4=k.val/4
+  · rw [ha i k hk,zero_mul]
+  · have hi := i.isLt
+    have hj := j.isLt
+    have hkl := k.isLt
+    have hkj : k.val/4=j.val/4 := by omega
+    rw [hb k j hkj,mul_zero]
+
+private theorem donor_odd (b : Base K) (h : Fin 4) (hh : 2≤h.val) :
+    oddSupport (D b h) := by
+  intro i j hij
+  have hi := i.isLt
+  have hj := j.isLt
+  have hh' := h.isLt
+  have hp : (i.val/4+j.val/4)%2≠h.val/2 := by omega
+  simp [D,graded,hp]
+
+private theorem receiver_odd (b : Base K) (h : Fin 4) (hh : 2≤h.val) :
+    oddSupport (R b h) := by
+  intro i j hij
+  have hi := i.isLt
+  have hj := j.isLt
+  have hh' := h.isLt
+  have hp : (i.val/4+j.val/4)%2≠h.val/2 := by omega
+  simp [R,graded,hp]
+
+private theorem mix_odd (b : GraphBase K) (M : M2 (K:=K)) (h : Fin 2) :
+    oddSupport (fullMix b M h) := by
+  unfold fullMix
+  exact odd_add (odd_smul _ (donor_odd _ 2 (by decide)))
+    (odd_smul _ (donor_odd _ 3 (by decide)))
+
+private theorem slice_odd (b : GraphBase K) (h : Fin 2) :
+    oddSupport (R b.physical (oddIndex h)) := by
+  apply receiver_odd
+  fin_cases h <;> decide
+
+private theorem oddA_support (b : GraphBase K) (h : Fin 2) :
+    oddSupport (oddA b h) :=
+  odd_add (odd_smul _ (slice_odd b h)) (mix_odd _ _ _)
+
+private theorem oddB_support (b : GraphBase K) (h : Fin 2) :
+    oddSupport (oddB b h) :=
+  odd_add (odd_smul _ (slice_odd b h)) (mix_odd _ _ _)
+
+private theorem oddU_support (b : GraphBase K) (h : Fin 2) :
+    oddSupport (oddU b h) :=
+  odd_sub (odd_smul _ (oddA_support b h)) (oddB_support b h)
+
+private theorem oddV_support (b : GraphBase K) (h : Fin 2) :
+    oddSupport (oddV b h) := odd_neg (oddA_support b h)
+
+private theorem constant_support (b : GraphBase K) (h : Fin 2) :
+    oddSupport (constantOdd b h) :=
+  odd_add (even_odd (Lrow_even b 0 (by decide)) (oddU_support b h))
+    (odd_smul _ (even_odd (Lrow_even b 1 (by decide)) (oddV_support b h)))
+
+private theorem linear_support (b : GraphBase K) (h : Fin 2) :
+    oddSupport (linearOdd b h) :=
+  odd_sub (odd_add (even_odd (Lrow_even b 0 (by decide)) (oddV_support b h))
+    (even_odd (Lrow_even b 1 (by decide)) (oddU_support b h)))
+    (odd_smul _ (even_odd (Lrow_even b 1 (by decide)) (oddV_support b h)))
+
+private theorem even_word (b : GraphBase K) {A B : M8 (K:=K)}
+    (ha : oddSupport A) (hb : oddSupport B) : even (A*Zadj b*B) :=
+  odd_odd (odd_even ha (padj_even _)) hb
+
+theorem raw00_even (b : GraphBase K) : even (raw00 b) :=
+  even_sub (even_word b (constant_support b 0) (constant_support b 1))
+    (even_word b (constant_support b 1) (constant_support b 0))
+
+theorem raw01_even (b : GraphBase K) : even (raw01 b) :=
+  even_sub (even_sub (even_add
+    (even_word b (constant_support b 0) (linear_support b 1))
+    (even_word b (linear_support b 0) (constant_support b 1)))
+    (even_word b (constant_support b 1) (linear_support b 0)))
+    (even_word b (linear_support b 1) (constant_support b 0))
+
+theorem raw11_even (b : GraphBase K) : even (raw11 b) :=
+  even_sub (even_word b (linear_support b 0) (linear_support b 1))
+    (even_word b (linear_support b 1) (linear_support b 0))
+
+theorem remainder0_even (b : GraphBase K) : even (remainder0 b) :=
+  even_add (raw00_even b) (even_smul _ (raw11_even b))
+
+theorem remainder1_even (b : GraphBase K) : even (remainder1 b) :=
+  even_sub (raw01_even b) (even_smul _ (raw11_even b))
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent82OddCubicGraph
