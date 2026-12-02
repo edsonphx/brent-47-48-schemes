@@ -165,7 +165,8 @@
       "ArchiveAmbientCertificatesAudit",
       "PackedTraceAudit",
       "QRingTransportFlowAudit",
-      "QRingTransportFactorsAudit"
+      "QRingTransportFactorsAudit",
+      "FundamentalMatrixAudit"
     ]
   },
   {
@@ -189,10 +190,12 @@
   {
     "name": "cross-ruling-data",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossRuling"
+      "Brent.Paper2.Nonlinear.CrossRuling",
+      "Brent.Paper2.Nonlinear.OddJetOperator"
     ],
     "audits": [
-      "CrossRulingDataAudit"
+      "CrossRulingDataAudit",
+      "OddJetOperatorAudit"
     ]
   },
   {
@@ -301,6 +304,24 @@
     ],
     "audits": [
       "ActualAnchorPhysicalAudit"
+    ]
+  },
+  {
+    "name": "reduced-source-pairing",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ReducedSourcePairing"
+    ],
+    "audits": [
+      "ReducedSourcePairingAudit"
+    ]
+  },
+  {
+    "name": "transport-characters",
+    "targets": [
+      "Brent.Paper2.Archive.Transport.Characters"
+    ],
+    "audits": [
+      "ArchiveTransportCharactersAudit"
     ]
   }
 ]
