@@ -53,6 +53,7 @@ import Brent.Paper2.Geometry.RationalClosedPoint
 import Brent.Paper2.Geometry.RationalMark
 import Brent.Paper2.Geometry.SchurWitness
 import Brent.Paper2.Geometry.Specialization
+import Brent.Paper2.GermFamily
 import Brent.Paper2.Graph.MarkedBaseJacobian
 import Brent.Paper2.Graph.MarkedBaseLines
 import Brent.Paper2.Graph.RelativeDerivative
@@ -81,6 +82,7 @@ import Brent.Paper2.Nonlinear.InverseFactorCancellation
 import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
 import Brent.Paper2.Nonlinear.MatrixFractionTransport
 import Brent.Paper2.Nonlinear.MatrixPairing
+import Brent.Paper2.Nonlinear.MatrixPencilSpectralTransfer
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.OddGraphJetRows
