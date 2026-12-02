@@ -792,5 +792,15 @@
     "audits": [
       "ArchiveTransportBlock00Audit"
     ]
+  },
+  {
+    "name": "physical-witness-packed-tables",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorPhysicalWitnessPacked"
+    ],
+    "audits": [
+      "ActualAnchorPhysicalWitnessPackedBlocksAudit",
+      "ActualAnchorPhysicalWitnessPackedAudit"
+    ]
   }
 ]
