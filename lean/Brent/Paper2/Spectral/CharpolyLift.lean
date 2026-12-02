@@ -22,14 +22,14 @@ theorem marked_charpoly (G : Matrix I I k) (B : (Matrix I I k)ˣ)
 
 theorem lift_charpoly (G : Matrix I I (Series σ k)) (G₀ : Matrix I I k)
     (B₀ : (Matrix I I k)ˣ) (μ : I → k)
-    (hred : G.map constantCoeff=G₀)
+    (hred : G.map MvPowerSeries.constantCoeff=G₀)
     (hdiag : (↑B₀⁻¹ : Matrix I I k)*G₀*(B₀ : Matrix I I k)=Matrix.diagonal μ)
     (hμ : Function.Injective μ) :
     ∃ roots : I → Series σ k,
-      (∀ i, constantCoeff (roots i)=μ i) ∧
+      (∀ i, MvPowerSeries.constantCoeff (roots i)=μ i) ∧
       (∀ i j, i≠j → IsUnit (roots i-roots j)) ∧
       G.charpoly=split roots ∧ Polynomial.aeval G (split roots)=0 := by
-  have hm : G.charpoly.map constantCoeff=split μ := by
+  have hm : G.charpoly.map MvPowerSeries.constantCoeff=split μ := by
     rw [← Matrix.charpoly_map,hred]
     exact marked_charpoly G₀ B₀ μ hdiag
   obtain ⟨roots,hroots,hsep,hs⟩ := OrderedRootLift.lift_ordered G.charpoly μ hμ

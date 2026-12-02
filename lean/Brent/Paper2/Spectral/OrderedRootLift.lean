@@ -13,24 +13,24 @@ variable {σ k I : Type} [Field k] [Fintype σ]
 
 theorem lift_ordered (p : Polynomial (Series σ k)) (μ : I → k)
     (hμ : Function.Injective μ)
-    (hmark : p.map constantCoeff = split μ)
+    (hmark : p.map MvPowerSeries.constantCoeff = split μ)
     (hm : p.Monic) (hdegree : p.natDegree=Fintype.card I) :
     ∃ roots : I → Series σ k,
-      (∀ i, constantCoeff (roots i)=μ i) ∧
+      (∀ i, MvPowerSeries.constantCoeff (roots i)=μ i) ∧
       (∀ i j, i≠j → IsUnit (roots i-roots j)) ∧
       p=split roots := by
   classical
   have hsep : ∀ i j, i≠j → IsUnit (μ i-μ j) := by
     intro i j hij
     exact (sub_ne_zero.mpr (fun h => hij (hμ h))).isUnit
-  have hlift : ∀ i, ∃ x : Series σ k, p.eval x=0 ∧ constantCoeff x=μ i := by
+  have hlift : ∀ i, ∃ x : Series σ k, p.eval x=0 ∧ MvPowerSeries.constantCoeff x=μ i := by
     intro i
     let a : Series σ k := MvPowerSeries.C (μ i)
-    have ha : constantCoeff a=μ i := by simp [a]
-    have hz : constantCoeff (p.eval a)=0 := by
+    have ha : MvPowerSeries.constantCoeff a=μ i := by simp [a]
+    have hz : MvPowerSeries.constantCoeff (p.eval a)=0 := by
       rw [← Polynomial.eval_map_apply,ha,hmark,← omitted_factor μ i]
       simp
-    have hd : IsUnit (constantCoeff (p.derivative.eval a)) := by
+    have hd : IsUnit (MvPowerSeries.constantCoeff (p.derivative.eval a)) := by
       rw [← Polynomial.eval_map_apply,← Polynomial.derivative_map,ha,hmark]
       exact SplitRoots.simple_root μ hsep i
     obtain ⟨x,hx,hxa⟩ := lift_simple_root p a hz hd

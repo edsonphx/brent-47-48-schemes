@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.CubicObstructionFinal
+import Brent.Paper2.Nonlinear.RulingNumeratorNaturality
 
 /-! Exact characteristic-zero descent of the original pole-cleared
 quadratic odd numerator. Its possible Q-squared factor is reconstructed

@@ -109,29 +109,29 @@ unit reflection, and works in the localized root tower itself. -/
 theorem frame_of_split (ρ : R →+* k) (f : k →+* R)
     (hf : ∀ c,ρ (f c)=c) (hu : ∀ x,IsUnit (ρ x) → IsUnit x)
     (G : Matrix I I R) (G₀ : Matrix I I k)
-    (B₀ : (Matrix I I k)ˣ) (μ : I → k) (λ : I → R)
+    (B₀ : (Matrix I I k)ˣ) (μ : I → k) (roots : I → R)
     (hred : G.map ρ=G₀)
     (hdiag : (↑B₀⁻¹ : Matrix I I k)*G₀*(B₀ : Matrix I I k)=Matrix.diagonal μ)
-    (hλ : ∀ i,ρ (λ i)=μ i) (hsep : ∀ i j,i≠j → IsUnit (λ i-λ j))
-    (hann : Polynomial.aeval G (split λ)=0) :
+    (hroots : ∀ i,ρ (roots i)=μ i) (hsep : ∀ i j,i≠j → IsUnit (roots i-roots j))
+    (hann : Polynomial.aeval G (split roots)=0) :
     ∃ B : (Matrix I I R)ˣ,
       (B : Matrix I I R).map ρ=(B₀ : Matrix I I k) ∧
-      (↑B⁻¹ : Matrix I I R)*G*(B : Matrix I I R)=Matrix.diagonal λ := by
+      (↑B⁻¹ : Matrix I I R)*G*(B : Matrix I I R)=Matrix.diagonal roots := by
   classical
-  let d (i : I) := (omitted_eval_isUnit λ hsep i).unit
-  let P (i : I) := operatorProjector G λ i (d i)
+  let d (i : I) := (omitted_eval_isUnit roots hsep i).unit
+  let P (i : I) := operatorProjector G roots i (d i)
   let Bmark := (B₀ : Matrix I I k).map f
   have hBmark : Bmark.map ρ=(B₀ : Matrix I I k) := by
     ext i j
     simp [Bmark,hf]
   have hP : ∀ i,(P i).map ρ=Projectors.projector B₀ i := by
     intro i
-    exact ProjectorReduction.reduces_to_ordered ρ G G₀ B₀ λ μ i
-      (d i) hred hλ (omitted_eval_isUnit λ hsep i).unit_spec hdiag
-  have hPe : ∀ i,G*P i=λ i • P i := by
+    exact ProjectorReduction.reduces_to_ordered ρ G G₀ B₀ roots μ i
+      (d i) hred hroots (omitted_eval_isUnit roots hsep i).unit_spec hdiag
+  have hPe : ∀ i,G*P i=roots i • P i := by
     intro i
     rw [Algebra.smul_def]
-    exact operator_eigen G λ i (d i) hann
+    exact operator_eigen G roots i (d i) hann
   have hunit : IsUnit (Eigenframe.basis P Bmark) :=
     Eigenframe.basis_isUnit_of_reduction ρ hu P Bmark B₀ hP hBmark
   let B := hunit.unit
@@ -141,7 +141,7 @@ theorem frame_of_split (ρ : R →+* k) (f : k →+* R)
     exact Eigenframe.basis_reduction ρ P Bmark B₀ hP hBmark
   · apply Eigenframe.diagonalize_basis
     rw [hB]
-    exact Eigenframe.basis_eigen G Bmark λ P hPe
+    exact Eigenframe.basis_eigen G Bmark roots P hPe
 
 end Frame
 

@@ -88,10 +88,10 @@ theorem physical_factor (b : Base K) (u : UnitOpen b) (h : Fin 4) :
   · simp [D,P8,graded,hg,leftGauge,rightGauge,Matrix.mul_diagonal,
       Matrix.diagonal_mul]
 
-/-- Assemble the two polynomial reference adjugates using their
-common determinant, which was established over the full field. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Assemble the two polynomial reference adjugates using their
+common determinant, which was established over the full field. -/
 theorem adj_right (b : Base K) : P8 b 1*J8 b=delta b • (1 : M8) := by
   ext i j
   have hp := congrArg (fun A : M4 => A (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
@@ -136,7 +136,7 @@ theorem inverse_factor (b : Base K) (u : UnitOpen b) (hδ : delta b≠0) :
   rw [physical_factor b u 1]
   calc
     _ = leftGauge b*(P8 b 1*(rightGauge b*rightInverse b)*invP b)*
-        leftInverse b := by noncomm_ring
+        leftInverse b := by simp only [Matrix.mul_assoc]
     _ = _ := by rw [right_right b u,mul_one,invP_right b hδ,mul_one,left_right b u]
 
 theorem raw_word (b : Base K) (u : UnitOpen b) (hδ : delta b≠0)
@@ -146,7 +146,8 @@ theorem raw_word (b : Base K) (u : UnitOpen b) (hδ : delta b≠0)
   rw [inverse_factor b u hδ,physical_factor b u h,physical_factor b u k]
   calc
     _ = leftGauge b*(P8 b h*(rightGauge b*rightInverse b)*invP b*
-      (leftInverse b*leftGauge b)*P8 b k)*rightGauge b := by noncomm_ring
+      (leftInverse b*leftGauge b)*P8 b k)*rightGauge b := by
+        simp only [Matrix.mul_assoc]
     _ = _ := by rw [right_right b u,left_left b u,mul_one,mul_one]
 
 /-- The actual undeformed four-slice donor algebra is commutative
@@ -159,23 +160,23 @@ theorem physical_commutes (b : Base K) (u : UnitOpen b)
     (D b k*Receiving.inv (D b 1))*(D b h*Receiving.inv (D b 1))
   calc
     _ = (D b h*Receiving.inv (D b 1)*D b k)*Receiving.inv (D b 1) := by
-      noncomm_ring
+      simp only [Matrix.mul_assoc]
     _ = (D b k*Receiving.inv (D b 1)*D b h)*Receiving.inv (D b 1) := by
       rw [raw_word b u hδ h k,raw_word b u hδ k h,word_inv b h k]
-    _ = _ := by noncomm_ring
+    _ = _ := by simp only [Matrix.mul_assoc]
 
 theorem reference_right (b : Base K) (u : UnitOpen b) (hδ : delta b≠0) :
     D b 1*Receiving.inv (D b 1)=1 := by
   rw [inverse_factor b u hδ,physical_factor b u 1]
   calc
     _ = leftGauge b*(P8 b 1*(rightGauge b*rightInverse b)*invP b)*
-        leftInverse b := by noncomm_ring
+        leftInverse b := by simp only [Matrix.mul_assoc]
     _ = _ := by rw [right_right b u,mul_one,invP_right b hδ,mul_one,left_right b u]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_delta_nonzero : delta PhysicalSource.anchor≠0 := by
   rw [delta,← SmallDet.det4_eq]
-  decide
+  decide +kernel
 
 end Brent.Paper2.Nonlinear.DonorAlgebra

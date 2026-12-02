@@ -165,27 +165,27 @@ theorem exists_tower (ρ : A →ₐ[k] k) (p : Polynomial A) (hp : p.Monic)
     let f : t.B →ₐ[k] AdjoinRoot q := AdjoinRoot.ofAlgHom k q
     let r := rootMark t.residue q m hz
     have hf (x : t.B) : r (f x)=t.residue x := rootMark_base t.residue q m hz x
-    let λ : Fin (n+1) → AdjoinRoot q :=
+    let roots : Fin (n+1) → AdjoinRoot q :=
       Fin.lastCases (AdjoinRoot.root q) (f ∘ t.roots)
     refine ⟨⟨AdjoinRoot q,inferInstance,inferInstance,f.comp t.base,r,?_,
-      λ,?_,?_,?_,(root_local_dimension t.residue q hq m hz).trans t.dim_eq⟩⟩
+      roots,?_,?_,?_,(root_local_dimension t.residue q hq m hz).trans t.dim_eq⟩⟩
     · ext x
       change r (f (t.base x))=ρ x
       rw [hf]
       exact DFunLike.congr_fun t.residue_base x
     · intro i
       refine Fin.lastCases ?_ (fun j => ?_) i
-      · simp only [λ,Fin.lastCases_last]
+      · simp only [roots,Fin.lastCases_last]
         change p.eval₂ (f.comp t.base).toRingHom (AdjoinRoot.root q)=0
         rw [← Polynomial.eval₂_map]
         exact AdjoinRoot.eval₂_root q
-      · simp only [λ,Fin.lastCases_castSucc,Function.comp_apply]
+      · simp only [roots,Fin.lastCases_castSucc,Function.comp_apply]
         change p.eval₂ (f.comp t.base).toRingHom (f (t.roots j))=0
         rw [← Polynomial.hom_eval₂, t.root_eq, map_zero]
     · intro i
       refine Fin.lastCases ?_ (fun j => ?_) i
-      · simpa only [λ,Fin.lastCases_last] using rootMark_root t.residue q m hz
-      · simp only [λ,Fin.lastCases_castSucc,Function.comp_apply]
+      · simpa only [roots,Fin.lastCases_last] using rootMark_root t.residue q m hz
+      · simp only [roots,Fin.lastCases_castSucc,Function.comp_apply]
         change r (f (t.roots j))=μ j.castSucc
         rw [hf]
         exact t.root_mark j
