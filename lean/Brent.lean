@@ -667,3 +667,5 @@ import Brent.Paper2.Residual.CertifiedInverseSingular
 import Brent.Paper2.Nonlinear.DonorReferenceRegularity
 import Brent.Paper2.Nonlinear.DonorGradedAssembly
 import Brent.Paper2.Nonlinear.SingularReferenceCubic
+import Brent.Paper2.Nonlinear.SourceEtaParity
+import Brent.Paper2.Nonlinear.FirstJetCrossParity

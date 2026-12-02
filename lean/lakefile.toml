@@ -152,3 +152,9 @@ name = "QuinticCoefficientSamplingAudit"
 
 [[lean_lib]]
 name = "SingularCubicDirectionsAudit"
+
+[[lean_lib]]
+name = "SourceEtaParityAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossParityAudit"

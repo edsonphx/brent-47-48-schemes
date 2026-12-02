@@ -982,5 +982,16 @@
     "audits": [
       "SingularCubicDirectionsAudit"
     ]
+  },
+  {
+    "name": "first-jet-source-parity",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceEtaParity",
+      "Brent.Paper2.Nonlinear.FirstJetCrossParity"
+    ],
+    "audits": [
+      "SourceEtaParityAudit",
+      "FirstJetCrossParityAudit"
+    ]
   }
 ]
