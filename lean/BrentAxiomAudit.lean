@@ -45,6 +45,13 @@ import MatrixRowOperationsAudit
 import RelativeMovingRegularAudit
 import RelativeReceivingRootAudit
 import PackedNaturalDotAudit
+import GraphDenominatorUnitsAudit
+import GraphReferenceUnitsAudit
+import PhysicalGraphGaugeAudit
+import GraphFrameDeterminantsAudit
+import FrameContractionAudit
+import AdjugatePencilCoefficientsAudit
+import AdjugatePencilGaugeAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
