@@ -25,7 +25,7 @@ theorem reduced_even_paired_frame (b : Base K) (x y : K) :
   fin_cases i <;> fin_cases j <;>
     simp [evenRowDirections,EvenPencilFrame.core,EvenPencilFrame.matrix,
       evenPencilFrame,k,Matrix.mul_apply,Matrix.mul_diagonal,
-      Fin.sum_univ_four] <;> ring
+      Matrix.vecMul,dotProduct,Fin.sum_univ_four] <;> ring
 
 theorem reduced_even_two_sided (b : Base K) (x y : K) :
     x • smallH0 b+y • smallH1 b =
