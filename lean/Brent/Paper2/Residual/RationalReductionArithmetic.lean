@@ -91,16 +91,16 @@ theorem red_sum {ι : Type*} (s : Finset ι) (f : ι → Rat)
     rw [Finset.sum_insert hi, Finset.sum_insert hi,
       red_add hi' (good_sum s f hs), ih hs]
 
-theorem good_matrix_mul {ι κ λ : Type*} [Fintype κ]
-    (A : Matrix ι κ Rat) (B : Matrix κ λ Rat)
+theorem good_matrix_mul {ι κ ν : Type*} [Fintype κ]
+    (A : Matrix ι κ Rat) (B : Matrix κ ν Rat)
     (hA : ∀ i k, good (p := p) (A i k)) (hB : ∀ k j, good (p := p) (B k j)) :
     ∀ i j, good (p := p) ((A * B) i j) := by
   intro i j
   change good (p := p) (∑ k : κ, A i k * B k j)
   exact good_sum Finset.univ _ (fun k _ => good_mul (hA i k) (hB k j))
 
-theorem red_matrix_mul {ι κ λ : Type*} [Fintype κ]
-    (A : Matrix ι κ Rat) (B : Matrix κ λ Rat)
+theorem red_matrix_mul {ι κ ν : Type*} [Fintype κ]
+    (A : Matrix ι κ Rat) (B : Matrix κ ν Rat)
     (hA : ∀ i k, good (p := p) (A i k)) (hB : ∀ k j, good (p := p) (B k j)) :
     (A * B).map (red (p := p)) = A.map (red (p := p)) * B.map (red (p := p)) := by
   apply Matrix.ext
