@@ -48,4 +48,7 @@ lean_lib GraphCoordinateAxiomAudit
 lean_lib FormalCoordinateFoundationsAudit
 
 @[default_target]
+lean_lib LocalGeometryFoundationsAxiomAudit
+
+@[default_target]
 lean_lib BrentAxiomAudit
