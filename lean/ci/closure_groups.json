@@ -842,5 +842,23 @@
       "RelativeReceivingRootAudit",
       "RelativeAggregateRegularAudit"
     ]
+  },
+  {
+    "name": "transport-tensor-block-one",
+    "targets": [
+      "Brent.Paper2.Archive.Transport.Check01"
+    ],
+    "audits": [
+      "ArchiveTransportBlock01Audit"
+    ]
+  },
+  {
+    "name": "graph-axis-certificate",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphAxisCertificate"
+    ],
+    "audits": [
+      "GraphAxisCertificateAudit"
+    ]
   }
 ]
