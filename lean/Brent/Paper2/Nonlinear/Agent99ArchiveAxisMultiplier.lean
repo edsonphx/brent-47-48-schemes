@@ -53,6 +53,29 @@ theorem moving_shift_factor (b : GraphBase K) (p l m : K)
       · simp only [one_smul,neg_smul]
         abel
 
+/-- On the graph, both shifted donor determinants are nonzero as
+soon as the original graph denominator Q is a unit. This follows
+from the constant projection of the exact moving factorization,
+not from a new modular witness or an inverse in the jet ring. -/
+theorem graph_shift_det_ne (b : GraphBase K) (p l m : K)
+    (hne : l≠m) (hs : l+m= -cg b.physical) (hp : l*m= -b.A)
+    (hQ : (Q b).det≠0) :
+    (shift (X b) l).det≠0 ∧ (shift (X b) m).det≠0 := by
+  have hf := moving_shift_factor b p l m hne hs hp
+  rw [shift_jet b p l m,shift_jet b p m l,dj_mul,epsS] at hf
+  have hbase : shift (X b) l*shift (X b) m=Q b := by
+    ext i j
+    exact congrArg (fun A : Jet8 K => (A i j).fst) hf
+  have hdet := congrArg Matrix.det hbase
+  rw [Matrix.det_mul] at hdet
+  constructor
+  · intro hz
+    apply hQ
+    rw [← hdet,hz,zero_mul]
+  · intro hz
+    apply hQ
+    rw [← hdet,hz,mul_zero]
+
 /-- The inverse multiplier is also a left solution. The only inverse
 appearing here is the original fixed Q inverse, justified by hQ. -/
 theorem moving_multiplier_left (b : GraphBase K) (p : K)
@@ -99,12 +122,12 @@ theorem moving_multiplier_companion (b : GraphBase K) (p l m : K)
 /-- Dual version of ActualDonorCancellation.left_cancellation, with
 the scalar receiving slot still included and the separation cleared.
 It is precisely the odd coefficient consumed by movingRaw. -/
-theorem moving_slot_cancellation (b : GraphBase K) (u : GraphReflection.GraphOpen b)
+theorem moving_slot_cancellation_of_Q (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hd : (D b.physical 1).det≠0) (href : (Lrow b 1).det≠0)
     (hr : b.physical.r≠0) (he : EtaDivisionData.etaDen b.physical≠0)
     (p l m : K) (hne : l≠m) (hs : l+m= -cg b.physical)
     (hp : l*m= -b.A) (hQ : (Q b).det≠0)
-    (hl : (shift (X b) l).det≠0) (h : Fin 2) :
+    (h : Fin 2) :
     (rootJet p m l-rootJet p l m) •
       oddSlotJet b p (mixLeftJet b p l m) h =
       mixNum constantHom b (rootJet p m l) 0 •
@@ -113,7 +136,24 @@ theorem moving_slot_cancellation (b : GraphBase K) (u : GraphReflection.GraphOpe
         donorQuotient constantHom b (rootJet p m l) h := by
   rw [moving_slot_separated b u hd href hr he p l m hne h,
     ← mul_assoc (epsL b p),
-    moving_multiplier_companion b p l m hne hs hp hQ hl]
+    moving_multiplier_companion b p l m hne hs hp hQ
+      (graph_shift_det_ne b p l m hne hs hp hQ).1]
+
+/-- Compatibility signature for existing archive consumers. The
+shift determinant is redundant; the canonical proof uses Q alone. -/
+theorem moving_slot_cancellation (b : GraphBase K) (u : GraphReflection.GraphOpen b)
+    (hd : (D b.physical 1).det≠0) (href : (Lrow b 1).det≠0)
+    (hr : b.physical.r≠0) (he : EtaDivisionData.etaDen b.physical≠0)
+    (p l m : K) (hne : l≠m) (hs : l+m= -cg b.physical)
+    (hp : l*m= -b.A) (hQ : (Q b).det≠0)
+    (_hl : (shift (X b) l).det≠0) (h : Fin 2) :
+    (rootJet p m l-rootJet p l m) •
+      oddSlotJet b p (mixLeftJet b p l m) h =
+      mixNum constantHom b (rootJet p m l) 0 •
+        dj (R b.physical (oddIndex h)) 0+
+      (dj (Q b) 0*shiftInverse b p l m)*
+        donorQuotient constantHom b (rootJet p m l) h := by
+  exact moving_slot_cancellation_of_Q b u hd href hr he p l m hne hs hp hQ h
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent99ArchiveAxis
