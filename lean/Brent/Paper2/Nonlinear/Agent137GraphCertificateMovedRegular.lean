@@ -47,8 +47,8 @@ def GaugeAt (C : Context S F E) (g : Receiving.Gauge F)
   At C g.bv g₀.bv ∧ At C g.lv g₀.lv
 
 variable (C : Context S F E) (n : Fin 7) (src : GraphBase F)
-variable (hs : SourceAt C src (markedBase n))
-include hs
+variable (hsrc : SourceAt C src (markedBase n))
+include hsrc
 
 local macro "sample_scalar" : tactic =>
   `(tactic| (repeat' first
@@ -64,31 +64,31 @@ local macro "sample_scalar" : tactic =>
     | apply ModularRegularAt.pow
     | apply ModularRegularAt.div
     | apply ModularRegularAt.inv
-    | (fin_cases n <;> decide)))
+    | (match goal with | k : Fin 7 ⊢ _ => fin_cases k <;> decide)))
 
-theorem A_regular : At C src.A (markedBase n).A := hs.A
-theorem T_regular : At C src.T (markedBase n).T := hs.T
-theorem s_regular : At C src.s (markedBase n).s := hs.s
-theorem r_regular : At C src.r (markedBase n).r := hs.r
-theorem z_regular : At C src.z (markedBase n).z := hs.z
-theorem y_regular : At C src.y (markedBase n).y := hs.y
+theorem A_regular : At C src.A (markedBase n).A := hsrc.A
+theorem T_regular : At C src.T (markedBase n).T := hsrc.T
+theorem s_regular : At C src.s (markedBase n).s := hsrc.s
+theorem r_regular : At C src.r (markedBase n).r := hsrc.r
+theorem z_regular : At C src.z (markedBase n).z := hsrc.z
+theorem y_regular : At C src.y (markedBase n).y := hsrc.y
 
 theorem w_regular : At C src.physical.w (markedBase n).physical.w := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
-  have hz := z_regular C n src hs
-  have hy := y_regular C n src hs
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
+  have hz := z_regular C n src hsrc
+  have hy := y_regular C n src hsrc
   change At C (4*src.A*src.T*src.y/(src.A+src.T)^2-src.z)
     (4*(markedBase n).A*(markedBase n).T*(markedBase n).y/((markedBase n).A+(markedBase n).T)^2-(markedBase n).z)
   sample_scalar
 
 theorem c_regular : At C src.c (markedBase n).c := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
-  have hz := z_regular C n src hs
-  have hy := y_regular C n src hs
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
+  have hz := z_regular C n src hsrc
+  have hy := y_regular C n src hsrc
   unfold GraphBase.c ActualGraph.cgraph ActualGraph.g1 ActualGraph.g0
-    ActualGraph.q ActualGraph.κsrc ActualGraph.pencil
+    ActualGraph.q ActualGraph.κbase ActualGraph.pencil
   sample_scalar
 
 theorem physical_regular (g : Fin 2) (h i j : Fin 4) :
@@ -97,12 +97,12 @@ theorem physical_regular (g : Fin 2) (h i j : Fin 4) :
       PhysicalSource.flip (markedBase n).physical
     At C (PhysicalSource.H b h i j) (PhysicalSource.H b₀ h i j) ∧
     At C (PhysicalSource.E b h j) (PhysicalSource.E b₀ h j) := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
-  have hs := s_regular C n src hs
-  have hr := r_regular C n src hs
-  have hz := z_regular C n src hs
-  have hw := w_regular C n src hs
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
+  have hs := s_regular C n src hsrc
+  have hr := r_regular C n src hsrc
+  have hz := z_regular C n src hsrc
+  have hw := w_regular C n src hsrc
   fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
     constructor <;>
     simp only [Fin.zero_eta,if_pos rfl,show (1 : Fin 2)≠0 by decide,if_false,
@@ -126,7 +126,7 @@ theorem donor_regular (h : Fin 4) :
   · let g : Fin 2 := if i.val<4 then 0 else 1
     let a := Fin.ofNat 4 i.val
     let b := Fin.ofNat 4 j.val
-    have hh := physical_regular C n src hs g h a b
+    have hh := physical_regular C n src hsrc g h a b
     unfold PhysicalSource.donor PhysicalSource.diag
     by_cases hgrade : i.val<4 <;> by_cases hd : a=b <;>
       simp [g,hgrade,a,b,hd] at hh ⊢
@@ -138,9 +138,9 @@ theorem donor_regular (h : Fin 4) :
 theorem rawP_regular :
     MatAt C (MarkedGraph.rawP src.A src.T src.c)
       (MarkedGraph.rawP (markedBase n).A (markedBase n).T (markedBase n).c) := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
-  have hc := c_regular C n src hs
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
+  have hc := c_regular C n src hsrc
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp only [MarkedGraph.rawP,Matrix.cons_val_zero,Matrix.cons_val_one,
@@ -149,8 +149,8 @@ theorem rawP_regular :
 theorem rawQ_regular :
     MatAt C (MarkedGraph.rawQ src.A src.T)
       (MarkedGraph.rawQ (markedBase n).A (markedBase n).T) := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp only [MarkedGraph.rawQ,ActualGraph.q,Matrix.cons_val_zero,Matrix.cons_val_one,
@@ -159,8 +159,8 @@ theorem rawQ_regular :
 theorem had_regular :
     MatAt C (MarkedGraph.had src.A src.T)
       (MarkedGraph.had (markedBase n).A (markedBase n).T) := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp only [MarkedGraph.had,Matrix.cons_val_zero,Matrix.cons_val_one,
@@ -173,10 +173,10 @@ theorem gauge_regular : GaugeAt C (Receiving.gauge src)
   let Q₀ := MarkedGraph.rawQ b₀.A b₀.T
   let Y := Receiving.cache (src.z • MarkedGraph.rawP src.A src.T src.c+src.y • Q)
   let Y₀ := Receiving.cache (b₀.z • MarkedGraph.rawP b₀.A b₀.T b₀.c+b₀.y • Q₀)
-  have hQ : MatAt C Q Q₀ := rawQ_regular C n src hs
+  have hQ : MatAt C Q Q₀ := rawQ_regular C n src hsrc
   have hY : MatAt C Y Y₀ :=
-    cache C (matrix_add C (matrix_smul C (z_regular C n src hs) (rawP_regular C n src hs))
-      (matrix_smul C (y_regular C n src hs) hQ))
+    cache C (matrix_add C (matrix_smul C (z_regular C n src hsrc) (rawP_regular C n src hsrc))
+      (matrix_smul C (y_regular C n src hsrc) hQ))
   have hYi : MatAt C (Receiving.inv Y) (Receiving.inv Y₀) :=
     matrix_inv C hY (by fin_cases n <;> decide)
   let B := Receiving.cache (Q*Receiving.inv Y)
@@ -193,7 +193,7 @@ theorem gauge_regular : GaugeAt C (Receiving.gauge src)
   let d₀ := Receiving.det B₀
   let den := 4*d*(src.z+1)^2-h*h*src.z*(src.z+2)
   let den₀ := 4*d₀*(b₀.z+1)^2-h₀*h₀*b₀.z*(b₀.z+2)
-  have hz := z_regular C n src hs
+  have hz := z_regular C n src hsrc
   have hden : At C den den₀ := by
     dsimp only [den,den₀]
     sample_scalar
@@ -210,7 +210,7 @@ theorem gauge_regular : GaugeAt C (Receiving.gauge src)
       (matrix_one C)) (matrix_smul C hb hB))
   let Had := MarkedGraph.had src.A src.T
   let Had₀ := MarkedGraph.had b₀.A b₀.T
-  have hHad : MatAt C Had Had₀ := had_regular C n src hs
+  have hHad : MatAt C Had Had₀ := had_regular C n src hsrc
   let Yo : Matrix (Fin 2) (Fin 2) F := fun i j => Y i j*Had i j
   let Yo₀ : Matrix (Fin 2) (Fin 2) E := fun i j => Y₀ i j*Had₀ i j
   let Qo : Matrix (Fin 2) (Fin 2) F := fun i j => Q i j*Had i j
@@ -240,7 +240,7 @@ theorem gauge_regular : GaugeAt C (Receiving.gauge src)
     cache C (matrix_smul C (ModularRegularAt.inv C hlv (by fin_cases n <;> decide)) hAdj)
   have hJ : MatAt C (!![0,-src.A;1,0] : Matrix (Fin 2) (Fin 2) F) (!![0,-b₀.A;1,0] : Matrix (Fin 2) (Fin 2) E) := by
     intro i j
-    have hA := A_regular C n src hs
+    have hA := A_regular C n src hsrc
     fin_cases i <;> fin_cases j <;> simp only [Matrix.cons_val_zero,
       Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const] <;> sample_scalar
   exact ⟨hB,hBo,hV,hVo,hJ,ht,hd,ha,hb,hlv⟩
@@ -248,20 +248,20 @@ theorem gauge_regular : GaugeAt C (Receiving.gauge src)
 theorem physical_G_regular :
     At C (PhysicalSource.G src.physical)
       (PhysicalSource.G (markedBase n).physical) := by
-  have hA : At C src.physical.A (markedBase n).physical.A := A_regular C n src hs
-  have hT : At C src.physical.T (markedBase n).physical.T := T_regular C n src hs
-  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hs
-  have hw := w_regular C n src hs
+  have hA : At C src.physical.A (markedBase n).physical.A := A_regular C n src hsrc
+  have hT : At C src.physical.T (markedBase n).physical.T := T_regular C n src hsrc
+  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hsrc
+  have hw := w_regular C n src hsrc
   unfold PhysicalSource.G PhysicalSource.G0 PhysicalSource.k
   sample_scalar
 
 theorem physical_open : PhysicalSource.UnitOpen src.physical := by
-  have hA : At C src.physical.A (markedBase n).physical.A := A_regular C n src hs
-  have hT : At C src.physical.T (markedBase n).physical.T := T_regular C n src hs
-  have hs : At C src.physical.s (markedBase n).physical.s := s_regular C n src hs
-  have hr : At C src.physical.r (markedBase n).physical.r := r_regular C n src hs
-  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hs
-  have hw := w_regular C n src hs
+  have hA : At C src.physical.A (markedBase n).physical.A := A_regular C n src hsrc
+  have hT : At C src.physical.T (markedBase n).physical.T := T_regular C n src hsrc
+  have hs : At C src.physical.s (markedBase n).physical.s := s_regular C n src hsrc
+  have hr : At C src.physical.r (markedBase n).physical.r := r_regular C n src hsrc
+  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hsrc
+  have hw := w_regular C n src hsrc
   have h1 := ModularRegularAt.one C
   have h2 := ModularRegularAt.nat C 2
   exact ⟨ne_of_at C hA (by fin_cases n <;> decide), ne_of_at C hT (by fin_cases n <;> decide),
@@ -276,27 +276,27 @@ theorem physical_open : PhysicalSource.UnitOpen src.physical := by
     ne_of_at C (ModularRegularAt.add C hz h2) (by fin_cases n <;> decide),
     ne_of_at C hw (by fin_cases n <;> decide),
     ne_of_at C (ModularRegularAt.add C hw hz) (by fin_cases n <;> decide),
-    ne_of_at C (physical_G_regular C n src hs) (by fin_cases n <;> decide)⟩
+    ne_of_at C (physical_G_regular C n src hsrc) (by fin_cases n <;> decide)⟩
 
 theorem donor_reference :
     (PhysicalSource.D src.physical 1).det ≠ 0 :=
-  ne_of_at C (matrix_det C (donor_regular C n src hs 1)) (by fin_cases n <;> decide)
+  ne_of_at C (matrix_det C (donor_regular C n src hsrc 1)) (by fin_cases n <;> decide)
 
 theorem graph_g1_regular :
     At C (ActualGraph.g1 src.A src.T src.z src.y)
       (ActualGraph.g1 (markedBase n).A (markedBase n).T (markedBase n).z (markedBase n).y) := by
-  have hA := A_regular C n src hs
-  have hT := T_regular C n src hs
-  have hz := z_regular C n src hs
-  have hy := y_regular C n src hs
-  unfold ActualGraph.g1 ActualGraph.q ActualGraph.κsrc ActualGraph.pencil
+  have hA := A_regular C n src hsrc
+  have hT := T_regular C n src hsrc
+  have hz := z_regular C n src hsrc
+  have hy := y_regular C n src hsrc
+  unfold ActualGraph.g1 ActualGraph.q ActualGraph.κbase ActualGraph.pencil
   sample_scalar
 
 theorem graphY_regular :
     MatAt C (graphY src.A src.T src.z src.y src.c)
       (graphY (markedBase n).A (markedBase n).T (markedBase n).z (markedBase n).y (markedBase n).c) :=
-  matrix_add C (matrix_smul C (z_regular C n src hs) (rawP_regular C n src hs))
-    (matrix_smul C (y_regular C n src hs) (rawQ_regular C n src hs))
+  matrix_add C (matrix_smul C (z_regular C n src hsrc) (rawP_regular C n src hsrc))
+    (matrix_smul C (y_regular C n src hsrc) (rawQ_regular C n src hsrc))
 
 theorem graphY_odd_regular :
     MatAt C
@@ -304,14 +304,14 @@ theorem graphY_odd_regular :
         (graphY src.A src.T src.z src.y src.c))
       (Receiving.GraphReflection.had (markedBase n).physical
         (graphY (markedBase n).A (markedBase n).T (markedBase n).z (markedBase n).y (markedBase n).c)) :=
-  fun i j => ModularRegularAt.mul C (graphY_regular C n src hs i j) (had_regular C n src hs i j)
+  fun i j => ModularRegularAt.mul C (graphY_regular C n src hsrc i j) (had_regular C n src hsrc i j)
 
 theorem BN_regular :
     MatAt C (BN src.physical) (BN (markedBase n).physical) := by
-  have hA : At C src.physical.A (markedBase n).physical.A := A_regular C n src hs
-  have hT : At C src.physical.T (markedBase n).physical.T := T_regular C n src hs
-  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hs
-  have hw := w_regular C n src hs
+  have hA : At C src.physical.A (markedBase n).physical.A := A_regular C n src hsrc
+  have hT : At C src.physical.T (markedBase n).physical.T := T_regular C n src hsrc
+  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hsrc
+  have hw := w_regular C n src hsrc
   intro i j
   fin_cases i <;> fin_cases j <;>
     simp only [BN,PhysicalSource.L,Matrix.cons_val_zero,Matrix.cons_val_one,
@@ -319,49 +319,49 @@ theorem BN_regular :
 
 theorem hn_regular :
     At C (hn src.physical) (hn (markedBase n).physical) :=
-  ModularRegularAt.add C (BN_regular C n src hs 0 0) (BN_regular C n src hs 1 1)
+  ModularRegularAt.add C (BN_regular C n src hsrc 0 0) (BN_regular C n src hsrc 1 1)
 
 theorem dn_regular :
     At C (dn src.physical) (dn (markedBase n).physical) :=
   ModularRegularAt.sub C
-    (ModularRegularAt.mul C (BN_regular C n src hs 0 0) (BN_regular C n src hs 1 1))
-    (ModularRegularAt.mul C (BN_regular C n src hs 0 1) (BN_regular C n src hs 1 0))
+    (ModularRegularAt.mul C (BN_regular C n src hsrc 0 0) (BN_regular C n src hsrc 1 1))
+    (ModularRegularAt.mul C (BN_regular C n src hsrc 0 1) (BN_regular C n src hsrc 1 0))
 
 theorem reflection_regular :
     At C (Receiving.GraphReflection.F src.physical)
       (Receiving.GraphReflection.F (markedBase n).physical) := by
-  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hs
-  have hd := dn_regular C n src hs
-  have hh := hn_regular C n src hs
+  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hsrc
+  have hd := dn_regular C n src hsrc
+  have hh := hn_regular C n src hsrc
   unfold Receiving.GraphReflection.F
   sample_scalar
 
-theorem odd_sample_scalar :
+theorem odd_scalar_regular :
     At C (lvN src.physical) (lvN (markedBase n).physical) := by
-  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hs
-  have hd := dn_regular C n src hs
-  have hh := hn_regular C n src hs
-  have hf := reflection_regular C n src hs
+  have hz : At C src.physical.z (markedBase n).physical.z := z_regular C n src hsrc
+  have hd := dn_regular C n src hsrc
+  have hh := hn_regular C n src hsrc
+  have hf := reflection_regular C n src hsrc
   unfold lvN
   sample_scalar
 
 theorem graph_open : Receiving.GraphReflection.GraphOpen src := by
-  obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := gauge_regular C n src hs
-  exact ⟨physical_open C n src hs,
-    ne_of_at C (ModularRegularAt.add C (A_regular C n src hs) (T_regular C n src hs)) (by fin_cases n <;> decide),
-    ne_of_at C (ModularRegularAt.sub C (A_regular C n src hs) (T_regular C n src hs)) (by fin_cases n <;> decide),
-    ne_of_at C (ModularRegularAt.add C (T_regular C n src hs)
+  obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := gauge_regular C n src hsrc
+  exact ⟨physical_open C n src hsrc,
+    ne_of_at C (ModularRegularAt.add C (A_regular C n src hsrc) (T_regular C n src hsrc)) (by fin_cases n <;> decide),
+    ne_of_at C (ModularRegularAt.sub C (A_regular C n src hsrc) (T_regular C n src hsrc)) (by fin_cases n <;> decide),
+    ne_of_at C (ModularRegularAt.add C (T_regular C n src hsrc)
       (ModularRegularAt.one C)) (by fin_cases n <;> decide),
-    ne_of_at C (graph_g1_regular C n src hs) (by fin_cases n <;> decide),
-    ne_of_at C (matrix_det C (graphY_regular C n src hs)) (by fin_cases n <;> decide),
-    ne_of_at C (matrix_det C (graphY_odd_regular C n src hs)) (by fin_cases n <;> decide),
-    ne_of_at C (reflection_regular C n src hs) (by fin_cases n <;> decide),
-    ne_of_at C (odd_sample_scalar o) (by fin_cases n <;> decide),
+    ne_of_at C (graph_g1_regular C n src hsrc) (by fin_cases n <;> decide),
+    ne_of_at C (matrix_det C (graphY_regular C n src hsrc)) (by fin_cases n <;> decide),
+    ne_of_at C (matrix_det C (graphY_odd_regular C n src hsrc)) (by fin_cases n <;> decide),
+    ne_of_at C (reflection_regular C n src hsrc) (by fin_cases n <;> decide),
+    ne_of_at C (odd_scalar_regular C n src hsrc) (by fin_cases n <;> decide),
     ne_of_at C (matrix_det C (matrix_mul C hV hJ)) (by fin_cases n <;> decide),
     ne_of_at C (matrix_det C (matrix_mul C hVo hJ)) (by fin_cases n <;> decide)⟩
 
 theorem donor_delta_nonzero : DonorAlgebra.delta src.physical ≠ 0 :=
-  Receiving.ActualDonorUnits.delta_of_reference _ (physical_open C n src hs) (donor_reference C n src hs)
+  Receiving.ActualDonorUnits.delta_of_reference _ (physical_open C n src hsrc) (donor_reference C n src hsrc)
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent137GraphCertificate.MovedRegular
