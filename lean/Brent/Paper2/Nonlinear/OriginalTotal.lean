@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.OriginalFrames
 import Brent.Paper2.Nonlinear.PairingOpen
+import Brent.Paper2.Nonlinear.PhysicalGraphCoordinates
 import Brent.Paper2.MarkedGraph
 
 /-! Explicit lower four total slices after the common diagonal
@@ -45,11 +46,6 @@ def graphShift (A T c z y : K) (h : Fin 4) : M8 :=
 
 def shiftFromPhysical (b : Base K) (h : Fin 4) : M8 :=
   graded b h (fun t h => diag (E t h))
-
-/-- Correct graph base conversion: y is the original graph
-coordinate; w is the coefficient variable used by PhysicalSource. -/
-def physicalBase (A T s r z y : K) : Base K :=
-  ⟨A,T,s,r,z,4*A*T*y/(A+T)^2-z⟩
 
 /-- Generic graph-shift identity. This is checked entrywise as a
 rational identity, retaining all six independent base parameters.

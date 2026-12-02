@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.OriginalTotal
+import Brent.Paper2.Nonlinear.GraphBaseCoordinates
 import Brent.Paper2.Nonlinear.VertexData
 import Brent.Paper2.Residual.CertifiedInverse
 
@@ -41,15 +42,6 @@ theorem inv_of_right {n : Nat} (a b : Matrix (Fin n) (Fin n) K) (h : a*b=1) :
     inv a=b := by
   rw [inv,cache_eq]
   exact Residual.InverseReplay.certified_of_right a b h
-structure GraphBase (K : Type*) where
-  A : K
-  T : K
-  s : K
-  r : K
-  z : K
-  y : K
-def GraphBase.physical (b : GraphBase K) : PhysicalSource.Base K :=
-  OriginalTotal.physicalBase b.A b.T b.s b.r b.z b.y
 def GraphBase.c (b : GraphBase K) : K := ActualGraph.cgraph b.A b.T b.z b.y
 structure Gauge (K : Type*) where
   B : Matrix (Fin 2) (Fin 2) K

@@ -19,9 +19,6 @@ def boundaryMatrix (b : GraphBase K) (i : Fin 3) : M2 :=
 def aScale (p : Base K) : K :=
   GraphReflection.F p/(p.A*xN p*lvN p*(p.z+1))
 
-def eScale (p : Base K) : K :=
-  GraphReflection.F p/(p.A*(p.z+1)*lvN p*etaDen p)
-
 theorem boundaryA_binding (b : GraphBase K) (u : GraphOpen b) :
     boundaryMatrix b 0=aScale b.physical • oddAN b.physical := by
   unfold boundaryMatrix
