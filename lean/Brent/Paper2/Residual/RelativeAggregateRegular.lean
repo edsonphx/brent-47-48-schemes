@@ -1,6 +1,7 @@
 import Brent.Paper2.Residual.RelativeReceivingRoot
 import Brent.Paper2.Nonlinear.EtaAnchorCertificates
 import Brent.Paper2.Residual.RationalAnchorSlices
+import Mathlib.Algebra.Module.NatInt
 
 /-! Exact regularity of the archived odd correction and of the actual
 receiving aggregate. The integer polynomial archive is lifted by
@@ -137,6 +138,7 @@ theorem slot_regular (i j : Fin 4) :
       | apply RegularAt.mul
       | apply RegularAt.pow
       | apply RegularAt.div
+      | apply RegularAt.inv
       | (solve | norm_num [Receiving.anchorBase]))
 
 theorem denominator_regular :
@@ -327,7 +329,8 @@ theorem sliced_regular (i : Fin 2) (h : Fin 8) :
   simp only [RationalAnchor.T,Receiving.anchorAggregate,Receiving.cache_eq]
   unfold Receiving.sliceChange
   split
-  · exact matrix_add ctx (aggregate_regular i 6)
+  · apply matrix_add ctx (aggregate_regular i 6)
+    simpa only [Nat.cast_smul_eq_nsmul] using
       (matrix_smul ctx (RegularAt.nat ctx 3) (aggregate_regular i 7))
   · exact aggregate_regular i h
 
