@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.QuarticQuadraticRemainder
+
+#print axioms Brent.Paper2.Nonlinear.QuarticQuadraticRemainder.polynomial_division
+#print axioms Brent.Paper2.Nonlinear.QuarticQuadraticRemainder.characteristic_division
+#print axioms Brent.Paper2.Nonlinear.QuarticQuadraticRemainder.matrix_division_zero
