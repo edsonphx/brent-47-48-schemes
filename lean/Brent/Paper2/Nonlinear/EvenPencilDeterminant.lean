@@ -13,10 +13,10 @@ physical moduli `A,T` and the two pencil coordinates. -/
 def evenPencilProduct (b : Base K) (x y : K) : K :=
   x*y*((b.A-b.T)*x+(b.T+1)*y)*(b.A*(b.T+1)*x-(b.A-b.T)*y)
 
-/-- Exact factorization over the full characteristic-zero physical base.
-The fourth powers record every source gauge factor explicitly. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Exact factorization over the full characteristic-zero physical base.
+The fourth powers record every source gauge factor explicitly. -/
 theorem Hpoly_pencil_det (b : Base K) (x y : K) :
     (x • H0 b+y • H1 b).det =
       (b.A^4*b.T^3*(b.A+1)^2*(k b)^4*(b.s+b.r)^4*(b.s*b.r+1)^4/256)*

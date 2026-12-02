@@ -84,10 +84,10 @@ theorem denominator_flip (b : Base K) :
   change 8*(-sourceDen b)*graphDen b= -(8*sourceDen b*graphDen b)
   ring
 
-/-- Entrywise exact binding of the reduced polynomials to the original
-donor slices, after a common scalar and row/column clearing. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Entrywise exact binding of the reduced polynomials to the original
+donor slices, after a common scalar and row/column clearing. -/
 theorem reduced_binding (b : Base K) (u : UnitOpen b) (h i j : Fin 4) :
     rowScale b i*P b h i j*colScale b j=
       denominator b*donor b h i j := by
@@ -108,20 +108,20 @@ def next (b : Base K) (h : Fin 4) : Base K :=
 def word (b : Base K) (h k : Fin 4) : M4 (K := K) :=
   P b h*adj4 (P (next b h) 1)*P (next b h) k
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- The two even reference determinant polynomials are identical.
 The cleared identities below therefore use the same determinant,
 rather than multiplying by an additional quartic in each chart. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem det_equal (b : Base K) : (P b 1).det=(P (flip b) 1).det := by
   rw [← SmallDet.det4_eq,← SmallDet.det4_eq]
   simp [SmallDet.det4,SmallDet.det3,P,rowWeight,smallH,smallH1,
     graphPoly,flip,G,G0,k,W,L,Matrix.submatrix_apply,Fin.sum_univ_succ,
     Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
-/-- Independent exact mixed-parity adjugate word (0,2). -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Independent exact mixed-parity adjugate word (0,2). -/
 theorem word02 (b : Base K) : word b 0 2=word b 2 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
@@ -130,9 +130,9 @@ theorem word02 (b : Base K) : word b 0 2=word b 2 0 := by
       Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
       Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
-/-- Independent exact mixed-parity adjugate word (0,3). -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Independent exact mixed-parity adjugate word (0,3). -/
 theorem word03 (b : Base K) : word b 0 3=word b 3 0 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
@@ -141,9 +141,9 @@ theorem word03 (b : Base K) : word b 0 3=word b 3 0 := by
       Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
       Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
-/-- Independent exact odd--odd adjugate word (2,3). -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Independent exact odd--odd adjugate word (2,3). -/
 theorem word23 (b : Base K) : word b 2 3=word b 3 2 := by
   ext i j
   fin_cases i <;> fin_cases j <;>

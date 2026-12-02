@@ -44,9 +44,9 @@ variable {K : Type*} [Field K] [CharZero K]
 def evenRow (b : Base K) : Fin 4 → K := ![(b.A+1)*k b,k b,1,b.T]
 def evenColumn (b : Base K) : Fin 4 → K := ![b.A,k b,b.A*k b,b.A+1]
 
-/-- The original rational coefficients, with only constant scalar clearing. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The original rational coefficients, with only constant scalar clearing. -/
 theorem H_reduced_factor (b : Base K) (x y : K) :
     x • H0 b+y • H1 b = (8 : K)⁻¹ •
       (Matrix.diagonal (evenRow b)*(x • smallH0 b+y • smallH1 b)*
@@ -75,9 +75,9 @@ def evenPencilCore (b : Base K) (x y : K) : M4 (K := K) :=
     x*smallH0 b 3 2+y*smallH1 b 3 2,
     x*smallH0 b 3 3+y*smallH1 b 3 3]
 
-/-- Split the two independent top-row directions before any cofactor expansion. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Split the two independent top-row directions before any cofactor expansion. -/
 theorem reduced_even_factor (b : Base K) (x y : K) :
     x • smallH0 b+y • smallH1 b =
       evenRowDirections b*Matrix.diagonal (![x,y,1,1] : Fin 4 → K)*
@@ -85,7 +85,7 @@ theorem reduced_even_factor (b : Base K) (x y : K) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [evenRowDirections,evenPencilCore,smallH0,smallH1,
-      Matrix.mul_apply,Matrix.mul_diagonal,Matrix.add_apply,
+      Matrix.mul_apply,Matrix.mul_diagonal,Matrix.vecMul_diagonal,Matrix.add_apply,
       Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_four] <;> ring
 
 theorem evenRowDirections_det (b : Base K) :
@@ -94,9 +94,9 @@ theorem evenRowDirections_det (b : Base K) :
   simp [evenRowDirections,SmallDet.det4,SmallDet.det3,Matrix.submatrix_apply,
     Fin.sum_univ_four,Fin.succAbove,Fin.succ,Fin.castSucc] <;> ring
 
-/-- The remaining determinant is quadratic in the two pencil coordinates. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The remaining determinant is quadratic in the two pencil coordinates. -/
 theorem evenPencilCore_det (b : Base K) (x y : K) :
     (evenPencilCore b x y).det =
       16*b.A^2*b.T^2*(b.s+b.r)^3*(b.s*b.r+1)^3*
