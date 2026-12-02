@@ -5,7 +5,8 @@ The four physical graph coordinates remain independent. The trace
 denominator is forced by the existing common trace unit. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FirstJetTraceFactors
 open scoped BigOperators
-open PhysicalSource GraphReflection FirstJetSlots FirstJetCoefficient
+open PhysicalSource GraphReflection DonorDivisionBoundary
+open FirstJetSlots FirstJetCoefficient
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 theorem traceM_factor (p : Base K) :

@@ -6,7 +6,7 @@ quotient. Only the two source coordinates vary; the four physical graph
 coordinates and the original trace-slot coefficients are preserved. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FirstJetCrossSourceDegree
 open scoped BigOperators
-open PhysicalSource SourceAlternating GraphReflection
+open PhysicalSource SourceAlternating GraphReflection DonorDivisionPolynomial
 open DonorResolventSourceDegree FirstJetSlots FirstJetCoefficient
 open FirstJetCrossPolynomial FirstJetCrossQuotient
 open QuarticMatrixSampling
