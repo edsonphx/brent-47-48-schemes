@@ -123,11 +123,11 @@ theorem commutator_diagonal_zero (b : GraphBase K) (u : GraphOpen b) (t : K)
     (ht : ratioD b.physical*t=ratioN b.physical)
     (hs : b.physical.s≠0) (hr : b.physical.r≠0)
     (htd : ratioD b.physical≠0) (hc : traceCommon b.physical≠0)
-    (hm : traceM b.physical≠0) (hd : EtaDivisionData.etaDen b.physical≠0)
+    (hd : EtaDivisionData.etaDen b.physical≠0)
     (Rdot : Fin 2 → M4 (K:=K)) (i : Fin 4) :
     commutatorDot b t Rdot i i=0 := by
   rw [commutator_diagonal_binding,
-    physical_first_jet b u t ht hs hr htd hc hm hd i,zero_mul]
+    physical_first_jet b u t ht hs hr htd hc hd i,zero_mul]
 
 
 /-- The even normalized graph operator has the same diagonal in

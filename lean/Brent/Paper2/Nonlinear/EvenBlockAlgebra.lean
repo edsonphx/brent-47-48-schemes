@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.DonorIntertwinerData
 import Brent.Paper2.Nonlinear.DonorCompatibility
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -65,9 +66,6 @@ theorem even_mul {A B : M8 (K:=K)} (hA : even A) (hB : even B) :
 theorem even_inv {A : M8 (K:=K)} (hA : even A) (hu : A.det≠0) :
     even (inv A) :=
   (even_commute _).mpr (commute_inverse _ _ hu ((even_commute _).mp hA))
-
-def blockAt (A : M8 (K:=K)) (g h : Fin 2) : M4 (K:=K) :=
-  fun i j => A (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
 
 theorem off_zero (A : M8 (K:=K)) (hA : even A) (g h : Fin 2) (hgh : g≠h) :
     blockAt A g h=0 := by
@@ -143,5 +141,11 @@ theorem block_receiver (b : Base K) (h : Fin 4) (hh : h.val<2) :
   constructor <;> ext i j <;>
     fin_cases h <;> fin_cases i <;> fin_cases j <;>
     norm_num [block,R,graded,Fin.ofNat] at *
+
+/-- The original total inverse preserves the physical parity blocks,
+including at singular matrices. -/
+theorem even_inv_total {A : M8 (K:=K)} (hA : even A) : even (inv A) :=
+  (even_commute _).mpr
+    (DonorCompatibility.commute_inverse_total _ _ ((even_commute _).mp hA))
 
 end Brent.Paper2.Nonlinear.Receiving.CubicBalance

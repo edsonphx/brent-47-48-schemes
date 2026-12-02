@@ -16,3 +16,11 @@ import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 #print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.gauge_lv
 #print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.gaugeV_binding
 #print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.gaugeVo_binding
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.GraphOpen.plus
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.GraphOpen.g1
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.GraphOpen.evenGraph
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.GraphOpen.oddGraph
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.dn_nonzero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.GraphOpen.evenFrame
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphReflection.GraphOpen.oddFrame
