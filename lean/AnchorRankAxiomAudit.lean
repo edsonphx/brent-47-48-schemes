@@ -13,6 +13,8 @@ primality instance and every generated auxiliary declaration.
 #check @Brent.Paper2.Residual.ActualAnchor.pivot_eq_table
 #check @Brent.Paper2.Residual.ActualAnchor.pivot_left_mul
 #check @Brent.Paper2.Residual.ActualAnchor.spectral_pivot_inverse
+#check @Brent.Paper2.Residual.ActualAnchor.residualInverse
+#check @Brent.Paper2.Residual.ActualAnchor.residual_inverse_entries
 #check @Brent.Paper2.Residual.ActualAnchor.residual_eq_table
 #check @Brent.Paper2.Residual.ActualAnchor.residual_product_eq_natural_cast
 #check @Brent.Paper2.Residual.ActualAnchor.residual_left_mul
@@ -48,6 +50,8 @@ run_cmd do
 #print axioms Brent.Paper2.Residual.ActualAnchor.pivot_eq_table
 #print axioms Brent.Paper2.Residual.ActualAnchor.pivot_left_mul
 #print axioms Brent.Paper2.Residual.ActualAnchor.spectral_pivot_inverse
+#print axioms Brent.Paper2.Residual.ActualAnchor.residualInverse
+#print axioms Brent.Paper2.Residual.ActualAnchor.residual_inverse_entries
 #print axioms Brent.Paper2.Residual.ActualAnchor.residual_eq_table
 #print axioms Brent.Paper2.Residual.ActualAnchor.residual_product_eq_natural_cast
 #print axioms Brent.Paper2.Residual.ActualAnchor.residual_left_mul

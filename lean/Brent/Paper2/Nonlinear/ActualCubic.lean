@@ -70,8 +70,8 @@ theorem top_balanced (s : Source K) (v : Input K) (l m c d : K)
     balanced (c • (-PhysicalReference.refU s.base l)+d • PhysicalReference.refU s.base m) := by
   have hd := donorRefUnit s.base u hδ
   have hu := S_unit s v l m hS hl hm
-  rw [← PhysicalReference.resolvent_binding s.base u hd l hRl hl,
-    ← PhysicalReference.resolvent_binding s.base u hd m hRm hm,
+  rw [← PhysicalReference.resolvent_binding s.base u hd l hRl,
+    ← PhysicalReference.resolvent_binding s.base u hd m hRm,
     top_pencil s v l m c d hS hl hm hd]
   have he : even (L s v) := by
     rw [L,cache_eq]

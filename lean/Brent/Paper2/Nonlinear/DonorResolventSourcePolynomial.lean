@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.DonorDivisionWordData
+import Brent.Paper2.Nonlinear.DonorResolventWordData
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Module

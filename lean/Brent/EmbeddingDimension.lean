@@ -1,3 +1,4 @@
+import Brent.CoordinateRing
 import Brent.LocalDimension
 import Brent.Differential
 import Mathlib.LinearAlgebra.Matrix.Rank

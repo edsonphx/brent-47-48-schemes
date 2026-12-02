@@ -135,7 +135,7 @@ theorem leading_inverse (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     rw [Matrix.mul_sub,Matrix.mul_smul,Matrix.mul_one,hquad]
     abel
   have hu : refU b x=resolventNorm b x*D b.physical 1 :=
-    (PhysicalReference.resolvent_binding b u hd x hL hs).symm
+    (PhysicalReference.resolvent_binding b u hd x hL).symm
   rw [hu,mul_assoc] at hj
   calc
     _ = inv (resolventNorm b x)*

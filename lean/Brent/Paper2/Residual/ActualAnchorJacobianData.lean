@@ -1,4 +1,4 @@
-import Brent.Paper2.Residual.ActualAnchorCyclicData
+import Brent.Paper2.Residual.ActualAnchorBasisDerivative
 import Brent.Paper2.Residual.ActualAnchorSchurData
 import Brent.Paper2.Residual.ActualAnchorWitnessMatrices
 import Brent.Paper2.Spectral.TransferJacobian
@@ -14,10 +14,6 @@ open Brent.Paper2.Spectral.TransferJacobian
 local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def retained : Fin 6 → I := ![0,1,2,3,5,7]
-def basisDerivative (g : Fin 2) (dR dG : M) : Nat → M
-  | 0 => dR
-  | n+1 => cache (dG*powerBasis g (Fin.ofNat 8 n)+gen g*basisDerivative g dR dG n)
-
 def direction (g : Fin 2) (j : Fin 88) (k : I) : M :=
   if j.val<64 then
     let dR : M := if j.val<32 then elementary 0 (Fin.ofNat 32 j.val) else 0
@@ -45,5 +41,14 @@ def augmentedPhysical : Matrix (Fin 173) (Fin 176) F :=
 
 def augmentedMinor : Matrix (Fin 173) (Fin 173) F :=
   cache (augmentedPhysical.submatrix id (fun i => ⟨i.val,by omega⟩))
+
+/-- Read an original physical entry without constructing its outer arrays. -/
+theorem physicalJac_entry (i : Fin 256) (j : Fin 176) :
+    physicalJac i j =
+      direction (Fin.ofNat 2 (j.val/88)) (Fin.ofNat 88 j.val)
+        (Fin.ofNat 8 (i.val/32)) (Brent.Paper2.Spectral.TransferJacobian.row (Fin.ofNat 32 i.val))
+        (Brent.Paper2.Spectral.TransferJacobian.col
+          (parity (Fin.ofNat 8 (i.val/32))) (Fin.ofNat 32 i.val)) := by
+  simp [physicalJac, Array.getD, Fin.isLt]
 
 end Brent.Paper2.Residual.ActualAnchor

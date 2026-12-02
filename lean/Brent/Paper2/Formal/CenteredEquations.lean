@@ -1,5 +1,9 @@
-import Brent.Paper2.Data
+import Brent.Equations
+import Brent.Paper2.Data.Base
+import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+import Mathlib.RingTheory.Ideal.Span
 
 /-! The unchanged centered equations and formal quotient at an ordered
 Brent solution. These definitions require no chosen Jacobian minor

@@ -162,7 +162,7 @@ theorem donor_ratio_binding (h : Fin 2) :
   have hH : H=(L src input*shiftL)*D base.physical 1 := by
     unfold H
     rw [←PhysicalReference.resolvent_binding base o.graph.physical
-      (OrderedCoverPhysicalUnits.donor_reference 0) secondRoot o.gramR o.shiftR]
+      (OrderedCoverPhysicalUnits.donor_reference 0) secondRoot o.gramR]
     rw [←ActualDonorCancellation.multiplier_shift_right src input
       firstRoot secondRoot hs o.shiftL o.shiftR]
     rfl

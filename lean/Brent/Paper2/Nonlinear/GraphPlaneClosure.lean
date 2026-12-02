@@ -147,7 +147,7 @@ theorem graph_plane_numerators (b : GraphBase K) (a t l m : K)
   have hD := CubicBalance.donorRefUnit b o.graph.physical o.donor
   have hP : P.det≠0 := CubicBalance.donorRefUnit _ hg.physical hd
   obtain ⟨hL,hM⟩ := PhysicalReference.receiving_pencils s v l m
-    o.graph.physical o.distinct o.sum o.prod hD o.shiftL o.shiftR o.gramL o.gramR
+    o.graph.physical o.distinct o.sum o.prod hD o.gramL o.gramR
   change V 0+l • V 1=H at hL
   change V 0+m • V 1=W at hM
   have hHJ : H*J=q • (1 : M8) :=

@@ -1,0 +1,5 @@
+import Brent.Paper2.Residual.ActualAnchorPackedBorderDeterminant
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_minor_det_ne_zero
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_bordered_minor_det
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_bordered_minor_det_ne_zero

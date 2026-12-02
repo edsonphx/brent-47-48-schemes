@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualMixedCubic
+import Brent.Paper2.Nonlinear.PhysicalGraphPolarization
 
 /-! Fixed-source complementary polarization. The determinant
 derivative has only one receiver row. Subtract the donor row part,
@@ -6,11 +7,11 @@ whose paired derivative vanishes by the common donor determinant.
 The remaining four diagonal cofactors are exact polynomials.
 The graph ratio is the original boundary ratio, not a fitted root.
 
-The independent integer-polynomial check separates the residual
-after the common (s+r)(sr+1) factor into nine (s,r)-coefficients.
-Each is divisible by the primitive graph ratio relation. The Lean
-script below checks the unreduced identity, with denominators
-cleared, by ring normalization; it does not import a zero receipt. -/
+The graph polarization is separated before the boundary ratio is
+substituted. Its quadratic directional coefficient is zero, and its
+cubic coefficient contains the original linear boundary relation.
+PhysicalGraphPolarization binds this certificate to the original
+weighted matrices by exact quartic coefficient extraction. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization
 open PhysicalSource ActualCubic CubicHomogeneousPolarization ActualPureCubic ActualMixedCubic
 open CubicBalance ActualDonorCancellation
@@ -111,19 +112,17 @@ set_option maxHeartbeats 0 in
 theorem diagonal_certificate (b : Base K) :
     (∑ i : Fin 4,delta b i*cof b i)=
       ∑ i : Fin 4,delta (flip b) i*cof (flip b) i := by
-  simp [delta,cof,rawW,rawPencil,ratioNum,ratioDen,
-    DonorDivisionBoundary.ellN,DonorDivisionBoundary.alphaN,
-    DonorDivisionBoundary.betaN,DonorDivisionBoundary.aN,
-    DonorDivisionBoundary.bN,DonorDivisionBoundary.xN,
-    GraphReflection.lvN,GraphReflection.F,GraphReflection.hn,
-    GraphReflection.dn,GraphReflection.BN,tr,det,
-    DonorPolynomial.P,DonorPolynomial.rowWeight,
-    DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    DonorPolynomial.graphPoly,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
-    SmallDet.det3,flip,k,G,G0,f,W,PhysicalSource.L,
-    Matrix.diagonal_mul,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,
-    Matrix.submatrix_apply,Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ]
-  ring
+  have hw (p : Base K) :
+      rawW p=PhysicalGraphPolarization.weightedPencil p (-ratioNum p) (ratioDen p) := by
+    unfold rawW rawPencil PhysicalGraphPolarization.weightedPencil
+    congr 1
+    module
+  change DiagonalCofactorPolarization.value (rawW b)
+      (PhysicalGraphPolarization.diagonalCorrection b)=
+    DiagonalCofactorPolarization.value (rawW (flip b))
+      (PhysicalGraphPolarization.diagonalCorrection (flip b))
+  rw [hw b,hw (flip b),ratioNum_flip,ratioDen_flip]
+  exact PhysicalGraphPolarization.physical_cofactor_flip b
 
 theorem raw_polarization (b : Base K) :
     homogeneous (rawR b) (rawW b)=

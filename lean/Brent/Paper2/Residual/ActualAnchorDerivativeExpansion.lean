@@ -1,5 +1,5 @@
 import Brent.Algebra.LeftLinearRecurrence
-import Brent.Paper2.Residual.ActualAnchorJacobianData
+import Brent.Paper2.Residual.ActualAnchorBasisDerivative
 import Brent.Paper2.Residual.DerivativeWordFactors
 
 /-! Structural expansion of the original cached physical derivative.

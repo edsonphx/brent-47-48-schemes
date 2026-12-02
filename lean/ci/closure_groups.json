@@ -298,10 +298,12 @@
   {
     "name": "first-cross-original-minor",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossFirstOriginalMinorCertificate"
+      "Brent.Paper2.Nonlinear.CrossFirstOriginalMinorCertificate",
+      "Brent.Paper2.Nonlinear.CrossRank00"
     ],
     "audits": [
-      "CrossFirstOriginalMinorAudit"
+      "CrossFirstOriginalMinorAudit",
+      "CrossRank00Audit"
     ]
   },
   {
@@ -431,19 +433,23 @@
   {
     "name": "first-lower-cross-original-minor",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossFirstLowerOriginalMinorCertificate"
+      "Brent.Paper2.Nonlinear.CrossFirstLowerOriginalMinorCertificate",
+      "Brent.Paper2.Nonlinear.CrossRank01"
     ],
     "audits": [
-      "CrossFirstLowerOriginalMinorAudit"
+      "CrossFirstLowerOriginalMinorAudit",
+      "CrossRank01Audit"
     ]
   },
   {
     "name": "second-cross-original-minor",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossSecondOriginalMinorCertificate"
+      "Brent.Paper2.Nonlinear.CrossSecondOriginalMinorCertificate",
+      "Brent.Paper2.Nonlinear.CrossRank10"
     ],
     "audits": [
-      "CrossSecondOriginalMinorAudit"
+      "CrossSecondOriginalMinorAudit",
+      "CrossRank10Audit"
     ]
   },
   {
@@ -480,10 +486,12 @@
   {
     "name": "second-lower-cross-original-minor",
     "targets": [
-      "Brent.Paper2.Nonlinear.CrossSecondLowerOriginalMinorCertificate"
+      "Brent.Paper2.Nonlinear.CrossSecondLowerOriginalMinorCertificate",
+      "Brent.Paper2.Nonlinear.CrossRank11"
     ],
     "audits": [
-      "CrossSecondLowerOriginalMinorAudit"
+      "CrossSecondLowerOriginalMinorAudit",
+      "CrossRank11Audit"
     ]
   },
   {
@@ -734,10 +742,13 @@
   {
     "name": "physical-minor-product-certificate",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorPackedMinorCertificate"
+      "Brent.Paper2.Residual.ActualAnchorPackedMinorCertificate",
+      "Brent.Paper2.Residual.ActualAnchorWitnessProduct"
     ],
     "audits": [
-      "ActualAnchorPackedMinorCertificateAudit"
+      "ActualAnchorPackedMinorCertificateAudit",
+      "ActualAnchorPhysicalWitnessPackedCastAudit",
+      "ActualAnchorWitnessProductAudit"
     ]
   },
   {
@@ -812,7 +823,8 @@
   {
     "name": "physical-witness-natural-border",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur"
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessSchur",
+      "Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderSum"
     ],
     "audits": [
       "RangeSumSupportAudit",
@@ -955,5 +967,1421 @@
       "QuadraticTangentReductionAudit",
       "TracefreeQuadraticDivisionAudit"
     ]
+  },
+  {
+    "name": "cross-rank-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank01"
+    ],
+    "audits": [
+      "CrossRank01Audit"
+    ]
+  },
+  {
+    "name": "cross-rank-11",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank11"
+    ],
+    "audits": [
+      "CrossRank11Audit"
+    ]
+  },
+  {
+    "name": "physical-reference-cubic-balance",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualCrossReduction",
+      "Brent.Paper2.Nonlinear.PhysicalCubicChart"
+    ],
+    "audits": [
+      "CubicAdjugatePolarizationAudit",
+      "PhysicalCrossRatioAudit",
+      "PhysicalResolventBalanceAudit",
+      "SingularPhysicalResolventAudit"
+    ]
+  },
+  {
+    "name": "physical-cross-derived-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualCrossReduction"
+    ],
+    "audits": [
+      "BoundaryScalarNormAudit",
+      "CertifiedInverseSingularAudit",
+      "DonorIntertwinerReferenceAudit",
+      "DonorIntertwinerUnitsAudit",
+      "GraphDenominatorUnitsAudit",
+      "GraphFrameDeterminantsAudit",
+      "PhysicalCrossChartUnitsAudit",
+      "PhysicalCrossScalarUnitsAudit",
+      "PhysicalGraphGaugeAudit",
+      "PhysicalReferenceUnitsAudit",
+      "RulingGraphNormAudit",
+      "RulingGraphNumeratorAudit",
+      "RulingMatrixUnitsAudit"
+    ]
+  },
+  {
+    "name": "singular-physical-source",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SingularPhysicalSource"
+    ],
+    "audits": [
+      "SingularPhysicalSourceAudit"
+    ]
+  },
+  {
+    "name": "quadratic-remainder-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.QuadraticRemainderUnits"
+    ],
+    "audits": [
+      "QuadraticRemainderUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-resolvent-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalResolventUnits"
+    ],
+    "audits": [
+      "PhysicalResolventUnitsAudit"
+    ]
+  },
+  {
+    "name": "physical-eta-units",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalEtaUnits"
+    ],
+    "audits": [
+      "PhysicalEtaUnitsAudit",
+      "RulingSourceEtaAudit",
+      "RulingSourceSquareDataAudit"
+    ]
+  },
+  {
+    "name": "physical-cubic-chart-eta",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CubicIdentityClosure"
+    ],
+    "audits": [
+      "CubicIdentityChartEtaAudit"
+    ]
+  },
+  {
+    "name": "bounded-donor-source-words",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorAlgebra",
+      "Brent.Paper2.Nonlinear.DonorGradedAssembly",
+      "Brent.Paper2.Nonlinear.DonorPolynomial"
+    ],
+    "audits": [
+      "DonorCofactorFrameAudit",
+      "DonorCofactorGridAudit",
+      "DonorCofactorPolynomialExtensionAudit",
+      "DonorCofactorSourceDegreeAudit",
+      "DonorCofactorWordAudit",
+      "DonorGradedAssemblyAudit",
+      "PolynomialMatrixExtensionAudit",
+      "QuinticCoefficientSamplingAudit",
+      "QuinticCofactorPencilAudit"
+    ]
+  },
+  {
+    "name": "total-donor-commutation",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CubicBalance",
+      "Brent.Paper2.Nonlinear.DonorAlgebra",
+      "Brent.Paper2.Nonlinear.DonorCompatibility"
+    ],
+    "audits": [
+      "CertifiedInverseSingularAudit",
+      "DonorTotalCommutationAudit",
+      "TotalDonorBalanceAudit"
+    ]
+  },
+  {
+    "name": "singular-cubic-directions",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SingularReferenceCubic"
+    ],
+    "audits": [
+      "SingularCubicDirectionsAudit"
+    ]
+  },
+  {
+    "name": "first-jet-source-parity",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FirstJetCrossParity",
+      "Brent.Paper2.Nonlinear.SourceEtaParity"
+    ],
+    "audits": [
+      "FirstJetCrossParityAudit",
+      "SourceEtaParityAudit"
+    ]
+  },
+  {
+    "name": "source-tangent-polynomial-products",
+    "targets": [
+      "Brent.MatrixEntryWedgeContraction",
+      "Brent.Paper2.Nonlinear.PfaffianCofactorSandwich",
+      "Brent.Paper2.Nonlinear.PhysicalReferencePolynomialProduct",
+      "Brent.Paper2.Nonlinear.PhysicalTangentSandwich",
+      "Brent.Paper2.Nonlinear.SourceTangentBoundaryWedge",
+      "Brent.Paper2.Nonlinear.SourceTangentBracketContraction",
+      "Brent.Paper2.Nonlinear.SourceTangentDonorResolvent",
+      "Brent.Paper2.Nonlinear.SourceTangentPencilProducts",
+      "Brent.Paper2.Nonlinear.SourceTangentWeightedBinding"
+    ],
+    "audits": [
+      "MatrixEntryWedgeContractionAudit",
+      "PfaffianCofactorSandwichAudit",
+      "PhysicalReferencePolynomialProductAudit",
+      "PhysicalTangentSandwichAudit",
+      "SourceTangentBoundaryWedgeAudit",
+      "SourceTangentBracketContractionAudit",
+      "SourceTangentDonorResolventAudit",
+      "SourceTangentPencilProductsAudit",
+      "SourceTangentWeightedBindingAudit"
+    ]
+  },
+  {
+    "name": "donor-resolvent-source-polynomials",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorResolventSourceDegree",
+      "Brent.Paper2.Nonlinear.DonorResolventSourcePolynomial",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotient"
+    ],
+    "audits": [
+      "DonorResolventSourceDegreeAudit",
+      "DonorResolventSourcePolynomialAudit",
+      "FirstJetCrossQuotientAudit"
+    ]
+  },
+  {
+    "name": "donor-division-source-sampling",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorDivisionResidue",
+      "Brent.Paper2.Nonlinear.QuarticMatrixSampling"
+    ],
+    "audits": [
+      "DonorDivisionResidueAudit",
+      "DonorDivisionResidueQuotientAudit",
+      "DonorDivisionSourceDegreeAudit",
+      "QuarticMatrixSamplingAudit"
+    ]
+  },
+  {
+    "name": "source-alternating-eta-scale",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAlternatingEtaScale"
+    ],
+    "audits": [
+      "SourceAlternatingEtaScaleAudit"
+    ]
+  },
+  {
+    "name": "physical-derivative-expansion",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorDerivativeExpansion"
+    ],
+    "audits": [
+      "ActualAnchorDerivativeExpansionAudit"
+    ]
+  },
+  {
+    "name": "physical-natural-minor-model",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorCoordinates",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorDataBinding",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorPowerBinding",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorResidues"
+    ],
+    "audits": [
+      "ActualAnchorNaturalMinorCoordinatesAudit",
+      "ActualAnchorNaturalMinorDataBindingAudit",
+      "ActualAnchorNaturalMinorEntryRowsAudit",
+      "ActualAnchorNaturalMinorFirstRowAudit",
+      "ActualAnchorNaturalMinorPowerBindingAudit",
+      "ActualAnchorNaturalMinorPowerCertificatesOneAudit",
+      "ActualAnchorNaturalMinorPowerCertificatesZeroAudit",
+      "ActualAnchorNaturalMinorPowerTablesAudit",
+      "ActualAnchorNaturalMinorResiduesAudit",
+      "ActualCyclicReferenceAudit"
+    ]
+  },
+  {
+    "name": "tangent-polar-reduction",
+    "targets": [
+      "Brent.Paper2.Nonlinear.MarkedTangentPolarReduction",
+      "Brent.Paper2.Nonlinear.TangentPolarReduction"
+    ],
+    "audits": [
+      "MarkedTangentPolarReductionAudit",
+      "TangentPolarReductionAudit",
+      "TangentPolynomialDataAudit"
+    ]
+  },
+  {
+    "name": "first-jet-cross-source-degree",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FirstJetCrossSourceDegree",
+      "Brent.Paper2.Nonlinear.FirstJetTraceFactors"
+    ],
+    "audits": [
+      "FirstJetCrossSourceDegreeAudit",
+      "FirstJetTraceFactorsAudit"
+    ]
+  },
+  {
+    "name": "physical-augmented-border-binding",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorAugmentedBorder",
+      "Brent.Paper2.Residual.ActualAnchorWitnessBorderBinding"
+    ],
+    "audits": [
+      "ActualAnchorAugmentedBorderAudit",
+      "ActualAnchorWitnessBorderBindingAudit"
+    ]
+  },
+  {
+    "name": "physical-derivative-entries",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorDerivativeEntries"
+    ],
+    "audits": [
+      "ActualAnchorDerivativeEntriesAudit"
+    ]
+  },
+  {
+    "name": "first-jet-trace-normalization",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FirstJetTraceEta",
+      "Brent.Paper2.Nonlinear.FirstJetTraceNormalization"
+    ],
+    "audits": [
+      "FirstJetTraceEtaAudit",
+      "FirstJetTraceNormalizationAudit"
+    ]
+  },
+  {
+    "name": "cyclic-alternating-donor",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CyclicAlternatingForms",
+      "Brent.Paper2.Nonlinear.CyclicBasisTransport",
+      "Brent.Paper2.Nonlinear.DonorCyclicBasis",
+      "Brent.Paper2.Nonlinear.DonorCyclicNaturality",
+      "Brent.Paper2.Nonlinear.MarkedDonorCyclicBasis",
+      "Brent.Paper2.Nonlinear.TracefreeQuadraticDivision"
+    ],
+    "audits": [
+      "CyclicAlternatingFormsAudit",
+      "CyclicBasisTransportAudit",
+      "DonorCyclicBasisAudit",
+      "DonorCyclicNaturalityAudit",
+      "MarkedDonorCyclicBasisAudit",
+      "TracefreeQuadraticDivisionAudit"
+    ]
+  },
+  {
+    "name": "physical-entry-natural-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalEntryTransport",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorAssembly",
+      "Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding",
+      "Brent.Paper2.Residual.ActualAnchorPowerTableBinding"
+    ],
+    "audits": [
+      "ActualAnchorNaturalEntryTransportAudit",
+      "ActualAnchorNaturalMinorAssemblyAudit",
+      "ActualAnchorPhysicalEntryBindingAudit",
+      "ActualAnchorPowerTableBindingAudit"
+    ]
+  },
+  {
+    "name": "physical-witness-literal-product",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorWitnessProduct"
+    ],
+    "audits": [
+      "ActualAnchorWitnessProductAudit"
+    ]
+  },
+  {
+    "name": "rational-physical-entry-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ActualCyclicReference",
+      "Brent.Paper2.Residual.GradedSpectralCoordinates",
+      "Brent.Paper2.Residual.RationalAnchorBasis",
+      "Brent.Paper2.Residual.RationalAnchorCoefficientReduction",
+      "Brent.Paper2.Residual.RationalAnchorCyclicData",
+      "Brent.Paper2.Residual.RationalAnchorData",
+      "Brent.Paper2.Residual.RationalAnchorPhysical",
+      "Brent.Paper2.Residual.RationalAnchorPowerReduction",
+      "Brent.Paper2.Residual.RationalAnchorSlices",
+      "Brent.Paper2.Residual.RationalAnchorTypes",
+      "Brent.Paper2.Residual.RationalNormal",
+      "Brent.Paper2.Residual.RationalPhysicalJacobianData",
+      "Brent.Paper2.Residual.RationalPhysicalJacobianReduction",
+      "Brent.Paper2.Residual.RationalReductionArithmetic",
+      "Brent.Paper2.Residual.RationalReductionInverse",
+      "Brent.Paper2.Residual.RationalReductionMatrixBinding"
+    ],
+    "audits": [
+      "ActualCyclicReferenceAudit",
+      "RationalAnchorPowerReductionAudit",
+      "RationalPhysicalJacobianReductionAudit",
+      "RationalReductionArithmeticAudit",
+      "RationalReductionInverseAudit",
+      "RationalReductionMatrixBindingAudit"
+    ]
+  },
+  {
+    "name": "rational-normal-linear-map",
+    "targets": [
+      "Brent.Paper2.Residual.RationalNormalJacobian"
+    ],
+    "audits": [
+      "RationalNormalJacobianAudit"
+    ]
+  },
+  {
+    "name": "compact-cross-remainder-and-companion-polar",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CompanionAlternatingBlocks",
+      "Brent.Paper2.Nonlinear.CompanionPolarReduction",
+      "Brent.Paper2.Nonlinear.DonorEvenExchange",
+      "Brent.Paper2.Nonlinear.DonorEvenResolvent",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventData",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesNegOne",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesNegTwo",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesOne",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesTwo",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSamplesZero",
+      "Brent.Paper2.Nonlinear.DonorEvenResolventSourceDegree",
+      "Brent.Paper2.Nonlinear.DonorGraphEntries",
+      "Brent.Paper2.Nonlinear.DonorTracefreeContractions",
+      "Brent.Paper2.Nonlinear.EtaLinearForm",
+      "Brent.Paper2.Nonlinear.FirstJetCrossClosure",
+      "Brent.Paper2.Nonlinear.FirstJetCrossPolynomial",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainder",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderBinding",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderData",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderDegree",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesNegOne",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesNegTwo",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesOne",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesTwo",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSamplesZero",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderSplit",
+      "Brent.Paper2.Nonlinear.FirstJetGraphDirections",
+      "Brent.Paper2.Nonlinear.FirstJetSlots",
+      "Brent.Paper2.Nonlinear.FirstJetTraceEta",
+      "Brent.Paper2.Nonlinear.QuadraticTangentReduction",
+      "Brent.Paper2.Nonlinear.SourceAlternatingCore",
+      "Brent.Paper2.Nonlinear.SourceGraphScalars",
+      "Brent.Paper2.Nonlinear.TangentReferenceNormalization"
+    ],
+    "audits": [
+      "CompanionAlternatingBlocksAudit",
+      "CompanionPolarReductionAudit",
+      "DonorEvenExchangeAudit",
+      "DonorEvenResolventAudit",
+      "DonorTracefreeContractionsAudit",
+      "FirstJetCrossPolynomialAudit",
+      "FirstJetCrossRemainderAudit",
+      "FirstJetCrossRemainderBindingAudit",
+      "FirstJetGraphDirectionsAudit",
+      "QuadraticTangentReductionAudit",
+      "TangentReferenceNormalizationAudit"
+    ]
+  },
+  {
+    "name": "first-jet-diagonal-and-slot-support",
+    "targets": [
+      "Brent.Paper2.Nonlinear.FirstJetCertificate0",
+      "Brent.Paper2.Nonlinear.FirstJetCertificate1",
+      "Brent.Paper2.Nonlinear.FirstJetCertificate2",
+      "Brent.Paper2.Nonlinear.FirstJetCertificate3",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotient",
+      "Brent.Paper2.Nonlinear.FirstJetCrossQuotientData",
+      "Brent.Paper2.Nonlinear.FirstJetCrossRemainderBinding",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalBinding",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalClosure",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalRemainder",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleOneNegOne",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleOneOne",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleOneTwo",
+      "Brent.Paper2.Nonlinear.FirstJetDiagonalSampleTwoOne",
+      "Brent.Paper2.Nonlinear.FirstJetEtaWeight",
+      "Brent.Paper2.Nonlinear.FirstJetPhysical",
+      "Brent.Paper2.Nonlinear.FirstJetSlotData",
+      "Brent.Paper2.Nonlinear.FirstJetSlotDegree",
+      "Brent.Paper2.Nonlinear.FirstJetSlotRemainder",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesNegOne",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesNegTwo",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesOne",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesTwo",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSamplesZero",
+      "Brent.Paper2.Nonlinear.FirstJetSlotSupport",
+      "Brent.Paper2.Nonlinear.FirstJetSlots"
+    ],
+    "audits": [
+      "FirstJetDiagonalBindingAudit",
+      "FirstJetDiagonalClosureAudit",
+      "FirstJetDiagonalSamplesAudit",
+      "FirstJetSlotRemainderAudit",
+      "FirstJetSlotSupportAudit"
+    ]
+  },
+  {
+    "name": "rational-dual-jets-and-reference-groups",
+    "targets": [
+      "Brent.Formal.DualPowerProduct",
+      "Brent.Paper2.Geometry.CyclicReceiverMinor",
+      "Brent.Paper2.Residual.ActualAnchorPhysicalData",
+      "Brent.Paper2.Residual.ActualAnchorSliceBinding",
+      "Brent.Paper2.Residual.ActualCyclicBasis",
+      "Brent.Paper2.Residual.ActualCyclicPair",
+      "Brent.Paper2.Residual.RationalAnchorBasis",
+      "Brent.Paper2.Residual.RationalAnchorCoefficient",
+      "Brent.Paper2.Residual.RationalAnchorCoefficientData",
+      "Brent.Paper2.Residual.RationalAnchorCoefficientReduction",
+      "Brent.Paper2.Residual.RationalAnchorGroupData",
+      "Brent.Paper2.Residual.RationalAnchorGroupReduction",
+      "Brent.Paper2.Residual.RationalAnchorGroups",
+      "Brent.Paper2.Residual.RationalAnchorPowerJets",
+      "Brent.Paper2.Residual.RationalAnchorSliceBinding",
+      "Brent.Paper2.Residual.RationalAnchorUnits",
+      "Brent.Paper2.Residual.RationalCyclicCoefficientTransport",
+      "Brent.Paper2.Residual.RationalCyclicPairTransport",
+      "Brent.Paper2.Residual.RationalReductionDualNumbers",
+      "Brent.Paper2.Residual.RationalReductionMatrixOperations",
+      "Brent.Paper2.Residual.RationalResidualMatrixReduction",
+      "Brent.Paper2.Residual.RelativeAugmentedChart",
+      "Brent.Paper2.Residual.RelativePairChart",
+      "Brent.Paper2.Residual.RelativePairJets"
+    ],
+    "audits": [
+      "ActualAnchorSliceBindingAudit",
+      "ActualCyclicBasisAudit",
+      "ActualCyclicPairAudit",
+      "CyclicReceiverMinorAudit",
+      "DualPowerProductAudit",
+      "RationalAnchorGroupReductionAudit",
+      "RationalAnchorSliceBindingAudit",
+      "RationalAnchorUnitsAudit",
+      "RationalCyclicCoefficientTransportAudit",
+      "RationalCyclicPairTransportAudit",
+      "RationalReductionDualNumbersAudit",
+      "RationalReductionMatrixOperationsAudit",
+      "RationalResidualMatrixReductionAudit",
+      "RelativeAugmentedChartJetsAudit",
+      "RelativePairChartJetsAudit"
+    ]
+  },
+  {
+    "name": "tangent-source-two-order-descent",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphTangentScalarClosure",
+      "Brent.Paper2.Nonlinear.TangentPackedBoundary",
+      "Brent.Paper2.Nonlinear.TangentSourceNaturality",
+      "Brent.Paper2.Nonlinear.TangentSourceResiduals"
+    ],
+    "audits": [
+      "GraphTangentScalarClosureAudit",
+      "TangentPackedBoundaryAudit",
+      "TangentSourceNaturalityAudit",
+      "TangentSourceResidualsAudit"
+    ]
+  },
+  {
+    "name": "rational-normal-exact-certificate",
+    "targets": [
+      "Brent.Paper2.Residual.RationalNormalSolve"
+    ],
+    "audits": [
+      "RationalNormalSolveAudit"
+    ]
+  },
+  {
+    "name": "rational-normal-modular-transport",
+    "targets": [
+      "Brent.Paper2.Residual.ModularNormalModel",
+      "Brent.Paper2.Residual.RationalNormalReduction",
+      "Brent.Paper2.Residual.RationalReductionVectorOperations"
+    ],
+    "audits": [
+      "ModularNormalModelAudit",
+      "RationalNormalReductionAudit",
+      "RationalReductionVectorOperationsAudit"
+    ]
+  },
+  {
+    "name": "integrated-actual-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ActualAffineReceivingNormalization",
+      "Brent.Paper2.Nonlinear.ActualGraphCrossClosure",
+      "Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure",
+      "Brent.Paper2.Nonlinear.ActualGraphOddClosure",
+      "Brent.Paper2.Nonlinear.ActualMarkedOddClosure",
+      "Brent.Paper2.Nonlinear.ActualOddDonorCorrection",
+      "Brent.Paper2.Nonlinear.ActualOddMixingTransport",
+      "Brent.Paper2.Nonlinear.ActualOddReceivingParameters",
+      "Brent.Paper2.Nonlinear.ActualParityEtaCorrection",
+      "Brent.Paper2.Nonlinear.ActualParityEtaTransport",
+      "Brent.Paper2.Nonlinear.ActualParityGraphOpen",
+      "Brent.Paper2.Nonlinear.ActualParityReceivingCoefficients",
+      "Brent.Paper2.Nonlinear.PhysicalParitySourceTransport"
+    ],
+    "audits": [
+      "ActualAffineReceivingNormalizationAudit",
+      "ActualGraphCrossClosureAudit",
+      "ActualGraphDerivativeClosureAudit",
+      "ActualGraphOddClosureAudit",
+      "ActualMarkedOddClosureAudit",
+      "ActualOddDonorCorrectionAudit",
+      "ActualOddReceivingParametersAudit",
+      "ActualParityEtaTransportAudit",
+      "ActualParityGraphOpenAudit",
+      "ParityArchivedEtaAudit"
+    ]
+  },
+  {
+    "name": "integrated-ambient-audits-01",
+    "targets": [
+      "Brent.AffineGerm",
+      "Brent.LocalHomDimension",
+      "Brent.Paper2.Ambient.CausalODE",
+      "Brent.Paper2.Ambient.Elimination",
+      "Brent.Paper2.Ambient.FundamentalMatrix",
+      "Brent.Paper2.Ambient.NormalJacobian",
+      "Brent.Paper2.Ambient.QSeriesIntegral",
+      "Brent.Paper2.Ambient.QSeriesODE",
+      "Brent.Paper2.Ambient.QSeriesRational",
+      "Brent.Paper2.Ambient.QSeriesUniqueness",
+      "Brent.Paper2.Ambient.QuotientTransfer",
+      "Brent.Paper2.Ambient.RationalCausality",
+      "Brent.Paper2.Ambient.SeriesIntegral",
+      "Brent.Paper2.Ambient.SliceIdeal",
+      "Brent.Paper2.Ambient.TransportODE",
+      "Brent.Paper2.Geometry.CommonTotalFrame",
+      "Brent.Paper2.Geometry.CoordinatePrimeChain",
+      "Brent.Paper2.Geometry.FormalFamilyChain",
+      "Brent.Paper2.Geometry.FullRankFamily",
+      "Brent.Paper2.Geometry.LocalArc",
+      "Brent.Paper2.Geometry.MarkedDimensionComparison",
+      "Brent.Paper2.Geometry.PolynomialAdicTransfer",
+      "Brent.Paper2.Geometry.RationalClosedPoint",
+      "Brent.Paper2.Geometry.SchurWitness",
+      "Brent.Paper2.Geometry.Specialization",
+      "Brent.Paper2.Nonlinear.CubicSmooth",
+      "Brent.Paper2.Nonlinear.OddRulingData"
+    ],
+    "audits": [
+      "FormalSliceGeometryAxiomAudit"
+    ]
+  },
+  {
+    "name": "integrated-archive-audits-01",
+    "targets": [
+      "Brent.Paper2.Archive.Transport.Characters",
+      "Brent.Paper2.Archive.Transport.TensorCertified"
+    ],
+    "audits": [
+      "ArchiveTensorTransportAudit",
+      "ArchiveTransportCharactersAudit"
+    ]
+  },
+  {
+    "name": "integrated-cross-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossPolynomialOperator",
+      "Brent.Paper2.Nonlinear.CrossRulingCubicCertificate",
+      "Brent.Paper2.Nonlinear.CrossRulingCubicNonvanishing",
+      "Brent.Paper2.Nonlinear.CrossRulingCubicPolynomial",
+      "Brent.Paper2.Nonlinear.CrossRulingProductBlocks",
+      "Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate",
+      "Brent.Paper2.Nonlinear.CrossRulingQuarticPolynomial",
+      "Brent.Paper2.Nonlinear.CrossRulingReferenceBlocks",
+      "Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion",
+      "Brent.Paper2.Nonlinear.CrossRulingReferencePencils",
+      "Brent.Paper2.Nonlinear.CrossRulingTraceCertificates",
+      "Brent.Paper2.Nonlinear.CrossSpectralPencil"
+    ],
+    "audits": [
+      "CrossPolynomialCubicNonvanishingAudit",
+      "CrossRulingCubicCertificateAudit",
+      "CrossRulingCubicNonvanishingAudit",
+      "CrossRulingCubicPolynomialAudit",
+      "CrossRulingProductBlocksAudit",
+      "CrossRulingQuarticCertificateAudit",
+      "CrossRulingQuarticPolynomialAudit",
+      "CrossRulingReferenceBlocksAudit",
+      "CrossRulingReferenceCompanionAudit",
+      "CrossRulingReferencePencilsAudit",
+      "CrossRulingTraceCertificatesAudit",
+      "CrossSpectralPencilAudit"
+    ]
+  },
+  {
+    "name": "integrated-donor-audits-01",
+    "targets": [
+      "Brent.Paper2.Geometry.MarkedDimensionComparison",
+      "Brent.Paper2.Nonlinear.CofactorCommutation",
+      "Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows",
+      "Brent.Paper2.Nonlinear.DonorDeterminantSourceBridge",
+      "Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates",
+      "Brent.Paper2.Nonlinear.DonorPencilPolynomialData",
+      "Brent.Paper2.Nonlinear.DonorPolynomialBinding",
+      "Brent.Paper2.Nonlinear.DonorReferenceDeterminant",
+      "Brent.Paper2.Nonlinear.OddGraphJetRows",
+      "Brent.Paper2.Nonlinear.RulingDegree",
+      "Brent.Paper2.Nonlinear.RulingDeterminantRemainders",
+      "Brent.Paper2.Nonlinear.RulingGraphAlgebra",
+      "Brent.Paper2.Nonlinear.RulingGraphDirection",
+      "Brent.Paper2.Nonlinear.RulingNumeratorNaturality",
+      "Brent.Paper2.Nonlinear.RulingTangentRemainder",
+      "Brent.Paper2.Spectral.PairedFrames",
+      "Brent.Paper2.Spectral.Recovery",
+      "Brent.Paper2.Spectral.RootPolynomial",
+      "Brent.Paper2.Spectral.SplitRoots",
+      "Brent.RankCertificate"
+    ],
+    "audits": [
+      "DonorDeterminantRemainderRowsAudit",
+      "DonorDeterminantSourceBridgeAudit",
+      "DonorDeterminantSourceCoordinatesAudit",
+      "DonorPencilPolynomialDataAudit",
+      "DonorPolynomialBindingAudit",
+      "DonorReferenceDeterminantAudit",
+      "GraphClosureFoundationsAudit",
+      "RulingDeterminantRemaindersAudit",
+      "RulingGraphAlgebraAudit",
+      "RulingGraphDirectionAudit",
+      "RulingNumeratorNaturalityAudit",
+      "RulingTangentRemainderAudit"
+    ]
+  },
+  {
+    "name": "integrated-even-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.AlternatingPairingEntry",
+      "Brent.Paper2.Nonlinear.EvenPairingGraphCoefficients"
+    ],
+    "audits": [
+      "EvenPairingGraphAudit"
+    ]
+  },
+  {
+    "name": "integrated-foundations-audits-01",
+    "targets": [
+      "Brent.Census.Minors",
+      "Brent.Deformations",
+      "Brent.Differential",
+      "Brent.EmbeddingDimension",
+      "Brent.Formal.PowerSeriesAdic",
+      "Brent.Formal.PowerSeriesNoetherian",
+      "Brent.Formal.SeriesJet",
+      "Brent.LocalDimension",
+      "Brent.Paper2.ActualGraph",
+      "Brent.Paper2.Archive.SparseRat",
+      "Brent.Paper2.Boundary",
+      "Brent.Paper2.Closure",
+      "Brent.Paper2.CoefficientClosure",
+      "Brent.Paper2.Core",
+      "Brent.Paper2.CoreData.Dictionary",
+      "Brent.Paper2.CoreData.Section",
+      "Brent.Paper2.DPS48Closure",
+      "Brent.Paper2.Data",
+      "Brent.Paper2.Geometry.AffinePrimeImage",
+      "Brent.Paper2.Geometry.CommonTotalFrame",
+      "Brent.Paper2.Geometry.LocalSpectralRecovery",
+      "Brent.Paper2.Geometry.MarkedRegularity",
+      "Brent.Paper2.Geometry.OrderedEtaleCover",
+      "Brent.Paper2.Geometry.RationalMark",
+      "Brent.Paper2.Geometry.SchurWitness",
+      "Brent.Paper2.GermFamily",
+      "Brent.Paper2.Graph.MarkedBaseJacobian",
+      "Brent.Paper2.Graph.MarkedBaseLines",
+      "Brent.Paper2.Graph.RelativeDerivative",
+      "Brent.Paper2.Graph.SimpleZero",
+      "Brent.Paper2.GraphAlgebra.Basic",
+      "Brent.Paper2.GraphQuartic",
+      "Brent.Paper2.MarkedGraph",
+      "Brent.Paper2.Nonlinear.CommutatorIdentities",
+      "Brent.Paper2.Nonlinear.DonorInverse",
+      "Brent.Paper2.Nonlinear.EtaArchive",
+      "Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding",
+      "Brent.Paper2.Nonlinear.EtaDivisionData",
+      "Brent.Paper2.Nonlinear.HomogeneousGraphParity",
+      "Brent.Paper2.Nonlinear.InverseFactorCancellation",
+      "Brent.Paper2.Nonlinear.MatrixPairing",
+      "Brent.Paper2.Nonlinear.OddJetOperator",
+      "Brent.Paper2.Nonlinear.OriginalTotal",
+      "Brent.Paper2.Nonlinear.Pairing0",
+      "Brent.Paper2.Nonlinear.PairingOpen",
+      "Brent.Paper2.Nonlinear.PfaffianAdjugate",
+      "Brent.Paper2.Nonlinear.PhysicalSource",
+      "Brent.Paper2.Nonlinear.ReceivingAnchor",
+      "Brent.Paper2.Nonlinear.ReducedEvenPencil",
+      "Brent.Paper2.Nonlinear.RulingEuclid",
+      "Brent.Paper2.Nonlinear.SkewDet",
+      "Brent.Paper2.Nonlinear.SkewProduct",
+      "Brent.Paper2.Nonlinear.SmallDet",
+      "Brent.Paper2.Nonlinear.VertexData",
+      "Brent.Paper2.Nonlinear.VertexFactorization",
+      "Brent.Paper2.Nonlinear.WeightedCofactor",
+      "Brent.Paper2.PackedField",
+      "Brent.Paper2.PackedTrace",
+      "Brent.Paper2.PolyCertificate",
+      "Brent.Paper2.PrimeImages",
+      "Brent.Paper2.Residual.ActualPhysicalClosure",
+      "Brent.Paper2.Residual.CertifiedInverse",
+      "Brent.Paper2.Residual.InverseReplay",
+      "Brent.Paper2.Residual.ModularMinor",
+      "Brent.Paper2.Spectral.BlockDilation",
+      "Brent.Paper2.Spectral.GraphTransport",
+      "Brent.Paper2.Spectral.Recovery",
+      "Brent.Paper2.Spectral.ReferenceFrame",
+      "Brent.Paper2.Spectral.Riccati",
+      "Brent.Paper2.Spectral.RootPolynomial",
+      "Brent.RankReplay"
+    ],
+    "audits": [
+      "ClosureSpectralAudit",
+      "DPS48ClosureAudit",
+      "DPS48ReleaseAudit",
+      "FormalDimensionRankAxiomAudit",
+      "GermFamilyAudit",
+      "GraphCommutatorAxiomAudit",
+      "LocalGeometryFoundationsAxiomAudit",
+      "PhysicalSourceAudit",
+      "ReceivingAlgebraFoundationsAudit"
+    ]
+  },
+  {
+    "name": "integrated-geometry-audits-01",
+    "targets": [
+      "Brent.Paper2.Archive.SparsePullback",
+      "Brent.Paper2.Geometry.AbsoluteAnchoredFactors",
+      "Brent.Paper2.Geometry.AbsoluteJointCover",
+      "Brent.Paper2.Geometry.AbsoluteMarkedSpectra",
+      "Brent.Paper2.Geometry.ActualJacobianRank",
+      "Brent.Paper2.Geometry.CatalogueFormalComparison",
+      "Brent.Paper2.Geometry.LocalMarkDimension",
+      "Brent.Paper2.Geometry.MarkedFactorCoefficients",
+      "Brent.Paper2.Geometry.RationalClosedPoint",
+      "Brent.Paper2.Geometry.RationalLocalHom"
+    ],
+    "audits": [
+      "ActualJacobianKernelAudit",
+      "CatalogueFormalComparisonAudit",
+      "GeometricPullbackAudit",
+      "LocalMarkDimensionAudit",
+      "MarkedFactorRecoveryAudit",
+      "MarkedFiniteRecoveryAudit",
+      "MarkedFrameContractionAudit",
+      "OrderedCommonCoverAudit",
+      "RationalClosedPointAudit",
+      "RationalLocalHomAudit"
+    ]
+  },
+  {
+    "name": "integrated-graph-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphAnchorFinalChord",
+      "Brent.Paper2.Nonlinear.GraphAnchorSampleDeterminant",
+      "Brent.Paper2.Nonlinear.GraphCenterCurve",
+      "Brent.Paper2.Nonlinear.GraphCentralLinearUnit",
+      "Brent.Paper2.Nonlinear.GraphCentralSampleUnits",
+      "Brent.Paper2.Nonlinear.GraphCertificateInterpolation",
+      "Brent.Paper2.Nonlinear.GraphFivePointInterpolation",
+      "Brent.Paper2.Nonlinear.GraphGaugeCenter",
+      "Brent.Paper2.Nonlinear.GraphMarkedCrossClosure",
+      "Brent.Paper2.Nonlinear.GraphMovingCrossClosure",
+      "Brent.Paper2.Nonlinear.GraphOddClosure",
+      "Brent.Paper2.Nonlinear.GraphReducedOddDiagonal"
+    ],
+    "audits": [
+      "GraphAnchorFinalChordAudit",
+      "GraphAnchorSampleDeterminantAudit",
+      "GraphCenterCurveAudit",
+      "GraphCentralLinearUnitAudit",
+      "GraphCentralSampleUnitsAudit",
+      "GraphCertificateInterpolationAudit",
+      "GraphFivePointInterpolationAudit",
+      "GraphGaugeCenterAudit",
+      "GraphMarkedCrossAudit",
+      "GraphMovingCrossClosureAudit",
+      "GraphOddClosureAudit",
+      "GraphOddDiagonalAudit"
+    ]
+  },
+  {
+    "name": "integrated-graph-audits-02",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphCertificateClosure",
+      "Brent.Paper2.Nonlinear.GraphCertificateSecants",
+      "Brent.Paper2.Nonlinear.GraphOddInteriorClosure",
+      "Brent.Paper2.Nonlinear.GraphParityInvolution",
+      "Brent.Paper2.Nonlinear.GraphParityMatrices",
+      "Brent.Paper2.Nonlinear.GraphParityOpen",
+      "Brent.Paper2.Nonlinear.GraphParityPhysicalMatrices",
+      "Brent.Paper2.Nonlinear.GraphParityScalar",
+      "Brent.Paper2.Nonlinear.GraphPhysicalFirstJet",
+      "Brent.Paper2.Nonlinear.GraphPlaneCoordinates",
+      "Brent.Paper2.Nonlinear.GraphReferenceUnits",
+      "Brent.Paper2.Nonlinear.GraphSampleRankCoordinates",
+      "Brent.Paper2.Nonlinear.ParityGaugeAlgebra"
+    ],
+    "audits": [
+      "GraphOddInteriorAudit",
+      "GraphParityInvolutionAudit",
+      "GraphParityMatricesAudit",
+      "GraphParityOpenAudit",
+      "GraphParityPhysicalMatricesAudit",
+      "GraphParityScalarAudit",
+      "GraphPhysicalFirstJetAudit",
+      "GraphPlaneCoordinatesAudit",
+      "GraphReferenceUnitsAudit",
+      "GraphSampleClosureAudit",
+      "GraphSampleCurveMembershipAudit",
+      "GraphSampleRankCoordinatesAudit"
+    ]
+  },
+  {
+    "name": "integrated-graph-audits-03",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphSampleRankRegularity",
+      "Brent.Paper2.Nonlinear.GraphSecantCenter",
+      "Brent.Paper2.Nonlinear.GraphSecantCurveMembership",
+      "Brent.Paper2.Nonlinear.GraphSecantDeterminant",
+      "Brent.Paper2.Nonlinear.GraphSecantPolynomials",
+      "Brent.Paper2.Nonlinear.GraphSecantRankCenter",
+      "Brent.Paper2.Nonlinear.GraphSecantRankDenominators",
+      "Brent.Paper2.Nonlinear.GraphSecantRegularity",
+      "Brent.Paper2.Nonlinear.GraphSecantSampleRank"
+    ],
+    "audits": [
+      "GraphSampleRankRegularityAudit",
+      "GraphSecantCenterAudit",
+      "GraphSecantCurveMembershipAudit",
+      "GraphSecantDeterminantAudit",
+      "GraphSecantPolynomialAudit",
+      "GraphSecantRankCenterAudit",
+      "GraphSecantRankDenominatorsAudit",
+      "GraphSecantRegularityAudit",
+      "GraphSecantSampleRankAudit"
+    ]
+  },
+  {
+    "name": "integrated-marked-audits-01",
+    "targets": [
+      "Brent.Paper2.Integral",
+      "Brent.Paper2.Nonlinear.MarkedDescentNormalization",
+      "Brent.Paper2.Nonlinear.MarkedEtaRegularity",
+      "Brent.Paper2.Nonlinear.MarkedReceivingFrontier",
+      "Brent.Paper2.Orbit"
+    ],
+    "audits": [
+      "DPS48BaselineAudit",
+      "MarkedEtaRegularityAudit",
+      "MarkedInverseScalarAudit"
+    ]
+  },
+  {
+    "name": "integrated-nonlinear-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.AdjugateCoefficientTrace",
+      "Brent.Paper2.Nonlinear.AdjugateCubicPolarization",
+      "Brent.Paper2.Nonlinear.AdjugatePencilCoefficients",
+      "Brent.Paper2.Nonlinear.AdjugatePencilGauge",
+      "Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing",
+      "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant",
+      "Brent.Paper2.Nonlinear.AffineReceivingNormalization",
+      "Brent.Paper2.Nonlinear.AlternatingOddPairingFactors",
+      "Brent.Paper2.Nonlinear.AlternatingPairingDiagonal",
+      "Brent.Paper2.Nonlinear.ArchiveInverseJetTransport",
+      "Brent.Paper2.Nonlinear.CofactorPencilEntries",
+      "Brent.Paper2.Nonlinear.DiagonalDeterminantJet",
+      "Brent.Paper2.Nonlinear.SourceTangentPencilAdjugates",
+      "Brent.Paper2.Nonlinear.SourceTangentPencilWords"
+    ],
+    "audits": [
+      "AdjugateCoefficientTraceAudit",
+      "AdjugateCubicPolarizationAudit",
+      "AdjugatePencilCoefficientsAudit",
+      "AdjugatePencilGaugeAudit",
+      "AffineInverseScalarNonvanishingAudit",
+      "AffineQuadraticEvaluationDeterminantAudit",
+      "AffineReceivingNormalizationAudit",
+      "AlternatingPairingDiagonalAudit",
+      "AlternatingSourceFactorsAudit",
+      "ArchiveInverseJetTransportAudit",
+      "Brent/Paper2/Nonlinear/DiagonalDeterminantJetAudit",
+      "Brent/Paper2/Nonlinear/PfaffianPencilAudit"
+    ]
+  },
+  {
+    "name": "integrated-nonlinear-audits-02",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CyclicCommutatorRecovery",
+      "Brent.Paper2.Nonlinear.CyclicMatrixCentralizer",
+      "Brent.Paper2.Nonlinear.DiagonalCofactorPolarization",
+      "Brent.Paper2.Nonlinear.DotSeparatedList",
+      "Brent.Paper2.Nonlinear.DotSeparatedString",
+      "Brent.Paper2.Nonlinear.EtaPolynomialFactorization",
+      "Brent.Paper2.Nonlinear.FixedRulingPolarization",
+      "Brent.Paper2.Nonlinear.HomogeneousGraphPolarization",
+      "Brent.Paper2.Nonlinear.InterleavedParityBasis",
+      "Brent.Paper2.Nonlinear.InverseFactorCancellation",
+      "Brent.Paper2.Nonlinear.Pairing0",
+      "Brent.Paper2.Nonlinear.ReducedEvenPencil",
+      "Brent.Paper2.Nonlinear.RegularDualNumberTransport"
+    ],
+    "audits": [
+      "CyclicCommutatorRecoveryAudit",
+      "CyclicMatrixCentralizerAudit",
+      "DotSeparatedListAudit",
+      "DotSeparatedStringAudit",
+      "DualNumberTransportAudit",
+      "EtaPolynomialFactorizationAudit",
+      "EvenPencilCoreAudit",
+      "EvenSourcePairingAudit",
+      "FixedRulingDiagonalAudit",
+      "GraphCofactorPolarizationAudit",
+      "InterleavedParityBasisAudit",
+      "InverseFactorCancellationAudit"
+    ]
+  },
+  {
+    "name": "integrated-nonlinear-audits-03",
+    "targets": [
+      "Brent.Paper2.Nonlinear.MarkedDivisibility",
+      "Brent.Paper2.Nonlinear.MarkedReceivingIntegration",
+      "Brent.Paper2.Nonlinear.MarkedRows",
+      "Brent.Paper2.Nonlinear.MatrixAdjugateCoefficientTransfer",
+      "Brent.Paper2.Nonlinear.MatrixCubicBezoutian",
+      "Brent.Paper2.Nonlinear.MatrixPencilSpectralTransfer",
+      "Brent.Paper2.Nonlinear.MatrixReferenceExchange",
+      "Brent.Paper2.Nonlinear.MatrixScalarInverse",
+      "Brent.Paper2.Nonlinear.MovingArchiveAxisTransport",
+      "Brent.Paper2.Nonlinear.MovingCubicRulingRows",
+      "Brent.Paper2.Nonlinear.MovingDiagonalCross",
+      "Brent.Paper2.Nonlinear.MovingDiagonalOdd",
+      "Brent.Paper2.Nonlinear.MovingRootPhysicalTransport",
+      "Brent.Paper2.Nonlinear.NormalizedCrossJetBlocks",
+      "Brent.Paper2.Nonlinear.SquareCrossEquivalence",
+      "Brent.Paper2.Nonlinear.UnitReferenceCommutation"
+    ],
+    "audits": [
+      "MarkedReceivingIntegrationAudit",
+      "MatrixAdjugateCoefficientTransferAudit",
+      "MatrixCubicBezoutianAudit",
+      "MatrixPencilSpectralTransferAudit",
+      "MatrixReferenceExchangeAudit",
+      "MatrixScalarInverseAudit",
+      "MovingArchiveAxisTransportAudit",
+      "MovingCubicRulingRowsAudit",
+      "MovingDiagonalCrossAudit",
+      "MovingDiagonalOddAudit",
+      "MovingRootPhysicalTransportAudit",
+      "NormalizedCrossJetBlocksAudit"
+    ]
+  },
+  {
+    "name": "integrated-nonlinear-audits-04",
+    "targets": [
+      "Brent.Paper2.Nonlinear.NormalizedCrossJetMatrices",
+      "Brent.Paper2.Nonlinear.NormalizedOddJetMatrices",
+      "Brent.Paper2.Nonlinear.NormalizedPairing",
+      "Brent.Paper2.Nonlinear.PackedModularWitness",
+      "Brent.Paper2.Nonlinear.PairedPencilAlternatingTransfer",
+      "Brent.Paper2.Nonlinear.ParityBoundaryCoefficients",
+      "Brent.Paper2.Nonlinear.ParityCorrectionInvolution",
+      "Brent.Paper2.Nonlinear.ParityEtaCoefficients",
+      "Brent.Paper2.Nonlinear.ParityGraphFrames",
+      "Brent.Paper2.Nonlinear.PfaffianAdjugateIdentity",
+      "Brent.Paper2.Nonlinear.PfaffianInsertionWords",
+      "Brent.Paper2.Nonlinear.PfaffianReferenceJetTransport"
+    ],
+    "audits": [
+      "NormalizedCrossJetMatricesAudit",
+      "NormalizedOddJetMatricesAudit",
+      "PackedModularWitnessAudit",
+      "PairedPencilAlternatingTransferAudit",
+      "ParityCorrectionInvolutionAudit",
+      "ParityEtaCoefficientsAudit",
+      "ParityGraphFramesAudit",
+      "PfaffianAdjugateIdentityAudit",
+      "PfaffianInsertionWordsAudit",
+      "PfaffianReferenceJetTransportAudit",
+      "PhysicalPairingAudit",
+      "PhysicalParityCertificatesAudit"
+    ]
+  },
+  {
+    "name": "integrated-nonlinear-audits-05",
+    "targets": [
+      "Brent.Paper2.Archive.Ambient.Embedding",
+      "Brent.Paper2.Archive.Ambient.Outer",
+      "Brent.Paper2.Archive.Ambient.SeriesJets",
+      "Brent.Paper2.Nonlinear.CommonReferenceSandwich",
+      "Brent.Paper2.Nonlinear.DiagonalDeterminantJet",
+      "Brent.Paper2.Nonlinear.LocalizedPolynomialTransport",
+      "Brent.Paper2.Nonlinear.MatrixFractionTransport",
+      "Brent.Paper2.Nonlinear.OrderedRootDualAlgebra",
+      "Brent.Paper2.Nonlinear.QuadraticCompanionPencil",
+      "Brent.Paper2.Nonlinear.QuarticCoefficientSampling",
+      "Brent.Paper2.Nonlinear.QuarticFactorDescent",
+      "Brent.Paper2.Nonlinear.QuarticQuadraticRemainder",
+      "Brent.Paper2.Nonlinear.RankWitnessCubic",
+      "Brent.Paper2.Nonlinear.RegularMatrixJetTransport",
+      "Brent.Paper2.Nonlinear.RegularMatrixTransport",
+      "Brent.Paper2.Nonlinear.RegularPolynomialTransport",
+      "Brent.Paper2.Nonlinear.RegularReferenceSandwich",
+      "Brent.Paper2.Nonlinear.RegularValueTransport",
+      "Brent.Paper2.Nonlinear.ScalarTangentClosure",
+      "Brent.Paper2.Nonlinear.SparseAlternatingInverse",
+      "Brent.Paper2.Nonlinear.SpecializedMinorKernel"
+    ],
+    "audits": [
+      "QuadraticCompanionPencilAudit",
+      "QuarticCoefficientSamplingAudit",
+      "QuarticFactorDescentAudit",
+      "QuarticQuadraticRemainderAudit",
+      "RankWitnessCubicAudit",
+      "RegularFractionTransportAudit",
+      "RegularMatrixJetTransportAudit",
+      "RegularPolynomialTransportAudit",
+      "RegularReferenceSandwichAudit",
+      "RegularTransportAudit",
+      "ScalarTangentClosureAudit",
+      "SparseAlternatingInverseAudit"
+    ]
+  },
+  {
+    "name": "integrated-nonlinear-audits-06",
+    "targets": [
+      "Brent.Paper2.Nonlinear.DonorReferenceMinors",
+      "Brent.Paper2.Nonlinear.UnitReferenceCommutation",
+      "Brent.Paper2.Nonlinear.WeightedCrossProjector",
+      "Brent.Paper2.Nonlinear.WeightedDiagonalDeterminant"
+    ],
+    "audits": [
+      "UnitReferenceCommutationAudit",
+      "WeightedReferenceMinorsAudit",
+      "WeightedSpectralQuarticAudit"
+    ]
+  },
+  {
+    "name": "integrated-odd-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.OddGraphJetRows",
+      "Brent.Paper2.Nonlinear.OddJetPackedWitness",
+      "Brent.Paper2.Nonlinear.OddJetRank0",
+      "Brent.Paper2.Nonlinear.OddJetRank1",
+      "Brent.Paper2.Nonlinear.OddPairingGraphCoefficients",
+      "Brent.Paper2.Nonlinear.OddQuadraticFieldDescent",
+      "Brent.Paper2.Nonlinear.OddRankAlternative",
+      "Brent.Paper2.Nonlinear.OddReceivingParameterTransport",
+      "Brent.Paper2.Nonlinear.OddReferenceCorrection",
+      "Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra",
+      "Brent.Paper2.Nonlinear.OddReferenceMarkedClosure",
+      "Brent.Paper2.Nonlinear.OddRulingCubicCertificate",
+      "Brent.Paper2.Nonlinear.OddTangentKernel",
+      "Brent.Paper2.Residual.ActualOddReferenceCyclicity"
+    ],
+    "audits": [
+      "OddGraphJetRowsAudit",
+      "OddJetInverseAudit",
+      "OddJetPackedWitnessAudit",
+      "OddPairingGraphAudit",
+      "OddQuadraticFieldDescentAudit",
+      "OddRankAlternativeInverseAudit",
+      "OddReceivingParameterTransportAudit",
+      "OddReferenceCorrectionAlgebraAudit",
+      "OddReferenceMarkedClosureAudit",
+      "OddReferenceTransportAudit",
+      "OddRulingCubicCertificateAudit",
+      "OddTangentKernelAudit"
+    ]
+  },
+  {
+    "name": "integrated-odd-audits-02",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CubicSmooth",
+      "Brent.Paper2.Nonlinear.OddRulingData"
+    ],
+    "audits": [
+      "ReceivingCertificateAudit"
+    ]
+  },
+  {
+    "name": "integrated-orbit-audits-01",
+    "targets": [
+      "Brent.Paper2.Orbit.CoefficientKernel",
+      "Brent.Paper2.Orbit.DPS48Kernel"
+    ],
+    "audits": [
+      "DPS48OrbitKernelAudit",
+      "OrbitDifferentialAudit"
+    ]
+  },
+  {
+    "name": "integrated-physical-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.PhysicalCofactorClosure",
+      "Brent.Paper2.Nonlinear.PhysicalCrossJetRecovery",
+      "Brent.Paper2.Nonlinear.PhysicalGraphPolarization",
+      "Brent.Paper2.Nonlinear.PhysicalParitySourceTransport",
+      "Brent.Paper2.Nonlinear.PhysicalPencilAlternatingTransfer",
+      "Brent.Paper2.Nonlinear.PhysicalResolventPolynomial"
+    ],
+    "audits": [
+      "PhysicalCofactorClosureAudit",
+      "PhysicalCrossJetRecoveryAudit",
+      "PhysicalGraphPolarizationAudit",
+      "PhysicalParitySourceTransportAudit",
+      "PhysicalPencilAlternatingTransferAudit",
+      "PhysicalResolventPolynomialAudit"
+    ]
+  },
+  {
+    "name": "integrated-receiving-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ReceivingAdjugateDivisibility",
+      "Brent.Paper2.Nonlinear.ReceivingAdjugateFactorization",
+      "Brent.Paper2.Nonlinear.ReceivingAnchorQuadraticInverse",
+      "Brent.Paper2.Nonlinear.ReceivingAnchorSimpleRoot",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorFirstSourceCoefficient",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorFrame",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorGraphData",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorLeadingSamples",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorMixedLinearSamples",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorMixedQuadraticSamples",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorProportionality",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorSourceExpansion",
+      "Brent.Paper2.Nonlinear.ReceivingOddAnchorCertificates"
+    ],
+    "audits": [
+      "ReceivingAdjugateDivisibilityAudit",
+      "ReceivingAdjugateFactorizationAudit",
+      "ReceivingAnchorInverseAudit",
+      "ReceivingAnchorSimpleRootAudit",
+      "ReceivingCofactorFirstSourceCoefficientAudit",
+      "ReceivingCofactorFrameAudit",
+      "ReceivingCofactorGraphDataAudit",
+      "ReceivingCofactorLeadingSamplesAudit",
+      "ReceivingCofactorMixedLinearSamplesAudit",
+      "ReceivingCofactorMixedQuadraticSamplesAudit",
+      "ReceivingCofactorProportionalityAudit",
+      "ReceivingCofactorSourceExpansionAudit"
+    ]
+  },
+  {
+    "name": "integrated-receiving-audits-02",
+    "targets": [
+      "Brent.Paper2.Nonlinear.ReceivingCofactorSourcePattern",
+      "Brent.Paper2.Nonlinear.ReceivingCofactorSourcePolynomial"
+    ],
+    "audits": [
+      "ReceivingCofactorSourcePatternAudit",
+      "ReceivingCofactorSourcePolynomialAudit"
+    ]
+  },
+  {
+    "name": "integrated-residual-audits-01",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorPackedBorderDeterminant",
+      "Brent.Paper2.Residual.ActualAnchorRank84",
+      "Brent.Paper2.Residual.ActualAnchorVertical",
+      "Brent.Paper2.Residual.ActualReceiverCyclic",
+      "Brent.Paper2.Residual.ActualReceiverCyclicity",
+      "Brent.Paper2.Residual.CertifiedInverse",
+      "Brent.Paper2.Residual.GradedKrylovBasis",
+      "Brent.Paper2.Residual.GradedKrylovReconstruction",
+      "Brent.Paper2.Residual.GradedMatrixSpecialization",
+      "Brent.Paper2.Residual.GradedSpectralCoordinates",
+      "Brent.Paper2.Residual.GraphAnchor",
+      "Brent.Paper2.Residual.InverseReplay",
+      "Brent.Paper2.Residual.MatrixCertificate",
+      "Brent.Paper2.Residual.QuadricAnchor"
+    ],
+    "audits": [
+      "ActualAnchorPackedBorderDeterminantAudit",
+      "ActualAnchorResidualInverseAudit",
+      "ActualReceiverCyclicAudit",
+      "ActualReceiverGradedBasisAudit",
+      "AnchorGeometryAxiomAudit",
+      "CertifiedInverseAudit",
+      "GradedKrylovBasisAudit",
+      "GradedKrylovReconstructionAudit",
+      "GradedMatrixSpecializationAudit",
+      "GradedSpectralCoordinatesAudit",
+      "InverseReplayKernelAudit",
+      "MatrixCertificateAudit"
+    ]
+  },
+  {
+    "name": "integrated-residual-audits-02",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorCoefficient",
+      "Brent.Paper2.Residual.ActualAnchorData",
+      "Brent.Paper2.Residual.ActualAnchorGroups",
+      "Brent.Paper2.Residual.ActualAnchorPhysical",
+      "Brent.Paper2.Residual.AugmentedRank",
+      "Brent.Paper2.Residual.CertifiedInverse",
+      "Brent.Paper2.Residual.CoefficientMatrix",
+      "Brent.Paper2.Residual.CommutatorVariation",
+      "Brent.Paper2.Residual.GroupBinding",
+      "Brent.Paper2.Residual.LinearOperators",
+      "Brent.Paper2.Residual.OmissionClosure",
+      "Brent.Paper2.Residual.Pullback",
+      "Brent.Paper2.Residual.RationalAnchorPhysical",
+      "Brent.Paper2.Residual.RationalAnchorSlices",
+      "Brent.Paper2.Residual.RationalReduction",
+      "Brent.Paper2.Residual.RationalSchurPivot",
+      "Brent.Paper2.Residual.ReceivingCyclicCertificate",
+      "Brent.Paper2.Residual.ReceivingCyclicReduction",
+      "Brent.Paper2.Residual.RegularSpectralCoordinates"
+    ],
+    "audits": [
+      "RationalAnchorSlicesAudit",
+      "RationalMatrixReductionAudit",
+      "RationalReductionAudit",
+      "RationalSchurDerivativeAudit",
+      "RationalSchurPivotAudit",
+      "ReceivingCyclicCertificateAudit",
+      "ReceivingCyclicReductionAudit",
+      "RegularSpectralCoordinatesAudit",
+      "ResidualClosureAxiomAudit",
+      "ResidualOperatorAxiomAudit"
+    ]
+  },
+  {
+    "name": "integrated-source-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAdjugateFactorization",
+      "Brent.Paper2.Nonlinear.SourceBoundaryReciprocity",
+      "Brent.Paper2.Nonlinear.SourceCofactorPattern",
+      "Brent.Paper2.Nonlinear.SourceCofactorPolarization",
+      "Brent.Paper2.Nonlinear.SourceDiagonalPlane",
+      "Brent.Paper2.Nonlinear.SourceEvenSpectralBasis",
+      "Brent.Paper2.Nonlinear.SourceEvenSpectrum",
+      "Brent.Paper2.Nonlinear.SourceParityInterpolation",
+      "Brent.Paper2.Nonlinear.SourceParityMatrix",
+      "Brent.Paper2.Nonlinear.SourceTangentAtInfinity",
+      "Brent.Paper2.Nonlinear.SourceTangentInfinityContractions",
+      "Brent.Paper2.Nonlinear.SourceTangentInfinityGraph",
+      "Brent.Paper2.Nonlinear.SourceTangentPairingRows",
+      "Brent.Paper2.Nonlinear.WeightedReferenceUnitTransport"
+    ],
+    "audits": [
+      "SourceAdjugateFactorizationAudit",
+      "SourceBoundaryReciprocityAudit",
+      "SourceCofactorPatternAudit",
+      "SourceCofactorPolarizationAudit",
+      "SourceDiagonalGeometryAudit",
+      "SourceEvenSpectralBasisAudit",
+      "SourcePairingContractionsAudit",
+      "SourceParityInterpolationAudit",
+      "SourceParityMatrixAudit",
+      "SourceTangentAtInfinityAudit",
+      "SourceTangentInfinityContractionsAudit",
+      "SourceTangentInfinityGraphAudit"
+    ]
+  },
+  {
+    "name": "integrated-source-audits-02",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceTangentAdjugateWords",
+      "Brent.Paper2.Nonlinear.SourceTangentBoundaryNormalization",
+      "Brent.Paper2.Nonlinear.SourceTangentGraphFactors",
+      "Brent.Paper2.Nonlinear.SourceWeightedPfaffian"
+    ],
+    "audits": [
+      "SourceWeightedPfaffianAudit",
+      "TangentSourceAlgebraAudit"
+    ]
+  },
+  {
+    "name": "integrated-spectral-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SpectralCofactorFrameBinding",
+      "Brent.Paper2.Nonlinear.SpectralCofactorRawData",
+      "Brent.Paper2.Nonlinear.SpectralCofactorUnitRelations",
+      "Brent.Paper2.Nonlinear.SpectralComplement",
+      "Brent.Paper2.Nonlinear.SpectralGauge",
+      "Brent.Paper2.Nonlinear.SpectralQuarticDefect",
+      "Brent.Paper2.Spectral.CanonicalEvenReference",
+      "Brent.Paper2.Spectral.CompleteEigenframe",
+      "Brent.Paper2.Spectral.FrameContraction",
+      "Brent.Paper2.Spectral.GraphComplement",
+      "Brent.Paper2.Spectral.GraphOperators",
+      "Brent.Paper2.Spectral.JointProjectors",
+      "Brent.Paper2.Spectral.ProjectorReduction",
+      "Brent.Paper2.Spectral.ReferenceFrame",
+      "Brent.Paper2.Spectral.TransferJacobian"
+    ],
+    "audits": [
+      "EvenSourceReferenceAudit",
+      "FrameContractionAudit",
+      "ReferenceFrameRecoveryAudit",
+      "SpectralCofactorDataAudit",
+      "SpectralCofactorFrameBindingAudit",
+      "SpectralCofactorUnitRelationsAudit",
+      "SpectralComplementAudit",
+      "SpectralGaugeCoefficientAudit",
+      "SpectralGraphOperatorsAudit",
+      "SpectralGraphReductionAxiomAudit",
+      "SpectralQuarticDefectAudit",
+      "SpectralSimpleRootProjectorsAudit"
+    ]
+  },
+  {
+    "name": "integrated-spectral-audits-02",
+    "targets": [
+      "Brent.Paper2.Spectral.GraphTransport",
+      "Brent.Paper2.Spectral.RiccatiExact",
+      "Brent.Paper2.Spectral.TransferFromGraph"
+    ],
+    "audits": [
+      "SpectralTransferFromGraphAudit",
+      "SpectralTransportAudit"
+    ]
+  },
+  {
+    "name": "integrated-tangent-audits-01",
+    "targets": [
+      "Brent.Paper2.Nonlinear.TangentBezoutCertificate",
+      "Brent.Paper2.Nonlinear.TangentPolynomialAlgebra",
+      "Brent.Paper2.Nonlinear.TangentPolynomialCertificate",
+      "Brent.Paper2.Nonlinear.TangentRemainderEvaluation"
+    ],
+    "audits": [
+      "Brent/Paper2/Nonlinear/TangentRemainderEvaluationAudit",
+      "TangentBezoutCertificateAudit",
+      "TangentPolynomialAlgebraAudit",
+      "TangentPolynomialCertificateAudit"
+    ]
+  },
+  {
+    "name": "integrated-tensorslices-audits-01",
+    "targets": [
+      "Brent.Paper2.TensorSlices.DPSFactors"
+    ],
+    "audits": [
+      "DPSFactorsAudit"
+    ]
+  },
+  {
+    "name": "integrated-production-trust",
+    "targets": [
+      "Brent.Paper2.CoreData.RankAudit",
+      "Brent.Paper2.Geometry.GaugeSignAudit",
+      "BrentAxiomAudit"
+    ],
+    "audits": []
   }
 ]

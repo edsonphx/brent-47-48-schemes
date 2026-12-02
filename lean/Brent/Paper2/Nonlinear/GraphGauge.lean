@@ -1,9 +1,5 @@
 import Brent.Paper2.Nonlinear.GraphGaugeCore
-import Brent.Paper2.Nonlinear.PairingOpen
-import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.PhysicalGraphShiftData
-import Brent.Paper2.Nonlinear.GraphBaseCoordinates
-import Brent.Paper2.Residual.CertifiedInverse
 
 /-! Root-free graph gauge from the original graph_regenerate.py.
 The inverse evaluator uses a checked Gaussian fast path and an

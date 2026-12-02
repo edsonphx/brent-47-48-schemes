@@ -1,6 +1,6 @@
 import Brent.Paper2.CoreData.Section
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.Tactic.Ext
 
 /-! Group 1 from canonical.json at the all-ones raw base mark.
 Original canonical.json SHA-256:

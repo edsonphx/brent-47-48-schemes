@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
+import Brent.Paper2.Nonlinear.SpectralCofactorForms
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.SpectralCofactorBilinear
 
@@ -21,8 +22,6 @@ theorem adj4_inverse (A : M4 (K:=K)) (hA : A.det≠0) :
   rw [← mul_assoc,inv_left _ hA,one_mul,Matrix.mul_smul,mul_one] at h
   exact h
 
-def padj (O : M4 (K:=K)) : M4 (K:=K) := PfaffianAdjugate.adj (entries O)
-
 theorem padj_skew (O : M4 (K:=K)) : (padj O).transpose= -padj O := by
   ext i j
   fin_cases i <;> fin_cases j <;>
@@ -41,9 +40,6 @@ theorem adj_congruence (A O : M4 (K:=K)) (hO : O.transpose= -O) :
   have h := PfaffianCongruenceWords.adjugate_congruence A (entries O)
   rw [← skew_of_transpose O hO] at h
   exact h
-
-def cofactorForm (O Z A B : M4 (K:=K)) : K :=
-  Matrix.trace (A*padj O*B.transpose*Z)
 
 theorem cofactor_symm (O Z A B : M4 (K:=K))
     (hZ : Z.transpose= -Z) :

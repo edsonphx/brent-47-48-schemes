@@ -1,5 +1,5 @@
-import Brent.Paper2.Nonlinear.MarkedCyclicClosureSquareRow
-import Brent.Paper2.Nonlinear.WeightedCyclicCompletionSingleAxis
+import Brent.Paper2.Nonlinear.MarkedCyclicClosureRows
+import Brent.Paper2.Nonlinear.WeightedCyclicSingleAxis
 
 /-! development contributor: exact physical square blocks and independent first
 cross descent. The first square commutation and its four row

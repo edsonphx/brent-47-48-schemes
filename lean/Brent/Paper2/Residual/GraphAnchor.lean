@@ -54,8 +54,10 @@ theorem graph_trace_checks : ∀ g : Fin 9,
 def targetMinor (g : Fin 9) : Matrix (Fin 3) (Fin 3) F :=
   fun i j => quadMatrix g (quadRows g (Fin.ofNat 5 i.val)) (Fin.ofNat 5 j.val)
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 theorem target_minor_values : ∀ g : Fin 9,
-    (targetMinor g).det=(![3376,1976,1976,1151,2142,2108,923,1783,599] : Fin 9 → F) g := by decide
+    (targetMinor g).det=(![3376,1976,1976,1151,2142,2108,923,1783,599] : Fin 9 → F) g := by decide +kernel
 
 theorem target_minor_nonzero (g : Fin 9) : (targetMinor g).det≠0 := by
   rw [target_minor_values]
