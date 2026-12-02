@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.Agent57GraphAxisOpen
 import Brent.Paper2.Nonlinear.Agent35CrossComplementPolynomial
 import Brent.Paper2.Nonlinear.Agent58GraphConstantCross
+import Brent.Paper2.Nonlinear.Agent38ComplementBindingElimination
 
 /-! Reduce the missing graph ruling equations to one fixed-source
 matrix identity per off-diagonal block. This is not a claim that
@@ -48,6 +49,96 @@ theorem weighted_common_symmetry_iff (d : AxisData K) (p A c l m : K)
     exact (mul_eq_zero.mp e).resolve_left (mul_ne_zero (sub_ne_zero.mpr hne) hu)
   · intro hz
     rw [hz,smul_zero]
+
+/-- Bind the fixed-source symmetry defect to the ACTUAL constant
+ruling rows. The two Mobius factors and the fixed receiver determinant
+must be retained until the gauges and weights have been compared.
+In particular neither graph pure-axis value is assumed zero. -/
+theorem graph_weighted_ruling_of_symmetry {b : GraphBase K} {l m : K}
+    (o : OpenChart b (diagonalInput b) l m)
+    (hs : l+m= -cg b.physical) (hp : l*m= -b.A)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (he : EtaDivisionData.etaDen b.physical≠0)
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0) (h g : Fin 2)
+    (hz : symmetryDefect (actualAxisData b h g (CrossPolynomialOperator.other g))
+      (PhysicalReference.rulingRatio b)
+      (-(cg b.physical+b.A*PhysicalReference.rulingRatio b))=0) :
+    ∀ i : Fin 16,
+      (physicalBoundaryData b l m g).leftDet*crossEntries b l m h g 0 0 i =
+      (physicalBoundaryData b l m g).rightDet*crossEntries b l m h g 1 1 i := by
+  let k := CrossPolynomialOperator.other g
+  let p := PhysicalReference.rulingRatio b
+  let dl := 1+p*l
+  let dm := 1+p*m
+  let d0 := (CubicBalance.block (R b.physical 1) g).det
+  let dL := (CubicBalance.block (PhysicalReference.refR b l) g).det
+  let dM := (CubicBalance.block (PhysicalReference.refR b m) g).det
+  let L := leftMatrix b (diagonalInput b) l m h 0
+  let M := rightMatrix b (diagonalInput b) l m h 1
+  let F := fun N : M8 (K:=K) =>
+    CubicBalance.blockAt (Om b.physical*(N*fixedGauge b)) g k
+  let P := (actualCommonPoly b h g k).map (Polynomial.evalRingHom l)
+  let Q := (actualCommonPoly b h g k).map (Polynomial.evalRingHom m)
+  have hd := CubicBalance.donorRefUnit b o.graph.physical o.donor
+  have hdl : dl≠0 := ActualDonorCancellation.rulingD_ne b p l m
+    (ActualDonorCancellation.actual_ruling_roots b (diagonalInput b)
+      l m o.p0 o.sum o.prod).1 o.mobius
+  have hdm : dm≠0 := ActualDonorCancellation.rulingD_ne b p m l
+    (ActualDonorCancellation.actual_ruling_roots b (diagonalInput b)
+      m l o.swapped.p0 o.swapped.sum o.swapped.prod).1 o.mobius
+  have hu : 1+p*(-(cg b.physical+b.A*p))≠0 := by
+    intro hzero
+    apply o.mobius
+    change p*cg b.physical+b.A*p^2-1=0
+    linear_combination -hzero
+  have hw : dm • P=dl • Q :=
+    (weighted_common_symmetry_iff (actualAxisData b h g k) p b.A
+      (cg b.physical) l m hs hp o.distinct hu).mpr hz
+  obtain ⟨hl,hm⟩ := actualCommonPoly_both_closed o h g k hR hO he hq
+  change P=actualAxisFactor b l g • F L at hl
+  change Q=actualAxisFactor b m g • F M at hm
+  have h0 : d0 • P=(dl*dL) • F L := by
+    rw [hl,smul_smul]
+    change ((CubicBalance.block (R b.physical 1) g).det*
+      actualAxisFactor b l g) • F L=_
+    rw [actualAxisFactor_refDet b o.graph.physical hd hO l g]
+  have h1 : d0 • Q=(dm*dM) • F M := by
+    rw [hm,smul_smul]
+    change ((CubicBalance.block (R b.physical 1) g).det*
+      actualAxisFactor b m g) • F M=_
+    rw [actualAxisFactor_refDet b o.graph.physical hd hO m g]
+  have hg : (dl*dm) • (dL • F L)=(dl*dm) • (dM • F M) := by
+    calc
+      _ = dm • (d0 • P) := by rw [h0]; module
+      _ = d0 • (dm • P) := by module
+      _ = d0 • (dl • Q) := by rw [hw]
+      _ = dl • (d0 • Q) := by module
+      _ = _ := by rw [h1]; module
+  have hscaled : (dl*dm) • (dL • F L-dM • F M)=0 := by
+    rw [smul_sub,hg,sub_self]
+  have hdiff := (nonzero_smul_matrix_iff _ _
+    (mul_ne_zero hdl hdm)).mp hscaled
+  have hF : F (dL • L-dM • M)=0 := by
+    change CubicBalance.blockAt
+      (Om b.physical*((dL • L-dM • M)*fixedGauge b)) g k=0
+    rw [Matrix.sub_mul,Matrix.smul_mul,Matrix.smul_mul,
+      Matrix.mul_sub,Matrix.mul_smul,Matrix.mul_smul]
+    exact hdiff
+  have hraw := (fixedGauge_block_zero_iff b (dL • L-dM • M) hR hO g k).mp hF
+  have hblocks : dL • CubicBalance.blockAt L g k =
+      dM • CubicBalance.blockAt M g k := by
+    apply sub_eq_zero.mp
+    exact hraw
+  intro i
+  have hentry := congrFun (congrArg (fun N : M4 (K:=K) => vec N) hblocks) i
+  change dL*vec (CubicBalance.blockAt L g k) i =
+    dM*vec (CubicBalance.blockAt M g k) i at hentry
+  change SmallDet.det4 (CrossPolynomialOperator.block (PhysicalReference.refR b l) g)*
+    vec (CubicBalance.blockAt L g k) i =
+    SmallDet.det4 (CrossPolynomialOperator.block (PhysicalReference.refR b m) g)*
+    vec (CubicBalance.blockAt M g k) i
+  rw [SmallDet.det4_eq,SmallDet.det4_eq]
+  exact hentry
 
 /-- Rank elimination needs the sixteen weighted ruling equations,
 not separate vanishing assumptions on the two 8x8 axis matrices. -/
