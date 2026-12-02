@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.AdjugateCoefficientTrace
 import Brent.Paper2.Nonlinear.ReceivingCofactorFrame
 import Mathlib.Algebra.Polynomial.Eval.Defs
 
@@ -218,6 +219,42 @@ theorem evaluation_difference (b : Base K) (i j : Fin 4) :
       ReceivingCofactorFrame.numeratorDifference b i j := by
   rw [difference,map_sub,evaluation_numerator,evaluation_numerator]
   simp only [evaluation_sVar,evaluation_rVar,map_neg] <;> rfl
+
+def product00 (b : Base K) (s r : Bivariate (K := K)) :
+    MatrixPolynomial (K := K) :=
+  leftMatrix b s r 0 b.A*(rightMatrix b s r 0 b.A).transpose
+
+def product01 (b : Base K) (s r : Bivariate (K := K)) :
+    MatrixPolynomial (K := K) :=
+  leftMatrix b s r 0 b.A*(rightMatrix b s r (-1) 0).transpose
+
+def product11 (b : Base K) (s r : Bivariate (K := K)) :
+    MatrixPolynomial (K := K) :=
+  leftMatrix b s r (-1) 0*(rightMatrix b s r (-1) 0).transpose
+
+/-- The 03 coefficient needs one ordinary adjugate of the source word. -/
+theorem numerator03_single_adjugate (b : Base K)
+    (s r : Bivariate (K := K)) :
+    numerator b s r 0 3=Matrix.trace (adj4 (product01 b s r)) := by
+  rw [numerator,AdjugateCoefficientTrace.coefficient_zero,
+    AdjugateCoefficientTrace.coefficient_three]
+  exact AdjugateCoefficientTrace.adjugate_product _ _
+
+/-- The 13 coefficient is an ordinary first adjugate-pencil coefficient. -/
+theorem numerator13_single_adjugate (b : Base K)
+    (s r : Bivariate (K := K)) :
+    numerator b s r 1 3=
+      Matrix.trace (adjCoeff (product01 b s r) (product11 b s r) 1) := by
+  rw [numerator,AdjugateCoefficientTrace.coefficient_three]
+  exact AdjugateCoefficientTrace.fixed_right _ _ _ 1
+
+/-- The 02 coefficient is an ordinary second adjugate-pencil coefficient. -/
+theorem numerator02_single_adjugate (b : Base K)
+    (s r : Bivariate (K := K)) :
+    numerator b s r 0 2=
+      Matrix.trace (adjCoeff (product00 b s r) (product01 b s r) 2) := by
+  rw [numerator,AdjugateCoefficientTrace.coefficient_zero]
+  exact AdjugateCoefficientTrace.fixed_left _ _ _ 2
 
 end
 end Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial

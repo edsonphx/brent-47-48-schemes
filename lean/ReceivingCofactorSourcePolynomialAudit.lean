@@ -10,3 +10,6 @@ import Brent.Paper2.Nonlinear.ReceivingCofactorSourcePolynomial
 #print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_rightMatrix
 #print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_numerator
 #print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_difference
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.numerator03_single_adjugate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.numerator13_single_adjugate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.numerator02_single_adjugate

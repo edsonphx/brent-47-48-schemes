@@ -29,7 +29,8 @@ theorem cofactor03_source_coefficient_5_6 (b : Base K) :
             (b.A*xN b*(lvN b+F b*(b.z+1))) := by
   classical
   run_tac IO.eprintln "Expanding the compact original cofactor numerator"
-  simp only [difference,numerator,adjCoeff,minorCoeff,row,SmallDet.det3,
+  rw [difference,numerator03_single_adjugate,numerator03_single_adjugate]
+  simp only [product01,adj4,SmallDet.det3,
     leftMatrix,rightMatrix,rightSource,constantMatrix,sourceTiny,sourceAdjugate,
     alternating,frame,EvenPencilFrame.leftFrame,EvenPencilFrame.rightEntries,
     EvenPencilFrame.transfer,PfaffianAdjugate.adj,PfaffianAdjugate.star,
