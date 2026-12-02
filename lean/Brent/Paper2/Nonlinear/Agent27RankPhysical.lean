@@ -9,7 +9,7 @@ the reflected receiving correction and the actual gauge. -/
 namespace Brent.Paper2.Nonlinear.Agent27RankPhysical
 open scoped BigOperators
 open Agent27RankSource ModularRegularAt
-open Receiving
+open Receiving (GraphBase)
 noncomputable section
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 local instance : DecidableEq K := Classical.decEq K
@@ -221,31 +221,6 @@ theorem gauge_regular : GaugeAt o (Receiving.gauge base)
       Matrix.cons_val_one,Matrix.head_cons,Matrix.head_fin_const] <;> regular_scalar
   exact ⟨hB,hBo,hV,hVo,hJ,ht,hd,ha,hb,hlv⟩
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-theorem shifted_regular (h : Fin 4) :
-    MatAt (ctx o) (Receiving.shiftInPhysical base (Receiving.gauge base) h)
-      (Receiving.shiftInPhysical anchor (Receiving.gauge anchor) h) := by
-  obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := gauge_regular o
-  have hE := shift_regular
-  have he := matrix_inv (ctx o) (matrix_mul (ctx o) hV hJ) (by decide)
-  have ho := matrix_inv (ctx o) (matrix_mul (ctx o) hVo hJ) (by decide)
-  unfold Receiving.shiftInPhysical
-  apply cache
-  intro i j
-  unfold Receiving.mix2
-  simp only [Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
-  apply ModularRegularAt.sum
-  intro k _
-  apply ModularRegularAt.mul
-  · split
-    · exact he _ _
-    · exact ho _ _
-  · exact hE _ i j
-
-
-/-- The reflected graph correction in the receiving block is a
-regular scalar, with the sign and index permutation kept exact. -/
 theorem eprime_regular (g : Fin 2) (h j : Fin 4) :
     let b := if g=0 then base.physical else PhysicalSource.flip base.physical
     let b₀ := if g=0 then anchor.physical else
@@ -331,58 +306,6 @@ theorem tg_regular :
     (Receiving.cache (Receiving.inv (g₀.V*g₀.J)*(fb₀ • (1 : M2 E)-fa₀ • g₀.B)))
   exact cache (ctx o) (matrix_mul (ctx o) hi
     (matrix_sub (ctx o) (matrix_smul (ctx o) hfb (matrix_one (ctx o))) (matrix_smul (ctx o) hfa hB)))
-
-end
-end Brent.Paper2.Residual.RelativeMovingRegular
-
-theorem eprime_regular (g : Fin 2) (h j : Fin 4) :
-    let b := if g=0 then base.physical else PhysicalSource.flip base.physical
-    let b₀ := if g=0 then anchor.physical else
-      PhysicalSource.flip anchor.physical
-    At (ctx o) (PhysicalSource.Eprime b h j) (PhysicalSource.Eprime b₀ h j) := by
-  have hA := A_regular o
-  have hT := T_regular o
-  have hz := z_regular o
-  have hw := w_regular o
-  fin_cases g <;> fin_cases h <;> fin_cases j <;>
-    simp only [Fin.zero_eta,if_pos rfl,show (1 : Fin 2)≠0 by decide,if_false,
-      PhysicalSource.Eprime,PhysicalSource.reflectScale,PhysicalSource.pair,
-      PhysicalSource.Eraw,PhysicalSource.G,PhysicalSource.G0,PhysicalSource.f,
-      PhysicalSource.W,PhysicalSource.L,PhysicalSource.k,PhysicalSource.flip,
-      Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons,
-      Matrix.head_fin_const] <;>
-    simp (config := {zeta := true}) only [Fin.reduceFinMk,Fin.val_zero,Fin.val_one,
-      Fin.reduceEq,Fin.reduceLT,if_true,if_false] <;> regular_scalar
-
-theorem receiver_regular (h : Fin 4) :
-    MatAt (ctx o) (PhysicalSource.R base.physical h)
-      (PhysicalSource.R anchor.physical h) := by
-  intro i j
-  unfold PhysicalSource.R PhysicalSource.graded
-  split
-  · let g : Fin 2 := if i.val<4 then 0 else 1
-    let a := Fin.ofNat 4 i.val
-    let b := Fin.ofNat 4 j.val
-    have hh := (physical_regular o g (PhysicalSource.pair h) a b).1
-    have he := eprime_regular o g (PhysicalSource.pair h) b
-    have hA := A_regular o
-    unfold PhysicalSource.receiver PhysicalSource.diag
-    simp only [Matrix.smul_apply,Matrix.sub_apply,smul_eq_mul]
-    by_cases hgrade : i.val<4 <;> by_cases hd : a=b <;>
-      simp only [g,hgrade,if_true,if_false,a,b,hd] at hh he ⊢ <;>
-      split <;> regular_scalar
-  · exact ModularRegularAt.zero (ctx o)
-
-theorem cg_regular :
-    At (ctx o) (PhysicalSource.cg base.physical)
-      (PhysicalSource.cg anchor.physical) := by
-  have hA : At (ctx o) base.physical.A anchor.physical.A := A_regular o
-  have hT : At (ctx o) base.physical.T anchor.physical.T := T_regular o
-  have hz : At (ctx o) base.physical.z anchor.physical.z := z_regular o
-  have hw := w_regular o
-  unfold PhysicalSource.cg
-  regular_scalar
-
 
 
 end
