@@ -5,7 +5,7 @@ import Brent.Paper2.Nonlinear.Agent46FinalTheoremOneCross
 odd evaluation, using the actual weighted cyclicity certificate.
 The final dependency is one cross family and the left odd chart. -/
 namespace Brent.Paper2.Nonlinear.Agent48SingleOdd
-open Agent33MarkedDescentRoots Agent33MarkedDescentField
+open Agent33MarkedDescentRoots Agent33MarkedDescentField Agent33MarkedDescentNaturality
 open Agent33MarkedDescentChart Agent33MarkedDescentFinal
 open Agent46FinalTheorem
 open Agent48WeightedCyclicity (weighted weighted_krylov weighted_binding)
