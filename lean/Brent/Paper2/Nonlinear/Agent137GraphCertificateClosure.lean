@@ -292,10 +292,14 @@ theorem actual_symmetryNumerator_zero (o : Fin 2) (h g k : Fin 2) (hgk : g≠k) 
       graphR1 (boundaryData b h g k) (cg b.physical) b.A=0 := by
     rw [← heq]
     simp [CubicBalance.blockAt]
-  have hR := block_det_ne _ (receiver_even b.physical 1 (by decide))
+  have hR := ActualMixedCubic.block_det_ne _ (receiver_even b.physical 1 (by decide))
     (physical_graph_receiver o) g
   have hu := mul_ne_zero (sub_ne_zero.mpr op.distinct) hR
-  have hW := (nonzero_smul_matrix_iff _ _ hu).mp hz
+  have hW : graphR1 (boundaryData b h g k) (cg b.physical) b.A=0 := by
+    ext i j
+    have hh := congrArg (fun M : M4 (K:=L o) => M i j) hz
+    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.zero_apply] at hh ⊢
+    exact (mul_eq_zero.mp hh).resolve_left hu
   exact (Agent103TwoCrossGraph.symmetryNumerator_zero_iff b op.graph
     (donorRefUnit b op.graph.physical op.donor) op.Qunit h g k hgk).mpr hW
 
@@ -321,6 +325,25 @@ theorem actual_graph_common_zeros (o : Fin 2) (h g : Fin 2) :
     simp [CubicBalance.blockAt]
   · rw [hm]
     simp [CubicBalance.blockAt]
+
+/-- All actual graph constant coefficients in the precise 160-column
+ordering consumed by the moving-root derivative rank system. -/
+theorem actual_graph_vector_zero (o : Fin 2) (h g : Fin 2) :
+    ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h g=0 := by
+  have hh : ActualGenericCrossRows.coefficients (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h=0 := by
+    funext c k
+    fin_cases c
+    · simpa only [ActualGenericCrossRows.coefficients,if_pos rfl,Pi.zero_apply]
+        using actual_graph_left_zero o h k
+    · simpa only [ActualGenericCrossRows.coefficients,
+        if_neg (show (1 : Fin 2)≠0 by decide),Pi.zero_apply]
+        using actual_graph_right_zero o h k
+  rw [ActualGenericCrossRows.actualVector,hh]
+  funext j
+  simp [ActualGenericCrossRows.pack,CrossProjectorBinding.vec,
+    CrossProjectorBinding.offBlock,CrossProjectorBinding.blockAt8]
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent137GraphCertificate
