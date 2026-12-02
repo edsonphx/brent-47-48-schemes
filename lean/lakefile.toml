@@ -413,3 +413,15 @@ name = "RelativeAugmentedChartJetsAudit"
 
 [[lean_lib]]
 name = "RelativePairChartJetsAudit"
+
+[[lean_lib]]
+name = "GraphTangentScalarClosureAudit"
+
+[[lean_lib]]
+name = "TangentPackedBoundaryAudit"
+
+[[lean_lib]]
+name = "TangentSourceNaturalityAudit"
+
+[[lean_lib]]
+name = "TangentSourceResidualsAudit"

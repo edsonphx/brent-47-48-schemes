@@ -1357,5 +1357,20 @@
       "RelativeAugmentedChartJetsAudit",
       "RelativePairChartJetsAudit"
     ]
+  },
+  {
+    "name": "tangent-source-two-order-descent",
+    "targets": [
+      "Brent.Paper2.Nonlinear.GraphTangentScalarClosure",
+      "Brent.Paper2.Nonlinear.TangentPackedBoundary",
+      "Brent.Paper2.Nonlinear.TangentSourceNaturality",
+      "Brent.Paper2.Nonlinear.TangentSourceResiduals"
+    ],
+    "audits": [
+      "GraphTangentScalarClosureAudit",
+      "TangentPackedBoundaryAudit",
+      "TangentSourceNaturalityAudit",
+      "TangentSourceResidualsAudit"
+    ]
   }
 ]
