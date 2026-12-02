@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.PhysicalGraphMatrices
 import Brent.Paper2.Nonlinear.GraphGaugeCore
 import Brent.Paper2.Nonlinear.PairingOpen
@@ -195,5 +196,12 @@ theorem gaugeVo_binding (b : GraphBase K) (u : GraphOpen b) :
   fin_cases i <;> fin_cases j <;>
     simp [NN,adj,Matrix.sub_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul] <;>
     field_simp [denB_ne b.physical u.physical u.plus,u.refl,u.oddScalar,hz] <;> ring
+
+/-- The physical exclusions already make the graph numerator determinant
+nonzero; no extra numerator determinant is assumed. -/
+theorem dn_nonzero (p : Base K) (u : UnitOpen p) : dn p≠0 := by
+  rw [SourceTangentAtZero.dn_physical]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
+    (mul_ne_zero (by norm_num) u.A) u.T) u.w) u.wz) u.G
 
 end Brent.Paper2.Nonlinear.Receiving.GraphReflection

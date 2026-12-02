@@ -27,6 +27,18 @@ class AxiomReceiptTests(unittest.TestCase):
             "'Formal.X_ne_zero'' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
             "'Formal.splitFun' does not depend on any axioms\n", True)
 
+    def test_real_name_with_trailing_apostrophe(self):
+        self.check_receipts(["Brent.coeff_zero_eq'"],
+            "'Brent.coeff_zero_eq'' depends on axioms: [propext, Classical.choice, Quot.sound]\n", True)
+
+    def test_real_name_with_internal_apostrophe(self):
+        self.check_receipts(["Brent.constantCoeff_eq_zero_of_mk'_mem"],
+            "'Brent.constantCoeff_eq_zero_of_mk'_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n", True)
+
+    def test_truncated_real_name_rejected(self):
+        self.check_receipts(["Brent.constantCoeff_eq_zero_of_mk'_mem"],
+            "'_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n", False)
+
     def test_multiline_receipt(self):
         self.check_receipts(["Formal.dimension"],
             "'Formal.dimension' depends on axioms:\n[propext,\n Classical.choice, Quot.sound]\n", True)

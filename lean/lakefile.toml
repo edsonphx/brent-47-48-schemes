@@ -90,3 +90,154 @@ name = "BrentAxiomAudit"
 
 [[lean_lib]]
 name = "GraphCoordinateAxiomAudit"
+
+# Preserve production audit targets.
+[[lean_lib]]
+name = "MatrixPencilSpectralTransferAudit"
+
+[[lean_lib]]
+name = "FormalCoordinateFoundationsAudit"
+
+[[lean_lib]]
+name = "EvenPencilFrameAudit"
+
+[[lean_lib]]
+name = "HomogeneousGraphParityAudit"
+
+[[lean_lib]]
+name = "LocalGeometryFoundationsAxiomAudit"
+
+[[lean_lib]]
+name = "GermFamilyAudit"
+
+[[lean_lib]]
+name = "MatrixQuadraticResolventAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSchurComplementAudit"
+
+[[lean_lib]]
+name = "OriginalFrameDataAudit"
+
+[[lean_lib]]
+name = "PrimeImageSuccessorDimensionAudit"
+
+[[lean_lib]]
+name = "LeftLinearRecurrenceAudit"
+
+[[lean_lib]]
+name = "IdentityPrefixPivotAudit"
+
+[[lean_lib]]
+name = "BorderedMatrixAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationBlocksAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationCompatibilityAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationInvariantAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationMatrixStepAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationPreparationAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationRowEntriesAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationRowsAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationShapeAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationStagesAudit"
+
+[[lean_lib]]
+name = "GaussianInputOutputRowsAudit"
+
+[[lean_lib]]
+name = "GaussianInverseCorrectnessAudit"
+
+[[lean_lib]]
+name = "GaussianPivotAudit"
+
+[[lean_lib]]
+name = "GaussianPivotNormalizationAudit"
+
+[[lean_lib]]
+name = "InverseReplayKernelAudit"
+
+[[lean_lib]]
+name = "MatrixRowOperationsAudit"
+
+[[lean_lib]]
+name = "RelativeMovingRegularAudit"
+
+[[lean_lib]]
+name = "RelativeReceivingRootAudit"
+
+[[lean_lib]]
+name = "PackedNaturalDotAudit"
+
+[[lean_lib]]
+name = "GraphDenominatorUnitsAudit"
+
+[[lean_lib]]
+name = "GraphReferenceUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalGraphGaugeAudit"
+
+[[lean_lib]]
+name = "GraphFrameDeterminantsAudit"
+
+[[lean_lib]]
+name = "FrameContractionAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilCoefficientsAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilGaugeAudit"
+
+[[lean_lib]]
+name = "RulingGraphAlgebraAudit"
+
+[[lean_lib]]
+name = "RulingGraphDirectionAudit"
+
+[[lean_lib]]
+name = "RulingGraphNumeratorAudit"
+
+[[lean_lib]]
+name = "RulingMatrixUnitsAudit"
+
+[[lean_lib]]
+name = "GraphIntertwinerFoundationsAudit"
+
+[[lean_lib]]
+name = "PhysicalAnchorBindingAudit"
+
+[[lean_lib]]
+name = "RootFreeEvenAudit"
+
+[[lean_lib]]
+name = "PolynomialMatrixExtensionAudit"
+
+[[lean_lib]]
+name = "QuinticCofactorPencilAudit"
+
+[[lean_lib]]
+name = "QuinticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "QuarticQuadraticRemainderAudit"
+
+[[lean_lib]]
+name = "QuadraticRemainderUnitsAudit"

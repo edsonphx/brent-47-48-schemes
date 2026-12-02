@@ -14,6 +14,15 @@ import Brent.Paper2.Nonlinear.VertexFactorization
 import Brent.Paper2.Nonlinear.WeightedCofactor
 import Brent.Paper2.Nonlinear.PairingOpen
 import Brent.Paper2.Nonlinear.PfaffianAdjugate
+import Brent.Paper2.Nonlinear.EtaDivisionData
+import Brent.Paper2.Nonlinear.OriginalTotal
+import Brent.Paper2.Nonlinear.HomogeneousGraphParity
+import Brent.Paper2.Nonlinear.ReducedEvenPencil
+import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
+import Brent.Paper2.Nonlinear.Pairing0
+import Brent.Paper2.Nonlinear.OddJetOperator
 
 -- Explicit trust receipts for the repaired foundation modules. This is not
 -- the unconditional public DPS48 release audit.
@@ -142,3 +151,191 @@ import Brent.Paper2.Nonlinear.PfaffianAdjugate
 
 #check @Brent.Paper2.Nonlinear.PfaffianAdjugate.pencil_inverse
 #print axioms Brent.Paper2.Nonlinear.PfaffianAdjugate.pencil_inverse
+
+-- Original archived eta coefficients and their polynomial bindings.
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.eval_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.eval_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f10_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f16_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f17_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f18_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_decode
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_decode
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.denomData_binding
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f7_factor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.f9_factor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.etaDen_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.etaDen_binding
+
+-- Structural character-list decoding preserves each original archived string.
+#check @Brent.Paper2.Nonlinear.DotSeparatedString.splitFuel_exact
+#print axioms Brent.Paper2.Nonlinear.DotSeparatedString.splitFuel_exact
+#check @Brent.Paper2.Nonlinear.DotSeparatedString.split_eq_splitOn
+#print axioms Brent.Paper2.Nonlinear.DotSeparatedString.split_eq_splitOn
+#check @Brent.Paper2.Nonlinear.DotSeparatedList.splitOn_eq_list
+#print axioms Brent.Paper2.Nonlinear.DotSeparatedList.splitOn_eq_list
+#check @Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaDivisionData.decode_eq_chars
+
+-- Exact character representations of the original archived strings.
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.alphabet_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.alphabet_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f7_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f7_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f9_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f9_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f10_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f10_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f16_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f16_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f17_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f17_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f18_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.f18_chars
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.denomData_chars
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchiveCharacters.denomData_chars
+
+-- Original total graph slices and their binding to the physical source.
+#check @Brent.Paper2.Nonlinear.OriginalTotal.physicalBase
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.physicalBase
+#check @Brent.Paper2.Nonlinear.OriginalTotal.lowerRow
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.lowerRow
+#check @Brent.Paper2.Nonlinear.OriginalTotal.lower
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.lower
+#check @Brent.Paper2.Nonlinear.OriginalTotal.upper
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.upper
+#check @Brent.Paper2.Nonlinear.OriginalTotal.graphEven
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.graphEven
+#check @Brent.Paper2.Nonlinear.OriginalTotal.graphOdd
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.graphOdd
+#check @Brent.Paper2.Nonlinear.OriginalTotal.graph
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.graph
+#check @Brent.Paper2.Nonlinear.OriginalTotal.mix
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.mix
+#check @Brent.Paper2.Nonlinear.OriginalTotal.graphShift
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.graphShift
+#check @Brent.Paper2.Nonlinear.OriginalTotal.shiftFromPhysical
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.shiftFromPhysical
+#check @Brent.Paper2.Nonlinear.OriginalTotal.graph_shift_binding
+#print axioms Brent.Paper2.Nonlinear.OriginalTotal.graph_shift_binding
+
+-- Homogeneous graph identities and the original physical even-source factor.
+#check @Brent.Paper2.Nonlinear.HomogeneousGraphParity.donor_quadric
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphParity.donor_quadric
+#check @Brent.Paper2.Nonlinear.HomogeneousGraphParity.donor_cubic
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphParity.donor_cubic
+#check @Brent.Paper2.Nonlinear.HomogeneousGraphParity.receiver_quadric
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphParity.receiver_quadric
+#check @Brent.Paper2.Nonlinear.HomogeneousGraphParity.receiver_cubic
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphParity.receiver_cubic
+#check @Brent.Paper2.Nonlinear.PhysicalSource.H_reduced_factor
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.H_reduced_factor
+
+-- Physical receiving map and its exact rational anchor.
+#check @Brent.Paper2.Nonlinear.Receiving.cache_eq
+#print axioms Brent.Paper2.Nonlinear.Receiving.cache_eq
+#check @Brent.Paper2.Nonlinear.Receiving.inv_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.inv_left
+#check @Brent.Paper2.Nonlinear.Receiving.inv_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.inv_right
+#check @Brent.Paper2.Nonlinear.Receiving.inv_of_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.inv_of_left
+#check @Brent.Paper2.Nonlinear.Receiving.inv_of_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.inv_of_right
+#check @Brent.Paper2.Nonlinear.Receiving.mixing_boundary
+#print axioms Brent.Paper2.Nonlinear.Receiving.mixing_boundary
+#check @Brent.Paper2.Nonlinear.Receiving.total_identity
+#print axioms Brent.Paper2.Nonlinear.Receiving.total_identity
+#check @Brent.Paper2.Nonlinear.Receiving.S_graph_value
+#print axioms Brent.Paper2.Nonlinear.Receiving.S_graph_value
+#check @Brent.Paper2.Nonlinear.Receiving.L_graph_value
+#print axioms Brent.Paper2.Nonlinear.Receiving.L_graph_value
+#check @Brent.Paper2.Nonlinear.Receiving.receiving_zero_coordinates
+#print axioms Brent.Paper2.Nonlinear.Receiving.receiving_zero_coordinates
+#check @Brent.Paper2.Nonlinear.Receiving.anchorEta_entries
+#print axioms Brent.Paper2.Nonlinear.Receiving.anchorEta_entries
+#check @Brent.Paper2.Nonlinear.Receiving.slot_trace
+#print axioms Brent.Paper2.Nonlinear.Receiving.slot_trace
+#check @Brent.Paper2.Nonlinear.Receiving.anchor_ruling
+#print axioms Brent.Paper2.Nonlinear.Receiving.anchor_ruling
+#check @Brent.Paper2.Nonlinear.Receiving.anchor_c
+#print axioms Brent.Paper2.Nonlinear.Receiving.anchor_c
+#check @Brent.Paper2.Nonlinear.Receiving.anchor_cg
+#print axioms Brent.Paper2.Nonlinear.Receiving.anchor_cg
+#check @Brent.Paper2.Nonlinear.Receiving.anchor_cubic
+#print axioms Brent.Paper2.Nonlinear.Receiving.anchor_cubic
+#check @Brent.Paper2.Nonlinear.Receiving.anchor_units
+#print axioms Brent.Paper2.Nonlinear.Receiving.anchor_units
+#check @Brent.Paper2.Nonlinear.Receiving.actual_anchor_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.actual_anchor_binding
+#check @Brent.Paper2.Nonlinear.Receiving.rational_anchor_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.rational_anchor_binding
+
+-- Original eta archive, its rational anchor, and its physical numerator.
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchivePolynomialBinding.correction_matrix
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchivePolynomialBinding.correction_matrix
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.trace_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.trace_zero
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.slots_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.slots_at_anchor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.denominator_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.denominator_at_anchor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.correction_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.correction_at_anchor
+#check @Brent.Paper2.Nonlinear.Receiving.EtaArchive.source_at_anchor
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchive.source_at_anchor
+
+-- The original slice-zero pairing and its sparse source certificates.
+#check @Brent.Paper2.Nonlinear.PhysicalSource.shifted_alternating_entry
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.shifted_alternating_entry
+#check @Brent.Paper2.Nonlinear.PhysicalSource.H0_scalar
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.H0_scalar
+#check @Brent.Paper2.Nonlinear.PhysicalSource.H1_scalar
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.H1_scalar
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_H0_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_H0_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.omega_H1_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.omega_H1_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.even_gram_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.even_gram_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.evenPairingGraphCoefficient_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairingGraphCoefficient_zero
+#check @Brent.Paper2.Nonlinear.PhysicalSource.evenPairingDefect_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairingDefect_zero
+#check @Brent.Paper2.Nonlinear.PhysicalSource.evenPairing_weighted_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairing_weighted_zero
+#check @Brent.Paper2.Nonlinear.PhysicalSource.pairing0_from_sparse
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing0_from_sparse
+#check @Brent.Paper2.Nonlinear.PhysicalSource.pairing0
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.pairing0
+
+-- Original modular cross roots and odd jet scalar values.
+#check @Brent.Paper2.Nonlinear.CrossRuling.root_checks
+#print axioms Brent.Paper2.Nonlinear.CrossRuling.root_checks
+#check @Brent.Paper2.Nonlinear.CrossRuling.denominator_units
+#print axioms Brent.Paper2.Nonlinear.CrossRuling.denominator_units
+#check @Brent.Paper2.Nonlinear.OddJet.scalar_values
+#print axioms Brent.Paper2.Nonlinear.OddJet.scalar_values
