@@ -7,7 +7,7 @@ for `Z` and `D`.  These identities remove the inverse of the donor matrix
 from the normalized expressions.  This module proves only the algebraic
 transport; it makes no physical commutation or vanishing assumption.
 -/
-namespace Brent.Paper2.Nonlinear.Agent1InverseFactor
+namespace Brent.Paper2.Nonlinear.InverseFactorCancellation
 
 section Monoid
 variable {M : Type*} [Monoid M]
@@ -50,4 +50,4 @@ theorem inverse_factor_eq (D eZ L Q Z eD : Matrix ι ι R)
   (Matrix.inv_eq_left_inv (inverse_factor_left D eZ L Q Z eD hZ heZ heD)).symm
 
 end Matrix
-end Brent.Paper2.Nonlinear.Agent1InverseFactor
+end Brent.Paper2.Nonlinear.InverseFactorCancellation

@@ -1,8 +1,8 @@
 import Brent.Paper2.ActualGraph
 import Brent.Paper2.Closure
 import Brent.Paper2.Data
-import Brent.Paper2.Nonlinear.Agent1AffineNormalization
-import Brent.Paper2.Nonlinear.Agent1InverseFactor
+import Brent.Paper2.Nonlinear.AffineReceivingNormalization
+import Brent.Paper2.Nonlinear.InverseFactorCancellation
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.RegularValueTransport
