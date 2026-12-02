@@ -51,6 +51,7 @@ import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
 import Lean.Util.CollectAxioms
 import ReceivingNormalizationCertificateAudit
+import FormalReceivingNormalizationAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

@@ -185,3 +185,4 @@ import Brent.Paper2.Spectral.FrameContraction
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Nonlinear.ReceivingNormalizationCertificate
+import Brent.Paper2.Nonlinear.FormalReceivingNormalization

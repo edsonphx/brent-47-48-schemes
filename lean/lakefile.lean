@@ -152,3 +152,6 @@ lean_lib AdjugatePencilGaugeAudit
 
 @[default_target]
 lean_lib ReceivingNormalizationCertificateAudit
+
+@[default_target]
+lean_lib FormalReceivingNormalizationAudit
