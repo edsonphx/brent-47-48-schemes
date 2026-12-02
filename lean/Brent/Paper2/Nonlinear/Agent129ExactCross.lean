@@ -265,10 +265,8 @@ private theorem offBlock_right_even (A B : M8 (K:=K)) (he : even B)
     (g k : Fin 2) : blockAt (A*B) g k=blockAt A g k*block B k := by
   rw [blockAt_mul]
   fin_cases k
-  · rw [off_zero B he 1 0 (by decide),mul_zero,add_zero]
-    rfl
-  · rw [off_zero B he 0 1 (by decide),mul_zero,zero_add]
-    rfl
+  · rw [off_zero B he 1 0 (by decide),mul_zero,add_zero] <;> rfl
+  · rw [off_zero B he 0 1 (by decide),mul_zero,zero_add] <;> rfl
 
 /-- The frozen odd donor Y has the source block orientation k,g
 before transposition; its denominator is therefore indexed by g. -/
