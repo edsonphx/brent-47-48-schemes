@@ -164,7 +164,7 @@ theorem physical_graph_prod :
   rw [← graphA_binding o]
   exact graph_product o
 
-/-- All nineteen chart fields, with independently transferred fixed
+/-- All independent chart fields, with independently transferred fixed
 units and the reference determinants in the actual graph fields. -/
 theorem physical_graph_chart (a d : GraphRankLocal.L o) :
     OpenChart (physicalBase o) ⟨0,a,d⟩ (graphRoot o) (graphOther o) := by
@@ -180,27 +180,13 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
   have hM := GraphPivot.graph_ref_right_nonzero o
   have hs := physical_graph_sum o
   have hp := physical_graph_prod o
-  have hSl : (shift (X b) l).det≠0 := by
-    have h := congrArg Matrix.det (PhysicalReference.reference_linear b hu.physical hD l)
-    rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_mul] at h
-    intro hz
-    rw [hz,mul_zero] at h
-    exact (mul_ne_zero hL hO) h
-  have hSm : (shift (X b) m).det≠0 := by
-    have h := congrArg Matrix.det (PhysicalReference.reference_linear b hu.physical hD m)
-    rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_mul] at h
-    intro hz
-    rw [hz,mul_zero] at h
-    exact (mul_ne_zero hM hO) h
-  refine ⟨hu,?_,hQ,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
-    hSl,hSm,hL,hM,?_,?_⟩
+  refine ⟨hu,?_,hQ,?_,?_,GraphRankLocal.distinct o,?_,?_,?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
     rw [← intertwiner_block_map]
     exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.intertwiner_nonzero o)
   · change ruling (mapGraph f base) (gauge (mapGraph f base)) 0≠0
     rw [← actual_ruling_map]
     exact mapped_ne f _ (OrderedCoverPhysicalUnits.ruling_zero_nonzero o)
-  · exact mapped_ne f _ (OrderedCoverPhysicalUnits.r_nonzero o)
   · change (ActualMixedCubic.fixedPencil (mapGraph f base)
       (rulingRatio (mapGraph f base))).det≠0
     rw [← fixedPencil_map]
