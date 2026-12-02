@@ -68,7 +68,7 @@ private theorem graphShift_entry (A T c z y : K) (h : Fin 4) (i j : Fin 8) :
         shiftRow A T c z y h (Fin.ofNat 4 i.val) else 0 := by
   fin_cases h <;> fin_cases i <;> fin_cases j <;>
     norm_num [graphShift,mix,graph,lower,shiftRow,Fin.ofNat,Fin.mk.injEq,Fin.sum_univ_four,
-      Fin.sum_univ_two,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+      Fin.sum_univ_two,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul] <;> rfl
 
 private theorem physicalShift_entry (b : Base K) (h : Fin 4) (i j : Fin 8) :
     shiftFromPhysical b h i j=
@@ -114,7 +114,7 @@ private theorem graph_row_physical [CharZero K] (p : Base K) (c y : K)
       MarkedGraph.had,ActualGraph.q,E,Eraw,columnSign,k,f,W,L,
       Fin.sum_univ_two,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul] <;>
     field_simp [ha,ht,ha1,hminus,hplus,htp,hk,hz,hz1,hz2,hw,hwz,hG] <;>
-    simp only [G,G0] <;> ring
+    (try simp only [G,G0,k]) <;> ring
 
 /-- Generic graph-shift identity. This is checked entrywise as a
 rational identity, retaining all six independent base parameters.
