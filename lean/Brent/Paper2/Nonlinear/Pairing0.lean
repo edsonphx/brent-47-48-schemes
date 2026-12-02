@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.PairingOpen
+import Mathlib.Tactic.FieldSimp
 
 /-! All sixteen upper block entries of the exact alternating
 pairing for slice 0. The proof is a rational identity in the

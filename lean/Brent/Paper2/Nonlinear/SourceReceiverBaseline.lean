@@ -11,7 +11,7 @@ open DonorCompatibility (commute_smul commute_inverse)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-def normalized (b : Base K) (h : Fin 4) : M8 :=
+def normalized (b : Base K) (h : Fin 4) : M8 (K := K) :=
   R b h*inv (R b 1)
 
 theorem normalized_commutes (b : Base K) (u : UnitOpen b)

@@ -26,6 +26,7 @@ theorem normalized (D D1 R R1 O Di Ri Oi : M (K := K) (n := n))
     calc
       _ = Oi*(Di.transpose*D1.transpose)*O*R*Ri := by noncomm_ring
       _ = _ := by rw [ht,mul_one,hO,one_mul]
+  dsimp only at he
   rw [hl,hr] at he
   exact he.symm
 

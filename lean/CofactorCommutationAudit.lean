@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.CofactorPairing
+import Brent.Paper2.Nonlinear.WeightedReferenceCommutation
 
 #print axioms Brent.Paper2.Nonlinear.CofactorCommutation.commute_adjugate_of_regular_det
 #print axioms Brent.Paper2.Nonlinear.CofactorCommutation.commute_adjugate
@@ -8,3 +9,5 @@ import Brent.Paper2.Nonlinear.CofactorPairing
 #print axioms Brent.Paper2.Nonlinear.NormalizedPairing.normalized
 #print axioms Brent.Paper2.Nonlinear.NormalizedPairing.conjugate_commute
 #print axioms Brent.Paper2.Nonlinear.NormalizedPairing.paired_family_cofactor_zero
+#print axioms Brent.Paper2.Nonlinear.WeightedReferenceCommutation.commute_weighted_inverse
+#print axioms Brent.Paper2.Nonlinear.WeightedReferenceCommutation.rebase_weighted_triple
