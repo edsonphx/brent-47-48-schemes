@@ -93,10 +93,10 @@ def donorWitness (h : Fin 4) : OddRuling.M 8 :=
     OddRuling.inv (OddRuling.R 1)*OddRuling.inv OddRuling.Om).transpose)
 
 def mixL (j : Fin 4) : F :=
-  (OddRuling.mu*OddRuling.mix 0 j-OddRuling.mix 2 j)/(OddRuling.mu-OddRuling.ell)
+  (OddRuling.mu*OddRuling.mix 0 j+OddRuling.mu^2*OddRuling.mix 1 j-OddRuling.mix 2 j)/(OddRuling.mu-OddRuling.ell)
 
 def mixR (j : Fin 4) : F :=
-  (OddRuling.mix 2 j-OddRuling.ell*OddRuling.mix 0 j)/(OddRuling.mu-OddRuling.ell)
+  (-OddRuling.ell*OddRuling.mix 0 j-OddRuling.ell^2*OddRuling.mix 1 j+OddRuling.mix 2 j)/(OddRuling.mu-OddRuling.ell)
 
 def donorA : OddRuling.M 8 :=
   (line0 OddRuling.em*mixR 3) • donorWitness 2-
@@ -147,7 +147,7 @@ theorem actual_donor_mix_unit {b : GraphBase K} {v : Input K} {l m : K}
     (mixLeft s l m 1+line1 a e*mixRight s l m 1) • M 3
   have he : e≠0 := (mix_nonzero o).2
   have hd : d=partner a e c := Worker15.boundary_coordinate _ _ _ _ he
-    (by simpa [combined,a,e,mul_comm] using hl)
+    (by simpa [combined,a,e,mul_comm,add_assoc] using hl)
   have hline0 := ModularRegularAt.div C (ModularRegularAt.neg C
     (ModularRegularAt.one C)) h.e Worker15.witness_em_unit
   have hline1 := ModularRegularAt.div C (ModularRegularAt.neg C h.a)
