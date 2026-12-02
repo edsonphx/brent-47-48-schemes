@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.MatrixQuadraticResolvent
+
+#print axioms Brent.Paper2.Nonlinear.MatrixQuadraticResolvent.polynomial_division
+#print axioms Brent.Paper2.Nonlinear.MatrixQuadraticResolvent.remainder_mul_right_inverse

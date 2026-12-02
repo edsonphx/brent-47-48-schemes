@@ -84,6 +84,7 @@ import Brent.Paper2.Nonlinear.InverseFactorCancellation
 import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
 import Brent.Paper2.Nonlinear.MatrixFractionTransport
 import Brent.Paper2.Nonlinear.MatrixPairing
+import Brent.Paper2.Nonlinear.MatrixPencilSpectralTransfer
 import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.ModularRegularAtCore
 import Brent.Paper2.Nonlinear.OddGraphJetRows
@@ -165,6 +166,7 @@ import Brent.Paper2.Spectral.TransferFromGraph
 import Brent.Paper2.Spectral.TransferJacobian
 import Brent.RankCertificate
 import Brent.RankReplay
+import Brent.Paper2.Nonlinear.MatrixQuadraticResolvent
 import Brent.Paper2.Nonlinear.OriginalFrameData
 import Brent.Algebra.LeftLinearRecurrence
 import Brent.LinearAlgebra.IdentityPrefixPivot
