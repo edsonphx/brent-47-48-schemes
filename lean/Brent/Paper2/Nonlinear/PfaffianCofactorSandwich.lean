@@ -73,4 +73,18 @@ theorem reference_sandwich (A : M) (o k : Fin 6 → R) :
     _ = _ := by
       rw [cofactor_congruence,Matrix.mul_smul,smul_smul,mul_comm]
 
+
+/-- The Pfaffian-weighted inverse has a quadratic congruence word after
+inserting an alternating form. The full Gram Pfaffian is retained. -/
+theorem middle_sandwich (A : M) (o k : Fin 6 → R) :
+    (padj (A.transpose*skew o*A)*A.transpose*skew o).transpose*
+        skew k*(padj (A.transpose*skew o*A)*A.transpose*skew o) =
+      (pf (entries (A.transpose*skew o*A))*pf o) •
+        padj (A*PfaffianAdjugate.adj k*A.transpose) := by
+  simp only [pull_right,Matrix.transpose_smul,Matrix.smul_mul,
+    Matrix.mul_smul,smul_smul]
+  rw [cofactor_congruence,pf_congruence,smul_smul]
+  congr 1
+  ring
+
 end Brent.Paper2.Nonlinear.PfaffianCofactorSandwich
