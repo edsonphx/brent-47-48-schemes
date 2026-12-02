@@ -17,6 +17,7 @@ def schurDerivative (d : Slices) : Matrix I (Fin 64) F :=
   let B := inverse schurPivot
   V-V.submatrix id schurCols*B*A.submatrix schurRows id-
     A.submatrix id schurCols*B*V.submatrix schurRows id+
-    A.submatrix id schurCols*B*V.submatrix schurRows schurCols*B*A.submatrix schurRows id
+    (A.submatrix id schurCols*B : Matrix I (Fin 4) F)*
+      V.submatrix schurRows schurCols*B*A.submatrix schurRows id
 
 end Brent.Paper2.Residual.ActualAnchor

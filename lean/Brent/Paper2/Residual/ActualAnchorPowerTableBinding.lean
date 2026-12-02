@@ -55,7 +55,7 @@ theorem basis_binding (g : Fin 2) (n : I) :
     basisTable g n=powerBasis g n := by
   have h : basisTable g n=(gen g)^n.val*ref g := by
     induction n using Fin.induction with
-    | zero => simpa only [pow_zero,one_mul] using basis_zero g
+    | zero => simpa only [Fin.val_zero,pow_zero,one_mul] using basis_zero g
     | succ n ih =>
         rw [basis_step, ih, generator_one]
         change gen g*((gen g)^n.val*ref g)=(gen g)^(n.val+1)*ref g

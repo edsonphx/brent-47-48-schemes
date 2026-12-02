@@ -1,3 +1,11 @@
+import ActualAnchorDerivativeEntriesAudit
+import ActualAnchorPowerTableBindingAudit
+import ActualAnchorNaturalEntryTransportAudit
+import PolynomialMatrixExtensionAudit
+import QuinticCofactorPencilAudit
+import QuinticCoefficientSamplingAudit
+import QuarticQuadraticRemainderAudit
+import QuadraticRemainderUnitsAudit
 import Brent
 import MatrixQuadraticResolventAudit
 import ActualAnchorSchurComplementAudit
@@ -60,9 +68,6 @@ import RulingGraphDirectionAudit
 import GraphIntertwinerFoundationsAudit
 import PhysicalAnchorBindingAudit
 import RootFreeEvenAudit
-import ActualAnchorDerivativeEntriesAudit
-import ActualAnchorPowerTableBindingAudit
-import ActualAnchorNaturalEntryTransportAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

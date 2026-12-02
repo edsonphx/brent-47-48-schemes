@@ -1,3 +1,8 @@
+import Brent.Paper2.Nonlinear.PolynomialMatrixExtension
+import Brent.Paper2.Nonlinear.QuinticCofactorPencil
+import Brent.Paper2.Nonlinear.QuinticCoefficientSampling
+import Brent.Paper2.Nonlinear.QuarticQuadraticRemainder
+import Brent.Paper2.Nonlinear.QuadraticRemainderUnits
 import Brent.AffineGerm
 import Brent.Census.Minors
 import Brent.Deformations
