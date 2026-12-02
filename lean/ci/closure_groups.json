@@ -699,5 +699,15 @@
     "audits": [
       "GaussianEliminationInvariantAudit"
     ]
+  },
+  {
+    "name": "gaussian-inverse-correctness",
+    "targets": [
+      "Brent.Paper2.Residual.GaussianInverseCorrectness"
+    ],
+    "audits": [
+      "GaussianEliminationMatrixStepAudit",
+      "GaussianInverseCorrectnessAudit"
+    ]
   }
 ]
