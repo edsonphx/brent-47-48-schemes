@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativeActualPair
+import Brent.Paper2.Residual.RelativeGraphSource
 
 /-! Exact naturality of the original common total under extension of
 the coefficient field. The executable inverse is mathematically

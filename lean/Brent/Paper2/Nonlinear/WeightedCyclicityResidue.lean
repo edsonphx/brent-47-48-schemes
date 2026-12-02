@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.WeightedCyclicity
+import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Residual.ActualAnchorData
 
 /-! Independent small-field replay of the weighted cyclicity test.

@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.RegularAt
+import Brent.Paper2.Residual.RelativeBaseCoordinates
 import Brent.Paper2.Residual.RelativePivotHull
 
 /-! The actual varying common total, over six independent formal
@@ -15,26 +16,6 @@ open Receiving (GraphBase)
 open Spectral.TransferJacobian
 open Archive.AmbientChart.SeriesJets
 open RelativeAugmentedChart
-
-abbrev BaseRing := MvPowerSeries (Fin 6) Rat
-abbrev K := FractionRing BaseRing
-
-noncomputable def ctx : Context BaseRing K where
-  emb := algebraMap BaseRing K
-  mark := constantCoeff
-  inj := IsFractionRing.injective BaseRing K
-  unit := fun x hx => isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr hx)
-
-def baseMark : Fin 6 → Rat := ![3,5,6,3,-6,-5/2]
-
-noncomputable def baseSeries (i : Fin 6) : BaseRing := C (baseMark i)+X i
-noncomputable def base : GraphBase K :=
-  ⟨ctx.emb (baseSeries 0),ctx.emb (baseSeries 1),
-    ctx.emb (baseSeries 2),ctx.emb (baseSeries 3),
-    ctx.emb (baseSeries 4),ctx.emb (baseSeries 5)⟩
-
-theorem base_regular (i : Fin 6) : At ctx (ctx.emb (baseSeries i)) (baseMark i) :=
-  ⟨baseSeries i,rfl,by simp [ctx,baseSeries]⟩
 
 -- Only closed rational nonzero goals are decided by this tactic.
 -- All regularity goals are derived by the ring and unit rules.
@@ -53,33 +34,6 @@ local macro "regular_scalar" : tactic =>
     | apply RegularAt.div
     | apply RegularAt.inv
     | decide))
-
-theorem A_regular : At ctx base.A Receiving.anchorBase.A := base_regular 0
-theorem T_regular : At ctx base.T Receiving.anchorBase.T := base_regular 1
-theorem s_regular : At ctx base.s Receiving.anchorBase.s := base_regular 2
-theorem r_regular : At ctx base.r Receiving.anchorBase.r := base_regular 3
-theorem z_regular : At ctx base.z Receiving.anchorBase.z := base_regular 4
-theorem y_regular : At ctx base.y Receiving.anchorBase.y := base_regular 5
-
-theorem w_regular :
-    At ctx base.physical.w Receiving.anchorBase.physical.w := by
-  have hA := A_regular
-  have hT := T_regular
-  have hz := z_regular
-  have hy := y_regular
-  change At ctx (4*base.A*base.T*base.y/(base.A+base.T)^2-base.z)
-    (4*Receiving.anchorBase.A*Receiving.anchorBase.T*Receiving.anchorBase.y/
-      (Receiving.anchorBase.A+Receiving.anchorBase.T)^2-Receiving.anchorBase.z)
-  regular_scalar
-
-theorem c_regular : At ctx base.c Receiving.anchorBase.c := by
-  have hA := A_regular
-  have hT := T_regular
-  have hz := z_regular
-  have hy := y_regular
-  unfold GraphBase.c ActualGraph.cgraph ActualGraph.g0 ActualGraph.g1
-    ActualGraph.q ActualGraph.κbase ActualGraph.pencil
-  regular_scalar
 
 theorem physical_regular (g : Fin 2) (h i j : Fin 4) :
     let b := if g=0 then base.physical else PhysicalSource.flip base.physical

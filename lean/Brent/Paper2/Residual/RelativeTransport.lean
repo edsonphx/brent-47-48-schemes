@@ -1,6 +1,6 @@
 import Brent.Paper2.Residual.RelativeFrame
 import Brent.Paper2.Residual.RelativeAugmentedChart
-import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.ReceivingAnchorData
 import Brent.Paper2.Nonlinear.RegularAt
 
 /-!

@@ -1,4 +1,4 @@
-import Brent.Paper2.Residual.RelativeGraphSource
+import Brent.Paper2.Residual.RelativeGraphSourceCore
 
 /-! Reuse the actual physical and graph gauge regularity proof of
 RelativeTarget at the explicitly lifted moving graph, without

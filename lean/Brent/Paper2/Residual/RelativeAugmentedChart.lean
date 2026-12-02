@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativePairChart
+import Brent.Paper2.Residual.RelativeChartVariables
 import Brent.Paper2.Geometry.ActualReceiverMinor
 
 /-! Include the actual receiver five-minor as the 173rd coordinate.
@@ -42,10 +43,6 @@ theorem minor_zero : receiverMinor (RingHom.id Rat) 0=0 := by
   rw [receiverMinor,h]
   decide
 
-abbrev Free := Fin 6 ⊕ Fin 3
-abbrev Aug := Fin 173
-abbrev Vars := Free ⊕ Aug
-abbrev PS := MvPowerSeries Vars Rat
 
 def augCol (i : Aug) : Fin 176 := ⟨i.val,by omega⟩
 def pairVar (j : Fin 176) : Vars :=

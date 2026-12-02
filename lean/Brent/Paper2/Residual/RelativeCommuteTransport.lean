@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.RelativeFrameAt
+import Brent.Paper2.Residual.RelativeCenteredPair
 
 /-! Simultaneous linear recombination and change of normalizing
 reference preserve pairwise commutativity. This is the precise
