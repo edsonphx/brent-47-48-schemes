@@ -186,3 +186,4 @@ import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Residual.GaussianInverseUniqueness
 import Brent.Paper2.Nonlinear.MarkedDescentNaturality
+import Brent.Arithmetic.RangeSumSupport

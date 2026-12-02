@@ -164,3 +164,6 @@ lean_lib PhysicalSourceNaturalityAudit
 
 @[default_target]
 lean_lib ReceivingAnchorAudit
+
+@[default_target]
+lean_lib RangeSumSupportAudit
