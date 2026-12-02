@@ -149,8 +149,7 @@ theorem separation_mixLeft (b : GraphBase K) (p l m : K) (hne : l≠m)
     (rootJet p m l-rootJet p l m)*mixLeftJet b p l m j =
       mixNum constantHom b (rootJet p m l) j := by
   unfold mixLeftJet mixNum
-  rw [← mul_assoc,separationJet_cancel p l m hne]
-  rfl
+  rw [← mul_assoc,separationJet_cancel p l m hne,one_mul] <;> rfl
 
 /-- Actual left odd coefficient after clearing ONLY the root separation.
 This is a source-level binding of the precise moving coefficient used
