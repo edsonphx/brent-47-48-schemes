@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.MatrixTwoByTwo
 import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.VertexData
 import Brent.Paper2.Residual.CertifiedInverse
@@ -9,7 +10,6 @@ namespace Brent.Paper2.Nonlinear.Receiving
 open PhysicalSource
 open scoped BigOperators
 variable {K : Type*} [Field K] [DecidableEq K]
-abbrev M2 := Matrix (Fin 2) (Fin 2) K
 def cache {n m : Nat} (a : Matrix (Fin n) (Fin m) K) :
     Matrix (Fin n) (Fin m) K :=
   let v := Array.ofFn fun i : Fin n => Array.ofFn fun j : Fin m => a i j
@@ -41,9 +41,6 @@ theorem inv_of_right {n : Nat} (a b : Matrix (Fin n) (Fin n) K) (h : a*b=1) :
     inv a=b := by
   rw [inv,cache_eq]
   exact Residual.InverseReplay.certified_of_right a b h
-def adj (a : M2 (K:=K)) : M2 (K:=K) := !![a 1 1,-a 0 1;-a 1 0,a 0 0]
-def det (a : M2 (K:=K)) : K := a 0 0*a 1 1-a 0 1*a 1 0
-def tr (a : M2 (K:=K)) : K := a 0 0+a 1 1
 structure GraphBase (K : Type*) where
   A : K
   T : K

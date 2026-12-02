@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.BoundaryCorrectionPolynomials
 import Brent.Paper2.Nonlinear.DonorDivisionBoundary
 
 /-! Exact four-variable reduction of the a-boundary row used in
@@ -8,24 +9,6 @@ namespace Brent.Paper2.Nonlinear.Receiving.DonorDivisionBoundary
 open PhysicalSource GraphReflection
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def aN (p : Base K) : K := F p-2*dn p*(p.z+1)*(p.z+2)
-def bN (p : Base K) : K := hn p*p.z*(p.z+2)
-def xN (p : Base K) : K := BN p 1 0
-def alphaN (p : Base K) : K := -(aN p*BN p 0 0+bN p*dn p)
-def betaN (p : Base K) : K := aN p+bN p*BN p 1 1
-def ellN (p : Base K) : K := 2*alphaN p*(p.z+1)+p.z*hn p*betaN p
-def oddN (p : Base K) : M2 :=
-  ((alphaN p+hn p*betaN p)*(p.z+1)) • (1 : M2)-betaN p • ON p
-
-def pN0 (p : Base K) : K :=
-  -(p.z+2)*(p.w+p.z)^2*W p
-def pN1 (p : Base K) : K := pN0 p+ON p 0 0-ON p 1 1
-def oddAN (p : Base K) : M2 :=
-  !![-p.A*ON p 1 0,p.A*pN1 p;-pN0 p,p.A*ON p 1 0]
-
-def frameFactor (p : Base K) : K :=
-  -4*p.A*p.T*p.w*(p.w+p.z)*p.z^2*G p
 
 /-- Independently checked exact determinant factors. -/
 set_option maxRecDepth 1000000 in
@@ -140,9 +123,6 @@ theorem odd_a_frame_entry (p : Base K) (i j : Fin 2) :
     simp [oddAN,pN0,pN1,oddN,ellN,alphaN,betaN,aN,bN,xN,NN,lvN,F,hn,dn,
       BN,ON,adj,det,tr,PhysicalSource.L,W,Matrix.mul_apply,Matrix.sub_apply,
       Matrix.smul_apply,Matrix.one_apply,Fin.sum_univ_two,smul_eq_mul] <;> ring
-
-def boundaryAValue (p : Base K) : M2 :=
-  (F p/(p.A*xN p*lvN p*(p.z+1))) • oddAN p
 
 theorem boundaryA_frame (b : GraphBase K) (u : GraphOpen b) :
     ((gauge b).Vo*(gauge b).J)*boundaryAValue b.physical=
