@@ -1,0 +1,36 @@
+import Brent.Paper2.Nonlinear.DonorEvenResolvent
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.residue
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.etaDen_source
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.etaDen_first
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.etaDen_second
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.residue_first_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.residue_second_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.residue_zero_of_grid
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_zero_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_zero_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_zero_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_zero_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_zero_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_one_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_one_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_one_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_one_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_one_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_one_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_one_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_one_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_one_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_one_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_two_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_two_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_two_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_two_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_two_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_two_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_two_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_two_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_two_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.sample_neg_two_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.residue_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent.even_identity
