@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.EtaCorrectionValue
+import Brent.Paper2.Nonlinear.EtaSource
 import Brent.Paper2.Nonlinear.EtaDivisionData
 import Brent.Paper2.Nonlinear.ReceivingAnchorData
 import Mathlib.Tactic.NormNum
@@ -17,8 +17,6 @@ namespace Brent.Paper2.Nonlinear.Receiving.EtaArchive
 open scoped BigOperators
 
 variable {K : Type*} [Field K]
-
-def actualSource (b : GraphBase K) : Source K := ⟨b,correction b⟩
 
 theorem trace_zero (A T z w : K) (i : Fin 4) :
     slot A T z w i 0+slot A T z w i 3=0 := by
