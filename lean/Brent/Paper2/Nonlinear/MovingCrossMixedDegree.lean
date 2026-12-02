@@ -168,6 +168,9 @@ theorem actual_reduced_mixed_zero (h s : Fin 2) (i j : Fin 8) :
   have he := congrArg CubicReduction.Coeff.ccd
     (movingCubic_fst (physicalBase o) (PhysicalReference.rulingRatio (physicalBase o))
       (graphRoot o) (graphOther o))
+  change (movingCubic (physicalBase o) (PhysicalReference.rulingRatio (physicalBase o))
+    (graphRoot o) (graphOther o)).ccd.fst=
+      (ActualCubic.chartCoeff (physicalBase o) (graphRoot o) (graphOther o)).ccd at he
   have hq : (movingCubic (physicalBase o) (PhysicalReference.rulingRatio (physicalBase o))
       (graphRoot o) (graphOther o)).ccd.fst≠0 :=
     he.symm ▸ Receiving.GraphPivot.graph_ccd_nonzero o

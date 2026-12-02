@@ -22,9 +22,9 @@ set_option maxHeartbeats 0 in
 theorem full_pairing (b : Base K) (u : UnitOpen b) (h : Fin 4) :
     (D b h).transpose*Om b*R b 1=(D b 1).transpose*Om b*R b h := by
   ext i j
-  have hu := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
+  have hu := congrArg (fun M : M4 (K := K) => M (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
     (block_pairing b u h)
-  have hl := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
+  have hl := congrArg (fun M : M4 (K := K) => M (Fin.ofNat 4 i.val) (Fin.ofNat 4 j.val))
     (block_pairing (flip b) u.flip h)
   fin_cases h <;> fin_cases i <;> fin_cases j <;>
     norm_num [D,Om,R,graded,lhs,rhs,leftBase,flip_twice,

@@ -53,7 +53,7 @@ theorem omega_det (b : Base K) :
     (b.A+1)*b.r*b.T*(b.s-1),(b.A+1)*b.r*(b.r+1),0]
   have hk : omega b=SkewProduct.skew k := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [omega,SkewProduct.skew,k]
+    fin_cases i <;> fin_cases j <;> simp [omega,SkewProduct.skew,k] <;> ring
   rw [hk,← SmallDet.det4_eq,SkewProduct.pfaffian_square]
   change _ = _
   rw [show SkewProduct.pf k=-b.T*b.r*(b.A+1)*(b.s+b.r)*(b.s*b.r+1) from omega_pf b]

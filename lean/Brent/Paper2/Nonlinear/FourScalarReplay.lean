@@ -216,9 +216,12 @@ theorem aentry_eval (j : Fin 4) (x : Rat) : (aentry j).eval x = nv j x := by
   have h : (AL.adjugate.map (C : Rat →+* QP)).map (evalRingHom x) = AL.adjugate := by
     ext i k
     simp [Matrix.map_apply]
+  have hadj (A : Matrix (Fin 4) (Fin 4) QP) :
+      A.adjugate.map (evalRingHom x) = (A.map (evalRingHom x)).adjugate :=
+    (evalRingHom x).map_adjugate A
   change ((fourNumerator (AL.adjugate.map (C : Rat →+* QP))
     (AP 1) (AP 2) (AP 3)).map (evalRingHom x)) 0 j = _
-  simp only [fourNumerator, Matrix.map_mul, Matrix.map_sub, Matrix.adjugate_map,
+  simp only [fourNumerator, Matrix.map_mul, Matrix.map_sub, hadj,
     h, block_eval, off_eval, AP_eval, nv]
 
 /-- Exact Newton interpolation of the quotient from x=0,1,2.

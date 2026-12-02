@@ -105,10 +105,10 @@ def tiny (b : Base K) : M4 (K := K) :=
     2*b.s*(b.T*b.r+1),-2*b.r*(b.A*b.s+b.T),
     -2*b.r*(b.A+b.T*b.s),-2*b.A*b.r*(b.T+b.r),b.r]
 
-/-- Independent coefficient blocks. The (2,3) entry is an actual
-source coefficient, not a fitted scalar. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Independent coefficient blocks. The (2,3) entry is an actual
+source coefficient, not a fitted scalar. -/
 theorem z_factor_entry (b : Base K) (i j : Fin 4) :
     b.r*zNumer b i j=zNumer b 2 3*tiny b i j := by
   fin_cases i <;> fin_cases j <;>
