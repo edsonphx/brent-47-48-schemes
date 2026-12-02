@@ -27,7 +27,8 @@ theorem tensor_left_inverse
     tensorLeft a b c * tensorMap A B C=1 := by
   ext i j
   calc
-    _ = (c*C) i.2.2 j.2.2 * (a*A) i.1 j.1 * (b*B) i.2.1 j.2.1 := by
+    _ = (b*B) i.2.1 j.2.1 * (a*A) i.1 j.1 * (c*C) i.2.2 j.2.2 := by
+      -- Distribute in the order of the cyclic tensor indices.
       simp only [Matrix.mul_apply,tensorMap,tensorLeft,Fintype.sum_prod_type,
         Finset.sum_mul,Finset.mul_sum]
       apply Finset.sum_congr rfl
