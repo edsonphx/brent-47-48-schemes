@@ -15,17 +15,33 @@ def sndAdd : DualNumber K →+ K where
   map_zero' := rfl
   map_add' _ _ := rfl
 
+/-- Full square-zero product rule. In particular, the moving matrix
+contributes its derivative against the constant vector. No field or
+cancellation property of the dual-number algebra is used. -/
+theorem snd_mulVec_productRule
+    (A : Matrix (Fin 16) (Fin 16) (DualNumber K))
+    (v : Fin 16 → DualNumber K) :
+    (fun i => (A.mulVec v i).snd)=
+      (A.map jetFst).mulVec (fun i => (v i).snd)+
+      (A.map (fun z => z.snd)).mulVec (fun i => (v i).fst) := by
+  funext i
+  change sndAdd (∑ j, A i j*v j)=
+    (∑ j, (A i j).fst*(v j).snd)+(∑ j, (A i j).snd*(v j).fst)
+  rw [map_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp [DualNumber.snd_mul,smul_eq_mul,mul_comm]
+
 theorem snd_mulVec_zeroBase (A : Matrix (Fin 16) (Fin 16) (DualNumber K))
     (v : Fin 16 → DualNumber K) (hv : ∀ i, (v i).fst=0) :
     (fun i => (A.mulVec v i).snd)=
       (A.map jetFst).mulVec (fun i => (v i).snd) := by
-  funext i
-  change sndAdd (∑ j, A i j*v j)=_
-  rw [map_sum]
-  change (∑ j, (A i j*v j).snd)=∑ j,(A i j).fst*(v j).snd
-  apply Finset.sum_congr rfl
-  intro j _
-  simp [DualNumber.snd_mul,smul_eq_mul,hv j,mul_comm]
+  rw [snd_mulVec_productRule]
+  have hz : (A.map (fun z => z.snd)).mulVec (fun i => (v i).fst)=0 := by
+    funext i
+    change (∑ j, (A i j).snd*(v j).fst)=0
+    simp [hv]
+  rw [hz,add_zero]
 
 theorem fst_mulVec_zeroBase (A : Matrix (Fin 16) (Fin 16) (DualNumber K))
     (v : Fin 16 → DualNumber K) (hv : ∀ i, (v i).fst=0) :
