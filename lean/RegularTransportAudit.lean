@@ -1,5 +1,11 @@
+import Brent.Paper2.Nonlinear.CommonReferenceSandwich
+import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
+import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
+import Brent.Paper2.Nonlinear.SpecializedMinorKernel
+import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
 import Brent.Paper2.Nonlinear.RegularValueTransport
 import Brent.Paper2.Nonlinear.RegularMatrixTransport
+import Brent.Paper2.Archive.Ambient.SeriesJets
 
 /-! Focused transitive trust audit for the regular-value transport.
 This audit does not assert that the physical graph tangent obligations
@@ -33,3 +39,66 @@ or the final DPS48 dimension theorem have been discharged. -/
 #print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_det
 #print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_det_unit
 #print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_inverse_eq
+
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_mul
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_C
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_X
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_C
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_fst
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_snd
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.first_eq_of_fraction
+#print axioms Brent.Paper2.Archive.AmbientChart.SeriesJets.jet_eval_constant
+
+-- Common references, determinant jets, localization and ordered-root motion.
+#check @Brent.Paper2.Nonlinear.CommonReferenceSandwich.sandwich_of_common_reference
+#print axioms Brent.Paper2.Nonlinear.CommonReferenceSandwich.sandwich_of_common_reference
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet_smul
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet_smul
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet_add
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.matrixJet_add
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_fst
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_fst
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_cofactor
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_cofactor
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_tangent_sub
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_tangent_sub
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_tangent_proportional
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_tangent_proportional
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_tangent_equal
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.determinant_tangent_equal
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_tangent_equal
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_tangent_equal
+#check @Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_determinant_equal
+#print axioms Brent.Paper2.Nonlinear.DiagonalDeterminantJet.pencil_determinant_equal
+#check @Brent.Paper2.Nonlinear.LocalizedPolynomialTransport.eval₂_of_generic_eq
+#print axioms Brent.Paper2.Nonlinear.LocalizedPolynomialTransport.eval₂_of_generic_eq
+#check @Brent.Paper2.Nonlinear.RankSpecialization.kernel_of_specialized_minor
+#print axioms Brent.Paper2.Nonlinear.RankSpecialization.kernel_of_specialized_minor
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootJet
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootJet
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.constantJet
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.constantJet
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot_sum
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot_sum
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot_prod
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot_prod
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot_equation
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootDot_equation
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootJet_sum
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootJet_sum
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootJet_prod
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.rootJet_prod
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.scalarJetInv
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.scalarJetInv
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.scalarJetInv_mul
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.scalarJetInv_mul
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.jetFst
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.jetFst
+#check @Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.jetFst_apply
+#print axioms Brent.Paper2.Nonlinear.OrderedRootDualAlgebra.jetFst_apply

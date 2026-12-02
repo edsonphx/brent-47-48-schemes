@@ -42,7 +42,7 @@ noncomputable def factor (d : CoreData) (x : FactorSlot) : MvPolynomial (Vars d)
   else MvPolynomial.X (.inr ⟨x,h⟩)
 
 noncomputable def liftBase (d : CoreData) : MvPolynomial Base Rat →+* MvPolynomial (Vars d) Rat :=
-  (MvPolynomial.rename (Sum.inl : Base → Vars d)).toRingHom
+  (MvPolynomial.rename Sum.inl).toRingHom
 
 noncomputable def residual (d : CoreData) (e : CoreEquation) : MvPolynomial (Vars d) Rat :=
   liftBase d (d.denominator e) *
@@ -83,9 +83,6 @@ theorem dimension_nine (d : CoreData) (hs)
     (hP : P < c.head) (hLen : c.length = 8)
     (hupper : ringKrullDim (LocalRing d hs) ≤ 9) :
     ringKrullDim (LocalRing d hs) = 9 := by
-  apply le_antisymm hupper
-  have h := Order.LTSeries.length_le_krullDim (c.cons P hP)
-  rw [RelSeries.cons_length,hLen] at h
-  exact h
+  exact Geometry.core_nine_from_chain (A := LocalRing d hs) P c hLen hP hupper
 
 end Brent.Paper2.Core

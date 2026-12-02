@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.SpecializedMinorKernel
 import Brent.Paper2.Nonlinear.OddRulingRank
 import Brent.Paper2.Nonlinear.CrossRank
 
@@ -7,27 +8,6 @@ the same coefficient ring. A lift of the operator entries, rather
 than a lift of an integer rank receipt, is required. -/
 namespace Brent.Paper2.Nonlinear.RankSpecialization
 open scoped BigOperators
-
-theorem kernel_of_specialized_minor {R K F : Type*}
-    [CommRing R] [Field K] [Field F] {m n : Nat}
-    (s : R →+* F) (j : R →+* K) (hj : Function.Injective j)
-    (M : Matrix (Fin m) (Fin n) R) (rows : Fin n → Fin m)
-    (hminor : ((M.submatrix rows id).map s).det≠0)
-    (v : Fin n → K) (hv : (M.map j).mulVec v=0) : v=0 := by
-  have hR : (M.submatrix rows id).det≠0 := by
-    intro hz
-    apply hminor
-    rw [← RingHom.map_det, RingHom.mapMatrix_apply,hz,map_zero]
-  have hK : ((M.submatrix rows id).map j).det≠0 := by
-    intro hz
-    apply hR
-    apply hj
-    rw [map_zero,RingHom.map_det,RingHom.mapMatrix_apply]
-    exact hz
-  have hm : ((M.submatrix rows id).map j).mulVec v=0 := by
-    funext i
-    exact congrFun hv (rows i)
-  exact Closure.mulVec_zero_of_unit_det _ (isUnit_iff_ne_zero.mpr hK) _ hm
 
 theorem odd_kernel {R K : Type*} [CommRing R] [Field K]
     (s : R →+* OddRuling.F) (j : R →+* K) (hj : Function.Injective j)

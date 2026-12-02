@@ -9,3 +9,75 @@ rev = "5e932f97dd25535344f80f9dd8da3aab83df0fe6"
 
 [[lean_lib]]
 name = "Brent"
+
+[[lean_lib]]
+name = "GraphCommutatorAxiomAudit"
+
+[[lean_lib]]
+name = "ResidualClosureAxiomAudit"
+
+[[lean_lib]]
+name = "SpectralDescentAxiomAudit"
+
+[[lean_lib]]
+name = "FormalDimensionRankAxiomAudit"
+
+[[lean_lib]]
+name = "FormalSliceGeometryAxiomAudit"
+
+[[lean_lib]]
+name = "ResidualOperatorAxiomAudit"
+
+[[lean_lib]]
+name = "SpectralGraphReductionAxiomAudit"
+
+[[lean_lib]]
+name = "InverseFactorCancellationAudit"
+
+[[lean_lib]]
+name = "SpectralGraphOperatorsAudit"
+
+[[lean_lib]]
+name = "ParityBlockAssemblyAudit"
+
+[[lean_lib]]
+name = "RationalClosedPointAudit"
+
+[[lean_lib]]
+name = "RegularMatrixJetTransportAudit"
+
+[[lean_lib]]
+name = "RegularPolynomialTransportAudit"
+
+[[lean_lib]]
+name = "RegularReferenceSandwichAudit"
+
+[[lean_lib]]
+name = "SpectralSimpleRootProjectorsAudit"
+
+[[lean_lib]]
+name = "SpectralTransferFromGraphAudit"
+
+[[lean_lib]]
+name = "AffineReferenceInverseAudit"
+
+[[lean_lib]]
+name = "GeometricPullbackAudit"
+
+[[lean_lib]]
+name = "GraphClosureFoundationsAudit"
+
+[[lean_lib]]
+name = "OddGraphJetRowsAudit"
+
+[[lean_lib]]
+name = "SparseAlternatingInverseAudit"
+
+[[lean_lib]]
+name = "OrderedEigenframeAudit"
+
+[[lean_lib]]
+name = "OrderedJacobianAudit"
+
+[[lean_lib]]
+name = "BrentAxiomAudit"

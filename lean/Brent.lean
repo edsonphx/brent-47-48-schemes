@@ -24,227 +24,140 @@ import Brent.Paper2.GraphQuartic
 import Brent.Paper2.Graph.DoubleCover
 import Brent.Paper2.CoreData.Chart
 import Brent.Paper2.Spectral.Marked.Bindings
-
 import Brent.Paper2.Spectral.UnitAnchors
 import Brent.Paper2.Spectral.Marked.Recover0
 import Brent.Paper2.Spectral.Marked.Recover1
-
 import Brent.Paper2.Spectral.RootPolynomial
 import Brent.Paper2.Spectral.Eigenframe
-
 import Brent.Paper2.Spectral.HenselStep
 import Brent.Paper2.Spectral.PairedImage
-
 import Brent.Paper2.Spectral.AdicRoot
 import Brent.Paper2.Geometry.Specialization
-
 import Brent.Paper2.Spectral.Marked.RootLift0
 import Brent.Paper2.Spectral.Marked.RootLift1
-
 import Brent.Paper2.Spectral.Marked.FrameLift0
 import Brent.Paper2.Spectral.Marked.FrameLift1
-
 import Brent.Paper2.Residual.Pullback
 import Brent.Paper2.Residual.MixedStack
-
 import Brent.Paper2.Residual.Close84
 import Brent.Paper2.Graph.RelativeDerivative
 import Brent.Paper2.Graph.MarkedBaseJacobian
-
 import Brent.Paper2.Residual.GroupBinding
-
 import Brent.Paper2.Ambient.NormalJacobian
 import Brent.Paper2.Ambient.SliceIdeal
 import Brent.Paper2.Ambient.TransportODE
 import Brent.Paper2.Ambient.RationalCausality
 import Brent.Paper2.Graph.RelativeFormalLift
 import Brent.Paper2.Geometry.LocalDimensionTransfer
-
 import Brent.Paper2.CoreData.RankAuditRaw
 import Brent.Paper2.CoreData.RankAuditCandidate
 import Brent.Paper2.Spectral.Marked.Rank0
 import Brent.Paper2.Spectral.Marked.Rank1
 import Brent.Paper2.Geometry.SchurWitness
-
 import Brent.Paper2.Ambient.MarkedTensorMap
-
 import Brent.Paper2.Ambient.FixedCoreEquations
-
 import Brent.Paper2.Geometry.DPS48FinalComposition
-
 import Brent.Paper2.Orbit.DPS48Lower
-
 import Brent.Paper2.CoreData.AnchoredTangentRank
-
 import Brent.Paper2.Spectral.Marked.PhysicalMinor
-
 import Brent.Paper2.CoreData.RelativeAnchorTarget
 import Brent.Paper2.Residual.AugmentedRank
 import Brent.Paper2.Spectral.Marked.PhysicalMinorRational
-
 import Brent.Paper2.CoreData.RelativeGrading
-
 import Brent.Paper2.CoreData.RelativeRankNormal
-
 import Brent.Paper2.Spectral.RelativeMoving101
 import Brent.Paper2.Spectral.TransferJacobian
-
 import Brent.Paper2.Spectral.RelativeMovingRank101
-
 import Brent.Paper2.Residual.ActualAnchorRank84
-
 import Brent.Paper2.Residual.ActualAnchorVertical
-
 import Brent.Paper2.Nonlinear.SkewProduct
 import Brent.Paper2.Nonlinear.DonorInverse
 import Brent.Paper2.Nonlinear.RulingEuclid
-
 import Brent.Paper2.Archive.TransportRestore
-
 import Brent.Paper2.Archive.Transport.ActualFlow
-
 import Brent.Paper2.Archive.SectionBinding.Certified
-
 import Brent.Paper2.Archive.NormalizedBaseMap
-
 import Brent.Paper2.Nonlinear.OddRulingRank
-
 import Brent.Paper2.Nonlinear.CrossRank
-
 import Brent.Paper2.Nonlinear.SkewDet
 import Brent.Paper2.Nonlinear.RankSpecialization
-
 import Brent.Paper2.Nonlinear.VertexRational
-
 import Brent.Paper2.Nonlinear.OddJetRank
-
 import Brent.Paper2.Nonlinear.RulingDegree
 import Brent.Paper2.Nonlinear.CommutatorIdentities
-
 import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
-
 import Brent.Paper2.Nonlinear.Pairing
-
 import Brent.Paper2.Nonlinear.NormalizedPairing
 import Brent.Paper2.Nonlinear.AffineReferenceInverse
 import Brent.Paper2.Nonlinear.RankWitnessCubic
-
 import Brent.Paper2.Archive.Ambient.Outer
-
 import Brent.Paper2.Archive.Ambient.Embedding
-
 import Brent.Paper2.Archive.Ambient.ResidualSound
-
 import Brent.Paper2.Archive.Ambient.ForwardLift
-
 import Brent.Paper2.Archive.Ambient.CatalogueBinding
-
 import Brent.Paper2.Archive.Ambient.SourceRank
 import Brent.Paper2.Archive.Ambient.ProjectedRank
-
 import Brent.Paper2.Archive.Ambient.IntegerRank
 import Brent.Paper2.Archive.Ambient.ReverseLift
-
 import Brent.Paper2.Archive.Ambient.NormalComplement
-
 import Brent.Paper2.Archive.Ambient.NormalJets
-
 import Brent.Paper2.Archive.Ambient.FormalElimination
-
 import Brent.Paper2.Archive.Ambient.SourceJets
-
 import Brent.Paper2.Archive.Ambient.SymmetrySourceJet
-
 import Brent.Paper2.Archive.Ambient.CoordinateInverse
 import Brent.Paper2.Archive.Ambient.ScaledSymmetryIdeal
-
 import Brent.Paper2.Archive.Ambient.AmbientFormalQuotient
-
 import Brent.Paper2.Archive.QRingTransportFactors
-
 import Brent.Paper2.Archive.QRingResidualTransport
-
 import Brent.Paper2.Archive.ActualOffshellTransport
 import Brent.Paper2.Archive.AnchorNormalization
-
 import Brent.Paper2.Archive.SeriesCurry
-
 import Brent.Paper2.Archive.SixthLine.Flow
-
 import Brent.Paper2.Archive.SixthLine.ResidualBinding
-
 import Brent.Paper2.Nonlinear.OriginalTotal
 import Brent.Paper2.Nonlinear.EvenBoundaryDet
-
 import Brent.Paper2.Nonlinear.ReceivingMap
-
 import Brent.Paper2.Nonlinear.ReceivingAnchor
 import Brent.Paper2.Nonlinear.BoundaryPlane
-
 import Brent.Paper2.Nonlinear.ParityFactors
-
 import Brent.Paper2.Nonlinear.OrderedFactorTheorem
-
 import Brent.Paper2.Nonlinear.CommonGaugeBinding
-
 import Brent.Paper2.Spectral.RiccatiExact
 import Brent.Paper2.Residual.QuadricAnchor
-
 import Brent.Paper2.Nonlinear.CubicSourceBinding
 import Brent.Paper2.Spectral.RelativeIdeal
-
 import Brent.Paper2.Nonlinear.EtaArchive
-
 import Brent.Paper2.Residual.GraphAnchor
 import Brent.Paper2.Geometry.CommonTotalFrame
-
 import Brent.Paper2.Residual.CertifiedInverse
-
 import Brent.Paper2.Nonlinear.RootFreeEven
-
 import Brent.Paper2.Nonlinear.ReceiverRank
-
 import Brent.Paper2.Geometry.ActualReceiverMinor
-
 import Brent.Paper2.Residual.RationalNormal
-
 import Brent.Paper2.Residual.RationalAnchorPhysical
-
 import Brent.Paper2.Residual.ActualRelativeClosure
-
 import Brent.Paper2.Residual.RationalGraphAnchor
-
 import Brent.Paper2.Spectral.GraphOperators
 import Brent.Paper2.Spectral.QuadricPlane
-
 import Brent.Paper2.Spectral.JointProjectors
 import Brent.Paper2.Spectral.CoefficientDescent
-
 import Brent.Paper2.Spectral.GraphFamilyMembership
-
 import Brent.Paper2.Spectral.TransferFromGraph
-
 import Brent.Paper2.Spectral.ActualGraphAnchor
-
 import Brent.Paper2.Spectral.CanonicalTargetIdentities
-
 import Brent.Paper2.Spectral.ProjectorTransport
 import Brent.Paper2.Spectral.JointGraphCoordinates
 import Brent.Paper2.Spectral.CanonicalQuadricPlane
-
 import Brent.Paper2.Spectral.GraphComplement
 import Brent.Paper2.Spectral.MarkedJointOperators
 import Brent.Paper2.Spectral.InvariantProjectors
-
 import Brent.Paper2.Spectral.MarkedGraphSplit
 import Brent.Paper2.Spectral.IntertwinerDimension
 import Brent.Paper2.Spectral.MarkedProjectorTrace
 import Brent.Paper2.Spectral.IntertwinerFormalCoordinates
-
 import Brent.Paper2.Spectral.BlockCoefficientMap
 import Brent.Paper2.Spectral.MovingGraphChart
 import Brent.Paper2.Spectral.ActualMovingGraph
-
 import Brent.Paper2.Spectral.QuadricOperatorFamily
 import Brent.Paper2.Spectral.FormalJointProjectors
 import Brent.Paper2.Spectral.FormalSpectralRoots
@@ -254,7 +167,6 @@ import Brent.Paper2.Spectral.FormalGraphRecovery
 import Brent.Paper2.Residual.PhysicalGroupPullback
 import Brent.Paper2.Residual.PhysicalCoefficientMark
 import Brent.Paper2.Residual.ClosureFromGraphFamilies
-
 import Brent.Paper2.Spectral.FormalTargetPlane
 import Brent.Paper2.Spectral.TargetSpanRebase
 import Brent.Paper2.Spectral.LowerCanonicalTarget
@@ -262,13 +174,11 @@ import Brent.Paper2.Spectral.TargetSpanDescent
 import Brent.Paper2.Spectral.FormalTargetData
 import Brent.Paper2.Spectral.FixedTargetFamily
 import Brent.Paper2.Spectral.FixedTransferFamily
-
 import Brent.Paper2.Nonlinear.RegularAt
 import Brent.Paper2.Residual.RelativePairChart
 import Brent.Paper2.Residual.RelativeAugmentedChart
 import Brent.Paper2.Residual.RelativePivotHull
 import Brent.Paper2.Residual.RelativeTarget
-
 import Brent.Paper2.Residual.RelativeVerticalRank
 import Brent.Paper2.Residual.RelativeDivisor
 import Brent.Paper2.Residual.RelativeSourceRank
@@ -368,7 +278,6 @@ import Brent.Paper2.Geometry.AbsoluteParameterDominance
 import Brent.Paper2.Geometry.CatalogueSparseEquiv
 import Brent.Paper2.Nonlinear.CubicIrreducibilityWitness
 import Brent.Paper2.Residual.AlternateFrameIntegration
-
 import Brent.Paper2.Nonlinear.ActualDonorDivision
 import Brent.Paper2.Nonlinear.ActualDonorUnits
 import Brent.Paper2.Nonlinear.DonorDivisionActualCoefficients
@@ -400,26 +309,19 @@ import Brent.Paper2.Geometry.GenericReceivingNaturality
 import Brent.Paper2.Geometry.GenericZeroSection
 import Brent.Paper2.Nonlinear.ReceivingZeroSection
 import Brent.Paper2.Nonlinear.RegularOver
-
 import Brent.Paper2.Residual.ActualOddElimination
-
 import Brent.Paper2.Residual.ActualReceiverAffine
-
 import Brent.Paper2.Residual.ActualReceiverRemainder
-
 import Brent.Paper2.Residual.ActualReceiverBlockCertificate
-
 import Brent.Paper2.Geometry.AbsoluteJointCover
 import Brent.Paper2.Geometry.AbsolutePencilCommutation
 import Brent.Paper2.Geometry.AbsoluteOrderedRecovery
 import Brent.Paper2.Geometry.AbsoluteAnchoredFactors
 import Brent.Paper2.Geometry.AbsoluteCoreRecovery
-
 import Brent.Paper2.Geometry.AbsoluteCommonCover
 import Brent.Paper2.Geometry.AbsoluteTotalRegular
 import Brent.Paper2.Geometry.AbsoluteRawTotal
 import Brent.Paper2.Geometry.AbsoluteCommonTotal
-
 import Brent.Paper2.Nonlinear.GraphTangentClosed
 import Brent.Paper2.Geometry.AbsoluteRecoveredFactors
 import Brent.Paper2.Geometry.AbsolutePencilBinding
@@ -428,13 +330,11 @@ import Brent.Paper2.Residual.ActualRulingClosed
 import Brent.Paper2.Geometry.ActualJacobianKernelData
 import Brent.Paper2.Geometry.ActualJacobianRank
 import Brent.Paper2.Geometry.MarkedCoreFrameBridge
-
 import Brent.Paper2.Geometry.MovingCoreFrameAnchors
 import Brent.Paper2.Geometry.ActualCoreDimension
 import Brent.Paper2.Residual.ActualReceiverCyclic
 import Brent.Paper2.Residual.ActualRulingBinding
 import Brent.Paper2.Residual.RulingSquareReconciliation
-
 import Brent.Paper2.Geometry.MovingCoreFrameData
 import Brent.Paper2.Geometry.MovingCoreFrameCleared
 import Brent.Paper2.Geometry.MovingCoreFrameChecks
@@ -446,15 +346,10 @@ import Brent.Paper2.Geometry.MovingCoreSlice
 import Brent.Paper2.Geometry.MovingCoreSliceInverse
 import Brent.Paper2.Geometry.MovingCoreDimensionTransfer
 import Brent.Paper2.Residual.ActualFirstJet
-
 import Brent.Paper2.Nonlinear.PolynomialRankTransfer
-
 import Brent.Paper2.Nonlinear.CrossPolynomialOperator
-
 import Brent.Paper2.Nonlinear.CrossProjectorBinding
-
 import Brent.Paper2.Nonlinear.ActualDonorCancellation
-
 import Brent.Paper2.Nonlinear.ActualOddRulingDegree
 import Brent.Paper2.Nonlinear.ActualOddInfinity
 import Brent.Paper2.Residual.ActualReceiverFinalComposition
@@ -587,7 +482,6 @@ import Brent.Paper2.Nonlinear.GraphClosureOddJet
 import Brent.Paper2.Nonlinear.GraphClosurePhysicalJet
 import Brent.Paper2.Nonlinear.CrossCommonPivotSwap
 import Brent.Paper2.Nonlinear.GenericCrossRank128
-
 import Brent.Paper2.Nonlinear.MarkedReceivingFrontier
 import Brent.Paper2.Nonlinear.AffineReceivingNormalization
 import Brent.Paper2.Nonlinear.RegularMatrixTransport
@@ -676,3 +570,82 @@ import Brent.Paper2.Nonlinear.SourceTangentWeightedSymmetry
 import Brent.Paper2.Nonlinear.CofactorPencilEntries
 import Brent.Paper2.Nonlinear.SourceTangentPencilAdjugates
 import Brent.Paper2.Nonlinear.SourceTangentPencilWords
+import Brent.AffineGerm
+import Brent.Census.Minors
+import Brent.Deformations
+import Brent.Differential
+import Brent.Formal.PowerSeriesAdic
+import Brent.Formal.PowerSeriesNoetherian
+import Brent.Formal.SeriesJet
+import Brent.LocalDimension
+import Brent.LocalHomDimension
+import Brent.Paper2.Ambient.CausalODE
+import Brent.Paper2.Ambient.Elimination
+import Brent.Paper2.Ambient.FundamentalMatrix
+import Brent.Paper2.Ambient.QSeriesIntegral
+import Brent.Paper2.Ambient.QSeriesODE
+import Brent.Paper2.Ambient.QSeriesRational
+import Brent.Paper2.Ambient.QSeriesUniqueness
+import Brent.Paper2.Ambient.QuotientTransfer
+import Brent.Paper2.Ambient.SeriesIntegral
+import Brent.Paper2.Archive.Ambient.PolynomialJets
+import Brent.Paper2.Archive.Ambient.SeriesJets
+import Brent.Paper2.Archive.SparsePullback
+import Brent.Paper2.Archive.SparseRat
+import Brent.Paper2.CoreData.Dictionary
+import Brent.Paper2.CoreData.Section
+import Brent.Paper2.Data
+import Brent.Paper2.Geometry.CoordinatePrimeChain
+import Brent.Paper2.Geometry.FormalFamilyChain
+import Brent.Paper2.Geometry.FullRankFamily
+import Brent.Paper2.Geometry.LocalArc
+import Brent.Paper2.Graph.MarkedBaseLines
+import Brent.Paper2.Graph.SimpleZero
+import Brent.Paper2.GraphAlgebra.Basic
+import Brent.Paper2.Jacobian
+import Brent.Paper2.Nonlinear.CofactorCommutation
+import Brent.Paper2.Nonlinear.CofactorPairing
+import Brent.Paper2.Nonlinear.CommonReferenceSandwich
+import Brent.Paper2.Nonlinear.CubicSmooth
+import Brent.Paper2.Nonlinear.DiagonalDeterminantJet
+import Brent.Paper2.Nonlinear.InverseFactorCancellation
+import Brent.Paper2.Nonlinear.LocalizedPolynomialTransport
+import Brent.Paper2.Nonlinear.MatrixPairing
+import Brent.Paper2.Nonlinear.ModularRegularAtCore
+import Brent.Paper2.Nonlinear.OddGraphJetRows
+import Brent.Paper2.Nonlinear.OddRulingData
+import Brent.Paper2.Nonlinear.OrderedRootDualAlgebra
+import Brent.Paper2.Nonlinear.PairingOpen
+import Brent.Paper2.Nonlinear.ParityBlockAssembly
+import Brent.Paper2.Nonlinear.PhysicalSource
+import Brent.Paper2.Nonlinear.RegularDualNumberTransport
+import Brent.Paper2.Nonlinear.RegularValueTransport
+import Brent.Paper2.Nonlinear.SparseAlternatingInverse
+import Brent.Paper2.Nonlinear.SpecializedMinorKernel
+import Brent.Paper2.Nonlinear.VertexFactorization
+import Brent.Paper2.Nonlinear.WeightedCofactor
+import Brent.Paper2.Nonlinear.WeightedReferenceCommutation
+import Brent.Paper2.PackedField
+import Brent.Paper2.Residual.ActualAnchorCoefficient
+import Brent.Paper2.Residual.ActualAnchorData
+import Brent.Paper2.Residual.ActualAnchorGroups
+import Brent.Paper2.Residual.CoefficientMatrix
+import Brent.Paper2.Residual.CommutatorVariation
+import Brent.Paper2.Residual.InverseReplay
+import Brent.Paper2.Residual.LinearOperators
+import Brent.Paper2.Residual.ModularMinor
+import Brent.Paper2.Residual.OmissionClosure
+import Brent.Paper2.Residual.RationalReduction
+import Brent.Paper2.Spectral.AdicNewton
+import Brent.Paper2.Spectral.CharpolyLift
+import Brent.Paper2.Spectral.CompleteEigenframe
+import Brent.Paper2.Spectral.GraphTransport
+import Brent.Paper2.Spectral.MatrixPolynomial
+import Brent.Paper2.Spectral.OrderedRootLift
+import Brent.Paper2.Spectral.PairedFrames
+import Brent.Paper2.Spectral.PolynomialCongruence
+import Brent.Paper2.Spectral.ProjectorReduction
+import Brent.Paper2.Spectral.SplitRoots
+import Brent.Paper2.Spectral.SquareZeroTaylor
+import Brent.RankCertificate
+import Brent.RankReplay

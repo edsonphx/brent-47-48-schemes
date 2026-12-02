@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.InverseReplay
+import Mathlib.Tactic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
 

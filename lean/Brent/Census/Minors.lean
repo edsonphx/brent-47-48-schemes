@@ -7,8 +7,6 @@ import Mathlib.Data.Set.Card
 /-!
 # Rank and minors
 
-DRAFT, NOT YET COMPILED.
-
 Over a field, a matrix has rank at most `r` if and only if all its `(r + 1) × (r + 1)` minors
 vanish. `RankBound.det_submatrix_eq_zero_of_rank_lt` is the easy direction; this file proves the
 other one (`exists_minor_ne_zero`): if the rank is at least `n`, some `n × n` minor is nonzero.

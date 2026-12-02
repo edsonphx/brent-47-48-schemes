@@ -2,7 +2,7 @@ import Brent.Paper2.Residual.ActualAnchorGroups
 namespace Brent.Paper2.Residual.ActualAnchor
 open Brent.Paper2.Spectral
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def error (e : Fin 84) (k : I) : M :=
   let n := omitted e
   let l : I := Fin.ofNat 8 (n.val/32)

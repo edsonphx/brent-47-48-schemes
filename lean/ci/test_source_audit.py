@@ -11,7 +11,7 @@ import unittest
 SCANNER = pathlib.Path(__file__).with_name("source_audit.py")
 
 class SourceAuditTests(unittest.TestCase):
-    def audit(self, snippet):
+    def audit(self, snippet, audit_name="MarkedReceivingIntegrationAudit.lean"):
         with tempfile.TemporaryDirectory() as work:
             root = pathlib.Path(work)
             ci = root / "lean/ci"
@@ -24,7 +24,7 @@ class SourceAuditTests(unittest.TestCase):
                 "import Brent.Paper2.Nonlinear.MarkedReceivingFrontier\n")
             (root / "lean/Brent.lean").write_text(
                 "import Brent.Paper2.Nonlinear.MarkedReceivingFrontier\n")
-            (root / "lean/MarkedReceivingIntegrationAudit.lean").write_text(snippet)
+            (root / "lean" / audit_name).write_text(snippet)
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
             subprocess.run(["git", "add", "lean"], cwd=root, check=True)
             subprocess.run(["git", "-c", "user.name=Audit Test", "-c",
@@ -52,6 +52,16 @@ class SourceAuditTests(unittest.TestCase):
                 code, report = self.audit("#print axioms frontier\n" + snippet)
                 self.assertEqual(code, 1)
                 self.assertEqual(len(report["blocking_candidates"]), 1)
+
+    def test_production_collector_field_is_not_an_axiom_declaration(self):
+        snippet = "  for dependency in state.axioms do\n"
+        code, report = self.audit(snippet, "BrentAxiomAudit.lean")
+        self.assertEqual(code, 0)
+        self.assertEqual(report["blocking_candidates"], [])
+        code, _ = self.audit(snippet)
+        self.assertEqual(code, 1)
+        code, _ = self.audit(snippet + "axiom fake : True\n", "BrentAxiomAudit.lean")
+        self.assertEqual(code, 1)
 
 if __name__ == "__main__":
     unittest.main()

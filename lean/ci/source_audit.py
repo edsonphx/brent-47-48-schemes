@@ -54,7 +54,13 @@ for m,f in mods.items():
         # An axiom dependency query is not an axiom declaration. Exempt only
         # the exact `axioms` token of the command, never the file or line.
         query=re.match(r"^\s*#print[ \t]+(axioms)\b",l)
+        # The production kernel audit reads the existing Lean collector field;
+        # this exact field access is not a declaration or a trust-gate bypass.
+        collector_field = (re.match(r"^\s*for dependency in state\.(axioms) do\s*$", l)
+                           if f == "lean/BrentAxiomAudit.lean" else None)
         for x in tokens.finditer(l):
+            if collector_field and x.span()==collector_field.span(1):
+                continue
             if query and x.span()==query.span(1):
                 audit_commands.append([f,n,x[0]])
             else:

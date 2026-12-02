@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.Field.Defs
 
 /-! Compact exact factorization of the four polynomials
 polynomial_T0 from source160.json and the sixteen entries of
