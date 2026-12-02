@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Pure-Python replica of `Brent.Paper2.Nonlinear.OddJet.minor` over ZMod 1021.
 
+The matrix helpers are shared with `oddruling_model.py` (ZMod 1013) through
+`use_modulus`.
+
 Every function mirrors the Lean definition of the same name in
 `OddJetOperator.lean` and `CrossRuling.lean`; `Fin.ofNat n x` is `x % n`.
 The replica is untrusted: Lean re-evaluates each entry in the kernel.
@@ -10,7 +13,7 @@ import re
 from fractions import Fraction
 from pathlib import Path
 
-P = 1021
+P = 1021  # rebound by use_modulus
 ROOT = Path(__file__).resolve().parent.parent
 NONLINEAR = ROOT / "Brent/Paper2/Nonlinear"
 
@@ -119,6 +122,15 @@ def Rk(k):
 
 OM = [[val(259 + 8 * i + j) for j in range(8)] for i in range(8)]
 ZM = [[val(323 + 8 * i + j) for j in range(8)] for i in range(8)]
+
+
+def use_modulus(p):
+    """Rebind the field and the constants read from `OddRulingData.raw`."""
+    global P, A, CG, PP, OM, ZM
+    P = p
+    A, CG, PP = val(0), val(1), val(2)
+    OM = [[val(259 + 8 * i + j) for j in range(8)] for i in range(8)]
+    ZM = [[val(323 + 8 * i + j) for j in range(8)] for i in range(8)]
 
 
 def block(a, g):
