@@ -73,7 +73,8 @@ theorem graph_sample_certificate (o : Fin 2) :
   refine ⟨hs,?_,?_⟩
   · intro i
     exact samples_onCurve z h d i
-  · exact regular_ne o (matrix_det (context o) (sampleMatrix_at (context o) hs)) (by decide)
+  · exact regular_ne o (matrix_det (context o) (sampleMatrix_at (context o) hs))
+      original_anchor_sample_det_ne
 
 theorem gp_at (o : Fin 2) (n : Fin 6) : PointAt (context o) (gp o n) (gp0 n) :=
   (graph_sample_certificate o).1 n

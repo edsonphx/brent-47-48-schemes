@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphCertificate
 import Brent.Paper2.Nonlinear.GraphSecantCurveMembership
+import Brent.Paper2.Nonlinear.GraphAnchorSampleDeterminant
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsGraph
 
 /-! Exact C161 curve samples by the chord construction. Residue
@@ -136,7 +137,8 @@ theorem actual_sample_certificate (o : Fin 2) :
   constructor
   · intro i
     exact samples_onCurve z h d i
-  · exact generic_ne (matrix_det (ctx o) (sampleMatrix_at (ctx o) hs)) (by decide)
+  · exact generic_ne (matrix_det (ctx o) (sampleMatrix_at (ctx o) hs))
+      original_anchor_sample_det_ne
 
 end OriginalField
 end

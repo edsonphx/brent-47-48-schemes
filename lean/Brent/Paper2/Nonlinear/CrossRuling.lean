@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.CrossRulingReferenceStructure
 import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
+import Brent.Paper2.Residual.GaussianInverseProgram
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Notation
 

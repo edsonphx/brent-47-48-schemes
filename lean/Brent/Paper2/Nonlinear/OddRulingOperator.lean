@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.SmallDet
 import Brent.Paper2.Nonlinear.OddRulingData
+import Brent.Paper2.Residual.GaussianInverseProgram
 import Mathlib.Tactic.NormNum
 
 /-! The actual 448-column odd--odd coefficient operator. The seven
