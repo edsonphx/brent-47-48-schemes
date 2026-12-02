@@ -57,7 +57,10 @@ theorem receiver_fixed_gauge (b : GraphBase K) (u : UnitOpen b.physical)
   unfold fixedGauge
   rw [← mul_assoc, NormalizedPairing.all_normalized b.physical u
     _ _ _ (inv_right _ hd) (inv_right _ hR) (inv_left _ hO) h]
-  rw [mul_assoc, mul_assoc, inv_right _ hO, mul_one, ← mul_assoc]
+  calc
+    _ = inv (Om b.physical)*(D b.physical h*inv (D b.physical 1)).transpose*
+        (Om b.physical*inv (Om b.physical)) := by noncomm_ring
+    _ = _ := by rw [inv_right _ hO,mul_one]
 
 theorem gauge_congruence (b : GraphBase K)
     (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0) :
@@ -68,7 +71,7 @@ theorem gauge_congruence (b : GraphBase K)
   rw [Matrix.transpose_mul,PhysicalReference.omega_skew,Matrix.transpose_one,
     Matrix.mul_neg] at h2
   have h3 : (inv (Om b.physical)).transpose*Om b.physical=-(1 : M8 (K:=K)) := by
-    linear_combination h2
+    exact neg_eq_iff_eq_neg.mp h2
   have h4 := congrArg Matrix.transpose h1
   rw [Matrix.transpose_mul] at h4
   unfold fixedK weightedZ
@@ -111,8 +114,8 @@ theorem blockF_receiver (b : GraphBase K) (u : UnitOpen b.physical)
   rw [block_mul _ _ (even_transpose (reference_even b x)),
     block_mul _ _ (even_mul (even_transpose (receiver_even _ _ (by decide))) (omega_even _)),
     block_mul _ _ (even_transpose (receiver_even _ _ (by decide))),
-    block_transpose,block_transpose] at h
-  simp only [Matrix.det_mul,Matrix.det_transpose] at h
+    ] at h
+  simp only [block_transpose,Matrix.det_mul,Matrix.det_transpose] at h
   apply mul_right_cancel₀ (block_det_ne _ (omega_even _) hO g)
   unfold blockF
   linear_combination h
@@ -182,7 +185,9 @@ theorem actualCommonPoly_archive {b : GraphBase K} {v : Input K} {l m : K}
   · change (block (X b) k+l • (1 : M4 (K:=K))).det≠0
     rw [← shifted_block]
     exact block_det_ne _ (shift_even b hd l) o.shiftL k
-  · exact SpectralCofactorTraceBinding.omega_block_skew b g
+  · change (block (Om b.physical) g).transpose = -block (Om b.physical) g
+    rw [← block_transpose,PhysicalReference.omega_skew]
+    rfl
   · exact fixedK_block_skew b o.graph.physical hd hc o.r hR hO k
   · exact inv_right _ (block_det_ne _ (omega_even _) hO g)
   · exact inv_left _ (block_det_ne _ he hu k)
