@@ -783,5 +783,14 @@
     "audits": [
       "RulingDeterminantAudit"
     ]
+  },
+  {
+    "name": "transport-tensor-block-zero",
+    "targets": [
+      "Brent.Paper2.Archive.Transport.Check00"
+    ],
+    "audits": [
+      "ArchiveTransportBlock00Audit"
+    ]
   }
 ]

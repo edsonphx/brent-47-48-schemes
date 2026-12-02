@@ -1,4 +1,4 @@
-import Brent.Paper2.Archive.Transport.Certified
+import Brent.Paper2.Archive.Transport.TensorCertified
 import Brent.Paper2.Archive.TransportRestore
 
 /-! The sixth-line transport of arbitrary ordered factor tuples at the

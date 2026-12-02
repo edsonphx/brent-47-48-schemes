@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.RulingMatrixData
 import Brent.Paper2.Nonlinear.DonorReferenceAlgebra
 import Brent.Paper2.Nonlinear.RulingDeterminant
+import Brent.Paper2.Nonlinear.CubicBalance
 
 /-! Actual full-field binding of the graph-only ruling direction.
 The quartic remainder is taken from Receiving.X, and the direction
@@ -52,7 +53,9 @@ theorem coeffP_actual (b : GraphBase K) (u : UnitOpen b.physical)
     rw [hB,Matrix.det_smul,Matrix.det_mul,Matrix.det_mul,Fintype.card_fin]
     unfold t DonorAlgebra.delta
     ring
-  let F := A.map Polynomial.C+Polynomial.X • B.map Polynomial.C
+  let F : Matrix (Fin 4) (Fin 4) (Polynomial K) :=
+    A.map (Polynomial.C : K →+* Polynomial K)+
+      (Polynomial.X : Polynomial K) • B.map (Polynomial.C : K →+* Polynomial K)
   have hF1 : F=Polynomial.C d •
       (L.map Polynomial.C*
         ((DonorPolynomial.P p 0).map Polynomial.C+

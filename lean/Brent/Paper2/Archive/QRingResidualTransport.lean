@@ -1,6 +1,6 @@
 import Brent.Paper2.Archive.QRingTransportFactors
 import Brent.Paper2.Ambient.FundamentalMatrix
-import Brent.Paper2.Archive.Transport.Certified
+import Brent.Paper2.Archive.Transport.TensorCertified
 
 /-! Actual off-shell sixth-line transport of the 512-equation
 residual ideal. The initial tuple need not satisfy the equations.
