@@ -22,6 +22,21 @@ import OddGraphJetRowsAudit
 import SparseAlternatingInverseAudit
 import OrderedEigenframeAudit
 import OrderedJacobianAudit
+import GaussianEliminationBlocksAudit
+import GaussianEliminationCompatibilityAudit
+import GaussianEliminationInvariantAudit
+import GaussianEliminationMatrixStepAudit
+import GaussianEliminationPreparationAudit
+import GaussianEliminationRowEntriesAudit
+import GaussianEliminationRowsAudit
+import GaussianEliminationShapeAudit
+import GaussianEliminationStagesAudit
+import GaussianInputOutputRowsAudit
+import GaussianInverseCorrectnessAudit
+import GaussianPivotAudit
+import GaussianPivotNormalizationAudit
+import InverseReplayKernelAudit
+import MatrixRowOperationsAudit
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust and production naming gates for imported Brent declarations.

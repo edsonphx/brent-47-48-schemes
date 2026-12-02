@@ -71,3 +71,48 @@ lean_lib IdentityPrefixPivotAudit
 
 @[default_target]
 lean_lib BorderedMatrixAudit
+
+@[default_target]
+lean_lib GaussianEliminationBlocksAudit
+
+@[default_target]
+lean_lib GaussianEliminationCompatibilityAudit
+
+@[default_target]
+lean_lib GaussianEliminationInvariantAudit
+
+@[default_target]
+lean_lib GaussianEliminationMatrixStepAudit
+
+@[default_target]
+lean_lib GaussianEliminationPreparationAudit
+
+@[default_target]
+lean_lib GaussianEliminationRowEntriesAudit
+
+@[default_target]
+lean_lib GaussianEliminationRowsAudit
+
+@[default_target]
+lean_lib GaussianEliminationShapeAudit
+
+@[default_target]
+lean_lib GaussianEliminationStagesAudit
+
+@[default_target]
+lean_lib GaussianInputOutputRowsAudit
+
+@[default_target]
+lean_lib GaussianInverseCorrectnessAudit
+
+@[default_target]
+lean_lib GaussianPivotAudit
+
+@[default_target]
+lean_lib GaussianPivotNormalizationAudit
+
+@[default_target]
+lean_lib InverseReplayKernelAudit
+
+@[default_target]
+lean_lib MatrixRowOperationsAudit

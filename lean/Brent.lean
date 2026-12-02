@@ -161,3 +161,17 @@ import Brent.Paper2.Nonlinear.OriginalFrameData
 import Brent.Algebra.LeftLinearRecurrence
 import Brent.LinearAlgebra.IdentityPrefixPivot
 import Brent.LinearAlgebra.BorderedMatrix
+import Brent.LinearAlgebra.GaussianPivot
+import Brent.LinearAlgebra.MatrixRowOperations
+import Brent.Paper2.Residual.GaussianEliminationBlocks
+import Brent.Paper2.Residual.GaussianEliminationInvariant
+import Brent.Paper2.Residual.GaussianEliminationMatrixStep
+import Brent.Paper2.Residual.GaussianEliminationPreparation
+import Brent.Paper2.Residual.GaussianEliminationRowEntries
+import Brent.Paper2.Residual.GaussianEliminationRows
+import Brent.Paper2.Residual.GaussianEliminationShape
+import Brent.Paper2.Residual.GaussianEliminationStages
+import Brent.Paper2.Residual.GaussianInputOutputRows
+import Brent.Paper2.Residual.GaussianInverseCorrectness
+import Brent.Paper2.Residual.GaussianInverseProgram
+import Brent.Paper2.Residual.GaussianPivotNormalization

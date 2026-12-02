@@ -1,0 +1,5 @@
+import Brent.Paper2.Residual.GaussianInverseCorrectness
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.replay_range_invariant
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.inverse_mul_of_det_ne_zero
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.inverse_mul_of_left_inverse
