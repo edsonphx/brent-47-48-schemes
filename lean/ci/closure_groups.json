@@ -734,5 +734,15 @@
     "audits": [
       "ActualAnchorPackedMinorCertificateAudit"
     ]
+  },
+  {
+    "name": "physical-minor-source-residues",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorFirstRow"
+    ],
+    "audits": [
+      "ActualAnchorNaturalMinorFirstRowAudit",
+      "ActualAnchorNaturalMinorEntryRowsAudit"
+    ]
   }
 ]
