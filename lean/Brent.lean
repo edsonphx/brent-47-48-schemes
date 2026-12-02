@@ -194,3 +194,4 @@ import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.RulingGraphDirection
+import Brent.Paper2.Nonlinear.QuinticCoefficientSampling
