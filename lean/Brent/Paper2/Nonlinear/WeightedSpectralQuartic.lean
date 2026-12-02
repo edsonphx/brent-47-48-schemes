@@ -13,7 +13,7 @@ open scoped BigOperators
 variable {R : Type*} [CommRing R]
 abbrev M := Matrix (Fin 4) (Fin 4) R
 
-def adj (A : M (R:=R)) : M :=
+def adj (A : M (R:=R)) : M (R:=R) :=
   fun i j => (-1)^(i.val+j.val)*SmallDet.det3 (A.submatrix j.succAbove i.succAbove)
 
 /-- The archived cofactor entries are the ordinary adjugate. -/
@@ -121,7 +121,7 @@ theorem weighted_coefficients (H0 H1 B0 B1 J0 J1 I0 I1 : M (R:=R))
   have h1b := adj_trace_inverse B (H1*I1) (q*r) hB
   rw [← h.reverseTrace] at h1b
   have h1 : q^5*r*(SmallDet.c1 A-SmallDet.c1 B)=0 := by
-    linear_combination q^4*(h1a-h1b)+Matrix.trace (H0*I0)*hD
+    linear_combination q^4*(h1a-h1b)-Matrix.trace (H0*I0)*hD
   have h3 : SmallDet.c3 A=SmallDet.c3 B := by
     rw [c3_trace,c3_trace]
     exact congrArg Neg.neg h.trace

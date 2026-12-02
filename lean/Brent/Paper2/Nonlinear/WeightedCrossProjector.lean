@@ -15,29 +15,7 @@ theorem projector_weighted (h j : M R 8) (g : Fin 2)
     (he : e*block j (other g)=
       block (h*j) g*x-x*block (h*j) (other g)) :
     w • (projector h j g).mulVec (vec e)=0 := by
-  let a := block (h*j) g
-  let b := block (h*j) (other g)
-  have hstep (m n : Nat) (z : M R 4) :
-      ((kron a 1)^m*(kron 1 b.transpose)^n).mulVec (vec z)=
-        vec (a^m*z*b^n) := by
-    rw [← Matrix.mulVec_mulVec,right_pow_action,left_pow_action,mul_assoc]
-  have hsum {ι : Type*} [Fintype ι] (f : ι → M R 16)
-      (z : Fin 16 → R) :
-      (∑ i,f i).mulVec z=∑ i,(f i).mulVec z := by
-    classical
-    exact Matrix.sum_mulVec Finset.univ f z
-  unfold projector
-  rw [← Matrix.mulVec_mulVec,right_action,he]
-  change w • (((∑ i : Fin 4,(kron a 1)^i.val*(kron 1 b.transpose)^(3-i.val))+
-    ∑ k : Fin 3,SmallDet.coeff a (k.val+1) •
-      (∑ i : Fin 3,if i.val≤k.val then
-        (kron a 1)^i.val*(kron 1 b.transpose)^(k.val-i.val) else 0))).mulVec
-      (vec (a*x-x*b))=0
-  rw [Matrix.add_mulVec,hsum,hsum]
-  simp only [Matrix.smul_mulVec,hsum]
-  simp_rw [hstep]
-  have hz := congrArg vec (weighted_dd a b x w hc)
-  simpa [dd,Fin.sum_univ_succ,hstep,vec_smul,vec_add,vec_zero] using hz
+  rw [projector_action,he,← vec_smul,weighted_dd _ _ x w hc,vec_zero]
 
 theorem cross_weighted (h j n : M R 8) (g : Fin 2) (w : R)
     (hh : Even8 h) (hj : Even8 j)
@@ -45,9 +23,10 @@ theorem cross_weighted (h j n : M R 8) (g : Fin 2) (w : R)
     w • (projector h j g).mulVec
       (vec (offBlock (CommutatorIdentities.cross h j n) g))=0 := by
   apply projector_weighted h j g _ (offBlock (n*j) g) w hc
-  have he := congrArg (fun M : M R 8 => offBlock M g)
+  have he : blockAt8 (CommutatorIdentities.cross h j n*j) g (other g)=
+      blockAt8 (h*j*(n*j)-n*j*(h*j)) g (other g) :=
+    congrArg (fun M : M R 8 => offBlock M g)
     (CommutatorIdentities.cross_normalized h j n)
-  unfold offBlock CommutatorIdentities.bracket at he
   rw [blockAt8_right _ _ hj,blockAt8_sub,
     blockAt8_left _ _ (even8_mul hh hj),
     blockAt8_right _ _ (even8_mul hh hj)] at he
@@ -56,7 +35,8 @@ theorem cross_weighted (h j n : M R 8) (g : Fin 2) (w : R)
 theorem block_scalar (A B : M R 8) (q : R) (ha : Even8 A)
     (h : A*B=q • (1 : M R 8)) (g : Fin 2) :
     block A g*block B g=q • (1 : M R 4) := by
-  have e := congrArg (fun Z : M R 8 => blockAt8 Z g g) h
+  have e : blockAt8 (A*B) g g=blockAt8 (q • (1 : M R 8)) g g :=
+    congrArg (fun Z : M R 8 => blockAt8 Z g g) h
   rw [blockAt8_left A B ha g g,blockAt8_smul] at e
   have h1 : blockAt8 (1 : M R 8) g g=1 := by
     ext i j
@@ -116,9 +96,11 @@ theorem pair_weighted_quartic {H B J I : M R 8} {q r : R}
   obtain ⟨h0,h1,h2,h3⟩ := WeightedSpectralQuartic.weighted_coefficients
     _ _ _ _ _ _ _ _ q r (block_pair h)
   fin_cases g
-  · rw [show other (0 : Fin 2)=1 by decide,e 0,e 1]
+  · change weight q r • quartic (block (B*J) 0) (block (B*J) (other 0))=0
+    rw [show other (0 : Fin 2)=1 by decide,e 0,e 1]
     exact weighted_quartic _ _ _ h0 h1 h2 (by rw [h3,sub_self,mul_zero])
-  · rw [show other (1 : Fin 2)=0 by decide,e 0,e 1]
+  · change weight q r • quartic (block (B*J) 1) (block (B*J) (other 1))=0
+    rw [show other (1 : Fin 2)=0 by decide,e 0,e 1]
     exact weighted_quartic _ _ _
       (by linear_combination -h0) (by linear_combination -h1)
       (by linear_combination -h2) (by rw [h3,sub_self,mul_zero])

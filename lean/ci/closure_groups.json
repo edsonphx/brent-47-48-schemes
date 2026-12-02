@@ -1,5 +1,14 @@
 [
   {
+    "name": "matrix-scalar-map",
+    "targets": [
+      "Brent.Paper2.MatrixScalarMap"
+    ],
+    "audits": [
+      "MatrixScalarMapAudit"
+    ]
+  },
+  {
     "name": "even-source-pencils",
     "targets": [
       "Brent.Paper2.Nonlinear.SourceEvenDet"
@@ -21,6 +30,15 @@
       "MatrixQuadraticResolventAudit",
       "PhysicalReferenceMapAudit",
       "SourceResolventAudit"
+    ]
+  },
+  {
+    "name": "physical-source-naturality",
+    "targets": [
+      "Brent.Paper2.Nonlinear.MarkedDescentNaturality"
+    ],
+    "audits": [
+      "PhysicalSourceNaturalityAudit"
     ]
   },
   {
@@ -69,6 +87,16 @@
       "EtaArchiveCharactersAudit",
       "EtaArchivePolynomialBindingAudit",
       "OriginalEtaArchiveAudit"
+    ]
+  },
+  {
+    "name": "even-block-algebra",
+    "targets": [
+      "Brent.Paper2.Nonlinear.EvenBlockAlgebra"
+    ],
+    "audits": [
+      "DonorCompatibilityAudit",
+      "EvenBlockAlgebraAudit"
     ]
   },
   {
@@ -314,14 +342,25 @@
     "name": "transport-byte-foundations",
     "targets": [
       "Brent.Paper2.Archive.Transport.Base64Certificate",
-      "Brent.Paper2.Archive.Transport.DecompressionSize",
-      "Brent.Paper2.Archive.Transport.ByteCertificate"
+      "Brent.Paper2.Archive.Transport.DecompressionCertificate",
+      "Brent.Paper2.Archive.Transport.DecompressionByteAccess",
+      "Brent.Paper2.Archive.Transport.ParserConcatenation",
+      "Brent.Paper2.Archive.Transport.DecompressedByteCertificate"
     ],
     "audits": [
-      "ArchiveTransportCharactersAudit",
       "ArchiveTransportBase64Audit",
+      "ArchiveTransportByteBlocksAudit",
+      "ArchiveTransportByteAccessAudit",
+      "ArchiveBoundedIterationAudit",
+      "ArchiveBoundedIterationCompositionAudit",
       "ArchiveTransportDecompressionAudit",
-      "ArchiveTransportByteBlocksAudit"
+      "ArchiveTransportLengthReaderAudit",
+      "ArchiveTransportLengthCertificateAudit",
+      "ArchiveTransportReaderAudit",
+      "ArchiveTransportTextAudit",
+      "ArchiveTransportParserConcatenationAudit",
+      "ArchiveChunkedDecompressionAudit",
+      "ArchiveTransportDecompressedBytesAudit"
     ]
   },
   {
@@ -360,7 +399,9 @@
       "Brent.Paper2.Spectral.Riccati"
     ],
     "audits": [
-      "SpectralDescentAxiomAudit"
+      "SpectralDescentAxiomAudit",
+      "RiccatiAudit",
+      "AffineGraphCommutationAudit"
     ]
   },
   {
@@ -432,7 +473,8 @@
       "Brent.Paper2.Nonlinear.DonorInverse"
     ],
     "audits": [
-      "VertexInverseFoundationsAudit"
+      "VertexInverseFoundationsAudit",
+      "DonorInverseAudit"
     ]
   },
   {
@@ -449,20 +491,26 @@
     "targets": [
       "Brent.Paper2.Residual.InverseReplay",
       "Brent.Paper2.Residual.GaussianEliminationStages",
-      "Brent.Paper2.Residual.GaussianEliminationRows"
+      "Brent.Paper2.Residual.GaussianEliminationRows",
+      "Brent.Paper2.Residual.GaussianPivotNormalization",
+      "Brent.Paper2.Residual.GaussianInputOutputRows"
     ],
     "audits": [
       "GaussianEliminationStagesAudit",
-      "GaussianEliminationRowsAudit"
+      "GaussianEliminationRowsAudit",
+      "GaussianPivotNormalizationAudit",
+      "GaussianInputOutputRowsAudit"
     ]
   },
   {
     "name": "residual-anchor-references",
     "targets": [
-      "Brent.Paper2.Residual.ActualAnchorResidualReferences"
+      "Brent.Paper2.Residual.ActualAnchorResidualReferences",
+      "Brent.Paper2.Residual.ActualAnchorResidualColumnFirst"
     ],
     "audits": [
-      "ActualAnchorResidualReferencesAudit"
+      "ActualAnchorResidualReferencesAudit",
+      "ActualAnchorResidualColumnAudit"
     ]
   },
   {
@@ -496,10 +544,14 @@
     "name": "first-spectral-gaussian-row",
     "targets": [
       "Brent.Paper2.Residual.ActualAnchorSpectralEliminationRowFirst",
-      "Brent.Paper2.Residual.ActualAnchorSpectralStageShape"
+      "Brent.Paper2.Residual.ActualAnchorSpectralStageShape",
+      "Brent.Paper2.Residual.ActualAnchorSpectralNormalizedRowFirst",
+      "Brent.Paper2.Residual.ActualAnchorSpectralEliminationFirst"
     ],
     "audits": [
-      "ActualAnchorSpectralFirstRowsAudit"
+      "ActualAnchorSpectralFirstRowsAudit",
+      "ActualAnchorSpectralNormalizedRowsAudit",
+      "ActualAnchorSpectralFirstTransitionAudit"
     ]
   },
   {
@@ -509,6 +561,103 @@
     ],
     "audits": [
       "DonorGraphSparseCoefficientAudit"
+    ]
+  },
+  {
+    "name": "ruling-identities",
+    "targets": [
+      "Brent.Paper2.Nonlinear.RulingEuclid"
+    ],
+    "audits": [
+      "RulingEuclidAudit"
+    ]
+  },
+  {
+    "name": "residual-derivative-factors",
+    "targets": [
+      "Brent.Paper2.Residual.DerivativeWordFactors"
+    ],
+    "audits": [
+      "DerivativeWordFactorsAudit"
+    ]
+  },
+  {
+    "name": "source-alternating-factorization",
+    "targets": [
+      "Brent.Paper2.Nonlinear.SourceAlternating"
+    ],
+    "audits": [
+      "SourceAlternatingWeightedAudit",
+      "SourceAlternatingGramAudit",
+      "SourceAlternatingMixedScalarsAudit",
+      "SourceAlternatingMixedGramAudit",
+      "SourceAlternatingAudit"
+    ]
+  },
+  {
+    "name": "left-linear-recurrence",
+    "targets": [
+      "Brent.Algebra.LeftLinearRecurrence"
+    ],
+    "audits": [
+      "LeftLinearRecurrenceAudit"
+    ]
+  },
+  {
+    "name": "identity-prefix-pivot",
+    "targets": [
+      "Brent.LinearAlgebra.IdentityPrefixPivot"
+    ],
+    "audits": [
+      "IdentityPrefixPivotAudit"
+    ]
+  },
+  {
+    "name": "anchor-input-matrix-operations",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorInputData",
+      "Brent.Paper2.Residual.ActualAnchorMatrixOperations",
+      "Brent.Paper2.Residual.ActualAnchorData",
+      "Brent.Paper2.Residual.ActualAnchorGroups"
+    ],
+    "audits": [
+      "ActualAnchorInputDataAudit",
+      "ActualAnchorMatrixOperationsAudit",
+      "ActualAnchorPartitionAudit",
+      "ActualAnchorGroupsAudit"
+    ]
+  },
+  {
+    "name": "physical-minor-product-rows",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorPackedMinorProduct",
+      "Brent.Paper2.Residual.ActualAnchorPackedMinorRows.Rows001To008"
+    ],
+    "audits": [
+      "ActualAnchorPackedMinorProductAudit",
+      "ActualAnchorPackedMinorFirstRowsAudit"
+    ]
+  },
+  {
+    "name": "gaussian-matrix-pivot",
+    "targets": [
+      "Brent.LinearAlgebra.MatrixRowOperations",
+      "Brent.LinearAlgebra.GaussianPivot"
+    ],
+    "audits": [
+      "MatrixRowOperationsAudit",
+      "GaussianPivotAudit"
+    ]
+  },
+  {
+    "name": "physical-minor-natural-product",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorRows.Rows001To008",
+      "Brent.Paper2.Residual.ActualAnchorNaturalMinorProductBinding"
+    ],
+    "audits": [
+      "ActualAnchorNaturalMinorFirstRowsAudit",
+      "ActualAnchorNaturalMinorProductBindingAudit"
     ]
   }
 ]

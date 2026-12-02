@@ -157,10 +157,10 @@ theorem cubic_map (f : R →+* S) (a : Data R) (c d : R) :
     f (cubic a c d)=cubic (a.map f) (f c) (f d) := by
   simp [cubic,Data.map,map_matrix_sub]
 
-def polyRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
+noncomputable def polyRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
     MvPolynomial (Fin 2) R := row (a.map C) g (X 0) (X 1) i k
 
-def polyCubic (a : Data R) : MvPolynomial (Fin 2) R :=
+noncomputable def polyCubic (a : Data R) : MvPolynomial (Fin 2) R :=
   cubic (a.map C) (X 0) (X 1)
 
 theorem map_map_data {T : Type*} [CommRing T] (f : R →+* S) (h : S →+* T)

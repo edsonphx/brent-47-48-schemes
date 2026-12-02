@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Spectral.FixedTargetFamily
 import Brent.Paper2.Spectral.QuadricRecovery
 
@@ -39,7 +40,7 @@ theorem mark_transfer (g : Fin 9) (e : K) (he : e≠0)
     rw [← ActualGraphAnchor.lift_mul,← ActualGraphAnchor.lift_mul,hp.2]
   have hX' : G*X'*G= -X' := by
     have h := congrArg (fun A : M (K:=K) => A.map constantCoeff) hX
-    simpa [gamma,Matrix.map_mul,Matrix.map_neg,mark,G,X',
+    simpa [gamma,Matrix.map_mul,MatrixScalarMap.map_neg,mark,G,X',
       ActualGraphAnchor.gamma] using h
   have hZ' : G*Z'*G=Z' := by
     have h := congrArg (fun A : M (K:=K) => A.map constantCoeff) hZ

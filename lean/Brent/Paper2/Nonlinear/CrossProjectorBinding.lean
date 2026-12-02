@@ -19,8 +19,9 @@ theorem swap_row (a : Data R) (g : Fin 2) (c d : R) (el em : M R 8)
       -(q a.left c*q a.right d) • el) :
     (sample a g c d).q • vec (offBlock el g)+
       (sample a g c d).K.mulVec (vec (offBlock em g))=0 := by
-  have he := congrArg (fun M : M R 8 => offBlock M g) hs
-  unfold offBlock at he
+  have he : blockAt8 ((H a.right d*J a.left c)*em*(J a.left c*H a.right d))
+      g (other g)=blockAt8 (-(q a.left c*q a.right d) • el) g (other g) :=
+    congrArg (fun M : M R 8 => offBlock M g) hs
   rw [blockAt8_right _ _ (even8_mul hj hh),
     blockAt8_left _ _ (even8_mul hh hj),blockAt8_smul] at he
   change (q a.left c*q a.right d) • vec (offBlock el g)+

@@ -5,6 +5,7 @@ import Brent.Paper2.Nonlinear.CrossSpectralPencil
 #print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.left_pow_action
 #print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.right_pow_action
 #print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.dd_annihilates
+#print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.projector_action
 #print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.blockAt8_left
 #print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.blockAt8_right
 #print axioms Brent.Paper2.Nonlinear.CrossProjectorBinding.full_root_swap

@@ -14,10 +14,10 @@ variable {R : Type*} [CommRing R]
 open CrossRuling (F)
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 
-def polyWeight (a : Data R) : MvPolynomial (Fin 2) R :=
+noncomputable def polyWeight (a : Data R) : MvPolynomial (Fin 2) R :=
   commonWeight (q (a.left.map C) (X 0)) (q (a.right.map C) (X 1))
 
-def weightedRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
+noncomputable def weightedRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
     MvPolynomial (Fin 2) R :=
   polyWeight a*polyRow a g i k
 

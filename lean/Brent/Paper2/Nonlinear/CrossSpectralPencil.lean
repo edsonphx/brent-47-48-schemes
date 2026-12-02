@@ -22,7 +22,8 @@ theorem projector_of_pencil (H B J N : M R 8) (q : R) (g : Fin 2)
     (projector B J g).mulVec
       (vec (offBlock (CommutatorIdentities.cross B J N) g))=0 := by
   have hh (t : Fin 2) : block H t*block J t=q • (1 : M4 R) := by
-    have e := congrArg (fun Z : M R 8 => blockAt8 Z t t) hHJ
+    have e : blockAt8 (H*J) t t=blockAt8 (q • (1 : M R 8)) t t :=
+      congrArg (fun Z : M R 8 => blockAt8 Z t t) hHJ
     rw [blockAt8_left H J hH t t,blockAt8_smul] at e
     have h1 : blockAt8 (1 : M R 8) t t=1 := by
       ext i j

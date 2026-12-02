@@ -1,4 +1,5 @@
 import Brent.Paper2.GraphMatrixCoordinates
+import Brent.Paper2.ActualGraph
 import Brent.Paper2.Nonlinear.BoundaryPlane
 
 /-! The two exact graph-matrix equations used by the zero section.

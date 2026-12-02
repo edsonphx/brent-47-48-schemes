@@ -1,0 +1,51 @@
+import Brent.Paper2.Nonlinear.MarkedDescentNaturality
+
+/-! Audit every public declaration in the physical source naturality module
+and its shared matrix-negation transport law. -/
+#print axioms Brent.Paper2.MatrixScalarMap.map_neg
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.entry_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.smul_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.transpose_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.cache_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.inv_singular
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.inv_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.matrix2_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.mapGraph
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.mapPhysical
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.physical_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.cg_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.cgraph_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.flip_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.flipT_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.H0_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.H1_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.Hpoly_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.H_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.Eraw_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.E_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.Eprime_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.donor_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.receiver_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.omega_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.graded_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.R_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.D_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.Om_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.X_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.Q_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.rawP_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.rawQ_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.had_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.hadamard_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.tr_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.det_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.adj_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.mapGauge
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.gauge_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.powers_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.coeff_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.block_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.quartic_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.ruling_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.actual_ruling_map
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentNaturality.ratio_map

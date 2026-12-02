@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.SpectralQuarticDefect
+
+#print axioms Brent.Paper2.Nonlinear.SpectralQuarticDefect.charpoly_difference_of_balances
+#print axioms Brent.Paper2.Nonlinear.SpectralQuarticDefect.map_charpoly_difference
+#print axioms Brent.Paper2.Nonlinear.SpectralQuarticDefect.difference_of_affine_inverses

@@ -26,14 +26,30 @@ theorem vec_injective : Function.Injective (vec (R:=R)) := by
 @[simp] theorem vec_smul (c : R) (a : M R 4) : vec (c • a)=c • vec a := rfl
 @[simp] theorem vec_zero : vec (0 : M R 4)=0 := rfl
 
+private theorem sum_row_major (f : Fin 4 → Fin 4 → R) :
+    (∑ k : Fin 16,f (Fin.ofNat 4 (k.val/4)) (Fin.ofNat 4 k.val))=
+      ∑ p : Fin 4,∑ q : Fin 4,f p q := by
+  simp [Fin.sum_univ_succ,Fin.ofNat,add_assoc]
+
 /-- The row-major flattening convention matches the archived Kronecker
 operator, with transpose on the right multiplication factor. -/
 theorem kron_action (a b x : M R 4) :
     (kron a b.transpose).mulVec (vec x)=vec (a*x*b) := by
   funext i
-  fin_cases i <;>
-    simp [kron,vec,Matrix.mulVec,dotProduct,Matrix.mul_apply,
-      Matrix.transpose_apply,Fin.sum_univ_succ] <;> ring
+  change (∑ k : Fin 16,
+      (a (Fin.ofNat 4 (i.val/4)) (Fin.ofNat 4 (k.val/4))*
+        b (Fin.ofNat 4 k.val) (Fin.ofNat 4 i.val))*
+        x (Fin.ofNat 4 (k.val/4)) (Fin.ofNat 4 k.val))=
+    (a*x*b) (Fin.ofNat 4 (i.val/4)) (Fin.ofNat 4 i.val)
+  rw [sum_row_major (fun p q =>
+    a (Fin.ofNat 4 (i.val/4)) p*b q (Fin.ofNat 4 i.val)*x p q)]
+  simp only [Matrix.mul_apply,Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro q _
+  apply Finset.sum_congr rfl
+  intro p _
+  ring
 
 theorem left_action (a x : M R 4) :
     (kron a (1 : M R 4)).mulVec (vec x)=vec (a*x) := by
@@ -96,6 +112,26 @@ theorem dd_annihilates (a b x : M R 4) (h : a.charpoly=b.charpoly) :
     dd a b (a*x-x*b)=0 := by
   rw [dd_bracket,quartic_self,quartic_common a b h,zero_mul,mul_zero,sub_self]
 
+/-- The original finite projector acts by the quartic divided difference
+after the right reference block has been applied. -/
+theorem projector_action (h j : M R 8) (g : Fin 2) (e : M R 4) :
+    (projector h j g).mulVec (vec e)=
+      vec (dd (block (h*j) g) (block (h*j) (other g)) (e*block j (other g))) := by
+  let a := block (h*j) g
+  let b := block (h*j) (other g)
+  unfold projector
+  rw [← Matrix.mulVec_mulVec,right_action]
+  change (((∑ i : Fin 4,(kron a 1)^i.val*(kron 1 b.transpose)^(3-i.val))+
+    ∑ k : Fin 3,SmallDet.coeff a (k.val+1) •
+      (∑ i : Fin 3,if i.val≤k.val then
+        (kron a 1)^i.val*(kron 1 b.transpose)^(k.val-i.val) else 0))).mulVec
+      (vec (e*block j (other g)))=
+    vec (dd a b (e*block j (other g)))
+  simp [dd,Fin.sum_univ_succ,Matrix.add_mulVec,Matrix.smul_mulVec,
+    Matrix.zero_mulVec]
+  simp only [← Matrix.mulVec_mulVec,left_pow_action,right_pow_action,
+    left_action,right_action,mul_assoc]
+
 /-- The evaluated projector annihilates a cross numerator whenever
 its normalized block is the bracket of the two even blocks.
 The common characteristic polynomial condition is exactly the
@@ -106,32 +142,7 @@ theorem projector_annihilates (h j : M R 8) (g : Fin 2)
     (he : e*block j (other g)=
       block (h*j) g*x-x*block (h*j) (other g)) :
     (projector h j g).mulVec (vec e)=0 := by
-  let a := block (h*j) g
-  let b := block (h*j) (other g)
-  have hstep (m n : Nat) (z : M R 4) :
-      ((kron a 1)^m*(kron 1 b.transpose)^n).mulVec (vec z)=
-        vec (a^m*z*b^n) := by
-    rw [← Matrix.mulVec_mulVec,right_pow_action,left_pow_action,mul_assoc]
-  have hsum {ι : Type*} [Fintype ι] (f : ι → M R 16)
-      (z : Fin 16 → R) :
-      (∑ i,f i).mulVec z=∑ i,(f i).mulVec z := by
-    classical
-    exact Matrix.sum_mulVec Finset.univ f z
-  unfold projector
-  rw [← Matrix.mulVec_mulVec,right_action,he]
-  change (((∑ i : Fin 4,(kron a 1)^i.val*(kron 1 b.transpose)^(3-i.val))+
-    ∑ k : Fin 3,SmallDet.coeff a (k.val+1) •
-      (∑ i : Fin 3,if i.val≤k.val then
-        (kron a 1)^i.val*(kron 1 b.transpose)^(k.val-i.val) else 0))).mulVec
-      (vec (a*x-x*b))=0
-  rw [Matrix.add_mulVec,hsum,hsum]
-  simp only [Matrix.smul_mulVec,hsum]
-  simp_rw [hstep]
-  -- Finite sums of the flattened matrices coincide with flattening
-  -- their sum; the bound 3 is part of the archived projector.
-  have hz := dd_annihilates a b x hc
-  have hv := congrArg vec hz
-  simpa [dd,Fin.sum_univ_succ,Matrix.zero_mulVec,hstep] using hv
+  rw [projector_action,he,dd_annihilates _ _ x hc,vec_zero]
 
 
 /-- Block extraction over the coordinate ring itself, where inverses
@@ -143,6 +154,15 @@ def Even8 (a : M R 8) : Prop :=
   ∀ i j : Fin 8, i.val/4≠j.val/4 → a i j=0
 
 def offBlock (a : M R 8) (g : Fin 2) : M R 4 := blockAt8 a g (other g)
+
+private theorem sum_block_indices (f : Fin 8 → R) :
+    (∑ k : Fin 8,f k)=
+      ∑ g : Fin 2,∑ i : Fin 4,f (Fin.ofNat 8 (4*g.val+i.val)) := by
+  simp [Fin.sum_univ_succ,Fin.ofNat,add_assoc]
+
+private theorem block_index_div (g : Fin 2) (i : Fin 4) :
+    (Fin.ofNat 8 (4*g.val+i.val)).val/4=g.val := by
+  fin_cases g <;> fin_cases i <;> decide
 
 theorem even8_mul {a b : M R 8} (ha : Even8 a) (hb : Even8 b) :
     Even8 (a*b) := by
@@ -157,19 +177,37 @@ theorem even8_mul {a b : M R 8} (ha : Even8 a) (hb : Even8 b) :
 
 theorem blockAt8_left (a b : M R 8) (ha : Even8 a) (g h : Fin 2) :
     blockAt8 (a*b) g h=block a g*blockAt8 b g h := by
-  unfold Even8 at ha
-  ext i j
-  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [blockAt8,block,Matrix.mul_apply,Fin.sum_univ_succ,
-      Fin.ofNat,ha]
+  apply Matrix.ext
+  intro i j
+  change (∑ k : Fin 8,a (Fin.ofNat 8 (4*g.val+i.val)) k*
+      b k (Fin.ofNat 8 (4*h.val+j.val)))=
+    ∑ k : Fin 4,a (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*g.val+k.val))*
+      b (Fin.ofNat 8 (4*g.val+k.val)) (Fin.ofNat 8 (4*h.val+j.val))
+  rw [sum_block_indices]
+  apply Fintype.sum_eq_single g
+  intro t htg
+  apply Finset.sum_eq_zero
+  intro k _
+  rw [ha _ _ (by
+    rw [block_index_div,block_index_div]
+    exact fun he => htg (Fin.ext he.symm)),zero_mul]
 
 theorem blockAt8_right (a b : M R 8) (hb : Even8 b) (g h : Fin 2) :
     blockAt8 (a*b) g h=blockAt8 a g h*block b h := by
-  unfold Even8 at hb
-  ext i j
-  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [blockAt8,block,Matrix.mul_apply,Fin.sum_univ_succ,
-      Fin.ofNat,hb]
+  apply Matrix.ext
+  intro i j
+  change (∑ k : Fin 8,a (Fin.ofNat 8 (4*g.val+i.val)) k*
+      b k (Fin.ofNat 8 (4*h.val+j.val)))=
+    ∑ k : Fin 4,a (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+k.val))*
+      b (Fin.ofNat 8 (4*h.val+k.val)) (Fin.ofNat 8 (4*h.val+j.val))
+  rw [sum_block_indices]
+  apply Fintype.sum_eq_single h
+  intro t hth
+  apply Finset.sum_eq_zero
+  intro k _
+  rw [hb _ _ (by
+    rw [block_index_div,block_index_div]
+    exact fun he => hth (Fin.ext he)),mul_zero]
 
 @[simp] theorem blockAt8_add (a b : M R 8) (g h : Fin 2) :
     blockAt8 (a+b) g h=blockAt8 a g h+blockAt8 b g h := rfl
@@ -195,7 +233,7 @@ theorem full_root_swap (hl hm jl jm n : M R 8) (q r : R)
     (q • (1 : M R 8)) (r • (1 : M R 8))
     (scalar_central q) (scalar_central r) h1 h2 h3 h4
   simpa only [Matrix.smul_mul,Matrix.mul_smul,Matrix.one_mul,
-    Matrix.mul_one,Matrix.neg_mul,smul_smul,neg_smul] using h
+    Matrix.mul_one,Matrix.neg_mul,smul_smul,neg_smul,mul_comm r q] using h
 
 /-- The divided-difference projector annihilates the actual
 full-matrix cross numerator. The only spectral premise is common
@@ -206,9 +244,10 @@ theorem projector_cross (h j n : M R 8) (g : Fin 2)
     (projector h j g).mulVec
       (vec (offBlock (CommutatorIdentities.cross h j n) g))=0 := by
   apply projector_annihilates h j g _ (offBlock (n*j) g) hc
-  have he := congrArg (fun M : M R 8 => offBlock M g)
+  have he : blockAt8 (CommutatorIdentities.cross h j n*j) g (other g)=
+      blockAt8 (h*j*(n*j)-n*j*(h*j)) g (other g) :=
+    congrArg (fun M : M R 8 => offBlock M g)
     (CommutatorIdentities.cross_normalized h j n)
-  unfold offBlock CommutatorIdentities.bracket at he
   rw [blockAt8_right _ _ hj,blockAt8_sub,
     blockAt8_left _ _ (even8_mul hh hj),
     blockAt8_right _ _ (even8_mul hh hj)] at he

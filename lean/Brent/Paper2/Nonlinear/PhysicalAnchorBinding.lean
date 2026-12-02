@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.OddRulingData
+import Brent.Paper2.Residual.InverseReplay
 import Mathlib.Tactic.FinCases
 
 set_option Elab.async false
