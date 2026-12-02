@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.CrossFirstOriginalMinorCertificate
 import Brent.Paper2.Nonlinear.CrossFirstLowerOriginalMinorCertificate
 import Brent.Paper2.Nonlinear.CrossRank10
-import Brent.Paper2.Nonlinear.CrossRank11
+import Brent.Paper2.Nonlinear.CrossSecondLowerOriginalMinorCertificate
 
 namespace Brent.Paper2.Nonlinear.CrossRuling
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
@@ -11,7 +11,7 @@ theorem minor_nonzero (o g : Fin 2) : (minor o g).det≠0 := by
   · exact CrossFirstPackedWitness.original_minor_nonzero
   · exact CrossFirstLowerPackedWitness.original_minor_nonzero
   · exact minor_nonzero10
-  · exact minor_nonzero11
+  · exact CrossSecondLowerPackedWitness.original_minor_nonzero
 
 theorem kernel_zero (o g : Fin 2) (v : Fin 160 → F)
     (h : (operator o g).mulVec v=0) : v=0 := by
