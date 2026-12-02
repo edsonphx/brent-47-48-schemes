@@ -64,4 +64,13 @@ lean_lib OriginalFrameDataAudit
 lean_lib PrimeImageSuccessorDimensionAudit
 
 @[default_target]
+lean_lib LeftLinearRecurrenceAudit
+
+@[default_target]
+lean_lib IdentityPrefixPivotAudit
+
+@[default_target]
+lean_lib BorderedMatrixAudit
+
+@[default_target]
 lean_lib WeightedReferenceMinorsAudit
