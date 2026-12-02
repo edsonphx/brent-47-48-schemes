@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.MarkedDescentPencils
-import Brent.Paper2.Residual.ActualReceiverFinalComposition
+import Brent.Paper2.Residual.ActualReceiverRemainder
 
 /-! Evaluate generic reduced coefficients at the actual Hensel root. -/
 namespace Brent.Paper2.Nonlinear.MarkedDescentChart
