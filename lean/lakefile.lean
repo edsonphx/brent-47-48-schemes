@@ -55,4 +55,7 @@ lean_lib HomogeneousGraphParityAudit
 lean_lib LocalGeometryFoundationsAxiomAudit
 
 @[default_target]
+lean_lib GermFamilyAudit
+
+@[default_target]
 lean_lib BrentAxiomAudit
