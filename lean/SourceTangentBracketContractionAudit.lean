@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.SourceTangentBracketContraction
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.bracket_contraction
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.receiving_zero_contraction
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.bracket00_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.receiving_infinity_contraction
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.referenceBracket_binding
