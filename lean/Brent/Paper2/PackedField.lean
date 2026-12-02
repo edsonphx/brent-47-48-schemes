@@ -1,6 +1,6 @@
 import Brent.RankCertificate
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.FinCases
 
 /-! Two bit planes for exact arithmetic over F2/F3. All arithmetic used by
 the rank checker is interpreted by the theorems below; packed words are

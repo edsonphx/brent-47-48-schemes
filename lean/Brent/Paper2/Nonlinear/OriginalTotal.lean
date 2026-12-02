@@ -4,6 +4,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.Ext
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
 
@@ -66,7 +67,7 @@ private theorem graphShift_entry (A T c z y : K) (h : Fin 4) (i j : Fin 8) :
       if j.val=(i.val+4*(h.val/2))%8 then
         shiftRow A T c z y h (Fin.ofNat 4 i.val) else 0 := by
   fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [graphShift,mix,graph,lower,shiftRow,Fin.ofNat,Fin.sum_univ_four,
+    norm_num [graphShift,mix,graph,lower,shiftRow,Fin.ofNat,Fin.mk.injEq,Fin.sum_univ_four,
       Fin.sum_univ_two,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
 
 private theorem physicalShift_entry (b : Base K) (h : Fin 4) (i j : Fin 8) :
@@ -74,7 +75,7 @@ private theorem physicalShift_entry (b : Base K) (h : Fin 4) (i j : Fin 8) :
       if j.val=(i.val+4*(h.val/2))%8 then E b h (Fin.ofNat 4 i.val) else 0 := by
   have hf (a q : Fin 4) : E (flip b) a q=E b a q := rfl
   fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [shiftFromPhysical,graded,diag,hf,Fin.ofNat]
+    norm_num [shiftFromPhysical,graded,diag,hf,Fin.ofNat,Fin.mk.injEq]
 
 /-- Convert the graph parameter once, before checking any matrix entry.
 The four physical coefficients remain independent in this identity. -/

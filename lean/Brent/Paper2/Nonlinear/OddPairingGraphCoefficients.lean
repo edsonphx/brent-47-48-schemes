@@ -158,7 +158,8 @@ local macro "prove_odd_graph_coefficient " b:ident " using " u:ident : tactic =>
       pair,reflectScale,columnSign,k,f,W,L]
     all_goals field_simp [hA,hT,hA1,hk,hz,hz1,hz2,hw,hwz,hG]
     all_goals simp -failIfUnchanged only [G,G0,k,or_true]
-    all_goals ring))
+    all_goals ring
+    all_goals simp -failIfUnchanged only [or_true]))
 
 private theorem oddPairingGraphCoefficient2_0 (b : Base K) (u : UnitOpen b) :
     oddPairingGraphCoefficient2 b 0=0 := by
