@@ -83,9 +83,9 @@ theorem physicalOdd_odd (b : GraphBase K)
     OddSupport (physicalOddReceivingJet b h) := by
   have hL := epsL_even b (PhysicalReference.rulingRatio b) hd hQ
   have hR := dj_odd (R b.physical (ActualNumerators.oddIndex h))
-    (Worker11.receiver_odd _ _ (by fin_cases h <;> decide))
-  have hD0 := dj_odd (D b.physical 2) (Worker11.donor_odd _ _ (by decide))
-  have hD1 := dj_odd (D b.physical 3) (Worker11.donor_odd _ _ (by decide))
+    (PhysicalParityTransport.receiver_odd _ _ (by fin_cases h <;> decide))
+  have hD0 := dj_odd (D b.physical 2) (PhysicalParityTransport.donor_odd _ _ (by decide))
+  have hD1 := dj_odd (D b.physical 3) (PhysicalParityTransport.donor_odd _ _ (by decide))
   have hM : OddSupport (oddPairJet b
       (dj (even0 b) (normOdd1 b (slope b (PhysicalReference.rulingRatio b)))) h) :=
     odd_add (odd_smul _ hD0) (odd_smul _ hD1)

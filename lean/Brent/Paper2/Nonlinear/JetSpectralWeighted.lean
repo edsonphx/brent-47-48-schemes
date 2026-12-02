@@ -111,7 +111,7 @@ theorem reference_cleared_balance (b : GraphBase K) (u : UnitOpen b.physical)
       b u (a 0) (a 1) hd hc hr hR hl
 
 def refRootEval (x dx : K) (c : DualNumber K) : P2 K →+* DualNumber K :=
-  MvPolynomial.eval₂Hom Worker01.constHom (![⟨x,dx⟩,c] : Fin 2 → DualNumber K)
+  MvPolynomial.eval₂Hom RulingPolynomialJets.constHom (![⟨x,dx⟩,c] : Fin 2 → DualNumber K)
 
 theorem refPolyR_jet (b : GraphBase K) (x dx : K) (c : DualNumber K) :
     (refPolyR b).map (refRootEval x dx c)=movingR b x dx := by
@@ -144,13 +144,13 @@ theorem moving_reference_balance (b : GraphBase K) (u : UnitOpen b.physical)
     ringBalanced (H (movingRef b x dx) c) := by
   let L := movingLref b x dx
   let R0 := movingR b x dx
-  let Li := Worker17.inverseJet ((refR b x).transpose*Om b.physical)
+  let Li := MovingRootInverseJets.inverseJet ((refR b x).transpose*Om b.physical)
     ((dx • R b.physical 1).transpose*Om b.physical)
   let Ri := movingJ0 b x dx
   let e := refRootEval x dx c
   have hl : L*Li=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ hL,dj_one]
+    change dj _ _*MovingRootInverseJets.inverseJet _ _=1
+    rw [MovingRootInverseJets.inverseJet_right _ _ hL,dj_one]
   have hr0 : R0*Ri=1 := by
     rw [show R0*Ri=dj 1 0 from movingJ0_inverse b x dx hR,dj_one]
   have hb := ringBalanced_map e _ (reference_cleared_balance b u hd hc hr)

@@ -64,11 +64,11 @@ end RingBalance
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 theorem dj_constant_map (A : M8 (K:=K)) :
-    dj A 0=A.map Worker01.constHom := by
+    dj A 0=A.map RulingPolynomialJets.constHom := by
   ext i j
   change (⟨A i j,0⟩ : DualNumber K)=
-    Worker01.jetHom (0 : K) 0 (Polynomial.C (A i j))
-  rw [Worker01.jetHom_C]
+    RulingPolynomialJets.jetHom (0 : K) 0 (Polynomial.C (A i j))
+  rw [RulingPolynomialJets.jetHom_C]
 
 /-- Every balanced field pencil remains balanced with arbitrary ring
 coordinates, including independent first-order coordinates. -/
@@ -125,14 +125,14 @@ theorem epsL_balanced (b : GraphBase K) (u : UnitOpen b.physical) (p : K)
   have hn : (offBlock (dj N 0) 0).det=
       constantJet ((CubicBalance.blockAt N 0 1).det) := by
     rw [dj_constant_map]
-    change ((CubicBalance.blockAt N 0 1).map Worker01.constHom).det=_
+    change ((CubicBalance.blockAt N 0 1).map RulingPolynomialJets.constHom).det=_
     rw [← RingHom.map_det]
-    exact Worker01.jetHom_C _ _ _
+    exact RulingPolynomialJets.jetHom_C _ _ _
   apply ringBalanced_intertwiner (epsL b p) (dj N 0)
     (epsL_even b p (CubicBalance.donorRefUnit b u hδ) hQ) he
     (constantJet ((CubicBalance.blockAt N 0 1).det)⁻¹)
   rw [hn]
-  change Worker01.constHom _ * Worker01.constHom _=1
+  change RulingPolynomialJets.constHom _ * RulingPolynomialJets.constHom _=1
   rw [← map_mul,inv_mul_cancel₀ hN,map_one]
 
 theorem moving_constant_balance (b : GraphBase K) (u : UnitOpen b.physical)
@@ -143,7 +143,7 @@ theorem moving_constant_balance (b : GraphBase K) (u : UnitOpen b.physical)
     rw [CrossDerivative.movingR_affine,CrossDerivative.movingR_affine,sub_smul]
     abel
   rw [h]
-  have e := balanced_pencil_lift Worker01.constHom (R b.physical 0) (R b.physical 1)
+  have e := balanced_pencil_lift RulingPolynomialJets.constHom (R b.physical 0) (R b.physical 1)
     (CubicBalance.balanced_receiver_pencil b.physical u) 0 (rootJet p m l-rootJet p l m)
   simpa [← dj_constant_map] using e
 
@@ -174,7 +174,7 @@ theorem moving_top_balance (b : GraphBase K) (u : UnitOpen b.physical)
   rw [he]
   apply ringBalanced_mul _ _ (epsL_even b p hd hQ) (epsL_balanced b u p hδ hQ hN)
   rw [dj_constant_map,dj_constant_map]
-  exact balanced_pencil_lift Worker01.constHom _ _
+  exact balanced_pencil_lift RulingPolynomialJets.constHom _ _
     (CubicBalance.balanced_donor_pencil b.physical u) _ _
 
 /-- The determinant difference is the actual moving cubic; the

@@ -36,8 +36,8 @@ theorem dj_one : dj (1 : M8 (K:=K)) 0=(1 : Jet8 K) := by
   by_cases h : i=j <;> simp [dj,Matrix.one_apply,h]
 
 theorem inverseJet_left (A B : M8 (K:=K)) (hA : A.det≠0) :
-    Worker17.inverseJet A B*dj A B=dj 1 0 := by
-  rw [Worker17.inverseJet,dj_mul,inv_left _ hA,Matrix.neg_mul]
+    MovingRootInverseJets.inverseJet A B*dj A B=dj 1 0 := by
+  rw [MovingRootInverseJets.inverseJet,dj_mul,inv_left _ hA,Matrix.neg_mul]
   rw [mul_assoc (inv A*B) (inv A) A,inv_left _ hA,mul_one,
     add_neg_cancel]
 
@@ -59,7 +59,7 @@ theorem moving_inverse_pair (b : GraphBase K) (u : UnitOpen b.physical)
   have hri : R0*I=1 := by
     rw [show R0*I=dj 1 0 from movingJ0_inverse b x dx hR,dj_one]
   have hir : I*R0=1 := by
-    change Worker17.inverseJet (refR b x) (dx • R b.physical 1)*
+    change MovingRootInverseJets.inverseJet (refR b x) (dx • R b.physical 1)*
       dj (refR b x) (dx • R b.physical 1)=1
     rw [inverseJet_left _ _ hR,dj_one]
   have ha : A*A=S • A-B • (1 : Jet8 K) :=
@@ -97,7 +97,7 @@ theorem even_zero_field : CubicBalance.even (0 : M8 (K:=K)) := by
 
 theorem inverseJet_even (A B : M8 (K:=K)) (ha : CubicBalance.even A)
     (hb : CubicBalance.even B) (hA : A.det≠0) :
-    Even8 (Worker17.inverseJet A B) := by
+    Even8 (MovingRootInverseJets.inverseJet A B) := by
   have hi := CubicBalance.even_inv ha hA
   apply dj_even _ _ hi
   intro i j hij

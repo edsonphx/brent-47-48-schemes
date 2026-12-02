@@ -48,7 +48,7 @@ theorem actual_cubic_identity {b : GraphBase K} {v : Input K} {l m : K}
       (q g).c=(H g).det*(t^3*(-Matrix.trace (inv (S g)*F g))) := by
     have h := coeff_c_right_mul (t • (1 : M4 (K:=K))) (-(inv (S g)*F g)) (C g) (H g)
     rw [hA' g,hB' g,hC' g,coeff_c_scalar_one,Matrix.trace_neg] at h
-    simpa only [q,hA g,Worker08.block_neg] using h
+    simpa only [q,hA g,CubicRootExchange.block_neg] using h
   have hmix (g : Fin 2) :
       (q g).cdd=(H g).det*((C g).det*
         ((t*Matrix.trace (inv (F g)*T g))*(-(4+t*Matrix.trace (inv (S g))))+
@@ -58,7 +58,7 @@ theorem actual_cubic_identity {b : GraphBase K} {v : Input K} {l m : K}
     change (coeff (t • (1 : M4 (K:=K))) (-(inv (S g)*F g)) (C g)).cdd=_ at hn
     have h := coeff_cdd_right_mul (t • (1 : M4 (K:=K))) (-(inv (S g)*F g)) (C g) (H g)
     rw [hA' g,hB' g,hC' g,hn] at h
-    simpa only [q,hA g,Worker08.block_neg] using h
+    simpa only [q,hA g,CubicRootExchange.block_neg] using h
   have hH : (H 0).det=(H 1).det := axisH_common b u
   have hC : (C 0).det=(C 1).det :=
     normalized_det_common b u hd hz o.r o.Qunit hR hO m o.shiftR o.refR
@@ -122,11 +122,11 @@ theorem chart_swap_linear_mixed (b : GraphBase K) (l m : K) :
     (chartCoeff b m l).cdd=(chartCoeff b l m).ccd := by
   have h (g : Fin 2) := coeff_swap_linear_mixed (block (chartConstant b l m) g)
     (block (-refU b l) g) (block (refU b m) g)
-  simp only [Worker08.block_neg,neg_neg] at h
+  simp only [CubicRootExchange.block_neg,neg_neg] at h
   constructor
-  · simp only [chartCoeff,difference,Worker08.chartConstant_swap,Worker08.block_neg]
+  · simp only [chartCoeff,difference,CubicRootExchange.chartConstant_swap,CubicRootExchange.block_neg]
     rw [(h 0).1,(h 1).1]
-  · simp only [chartCoeff,difference,Worker08.chartConstant_swap,Worker08.block_neg]
+  · simp only [chartCoeff,difference,CubicRootExchange.chartConstant_swap,CubicRootExchange.block_neg]
     rw [(h 0).2,(h 1).2]
 
 theorem actual_cubic_identity_both {b : GraphBase K} {v : Input K} {l m : K}

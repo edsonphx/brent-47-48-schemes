@@ -18,8 +18,8 @@ def graphReference (b : GraphBase K) (p l m : K) :
     CrossPolynomialOperator.Ref (DualNumber K) :=
   let r := refJet b p l m
   let u := Ujet b p l m
-  let j0 := J0jet b l (Worker04.velocity p l m)
-  let j1 := J1jet b l (Worker04.velocity p l m)
+  let j0 := J0jet b l (MovingRulingRootJets.velocity p l m)
+  let j1 := J1jet b l (MovingRulingRootJets.velocity p l m)
   let a := u*j0
   let s := (⟨(2 : K)⁻¹,0⟩ : DualNumber K)*
     (∑ i : Fin 4,a (Fin.ofNat 8 i.val) (Fin.ofNat 8 i.val))

@@ -210,17 +210,17 @@ theorem cleared_at (b : GraphBase K) (u : UnitOpen b.physical)
   exact hh
 
 def rootEval (x dx : K) : P K →+* DualNumber K :=
-  MvPolynomial.eval₂Hom Worker01.constHom (fun _ => ⟨x,dx⟩)
+  MvPolynomial.eval₂Hom RulingPolynomialJets.constHom (fun _ => ⟨x,dx⟩)
 
 theorem rootEval_C (x dx a : K) :
     rootEval x dx (MvPolynomial.C a)=constantJet a := by
-  simp [rootEval,Worker01.constHom,Worker01.jetHom_C,constantJet]
+  simp [rootEval,RulingPolynomialJets.constHom,RulingPolynomialJets.jetHom_C,constantJet]
 
 theorem polyR_jet (b : GraphBase K) (x dx : K) :
     (polyR b).map (rootEval x dx)=movingR b x dx := by
   ext i j
   apply TrivSqZeroExt.ext <;>
-    simp [polyR,rootEval,Worker01.constHom,Worker01.jetHom_C,movingR,
+    simp [polyR,rootEval,RulingPolynomialJets.constHom,RulingPolynomialJets.jetHom_C,movingR,
       refR,cache_eq,dj,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,
       smul_eq_mul,DualNumber.snd_mul,TrivSqZeroExt.fst_mul]
 
@@ -247,13 +247,13 @@ theorem moving_quadratic (b : GraphBase K) (u : UnitOpen b.physical)
     movingA b x dx*movingA b x dx =
       movingS b x dx • movingA b x dx-
       quadScalar (constantJet (1/2 : K)) (movingA b x dx) • (1 : Jet8 K) := by
-  let Li := Worker17.inverseJet ((refR b x).transpose*Om b.physical)
+  let Li := MovingRootInverseJets.inverseJet ((refR b x).transpose*Om b.physical)
     ((dx • R b.physical 1).transpose*Om b.physical)
   let Ri := movingJ0 b x dx
   have hl : (polyL b).map (rootEval x dx)*Li=1 := by
     rw [polyL_jet]
     simpa [movingLref,Li,dj,Matrix.one_apply] using
-      Worker17.inverseJet_right _ _ hL
+      MovingRootInverseJets.inverseJet_right _ _ hL
   have hri : (polyR b).map (rootEval x dx)*Ri=1 := by
     rw [polyR_jet]
     simpa [Ri,dj,Matrix.one_apply] using movingJ0_inverse b x dx hR

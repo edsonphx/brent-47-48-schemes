@@ -47,7 +47,7 @@ theorem gramPf_dj (A dA : M8 (K:=K)) :
 
 theorem Ljet_binding (b : GraphBase K) (x dx : K) :
     Ljet b x dx=movingLref b x dx := by
-  rw [Ljet,Worker14.l_jet]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet]
   unfold movingLref Lfull
   congr 1
   simp only [ActualDonorDivision.Lrow,Matrix.transpose_smul,Matrix.smul_mul]
@@ -55,18 +55,18 @@ theorem Ljet_binding (b : GraphBase K) (x dx : K) :
 theorem gram_jet_binding (b : GraphBase K) (x dx : K) :
     Ljet b x dx*movingR b x dx=
       dj (Gfull b x) (gramVelocity b x dx) := by
-  rw [Ljet,Worker14.l_jet,movingR,dj_mul]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet,movingR,dj_mul]
   rfl
 
 theorem gram_adjugate_binding (b : GraphBase K) (x dx : K) :
-    Worker14.blockAdj (dj (Gfull b x) (gramVelocity b x dx))=Gjet b x dx := by
-  rw [Gjet,Worker14.gram_adjugate_jet,Worker14.blockAdj_dj]
+    MovingPfaffianAdjugate.blockAdj (dj (Gfull b x) (gramVelocity b x dx))=Gjet b x dx := by
+  rw [Gjet,MovingPfaffianAdjugate.gram_adjugate_jet,MovingPfaffianAdjugate.blockAdj_dj]
   rfl
 
 theorem weighted_adjugate_binding (b : GraphBase K) :
-    Worker14.blockAdj (dj (weightedZ b) 0)=Zjet b := by
-  change Worker14.blockAdj ((weightedZ b).map Worker01.constHom)=_
-  rw [← Worker14.blockAdj_map,Worker14.blockAdj_field]
+    MovingPfaffianAdjugate.blockAdj (dj (weightedZ b) 0)=Zjet b := by
+  change MovingPfaffianAdjugate.blockAdj ((weightedZ b).map RulingPolynomialJets.constHom)=_
+  rw [← MovingPfaffianAdjugate.blockAdj_map,MovingPfaffianAdjugate.blockAdj_field]
   rfl
 
 end Jets
@@ -152,23 +152,23 @@ theorem inverse_coefficients_transport {x : K} {a : E}
   have hgenL : (Lfull base x).det≠0 :=
     regular_nonzero C (matrix_det C
       (matrix_mul C (matrix_transpose C h.r) (RankReference.om_regular o))) haL
-  have hc0 : P • J=Worker14.blockAdj G*LL := by
+  have hc0 : P • J=MovingPfaffianAdjugate.blockAdj G*LL := by
     apply matrix_eq_of_generic o
-    rw [Matrix.map_smul,hPe,hJe,Matrix.map_mul,Worker14.blockAdj_map,hGe,hLe,
-      Worker14.blockAdj_field]
+    rw [Matrix.map_smul,hPe,hJe,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,hGe,hLe,
+      MovingPfaffianAdjugate.blockAdj_field]
     exact full_J0 base op.graph.physical x hgenR
-  have hc1 : P • V=Worker14.blockAdj W*LL := by
+  have hc1 : P • V=MovingPfaffianAdjugate.blockAdj W*LL := by
     apply matrix_eq_of_generic o
-    rw [Matrix.map_smul,hPe,hVe,Matrix.map_mul,Worker14.blockAdj_map,hWe,hLe,
-      Worker14.blockAdj_field]
+    rw [Matrix.map_smul,hPe,hVe,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,hWe,hLe,
+      MovingPfaffianAdjugate.blockAdj_field]
     exact full_J1 base op.graph.physical x
       (CubicBalance.donorRefUnit base op.graph.physical op.donor)
       (ActualRulingRatio.cgDen_ne base op.graph) op.r hgenR hgenL
   have hj0 := congrArg (fun M : Matrix (Fin 8) (Fin 8) (Local o) => M.map f) hc0
   have hj1 := congrArg (fun M : Matrix (Fin 8) (Fin 8) (Local o) => M.map f) hc1
-  rw [Matrix.map_smul,hPj,hJj,Matrix.map_mul,Worker14.blockAdj_map,hGj,hLj,
+  rw [Matrix.map_smul,hPj,hJj,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,hGj,hLj,
     gram_adjugate_binding] at hj0
-  rw [Matrix.map_smul,hPj,hVj,Matrix.map_mul,Worker14.blockAdj_map,hWj,hLj,
+  rw [Matrix.map_smul,hPj,hVj,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,hWj,hLj,
     weighted_adjugate_binding] at hj1
   have hp : Pinv b z dz*Pjet b z dz=1 := by
     rw [mul_comm]
@@ -184,10 +184,10 @@ theorem actual_inverse_pairs :
     let p := PhysicalReference.rulingRatio b
     let l := graphRoot o
     let m := graphOther o
-    (J0jet b l (Worker04.velocity p l m)=movingJ0 b l (rootDot p l m) ∧
-      J1jet b l (Worker04.velocity p l m)=movingJ1 b l (rootDot p l m)) ∧
-    (J0jet b m (Worker04.velocity p m l)=movingJ0 b m (rootDot p m l) ∧
-      J1jet b m (Worker04.velocity p m l)=movingJ1 b m (rootDot p m l)) := by
+    (J0jet b l (MovingRulingRootJets.velocity p l m)=movingJ0 b l (rootDot p l m) ∧
+      J1jet b l (MovingRulingRootJets.velocity p l m)=movingJ1 b l (rootDot p l m)) ∧
+    (J0jet b m (MovingRulingRootJets.velocity p m l)=movingJ0 b m (rootDot p m l) ∧
+      J1jet b m (MovingRulingRootJets.velocity p m l)=movingJ1 b m (rootDot p m l)) := by
   dsimp only
   let op := GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
   constructor

@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.FixedRulingPolarization
-import Brent.Paper2.Nonlinear.Worker15
+import Brent.Paper2.Nonlinear.FiniteBoundaryCubic
 
 /-! Close the pure and mixed cubic coefficients in the actual
 receiving chart on the physical unit open. The graph-only
@@ -8,7 +8,7 @@ no assumed trace equality or sampled cubic relation is retained. -/
 namespace Brent.Paper2.Nonlinear.Receiving.ActualCubicClosure
 open PhysicalSource CubicBalance ActualCubic ActualNumerators
 open ActualDonorCancellation ActualPureCubic ActualMixedCubic
-open FixedRulingPolarization Worker16
+open FixedRulingPolarization CubicHomogeneousPolarization
 open PhysicalReference (refR refU rulingRatio)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -42,7 +42,7 @@ theorem actual_cubic_coefficients (b : GraphBase K) (v : Input K)
     S_factor s v l m hs hp
   have hSu : (S s v).det≠0 := S_unit s v l m hS hl hm
   have hratio := actual_boundary_ratio b u hδ hM h0
-  obtain ⟨ha,he⟩ := Worker19.actual_mix_units_iff b v l m u hδ hM h0 hs hp hne hn
+  obtain ⟨ha,he⟩ := GraphMixingObstruction.actual_mix_units_iff b v l m u hδ hM h0 hs hp hne hn
   have hau : a≠0 := ha.mpr hE
   have hdu : d≠0 := he.mpr hE
   have hbl := reference_direction_balanced b u.physical hd hc hr l hlL

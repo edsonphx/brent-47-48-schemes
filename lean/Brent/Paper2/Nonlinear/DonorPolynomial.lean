@@ -9,6 +9,7 @@ open PhysicalSource
 open scoped BigOperators
 open Spectral.CanonicalTargets (adj4 adj4_eq)
 variable {K : Type*} [Field K] [CharZero K]
+set_option Elab.async false
 
 def next (b : Base K) (h : Fin 4) : Base K :=
   if h.val<2 then b else flip b

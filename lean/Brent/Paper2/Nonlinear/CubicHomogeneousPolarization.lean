@@ -1,10 +1,10 @@
 import Brent.Paper2.Nonlinear.ActualCubic
-import Brent.Paper2.Nonlinear.Worker12
+import Brent.Paper2.Nonlinear.FiniteBoundaryCrossReduction
 
 /-! Exact homogeneous cubic extraction by the odd part of the
 determinant. The chart constant is factored out before any
 source-specific cancellation, with no modular interpolation. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker16
+namespace Brent.Paper2.Nonlinear.Receiving.CubicHomogeneousPolarization
 open PhysicalSource CubicBalance ActualCubic ActualNumerators
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -57,7 +57,7 @@ theorem actual_mixed_of_polarization (s : Source K) (l m : K)
       homogeneous (block (R s.base.physical 1) 1) (block T 1)) :
     (chartCoeff s.base l m).ccd*mixRight s l m 0=
       (chartCoeff s.base l m).cdd*mixLeft s l m 0 := by
-  apply Worker12.mixed_ratio _ _ _ ha hb hc hd
+  apply FiniteBoundaryCrossReduction.mixed_ratio _ _ _ ha hb hc hd
   rw [actual_top,hpol,sub_self,mul_zero]
 
-end Brent.Paper2.Nonlinear.Receiving.Worker16
+end Brent.Paper2.Nonlinear.Receiving.CubicHomogeneousPolarization

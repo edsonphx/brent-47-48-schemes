@@ -15,7 +15,7 @@ def oddLeft (b : GraphBase K) (v : Input K) (l m : K) (i j : Fin 8) :=
     (chartCoeff b l m)
 
 def oddRight (b : GraphBase K) (v : Input K) (l m : K) (i j : Fin 8) :=
-  CubicReduction.reduce (Worker10.rightOdd (EtaArchive.actualSource b) v l m i j)
+  CubicReduction.reduce (RightChartNumeratorTransport.rightOdd (EtaArchive.actualSource b) v l m i j)
     (chartCoeff b l m)
 
 theorem left_support {b : GraphBase K} {v : Input K} {l m : K}
@@ -24,7 +24,7 @@ theorem left_support {b : GraphBase K} {v : Input K} {l m : K}
     (oddLeft b v l m i j).ccd = 0 ∧ (oddLeft b v l m i j).ddd = 0 := by
   refine ⟨CubicReduction.leading_zero _ _ hp, ?_⟩
   simp [oddLeft,CubicReduction.reduce,CubicReduction.subtractMultiple,
-    Worker10.leftOdd_ddd,(cubic_coeffs o).2.1]
+    RightChartNumeratorTransport.leftOdd_ddd,(cubic_coeffs o).2.1]
 
 theorem right_support {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (hp : (chartCoeff b l m).ccd ≠ 0)
@@ -32,7 +32,7 @@ theorem right_support {b : GraphBase K} {v : Input K} {l m : K}
     (oddRight b v l m i j).ccd = 0 ∧ (oddRight b v l m i j).ccc = 0 := by
   refine ⟨CubicReduction.leading_zero _ _ hp, ?_⟩
   simp [oddRight,CubicReduction.reduce,CubicReduction.subtractMultiple,
-    Worker10.rightOdd_ccc,(cubic_coeffs o).1]
+    RightChartNumeratorTransport.rightOdd_ccc,(cubic_coeffs o).1]
 
 def oddMatrix (b : GraphBase K) (v : Input K) (l m : K)
     (ch : Fin 2) (k : Fin 7) : M8 :=
@@ -104,7 +104,7 @@ theorem right_lift_odd (f : K →+* A) {b : GraphBase K} {v : Input K} {l m : K}
     (liftAffine f (oddAffine (EtaArchive.actualSource b) v l m 1) c d)) i j=_
   rw [lift_comm _ _ _ _ c d h0 i j]
   change CubicReduction.eval (CubicReduction.mapCoeff f
-    (Worker10.rightOdd (EtaArchive.actualSource b) v l m i j)) c d=_
+    (RightChartNumeratorTransport.rightOdd (EtaArchive.actualSource b) v l m i j)) c d=_
   rw [mapped_reduce f _ _ c d hz]
   change CubicReduction.eval (CubicReduction.mapCoeff f (oddRight b v l m i j)) c d=_
   rw [mapped_right_basis f _ c d (right_support o hp i j).1 (right_support o hp i j).2]

@@ -94,7 +94,7 @@ theorem block_trace_binding (b : GraphBase K) (u : UnitOpen b.physical)
   rw [cofactorForm,adj4_inverse _ ex,adj4_inverse _ ey,
     padj_inverse _ (omega_block_skew b g) eo,Matrix.transpose_smul]
   simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul,Matrix.trace_smul,smul_eq_mul]
-  rw [block_mul _ _ (Worker11.refU_even b u y hd hLy),hU,hJ,
+  rw [block_mul _ _ (PhysicalParityTransport.refU_even b u y hd hLy),hU,hJ,
     Matrix.trace_mul_comm
       ((inv (block (Om b.physical) g)*(inv (block (refR b y) g)).transpose)*
         block (weightedZ b) g) (inv (block (refR b x) g))]

@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualCrossReduction
-import Brent.Paper2.Nonlinear.Worker11
+import Brent.Paper2.Nonlinear.PhysicalParityTransport
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-! Transport the actual cross coefficients to the cubic coordinate
@@ -91,7 +91,7 @@ theorem right_lift (f : K →+* A) {b : GraphBase K} {v : Input K} {l m : K}
     o.donor hR hO m l o.refR (oddIndex h)
   rw [lift_comm _ _ _ _ c d h0 i j]
   change CubicReduction.eval
-    (CubicReduction.mapCoeff f (Worker10.rightCross (EtaArchive.actualSource b) v l m h i j)) c d=_
+    (CubicReduction.mapCoeff f (RightChartNumeratorTransport.rightCross (EtaArchive.actualSource b) v l m h i j)) c d=_
   rw [mapped_reduce f _ _ c d hz]
   change CubicReduction.eval (CubicReduction.mapCoeff f (rightReduced b v l m h i j)) c d=_
   rw [mapped_five f _ (right_five o hq h i j)]
@@ -248,13 +248,13 @@ theorem quotient_swap_rows {b : GraphBase K} {v : Input K} {l m : K}
     change CrossProjectorBinding.Even8
       ((refR b m).map f+d • (refU b m).map f)
     exact even_lift_add f _ _ d (SourceAffineBinding.reference_even b m)
-      (Worker11.refU_even b o.graph.physical m hd o.gramR)
+      (PhysicalParityTransport.refU_even b o.graph.physical m hd o.gramR)
   have hJl : CrossProjectorBinding.Even8 (CrossPolynomialOperator.J a.left c) := by
     change CrossProjectorBinding.Even8
       ((refJ0 b l).map f+c • (refJ1 b l).map f)
     exact even_lift_add f _ _ c
       (CubicBalance.even_inv (SourceAffineBinding.reference_even b l) o.refL)
-      (Worker11.refJ1_even b o.graph.physical l hd o.refL o.gramL)
+      (PhysicalParityTransport.refJ1_even b o.graph.physical l hd o.refL o.gramL)
   apply CrossProjectorBinding.swap_row a g c d el em hHm hJl
   have hs := quotient_swap o hq hR hO h
   have hlq : CrossPolynomialOperator.q a.left c=

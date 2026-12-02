@@ -11,21 +11,21 @@ open PhysicalSource
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-def weightedZ (b : GraphBase K) : M8 :=
+def weightedZ (b : GraphBase K) : M8 (K := K) :=
   cache ((R b.physical 1).transpose * Om b.physical * Q b * D b.physical 1)
 
 def rulingRatio (b : GraphBase K) : K :=
   ruling b (gauge b) 1 / ruling b (gauge b) 0
 
-def refR (b : GraphBase K) (x : K) : M8 :=
+def refR (b : GraphBase K) (x : K) : M8 (K := K) :=
   cache (R b.physical 0 + x • R b.physical 1)
 
-def refU (b : GraphBase K) (x : K) : M8 :=
+def refU (b : GraphBase K) (x : K) : M8 (K := K) :=
   cache (inv (cache ((refR b x).transpose * Om b.physical)) * weightedZ b)
 
-def refJ0 (b : GraphBase K) (x : K) : M8 := inv (refR b x)
+def refJ0 (b : GraphBase K) (x : K) : M8 (K := K) := inv (refR b x)
 
-def refA (b : GraphBase K) (x : K) : M8 :=
+def refA (b : GraphBase K) (x : K) : M8 (K := K) :=
   cache (refU b x * refJ0 b x)
 
 def refS (b : GraphBase K) (x : K) : K :=
@@ -34,8 +34,8 @@ def refS (b : GraphBase K) (x : K) : K :=
 def refB (b : GraphBase K) (x : K) : K :=
   (refS b x • refA b x - refA b x * refA b x) 0 0
 
-def refJ1 (b : GraphBase K) (x : K) : M8 :=
-  cache (refJ0 b x * (refS b x • (1 : M8) - refA b x))
+def refJ1 (b : GraphBase K) (x : K) : M8 (K := K) :=
+  cache (refJ0 b x * (refS b x • (1 : M8 (K := K)) - refA b x))
 
 theorem reference_pairing (b : GraphBase K) (x : K)
     (h : ((refR b x).transpose * Om b.physical).det ≠ 0) :
@@ -66,6 +66,7 @@ theorem anchor_X : Receiving.X anchorBase = PhysicalSource.X := by
 theorem anchor_Q : Receiving.Q anchorBase = PhysicalSource.weighted := by
   unfold Receiving.Q PhysicalSource.weighted
   rw [cache_eq, anchor_X, anchor_physical]
+  rfl
 
 theorem weightedZ_anchor : weightedZ anchorBase = PhysicalSource.Z := by
   unfold weightedZ PhysicalSource.Z

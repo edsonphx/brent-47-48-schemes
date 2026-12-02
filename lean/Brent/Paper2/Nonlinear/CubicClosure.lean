@@ -75,7 +75,7 @@ theorem actual_c195e {b : GraphBase K} {v : Input K} {l m : K}
     rw [chartConstant_eq,block_smul,Matrix.smul_mul,Matrix.one_mul] <;> rfl
   have hB (g : Fin 2) :
       block (-refU b l) g=(-(inv (S g)*F g))*H g := by
-    rw [Worker08.block_neg,refU_normalized_block b u hd hR hO l o.gramL o.shiftL g,
+    rw [CubicRootExchange.block_neg,refU_normalized_block b u hd hR hO l o.gramL o.shiftL g,
       Matrix.neg_mul]
   have hC (g : Fin 2) :
       block (refU b m) g=(inv (T g)*F g)*H g :=

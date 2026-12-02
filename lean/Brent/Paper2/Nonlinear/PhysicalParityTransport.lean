@@ -1,10 +1,10 @@
-import Brent.Paper2.Nonlinear.Worker06
+import Brent.Paper2.Nonlinear.FiniteOddBoundary
 import Brent.Paper2.Nonlinear.ActualAffineInverse
 
 /-! Actual parity of the finite boundary numerator and reference.
 The odd support is encoded by anticommutation with the same parity
 matrix used by CubicBalance.even_commute. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker11
+namespace Brent.Paper2.Nonlinear.Receiving.PhysicalParityTransport
 open PhysicalSource CubicBalance ActualNumerators
 open PhysicalReference
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -172,4 +172,4 @@ theorem actual_reference_even (b : GraphBase K) (u : UnitOpen b.physical)
       (even_smul c (refJ1_even b u l hd hr hl))
   simpa [affine,evenAffine,inverseAffine] using even_mul he hj
 
-end Brent.Paper2.Nonlinear.Receiving.Worker11
+end Brent.Paper2.Nonlinear.Receiving.PhysicalParityTransport

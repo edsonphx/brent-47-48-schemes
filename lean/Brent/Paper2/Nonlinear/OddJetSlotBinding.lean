@@ -22,7 +22,7 @@ def constantHom : K →+* DualNumber K where
       simp [cj,TrivSqZeroExt.fst_mul,DualNumber.snd_mul,smul_eq_mul]
 
 theorem root_eq (p l m : K) :
-    CrossBoundary.rootJet p l m=Worker04.root p l m := rfl
+    CrossBoundary.rootJet p l m=MovingRulingRootJets.root p l m := rfl
 
 theorem constant_eq (a : K) :
     CrossBoundary.constantJet a=constantHom a := rfl
@@ -74,9 +74,9 @@ theorem mixLeft_uncleared (b : GraphBase K) (p l m : K)
     (hne : l≠m) (j : Fin 4) :
     CrossBoundary.mixLeftJet b p l m j=
       sepInv p l m*
-        (Worker04.root p m l*constantHom (boundarySlot b 0 j)-
+        (MovingRulingRootJets.root p m l*constantHom (boundarySlot b 0 j)-
           constantHom (boundarySlot b 2 j)+
-          qJet b (Worker04.root p m l)*constantHom (etaSlot b j)) := by
+          qJet b (MovingRulingRootJets.root p m l)*constantHom (etaSlot b j)) := by
   unfold CrossBoundary.mixLeftJet
   rw [sepInv_eq p l m hne,root_eq,mix0,mix1,mix2_eq]
   simp only [constant_eq,map_add,map_mul,qJet]
@@ -86,8 +86,8 @@ theorem mixRight_swapped (b : GraphBase K) (p l m : K) (hne : l≠m)
     (j : Fin 4) :
     CrossBoundary.mixRightJet b p l m j=
       CrossBoundary.mixLeftJet b p m l j := by
-  let L := Worker04.root p l m
-  let M := Worker04.root p m l
+  let L := MovingRulingRootJets.root p l m
+  let M := MovingRulingRootJets.root p m l
   have h1 : (M-L)*sepInv p l m=1 := sep_cancel p l m hne
   have h2 : (L-M)*sepInv p m l=1 := sep_cancel p m l hne.symm
   have hrec : sepInv p m l= -sepInv p l m := by
@@ -102,7 +102,7 @@ theorem mixRight_swapped (b : GraphBase K) (p l m : K) (hne : l≠m)
 
 theorem physical_scalar_slot (b : GraphBase K) (p l m : K) (hne : l≠m) :
     CrossBoundary.mixLeftJet b p l m 0=
-      sepInv p l m*(Worker04.root p m l*cj (Ea b)-cj (Ec b)) := by
+      sepInv p l m*(MovingRulingRootJets.root p m l*cj (Ea b)-cj (Ec b)) := by
   rw [mixLeft_uncleared b p l m hne]
   have he : etaSlot b 0=0 := rfl
   rw [he,map_zero,mul_zero,add_zero]
@@ -119,16 +119,16 @@ theorem physical_donor_row (b : GraphBase K) (p l m : K) (hne : l≠m)
     else
       CrossBoundary.mixLeftJet b p l m 3 • dj (D b.physical 2) 0-
       CrossBoundary.mixLeftJet b p l m 1 • dj (D b.physical 3) 0)=
-      sepInv p l m • donorJet b m (Worker04.velocity p m l) h := by
-  have hq : qJet b (Worker04.root p m l)=
-      (⟨qscalar b m,(2*m+cg b.physical)*Worker04.velocity p m l⟩ :
+      sepInv p l m • donorJet b m (MovingRulingRootJets.velocity p m l) h := by
+  have hq : qJet b (MovingRulingRootJets.root p m l)=
+      (⟨qscalar b m,(2*m+cg b.physical)*MovingRulingRootJets.velocity p m l⟩ :
         DualNumber K) := qJet_explicit b m _
   have hbind (j : Fin 4) :
       CrossBoundary.mixLeftJet b p l m j=
         sepInv p l m*
-          (Worker04.root p m l*constantHom (boundarySlot b 0 j)-
+          (MovingRulingRootJets.root p m l*constantHom (boundarySlot b 0 j)-
             constantHom (boundarySlot b 2 j)+
-            qJet b (Worker04.root p m l)*constantHom (etaSlot b j)) :=
+            qJet b (MovingRulingRootJets.root p m l)*constantHom (etaSlot b j)) :=
     mixLeft_uncleared b p l m hne j
   -- Separate the two rows, use only the 2 by 2 slot definitions.
   fin_cases h
@@ -140,7 +140,7 @@ theorem physical_donor_row (b : GraphBase K) (p l m : K) (hne : l≠m)
     simp only [← smul_smul,add_smul,sub_smul,smul_add,smul_sub]
     ext i j
     apply TrivSqZeroExt.ext <;>
-      simp [dj,Worker04.root,constantHom,cj,etaSlot,etaRow,boundarySlot,
+      simp [dj,MovingRulingRootJets.root,constantHom,cj,etaSlot,etaRow,boundarySlot,
         EtaArchive.actualSource,Matrix.add_apply,Matrix.sub_apply,
         Matrix.smul_apply,smul_eq_mul,TrivSqZeroExt.fst_mul,DualNumber.snd_mul] <;>
       ring

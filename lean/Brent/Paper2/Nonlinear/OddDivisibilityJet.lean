@@ -4,7 +4,7 @@ import Brent.Paper2.Nonlinear.OddJetAxisBinding
 normalization product rule retained. -/
 namespace Brent.Paper2.Nonlinear.Receiving.OddDivisibility
 open PhysicalSource ActualDonorCancellation ActualOddRulingDegree
-open ActualOddJetTransport ActualAffineInverse FirstJetPath Worker01
+open ActualOddJetTransport ActualAffineInverse FirstJetPath RulingPolynomialJets
 open OddJetClearing OddJetPhysical OddJetCoefficients
 open OddJetAxisBinding
 noncomputable section
@@ -12,7 +12,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def physicalCubic (b : GraphBase K) (p l m : K) : JM :=
   let T := physicalT b p l m
-  let J := J1jet b l (Worker04.velocity p l m)
+  let J := J1jet b l (MovingRulingRootJets.velocity p l m)
   T 0*J*T 1-T 1*J*T 0
 
 theorem raw_left_ccc (b : GraphBase K) (p l m : K) (i j : Fin 8) :
@@ -63,14 +63,14 @@ theorem physical_k3_jet (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hn : p*cg b.physical+b.A*p^2-1≠0)
     (hR : (PhysicalReference.refR b l).det≠0)
     (hL : (Lfull b l).det≠0) :
-    let v := Worker04.velocity p l m
+    let v := MovingRulingRootJets.velocity p l m
     matrixJet (k3Poly b p) l v=
       (Ejet b p l v^2*Pjet b l v) •
         (Ljet b l v*physicalCubic b p l m) := by
   dsimp only
   rw [k3_clearing b p l _ (moving_E_unit b p l m hne hs hp hn) hR hL]
   have ht (h : Fin 2) :
-      Tjet b p l (Worker04.velocity p l m) h=physicalT b p l m h :=
+      Tjet b p l (MovingRulingRootJets.velocity p l m) h=physicalT b p l m h :=
     physicalT_eq b u p l m hne hs hp hd hQ href hr he hRatio hn hL h
   unfold physicalCubic
   rw [ht 0,ht 1]
@@ -121,7 +121,7 @@ theorem normalization_jet (b : GraphBase K) (p x v : K) :
       (⟨e b p x^2*pg b x,
         e b p x^2*pgVelocity b x v+
           2*e b p x*(v*(-2-2*p*x))*pg b x⟩ : DualNumber K) := by
-  rw [Ejet,Worker03.ePoly_jet,Pjet]
+  rw [Ejet,AffineRulingJets.ePoly_jet,Pjet]
   apply TrivSqZeroExt.ext <;>
     simp [pow_two,TrivSqZeroExt.fst_mul,DualNumber.snd_mul,smul_eq_mul] <;> ring
 
@@ -137,13 +137,13 @@ theorem physical_k2_tangent (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hL : (Lfull b l).det≠0)
     (hzero : K2 b p l=0) :
     jetValue (physicalQuadratic b p l m)=0 ∧
-      Worker04.velocity p l m • Worker24.k2Dot b p l =
+      MovingRulingRootJets.velocity p l m • MovingQuadraticNumeratorDerivative.k2Dot b p l =
         (e b p l^2*pg b l) • (Lfull b l*jetTangent (physicalQuadratic b p l m)) := by
-  let v := Worker04.velocity p l m
+  let v := MovingRulingRootJets.velocity p l m
   have h := physical_k2_jet b u p l m hne hs hp hd hQ href hr he hRatio hn hR hL
   change matrixJet (k2Poly b p) l v=
     (Ejet b p l v^2*Pjet b l v) • (Ljet b l v*physicalQuadratic b p l m) at h
-  rw [normalization_jet,Ljet,Worker14.l_jet] at h
+  rw [normalization_jet,Ljet,MovingPfaffianAdjugate.l_jet] at h
   have hval : jetValue (matrixJet (k2Poly b p) l v)=0 := by
     ext i j
     change (matrixJet (k2Poly b p) l v i j).fst=0
@@ -156,8 +156,8 @@ theorem physical_k2_tangent (b : GraphBase K) (u : GraphReflection.GraphOpen b)
   refine ⟨hv,?_⟩
   rw [← ht,← h]
   ext i j
-  change v*Worker24.k2Dot b p l i j=(matrixJet (k2Poly b p) l v i j).snd
-  exact (Worker24.moving_k2_entry b p l m i j).symm
+  change v*MovingQuadraticNumeratorDerivative.k2Dot b p l i j=(matrixJet (k2Poly b p) l v i j).snd
+  exact (MovingQuadraticNumeratorDerivative.moving_k2_entry b p l m i j).symm
 
 end
 end Brent.Paper2.Nonlinear.Receiving.OddDivisibility

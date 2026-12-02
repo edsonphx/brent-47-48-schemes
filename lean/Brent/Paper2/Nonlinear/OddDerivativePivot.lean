@@ -17,11 +17,11 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 theorem reference_jet_value (b : GraphBase K) (p l m : K) :
     (refJet b p l m).map jetFst=refR b l := by
-  rw [refJet,Worker14.r_jet,CrossBoundary.jetFst_dj]
+  rw [refJet,MovingPfaffianAdjugate.r_jet,CrossBoundary.jetFst_dj]
 
 theorem U_jet_value (b : GraphBase K) (p l m : K) :
     (Ujet b p l m).map jetFst=refU b l := by
-  simp [Ujet,Linv,Worker17.inverseJet,Matrix.map_mul,
+  simp [Ujet,Linv,MovingRootInverseJets.inverseJet,Matrix.map_mul,
     ActualAffineInverse.Lfull,refU,cache_eq]
 
 theorem rowDet_value (A B C : Mat (DualNumber K) 4)

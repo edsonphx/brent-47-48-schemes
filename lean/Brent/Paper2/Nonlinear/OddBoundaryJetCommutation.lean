@@ -112,8 +112,8 @@ theorem multiplier_even : Even8 (multiplier o) := by
 
 theorem rawMix_odd (h : Fin 2) : Odd8 (rawMix o h) := by
   intro i j hij
-  have h2 := (Worker11.odd_support _).mp (Worker11.donor_odd b.physical 2 (by decide))
-  have h3 := (Worker11.odd_support _).mp (Worker11.donor_odd b.physical 3 (by decide))
+  have h2 := (PhysicalParityTransport.odd_support _).mp (PhysicalParityTransport.donor_odd b.physical 2 (by decide))
+  have h3 := (PhysicalParityTransport.odd_support _).mp (PhysicalParityTransport.donor_odd b.physical 3 (by decide))
   fin_cases h <;>
     simp [rawMix,frozen,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.map_apply,h2 i j hij,h3 i j hij]

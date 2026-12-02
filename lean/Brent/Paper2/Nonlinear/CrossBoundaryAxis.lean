@@ -60,10 +60,10 @@ theorem right_axis (b : GraphBase K) (v : Input K) (l m : K)
       fun i j => ((crossCoeff (EtaArchive.actualSource b) v m l h i j).cdd /
         (chartCoeff b l m).ccd)*(chartCoeff b l m).d := by
   ext i j
-  change (CubicReduction.reduce (Worker10.rightCross (EtaArchive.actualSource b) v l m h i j)
+  change (CubicReduction.reduce (RightChartNumeratorTransport.rightCross (EtaArchive.actualSource b) v l m h i j)
     (chartCoeff b l m)).d = _
-  rw [Worker10.rightCross_swap _ _ _ _ hne]
-  simp [CubicReduction.reduce,CubicReduction.subtractMultiple,Worker10.swapCoeff,
+  rw [RightChartNumeratorTransport.rightCross_swap _ _ _ _ hne]
+  simp [CubicReduction.reduce,CubicReduction.subtractMultiple,RightChartNumeratorTransport.swapCoeff,
     axisLinear_coeff,Matrix.sub_apply]
 
 theorem left_axis_clear (b : GraphBase K) (v : Input K) (l m : K)

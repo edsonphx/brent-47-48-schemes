@@ -3,7 +3,7 @@ import Brent.Paper2.Nonlinear.ActualOddInfinity
 /-! Finite scalar-denominator boundary of the actual odd pencils.
 Unlike the homogeneous infinity equation, the affine receiver
 constant must be included before cancellation. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker06
+namespace Brent.Paper2.Nonlinear.Receiving.FiniteOddBoundary
 open PhysicalSource ActualNumerators ActualOddInfinity
 open PhysicalReference (refJ0 refJ1)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -53,4 +53,4 @@ theorem actual_boundary_binding (s : Source K) (v : Input K) (l m : K)
   apply finite_boundary_binding s v l m _ _ h hd
   rw [← actual_boundary_scalar s v l m hne hs hp, hq]
 
-end Brent.Paper2.Nonlinear.Receiving.Worker06
+end Brent.Paper2.Nonlinear.Receiving.FiniteOddBoundary

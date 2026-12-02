@@ -10,7 +10,7 @@ namespace Brent.Paper2.Nonlinear.Receiving.ActualSpectralTrace
 open PhysicalSource CubicBalance ActualNumerators ActualMixedCubic
 open ActualPureCubic ActualAffineInverse SourceAffineBinding SourceAlternating
 open PhysicalReference (refR refU refJ0 refJ1 weightedZ)
-open Worker16 (homogeneous)
+open CubicHomogeneousPolarization (homogeneous)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -164,7 +164,7 @@ theorem mixed_J1_trace (b : GraphBase K) (u : UnitOpen b.physical)
     (hx : (refR b x).det≠0) (hy : (refR b y).det≠0)
     (hLx : (Lfull b x).det≠0) (hLy : (Lfull b y).det≠0) :
     traceDiff (refU b y*refJ1 b x)=0 := by
-  have heU := Worker11.refU_even b u y hd hLy
+  have heU := PhysicalParityTransport.refU_even b u y hd hLy
   have heLi := even_inv (L_even b y) hLy
   have ht (g : Fin 2) :
       pf (block (Gfull b x) g)*Matrix.trace (block (refU b y*refJ1 b x) g)=

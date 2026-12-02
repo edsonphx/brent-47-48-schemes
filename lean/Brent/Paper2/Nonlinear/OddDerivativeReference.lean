@@ -31,11 +31,11 @@ private theorem sub_value (A B : JM (K:=K)) :
 
 theorem L_jet_value (b : GraphBase K) (x v : K) :
     (Ljet b x v).map jetFst=Lfull b x := by
-  rw [Ljet,Worker14.l_jet,CrossBoundary.jetFst_dj]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet,CrossBoundary.jetFst_dj]
 
 theorem G_jet_value (b : GraphBase K) (x v : K) :
     (Gjet b x v).map jetFst=padj (Gfull b x) := by
-  rw [Gjet,Worker14.gram_adjugate_jet,CrossBoundary.jetFst_dj] <;> rfl
+  rw [Gjet,MovingPfaffianAdjugate.gram_adjugate_jet,CrossBoundary.jetFst_dj] <;> rfl
 
 theorem J0_jet_value (b : GraphBase K) (u : UnitOpen b.physical)
     (x v : K) (hR : (refR b x).det≠0) (hL : (Lfull b x).det≠0) :
@@ -58,7 +58,7 @@ theorem graph_reference_value (b : GraphBase K) (u : UnitOpen b.physical)
     (p l m : K) (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0)
     (hr : b.r≠0) (hR : (refR b l).det≠0) (hL : (Lfull b l).det≠0) :
     (graphReference b p l m).map jetFst=CrossPolynomialOperator.physicalRef b l := by
-  let v := Worker04.velocity p l m
+  let v := MovingRulingRootJets.velocity p l m
   let A := Ujet b p l m*J0jet b l v
   let s := (⟨(2 : K)⁻¹,0⟩ : DualNumber K)*
     (∑ i : Fin 4,A (Fin.ofNat 8 i.val) (Fin.ofNat 8 i.val))

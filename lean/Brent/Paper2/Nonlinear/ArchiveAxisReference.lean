@@ -83,7 +83,7 @@ theorem moving_refU_factor (b : GraphBase K) (u : UnitOpen b.physical)
       shiftInverse b p l m*dj (Q b*D b.physical 1) 0 := by
   let L := movingLref b l (rootDot p l m)
   let A := shiftInverse b p l m*dj (Q b*D b.physical 1) 0
-  let Li := Worker17.inverseJet ((refR b l).transpose*Om b.physical)
+  let Li := MovingRootInverseJets.inverseJet ((refR b l).transpose*Om b.physical)
     (((rootDot p l m) • R b.physical 1).transpose*Om b.physical)
   have hleft : Li*L=1 := by
     change _*dj ((refR b l).transpose*Om b.physical)

@@ -2,7 +2,7 @@ import Brent.Paper2.Nonlinear.ActualOddJetTransport
 
 /-! Multiplicative root-coordinate jet evaluation and its application to
 the actual pole-cleared quadratic numerator. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker01
+namespace Brent.Paper2.Nonlinear.Receiving.RulingPolynomialJets
 open ActualOddJetTransport ActualOddRulingDegree PhysicalSource
 open scoped BigOperators
 noncomputable section
@@ -95,4 +95,4 @@ theorem k2_jet_value (b : GraphBase K) (p x v : K) (i j : Fin 8) :
   exact congrFun (congrFun (eval_k2Poly b p x) i) j
 
 end
-end Brent.Paper2.Nonlinear.Receiving.Worker01
+end Brent.Paper2.Nonlinear.Receiving.RulingPolynomialJets

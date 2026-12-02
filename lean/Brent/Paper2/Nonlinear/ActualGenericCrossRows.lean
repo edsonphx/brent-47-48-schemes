@@ -208,15 +208,15 @@ theorem interior_divisibility {b : GraphBase K} {v : Input K} {l m : K}
 even-even-odd and odd-even-even products are odd. -/
 theorem reduced_diag_zero (A J N : Fin 3 → M8 (K:=K))
     (ha : ∀ k,CubicBalance.even (A k)) (hj : ∀ k,CubicBalance.even (J k))
-    (hn : ∀ k,Worker11.odd (N k)) (q : CubicReduction.Coeff K)
+    (hn : ∀ k,PhysicalParityTransport.odd (N k)) (q : CubicReduction.Coeff K)
     (k : Fin 5) (i j : Fin 8) (hij : i.val/4=j.val/4) :
     fiveVector (CubicReduction.reduce (commCoeff A J N i j) q) k=0 := by
   have h1 (a b c : Fin 3) : (A a*J b*N c) i j=0 :=
-    (Worker11.odd_support _).mp
-      (Worker11.even_odd (CubicBalance.even_mul (ha a) (hj b)) (hn c)) i j hij
+    (PhysicalParityTransport.odd_support _).mp
+      (PhysicalParityTransport.even_odd (CubicBalance.even_mul (ha a) (hj b)) (hn c)) i j hij
   have h2 (a b c : Fin 3) : (N a*J b*A c) i j=0 :=
-    (Worker11.odd_support _).mp
-      (Worker11.odd_even (Worker11.odd_even (hn a) (hj b)) (ha c)) i j hij
+    (PhysicalParityTransport.odd_support _).mp
+      (PhysicalParityTransport.odd_even (PhysicalParityTransport.odd_even (hn a) (hj b)) (ha c)) i j hij
   fin_cases k <;> simp [fiveVector,CubicReduction.reduce,CubicReduction.subtractMultiple,
     commCoeff,ActualCubic.difference,tripleCoeff,h1,h2]
 
@@ -226,7 +226,7 @@ theorem evenSlots (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
     CubicBalance.even (evenAffine b x right k) := by
   cases right <;> fin_cases k <;> simp [evenAffine] <;>
     first | exact SourceAffineBinding.reference_even b x
-      | exact Worker11.refU_even b u x hd hl | intro i j h; rfl
+      | exact PhysicalParityTransport.refU_even b u x hd hl | intro i j h; rfl
 
 theorem actual_diag_zero {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h ch : Fin 2) (k : Fin 5)

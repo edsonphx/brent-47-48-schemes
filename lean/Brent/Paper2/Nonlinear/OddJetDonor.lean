@@ -15,23 +15,23 @@ def shiftJet (b : GraphBase K) (x dx : K) : JM :=
 
 theorem shiftJet_product (b : GraphBase K) (p l m : K)
     (hne : l ≠ m) (hs : l+m = -cg b.physical) (hp : l*m = -b.A) :
-    shiftJet b l (Worker04.velocity p l m) *
-      shiftJet b m (Worker04.velocity p m l) = epsS b p := by
+    shiftJet b l (MovingRulingRootJets.velocity p l m) *
+      shiftJet b m (MovingRulingRootJets.velocity p m l) = epsS b p := by
   have h0 : shift (X b) l * shift (X b) m = Q b := by
     rw [shift_product,hs,hp,Q,cache_eq]
     simp only [neg_smul,sub_eq_add_neg]
   have h1 :
-      shift (X b) l * (Worker04.velocity p m l • (1 : M8)) +
-      (Worker04.velocity p l m • (1 : M8)) * shift (X b) m =
+      shift (X b) l * (MovingRulingRootJets.velocity p m l • (1 : M8)) +
+      (MovingRulingRootJets.velocity p l m • (1 : M8)) * shift (X b) m =
         dir b p := by
     calc
-      _ = (Worker04.velocity p l m + Worker04.velocity p m l) • X b +
-          (l*Worker04.velocity p m l+m*Worker04.velocity p l m) • (1 : M8) := by
+      _ = (MovingRulingRootJets.velocity p l m + MovingRulingRootJets.velocity p m l) • X b +
+          (l*MovingRulingRootJets.velocity p m l+m*MovingRulingRootJets.velocity p l m) • (1 : M8) := by
         simp only [shift,Matrix.mul_smul,Matrix.smul_mul,Matrix.mul_one,
           Matrix.one_mul,smul_add,smul_smul,add_smul]
         module
       _ = _ := by
-        rw [Worker04.velocity_sum p l m hne,Worker04.velocity_product p l m hne,
+        rw [MovingRulingRootJets.velocity_sum p l m hne,MovingRulingRootJets.velocity_product p l m hne,
           one_smul,neg_smul,dir]
         abel
   rw [shiftJet,shiftJet,dj_mul,h0,h1,epsS]
@@ -61,7 +61,7 @@ theorem row_shiftJet (b : GraphBase K) (u : GraphReflection.GraphOpen b)
   have h0 : Lrow b 1 * shift (X b) x = ActualAffineInverse.Lfull b x := by
     rw [ActualDonorCancellation.Lfull_affine,Lrow_X b u.physical hd]
     simp [shift,Matrix.mul_add,Matrix.mul_smul]
-  rw [Ljet,Worker14.l_jet,shiftJet,dj_mul,h0,zero_mul,add_zero,
+  rw [Ljet,MovingPfaffianAdjugate.l_jet,shiftJet,dj_mul,h0,zero_mul,add_zero,
     Matrix.mul_smul,Matrix.mul_one]
 
 /-- Exact physical cancellation, with both root velocities and the
@@ -70,18 +70,18 @@ theorem weighted_multiplier (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (p l m : K) (hne : l ≠ m)
     (hs : l+m = -cg b.physical) (hp : l*m = -b.A)
     (hd : (D b.physical 1).det ≠ 0) (hQ : (Q b).det ≠ 0) :
-    Ljet b l (Worker04.velocity p l m) * epsL b p *
-      shiftJet b m (Worker04.velocity p m l) =
+    Ljet b l (MovingRulingRootJets.velocity p l m) * epsL b p *
+      shiftJet b m (MovingRulingRootJets.velocity p m l) =
         dj (Lrow b 1) 0 * dj (Q b) 0 := by
   rw [row_shiftJet b u hd, mul_assoc (dj (Lrow b 1) 0)]
   calc
     _ = dj (Lrow b 1) 0 *
-        ((shiftJet b l (Worker04.velocity p l m) *
-          shiftJet b m (Worker04.velocity p m l)) * epsL b p) := by
+        ((shiftJet b l (MovingRulingRootJets.velocity p l m) *
+          shiftJet b m (MovingRulingRootJets.velocity p m l)) * epsL b p) := by
       rw [mul_assoc (dj (Lrow b 1) 0),
-        mul_assoc (shiftJet b l (Worker04.velocity p l m)),
-        ← shiftJet_commutes_multiplier b p m (Worker04.velocity p m l) hQ,
-        ← mul_assoc (shiftJet b l (Worker04.velocity p l m))]
+        mul_assoc (shiftJet b l (MovingRulingRootJets.velocity p l m)),
+        ← shiftJet_commutes_multiplier b p m (MovingRulingRootJets.velocity p m l) hQ,
+        ← mul_assoc (shiftJet b l (MovingRulingRootJets.velocity p l m))]
     _ = _ := by rw [shiftJet_product b p l m hne hs hp,L_binding b p hQ]
 
 def Vjet (b : GraphBase K) (x dx : K) (h : Fin 2) : JM :=
@@ -113,10 +113,10 @@ theorem weighted_donorJet (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hd : (D b.physical 1).det ≠ 0) (hQ : (Q b).det ≠ 0)
     (href : (Lrow b 1).det ≠ 0) (hr : b.physical.r ≠ 0)
     (he : EtaDivisionData.etaDen b.physical ≠ 0) (h : Fin 2) :
-    Ljet b l (Worker04.velocity p l m) * epsL b p *
-      donorJet b m (Worker04.velocity p m l) h =
+    Ljet b l (MovingRulingRootJets.velocity p l m) * epsL b p *
+      donorJet b m (MovingRulingRootJets.velocity p m l) h =
         dj (Lrow b 1) 0 * dj (Q b) 0 *
-          Vjet b m (Worker04.velocity p m l) h := by
+          Vjet b m (MovingRulingRootJets.velocity p m l) h := by
   rw [← donor_factor_jet b u hd href hr he,
     ← mul_assoc,weighted_multiplier b u p l m hne hs hp hd hQ]
 

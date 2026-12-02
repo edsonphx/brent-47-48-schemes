@@ -77,11 +77,11 @@ end Ring
 
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-theorem dj_odd (A : M8 (K:=K)) (ha : Worker11.odd A) :
+theorem dj_odd (A : M8 (K:=K)) (ha : PhysicalParityTransport.odd A) :
     OddSupport (dj A 0) := by
   intro i j hij
   change (⟨A i j,0⟩ : DualNumber K)=0
-  rw [(Worker11.odd_support A).mp ha i j hij]
+  rw [(PhysicalParityTransport.odd_support A).mp ha i j hij]
   rfl
 
 theorem moving_odd_support (b : GraphBase K) (p l m : K)
@@ -89,11 +89,11 @@ theorem moving_odd_support (b : GraphBase K) (p l m : K)
     (h : Fin 2) (k : Fin 3) :
     OddSupport (movingOddAffine b p l m h k) := by
   have hR : OddSupport (dj (R b.physical (ActualNumerators.oddIndex h)) 0) :=
-    dj_odd _ (Worker11.receiver_odd _ _ (by fin_cases h <;> decide))
+    dj_odd _ (PhysicalParityTransport.receiver_odd _ _ (by fin_cases h <;> decide))
   have h2 : OddSupport (dj (D b.physical 2) 0) :=
-    dj_odd _ (Worker11.donor_odd _ _ (by decide))
+    dj_odd _ (PhysicalParityTransport.donor_odd _ _ (by decide))
   have h3 : OddSupport (dj (D b.physical 3) 0) :=
-    dj_odd _ (Worker11.donor_odd _ _ (by decide))
+    dj_odd _ (PhysicalParityTransport.donor_odd _ _ (by decide))
   have hslot (a : Fin 4 → DualNumber K) : OddSupport (oddSlotJet b p a h) := by
     unfold oddSlotJet
     apply odd_add (odd_smul _ hR)

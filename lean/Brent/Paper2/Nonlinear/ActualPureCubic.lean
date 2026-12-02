@@ -1,5 +1,5 @@
-import Brent.Paper2.Nonlinear.Worker16
-import Brent.Paper2.Nonlinear.Worker08
+import Brent.Paper2.Nonlinear.CubicHomogeneousPolarization
+import Brent.Paper2.Nonlinear.CubicRootExchange
 import Brent.Paper2.Nonlinear.ActualAffineInverse
 
 /-! Pure cubic cancellation using the common mixed Pfaffian of
@@ -7,7 +7,7 @@ the physical Gram pencil. In contrast to generic determinant
 balance, this uses the first polarized coefficient of that common
 Pfaffian, including the two transpose-related receiver terms. -/
 namespace Brent.Paper2.Nonlinear.Receiving.ActualPureCubic
-open PhysicalSource CubicBalance ActualCubic Worker16
+open PhysicalSource CubicBalance ActualCubic CubicHomogeneousPolarization
 open SourceAlternating SourceAffineBinding ActualAffineInverse
 open PhysicalReference (refR refU weightedZ)
 open scoped BigOperators
@@ -236,7 +236,7 @@ theorem actual_pure_cubic (b : GraphBase K) (u : UnitOpen b.physical)
   have hright := actual_top b l m 0 1
   simp only [ActualOddInfinity.top,one_pow,zero_pow (by decide : 3≠0),
     zero_pow (by decide : 2≠0),mul_one,mul_zero,zero_mul,add_zero,zero_add,
-    one_smul,zero_smul,Worker08.block_neg,add_zero,zero_add] at hleft hright
+    one_smul,zero_smul,CubicRootExchange.block_neg,add_zero,zero_add] at hleft hright
   rw [homogeneous_neg,homogeneous_neg,
     pure_polarization b u hd hc hr l hlR hlL,sub_self,mul_zero] at hleft
   rw [pure_polarization b u hd hc hr m hmR hmL,sub_self,mul_zero] at hright

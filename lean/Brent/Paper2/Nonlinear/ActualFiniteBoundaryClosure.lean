@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.BoundaryCentralizerRank
-import Brent.Paper2.Nonlinear.Worker06
+import Brent.Paper2.Nonlinear.FiniteOddBoundary
 
 /-! Exact finite-boundary descent of the two odd numerators.
 The source ratio centralizes X and the odd donor intertwiner, and
@@ -9,7 +9,7 @@ The generic finite-algebra specialization and its units remain
 explicit hypotheses until the actual quadratic lift is constructed. -/
 namespace Brent.Paper2.Nonlinear.Receiving.ActualFiniteBoundaryClosure
 open PhysicalSource CubicBalance ActualNumerators ActualOddInfinity
-open Worker06
+open FiniteOddBoundary
 open DonorCompatibility (normD commute_inverse commute_L)
 open PhysicalReference (refR refU refJ0 refJ1)
 open scoped BigOperators

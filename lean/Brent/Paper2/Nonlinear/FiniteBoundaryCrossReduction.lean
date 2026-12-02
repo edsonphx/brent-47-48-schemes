@@ -1,6 +1,6 @@
-import Brent.Paper2.Nonlinear.Worker09
+import Brent.Paper2.Nonlinear.OddBoundaryLeadingCross
 
-namespace Brent.Paper2.Nonlinear.Receiving.Worker12
+namespace Brent.Paper2.Nonlinear.Receiving.FiniteBoundaryCrossReduction
 open PhysicalSource ActualNumerators ActualOddInfinity
 open PhysicalReference (refU refR refJ1)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -27,7 +27,7 @@ theorem cross_top_zero (s : Source K) (v : Input K)
   have hN : lin (oddAffine s v l m h) c d=leading s v l m c d h := rfl
   rw [hE,hJ,hN]
   simp only [Matrix.smul_mul,Matrix.mul_smul,smul_smul]
-  rw [Worker09.cross_leading s v u hδ hS l m c d h hd hc hr hR hLl hLm hQ hl hm hq]
+  rw [OddBoundaryLeadingCross.cross_leading s v u hδ hS l m c d h hd hc hr hR hLl hLm hQ hl hm hq]
   rw [mul_comm d c,sub_self,Matrix.zero_apply]
 
 theorem mixed_ratio (n : CubicReduction.Coeff K) (a b : K)
@@ -55,7 +55,7 @@ theorem cross_mixed_ratio (s : Source K) (v : Input K)
     (i j : Fin 8) :
     (crossCoeff s v l m h i j).ccd*mixRight s l m 0=
       (crossCoeff s v l m h i j).cdd*mixLeft s l m 0 := by
-  obtain ⟨h0,h1⟩ := Worker09.cross_pure s v l m h i j
+  obtain ⟨h0,h1⟩ := OddBoundaryLeadingCross.cross_pure s v l m h i j
   exact mixed_ratio _ _ _ ha hb h0 h1
     (cross_top_zero s v u hδ hS l m _ _ h hd hc hr hR hLl hLm hQ hl hm
       (infinity_direction s l m) i j)
@@ -102,4 +102,4 @@ theorem five_eval (n q : CubicReduction.Coeff K) (a b c d : K)
   rw [CubicReduction.eval_reduce n q c d hz]
   simp [CubicReduction.eval,h0,h1,h2,h3]
 
-end Brent.Paper2.Nonlinear.Receiving.Worker12
+end Brent.Paper2.Nonlinear.Receiving.FiniteBoundaryCrossReduction

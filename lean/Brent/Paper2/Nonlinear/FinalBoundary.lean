@@ -2,7 +2,7 @@ import Brent.Paper2.Nonlinear.ActualCrossReduction
 import Brent.Paper2.Nonlinear.ActualFiniteBoundaryClosure
 import Brent.Paper2.Nonlinear.BoundaryQuadraticRankTransfer
 import Brent.Paper2.Nonlinear.ModularRegularAt
-import Brent.Paper2.Nonlinear.Worker11
+import Brent.Paper2.Nonlinear.PhysicalParityTransport
 
 /-! The physical finite-boundary quadratic, with its normalization
 computed from the archived reference matrices rather than stipulated
@@ -105,13 +105,13 @@ theorem actual_interpolation {b : GraphBase K} {v : Input K} {l m : K}
   obtain ⟨hc,hd,hm⟩ := cubic_coeffs o
   have hdu : d≠0 := (mix_nonzero o).2
   apply interpolate (actualValue b l m) (d^3)
-    (Worker15.B0 q d) (Worker15.B1 q a d) (Worker15.B2 q a d)
+    (FiniteBoundaryCubic.B0 q d) (FiniteBoundaryCubic.B1 q a d) (FiniteBoundaryCubic.B2 q a d)
     (pow_ne_zero _ hdu) _ x
   intro z
   have hline : 1+a*z+d*partner a d z=0 := by
     unfold partner
     field_simp [hdu] <;> ring
-  have h := Worker15.cleared_quadratic q a d z (partner a d z)
+  have h := FiniteBoundaryCubic.cleared_quadratic q a d z (partner a d z)
     hdu hline hc hd hm
   have he := chart_expansion s v l m z (partner a d z)
     o.graph.physical o.donor o.intertwiner
@@ -120,7 +120,7 @@ theorem actual_interpolation {b : GraphBase K} {v : Input K} {l m : K}
     CubicReduction.eval q z (partner a d z) at he
   have hv : actualValue b l m z=detDiff (chart b l m z (partner a d z)) := rfl
   rw [hv,he,h]
-  simp [Worker15.boundaryPoly]
+  simp [FiniteBoundaryCubic.boundaryPoly]
 
 /-- The actual finite boundary is the normalized quadratic, with
 no assumption that its roots belong to the unordered source field. -/
@@ -136,7 +136,7 @@ theorem actual_root {b : GraphBase K} {v : Input K} {l m : K}
   let e := mixRight s l m 0
   have he : e≠0 := (mix_nonzero o).2
   have hl : 1+a*c+e*d=0 := by simpa [combined,s,a,e,mul_comm] using hline
-  have hd : d=partner a e c := Worker15.boundary_coordinate _ _ _ _ he hl
+  have hd : d=partner a e c := FiniteBoundaryCubic.boundary_coordinate _ _ _ _ he hl
   have h := chart_expansion s v l m c d o.graph.physical o.donor o.intertwiner
     (S_factor s v l m o.sum o.prod) o.shiftL o.shiftR o.gramL o.gramR
   rw [hc,hd] at h

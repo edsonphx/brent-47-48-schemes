@@ -198,11 +198,11 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 theorem oddSlots_odd (s : Source K) (v : Input K) (l m : K)
     (h : Fin 2) (hd : (D s.base.physical 1).det≠0) (hs : (S s v).det≠0)
-    (k : Fin 3) : Worker11.odd (oddAffine s v l m h k) := by
+    (k : Fin 3) : PhysicalParityTransport.odd (oddAffine s v l m h k) := by
   fin_cases k
-  · exact Worker11.receiver_odd _ _ (by fin_cases h <;> decide)
-  · exact Worker11.oddCoefficient_odd s v _ h hd hs
-  · exact Worker11.oddCoefficient_odd s v _ h hd hs
+  · exact PhysicalParityTransport.receiver_odd _ _ (by fin_cases h <;> decide)
+  · exact PhysicalParityTransport.oddCoefficient_odd s v _ h hd hs
+  · exact PhysicalParityTransport.oddCoefficient_odd s v _ h hd hs
 
 theorem inverseSlots_even (b : GraphBase K) (u : UnitOpen b.physical)
     (x : K) (right : Bool) (hd : (D b.physical 1).det≠0)
@@ -210,7 +210,7 @@ theorem inverseSlots_even (b : GraphBase K) (u : UnitOpen b.physical)
     (hl : (ActualAffineInverse.Lfull b x).det≠0) (k : Fin 3) :
     CubicBalance.even (inverseAffine b x right k) := by
   have h0 := CubicBalance.even_inv (SourceAffineBinding.reference_even b x) hr
-  have h1 := Worker11.refJ1_even b u x hd hr hl
+  have h1 := PhysicalParityTransport.refJ1_even b u x hd hr hl
   cases right <;> fin_cases k <;>
     simp [inverseAffine] <;>
     first | exact h0 | exact h1 | intro i j h; rfl
@@ -219,15 +219,15 @@ theorem inverseSlots_even (b : GraphBase K) (u : UnitOpen b.physical)
 odd times even times odd. The eliminated coefficient and its scalar
 multiple of the receiving cubic do not alter this support. -/
 theorem reduced_entry_off (B J C : Fin 3 → M8 (K:=K))
-    (hB : ∀ k, Worker11.odd (B k)) (hJ : ∀ k, CubicBalance.even (J k))
-    (hC : ∀ k, Worker11.odd (C k))
+    (hB : ∀ k, PhysicalParityTransport.odd (B k)) (hJ : ∀ k, CubicBalance.even (J k))
+    (hC : ∀ k, PhysicalParityTransport.odd (C k))
     (q : CubicReduction.Coeff K) (ch : Nat) (k : Fin 7)
     (i j : Fin 8) (hij : i.val/4≠j.val/4) :
     CubicReduction.vector (CubicReduction.reduce (commCoeff B J C i j) q) ch k=0 := by
   have hBC (a b c : Fin 3) : (B a*J b*C c) i j=0 :=
-    (Worker11.odd_odd (Worker11.odd_even (hB a) (hJ b)) (hC c)) i j hij
+    (PhysicalParityTransport.odd_odd (PhysicalParityTransport.odd_even (hB a) (hJ b)) (hC c)) i j hij
   have hCB (a b c : Fin 3) : (C a*J b*B c) i j=0 :=
-    (Worker11.odd_odd (Worker11.odd_even (hC a) (hJ b)) (hB c)) i j hij
+    (PhysicalParityTransport.odd_odd (PhysicalParityTransport.odd_even (hC a) (hJ b)) (hB c)) i j hij
   fin_cases k <;> simp [CubicReduction.vector,CubicReduction.reduce,
     CubicReduction.subtractMultiple,commCoeff,ActualCubic.difference,tripleCoeff,hBC,hCB]
 

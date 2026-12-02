@@ -89,13 +89,13 @@ theorem moving_multiplier_left (b : GraphBase K) (p : K)
   rw [epsL,epsS,dj_mul,one_mul,Matrix.neg_mul,he,add_neg_cancel]
 
 def shiftInverse (b : GraphBase K) (p l m : K) : Jet8 K :=
-  Worker17.inverseJet (shift (X b) l)
+  MovingRootInverseJets.inverseJet (shift (X b) l)
     (rootDot p l m • (1 : M8 (K:=K)))
 
 theorem moving_shift_inverse (b : GraphBase K) (p l m : K)
     (hl : (shift (X b) l).det≠0) :
     donorShift constantHom b (rootJet p l m)*shiftInverse b p l m=1 := by
-  rw [shift_jet,shiftInverse,Worker17.inverseJet_right _ _ hl]
+  rw [shift_jet,shiftInverse,MovingRootInverseJets.inverseJet_right _ _ hl]
   ext i j
   simp [dj,Matrix.one_apply]
 

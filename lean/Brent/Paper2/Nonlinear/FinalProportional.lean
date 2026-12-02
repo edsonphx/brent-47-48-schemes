@@ -35,7 +35,7 @@ theorem proportional {b : GraphBase K} {v : Input K} {l m : K}
   have hS := S_factor s v l m o.sum o.prod
   have hSu := S_unit s v l m hS o.shiftL o.shiftR
   have hbind (h : Fin 2) : N h=T h*D b.physical 1 :=
-    Worker06.finite_boundary_binding s v l m c d h hd hq
+    FiniteOddBoundary.finite_boundary_binding s v l m c d h hd hq
   have hu : (T 1).det≠0 := by
     have hn : (N 1).det≠0 := hN
     rw [hbind 1,Matrix.det_mul] at hn
@@ -50,10 +50,10 @@ theorem proportional {b : GraphBase K} {v : Input K} {l m : K}
         (leadingNorm_commutes_donor s v o.graph.physical o.donor hSu l m c d 1 i))
   have hX : Commute (X b) B := by
     simpa only [normD,X,cache_eq,s] using hD 0
-  have hEven : even B := Worker11.actual_ratio_even s v l m c d hd hSu hN
+  have hEven : even B := PhysicalParityTransport.actual_ratio_even s v l m c d hd hSu hN
   have hA : even A := by
     simpa only [A,J,affine_even_right,affine_inv_left] using
-      Worker11.actual_reference_even b o.graph.physical l m c d hd o.refL o.gramL o.gramR
+      PhysicalParityTransport.actual_reference_even b o.graph.physical l m c d hd o.refL o.gramL o.gramR
   have hcomm (h : Fin 2) : Commute A (N h*J) := by
     have ht := CommutatorIdentities.cross_normalized (refR b m+d • refU b m) J (N h)
     have hz : CommutatorIdentities.cross (refR b m+d • refU b m) J (N h)=0 := hcross h

@@ -19,7 +19,7 @@ section Inverse
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def matrixInverse (A : Jet8 K) : Jet8 K :=
-  Worker17.inverseJet (A.map jetFst) (fun i j => (A i j).snd)
+  MovingRootInverseJets.inverseJet (A.map jetFst) (fun i j => (A i j).snd)
 
 theorem matrixInverse_left (A : Jet8 K) (ha : (A.map jetFst).det≠0) :
     matrixInverse A*A=1 := by
@@ -28,7 +28,7 @@ theorem matrixInverse_left (A : Jet8 K) (ha : (A.map jetFst).det≠0) :
     intro i j
     apply TrivSqZeroExt.ext <;> rfl
   calc
-    _ = Worker17.inverseJet (A.map jetFst) (fun i j => (A i j).snd)*
+    _ = MovingRootInverseJets.inverseJet (A.map jetFst) (fun i j => (A i j).snd)*
         dj (A.map jetFst) (fun i j => (A i j).snd) :=
       congrArg (fun M => matrixInverse A*M) hA
     _ = 1 := by rw [JetSpectral.inverseJet_left _ _ ha,JetSpectral.dj_one]

@@ -20,12 +20,15 @@
   {
     "name": "physical-receiving-anchor",
     "targets": [
-      "Brent.Paper2.Nonlinear.ReceivingAnchor"
+      "Brent.Paper2.Nonlinear.ReceivingAnchor",
+      "Brent.Paper2.Nonlinear.PhysicalReference"
     ],
     "audits": [
       "PhysicalReceivingMapAudit",
       "ReceivingAnchorAudit",
-      "ActualAnchorPartitionAudit"
+      "ActualAnchorPartitionAudit",
+      "PhysicalAnchorBindingAudit",
+      "PhysicalReferenceAudit"
     ]
   },
   {

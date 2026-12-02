@@ -3,7 +3,7 @@ import Brent.Paper2.Nonlinear.ActualDonorCancellation
 /-! The physical mixing factors have a common graph-only obstruction.
 The moving-root parameter does not introduce additional zeros on the
 nondegenerate Mobius chart. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker19
+namespace Brent.Paper2.Nonlinear.Receiving.GraphMixingObstruction
 open PhysicalSource ActualDonorCancellation ActualNumerators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -53,4 +53,4 @@ theorem ec_unit_iff (b : GraphBase K) (u : GraphReflection.GraphOpen b) :
   rw [ec_factor b u]
   simp [div_ne_zero_iff,DonorDivisionBoundary.lv_ne b u,u.physical.A]
 
-end Brent.Paper2.Nonlinear.Receiving.Worker19
+end Brent.Paper2.Nonlinear.Receiving.GraphMixingObstruction

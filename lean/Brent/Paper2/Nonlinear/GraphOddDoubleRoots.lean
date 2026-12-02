@@ -56,8 +56,8 @@ theorem actual_physical_quadratics :
 
 /-- The original quartic numerator has zero full jet at both roots. -/
 theorem actual_quartic_jets :
-    matrixJet (k2Poly b p) l (Worker04.velocity p l m)=0 ∧
-      matrixJet (k2Poly b p) m (Worker04.velocity p m l)=0 := by
+    matrixJet (k2Poly b p) l (MovingRulingRootJets.velocity p l m)=0 ∧
+      matrixJet (k2Poly b p) m (MovingRulingRootJets.velocity p m l)=0 := by
   let op := GraphAxis.physical_graph_chart o 0 b.A⁻¹
   have hs := GraphAxis.physical_graph_sum o
   have hp := GraphAxis.physical_graph_prod o
@@ -87,16 +87,16 @@ theorem actual_quartic_values_and_derivatives :
   have hs := GraphAxis.physical_graph_sum o
   have hp := GraphAxis.physical_graph_prod o
   obtain ⟨hjl,hjm⟩ := actual_quartic_jets o
-  obtain ⟨hl,hdl⟩ := (Worker24.moving_k2_zero_iff b p l m op.distinct
+  obtain ⟨hl,hdl⟩ := (MovingQuadraticNumeratorDerivative.moving_k2_zero_iff b p l m op.distinct
     hs hp op.mobius).mp hjl
-  obtain ⟨hm,hdm⟩ := (Worker24.moving_k2_zero_iff b p m l op.distinct.symm
+  obtain ⟨hm,hdm⟩ := (MovingQuadraticNumeratorDerivative.moving_k2_zero_iff b p m l op.distinct.symm
     (by simpa only [add_comm] using hs) (by simpa only [mul_comm] using hp)
     op.mobius).mp hjm
   refine ⟨hl,hm,?_,?_⟩
   · intro i j
-    rw [Worker24.k2_derivative_explicit,hdl,Matrix.zero_apply]
+    rw [MovingQuadraticNumeratorDerivative.k2_derivative_explicit,hdl,Matrix.zero_apply]
   · intro i j
-    rw [Worker24.k2_derivative_explicit,hdm,Matrix.zero_apply]
+    rw [MovingQuadraticNumeratorDerivative.k2_derivative_explicit,hdm,Matrix.zero_apply]
 
 /-- Exact characteristic-zero factorization of the actual graph
 quartic; the selected roots are those of the original ordered cover. -/

@@ -1,10 +1,10 @@
-import Brent.Paper2.Nonlinear.Worker06
+import Brent.Paper2.Nonlinear.FiniteOddBoundary
 import Brent.Paper2.Nonlinear.ActualCubic
 import Brent.Paper2.Nonlinear.OddRulingOperator
 
 /-! Exact restriction of the receiving cubic to the finite odd boundary.
 All coefficients are denominator-cleared; no splitting assumption is made. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker15
+namespace Brent.Paper2.Nonlinear.Receiving.FiniteBoundaryCubic
 open PhysicalSource ActualNumerators ActualOddInfinity ActualCubic
 open scoped Polynomial
 variable {K : Type*} [Field K]
@@ -73,7 +73,7 @@ theorem actual_boundary_root (s : Source K) (v : Input K) (l m : K)
     (hz : CubicReduction.eval (chartCoeff s.base l m)
       (v.a+v.b*l) (v.a+v.b*m)=0) :
     (actualPoly s l m).eval (v.a+v.b*l)=0 := by
-  have h := Worker06.actual_boundary_scalar s v l m hne hs hp
+  have h := FiniteOddBoundary.actual_boundary_scalar s v l m hne hs hp
   rw [hq,combined] at h
   exact (boundary_root_iff _ _ _ _ _ hb h.symm hc hd hm).2 hz
 
@@ -96,4 +96,4 @@ theorem witness_distinct :
     (boundaryPoints 0).1≠(boundaryPoints 1).1 := by decide
 
 end Witness
-end Brent.Paper2.Nonlinear.Receiving.Worker15
+end Brent.Paper2.Nonlinear.Receiving.FiniteBoundaryCubic

@@ -32,13 +32,13 @@ theorem gramPf_source (b : GraphBase K) (x : K) :
 
 theorem Ljet_moving (b : GraphBase K) (x dx : K) :
     Ljet b x dx=movingLref b x dx := by
-  rw [Ljet,Worker14.l_jet]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet]
   simp only [movingLref,Lfull,ActualDonorDivision.Lrow,
     Matrix.transpose_smul,Matrix.smul_mul]
 
 theorem refJet_moving (b : GraphBase K) (p l m : K) :
     refJet b p l m=movingR b l (rootDot p l m) := by
-  rw [refJet,Worker14.r_jet]
+  rw [refJet,MovingPfaffianAdjugate.r_jet]
   rfl
 
 theorem Ujet_moving (b : GraphBase K) (p l m : K) :
@@ -64,7 +64,7 @@ theorem graphReference_of_inverse (b : GraphBase K) (p l m : K)
 
 theorem gramPf_jet (b : GraphBase K) (x dx : K) :
     gramPf (Ljet b x dx*movingR b x dx)=Pjet b x dx := by
-  rw [Ljet,Worker14.l_jet,movingR,dj_mul]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet,movingR,dj_mul]
   change gramPf (dj (Gfull b x) (gramVelocity b x dx))=Pjet b x dx
   apply TrivSqZeroExt.ext <;>
     simp [gramPf,Pjet,pg,pgVelocity,SourceAlternating.pf,
@@ -73,14 +73,14 @@ theorem gramPf_jet (b : GraphBase K) (x dx : K) :
       smul_eq_mul] <;> ring
 
 theorem Gjet_binding (b : GraphBase K) (x dx : K) :
-    Gjet b x dx=Worker14.blockAdj (Ljet b x dx*movingR b x dx) := by
-  rw [Gjet,Worker14.padj_product_jet,Worker14.r_jet]
+    Gjet b x dx=MovingPfaffianAdjugate.blockAdj (Ljet b x dx*movingR b x dx) := by
+  rw [Gjet,MovingPfaffianAdjugate.padj_product_jet,MovingPfaffianAdjugate.r_jet]
   rfl
 
 theorem Zjet_binding (b : GraphBase K) :
-    Zjet b=Worker14.blockAdj (dj (weightedZ b) 0) := by
-  have h := Worker14.blockAdj_map CrossRulingJet.constantHom (weightedZ b)
-  rw [Worker14.blockAdj_field] at h
+    Zjet b=MovingPfaffianAdjugate.blockAdj (dj (weightedZ b) 0) := by
+  have h := MovingPfaffianAdjugate.blockAdj_map CrossRulingJet.constantHom (weightedZ b)
+  rw [MovingPfaffianAdjugate.blockAdj_field] at h
   exact h
 
 end Physical
@@ -145,34 +145,34 @@ theorem inverse_coefficients {x : RankSource.K} {a : E}
   have hLg : (Lfull base x).det≠0 :=
     regular_nonzero C (matrix_det C (matrix_mul C (matrix_transpose C h.r)
       (RankReference.om_regular o))) haL
-  have h0 : P • J=Worker14.blockAdj (LL*R)*LL := by
+  have h0 : P • J=MovingPfaffianAdjugate.blockAdj (LL*R)*LL := by
     apply Matrix.ext
     intro i j
     apply emb_inj o
     change ((P • J).map (emb o)) i j=
-      ((Worker14.blockAdj (LL*R)*LL).map (emb o)) i j
-    rw [Matrix.map_smul,Matrix.map_mul,Worker14.blockAdj_map,Matrix.map_mul,
-      hPe,hJe,hLe,hRe,Worker14.blockAdj_field]
+      ((MovingPfaffianAdjugate.blockAdj (LL*R)*LL).map (emb o)) i j
+    rw [Matrix.map_smul,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,Matrix.map_mul,
+      hPe,hJe,hLe,hRe,MovingPfaffianAdjugate.blockAdj_field]
     exact congrArg (fun M => M i j)
       (full_J0 base (OrderedCoverPhysicalUnits.physical_open o) x hRg)
-  have h1 : P • V=Worker14.blockAdj Z*LL := by
+  have h1 : P • V=MovingPfaffianAdjugate.blockAdj Z*LL := by
     apply Matrix.ext
     intro i j
     apply emb_inj o
     change ((P • V).map (emb o)) i j=
-      ((Worker14.blockAdj Z*LL).map (emb o)) i j
-    rw [Matrix.map_smul,Matrix.map_mul,Worker14.blockAdj_map,
-      hPe,hVe,hLe,hZe,Worker14.blockAdj_field]
+      ((MovingPfaffianAdjugate.blockAdj Z*LL).map (emb o)) i j
+    rw [Matrix.map_smul,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,
+      hPe,hVe,hLe,hZe,MovingPfaffianAdjugate.blockAdj_field]
     exact congrArg (fun M => M i j)
       (full_J1 base (OrderedCoverPhysicalUnits.physical_open o) x
         (OrderedCoverPhysicalUnits.donor_reference o)
         (ActualRulingRatio.cgDen_ne base (OrderedCoverPhysicalUnits.graph_open o))
         (OrderedCoverPhysicalUnits.r_nonzero o) hRg hLg)
   have h0j := congrArg (fun M => M.map f) h0
-  rw [Matrix.map_smul,Matrix.map_mul,Worker14.blockAdj_map,Matrix.map_mul,
+  rw [Matrix.map_smul,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,Matrix.map_mul,
     hPj,hJj,hLj,hRj,← Gjet_binding] at h0j
   have h1j := congrArg (fun M => M.map f) h1
-  rw [Matrix.map_smul,Matrix.map_mul,Worker14.blockAdj_map,
+  rw [Matrix.map_smul,Matrix.map_mul,MovingPfaffianAdjugate.blockAdj_map,
     hPj,hVj,hLj,hZj,← Zjet_binding] at h1j
   have hp : Pinv (physicalBase o) z dz*Pjet (physicalBase o) z dz=1 := by
     rw [mul_comm,P_cancel _ _ _ hzR hzL]
@@ -222,7 +222,7 @@ theorem actual_inverse_affine (ch : Fin 2) :
   have hr := actual_right o
   funext k
   fin_cases ch <;> fin_cases k <;>
-    simp [inverseAffineJet,movingInverseAffine,Worker04.velocity,
+    simp [inverseAffineJet,movingInverseAffine,MovingRulingRootJets.velocity,
       ActualDonorCancellation.rulingD,rootDot] at hl hr ⊢ <;>
     first | exact hl.1 | exact hl.2 | exact hr.1 | exact hr.2
 

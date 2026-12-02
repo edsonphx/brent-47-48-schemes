@@ -32,10 +32,10 @@ theorem inverse_slots_value (b : GraphBase K) (u : UnitOpen b.physical)
     (ch : Fin 2) (i : Fin 3) :
     (inverseAffineJet b p l m ch i).map jetFst=
       FinalRemainder.inverseSlots b l m ch i := by
-  have j0l := J0_jet_value b u l (Worker04.velocity p l m) hR hL
-  have j0m := J0_jet_value b u m (Worker04.velocity p m l) hM hN
-  have j1l := J1_jet_value b u l (Worker04.velocity p l m) hd hc hr hR hL
-  have j1m := J1_jet_value b u m (Worker04.velocity p m l) hd hc hr hM hN
+  have j0l := J0_jet_value b u l (MovingRulingRootJets.velocity p l m) hR hL
+  have j0m := J0_jet_value b u m (MovingRulingRootJets.velocity p m l) hM hN
+  have j1l := J1_jet_value b u l (MovingRulingRootJets.velocity p l m) hd hc hr hR hL
+  have j1m := J1_jet_value b u m (MovingRulingRootJets.velocity p m l) hd hc hr hM hN
   fin_cases ch <;> fin_cases i <;>
     simp [inverseAffineJet,FinalRemainder.inverseSlots,
       ActualNumerators.inverseAffine,j0l,j0m,j1l,j1m,Matrix.map_apply]
@@ -68,7 +68,7 @@ theorem reduced_coefficient_value (n q : CubicReduction.Coeff (DualNumber K)) :
   unfold reduceJet CubicReduction.reduce
   rw [CubicReduction.map_reduction]
   congr 1
-  simp [CubicReduction.mapCoeff,pivotInv,Worker17.reciprocal,
+  simp [CubicReduction.mapCoeff,pivotInv,MovingRootInverseJets.reciprocal,
     CrossBoundary.jetFst_apply,TrivSqZeroExt.fst_mul,div_eq_mul_inv]
 
 theorem actual_remainder_value (b : GraphBase K) (u : UnitOpen b.physical)

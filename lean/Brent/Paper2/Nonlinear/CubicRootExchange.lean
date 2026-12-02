@@ -4,7 +4,7 @@ import Brent.Paper2.Nonlinear.ActualCubic
 reference roots and the two chart coordinates negates the entire
 4-by-4 pencil in each parity block. Its determinant is unchanged.
 In particular only one pure-cube cancellation needs to be proved. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker08
+namespace Brent.Paper2.Nonlinear.Receiving.CubicRootExchange
 open PhysicalSource CubicBalance ActualCubic
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -47,4 +47,4 @@ theorem chartCoeff_ddd_of_swapped_ccc (b : GraphBase K) (l m : K)
     (chartCoeff b l m).ddd=0 :=
   (chartCoeff_swap_pure b l m).symm.trans h
 
-end Brent.Paper2.Nonlinear.Receiving.Worker08
+end Brent.Paper2.Nonlinear.Receiving.CubicRootExchange

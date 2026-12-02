@@ -53,8 +53,8 @@ theorem movingShiftDet_matrix (b : GraphBase K) (p x y : K) (g : Fin 2) :
   rw [shifted_block]
   ext i j
   apply TrivSqZeroExt.ext <;>
-    simp [polyShift4,JetSpectral.rootEval,Worker01.constHom,
-      Worker01.jetHom_C,dj,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,
+    simp [polyShift4,JetSpectral.rootEval,RulingPolynomialJets.constHom,
+      RulingPolynomialJets.jetHom_C,dj,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,
       smul_eq_mul,Matrix.one_apply,TrivSqZeroExt.fst_mul,DualNumber.snd_mul]
 
 theorem reference_det_jet (b : GraphBase K) (u : UnitOpen b.physical)
