@@ -81,15 +81,15 @@ def KNorm : Mat := 1+s • D+p • (D*D)
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem pencil_norm_det : N.det=(3210 : F) := by decide
+theorem pencil_norm_det : N.det=(3210 : F) := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem constant_krylov_det : L.det=(3813 : F) := by decide
+theorem constant_krylov_det : L.det=(3813 : F) := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem krylov_norm_det : KNorm.det=(1749 : F) := by decide
+theorem krylov_norm_det : KNorm.det=(1749 : F) := by decide +kernel
 
 theorem nonzero_replay : N.det≠0 ∧ L.det≠0 ∧ KNorm.det≠0 := by
   rw [pencil_norm_det,constant_krylov_det,krylov_norm_det]

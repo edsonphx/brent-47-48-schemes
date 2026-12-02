@@ -13,7 +13,7 @@ def minorZ : Matrix (Fin 172) (Fin 172) Int :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem clear_entries : ∀ i j : Fin 172,
-    (minorZ i j : Rat)=(commonDen : Rat)*minorQ i j := by decide
+    (minorZ i j : Rat)=(commonDen : Rat)*minorQ i j := by decide +kernel
 
 theorem clear_matrix :
     minorZ.map (Int.castRingHom Rat)=(commonDen : Rat) • minorQ := by
@@ -23,7 +23,7 @@ theorem clear_matrix :
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem modular_entries : ∀ i j : Fin 172,
-    (minorZ i j : ZMod 3943)=(commonDen : ZMod 3943)*minorF i j := by decide
+    (minorZ i j : ZMod 3943)=(commonDen : ZMod 3943)*minorF i j := by decide +kernel
 
 theorem modular_matrix :
     minorZ.map (Int.castRingHom (ZMod 3943))=(commonDen : ZMod 3943) • minorF := by

@@ -43,7 +43,7 @@ def minorZ : Matrix (Fin 348) (Fin 348) Int :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem clear_entries : ∀ i j : Fin 348,
-    (minorZ i j : Rat)=(commonDen : Rat)*minorQ i j := by decide
+    (minorZ i j : Rat)=(commonDen : Rat)*minorQ i j := by decide +kernel
 
 theorem clear_matrix : minorZ.map (Int.castRingHom Rat)=(commonDen : Rat) • minorQ :=
   Matrix.ext clear_entries
@@ -56,7 +56,7 @@ def invF := Residual.InverseReplay.inverse minorF
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem inverse_entries : ∀ i j : Fin 348,
-    (invF*minorF) i j=(1 : Matrix (Fin 348) (Fin 348) (ZMod 101)) i j := by decide
+    (invF*minorF) i j=(1 : Matrix (Fin 348) (Fin 348) (ZMod 101)) i j := by decide +kernel
 
 theorem rational_minor_nonzero : minorQ.det≠0 := by
   have hz := Residual.InverseReplay.det_nonzero minorF (Matrix.ext inverse_entries)

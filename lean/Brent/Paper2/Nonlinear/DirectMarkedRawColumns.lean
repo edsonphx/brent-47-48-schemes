@@ -31,7 +31,7 @@ theorem right_regular : RegularAt.MatAt ctx rightGen rightAnchor :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem right_anchor_cyclic : (krylov rightAnchor).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem right_cyclic : IsUnit (krylov rightGen) :=
   det_unit_of_regular ctx (krylov_regular ctx right_regular) right_anchor_cyclic

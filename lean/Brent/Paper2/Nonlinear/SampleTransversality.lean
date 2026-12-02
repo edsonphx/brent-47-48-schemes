@@ -54,16 +54,16 @@ theorem graph_roots_simple : ∀ o : Fin 2, 2*ell o+cg≠0 := by decide
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem points_simple : ∀ o : Fin 2, ∀ i : Fin 20,
-    dd o (points o i).1 (points o i).2≠0 := by decide
+    dd o (points o i).1 (points o i).2≠0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem boundary_transverse : ∀ o i : Fin 2,
-    boundaryJac o (OddJet.boundaryPoints o i).1 (OddJet.boundaryPoints o i).2≠0 := by decide
+    boundaryJac o (OddJet.boundaryPoints o i).1 (OddJet.boundaryPoints o i).2≠0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem diagonal_simple : ∀ o : Fin 2, dd o (ell o/A) (mu o/A)≠0 := by decide
+theorem diagonal_simple : ∀ o : Fin 2, dd o (ell o/A) (mu o/A)≠0 := by decide +kernel
 
 end Cross
 
@@ -87,12 +87,12 @@ def boundaryJac (c d : F) : F := dc c d*em-dd c d*el
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem points_simple : ∀ i : Fin 12,
-    dd (points i).1 (points i).2≠0 := by decide
+    dd (points i).1 (points i).2≠0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem boundary_transverse : ∀ i : Fin 2,
-    boundaryJac (boundaryPoints i).1 (boundaryPoints i).2≠0 := by decide
+    boundaryJac (boundaryPoints i).1 (boundaryPoints i).2≠0 := by decide +kernel
 
 end Odd
 end Brent.Paper2.Nonlinear.SampleTransversality

@@ -76,6 +76,6 @@ def v1 (j : Fin 352) : Rat :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem kernel1 : ∀ e : Fin 512, J.mulVec v1 e=0 := by decide
+theorem kernel1 : ∀ e : Fin 512, J.mulVec v1 e=0 := by decide +kernel
 
 end Brent.Paper2.ActualCore.RelativeTangent

@@ -15,6 +15,6 @@ theorem legacy_upper_wrong :
       pencil (graphModuli (K:=Rat) 3 5 6 3 (-2275/5696)) 0 0 4 6 /
       (diagonalG (K:=Rat) 3 5 6 3 6*diagonalC (-2275/5696) 6)*
         upperSign 0 6 ≠
-      upper ⟨(3:Rat),5,6,3,0,0⟩ 0 4 6 := by decide
+      upper ⟨(3:Rat),5,6,3,0,0⟩ 0 4 6 := by decide +kernel
 
 end Brent.Paper2.Geometry.GaugeSignAudit
