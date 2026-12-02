@@ -1,0 +1,6 @@
+import Brent.LinearAlgebra.BorderedMatrix
+
+#print axioms Brent.LinearAlgebra.BorderedMatrix.determinant_of_left_inverse
+#print axioms Brent.LinearAlgebra.BorderedMatrix.determinant_reindex_of_left_inverse
+#print axioms Brent.LinearAlgebra.BorderedMatrix.pairing_eq_sum_of_support
+#print axioms Brent.LinearAlgebra.BorderedMatrix.determinant_ne_zero_of_left_inverse
