@@ -153,6 +153,57 @@ theorem omega_block (b : Base K) :
   constructor <;> ext i j <;>
     fin_cases i <;> fin_cases j <;> rfl
 
+/-- Two even matrices are determined by their two physical diagonal blocks. -/
+theorem even_eq_of_blocks (A B : M8 (K:=K)) (hA : even A) (hB : even B)
+    (h : ∀ g : Fin 2, block A g=block B g) : A=B := by
+  ext i j
+  by_cases hij : i.val/4=j.val/4
+  · have a := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val)
+        (Fin.ofNat 4 j.val)) (h 0)
+    have d := congrArg (fun M : M4 => M (Fin.ofNat 4 i.val)
+        (Fin.ofNat 4 j.val)) (h 1)
+    fin_cases i <;> fin_cases j <;>
+      norm_num [block,Fin.ofNat] at hij a d ⊢ <;> first | exact a | exact d
+  · rw [hA i j hij,hB i j hij]
+
+/-- The full physical alternating pairing is a unit on the original
+source open with r nonzero. Both parity blocks use the exact
+Pfaffian certificate in PairingOpen, not a marked evaluation. -/
+theorem omega_full_unit (b : Base K) (u : UnitOpen b) (hr : b.r≠0) :
+    (Om b).det≠0 := by
+  let B : M8 := graded b 0 (fun p _ => inv (omega p))
+  have hB : even B := by
+    intro i j hij
+    have hi := i.isLt
+    have hj := j.isLt
+    have hg : (i.val/4+j.val/4)%2≠0 := by omega
+    simp [B,graded,hg]
+  have hb : block B 0=inv (omega b) ∧
+      block B 1=inv (omega (flip b)) := by
+    constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> rfl
+  have h : Om b*B=1 := by
+    apply even_eq_of_blocks _ _ (even_mul (omega_even b) hB) even_one
+    intro g
+    rw [block_mul _ _ (omega_even b),block_one]
+    fin_cases g
+    · rw [(omega_block b).1,hb.1]
+      exact inv_right _ (omega_unit b u hr)
+    · rw [(omega_block b).2,hb.2]
+      exact inv_right _ (omega_unit (flip b) u.flip (neg_ne_zero.mpr hr))
+  have hd := congrArg Matrix.det h
+  rw [Matrix.det_mul,Matrix.det_one] at hd
+  intro hz
+  rw [hz,zero_mul] at hd
+  exact zero_ne_one hd
+
+/-- The pairing determinant is a consequence of reference regularity,
+not a separate physical hypothesis. -/
+theorem reference_pairing_unit (b : GraphBase K) (u : UnitOpen b.physical)
+    (hr : b.physical.r≠0) (x : K) (hR : (refR b x).det≠0) :
+    ((refR b x).transpose*Om b.physical).det≠0 := by
+  rw [Matrix.det_mul,Matrix.det_transpose]
+  exact mul_ne_zero hR (omega_full_unit b.physical u hr)
+
 theorem reference_even (b : GraphBase K) (x : K) : even (refR b x) := by
   rw [PhysicalReference.refR,cache_eq]
   exact even_add (receiver_even _ 0 (by decide))
