@@ -41,6 +41,12 @@ jobs:
               raise SystemExit("Temporary development names in production:\n" + "\n".join(bad))
           print("Production names verified.")
           PY
+      - name: Verify every tracked production Lean source
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          python3 lean/ci/test_source_audit.py 2>&1 | tee receipts/source-audit-tests.log
+          python3 lean/ci/source_audit.py receipts/source-audit.json --strict --production 2>&1 | tee receipts/source-audit.log
       - name: Document-only integrity verification
         if: steps.scope.outputs.mode == 'docs-only'
         run: |
