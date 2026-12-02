@@ -193,3 +193,11 @@ import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.AdjugatePencilGauge
 import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.RulingGraphDirection
+import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
+import Brent.Paper2.Nonlinear.OddJetOperator
+import Brent.Paper2.Nonlinear.PhysicalAnchorBinding
+import Brent.Paper2.Nonlinear.RootFreeEven
+import Brent.Paper2.Spectral.IntertwinerDimension
+import Brent.Paper2.Spectral.MarkedGraphSplit
+import Brent.Paper2.Nonlinear.OriginalFrames

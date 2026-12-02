@@ -57,6 +57,9 @@ import RulingGraphNumeratorAudit
 import RulingMatrixUnitsAudit
 import RulingGraphAlgebraAudit
 import RulingGraphDirectionAudit
+import GraphIntertwinerFoundationsAudit
+import PhysicalAnchorBindingAudit
+import RootFreeEvenAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 

@@ -165,3 +165,12 @@ lean_lib RulingGraphNumeratorAudit
 
 @[default_target]
 lean_lib RulingMatrixUnitsAudit
+
+@[default_target]
+lean_lib GraphIntertwinerFoundationsAudit
+
+@[default_target]
+lean_lib PhysicalAnchorBindingAudit
+
+@[default_target]
+lean_lib RootFreeEvenAudit
