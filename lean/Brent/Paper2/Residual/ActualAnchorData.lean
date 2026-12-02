@@ -1,6 +1,7 @@
 import Brent.Paper2.Spectral.TransferJacobian
 import Brent.Paper2.Residual.InverseReplay
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.SplitIfs
 import Lean.Elab.Tactic.Omega

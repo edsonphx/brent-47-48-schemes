@@ -42,27 +42,41 @@ theorem coefficient_action (a d : L → M (K:=K) (I:=I))
   simp only [coefficient,Matrix.mulVec,dotProduct,flatten,
     intertwiner,Matrix.sum_apply,Matrix.mul_apply,Finset.sum_mul,
     Finset.mul_sum,Fintype.sum_prod_type]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro l hl
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro k hk
-  apply Finset.sum_congr rfl
-  intro m hm
-  ring
+  calc
+    _ = ∑ k : I, ∑ l : L, ∑ m : I,
+        d l i k * a l m j * x k m := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      exact Finset.sum_comm
+    _ = ∑ l : L, ∑ k : I, ∑ m : I,
+        d l i k * a l m j * x k m := by
+      exact Finset.sum_comm
+    _ = ∑ l : L, ∑ m : I, ∑ k : I,
+        d l i k * a l m j * x k m := by
+      apply Finset.sum_congr rfl
+      intro l hl
+      exact Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro l hl
+      apply Finset.sum_congr rfl
+      intro m hm
+      apply Finset.sum_congr rfl
+      intro k hk
+      ring
 
 theorem trace_coefficient (a d : L → M (K:=K) (I:=I)) :
     (coefficient a d).trace=∑ l, (d l).trace*(a l).trace := by
   classical
-  simp only [Matrix.trace,coefficient,Fintype.sum_prod_type]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [Finset.sum_mul,Finset.mul_sum]
+  simp only [Matrix.trace,Matrix.diag_apply,coefficient,Fintype.sum_prod_type]
+  calc
+    _ = ∑ i : I, ∑ l : L, ∑ j : I, d l i i * a l j j := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      exact Finset.sum_comm
+    _ = ∑ l : L, ∑ i : I, ∑ j : I, d l i i * a l j j := by
+      exact Finset.sum_comm
+    _ = _ := by simp only [Finset.sum_mul,Finset.mul_sum]
 
 theorem projection_idempotent (a d : L → M (K:=K) (I:=I))
     (ha : ∀ i j, a i*a j=if i=j then a i else 0)
@@ -71,7 +85,8 @@ theorem projection_idempotent (a d : L → M (K:=K) (I:=I))
     IsIdempotentElem (coefficient a d).mulVecLin := by
   change (coefficient a d).mulVecLin*(coefficient a d).mulVecLin=
     (coefficient a d).mulVecLin
-  ext x
+  apply LinearMap.ext
+  intro x
   change (coefficient a d).mulVec ((coefficient a d).mulVec x)=
     (coefficient a d).mulVec x
   rw [← flatten_unflatten x,coefficient_action,coefficient_action]
@@ -92,11 +107,12 @@ theorem range_dimension (a d : L → M (K:=K) (I:=I))
     (LinearMap.isProj_range_iff_isIdempotentElem f).mpr
       (projection_idempotent a d ha hd hc)
   have h := hp.trace
-  rw [Matrix.trace_mulVecLin_eq,trace_coefficient] at h
+  change LinearMap.trace K (V (I:=I) → K) (coefficient a d).toLin' =
+    (Module.finrank K (LinearMap.range f) : K) at h
+  rw [Matrix.trace_toLin'_eq,trace_coefficient] at h
   have hh : (∑ l : L, (d l).trace*(a l).trace)=(16 : K) := by
     simp_rw [(fun l => (ht l).1),(fun l => (ht l).2)]
-    simp [hn]
-    norm_num
+    norm_num [hn]
   rw [hh] at h
   exact_mod_cast h.symm
 
