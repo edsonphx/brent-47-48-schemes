@@ -7,11 +7,16 @@ import os
 import pathlib
 import re
 import subprocess
+import sys
+
+from closure_baseline import verified_baseline
 
 SHARED_INPUTS = {
     "lean/lean-toolchain", "lean/lakefile.toml", "lean/lakefile.lean",
     "lean/lake-manifest.json", "lean/ci/check_axioms.py",
-    "lean/ci/closure_matrix.py", ".github/workflows/lean-closure-foundations.yml",
+    "lean/ci/closure_matrix.py", "lean/ci/closure_baseline.py",
+    "lean/ci/test_closure_matrix.py", "lean/ci/test_closure_baseline.py",
+    "lean/ci/test_check_axioms.py", ".github/workflows/lean-closure-foundations.yml",
 }
 
 
@@ -68,17 +73,22 @@ def main():
     groups_path = "lean/ci/closure_groups.json"
     groups = json.loads((root / groups_path).read_text())
     changed = previous = None
-    if not args.all and os.environ.get("GITHUB_EVENT_NAME") == "push":
-        event = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-        base = event.get("before", "")
-        if re.fullmatch(r"[0-9a-f]{40}", base) and int(base, 16):
-            diff = subprocess.run(["git", "diff", "--name-only", base, "HEAD"],
-                                  cwd=root, text=True, capture_output=True)
-            old = subprocess.run(["git", "show", base + ":" + groups_path],
-                                 cwd=root, text=True, capture_output=True)
-            if diff.returncode == 0 and old.returncode == 0:
-                changed = set(diff.stdout.splitlines())
+    base = None if args.all else verified_baseline(root)
+    if base:
+        diff = subprocess.run(["git", "diff", "--no-renames", "--name-only", "-z", base, "HEAD"],
+                              cwd=root, text=True, capture_output=True)
+        old = subprocess.run(["git", "show", base + ":" + groups_path],
+                             cwd=root, text=True, capture_output=True)
+        if diff.returncode == 0 and old.returncode == 0:
+            try:
                 previous = json.loads(old.stdout)
+                if not isinstance(previous, list) or not all(isinstance(g, dict) and "name" in g for g in previous):
+                    raise ValueError("Invalid historical group inventory")
+                changed = set(diff.stdout.rstrip("\0").split("\0")) if diff.stdout else set()
+            except (ValueError, TypeError):
+                changed = previous = None
+    if changed is None:
+        print("No compatible verified closure baseline; selecting all audit groups.", file=sys.stderr)
     matrix = Project(root).matrix(groups, changed, previous)
     encoded = json.dumps(matrix, separators=(",", ":"))
     if output := os.environ.get("GITHUB_OUTPUT"):

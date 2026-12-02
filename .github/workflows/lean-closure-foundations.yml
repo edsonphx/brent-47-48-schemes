@@ -8,9 +8,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  # Coalesce only automatic development pushes, never manual dispatches or reruns.
+  group: lean-closure-auto-${{ github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}
+  cancel-in-progress: false
 jobs:
   select_cones:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
       has_work: ${{ steps.select.outputs.has_work }}
@@ -22,8 +29,11 @@ jobs:
         run: |
           python3 lean/ci/test_check_axioms.py
           python3 lean/ci/test_closure_matrix.py
+          python3 lean/ci/test_closure_baseline.py
       - name: Select affected dependency groups
         id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 lean/ci/closure_matrix.py
   foundation-cones:
     needs: select_cones
@@ -82,3 +92,23 @@ jobs:
         with:
           name: ${{ matrix.name }}-receipts
           path: receipts/
+
+  coverage-complete:
+    name: Closure coverage complete
+    needs: [select_cones, foundation-cones]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require successful selection and every selected audit cone
+        env:
+          SELECT: ${{ needs.select_cones.result }}
+          HAS_WORK: ${{ needs.select_cones.outputs.has_work }}
+          CONES: ${{ needs.foundation-cones.result }}
+        run: |
+          set -eu
+          test "$SELECT" = success
+          case "$HAS_WORK:$CONES" in
+            true:success|false:skipped) ;;
+            *) echo "Incomplete closure coverage: $HAS_WORK / $CONES"; exit 1 ;;
+          esac
+          echo 'Cumulative closure coverage complete for this exact commit.'

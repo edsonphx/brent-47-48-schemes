@@ -28,6 +28,10 @@ class ClosureSelectionTests(unittest.TestCase):
     def test_independent_changes_do_not_repeat_other_cones(self):
         self.assertEqual([g["name"] for g in self.selected(["lean/Brent/Left.lean"])], ["left"])
 
+    def test_cumulative_changes_select_all_affected_cones(self):
+        selected = self.selected(["lean/Brent/Left.lean", "lean/Brent/Right.lean"])
+        self.assertEqual({g["name"] for g in selected}, {"left", "right"})
+
     def test_shared_dependency_selects_both(self):
         self.assertEqual(len(self.selected(["lean/Brent/Shared.lean"])), 2)
 

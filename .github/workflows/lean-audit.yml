@@ -12,6 +12,10 @@ on:
         description: Require unconditional public API and committed dependency lock
 permissions:
   contents: read
+concurrency:
+  # Coalesce only automatic development pushes, never manual dispatches or reruns.
+  group: lean-development-auto-${{ github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}
+  cancel-in-progress: false
 jobs:
   source-audit:
     runs-on: ubuntu-24.04
