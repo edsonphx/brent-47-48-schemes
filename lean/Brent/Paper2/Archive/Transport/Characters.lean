@@ -17,7 +17,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
 set_option Elab.async false
 
-private def packed0Chars : List Char := [
+def packed0Chars : List Char := [
   'I', 'j', 'B', 'H', 'M', 'D', 'M', 'u', 'M', 'D', 'E', 'w', 'M', 'S', '4', 'w', 'O', 'T', 'A', '0', 'L', 'g', 'o', 'w', 'M', 'D', 'A', 'x', 'L', 'j', 'A', '4', 'M', 'D', 'E', 'u', 'M', 'D', 'E', 'w', 'M', 'i', '4', 'K', 'M', 'D', 'i', 'B', 'A', 'A', 'a', 'B', 'A', 'B', 'a', 'C', 'A', 'B', 'E', 'C', 'M', 'D', 'G', 'E',
   'A', 'B', 'E', 'H', 'O', 'D', 'A', 'w', 'M', 'S', '4', 'x', 'M', 'I', 'Y', 'A', 'I', 'Q', 'Q', 'w', 'O', 'D', 'I', 'u', 'g', 'g', 'A', 'g', 'A', 'T', 'G', 'D', 'A', 'E', 'c', 's', 'M', 'i', '4', '4', 'O', 'D', 'A', 'y', 'L', 'j', 'E', '4', 'M', 'D', 'E', 'u', 'M', 'T', 'E', 'w', 'M', 'i', '4', 'w', 'O', 'D', 'g', 'x',
   'L', 'j', 'g', '4', 'O', 'D', 'E', 'u', 'M', 'T', 'g', '4', 'M', 'i', '4', 'w', 'O', 'D', 'E', 'x', 'L', 'j', 'g', '4', 'M', 'T', 'E', 'u', 'M', 'T', 'i', 'B', 'A', 'F', 'i', 'G', 'A', 'H', 'q', 'I', 'A', 'F', 'm', 'G', 'A', 'I', 'W', 'G', 'A', 'H', 'S', 'L', 'A', 'F', '4', 'd', 'M', 'E', 'c', 'w', 'M', 'i', '4', '4',
@@ -52,11 +52,11 @@ private def packed0Chars : List Char := [
   'M', 'E', 'c', 'x', 'N', 'C', '4', '4', 'R', 'z', 'E', '0', 'L', 'j', 'F', 'H', 'M', 'T', 'M', 'u', 'M', 'D', 'm', 'C', 'A', 'L', 'U', 'D', 'M', 'y', '4', 'x', 'n', 'w', 'C', 'm', 'h', 'A', 'e', 'n', 'C', 'D', 'Q', 'u', 'O', 'D', 'k', 'w', 'N', 'C', '4', 'x', 'g', 'Q', 'k', 'p', 'A', 'T', 'K', 'C', 'A', 'e', 'D', 'V'
 ]
 
-private theorem packed0_chars : packed0.toList = packed0Chars := by
+theorem packed0_chars : packed0.toList = packed0Chars := by
   have h : packed0 = String.ofList packed0Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed1Chars : List Char := [
+def packed1Chars : List Char := [
   'A', 'J', 'K', 'L', 'B', 'I', 'q', 'I', 'C', 'd', '6', 'D', 'C', 'q', 'K', 'G', 'B', 'I', 'q', 'C', 'A', 'n', 'O', 'B', 'A', '6', 'i', 'O', 'C', 'D', '+', 'J', 'A', 'K', 'K', 'L', 'C', 'D', 'C', 'N', 'C', 'X', 'G', 'J', 'A', 'K', 'K', 'K', 'C', 'C', 'a', 'C', 'C', 'v', 'y', 'B', 'A', '/', 'O', 'B', 'A', '5', 'i', 'B',
   'B', 's', 'G', 'B', 'B', 'K', 'q', 'I', 'C', 'V', 'S', 'd', 'A', 'K', 'i', 'J', 'A', 'v', 'E', 'F', 'R', 'z', 'A', '0', 'L', 'j', 'i', 'B', 'A', 'W', 'O', 'B', 'A', 'W', '2', 'D', 'B', 'V', 'a', 'G', 'C', 'o', 'y', 'B', 'A', 'H', 'A', 'D', 'M', 'y', '4', '4', 'g', 'Q', 'K', 'q', 'g', 'Q', 'e', 'g', 'j', 'Q', 'k', 'A',
   'i', 'w', 'Q', 'h', 'G', 'D', 'Y', 'u', 'O', 'D', 'k', '4', 'N', 'i', '4', 'x', 'O', 'T', 'g', '1', 'L', 'j', 'A', 'y', 'O', 'D', 'E', 'u', 'O', 'D', 'I', '4', 'M', 'S', '4', 'x', 'M', 'o', 'I', 'A', 's', 'Q', 'M', 'z', 'L', 'j', 'i', 'B', 'A', 'r', '4', 'F', 'O', 'D', 'E', '0', 'L', 'j', 'C', 'B', 'A', 'r', 'k', 'B',
@@ -91,11 +91,11 @@ private def packed1Chars : List Char := [
   'O', 'T', 'g', '4', 'N', 'o', 'I', 'I', 'G', '4', 'Q', 'B', 'P', 'w', 'M', '1', 'L', 'k', 'e', 'D', 'B', 'q', 'w', 'G', 'N', 'S', '4', '5', 'M', 'T', 'g', '1', 'g', 'g', 'g', 'g', 'h', 'A', 'l', 'C', 'A', 'T', 'O', 'C', 'E', 'B', '8', 'L', 'M', 'D', 'I', '4', 'M', 'i', '4', '4', 'M', 'j', 'g', '2', 'L', 'k', 'e', 'B'
 ]
 
-private theorem packed1_chars : packed1.toList = packed1Chars := by
+theorem packed1_chars : packed1.toList = packed1Chars := by
   have h : packed1 = String.ofList packed1Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed2Chars : List Char := [
+def packed2Chars : List Char := [
   'A', 'V', 'M', 'j', 'M', 'E', 'c', 'z', 'L', 'j', 'k', 'w', 'R', 'z', 'M', 'u', 'M', 'j', 'B', 'H', 'N', 'C', '4', 'x', 'O', 'E', 'c', 'z', 'L', 'j', 'k', '4', 'R', 'z', 'M', 'u', 'M', 'j', 'h', 'H', 'N', 'C', '4', '4', 'M', 'U', 'c', 'y', 'L', 'k', 'e', 'B', 'E', 'o', '4', '1', 'M', 'U', 'c', '4', 'L', 'j', 'k', 'x',
   'R', 'z', 'Y', 'u', 'M', 'j', 'F', 'H', 'N', 'y', '4', 'x', 'O', 'U', 'c', '0', 'L', 'j', 'k', '5', 'R', 'z', 'Q', 'u', 'M', 'j', 'l', 'H', 'M', 'y', '4', '4', 'M', 'k', 'c', 'x', 'L', 'k', 'c', 'y', 'R', 'z', 'E', 'u', 'M', 'T', 'J', 'H', 'M', 'y', '4', '5', 'M', 'k', 'c', 'x', 'L', 'j', 'I', 'y', 'R', 'z', 'S', 'C',
   'F', 'E', '+', 'B', 'F', 'j', 'i', 'B', 'B', 'a', 'I', 'B', 'O', 'Y', 'E', 'K', 'u', '4', 'M', 'I', 'J', 'g', 'E', 'z', 'g', 'g', 'i', '2', 'g', 'Q', 'f', 'B', 'g', 'R', 'Y', 'z', 'h', 'A', 'n', 'O', 'A', 'T', 'O', 'C', 'E', 'J', 'I', 'M', 'M', 'D', 'I', 'x', 'M', 'i', '4', '4', 'M', 'j', 'E', '0', 'L', 'k', 'c', 'y',
@@ -130,11 +130,11 @@ private def packed2Chars : List Char := [
   'X', 'Y', 'E', 'A', 'h', 'I', 'E', 'A', 'f', '4', 'E', 'D', '6', 'I', 'Q', 'A', 'e', 'g', 'E', '0', 'h', 'Q', 'B', '6', 'g', 'R', 'i', '7', 'g', 'Q', 'i', '+', 'k', 'R', 'R', 'y', 'l', 'w', 'G', 'P', 'h', 'A', 'G', 'K', 'B', 'j', 'Y', 'u', 'O', 'D', 'k', 'w', 'N', 'p', 'Y', 'E', 'Z', 'p', 'U', 'B', 'j', '4', 'k', 'B'
 ]
 
-private theorem packed2_chars : packed2.toList = packed2Chars := by
+theorem packed2_chars : packed2.toList = packed2Chars := by
   have h : packed2 = String.ofList packed2Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed3Chars : List Char := [
+def packed3Chars : List Char := [
   'i', 'o', 'E', 'Q', 'F', 'I', 'E', 'N', 'S', 'Z', 'c', 'E', 'd', 'Z', 'A', 'B', 'j', '4', '4', 'E', 'c', 'A', 'E', '0', 'h', 'g', 'R', 'w', 'k', 'B', 'c', '1', 'g', 'Q', 'C', '1', 'i', 'A', '/', '7', 'g', 'R', 'P', 'R', 'j', 'h', '5', '5', 'g', 'Q', 'C', 'r', 'l', 'x', 'K', '5', 'h', 'A', 'C', '/', 'h', 'h', 'Z', 'w',
   'g', 'R', 'J', 'Z', 'g', 'R', 'L', 'D', 'A', 'T', 'O', 'C', 'E', 's', 'O', 'B', 'D', 'a', 'O', 'B', 'B', 't', 'U', 'G', 'O', 'U', 'd', 'H', 'M', 'y', '4', 'y', 'g', 'Q', 'b', 'k', 'D', 'U', '9', 'H', 'M', 'y', '4', '5', 'T', '0', 'c', 'z', 'L', 'j', 'J', 'P', 'R', 'z', 'S', 'C', 'B', 's', 'Y', 'G', 'O', 'U', 'h', 'H',
   'N', 'C', '4', 'y', 'g', 'Q', 'b', 'V', 'h', 'Q', 'N', 'P', 'g', 'g', 'a', 'o', 'i', 'A', 'D', 'x', 'C', 'D', 'c', 'u', 'O', 'U', 'c', 'x', 'M', 'y', '4', 'y', 'g', 'Q', 'A', 'P', 'C', '0', '8', 'x', 'M', 'y', '4', '5', 'T', 'z', 'E', 'z', 'L', 'j', 'J', 'P', 'h', 'w', 'E', 'F', 'h', 'B', 'E', 'y', 'D', 'U', 'g', 'x',
@@ -169,11 +169,11 @@ private def packed3Chars : List Char := [
   'h', 'Q', 'K', 'g', 'i', 'A', 'A', 'p', 'h', 'B', 'd', 'h', 'j', 'A', 'A', 'p', 'h', 'g', 'K', 'L', 'i', 'S', 'S', 'h', 'g', 'R', 'V', 'E', 'h', 'A', 'A', '+', 'h', 'x', 'n', 'n', 'l', 'A', 'j', 'S', 'h', 'A', 'y', 'z', 'A', 'z', 'M', 'u', 'O', 'I', 'E', 'p', 'W', '4', 'E', 'j', 'R', '4', '0', 'D', '4', 'I', 'E', 'I'
 ]
 
-private theorem packed3_chars : packed3.toList = packed3Chars := by
+theorem packed3_chars : packed3.toList = packed3Chars := by
   have h : packed3 = String.ofList packed3Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed4Chars : List Char := [
+def packed4Chars : List Char := [
   '5', 'o', 'M', 'v', '6', '4', 'I', 'l', 'v', 'o', 'o', '0', '/', 'o', 'Q', 'C', 'r', '4', 'M', 'p', 'Y', 'I', 'Y', 'F', 'b', 'Y', 'E', 'L', 'V', '4', '4', 'D', '6', 'o', 'M', 'c', '3', '4', 'Y', 'h', '2', 'o', 's', 'f', '+', 'Y', 'k', 'm', 'r', 'Y', 'M', 'P', 'Q', 'p', 'g', 'D', '6', 'q', 'o', 'H', 'i', 'J', 'U', 'F',
   'X', 'o', 'M', 'K', 'L', 'q', 'g', 'F', 'W', 'Y', 'E', 'W', '8', 'I', 'Y', 'h', '1', 'Q', 'E', '1', 'h', 'R', 'j', 'r', 'A', 'U', 'K', 'M', 'A', 'W', 'C', 'E', 'N', 'n', 'K', 'G', 'A', 'W', 'o', 'B', 'Q', '5', 'k', 'B', 'a', 'g', 'Y', '2', 'L', 'j', 'h', 'H', 'O', 'E', 'G', 'F', 'A', 'W', '8', 'L', 'Q', 'y', '4', '4',
   'T', 'z', 'h', 'R', 'L', 'j', 'F', 'P', 'O', 'E', 'a', 'P', 'A', 'W', '+', 'B', 'B', 'V', 'k', 'G', 'Q', 'i', '4', 'x', 'S', 'D', 'g', '1', 'l', 'A', 'F', 'v', 'g', 'Q', 'b', 'c', 'E', 'D', 'U', 'u', 'M', 'U', 'c', 'x', 'S', 'S', '4', '4', 'T', 'z', 'F', 'F', 'L', 'j', 'F', 'P', 'M', 'U', 'G', 'P', 'A', 'W', 'o', 'Q',
@@ -208,11 +208,11 @@ private def packed4Chars : List Char := [
   'h', 'A', 'J', 'a', 'g', 'z', 'h', 'E', 'h', 'x', 'W', 'V', 'g', 'Q', 'K', 'X', 'g', 'Q', 'J', 'L', 'i', 'j', 'm', 'y', 'h', 'B', 'T', 'H', 'g', 'y', 'd', 's', 'h', 'g', 'F', 'T', 'g', 'Q', 'u', 'J', 'j', 'T', 'l', 'D', 'h', 'S', '8', 'M', 'h', 'g', 'B', 'q', 'g', 'Q', 'c', 'j', 'h', 'g', 'v', 'u', 'j', 'A', 'B', '0'
 ]
 
-private theorem packed4_chars : packed4.toList = packed4Chars := by
+theorem packed4_chars : packed4.toList = packed4Chars := by
   have h : packed4 = String.ofList packed4Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed5Chars : List Char := [
+def packed5Chars : List Char := [
   'k', 'k', 'b', 'v', 'h', 'B', 'u', 'F', 'l', 'T', 'o', '/', 'h', 'T', 'h', 'q', 'i', 'w', 'C', 'S', 'h', 'g', 'U', 'b', 'h', 'Q', 'o', '9', 'h', 'A', 'N', '6', 'g', 'S', 'C', 'L', 'i', 'R', 'a', 'w', 'i', 'A', 'C', 'x', 'o', 'g', 'C', 's', 'h', 'i', 'm', 'W', 'j', 'T', 'P', 'h', 'h', 'g', 'C', 's', 'i', 'w', 'C', 'n',
   'j', 'g', 'r', 'z', 'l', 'A', 'C', 's', 'i', 'D', 'x', '2', 'h', 'z', 'B', 'P', 'g', 'x', 'a', 's', 'h', '0', 'E', '3', 'j', 'w', 'E', '6', 'g', 'g', 'B', '/', 'g', 'y', 'k', 'k', 'i', 'x', '5', 'P', 'i', 'A', 'P', '0', 'h', 'A', 'B', '6', 'h', 'z', 'd', 'n', 'h', 'j', '6', '6', 'g', 'Q', 'B', '1', 'g', 'R', 'b', '4',
   'h', 'g', '/', 'l', 'i', 'y', 'G', '7', 'i', 'A', '1', 'u', 'g', 'i', 'C', 'S', 'h', 'Q', 'f', 'k', 'g', 'g', 'f', 'f', 'g', 'y', '9', '9', 'g', 'R', '4', 'H', 'g', 'Q', 'I', '2', 'g', 'S', 'M', '6', 'h', 'g', 'D', '4', 'g', 'Q', 'R', 'o', 'h', 'B', '5', '3', 'h', 'g', 'I', 'n', 'h', 'w', 'v', 'S', 'g', 'Q', 'K', 'b',
@@ -247,11 +247,11 @@ private def packed5Chars : List Char := [
   'A', 'z', 'I', 'w', 'N', 'I', 'I', 'q', 'o', 'w', 'M', '1', 'M', 'D', 'a', 'C', 'A', 'B', 'I', 'K', 'O', 'T', 'B', 'B', 'M', 'E', 'E', 'u', 'M', 'D', 'I', 'w', 'R', 'I', 'M', 'A', 'S', 'o', 'E', 'A', 'D', 'o', 'g', 'A', 'S', 'g', 'F', 'F', 'g', 'g', 'B', 'c', 'g', 'Q', 'A', 'e', 'C', 'E', 'Y', 'w', 'O', 'T', 'B', 'H'
 ]
 
-private theorem packed5_chars : packed5.toList = packed5Chars := by
+theorem packed5_chars : packed5.toList = packed5Chars := by
   have h : packed5 = String.ofList packed5Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed6Chars : List Char := [
+def packed6Chars : List Char := [
   'L', 'j', 'A', '2', 'g', 'g', 'A', 'a', 'A', 'U', 'i', 'R', 'A', 'G', 'Q', 'B', 'S', 'Z', 'Q', 'A', 'Y', 'I', 'E', 'A', 'N', 'A', 'R', 'K', 'L', 'j', 'A', 'y', 'i', 'g', 'A', 'w', 'g', 'Q', 'E', 'G', 'g', 'w', 'B', 'e', 'A', 'T', 'K', 'Z', 'A', 'Q', 'o', 'B', 'S', '4', 'k', 'A', 'W', 'g', 'Q', 'y', 'L', 'j', 'B', 'E',
   'j', 'w', 'F', 'U', 'h', 'A', 'E', 'M', 'g', 'Q', 'B', 'I', 'A', '0', 'Y', 'w', 'T', 'I', 'U', 'A', 'r', 'g', 'Z', 'N', 'L', 'j', 'A', 'x', 'M', 'D', 'm', 'M', 'A', 'F', 'Q', 'B', 'T', 'o', 'k', 'A', 'V', 'A', 'J', 'B', 'L', 'o', 'Q', 'B', 'C', 'A', 'F', 'P', 'g', 'R', '2', 'T', 'i', 'A', 'E', 'I', 'h', 'Q', 'B', 'a',
   'g', 'w', 'C', 's', 'g', 'Q', 'B', 'a', 'g', 'Q', 'A', 'M', 'A', 'V', 'C', 'M', 'A', 'F', 'q', 'B', 'A', 'D', 'A', 'B', 'U', 'Y', 'Q', 'A', 'W', 'o', 'E', 'A', 'D', 'o', 'E', 'A', 'W', 'o', 'E', 'A', 'C', 'o', '4', 'A', 'W', 'g', 'F', 'S', 'h', 'w', 'E', 'C', 'i', 'A', 'F', 'g', 'A', 'V', 'O', 'P', 'A', 'Q', 'Q', 'D',
@@ -286,11 +286,11 @@ private def packed6Chars : List Char := [
   'g', 'g', 'A', 'm', 'A', 'T', 'G', 'B', 'D', '7', 'o', 'B', 'M', 'o', 'Y', 'B', '3', 'o', 'c', 'O', 'G', 'o', '0', 'C', '8', 'I', 'M', 'O', '4', 'I', 'I', 'A', 'c', 'o', '0', 'H', 'u', 'I', 'g', 'O', 'j', 'I', 'E', 'C', '+', 'o', 'o', 'C', 'U', 'K', 'E', 'B', 'i', 'p', 'c', 'O', 'J', 'o', 'I', 'A', 'y', 'g', 'E', 'x'
 ]
 
-private theorem packed6_chars : packed6.toList = packed6Chars := by
+theorem packed6_chars : packed6.toList = packed6Chars := by
   have h : packed6 = String.ofList packed6Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 
-private def packed7Chars : List Char := [
+def packed7Chars : List Char := [
   'g', 'Q', 'E', 'S', 'h', 'Q', 'E', 'w', 'g', 'T', '8', 'H', 'h', 'Q', 'L', 'I', 'g', 'Q', '8', 'i', 'g', 'Q', 'f', 'o', 'h', 'A', 'C', 'g', 'i', 'g', 'i', 'A', 'A', 'W', 'S', 'I', 'A', 'C', 'C', 'I', 'C', 'I', 'A', 'C', 'M', 'W', 'W', 'B', 'A', 'M', 'i', 'E', 'A', '0', 'Q', 'B', 'Z', 'o', 'I', 'G', 'M', 'Y', 'Q', 'I',
   'D', 'g', 'I', 'x', 'Z', '6', 'k', 'A', 'd', 'I', 'c', 'I', 'g', 'o', 'M', 'A', 'M', 'A', 'F', 'o', 'i', 'A', 'A', 'k', 'h', 'w', 'Y', 'g', 'h', 'Q', 'B', '2', 'h', 'g', 'B', 'Y', 'A', 'U', 'a', 'H', 'C', 'I', 'Q', 'C', 'M', 'W', 'm', 'P', 'B', '3', 'w', 'B', 'a', 'o', 'k', 'S', 'R', 'I', 'Y', 'I', 'h', 'g', 'F', 'r',
   'i', 'A', 'K', 'K', 'A', 'z', 'F', 's', 'L', 'o', 'M', 'L', '2', 'I', 'w', 'I', 'i', 'A', 'I', 'x', 'b', 'Y', 'Q', 'A', 'V', 'I', 'E', 'A', 'H', 'o', 'g', 'H', 'G', 'A', 'F', 'u', 'h', 'h', 'Q', 'U', 'j', 'Q', 'i', 'I', 'g', 'Q', '6', 'K', 'h', 'g', 'H', '4', 'g', 'g', 'B', 'g', 'g', 'Q', 'C', 'Q', 'A', 'X', 'C', 'M',
@@ -325,7 +325,7 @@ private def packed7Chars : List Char := [
   'D', 'e', 's', 'D', 'N', 'D', 'A', '2', 'g', 'g', 'N', 'P', 'g', 'Q', 'A', 'Y', 'A', 'T', 'm', 'C', 'B', 'v', 'A', 'F', 'M', 'D', 'Q', 'x', 'L', 'S', '4', '='
 ]
 
-private theorem packed7_chars : packed7.toList = packed7Chars := by
+theorem packed7_chars : packed7.toList = packed7Chars := by
   have h : packed7 = String.ofList packed7Chars := rfl
   exact (congrArg String.toList h).trans String.toList_ofList
 

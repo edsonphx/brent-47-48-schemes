@@ -319,12 +319,14 @@
     "name": "transport-byte-foundations",
     "targets": [
       "Brent.Paper2.Archive.Transport.Base64Certificate",
-      "Brent.Paper2.Archive.Transport.DecompressionEvaluation"
+      "Brent.Paper2.Archive.Transport.DecompressionSize",
+      "Brent.Paper2.Archive.Transport.ByteCertificate"
     ],
     "audits": [
       "ArchiveTransportCharactersAudit",
       "ArchiveTransportBase64Audit",
-      "ArchiveTransportDecompressionAudit"
+      "ArchiveTransportDecompressionAudit",
+      "ArchiveTransportByteBlocksAudit"
     ]
   },
   {
