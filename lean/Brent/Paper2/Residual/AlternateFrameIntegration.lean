@@ -191,7 +191,7 @@ theorem cancel_raw_reference (A B : M) (h : A*raw g 0=B*raw g 0) : A=B := by
   have hc := congrArg (fun X : M => X*(↑U⁻¹ : M)) he
   simpa only [Matrix.mul_assoc,Units.mul_inv,Matrix.mul_one] using hc
 
-/-- Both agents' constructions define the same normalized physical
+/-- Both development contributors' constructions define the same normalized physical
 receiver ratio in the hull. The zero-normal-jet lift is retained
 for the marked replay, while the moving lift is available for
 geometric descent with exactly the same resulting operator. -/

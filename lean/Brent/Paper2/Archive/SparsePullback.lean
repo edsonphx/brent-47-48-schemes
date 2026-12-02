@@ -46,7 +46,6 @@ def prodFin {n : Nat} (f : Fin n → Poly) : Poly := product (List.ofFn f)
 theorem denote_prodFin {n : Nat} (f : Fin n → Poly) :
     denote (prodFin f)=∏ i, denote (f i) := by
   rw [prodFin,denote_product,← List.ofFn_comp',List.prod_ofFn]
-  rfl
 
 def bound (p : Poly) (i : Fin 6) : Nat :=
   p.foldr (fun t n => max (t.1 i) n) 0
@@ -98,7 +97,9 @@ theorem liftTerm_eval (E : P 6 →+* R) (x : Fin 6 → R)
     · simp [ex]
     · intro i; simp
   simp only [liftTerm,common,denote_mulN,denote_scalar,denote_prodFin,denote_power,
-    map_mul,map_prod,map_pow,he,hp,Finset.prod_mul_distrib]
+    map_mul,map_prod,map_pow,he]
+  simp_rw [hp]
+  rw [Finset.prod_mul_distrib]
   ring
 
 theorem pullback_eval (E : P 6 →+* R) (x : Fin 6 → R)

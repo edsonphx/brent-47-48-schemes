@@ -119,7 +119,7 @@ theorem bases_source (p : RelativeCenteredPair.RegularPair ctx)
   exact bases_field _ _ (RingHom.ext RelativeGraphSource.fieldMap_base)
 
 /-- The actual source specialization, with the exact two inputs of the
-source-family agent. All 1024 entries are bound simultaneously. -/
+source-family development contributor. All 1024 entries are bound simultaneously. -/
 section Actual
 variable (hc : ∀ g i j,
   Commute (Receiving.aggregate RelativeReceivingRoot.actualSource RelativeReceivingRoot.actualInput g i *

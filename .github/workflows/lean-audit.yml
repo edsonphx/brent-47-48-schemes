@@ -1,7 +1,7 @@
-name: Lean verification (Agent 6)
+name: Lean development verification
 on:
   push:
-    branches: ['lean/agent6-production-audit', 'lean/to-compile']
+    branches: ['lean/to-compile']
   pull_request:
     branches: ['lean/to-compile']
   workflow_dispatch:
@@ -72,29 +72,29 @@ jobs:
         working-directory: lean
         run: |
           set -euxo pipefail
-          lake build +Brent.Paper2.Nonlinear.Agent111FinalIntegration \
-            +Brent.Paper2.Nonlinear.Agent2GraphDerivativeHandoff \
-            +Brent.Paper2.Nonlinear.Agent2RegularRootJet \
-            +Brent.Paper2.Nonlinear.Agent3SquareCrossEquivalence \
-            +Brent.Paper2.Nonlinear.Agent5IntegrationBridge \
-            +Brent.Paper2.Nonlinear.Agent130MarkedRows \
-            +Brent.Paper2.Nonlinear.Agent138MarkedDivisibility 2>&1 | tee ../receipts/frontier-build.log
-          { /usr/bin/time -v lake env lean Brent/Paper2/Nonlinear/Agent111FinalIntegration.lean; } 2>&1 | tee ../receipts/public-module.log
-          lake env lean Agent5IntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
-          python3 ci/check_axioms.py Agent5IntegrationAudit.lean ../receipts/integration-axioms.log | tee ../receipts/integration-axioms-check.txt
+          lake build +Brent.Paper2.Nonlinear.MarkedReceivingFrontier \
+            +Brent.Paper2.Nonlinear.GraphDerivativeObligations \
+            +Brent.Paper2.Nonlinear.RegularOrderedRootJet \
+            +Brent.Paper2.Nonlinear.SquareCrossEquivalence \
+            +Brent.Paper2.Nonlinear.MarkedReceivingIntegration \
+            +Brent.Paper2.Nonlinear.MarkedRows \
+            +Brent.Paper2.Nonlinear.MarkedDivisibility 2>&1 | tee ../receipts/frontier-build.log
+          { /usr/bin/time -v lake env lean Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean; } 2>&1 | tee ../receipts/public-module.log
+          lake env lean MarkedReceivingIntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
+          python3 ci/check_axioms.py MarkedReceivingIntegrationAudit.lean ../receipts/integration-axioms.log | tee ../receipts/integration-axioms-check.txt
       - name: Baseline axiom audit
         working-directory: lean
         run: |
           set -euxo pipefail
-          lake env lean Agent6BaselineAudit.lean 2>&1 | tee ../receipts/baseline-axioms.log
-          python3 ci/check_axioms.py Agent6BaselineAudit.lean ../receipts/baseline-axioms.log | tee ../receipts/baseline-axioms-check.txt
+          lake env lean DPS48BaselineAudit.lean 2>&1 | tee ../receipts/baseline-axioms.log
+          python3 ci/check_axioms.py DPS48BaselineAudit.lean ../receipts/baseline-axioms.log | tee ../receipts/baseline-axioms-check.txt
       - name: Unconditional release gate
         if: env.RELEASE_GATE == 'true'
         working-directory: lean
         run: |
           set -euxo pipefail
-          lake env lean Agent6ReleaseAudit.lean 2>&1 | tee ../receipts/release-axioms.log
-          python3 ci/check_axioms.py Agent6ReleaseAudit.lean ../receipts/release-axioms.log | tee ../receipts/release-axioms-check.txt
+          lake env lean DPS48ReleaseAudit.lean 2>&1 | tee ../receipts/release-axioms.log
+          python3 ci/check_axioms.py DPS48ReleaseAudit.lean ../receipts/release-axioms.log | tee ../receipts/release-axioms-check.txt
           test -f ../receipts/committed-lake-manifest.json
           cmp lake-manifest.json ../receipts/committed-lake-manifest.json
       - name: Extract failure candidates

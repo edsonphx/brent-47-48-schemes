@@ -3,7 +3,7 @@ import Brent.Paper2.Residual.RelativeActualPair
 import Brent.Paper2.Residual.RelativeActualTensor
 
 /-! Physical receiver annihilator. The frame is obtained by undoing
-the common-total transport of the principal agent, not by choosing
+the common-total transport of the principal development contributor, not by choosing
 an arbitrary lifting of a kernel at the rational mark. -/
 namespace Brent.Paper2.Residual.RelativeMovingFrames
 open scoped BigOperators

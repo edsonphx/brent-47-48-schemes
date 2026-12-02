@@ -7,7 +7,7 @@ There are precisely six independent reference coordinates and
 total equation is supplied as an independent formal parameter.
 
 This interface is deliberately independent of RelativeDivisor,
-which lives on the residual-closure agent's branch. After merging,
+which lives on the residual-closure development contributor's branch. After merging,
 its three equations and the free-unit test directly construct
 RelativeDivisor.CompatibleSource.
 -/

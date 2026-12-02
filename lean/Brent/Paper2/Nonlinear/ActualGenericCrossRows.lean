@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.GenericCrossRank128
-import Brent.Paper2.Nonlinear.Agent25SpectralRows
-import Brent.Paper2.Nonlinear.Agent26CrossBoundaryRows
-import Brent.Paper2.Nonlinear.Agent32OddInteriorPacking
+import Brent.Paper2.Nonlinear.SpectralRows
+import Brent.Paper2.Nonlinear.CrossBoundaryRows
+import Brent.Paper2.Nonlinear.OddInteriorPacking
 
 /-! Matrix-to-polynomial binding of the GENERIC 48 cross rows.
 The two absent axis blocks will be provided by C195-G. In contrast
@@ -9,7 +9,7 @@ with the first-jet system, no graph-only equation is imposed here. -/
 namespace Brent.Paper2.Nonlinear.Receiving.ActualGenericCrossRows
 open PhysicalSource ActualNumerators ActualCubic ActualCrossReduction
 open ActualCrossQuotient CrossProjectorBinding
-open Agent26CrossBoundary (column columnsEquiv column_ch column_mon column_entry)
+open CrossBoundary (column columnsEquiv column_ch column_mon column_entry)
 open scoped BigOperators
 
 section Ring
@@ -151,9 +151,9 @@ theorem polyCubic_binding {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
     CrossPolynomialOperator.polyCubic (CrossPolynomialOperator.physicalData b l m)=
       cubicPoly K (chartCoeff b l m) := by
-  have h := Agent25SpectralDescent.free_cubic o
+  have h := SpectralDescent.free_cubic o
   simpa [CrossPolynomialOperator.polyCubic,CrossPolynomialOperator.cubic,
-    Agent25SpectralDescent.detGap,CrossPolynomialOperator.H,
+    SpectralDescent.detGap,CrossPolynomialOperator.H,
     CrossPolynomialOperator.physicalData,CrossPolynomialOperator.Data.map,
     CrossPolynomialOperator.physicalRef,CrossPolynomialOperator.Ref.map,
     ActualCrossSpectralRows.referenceH,SmallDet.det4_eq] using h
@@ -182,7 +182,7 @@ theorem interior_divisibility {b : GraphBase K} {v : Input K} {l m : K}
   have hM : evalFiveRing s B 1=liftFive f (rightMatrix b v l m h) c d := by
     simp [evalFiveRing,s,CrossPolynomialOperator.sample,B,coefficients,liftFive]
   have hs := quotient_swap_rows o hp hR hO h g
-  obtain ⟨hl,hm⟩ := Agent25SpectralRows.quotient_spectral_rows o hp hR hO h g
+  obtain ⟨hl,hm⟩ := SpectralRows.quotient_spectral_rows o hp hR hO h g
   have hz := all_rows s B g (by rw [hL,hM]; exact hs)
     (by rw [hL]; exact hl) (by rw [hM]; exact hm) i
   have hpack (j : Fin 160) : pack B g j=f (actualVector b v l m h g j) := rfl
@@ -238,12 +238,12 @@ theorem actual_diag_zero {b : GraphBase K} {v : Input K} {l m : K}
   fin_cases ch
   · exact reduced_diag_zero _ _ _
       (evenSlots b o.graph.physical m true hd o.gramR)
-      (Agent32OddInterior.inverseSlots_even b o.graph.physical l false hd o.refL o.gramL)
-      (Agent32OddInterior.oddSlots_odd s v l m h hd hs) _ k i j hij
+      (OddInterior.inverseSlots_even b o.graph.physical l false hd o.refL o.gramL)
+      (OddInterior.oddSlots_odd s v l m h hd hs) _ k i j hij
   · exact reduced_diag_zero _ _ _
       (evenSlots b o.graph.physical l false hd o.gramL)
-      (Agent32OddInterior.inverseSlots_even b o.graph.physical m true hd o.refR o.gramR)
-      (Agent32OddInterior.oddSlots_odd s v l m h hd hs) _ k i j hij
+      (OddInterior.inverseSlots_even b o.graph.physical m true hd o.refR o.gramR)
+      (OddInterior.oddSlots_odd s v l m h hd hs) _ k i j hij
 
 theorem zero_of_packed {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : Fin 2)

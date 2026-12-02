@@ -2,6 +2,7 @@ import Brent.AffineGerm
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.IntegralClosure.GoingDown
 import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.RingTheory.KrullDimension.Field
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 

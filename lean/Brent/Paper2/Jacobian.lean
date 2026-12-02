@@ -114,13 +114,23 @@ theorem rank_of_sparse_trace {r n : Nat} {K : Type*} [Field K]
         (fun e : EquationIndex Vertex => (equationNumber e).val)
         (sparseJacobianColumn p x) := funext hs
   rw [hfun]
-  convert h using 3
-  ext f
-  constructor
-  · rintro ⟨x,rfl⟩
-    exact ⟨variableNumber r x, by simp⟩
-  · rintro ⟨i,rfl⟩
-    exact ⟨(variableNumber r).symm i, rfl⟩
+  have hrange :
+      Set.range (fun x : Variable Vertex (Fin r) =>
+        SparseRow.decode (K := K)
+          (fun e : EquationIndex Vertex => (equationNumber e).val)
+          (sparseJacobianColumn p x)) =
+      Set.range (fun i : Fin (r * 48) =>
+        SparseRow.decode (K := K)
+          (fun e : EquationIndex Vertex => (equationNumber e).val)
+          (sparseJacobianColumn p ((variableNumber r).symm i))) := by
+    ext f
+    constructor
+    · rintro ⟨x,rfl⟩
+      exact ⟨variableNumber r x, by simp⟩
+    · rintro ⟨i,rfl⟩
+      exact ⟨(variableNumber r).symm i, rfl⟩
+  rw [hrange]
+  exact h
 
 theorem nullity_of_rank {r n : Nat} {K : Type*} [Field K]
     (p : Decomposition K Vertex (Fin r))

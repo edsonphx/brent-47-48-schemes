@@ -111,7 +111,7 @@ theorem actual_total (hc : AggregateCompatible) :
   exact ⟨h.1,h.2.1,h.2.2,RelativeDivisor.transverse_nonzero⟩
 
 /-- The complementary donor half of source compatibility is supplied by
-Agent 1's actual physical donor theorem. The receiver half is not assumed
+development contributor's actual physical donor theorem. The receiver half is not assumed
 for this theorem. -/
 theorem actual_donor_compatible (i j : Fin 8) :
     Commute

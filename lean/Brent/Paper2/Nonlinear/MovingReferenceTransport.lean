@@ -1,17 +1,17 @@
-import Brent.Paper2.Nonlinear.Agent2MovingTransport
+import Brent.Paper2.Nonlinear.MovingRootPhysicalTransport
 import Brent.Paper2.Nonlinear.RegularDualNumberTransport
-import Brent.Paper2.Nonlinear.Agent57GraphAxisOpen
+import Brent.Paper2.Nonlinear.GraphAxisOpen
 
 /-! Naturality of the actual moving reference pencils under the regular
 ordered-root specialization. The inverse and Gram velocities follow
 from the original inverse equations; no derivative identity is assumed. -/
 namespace Brent.Paper2.Nonlinear.MovingReferenceTransport
-open Receiving Receiving.Agent26CrossBoundary Receiving.FirstJetPath
-open Agent27RankSource Agent27RankGraph Agent31GraphRankLocal (L)
-open Agent31GraphRankPhysical (physicalBase)
-open Agent49CrossRigidityFixedField Agent33MarkedDescentNaturality
-open Agent2RegularRootJet (localJet)
-open Agent2MovingTransport ModularRegularAt
+open Receiving Receiving.CrossBoundary Receiving.FirstJetPath
+open RankSource RankGraph GraphRankLocal (L)
+open GraphRankPhysical (physicalBase)
+open CrossRigidityFixedField MarkedDescentNaturality
+open RegularOrderedRootJet (localJet)
+open MovingRootPhysicalTransport ModularRegularAt
 open PhysicalReference (refR refU refJ0 weightedZ)
 noncomputable section
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
@@ -26,7 +26,7 @@ private theorem constant_matrix {m n : Nat} (M : Matrix (Fin m) (Fin n) (L o)) :
 /-- The weighted physical matrix depends only on the six frozen source
 coordinates, so its transported velocity is exactly zero. -/
 theorem weighted_transport :
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.weighted_regular o)=
+    transportMatrix (ctx o) (localJet o) (RankReference.weighted_regular o)=
       dj (weightedZ (physicalBase o)) 0 := by
   calc
     _=((weightedZ fixedBase).map (intoGraph o)).map constantJet :=
@@ -36,7 +36,7 @@ theorem weighted_transport :
 /-- Every regular generic reference matrix is evaluated with the actual
 root velocity, while both physical receiver coefficients remain fixed. -/
 theorem reference_transport {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (z dz : L o) (hxjet : transport (ctx o) (localJet o) hx=⟨z,dz⟩) :
     transportMatrix (ctx o) (localJet o) h.r=movingR (physicalBase o) z dz := by
   let C := ctx o
@@ -45,8 +45,8 @@ theorem reference_transport {x : K} {a : E}
       PhysicalSource.R base.physical 0+x • PhysicalSource.R base.physical 1 := by
     simp only [refR,cache_eq]
   rw [transportMatrix_congr C f h.r
-    (matrix_add C (Agent27RankPhysical.receiver_regular o 0)
-      (matrix_smul C hx (Agent27RankPhysical.receiver_regular o 1))) he]
+    (matrix_add C (RankPhysical.receiver_regular o 0)
+      (matrix_smul C hx (RankPhysical.receiver_regular o 1))) he]
   rw [transportMatrix_add,transportMatrix_smul,receiver_transport,
     receiver_transport,hxjet,constant_matrix,constant_matrix,dj_smul,dj_add]
   simp only [smul_zero,zero_add,add_zero]
@@ -55,18 +55,18 @@ theorem reference_transport {x : K} {a : E}
 
 /-- The Gram pencil has the same transported pairing and root velocity. -/
 theorem gram_transport {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (z dz : L o) (hxjet : transport (ctx o) (localJet o) hx=⟨z,dz⟩) :
     transportMatrix (ctx o) (localJet o)
       (matrix_mul (ctx o) (matrix_transpose (ctx o) h.r)
-        (Agent27RankReference.om_regular o))=movingLref (physicalBase o) z dz := by
+        (RankReference.om_regular o))=movingLref (physicalBase o) z dz := by
   rw [transportMatrix_mul,transportMatrix_transpose,
     reference_transport o hx h z dz hxjet,omega_transport,constant_matrix,
     ← movingLref_binding]
 
 /-- The generic inverse specializes to the full moving inverse. -/
 theorem inverse_transport {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (ha : (refR anchor a).det≠0)
     (z dz : L o) (hxjet : transport (ctx o) (localJet o) hx=⟨z,dz⟩)
     (hz : (refR (physicalBase o) z).det≠0) :
@@ -82,7 +82,7 @@ theorem inverse_transport {x : K} {a : E}
 /-- The U reference is fixed by its original Gram pairing equation.
 This proves its nilpotent coefficient along with its constant part. -/
 theorem direction_transport {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (ha : ((refR anchor a).transpose*PhysicalSource.Om anchor.physical).det≠0)
     (z dz : L o) (hxjet : transport (ctx o) (localJet o) hx=⟨z,dz⟩)
     (hz : ((refR (physicalBase o) z).transpose*
@@ -91,7 +91,7 @@ theorem direction_transport {x : K} {a : E}
   let C := ctx o
   let f := localJet o
   let hg := matrix_mul C (matrix_transpose C h.r)
-    (Agent27RankReference.om_regular o)
+    (RankReference.om_regular o)
   have hu : ((refR base x).transpose*PhysicalSource.Om base.physical).det≠0 :=
     regular_nonzero C (matrix_det C hg) ha
   have he : ((refR base x).transpose*PhysicalSource.Om base.physical)*
@@ -99,7 +99,7 @@ theorem direction_transport {x : K} {a : E}
     simp only [refU,cache_eq]
     rw [← mul_assoc,inv_right _ hu,one_mul]
   have ht := transportMatrix_congr C f (matrix_mul C hg h.u)
-    (Agent27RankReference.weighted_regular o) he
+    (RankReference.weighted_regular o) he
   rw [transportMatrix_mul,gram_transport o hx h z dz hxjet,weighted_transport] at ht
   have hp : movingLref (physicalBase o) z dz*
       transportMatrix C f h.u=movingLref (physicalBase o) z dz*
@@ -111,14 +111,14 @@ theorem direction_transport {x : K} {a : E}
       PhysicalSource.Om (physicalBase o).physical)
   have hinv : Ginv*movingLref (physicalBase o) z dz=1 := by
     change Worker17.inverseJet _ _*dj _ _=1
-    rw [Agent59JetSpectral.inverseJet_left _ _ hz,Agent59JetSpectral.dj_one]
+    rw [JetSpectral.inverseJet_left _ _ hz,JetSpectral.dj_one]
   have hc := congrArg (fun M : Jet8 (L o) => Ginv*M) hp
   simpa only [← mul_assoc,hinv,one_mul] using hc
 
 /-- The quadratic reference scalar also transports with its full tangent.
 It is reconstructed as the same polynomial in U, J0 and the fixed half. -/
 theorem quadratic_scalar_transport {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (haR : (refR anchor a).det≠0)
     (haL : ((refR anchor a).transpose*PhysicalSource.Om anchor.physical).det≠0)
     (z dz : L o) (hxjet : transport (ctx o) (localJet o) hx=⟨z,dz⟩)
@@ -126,7 +126,7 @@ theorem quadratic_scalar_transport {x : K} {a : E}
     (hzL : ((refR (physicalBase o) z).transpose*
       PhysicalSource.Om (physicalBase o).physical).det≠0) :
     transport (ctx o) (localJet o) h.b=
-      Agent59JetSpectral.movingB (physicalBase o) z dz := by
+      JetSpectral.movingB (physicalBase o) z dz := by
   let C := ctx o
   let f := localJet o
   obtain ⟨U,hU,_⟩ := matrix_lift C h.u
@@ -147,21 +147,21 @@ theorem quadratic_scalar_transport {x : K} {a : E}
   let half := lift C hhalf
   have hhalfe : emb o half=(1/2 : K) := lift_emb C hhalf
   have hhalff : f half=constantJet (1/2 : L o) := by
-    change Agent2RegularRootJet.value o hhalf=_
-    rw [Agent2RegularRootJet.value_fixed o hhalf (1/2 : F6) (by simp)]
+    change RegularOrderedRootJet.value o hhalf=_
+    rw [RegularOrderedRootJet.value_fixed o hhalf (1/2 : F6) (by simp)]
     simp only [map_div₀,map_one,map_ofNat]
-  let B := Agent59JetSpectral.quadScalar half M
+  let B := JetSpectral.quadScalar half M
   have hBe : emb o B=PhysicalReference.refB base x := by
-    rw [show B=Agent59JetSpectral.quadScalar half M from rfl,
-      Agent59JetSpectral.quadScalar_map,hhalfe,hMe]
-    have hs : Agent59JetSpectral.halfTrace (1/2 : K)
+    rw [show B=JetSpectral.quadScalar half M from rfl,
+      JetSpectral.quadScalar_map,hhalfe,hMe]
+    have hs : JetSpectral.halfTrace (1/2 : K)
         (PhysicalReference.refA base x)=PhysicalReference.refS base x := by
-      unfold Agent59JetSpectral.halfTrace PhysicalReference.refS
+      unfold JetSpectral.halfTrace PhysicalReference.refS
       ring
-    simp only [Agent59JetSpectral.quadScalar,hs,PhysicalReference.refB]
+    simp only [JetSpectral.quadScalar,hs,PhysicalReference.refB]
   rw [transport_of_lift C f h.b B hBe]
-  rw [show B=Agent59JetSpectral.quadScalar half M from rfl,
-    Agent59JetSpectral.quadScalar_map,hhalff,hMf]
+  rw [show B=JetSpectral.quadScalar half M from rfl,
+    JetSpectral.quadScalar_map,hhalff,hMf]
   rfl
 
 /-- The selected first ordered root maps to its prescribed root jet. -/
@@ -170,53 +170,53 @@ theorem left_root_transport :
       rootJet (PhysicalReference.rulingRatio (physicalBase o))
         (graphRoot o) (graphOther o) := by
   rw [first_transport]
-  change rootJet (Agent31GraphRankJet.p o) (graphRoot o) (graphOther o)=_
-  rw [← Receiving.Agent35CrossComplement.agent54_graph_ratio o]
+  change rootJet (GraphRankJet.p o) (graphRoot o) (graphOther o)=_
+  rw [← Receiving.CrossComplement.graph_ratio o]
 
 /-- The second ordered root follows the rational companion relation. -/
 theorem right_root_transport :
-    transport (ctx o) (localJet o) (Agent27RankReference.second_regular o)=
+    transport (ctx o) (localJet o) (RankReference.second_regular o)=
       rootJet (PhysicalReference.rulingRatio (physicalBase o))
         (graphOther o) (graphRoot o) := by
   rw [second_transport]
-  change rootJet (Agent31GraphRankJet.p o) (graphOther o) (graphRoot o)=_
-  rw [← Receiving.Agent35CrossComplement.agent54_graph_ratio o]
+  change rootJet (GraphRankJet.p o) (graphOther o) (graphRoot o)=_
+  rw [← Receiving.CrossComplement.graph_ratio o]
 
 /-- Both actual inverse reference jets, with no supplied derivative
 or inverse-naturalness hypothesis. -/
 theorem actual_inverse_pair :
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.left_regular o).j0=
+    transportMatrix (ctx o) (localJet o) (RankReference.left_regular o).j0=
       movingJ0 (physicalBase o) (graphRoot o)
         (rootDot (PhysicalReference.rulingRatio (physicalBase o))
           (graphRoot o) (graphOther o)) ∧
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.right_regular o).j0=
+    transportMatrix (ctx o) (localJet o) (RankReference.right_regular o).j0=
       movingJ0 (physicalBase o) (graphOther o)
         (rootDot (PhysicalReference.rulingRatio (physicalBase o))
           (graphOther o) (graphRoot o)) := by
-  let op := Receiving.Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  let op := Receiving.GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
   constructor
-  · exact inverse_transport o (first_regular o) (Agent27RankReference.left_regular o)
+  · exact inverse_transport o (first_regular o) (RankReference.left_regular o)
       (by fin_cases o <;> decide) _ _ (left_root_transport o) op.refL
-  · exact inverse_transport o (Agent27RankReference.second_regular o)
-      (Agent27RankReference.right_regular o) (by fin_cases o <;> decide)
+  · exact inverse_transport o (RankReference.second_regular o)
+      (RankReference.right_regular o) (by fin_cases o <;> decide)
       _ _ (right_root_transport o) op.refR
 
 /-- Both actual U jets have the original physical Gram velocities. -/
 theorem actual_direction_pair :
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.left_regular o).u=
+    transportMatrix (ctx o) (localJet o) (RankReference.left_regular o).u=
       movingU (physicalBase o) (graphRoot o)
         (rootDot (PhysicalReference.rulingRatio (physicalBase o))
           (graphRoot o) (graphOther o)) ∧
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.right_regular o).u=
+    transportMatrix (ctx o) (localJet o) (RankReference.right_regular o).u=
       movingU (physicalBase o) (graphOther o)
         (rootDot (PhysicalReference.rulingRatio (physicalBase o))
           (graphOther o) (graphRoot o)) := by
-  let op := Receiving.Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  let op := Receiving.GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
   constructor
-  · exact direction_transport o (first_regular o) (Agent27RankReference.left_regular o)
+  · exact direction_transport o (first_regular o) (RankReference.left_regular o)
       (by fin_cases o <;> decide) _ _ (left_root_transport o) op.gramL
-  · exact direction_transport o (Agent27RankReference.second_regular o)
-      (Agent27RankReference.right_regular o) (by fin_cases o <;> decide)
+  · exact direction_transport o (RankReference.second_regular o)
+      (RankReference.right_regular o) (by fin_cases o <;> decide)
       _ _ (right_root_transport o) op.gramR
 
 end

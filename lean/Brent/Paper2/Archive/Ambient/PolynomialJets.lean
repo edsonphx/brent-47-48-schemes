@@ -25,7 +25,7 @@ theorem first_eval (i : I) {n : Nat} (x : Fin n → RSeries (I:=I))
     · intro j; simp [E,ev]
   have hconst (p : MvPolynomial (Fin n) Rat) : constantCoeff (E p)=ev p :=
     DFunLike.congr_fun hc p
-  change first i (E p)=_
+  change first i (E p)=∑ j : Fin n, ev (MvPolynomial.pderiv j p)*first i (x j)
   induction p using MvPolynomial.induction_on with
   | C a =>
     simp [E,ev,first_C,MvPolynomial.pderiv_C]

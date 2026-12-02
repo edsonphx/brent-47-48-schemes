@@ -1,17 +1,17 @@
 import Brent.Paper2.Nonlinear.MovingOddCoefficientTransport
 import Brent.Paper2.Nonlinear.MovingCubicIdentity
-import Brent.Paper2.Nonlinear.Agent143DerivativeDescentGraph
+import Brent.Paper2.Nonlinear.DerivativeDescentGraph
 
 /-! Exact closure of the actual mixed cubic tangent. The original
 characteristic-zero cross ratio and cubic ratio are transported through
 the same regular coefficient ring, including every inverse and root
 velocity. No scalar computation at the marked point proves a zero. -/
 namespace Brent.Paper2.Nonlinear.MovingReferenceTransport
-open Receiving Receiving.FirstJetPath Receiving.Agent26CrossBoundary
+open Receiving Receiving.FirstJetPath Receiving.CrossBoundary
 open Receiving.ActualNumerators Receiving.ActualCrossReduction
-open Agent27RankSource Agent27RankGraph Agent31GraphRankLocal (L)
-open Agent31GraphRankPhysical (physicalBase)
-open Agent2RegularRootJet (localJet)
+open RankSource RankGraph GraphRankLocal (L)
+open GraphRankPhysical (physicalBase)
+open RegularOrderedRootJet (localJet)
 open ModularRegularAt
 noncomputable section
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
@@ -25,7 +25,7 @@ def AffineLift (A : Fin 3 → Matrix (Fin 8) (Fin 8) K)
     (∀ k, (M k).map (emb o)=A k) ∧ (∀ k, (M k).map (localJet o)=AJ k)
 
 private theorem reference_affine_lifts {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (haR : (PhysicalReference.refR anchor a).det≠0)
     (haL : ((PhysicalReference.refR anchor a).transpose*
       PhysicalSource.Om anchor.physical).det≠0)
@@ -78,9 +78,9 @@ private theorem reference_affine_lifts {x : K} {a : E}
 
 def genericRaw (h s : Fin 2) (i j : Fin 8) : CubicReduction.Coeff K :=
   if s=0 then crossCoeff (EtaArchive.actualSource base)
-    (Agent34PhysicalUnits.orderedInput 0 0) firstRoot secondRoot h i j
+    (OrderedCoverPhysicalUnits.orderedInput 0 0) firstRoot secondRoot h i j
   else Worker10.rightCross (EtaArchive.actualSource base)
-    (Agent34PhysicalUnits.orderedInput 0 0) firstRoot secondRoot h i j
+    (OrderedCoverPhysicalUnits.orderedInput 0 0) firstRoot secondRoot h i j
 
 /-- The complete original raw cross polynomial has a lift with the
 prescribed moving coefficients, in either chart and either odd slice. -/
@@ -90,13 +90,13 @@ theorem raw_coefficient_lift (h s : Fin 2) (i j : Fin 8) :
       CubicReduction.mapCoeff (localJet o) n=
         movingRaw (physicalBase o) (PhysicalReference.rulingRatio (physicalBase o))
           (graphRoot o) (graphOther o) h s i j := by
-  let op := Receiving.Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  let op := Receiving.GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
   obtain ⟨⟨EL,hELe,hELj⟩,⟨JL,hJLe,hJLj⟩⟩ := reference_affine_lifts o
-    (first_regular o) (Agent27RankReference.left_regular o)
+    (first_regular o) (RankReference.left_regular o)
     (by fin_cases o <;> decide) (by fin_cases o <;> decide)
     _ _ (left_root_transport o) op.refL op.gramL false
   obtain ⟨⟨ER,hERe,hERj⟩,⟨JR,hJRe,hJRj⟩⟩ := reference_affine_lifts o
-    (Agent27RankReference.second_regular o) (Agent27RankReference.right_regular o)
+    (RankReference.second_regular o) (RankReference.right_regular o)
     (by fin_cases o <;> decide) (by fin_cases o <;> decide)
     _ _ (right_root_transport o) op.refR op.gramR true
   obtain ⟨O,hOe,hOj⟩ := odd_affine_lift o h
@@ -119,7 +119,7 @@ relation. It is valid before graph specialization. -/
 theorem generic_mixed_relation (h s : Fin 2) (i j : Fin 8) :
     (genericRaw h s i j).cdd*(ActualCubic.chartCoeff base firstRoot secondRoot).ccd=
       (genericRaw h s i j).ccd*(ActualCubic.chartCoeff base firstRoot secondRoot).cdd := by
-  let op := Agent34PhysicalUnits.actual_openChart 0 0
+  let op := OrderedCoverPhysicalUnits.actual_openChart 0 0
   let q := ActualCubic.chartCoeff base firstRoot secondRoot
   let a := mixLeft (EtaArchive.actualSource base) firstRoot secondRoot 0
   let b := mixRight (EtaArchive.actualSource base) firstRoot secondRoot 0
@@ -170,8 +170,8 @@ theorem actual_reduced_mixed_zero (h s : Fin 2) (i j : Fin 8) :
       (graphRoot o) (graphOther o))
   have hq : (movingCubic (physicalBase o) (PhysicalReference.rulingRatio (physicalBase o))
       (graphRoot o) (graphOther o)).ccd.fst≠0 :=
-    he.symm ▸ Receiving.Agent52GraphPivot.graph_ccd_nonzero o
-  exact (Receiving.Agent143DerivativeDescent.reduceJet_cdd_iff _ _ hq).mpr
+    he.symm ▸ Receiving.GraphPivot.graph_ccd_nonzero o
+  exact (Receiving.DerivativeDescent.reduceJet_cdd_iff _ _ hq).mpr
     (actual_mixed_relation o h s i j)
 
 /-- This is the previously outstanding mixed tangent in the graph

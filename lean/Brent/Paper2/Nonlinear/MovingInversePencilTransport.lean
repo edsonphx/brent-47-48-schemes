@@ -4,11 +4,11 @@ import Brent.Paper2.Nonlinear.MovingReferenceTransport
 and inverse-slope velocities are obtained from their original formulas,
 using the already transported reference inverse and Gram solution. -/
 namespace Brent.Paper2.Nonlinear.MovingReferenceTransport
-open Receiving Receiving.Agent26CrossBoundary Receiving.FirstJetPath
-open Agent27RankSource Agent27RankGraph Agent31GraphRankLocal (L)
-open Agent31GraphRankPhysical (physicalBase)
-open Agent49CrossRigidityFixedField
-open Agent2RegularRootJet (localJet)
+open Receiving Receiving.CrossBoundary Receiving.FirstJetPath
+open RankSource RankGraph GraphRankLocal (L)
+open GraphRankPhysical (physicalBase)
+open CrossRigidityFixedField
+open RegularOrderedRootJet (localJet)
 open ModularRegularAt
 open PhysicalReference (refA refS refJ1)
 noncomputable section
@@ -21,7 +21,7 @@ local instance : DecidableEq (L o) := Classical.decEq _
 /-- Transport the trace and the complete affine inverse slope together.
 The hypotheses are precisely the constant reference and Gram units. -/
 theorem inverse_slope_transport {x : K} {a : E}
-    (hx : At (ctx o) x a) (h : Agent27RankReference.RefAt o x a)
+    (hx : At (ctx o) x a) (h : RankReference.RefAt o x a)
     (haR : (PhysicalReference.refR anchor a).det≠0)
     (haL : ((PhysicalReference.refR anchor a).transpose*
       PhysicalSource.Om anchor.physical).det≠0)
@@ -49,19 +49,19 @@ theorem inverse_slope_transport {x : K} {a : E}
   let half := lift C hhalf
   have hhalfe : emb o half=(1/2 : K) := lift_emb C hhalf
   have hhalff : f half=constantJet (1/2 : L o) := by
-    change Agent2RegularRootJet.value o hhalf=_
-    rw [Agent2RegularRootJet.value_fixed o hhalf (1/2 : F6) (by simp)]
+    change RegularOrderedRootJet.value o hhalf=_
+    rw [RegularOrderedRootJet.value_fixed o hhalf (1/2 : F6) (by simp)]
     simp only [map_div₀,map_one,map_ofNat]
-  let S := Agent59JetSpectral.halfTrace half M
+  let S := JetSpectral.halfTrace half M
   have hSe : emb o S=refS base x := by
-    rw [show S=Agent59JetSpectral.halfTrace half M from rfl,
-      Agent59JetSpectral.halfTrace_map,hhalfe,hMe]
-    unfold Agent59JetSpectral.halfTrace refS
+    rw [show S=JetSpectral.halfTrace half M from rfl,
+      JetSpectral.halfTrace_map,hhalfe,hMe]
+    unfold JetSpectral.halfTrace refS
     ring
   have hSj : transport C f h.s=movingS (physicalBase o) z dz := by
     rw [transport_of_lift C f h.s S hSe]
-    rw [show S=Agent59JetSpectral.halfTrace half M from rfl,
-      Agent59JetSpectral.halfTrace_map,hhalff,hMf]
+    rw [show S=JetSpectral.halfTrace half M from rfl,
+      JetSpectral.halfTrace_map,hhalff,hMf]
     rfl
   refine ⟨hSj,?_⟩
   let hV := matrix_mul C h.j0
@@ -78,22 +78,22 @@ theorem inverse_slope_transport {x : K} {a : E}
 /-- Both selected affine inverse pencils have their actual moving
 slopes. No derivative hypothesis or spectral replacement is used. -/
 theorem actual_inverse_slope_pair :
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.left_regular o).j1=
+    transportMatrix (ctx o) (localJet o) (RankReference.left_regular o).j1=
       movingJ1 (physicalBase o) (graphRoot o)
         (rootDot (PhysicalReference.rulingRatio (physicalBase o))
           (graphRoot o) (graphOther o)) ∧
-    transportMatrix (ctx o) (localJet o) (Agent27RankReference.right_regular o).j1=
+    transportMatrix (ctx o) (localJet o) (RankReference.right_regular o).j1=
       movingJ1 (physicalBase o) (graphOther o)
         (rootDot (PhysicalReference.rulingRatio (physicalBase o))
           (graphOther o) (graphRoot o)) := by
-  let op := Receiving.Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  let op := Receiving.GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
   constructor
   · exact (inverse_slope_transport o (first_regular o)
-      (Agent27RankReference.left_regular o)
+      (RankReference.left_regular o)
       (by fin_cases o <;> decide) (by fin_cases o <;> decide)
       _ _ (left_root_transport o) op.refL op.gramL).2
-  · exact (inverse_slope_transport o (Agent27RankReference.second_regular o)
-      (Agent27RankReference.right_regular o)
+  · exact (inverse_slope_transport o (RankReference.second_regular o)
+      (RankReference.right_regular o)
       (by fin_cases o <;> decide) (by fin_cases o <;> decide)
       _ _ (right_root_transport o) op.refR op.gramR).2
 

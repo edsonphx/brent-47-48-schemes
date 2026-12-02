@@ -17,12 +17,12 @@ class SourceAuditTests(unittest.TestCase):
             ci = root / "lean/ci"
             ci.mkdir(parents=True)
             shutil.copyfile(SCANNER, ci / SCANNER.name)
-            frontier = root / "lean/Brent/Paper2/Nonlinear/Agent111FinalIntegration.lean"
+            frontier = root / "lean/Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean"
             frontier.parent.mkdir(parents=True)
             frontier.write_text("theorem frontier : True := True.intro\n")
             (root / "lean/Brent.lean").write_text(
-                "import Brent.Paper2.Nonlinear.Agent111FinalIntegration\n")
-            (root / "lean/Agent5IntegrationAudit.lean").write_text(snippet)
+                "import Brent.Paper2.Nonlinear.MarkedReceivingFrontier\n")
+            (root / "lean/MarkedReceivingIntegrationAudit.lean").write_text(snippet)
             subprocess.run(["git", "init", "-q"], cwd=root, check=True)
             subprocess.run(["git", "add", "lean"], cwd=root, check=True)
             subprocess.run(["git", "-c", "user.name=Audit Test", "-c",

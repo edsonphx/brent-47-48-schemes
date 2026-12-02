@@ -122,7 +122,7 @@ theorem actual_rows (f : K →+* A) {b : GraphBase K} {v : Input K}
     CrossPolynomialOperator.Data.map,CrossPolynomialOperator.physicalRef,
     CrossPolynomialOperator.Ref.map,referenceH,referenceJ,eqQ] using e
 
-/-- Coefficient-polynomial equalities from Agent 1 are sufficient
+/-- Coefficient-polynomial equalities from development contributor are sufficient
 for the weighted spectral constraints, with no quotient regularity
 or homogeneous determinant-pencil hypothesis. -/
 theorem cofactor_rows (f : K →+* A) {b : GraphBase K} {v : Input K}

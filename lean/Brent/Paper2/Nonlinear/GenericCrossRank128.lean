@@ -1,5 +1,5 @@
-import Brent.Paper2.Nonlinear.Agent30OddRankActual
-import Brent.Paper2.Nonlinear.Agent27RankCoefficient
+import Brent.Paper2.Nonlinear.OddRankActual
+import Brent.Paper2.Nonlinear.RankCoefficient
 
 /-! C195-F, GENERIC restricted cross rank. The 160-column graph
 derivative system must not be used at a generic moving root.
@@ -14,7 +14,7 @@ No graph diagonal or graph ruling equation occurs in this operator. -/
 namespace Brent.Paper2.Nonlinear.GenericCrossRank128
 open scoped BigOperators
 open MvPolynomial CrossPolynomialOperator
-open Agent30OddRankSource
+open OddRankSource
 local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
 
 def axisColumn (i : Fin 32) : Fin 160 :=
@@ -26,10 +26,10 @@ def selected : Fin 128 → Fin 576 := ![0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
 
 -- Use explicit zero coordinates instead of choosing arbitrary
 -- diagonal parameters; the two unused fields do not enter any row.
-def view {R : Type*} [Zero R] (a : Agent30OddRankPolynomial.Data R) : Data R :=
+def view {R : Type*} [Zero R] (a : OddRankPolynomial.Data R) : Data R :=
   ⟨a.left,a.right,0,0⟩
 
-def witness : Data E := view Agent30OddRankWitness.witness
+def witness : Data E := view OddRankWitness.witness
 
 def coords (i : Fin 160) : E × E :=
   if h : i.val<128 then
@@ -75,7 +75,7 @@ theorem map_row80 {R S : Type*} [CommRing R] [CommRing S]
     MvPolynomial.map f (polyRow80 a g i k)=polyRow80 (a.map f) g i k := by
   unfold polyRow80
   split
-  · rw [dif_pos ‹i.val<48›,Agent27RankCoefficient.map_poly_row]
+  · rw [dif_pos ‹i.val<48›,RankCoefficient.map_poly_row]
   · rw [dif_neg ‹¬i.val<48›]
     split <;> simp
 
@@ -132,7 +132,7 @@ theorem restricted_entry (g : Fin 2) (i k : Fin 128) :
         (coords ⟨i.val, by omega⟩).2
         (rowIndex ⟨i.val, by omega⟩) (retained k) := by
   unfold restrictedMinor
-  rw [Agent30OddRankWitness.cache_eq]
+  rw [OddRankWitness.cache_eq]
 
 /-- Direct residue kernel: first eliminate the exact axis coordinates,
 then apply the true 128-square minor. No padded inverse is consumed. -/
@@ -206,7 +206,7 @@ def minor (g : Fin 2) : OddRuling.M 160 :=
 theorem minor_entry (g : Fin 2) (i k : Fin 160) :
     minor g i k=row80 witness g (coords i).1 (coords i).2 (rowIndex i) k := by
   unfold minor
-  rw [Agent30OddRankWitness.cache_eq]
+  rw [OddRankWitness.cache_eq]
 
 theorem minor_kernel (g : Fin 2) (v : Fin 160 → E)
     (hv : (minor g).mulVec v = 0) : v = 0 := by
@@ -235,7 +235,7 @@ theorem inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 160,
 
 theorem cubic_binding (c d : E) :
     cubic witness c d=RankWitnessCubic.Odd.cubic c d :=
-  Agent30OddRankWitness.cubic_binding c d
+  OddRankWitness.cubic_binding c d
 
 theorem witness_points (i : Fin 160) :
     cubic witness (coords i).1 (coords i).2=0 := by
@@ -275,16 +275,16 @@ theorem kernel {R L : Type*} [CommRing R] [Field L]
 
 noncomputable section
 
-def actual : Data K := view Agent30OddRankActual.physical
+def actual : Data K := view OddRankActual.physical
 
 theorem lift_actual :
     ∃ a : Data (Local ()), a.map (emb ())=actual ∧ a.map (mark ())=witness := by
-  obtain ⟨a,ha,hm⟩ := Agent30OddRankActual.lift_data ()
+  obtain ⟨a,ha,hm⟩ := OddRankActual.lift_data ()
   refine ⟨view a,?_,?_⟩
   · have h := congrArg view ha
-    simpa [view,Data.map,Agent30OddRankPolynomial.Data.map,actual] using h
+    simpa [view,Data.map,OddRankPolynomial.Data.map,actual] using h
   · have h := congrArg view hm
-    simpa [view,Data.map,Agent30OddRankPolynomial.Data.map,witness] using h
+    simpa [view,Data.map,OddRankPolynomial.Data.map,witness] using h
 
 theorem actual_reference :
     actual.left=physicalRef base firstRoot ∧
@@ -309,7 +309,7 @@ theorem actual_kernel (g : Fin 2) (v : Fin 160 → K)
   obtain ⟨a,he,hm⟩ := lift_actual
   apply kernel (mark ()) (emb ()) (emb_inj ()) a g hm v
   intro i
-  simp only [Agent27RankCoefficient.map_poly_cubic,map_row80,he]
+  simp only [RankCoefficient.map_poly_cubic,map_row80,he]
   by_cases h : i.val<48
   · have hi := interior ⟨i.val,h⟩
     rw [← actual_cubic] at hi

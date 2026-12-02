@@ -1,15 +1,15 @@
 import Brent.Paper2.Nonlinear.MovingReferenceTransport
-import Brent.Paper2.Nonlinear.Agent37CubicIdentityClosure
+import Brent.Paper2.Nonlinear.CubicIdentityClosure
 
 /-! The two mixed determinant identities on the actual moving graph.
 The identities are transported from the original characteristic-zero
 ordered chart through its regular coefficient ring. Both root and
 reference-inverse velocities are retained. -/
 namespace Brent.Paper2.Nonlinear.MovingCubicIdentity
-open Receiving Receiving.Agent26CrossBoundary Receiving.Agent59JetSpectral
-open Agent27RankSource Agent27RankGraph Agent31GraphRankLocal (L)
-open Agent31GraphRankPhysical (physicalBase)
-open Agent2RegularRootJet (localJet)
+open Receiving Receiving.CrossBoundary Receiving.JetSpectral
+open RankSource RankGraph GraphRankLocal (L)
+open GraphRankPhysical (physicalBase)
+open RegularOrderedRootJet (localJet)
 open MovingReferenceTransport ModularRegularAt
 open PhysicalReference (refR refU refB rulingRatio)
 noncomputable section
@@ -49,8 +49,8 @@ theorem cubic_regular_lift :
           (graphRoot o) (graphOther o) := by
   let C := ctx o
   let f := localJet o
-  let hl := Agent27RankReference.left_regular o
-  let hm := Agent27RankReference.right_regular o
+  let hl := RankReference.left_regular o
+  let hm := RankReference.right_regular o
   obtain ⟨Rl,hRl,_⟩ := matrix_lift C hl.r
   obtain ⟨Ul,hUl,_⟩ := matrix_lift C hl.u
   obtain ⟨Rm,hRm,_⟩ := matrix_lift C hm.r
@@ -64,7 +64,7 @@ theorem cubic_regular_lift :
       ← transportMatrix_of_lift C f hm.r Rm hRm,
       ← transportMatrix_of_lift C f hm.u Um hUm,
       reference_transport o (first_regular o) hl _ _ (left_root_transport o),
-      reference_transport o (Agent27RankReference.second_regular o) hm _ _
+      reference_transport o (RankReference.second_regular o) hm _ _
         (right_root_transport o),
       (actual_direction_pair o).1,(actual_direction_pair o).2]
     rfl
@@ -82,11 +82,11 @@ theorem actual_mixed_cubic_identities :
   dsimp only
   let C := ctx o
   let f := localJet o
-  let hl := Agent27RankReference.left_regular o
-  let hm := Agent27RankReference.right_regular o
+  let hl := RankReference.left_regular o
+  let hm := RankReference.right_regular o
   let BL := lift C hl.b
   let BM := lift C hm.b
-  let op := Receiving.Agent57GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
+  let op := Receiving.GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹
   have hBL : f BL=movingB (physicalBase o) (graphRoot o)
       (rootDot (rulingRatio (physicalBase o)) (graphRoot o) (graphOther o)) :=
     quadratic_scalar_transport o (first_regular o) hl
@@ -94,12 +94,12 @@ theorem actual_mixed_cubic_identities :
       _ _ (left_root_transport o) op.refL op.gramL
   have hBM : f BM=movingB (physicalBase o) (graphOther o)
       (rootDot (rulingRatio (physicalBase o)) (graphOther o) (graphRoot o)) :=
-    quadratic_scalar_transport o (Agent27RankReference.second_regular o) hm
+    quadratic_scalar_transport o (RankReference.second_regular o) hm
       (by fin_cases o <;> decide) (by fin_cases o <;> decide)
       _ _ (right_root_transport o) op.refR op.gramR
   obtain ⟨q,hqe,hqf⟩ := cubic_regular_lift o
-  have hfield := Receiving.Agent37CubicIdentity.actual_cubic_identity_both_of_open
-    (Agent34PhysicalUnits.actual_openChart 0 0)
+  have hfield := Receiving.CubicIdentity.actual_cubic_identity_both_of_open
+    (OrderedCoverPhysicalUnits.actual_openChart 0 0)
   have heL : q.cdd=BM*q.c := by
     apply emb_inj o
     rw [map_mul]

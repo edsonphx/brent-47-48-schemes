@@ -3,7 +3,7 @@ import Mathlib.Tactic
 
 /-! Exact polynomial dictionary for the original raw five-base section.
 Source: DPS48_ambient_marked_reduction.zip / inputs/ambient-source.zip /
-agent_5_cycle_001_ambient_germ_equivalence/cycle120/section.json.
+cycle_001_ambient_germ_equivalence/cycle120/section.json.
 Original member SHA-256:
 a22763a78bae7881d0207c7e74cf10b0e85656c16b3d3e3944255ec2cfcfbd4c
 The sixth raw variable is set to one. Equal monomials are combined;
