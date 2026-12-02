@@ -7,8 +7,8 @@ constant coefficient of the derivative is kept fixed throughout. -/
 namespace Brent.Paper2.Spectral.AdicNewton
 open Brent.Formal MvPowerSeries Polynomial
 
-variable {σ k : Type} [Field k] [Fintype σ]
-abbrev Series (σ k : Type) [CommRing k] := MvPowerSeries σ k
+variable {σ k : Type*} [Field k] [Fintype σ]
+abbrev Series (σ k : Type*) [CommRing k] := MvPowerSeries σ k
 
 theorem constant_of_mem_pow {n : Nat} (hn : 1≤n) {x : Series σ k}
     (hx : x∈mX σ k^n) : constantCoeff x=0 := by

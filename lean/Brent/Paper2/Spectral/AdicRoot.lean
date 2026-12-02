@@ -6,7 +6,7 @@ Brent.Formal.PowerSeriesAdic. -/
 namespace Brent.Paper2.Spectral.AdicRoot
 open Brent.Formal MvPowerSeries Polynomial AdicNewton
 
-variable {σ k : Type} [Field k] [Fintype σ]
+variable {σ k : Type*} [Field k] [Fintype σ]
 
 theorem zero_of_all_powers (x : Series σ k)
     (h : ∀ n, x∈mX σ k^n) : x=0 := by

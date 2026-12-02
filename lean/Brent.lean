@@ -598,3 +598,11 @@ import Brent.Paper2.Nonlinear.QuarticQuadraticRemainder
 import Brent.Paper2.Nonlinear.RulingCharacteristicIdentity
 import Brent.Paper2.Nonlinear.ActualRulingCharacteristicIdentity
 import Brent.Paper2.Nonlinear.OddReferenceCorrectionAlgebra
+import Brent.Paper2.Nonlinear.ActualOddDonorCorrection
+import Brent.Paper2.Nonlinear.GraphPhysicalFirstJet
+import Brent.Paper2.Nonlinear.RegularMatrixJetTransport
+import Brent.Paper2.Nonlinear.MovingCrossMixedDegree
+import Brent.Paper2.Nonlinear.MovingCubicIdentity
+import Brent.Paper2.Nonlinear.RegularPolynomialTransport
+import Brent.Paper2.Nonlinear.RegularReferenceSandwich
+import Brent.Paper2.Nonlinear.MovingArchiveAxisTransport

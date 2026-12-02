@@ -58,8 +58,7 @@ theorem orthogonal (e f : A) (he : e*e=e) (hf : f*f=f)
         simp [P,h₀,h₁]
 
 theorem side_sum (e : A) : (∑ i : Bool, side e i)=1 := by
-  simp [Fintype.sum_bool,side]
-  abel
+  simp [side]
 
 theorem complete (e f : A) : (∑ i : Label, P e f i)=1 := by
   simp only [P,Fintype.sum_prod_type,← Finset.mul_sum,side_sum,mul_one]
@@ -131,13 +130,13 @@ def projectedFrame (p : Label → Matrix I I R) (B : Matrix I I R)
   fun i j => (p (label j)*B) i j
 
 theorem projected_eigen (p : Label → Matrix I I R) (B S : Matrix I I R)
-    (label : I → Label) (λ : Label → R)
-    (hS : ∀ j, S*p j=λ j • p j) :
+    (label : I → Label) (eigenvalue : Label → R)
+    (hS : ∀ j, S*p j=eigenvalue j • p j) :
     S*projectedFrame p B label=
-      projectedFrame p B label*Matrix.diagonal (λ ∘ label) := by
+      projectedFrame p B label*Matrix.diagonal (eigenvalue ∘ label) := by
   ext i j
   rw [Matrix.mul_diagonal]
-  change (S*(p (label j)*B)) i j=(p (label j)*B) i j*λ (label j)
+  change (S*(p (label j)*B)) i j=(p (label j)*B) i j*eigenvalue (label j)
   rw [← mul_assoc,hS,Matrix.smul_mul,Matrix.smul_apply,smul_eq_mul,mul_comm]
 
 theorem projected_reduction (p : Label → Matrix I I (MvPowerSeries σ K))
@@ -149,8 +148,10 @@ theorem projected_reduction (p : Label → Matrix I I (MvPowerSeries σ K))
     ext i j
     simp
   ext i j
-  change constantCoeff ((p (label j)*B.map MvPowerSeries.C) i j)=B i j
-  have hm : (p (label j)*B.map MvPowerSeries.C).map constantCoeff=p₀ (label j)*B := by
+  change constantCoeff ((p (label j)*
+    B.map (MvPowerSeries.C : K →+* MvPowerSeries σ K)) i j)=B i j
+  have hm : (p (label j)*
+      B.map (MvPowerSeries.C : K →+* MvPowerSeries σ K)).map constantCoeff=p₀ (label j)*B := by
     rw [Matrix.map_mul,hp,hconst]
   exact (congrFun (congrFun hm i) j).trans (hB i j)
 
@@ -182,7 +183,7 @@ theorem lift_square_root (q : MvPowerSeries σ K) (r : K)
     simp [p,a,pow_two,hr]
   have hd : IsUnit (constantCoeff (p.derivative.eval a)) := by
     have h : constantCoeff (p.derivative.eval a)=2*r := by
-      simp [p,a,Polynomial.derivative_pow,Polynomial.derivative_sub]
+      simp [p,a,Polynomial.derivative_pow,Polynomial.derivative_sub,map_ofNat]
     rw [h]
     exact (mul_ne_zero (by norm_num) hu).isUnit
   obtain ⟨x,hx,hm⟩ := AdicRoot.lift_simple_root p a h0 hd

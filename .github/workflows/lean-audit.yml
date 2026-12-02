@@ -92,6 +92,10 @@ jobs:
           { /usr/bin/time -v lake env lean Brent/Paper2/Nonlinear/MarkedReceivingFrontier.lean; } 2>&1 | tee ../receipts/public-module.log
           lake env lean MarkedReceivingIntegrationAudit.lean 2>&1 | tee ../receipts/integration-axioms.log
           python3 ci/check_axioms.py MarkedReceivingIntegrationAudit.lean ../receipts/integration-axioms.log | tee ../receipts/integration-axioms-check.txt
+          for audit in ActualOddDonorCorrectionAudit GraphPhysicalFirstJetAudit RegularMatrixJetTransportAudit RegularPolynomialTransportAudit RegularReferenceSandwichAudit MovingArchiveAxisTransportAudit ReceivingCertificateAudit GeometricPullbackAudit OrderedJacobianAudit SparseAlternatingInverseAudit SpectralTransferFromGraphAudit SpectralSimpleRootProjectorsAudit; do
+            lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
+            python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
+          done
       - name: Baseline axiom audit
         working-directory: lean
         run: |

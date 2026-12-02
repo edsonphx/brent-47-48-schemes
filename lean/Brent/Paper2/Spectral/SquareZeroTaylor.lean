@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 
 /-! Exact first-order Taylor identity in an arbitrary commutative ring
 for square-zero increments. This is a reusable algebraic ingredient

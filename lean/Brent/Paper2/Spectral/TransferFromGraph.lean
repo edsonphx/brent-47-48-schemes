@@ -1,5 +1,4 @@
 import Brent.Paper2.Spectral.GraphOperators
-import Brent.Paper2.Spectral.QuadricRecovery
 
 /-! Invariant graphs give the physical transfer variables, their
 parities, the common transfer quadric and both spectral equations.

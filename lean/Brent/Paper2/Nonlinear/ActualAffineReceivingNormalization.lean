@@ -37,7 +37,7 @@ Here the exact rational anchor is used only to certify a unit. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem Q_anchor_nonzero : (Receiving.Q anchorBase).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem Q_nonzero : (Receiving.Q g).det ≠ 0 :=
   PhysicalWeightedInverse.Q_nonzero g
