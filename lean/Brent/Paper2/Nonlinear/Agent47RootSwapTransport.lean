@@ -91,8 +91,8 @@ def recoveredEll : Swapped :=
 
 theorem recovered_ell_binding : (recoveredEll : Extension)=ell := by
   change Swapped.val.toRingHom recoveredEll=ell
-  unfold recoveredEll Agent27RankSource.companion
-  simp only [map_div₀,map_neg,map_add,map_mul,map_one]
+  unfold recoveredEll
+  rw [companion_map_exact]
   rw [show Swapped.val.toRingHom swappedBase.A=inclusion movingBase.A from rfl,
     show Swapped.val.toRingHom (swappedCoord 6)=emm from rfl,
     show Swapped.val.toRingHom swappedCg=inclusion cg from swapped_cg_binding,
@@ -127,6 +127,15 @@ theorem swapped_specialize_injective : Function.Injective swappedSpecialize := b
   exact (algebraicIndependent_iff_injective_aeval.mp swapped_independent).comp
     (MvPolynomial.map_injective _ (Int.cast_injective (R:=Rat)))
 
+/-- Every nonzero polynomial denominator remains nonzero in the
+opposite ordered realization. No specialization at a graph root is used. -/
+theorem swapped_polynomial_den_nonzero {d : GenericPolynomial} (hd : d ≠ 0) :
+    swappedSpecialize d ≠ 0 := by
+  intro h
+  apply hd
+  apply swapped_specialize_injective
+  simpa only [map_zero] using h
+
 /-- The opposite ordered embedding exists on the entire generic field. -/
 def swapMap : GenericField →+* Extension :=
   IsFractionRing.lift swapped_specialize_injective
@@ -148,8 +157,8 @@ theorem swapMap_base : mapGraph swapMap base=extBase := by
 theorem swapMap_first : swapMap firstRoot=emm := swapMap_x 6
 
 theorem swapMap_second : swapMap secondRoot=ell := by
-  unfold Agent27RankSource.secondRoot Agent27RankSource.companion
-  simp only [map_div₀,map_add,map_mul,map_neg,map_one]
+  unfold Agent27RankSource.secondRoot
+  rw [companion_map_exact]
   have hc := cg_map swapMap base.physical
   rw [physical_map,swapMap_base] at hc
   have hc' := cg_map inclusion movingBase.physical
