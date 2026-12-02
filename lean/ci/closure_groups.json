@@ -374,7 +374,9 @@
       "Brent.Paper2.Spectral.Riccati"
     ],
     "audits": [
-      "SpectralDescentAxiomAudit"
+      "SpectralDescentAxiomAudit",
+      "RiccatiAudit",
+      "AffineGraphCommutationAudit"
     ]
   },
   {
@@ -561,6 +563,24 @@
     ],
     "audits": [
       "SourceAlternatingWeightedAudit"
+    ]
+  },
+  {
+    "name": "left-linear-recurrence",
+    "targets": [
+      "Brent.Algebra.LeftLinearRecurrence"
+    ],
+    "audits": [
+      "LeftLinearRecurrenceAudit"
+    ]
+  },
+  {
+    "name": "identity-prefix-pivot",
+    "targets": [
+      "Brent.LinearAlgebra.IdentityPrefixPivot"
+    ],
+    "audits": [
+      "IdentityPrefixPivotAudit"
     ]
   }
 ]
