@@ -11,12 +11,13 @@ open PhysicalSource
 open scoped BigOperators
 variable {K : Type*} [Field K] [DecidableEq K]
 
-def shift (x : M8 (K:=K)) (l : K) : M8 := x+l • (1 : M8)
+def shift (x : M8 (K:=K)) (l : K) : M8 (K:=K) := x+l • (1 : M8)
 
 theorem shift_product (x : M8 (K:=K)) (l m : K) :
     shift x l*shift x m=x*x+(l+m) • x+(l*m) • (1 : M8) := by
   simp only [shift, Matrix.add_mul, Matrix.mul_add, Matrix.mul_smul,
-    Matrix.smul_mul, Matrix.one_mul, Matrix.mul_one, smul_smul, add_smul]
+    Matrix.smul_mul, Matrix.one_mul, Matrix.mul_one, smul_smul, smul_add,
+    add_smul, mul_comm m l]
   abel
 
 theorem shift_commute (x : M8 (K:=K)) (l m : K) :
@@ -129,7 +130,7 @@ theorem inverse_split (s : Source K) (v : Input K) (l m c d : K)
     rw [Matrix.mul_add,Matrix.mul_smul,Matrix.mul_smul,h1,h2]
   rw [← h,← mul_assoc,inv_left _ (S_unit s v l m hS hl hm),one_mul]
 
-def resolvent (b : GraphBase K) (l : K) : M8 :=
+def resolvent (b : GraphBase K) (l : K) : M8 (K:=K) :=
   Q b*inv (shift (X b) l)*D b.physical 1
 
 theorem donor_zero (b : GraphBase K) (hd : (D b.physical 1).det≠0) :
@@ -176,7 +177,8 @@ theorem receiving_zero_roots (s : Source K) (v : Input K) (l m : K)
       (v.a • X s.base+mn s v • (1 : M8))*D s.base.physical 1 := by
     rw [Matrix.add_mul,Matrix.smul_mul,Matrix.smul_mul,donor_zero _ hd,Matrix.one_mul]
   simp only [receiving,cache_eq,if_true,L]
-  rw [hD,mn_roots s v l m hs hp,← hn,← mul_assoc (Q s.base*inv (S s v)),
+  rw [hD,mn_roots s v l m hs hp,← mul_assoc v.b l m,← hn,
+    ← mul_assoc (Q s.base*inv (S s v)),
     mul_assoc (Q s.base),inverse_split s v l m _ _ hS hl hm]
   simp only [Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,Matrix.smul_mul,resolvent]
   abel
