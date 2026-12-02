@@ -158,6 +158,30 @@ def fixedGraphObstruction (b : GraphBase F) : M8 :=
   (-Ea b) • Agent82OddCubicGraph.remainder0 b+
     (Ec b+Ea b*cg b.physical) • Agent82OddCubicGraph.remainder1 b
 
+
+/-- All 32 off-block scalar entries vanish identically. The remaining
+obligation is precisely two 4-by-4 physical blocks. -/
+theorem fixedGraphObstruction_even (b : GraphBase F) :
+    even (fixedGraphObstruction b) :=
+  even_add (even_smul _ (Agent82OddCubicGraph.remainder0_even b))
+    (even_smul _ (Agent82OddCubicGraph.remainder1_even b))
+
+theorem fixedGraphObstruction_zero_iff_blocks (b : GraphBase F) :
+    fixedGraphObstruction b=0 ↔
+      ∀ g : Fin 2, block (fixedGraphObstruction b) g=0 := by
+  constructor
+  · intro h g
+    rw [h] <;> rfl
+  · intro h
+    apply ActualDonorDivision.full_eq_of_blocks
+    intro g k
+    by_cases he : g=k
+    · subst k
+      change block (fixedGraphObstruction b) g=block (0 : M8 (K:=F)) g
+      rw [h g] <;> rfl
+    · rw [off_zero _ (fixedGraphObstruction_even b) _ _ he] <;> rfl
+
+
 theorem obstruction_graph_scaled (b : GraphBase F) (p x y : F)
     (hne : x≠y) (hs : x+y= -cg b.physical) (hp : x*y= -b.A)
     (hr : Ea b+p*Ec b=0) :
