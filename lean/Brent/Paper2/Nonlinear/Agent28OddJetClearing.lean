@@ -9,7 +9,7 @@ namespace Brent.Paper2.Nonlinear.Receiving.Agent28OddJetClearing
 
 open PhysicalSource ActualDonorCancellation ActualOddRulingDegree
 open ActualOddJetTransport ActualAffineInverse ActualNumerators
-open FirstJetPath Worker01
+open FirstJetPath Worker01 CubicBalance SourceAffineBinding
 noncomputable section
 
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -70,7 +70,7 @@ theorem L_cancel (b : GraphBase K) (x v : K) (hL : (Lfull b x).det≠0) :
     Ljet b x v*Linv b x v=1 := by
   rw [Ljet,Worker14.l_jet,Linv,Worker17.inverseJet_right _ _ hL]
   ext i j
-  simp [dj,Matrix.one_apply]
+  by_cases h : i=j <;> simp [dj,Matrix.one_apply,h]
 
 def Fjet (b : GraphBase K) (p x v : K) (h : Fin 2) : JM :=
   matrixJet (fPoly b p h) x v
