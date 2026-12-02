@@ -1,6 +1,6 @@
 import Brent.Paper2.Residual.ActualAnchorGroups
 import Brent.Census.Minors
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Actual 172-pivot and 173-augmented physical Jacobians at u=1.
 The parity coefficients and selected columns are recomputed from

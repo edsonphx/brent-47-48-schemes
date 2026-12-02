@@ -37,10 +37,10 @@ theorem denote_neg {σ : Type*} (p : Sparse σ) :
     rw [map_neg,ih]
     ring
 
-def mulTerm {σ : Type*} [DecidableEq σ] (x y : Term σ) : Term σ :=
+noncomputable def mulTerm {σ : Type*} [DecidableEq σ] (x y : Term σ) : Term σ :=
   (x.1+y.1,x.2*y.2)
 
-def mul {σ : Type*} [DecidableEq σ] (p q : Sparse σ) : Sparse σ :=
+noncomputable def mul {σ : Type*} [DecidableEq σ] (p q : Sparse σ) : Sparse σ :=
   p.flatMap fun x => q.map (mulTerm x)
 
 theorem denote_mulTerm {σ : Type*} [DecidableEq σ] (x : Term σ) (q : Sparse σ) :
@@ -49,7 +49,7 @@ theorem denote_mulTerm {σ : Type*} [DecidableEq σ] (x : Term σ) (q : Sparse �
   | nil => simp [denote]
   | cons y q ih =>
     simp only [List.map_cons,denote_cons,mulTerm]
-    rw [MvPolynomial.monomial_mul,ih,mul_add]
+    rw [ih,mul_add,MvPolynomial.monomial_mul]
 
 theorem denote_mul {σ : Type*} [DecidableEq σ] (p q : Sparse σ) :
     denote (mul p q) = denote p*denote q := by

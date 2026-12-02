@@ -1,6 +1,6 @@
 import Brent.Paper2.ActualGraph
 import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Exact polynomial numerator and denominator along each coordinate
 line through the actual marked reciprocal chart. The lines use the

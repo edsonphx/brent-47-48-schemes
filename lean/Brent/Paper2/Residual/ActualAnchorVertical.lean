@@ -1,5 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorPhysical
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Three vertical derivative rows of the actual source at u=1.
 The characteristic-zero source still needs an exact binding; the

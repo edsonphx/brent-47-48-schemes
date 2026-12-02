@@ -1,5 +1,5 @@
 import Brent.Paper2.Residual.InverseReplay
-import Mathlib.Data.Matrix.Notation
+import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-! Original rational-input.txt from the nonlinear compatibility
 archive. Exact rational coefficients, not a stored rank receipt. -/

@@ -11,7 +11,7 @@ namespace Brent.Paper2.Nonlinear.RulingDegree
 open Polynomial
 variable {K : Type*} [Field K]
 
-def rootPair (a b : K) : K[X] := (X-C a)*(X-C b)
+noncomputable def rootPair (a b : K) : K[X] := (X-C a)*(X-C b)
 
 theorem factor_two (f : K[X]) (a b : K) (hab : a≠b)
     (ha : f.eval a=0) (hb : f.eval b=0) :
