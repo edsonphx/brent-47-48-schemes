@@ -87,8 +87,7 @@ theorem actual_remainder_value (b : GraphBase K) (u : UnitOpen b.physical)
       Agent29FinalRemainder.inverseSlots b l m ch :=
     funext (inverse_slots_value b u p l m hd hc hr hR hM hL hN ch)
   rw [actualReduced,reduced_coefficient_value,cubic_jet_value,
-    oddCoeffJet,comm_coefficient_value,hA 0,hA 1,hB]
-  rfl
+    oddCoeffJet,comm_coefficient_value,hA 0,hA 1,hB] <;> rfl
 
 theorem vector_value (n : CubicReduction.Coeff (DualNumber K))
     (ch : Nat) (k : Fin 7) :
@@ -108,8 +107,7 @@ theorem graph_packed_value (b : GraphBase K) (u : UnitOpen b.physical)
       Agent29FinalRemainder.packed b ⟨0,a,d⟩ l m := by
   funext t
   rw [graphPacked_entry,coefficientEntry,vector_value,
-    actual_remainder_value b u p l m a d hne hQ hd hc hr hR hM hL hN]
-  rfl
+    actual_remainder_value b u p l m a d hne hQ hd hc hr hR hM hL hN] <;> rfl
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent41OddDerivative
