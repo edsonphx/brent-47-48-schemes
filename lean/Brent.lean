@@ -182,3 +182,5 @@ import Brent.Arithmetic.PackedNaturalDot
 import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.PhysicalGraphGauge
 import Brent.Paper2.Spectral.FrameContraction
+import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
+import Brent.Paper2.Nonlinear.AdjugatePencilGauge
