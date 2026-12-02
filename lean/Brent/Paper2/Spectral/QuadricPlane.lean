@@ -66,7 +66,7 @@ theorem extra_binding (g : Fin 9) : base g*C g=extra g := by
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem rhs_binding : ∀ g : Fin 9, ∀ i : Rows,
-    (base g).mulVec (d g) i=rhs g i := by decide
+    (base g).mulVec (d g) i=rhs g i := by decide +kernel
 
 theorem plane (g : Fin 9) (v : Fin 2 → Rat) :
     (base g).mulVec (affine (d g) (C g) v)+(extra g).mulVec v=rhs g :=
@@ -77,7 +77,7 @@ def free (g : Fin 9) : Fin 2 → Rat := fun j => quadCoeff g (Fin.ofNat 5 (3+j.v
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem marked_plane : ∀ g : Fin 9, ∀ i : Fin 3,
-    affine (d g) (C g) (free g) i=quadCoeff g (Fin.ofNat 5 i.val) := by decide
+    affine (d g) (C g) (free g) i=quadCoeff g (Fin.ofNat 5 i.val) := by decide +kernel
 
 end Anchor
 end Brent.Paper2.Spectral.QuadricPlane

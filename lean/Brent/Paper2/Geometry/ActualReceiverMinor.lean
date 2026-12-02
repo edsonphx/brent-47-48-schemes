@@ -89,16 +89,16 @@ in the dual-number ring, so all higher-order terms are discarded
 by its multiplication law. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem actual_minor_jet : (minor markedJet).snd=2332 := by decide
+theorem actual_minor_jet : (minor markedJet).snd=2332 := by decide +kernel
 
 theorem actual_minor_nonzero_jet : (minor markedJet).snd≠0 := by
   rw [actual_minor_jet]
-  decide
+  decide +kernel
 
 theorem actual_minor_jet_binding :
     (minor markedJet).snd=(pivot markedFlatten).det*schurDerivative normalReceiver 0 2 := by
   rw [actual_minor_jet,show (pivot markedFlatten).det=schurPivot.det from rfl,
     schur_minor,normal_derivative]
-  decide
+  decide +kernel
 
 end Brent.Paper2.Geometry.ActualReceiverMinor

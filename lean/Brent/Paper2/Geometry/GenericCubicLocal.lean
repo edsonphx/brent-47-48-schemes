@@ -469,7 +469,7 @@ theorem rulingMatrix_regular :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem rulingMatrix_anchor_nonzero : (rulingMatrix b₀ g₀).det≠0 := by decide
+theorem rulingMatrix_anchor_nonzero : (rulingMatrix b₀ g₀).det≠0 := by decide +kernel
 
 theorem ruling_regular (i : Fin 2) :
     At ctx (Receiving.ruling b g i) (Receiving.ruling b₀ g₀ i) := by

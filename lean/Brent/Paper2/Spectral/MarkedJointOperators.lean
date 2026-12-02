@@ -51,25 +51,25 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem squareS_checks : ∀ g : Fin 9, ∀ i j : Fin 2,
     zeroPair (difference (prod (eta g) (S0 g) (S0 g))
-      (pdiag (scalarP (lambdaSq g))) i j) := by decide
+      (pdiag (scalarP (lambdaSq g))) i j) := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem squareJ_checks : ∀ g : Fin 9, ∀ i j : Fin 2,
     zeroPair (difference (prod (eta g) (J0 g) (J0 g))
-      (pdiag (scalarP (muSq g))) i j) := by decide
+      (pdiag (scalarP (muSq g))) i j) := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem commute_checks : ∀ g : Fin 9, ∀ i j : Fin 2,
     zeroPair (difference (prod (eta g) (S0 g) (J0 g))
-      (prod (eta g) (J0 g) (S0 g)) i j) := by decide
+      (prod (eta g) (J0 g) (S0 g)) i j) := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem trace_checks : ∀ g : Fin 9,
     traceBlock (S0 g)=(0,0) ∧ traceBlock (J0 g)=(0,0) ∧
-      traceBlock (prod (eta g) (S0 g) (J0 g))=(0,0) := by decide
+      traceBlock (prod (eta g) (S0 g) (J0 g))=(0,0) := by decide +kernel
 
 section Splitting
 variable {K : Type*} [Field K] [Algebra Rat K]

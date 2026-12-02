@@ -116,9 +116,25 @@ def restrictedInverse (g : Fin 2) : OddRuling.M 128 :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+theorem restricted_inverse_entries_0 : ∀ g : Fin 2, g.val = 0 → ∀ i j : Fin 128,
+    (restrictedInverse g * restrictedMinor g) i j =
+      (1 : OddRuling.M 128) i j := by decide +kernel
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem restricted_inverse_entries_1 : ∀ g : Fin 2, g.val = 1 → ∀ i j : Fin 128,
+    (restrictedInverse g * restrictedMinor g) i j =
+      (1 : OddRuling.M 128) i j := by decide +kernel
+
+/-- One root per kernel check, so each declaration holds one elimination. -/
 theorem restricted_inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 128,
     (restrictedInverse g * restrictedMinor g) i j =
-      (1 : OddRuling.M 128) i j := by decide
+      (1 : OddRuling.M 128) i j := by
+  intro g
+  have hg := g.isLt
+  by_cases h : g.val = 0
+  · exact restricted_inverse_entries_0 g h
+  · exact restricted_inverse_entries_1 g (by omega)
 
 theorem restricted_det_ne (g : Fin 2) : (restrictedMinor g).det ≠ 0 := by
   intro hz
@@ -247,7 +263,7 @@ theorem witness_points (i : Fin 160) :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem cubic_nonzero : cubic witness 1 0≠0 := by decide
+theorem cubic_nonzero : cubic witness 1 0≠0 := by decide +kernel
 
 /-- Exact coefficient transfer using only the interior equations
 and the two pure-axis zero conditions. No graph row is retained. -/

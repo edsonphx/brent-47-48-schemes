@@ -43,14 +43,14 @@ def restrictJ (g : Fin 9) : PairM := times (eta g) (liftM grading) (graphT g)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem invariant_graph_checks : ∀ g : Fin 9,
-    zeroPair (graphFirst g) ∧ zeroPair (graphSecond g) := by decide
+    zeroPair (graphFirst g) ∧ zeroPair (graphSecond g) := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem graph_trace_checks : ∀ g : Fin 9,
     tracePair (restrictS g)=(0,0) ∧
     tracePair (restrictJ g)=(0,0) ∧
-    tracePair (times (eta g) (restrictS g) (restrictJ g))=(0,0) := by decide
+    tracePair (times (eta g) (restrictS g) (restrictJ g))=(0,0) := by decide +kernel
 
 def targetMinor (g : Fin 9) : Matrix (Fin 3) (Fin 3) Rat :=
   fun i j => quadMatrix g (quadRows g (Fin.ofNat 5 i.val)) (Fin.ofNat 5 j.val)
@@ -59,7 +59,7 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem target_minor_binding : ∀ g : Fin 9, ∀ i j : Fin 3,
     RationalReduction.good (p:=3943) (targetMinor g i j) ∧
-      RationalReduction.red (p:=3943) (targetMinor g i j)=ActualAnchor.targetMinor g i j := by decide
+      RationalReduction.red (p:=3943) (targetMinor g i j)=ActualAnchor.targetMinor g i j := by decide +kernel
 
 theorem target_minor_nonzero (g : Fin 9) : (targetMinor g).det≠0 :=
   RationalReduction.det_nonzero_of_binding _ _ (target_minor_binding g)
@@ -78,7 +78,7 @@ set_option maxRecDepth 1000000 in
 theorem target_word_checks : ∀ g : Fin 9, ∀ j : Fin 2, ∀ i : Fin 64,
     quadMatrix g (Fin.ofNat 128 i.val) (Fin.ofNat 5 (3+j.val))=
       ∑ l : Fin 3, quadMatrix g (Fin.ofNat 128 i.val) (Fin.ofNat 5 l.val) *
-        targetCoefficient g j l := by decide
+        targetCoefficient g j l := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
@@ -86,12 +86,12 @@ theorem target_commutation : ∀ g : Fin 9, ∀ i j : I,
     let G := group g
     (G.a*G.b-G.b*G.a) i j=0 ∧
     (G.a*G.c-G.c*G.a) i j=0 ∧
-    (G.b*G.c-G.c*G.b) i j=0 := by decide
+    (G.b*G.c-G.c*G.b) i j=0 := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem target_grade_trace : ∀ g : Fin 9,
-    ((group g).a*grading).trace=0 := by decide
+    ((group g).a*grading).trace=0 := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
@@ -99,6 +99,6 @@ theorem spectral_equations : ∀ g : Fin 9, ∀ i j : I,
     let G := group g
     (G.X*G.Z-G.Z*G.X) i j=0 ∧
     (G.a*G.Z-G.Z*G.a+G.X*G.c-G.c*G.X+
-      G.Z*G.b*G.X-G.X*G.b*G.Z) i j=0 := by decide
+      G.Z*G.b*G.X-G.X*G.b*G.Z) i j=0 := by decide +kernel
 
 end Brent.Paper2.Residual.RationalAnchor

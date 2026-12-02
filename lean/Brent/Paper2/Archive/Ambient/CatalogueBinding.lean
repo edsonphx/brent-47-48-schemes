@@ -92,7 +92,7 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
     (scale s m • (G m*original s m)) i j =
-      (sparse s m*G (next m)) i j := by decide
+      (sparse s m*G (next m)) i j := by decide +kernel
 
 theorem gauge (s : Fin 48) (m : Fin 3) :
     scale s m • (G m*original s m)=sparse s m*G (next m) :=

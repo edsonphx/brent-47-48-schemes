@@ -70,7 +70,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem leftJ_inverse : ∀ t : Fin 2, ∀ i j : Fin 8,
     (OddRuling.inv (OddRuling.cache (leftJ t))*leftJ t) i j=
-      (1 : OddRuling.M 8) i j := by decide
+      (1 : OddRuling.M 8) i j := by decide +kernel
 
 theorem leftJ_nonzero (t : Fin 2) : (leftJ t).det≠0 := by
   have h := congrArg Matrix.det (Matrix.ext (leftJ_inverse t))
@@ -113,7 +113,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem donorAtRoot_inverse : ∀ t : Fin 2, ∀ i j : Fin 8,
     (OddRuling.inv (OddRuling.cache (donorAtRoot t))*donorAtRoot t) i j=
-      (1 : OddRuling.M 8) i j := by decide
+      (1 : OddRuling.M 8) i j := by decide +kernel
 
 theorem donorAtRoot_nonzero (t : Fin 2) : (donorAtRoot t).det≠0 := by
   have h := congrArg Matrix.det (Matrix.ext (donorAtRoot_inverse t))

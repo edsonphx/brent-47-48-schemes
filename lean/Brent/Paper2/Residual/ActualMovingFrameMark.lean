@@ -200,7 +200,7 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem frameDerivative_binding : frameDerivative=RationalAnchor.frameDerivative := by
   rw [frameDerivative,anchor_inv]
-  decide
+  decide +kernel
 
 theorem frame_snd (i : Fin 4) (j : Fin 8) :
     (jet 0 (sourceFrame i j)).snd=RationalAnchor.frameDerivative i j := by

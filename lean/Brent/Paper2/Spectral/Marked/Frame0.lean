@@ -34,7 +34,7 @@ theorem frame0_inverse_entries :
     ∀ a b : Fin 8,
       (frame0 * frameInv0) a b = (1 : Matrix (Fin 8) (Fin 8) Rat) a b ∧
       (frameInv0 * frame0) a b = (1 : Matrix (Fin 8) (Fin 8) Rat) a b := by
-  decide
+  decide +kernel
 
 def frameUnit0 : (Matrix (Fin 8) (Fin 8) Rat)ˣ where
   val := frame0

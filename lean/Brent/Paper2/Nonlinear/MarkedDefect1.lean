@@ -28,7 +28,7 @@ The residue is not used to prove a characteristic-zero zero. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_norm_cyclic : (krylov G0).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem norm_cyclic : IsUnit (krylov G) :=
   det_unit_of_regular ctx

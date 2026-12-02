@@ -43,7 +43,7 @@ theorem canonical_mark_entries : ∀ (g : Fin 2) (k i j : Fin 8),
       (∑ l : Fin 8, frameInv0 k l •
         (fun a b => aggregate ActualCore.markFactor g (l,a,b) : M Rat)) *
         frameInv2.transpose) i j = markSlice g k i j := by
-  decide
+  decide +kernel
 
 theorem slice_mark (g : Fin 2) (k : Fin 8) :
     (slice g k).map (rho hr).toRingHom=markSlice g k := by

@@ -58,9 +58,9 @@ def inverseError (reverse : Bool) (m : Fin 3) (i j : Fin 8) : Poly :=
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem raw_checked : ∀ s m i, check (rawError s m i)=true := by decide
-theorem norm_checked : ∀ s m i, check (normError s m i)=true := by decide
-theorem moving_checked : ∀ s m i, check (movingError s m i)=true := by decide
+theorem raw_checked : ∀ s m i, check (rawError s m i)=true := by decide +kernel
+theorem norm_checked : ∀ s m i, check (normError s m i)=true := by decide +kernel
+theorem moving_checked : ∀ s m i, check (movingError s m i)=true := by decide +kernel
 theorem scale_checked : ∀ s, check (scaleError s)=true := by decide
 theorem inverse_checked : ∀ b m i j, check (inverseError b m i j)=true := by decide
 

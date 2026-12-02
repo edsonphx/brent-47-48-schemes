@@ -52,7 +52,7 @@ set_option maxHeartbeats 0 in
 theorem factor_binding : ∀ s : Fin 16, ∀ m : Fin 3, ∀ i : Fin 8,
     scalar s m*(frame m).mulVec
       (fun j => ActualCore.markFactor (s,rawMode m,j)) i=coreMark s m i := by
-  decide
+  decide +kernel
 
 theorem scalar_product : ∀ s : Fin 16,
     scalar s 0*scalar s 1*scalar s 2=4 := by decide
@@ -65,12 +65,12 @@ def frameInverse (m : Fin 3) : Matrix (Fin 8) (Fin 8) Rat :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem frame_left_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
-    (frameInverse m*frame m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide
+    (frameInverse m*frame m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem frame_right_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
-    (frame m*frameInverse m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide
+    (frame m*frameInverse m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide +kernel
 
 theorem frame_left (m : Fin 3) : frameInverse m*frame m=1 :=
   Matrix.ext (frame_left_entries m)

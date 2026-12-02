@@ -87,7 +87,7 @@ theorem marked_weighted_entries : ∀ (g : Fin 2) (s k : Fin 8),
       (↑(refUnitMark g)⁻¹ : M Rat)*(eigenUnit g : M Rat)) s s *
       weight g s = factor g .u s k) ∧
     ((↑(eigenUnit g)⁻¹ : M Rat)*(refUnitMark g : M Rat)) s k *
-      (weight g s)⁻¹ = factor g .w s k := by decide
+      (weight g s)⁻¹ = factor g .w s k := by decide +kernel
 
 theorem canonical_mark (g : Fin 2) (m : Mode) (s k : Fin 8) :
     c.markR (canonical c g m s k)=factor g m s k := by

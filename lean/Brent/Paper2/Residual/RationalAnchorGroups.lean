@@ -93,6 +93,6 @@ theorem reference_inverses : ∀ g : Fin 9, ∀ i j : I,
     (G.Rinv*G.R 0) i j=(1 : M) i j ∧
     (G.Sinv*G.S 0) i j=(1 : M) i j ∧
     (G.Binv*G.B) i j=(1 : M) i j ∧
-    (G.Cinv*G.C) i j=(1 : M) i j := by decide
+    (G.Cinv*G.C) i j=(1 : M) i j := by decide +kernel
 
 end Brent.Paper2.Residual.RationalAnchor

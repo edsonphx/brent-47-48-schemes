@@ -631,7 +631,7 @@ theorem schur_scalar_value : lit (Fin.last 172) (Fin.last 172) -
 theorem schur_scalar_ne_zero : lit (Fin.last 172) (Fin.last 172) -
     (lit.submatrix (fun _ : Fin 1 => Fin.last 172) Fin.castSucc * borderSolution) 0 0 ≠ 0 := by
   rw [schur_scalar_value]
-  decide
+  decide +kernel
 
 theorem augmented_minor_ne_zero : augmentedMinor.det ≠ 0 := by
   rw [augmented_eq_lit]

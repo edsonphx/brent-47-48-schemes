@@ -38,7 +38,7 @@ theorem packed_support : ∀ (i : Fin 256) (j : Fin 84),
       (row (slot i)=row (slot (ActualAnchor.omitted j)) ∧
        col (parity (slice i)) (slot i)=
         col (parity (slice (ActualAnchor.omitted j))) (slot (ActualAnchor.omitted j)))) ↔
-      i=ActualAnchor.omitted j := by decide
+      i=ActualAnchor.omitted j := by decide +kernel
 
 theorem pack_correct : ∀ k i j : I, grade i j=parity k →
     slice (pack k i j)=k ∧ row (slot (pack k i j))=i ∧

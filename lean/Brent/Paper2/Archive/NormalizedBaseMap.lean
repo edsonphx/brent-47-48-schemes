@@ -94,6 +94,6 @@ the normalized marked base. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem archive_coordinate_mark : ∀ i : Fin 6,
-    mark (SectionBinding.N i)=mark (SectionBinding.D i) := by decide
+    mark (SectionBinding.N i)=mark (SectionBinding.D i) := by decide +kernel
 
 end Brent.Paper2.Archive.NormalizedBaseMap

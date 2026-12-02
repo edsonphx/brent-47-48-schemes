@@ -39,23 +39,23 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem quad_coeff_binding : ∀ g : Fin 9, ∀ i : Fin 5,
     RationalReduction.good (p:=3943) (quadCoeff g i) ∧
-      RationalReduction.red (p:=3943) (quadCoeff g i)=ActualAnchor.quadCoeff g i := by decide
+      RationalReduction.red (p:=3943) (quadCoeff g i)=ActualAnchor.quadCoeff g i := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem quad_checks : ∀ g : Fin 9, ∀ i : Fin 128,
-    (quadMatrix g).mulVec (quadCoeff g) i=quadRhs g i := by decide
+    (quadMatrix g).mulVec (quadCoeff g) i=quadRhs g i := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem quad_inverse : ∀ g : Fin 9, ∀ i j : Fin 5,
-    (inverse (quadMinor g)*quadMinor g) i j=(1 : Matrix (Fin 5) (Fin 5) Rat) i j := by decide
+    (inverse (quadMinor g)*quadMinor g) i j=(1 : Matrix (Fin 5) (Fin 5) Rat) i j := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem quad_minor_binding : ∀ g : Fin 9, ∀ i j : Fin 5,
     RationalReduction.good (p:=3943) (quadMinor g i j) ∧
-      RationalReduction.red (p:=3943) (quadMinor g i j)=ActualAnchor.quadMinor g i j := by decide
+      RationalReduction.red (p:=3943) (quadMinor g i j)=ActualAnchor.quadMinor g i j := by decide +kernel
 
 theorem quad_minor_ne_zero (g : Fin 9) : (quadMinor g).det≠0 :=
   RationalReduction.det_nonzero_of_binding _ _ (quad_minor_binding g)

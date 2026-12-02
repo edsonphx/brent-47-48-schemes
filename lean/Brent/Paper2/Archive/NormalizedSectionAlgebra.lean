@@ -52,7 +52,7 @@ theorem term_cancel_valid : ∀ s : Fin 16, ∀ e : Equation,
     let f := term s e
     f.scalar=0 ∨
       (f.denominator++ActualTransport.cancel (commonFactors++f.numerator) f.denominator).Perm
-        (commonFactors++f.numerator) := by decide
+        (commonFactors++f.numerator) := by decide +kernel
 
 theorem scaledTerm_binding (s : Fin 16) (e : Equation) :
     denote (den (term s e))*denote (scaledTerm s e)=
