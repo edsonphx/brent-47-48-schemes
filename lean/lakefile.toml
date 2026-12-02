@@ -1,6 +1,6 @@
 name = "brent"
 version = "0.1.0"
-defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit"]
+defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit","PfaffianCongruenceAudit","AdjugatePencilTranslationAudit","PairedPencilFactorizationAudit","ReceivingAdjugateFrameAudit","ReducedEvenPencilFactorizationAudit","SourceAdjugateFrameAudit"]
 # Exact archive encoding certificates require a larger native kernel stack.
 # `Elab.async=false`: check the theorems of one file one after another. With
 # async elaboration every chunked `decide +kernel` certificate of a file is
@@ -283,3 +283,21 @@ name = "FormalReceivingNormalizationAudit"
 
 [[lean_lib]]
 name = "ReceivingNormalizationCertificateAudit"
+
+[[lean_lib]]
+name = "PfaffianCongruenceAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilTranslationAudit"
+
+[[lean_lib]]
+name = "PairedPencilFactorizationAudit"
+
+[[lean_lib]]
+name = "ReceivingAdjugateFrameAudit"
+
+[[lean_lib]]
+name = "ReducedEvenPencilFactorizationAudit"
+
+[[lean_lib]]
+name = "SourceAdjugateFrameAudit"

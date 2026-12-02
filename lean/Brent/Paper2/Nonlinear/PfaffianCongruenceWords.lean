@@ -34,6 +34,20 @@ theorem pull_left (A : M) (o : Fin 6 → R) :
       SmallDet.det3, Matrix.submatrix_apply, Fin.succAbove, Fin.castSucc, Fin.succ] <;>
     ring
 
+/-- The complementary compound identity follows from the linear
+pull-through formula. No determinant or Pfaffian is cancelled. -/
+theorem adjugate_congruence (A : M) (o : Fin 6 → R) :
+    A.adjugate * PfaffianAdjugate.adj o * A.adjugate.transpose =
+      A.det • padj (A.transpose * skew o * A) := by
+  calc
+    _ = A.adjugate * (PfaffianAdjugate.adj o * A.adjugate.transpose) := by
+      rw [mul_assoc]
+    _ = A.adjugate * (A * padj (A.transpose * skew o * A)) := by
+      rw [pull_left]
+    _ = (A.adjugate * A) * padj (A.transpose * skew o * A) :=
+      (mul_assoc A.adjugate A (padj (A.transpose * skew o * A))).symm
+    _ = _ := by rw [Matrix.adjugate_mul,Matrix.smul_mul,one_mul]
+
 theorem pull_transpose (A : M) (o : Fin 6 → R) :
     padj (A.transpose * skew o * A) * A.transpose =
       A.adjugate * PfaffianAdjugate.adj o := by
