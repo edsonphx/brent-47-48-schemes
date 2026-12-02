@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.MarkedDescentChart
+import Brent.Paper2.Residual.ActualReceiverFinalComposition
 import Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing
 
 /-! Final normalization. The chart unit is certified through a
