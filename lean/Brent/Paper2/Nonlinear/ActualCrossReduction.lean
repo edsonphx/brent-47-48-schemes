@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.RulingMatrixUnits
 import Brent.Paper2.Nonlinear.DonorIntertwinerUnits
 import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.ActualCubicClosure
@@ -19,12 +20,9 @@ structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
   graph : GraphReflection.GraphOpen b
   intertwiner : (blockAt (CubicBalance.intertwiner b) 0 1).det≠0
   Qunit : (Q b).det≠0
-  ruling : (ActualRulingRatio.rulingMatrix b).det≠0
   p0 : Receiving.ruling b (gauge b) 0≠0
-  ec : Ec b≠0
   r : b.r≠0
   fixed : (fixedPencil b (rulingRatio b)).det≠0
-  mobius : rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0
   distinct : l≠m
   sum : l+m= -cg b.physical-v.u*Receiving.ruling b (gauge b) 1
   prod : l*m=v.u*Receiving.ruling b (gauge b) 0-b.A
@@ -41,10 +39,26 @@ theorem OpenChart.donor {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : DonorAlgebra.delta b.physical≠0 :=
   DonorIntertwinerUnits.delta_nonzero b o.graph.physical o.intertwiner
 
+/-- The defining ruling matrix is a unit on the original graph open. -/
+theorem OpenChart.ruling {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : (ActualRulingRatio.rulingMatrix b).det≠0 :=
+  RulingMatrixUnits.determinant_nonzero b o.graph
+
+/-- The actual boundary relation and its nonzero norm supply Ec. -/
+theorem OpenChart.ec {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : Ec b≠0 :=
+  (GraphMixingObstruction.actual_scalar_units b o.graph o.donor o.ruling o.p0).1
+
+/-- The same exact norm supplies the original Mobius discriminant. -/
+theorem OpenChart.mobius {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) :
+    rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0 :=
+  (GraphMixingObstruction.actual_scalar_units b o.graph o.donor o.ruling o.p0).2
+
 theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) : OpenChart b v m l := by
-  exact ⟨o.graph,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
-    o.fixed,o.mobius,o.distinct.symm,by simpa [add_comm] using o.sum,
+  exact ⟨o.graph,o.intertwiner,o.Qunit,o.p0,o.r,
+    o.fixed,o.distinct.symm,by simpa [add_comm] using o.sum,
     by simpa [mul_comm] using o.prod,o.shiftR,o.shiftL,o.refR,o.refL,o.gramR,o.gramL⟩
 
 theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}

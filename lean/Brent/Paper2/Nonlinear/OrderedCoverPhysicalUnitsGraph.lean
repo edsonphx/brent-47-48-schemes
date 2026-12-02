@@ -139,8 +139,8 @@ theorem actual_openChart (a b : K) :
   let o : Fin 2 := 0
   obtain ⟨hs,hp⟩ := ordered_sum_prod o a b
   exact ⟨graph_open o,intertwiner_nonzero o,
-    Q_nonzero o,ruling_matrix_nonzero o,ruling_zero_nonzero o,Ec_nonzero o,
-    r_nonzero o,fixed_pencil_nonzero o,mobius_nonzero o,ordered_distinct o,
+    Q_nonzero o,ruling_zero_nonzero o,
+    r_nonzero o,fixed_pencil_nonzero o,ordered_distinct o,
     hs,hp,left_shift_nonzero o,right_shift_nonzero o,
     left_reference_nonzero o,right_reference_nonzero o,
     left_gram_nonzero o,right_gram_nonzero o⟩

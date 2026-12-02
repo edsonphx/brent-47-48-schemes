@@ -192,30 +192,19 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
     intro hz
     rw [hz,mul_zero] at h
     exact (mul_ne_zero hM hO) h
-  refine ⟨hu,?_,
-    hQ,?_,?_,?_,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
+  refine ⟨hu,?_,hQ,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
     hSl,hSm,hL,hM,?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
     rw [← intertwiner_block_map]
     exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.intertwiner_nonzero o)
-  · change (ActualRulingRatio.rulingMatrix (mapGraph f base)).det≠0
-    rw [← rulingMatrix_map]
-    exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.ruling_matrix_nonzero o)
   · change ruling (mapGraph f base) (gauge (mapGraph f base)) 0≠0
     rw [← actual_ruling_map]
     exact mapped_ne f _ (OrderedCoverPhysicalUnits.ruling_zero_nonzero o)
-  · change Ec (mapGraph f base)≠0
-    rw [← Ec_map]
-    exact mapped_ne f _ (OrderedCoverPhysicalUnits.Ec_nonzero o)
   · exact mapped_ne f _ (OrderedCoverPhysicalUnits.r_nonzero o)
   · change (ActualMixedCubic.fixedPencil (mapGraph f base)
       (rulingRatio (mapGraph f base))).det≠0
     rw [← fixedPencil_map]
     exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.fixed_pencil_nonzero o)
-  · change rulingRatio (mapGraph f base)*cg (mapGraph f base).physical+
-      (mapGraph f base).A*(rulingRatio (mapGraph f base))^2-1≠0
-    rw [← ratio_map,← physical_map,← cg_map]
-    simpa [mapGraph] using mapped_ne f _ (OrderedCoverPhysicalUnits.mobius_nonzero o)
   · simpa only [Input.u,zero_mul,sub_zero] using hs
   · simpa only [Input.u,zero_mul,zero_sub] using hp
   · unfold ActualAffineInverse.Lfull
