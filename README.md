@@ -22,6 +22,8 @@ The [Actions workflow](https://github.com/edsonphx/brent-47-48-schemes/actions/w
 
 ## Verification
 
+The required `kernel` job always runs on pull requests to `main`. Only changes limited to `README.md`, `paper.tex`, `paper.pdf` and their matching SHA-256 entries use the document-only path: the production naming and checkout integrity checks still run, and the manuscript is rebuilt. This path does not claim a new Lean compilation or mathematical certificate replay; it relies on unchanged proof inputs in the production baseline. Any Lean, dependency, CI, verification-script, non-document manifest, or unfamiliar change (including manual dispatch) requires full verification. An unavailable or ambiguous Git baseline also selects full verification. Both workflows record the classification and exact revisions.
+
 ```sh
 python3 -m pip install numpy sympy
 bash verify.sh

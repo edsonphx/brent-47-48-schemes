@@ -49,8 +49,30 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Test change-scope policy
+        run: python3 .github/ci/test_classify_changes.py
+      - name: Classify exact checkout
+        id: scope
+        run: python3 .github/ci/classify_changes.py
+      - name: Document-only integrity verification
+        if: steps.scope.outputs.mode == 'docs-only'
+        run: sha256sum --strict --check SHA256SUMS.txt
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.mode != 'docs-only'
         with:
           python-version: "3.11"
-      - run: python -m pip install numpy sympy
-      - run: bash verify.sh
+      - name: Install certificate dependencies
+        if: steps.scope.outputs.mode != 'docs-only'
+        run: python -m pip install numpy sympy
+      - name: Replay mathematical certificates
+        if: steps.scope.outputs.mode != 'docs-only'
+        run: bash verify.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificate-change-scope
+          path: receipts/change-scope.json
+          if-no-files-found: error
