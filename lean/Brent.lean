@@ -177,4 +177,5 @@ import Brent.Paper2.Residual.GaussianInputOutputRows
 import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Residual.GaussianInverseProgram
 import Brent.Paper2.Residual.GaussianPivotNormalization
+import Brent.Paper2.Residual.RelativeReceivingRoot
 import Brent.Arithmetic.PackedNaturalDot

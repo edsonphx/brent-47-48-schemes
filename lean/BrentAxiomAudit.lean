@@ -39,6 +39,8 @@ import GaussianPivotNormalizationAudit
 import InverseReplayKernelAudit
 import MatrixRowOperationsAudit
 import MatrixPencilSpectralTransferAudit
+import RelativeMovingRegularAudit
+import RelativeReceivingRootAudit
 import PackedNaturalDotAudit
 import Lean.Util.CollectAxioms
 
