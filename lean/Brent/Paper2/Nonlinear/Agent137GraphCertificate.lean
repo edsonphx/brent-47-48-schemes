@@ -9,6 +9,7 @@ at the original point must not be identified. No modular zero test
 is used. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent137GraphCertificate
 open PhysicalSource GraphReflection CubicBalance
+open DonorDivisionBoundary (B01_ne lv_ne)
 open Agent70GraphAxisCertificate ActualCrossReduction ActualNumerators
 open PhysicalReference (refR refU refJ0 refJ1 refS refB)
 open DonorCompatibility (commute_smul commute_inverse)
@@ -94,8 +95,8 @@ theorem graph_oddAffine_independent (b : GraphBase K) (x y x' y' l m : K)
     (hQ : (Q b).det≠0) (h : Fin 2) :
     oddAffine (EtaArchive.actualSource b) ⟨0,x,y⟩ l m h =
       oddAffine (EtaArchive.actualSource b) ⟨0,x',y'⟩ l m h := by
-  have hL := DonorDivisionBoundary.boundary_L (EtaArchive.actualSource b) x y hQ
-  have hL' := DonorDivisionBoundary.boundary_L (EtaArchive.actualSource b) x' y' hQ
+  have hL := boundary_L (EtaArchive.actualSource b) x y hQ
+  have hL' := boundary_L (EtaArchive.actualSource b) x' y' hQ
   simp only [oddAffine,oddCoefficient,hL,hL']
 
 /-- Actual raw cross vanishes at every regular point of the original
@@ -178,6 +179,106 @@ theorem graph_plane_raw_cross {b : GraphBase K} {l m : K}
   · exact hPP
   · exact hPN l
   · exact hPN m
+
+/-- The exact graph-plane transport also identifies the even receiver
+slice with a homogeneous pencil of the moved physical donor.
+This gives the receiving cubic equation independently of cross
+compatibility, so it is not an extra hypothesis in the next theorem. -/
+theorem graph_plane_receiver1 {b : GraphBase K} (u : GraphOpen b) (a t : K)
+    (hQ : (Q b).det≠0)
+    (hu : planeD b a t≠0) (ht : planeDt b a t≠0)
+    (hl : planeLg b a t≠0) (hp : planePhi b a t=0)
+    (hg : GraphOpen (movedBase b a t)) :
+    let P := inv (fixedFrame b 1)*transitionS b a t 1
+    receiving (EtaArchive.actualSource b) (planeInput b a t) 1 =
+      P 1 0 • D (movedBase b a t).physical 0+
+      P 1 1 • D (movedBase b a t).physical 1 := by
+  dsimp only
+  rw [receiving_as_transport b u a t hQ hu ht hl hp hg 1]
+  let F := inv (fixedFrame b 1)
+  let S := transitionS b a t 1
+  let f := D (movedBase b a t).physical
+  change mix2 F (transported b a t) 1 =
+    (F*S) 1 0 • f 0+(F*S) 1 1 • f 1
+  have hm : mix2 F (transported b a t) 1 =
+      mix2 F (fun j => mix2 S f j) 1 := by
+    apply mix2_congr_pair
+    intro j
+    fin_cases j <;> rfl
+  rw [hm,ActualDonorCompatibility.mix2_comp]
+  simp [mix2,Fin.sum_univ_two,Fin.ofNat]
+
+/-- Exact implication from the original graph cubic to the physical
+two-root receiving cubic, with the same moving coordinates used
+in graph_plane_raw_cross. No receiving-cubic equation is assumed. -/
+theorem graph_plane_chart_cubic {b : GraphBase K} {l m : K}
+    (o : OpenChart b (diagonalInput b) l m) (a t : K)
+    (hu : planeD b a t≠0) (ht : planeDt b a t≠0)
+    (hl : planeLg b a t≠0) (hp : planePhi b a t=0)
+    (hg : GraphOpen (movedBase b a t)) :
+    let v := planeInput b a t
+    CubicReduction.eval (ActualCubic.chartCoeff b l m)
+      (v.a+v.b*l) (v.a+v.b*m)=0 := by
+  dsimp only
+  let v := planeInput b a t
+  let s := EtaArchive.actualSource b
+  let c := v.a+v.b*l
+  let d := v.a+v.b*m
+  let f := receiving s v
+  have hs : l+m= -cg b.physical := by simpa [diagonalInput] using o.sum
+  have hp' : l*m= -b.A := by simpa [diagonalInput] using o.prod
+  have hd0 := donorRefUnit b o.graph.physical o.donor
+  have hv : v = ⟨0,v.a,v.b⟩ := rfl
+  have hEl : f 0+l • f 1=refR b l+c • refU b l := by
+    rw [Agent36GraphClosure.graph_U b o.graph.physical hd0 l m hs hp' o.gramL]
+    simpa only [f,c,← hv] using
+      Agent36GraphClosure.graph_even_pencil s v.a v.b l m o.Qunit hs hp'
+  have hEm : f 0+m • f 1=refR b m+d • refU b m := by
+    rw [Agent36GraphClosure.graph_U b o.graph.physical hd0 m l
+      (by simpa [add_comm] using hs) (by simpa [mul_comm] using hp') o.gramR]
+    simpa only [f,d,← hv] using
+      Agent36GraphClosure.graph_even_pencil s v.a v.b m l o.Qunit
+        (by simpa [add_comm] using hs) (by simpa [mul_comm] using hp')
+  have hchart : ActualCubic.chart b l m c d=(m-l) • f 1 := by
+    unfold ActualCubic.chart ActualCubic.chartConstant
+    calc
+      _ = (refR b m+d • refU b m)-(refR b l+c • refU b l) := by
+        rw [smul_neg]; abel
+      _ = (f 0+m • f 1)-(f 0+l • f 1) := by rw [hEm,hEl]
+      _ = _ := by rw [sub_smul]; abel
+  let P := inv (fixedFrame b 1)*transitionS b a t 1
+  have hf : f 1=P 1 0 • D (movedBase b a t).physical 0+
+      P 1 1 • D (movedBase b a t).physical 1 :=
+    graph_plane_receiver1 o.graph a t o.Qunit hu ht hl hp hg
+  change CubicReduction.eval (ActualCubic.chartCoeff b l m) c d=0
+  rw [← ActualCubic.chart_expansion s (diagonalInput b) l m c d
+    o.graph.physical o.donor o.intertwiner
+    (S_factor _ _ _ _ o.sum o.prod) o.shiftL o.shiftR o.gramL o.gramR]
+  rw [hchart,hf,smul_add,smul_smul,smul_smul]
+  exact ActualCubic.detDiff_zero _
+    (balanced_donor_pencil (movedBase b a t).physical hg.physical
+      ((m-l)*P 1 0) ((m-l)*P 1 1))
+
+/-- The five-coefficient physical cross remainder vanishes along the
+actual regular graph curve. Both the determinant-balance equation
+and the raw cross are derived from the same C161 transport. -/
+theorem graph_plane_reduced_cross {b : GraphBase K} {l m : K}
+    (o : OpenChart b (diagonalInput b) l m) (a t : K)
+    (hu : planeD b a t≠0) (ht : planeDt b a t≠0)
+    (hl : planeLg b a t≠0) (hp : planePhi b a t=0)
+    (hg : GraphOpen (movedBase b a t))
+    (hd : DonorAlgebra.delta (movedBase b a t).physical≠0)
+    (hH : (refR b l+((planeInput b a t).a+(planeInput b a t).b*l) • refU b l).det≠0)
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (h : Fin 2) :
+    let v := planeInput b a t
+    evalFive (leftMatrix b (diagonalInput b) l m h)
+      (v.a+v.b*l) (v.a+v.b*m)=0 := by
+  dsimp only
+  rw [← left_eval o hq hR hO h _ _
+    (graph_plane_chart_cubic o a t hu ht hl hp hg)]
+  exact graph_plane_raw_cross o a t hu ht hl hp hg hd hH h
 
 end
 end Brent.Paper2.Nonlinear.Receiving.Agent137GraphCertificate
