@@ -34,6 +34,6 @@ theorem pairing2 (b : Base K) (u : UnitOpen b) :
     simp only [flip] at * <;>
     field_simp [hA,hT,hA1,hk,hsr,hsr1,hz,hz1,hz2,hw,hwz,hG,
       hden,hden',G_flip,sourceDen,k,neg_add,neg_mul_neg] <;>
-    simp only [G,G0,k] <;> ring
+    simp -failIfUnchanged only [G,G0,k] <;> ring
 
 end Brent.Paper2.Nonlinear.PhysicalSource

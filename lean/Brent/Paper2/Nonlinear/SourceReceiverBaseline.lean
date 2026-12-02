@@ -1,4 +1,6 @@
-import Brent.Paper2.Nonlinear.ActualCubic
+import Brent.Paper2.Nonlinear.PhysicalReference
+import Brent.Paper2.Nonlinear.DonorAlgebra
+import Brent.Paper2.Nonlinear.DonorCompatibility
 import Brent.Paper2.Nonlinear.NormalizedPairing
 import Brent.Paper2.Nonlinear.CofactorCommutation
 

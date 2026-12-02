@@ -5,8 +5,8 @@ import Mathlib.Tactic.FieldSimp
 /-! Exact equality of the two homogeneous even-pencil block
 determinants of the original H source. This is the full-base
 identity needed to place the u=0 receiving section on the cubic.
-The proof expands the four-by-four determinant in the independent
-variables A,T,s,r and the pencil coordinate x. -/
+The proof uses the exact staged determinant factorization over all
+independent physical source coordinates. -/
 namespace Brent.Paper2.Nonlinear.PhysicalSource
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K]
@@ -37,16 +37,8 @@ both graph coordinates. All denominator exclusions are the original
 physical source open. -/
 theorem H_pencil_det (b : Base K) (u : UnitOpen b) (x y : K) :
     (x • H b 0+y • H b 1).det =
-      evenPencilProduct b x y/(256*b.T*(b.A+1)^2) := by
-  have he : x • H b 0+y • H b 1 =
-      (sourceDen b)⁻¹ • (x • H0 b+y • H1 b) := by
-    ext i j
-    simp [H,Hpoly,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,div_eq_mul_inv]
-    ring
-  rw [he,Matrix.det_smul,Fintype.card_fin,Hpoly_pencil_det]
-  unfold sourceDen k
-  field_simp [u.A,u.T,u.A1,u.k,u.sr,u.sr1]
-  ring
+      evenPencilProduct b x y/(256*b.T*(b.A+1)^2) :=
+  H_pencil_det_of_sourceDen b (sourceDen_ne_zero b u) x y
 
 /-- The original even reference has a constant determinant throughout the
 physical source open; this unit does not depend on an anchor computation. -/

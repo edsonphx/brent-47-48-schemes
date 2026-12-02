@@ -79,4 +79,35 @@ theorem H_reference_nonzero_of_sourceDen (b : Base K) (h : sourceDen b ≠ 0) :
   norm_num
 
 
+/-- The entire physical even pencil is determined on the visible source
+open. The auxiliary graph denominators are absent from this identity. -/
+theorem H_pencil_det_of_sourceDen (b : Base K) (h : sourceDen b ≠ 0) (x y : K) :
+    (x • H b 0+y • H b 1).det =
+      evenPencilProduct b x y/(256*b.T*(b.A+1)^2) := by
+  let c : K := (sourceDen b)⁻¹^4 *
+    (b.A^4*b.T^3*(b.A+1)^2*(k b)^4*(b.s+b.r)^4*(b.s*b.r+1)^4/256)
+  have hd (x y : K) : (x • H b 0+y • H b 1).det=c*evenPencilProduct b x y := by
+    have he : x • H b 0+y • H b 1=(sourceDen b)⁻¹ • (x • H0 b+y • H1 b) := by
+      ext i j
+      simp [H,Hpoly,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,div_eq_mul_inv]
+      ring
+    rw [he,Matrix.det_smul,Fintype.card_fin,Hpoly_pencil_det]
+    exact (mul_assoc _ _ _).symm
+  have hc := hd 1 1
+  simp only [one_smul,H_reference_det_of_sourceDen b h] at hc
+  have hp : evenPencilProduct b 1 1=b.T*(b.A+1)^2 := by
+    simp only [evenPencilProduct,one_mul,mul_one]
+    ring
+  rw [hp] at hc
+  have hn : b.T*(b.A+1)^2 ≠ 0 := by
+    intro hz
+    rw [hz,mul_zero] at hc
+    exact (inv_ne_zero (by norm_num : (256 : K) ≠ 0)) hc
+  have he : c=(256 : K)⁻¹/(b.T*(b.A+1)^2) :=
+    (eq_div_iff hn).mpr hc.symm
+  rw [hd,he]
+  simp only [div_eq_mul_inv,mul_inv_rev]
+  ring
+
+
 end Brent.Paper2.Nonlinear.PhysicalSource
