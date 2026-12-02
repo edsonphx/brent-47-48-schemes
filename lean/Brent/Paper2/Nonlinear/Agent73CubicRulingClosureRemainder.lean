@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.Agent42OddDivisibilityPhysicalRows
 import Brent.Paper2.Nonlinear.Agent44OddClosureFinal
 import Brent.Paper2.Nonlinear.Agent52PhysicalUnits
+import Brent.Paper2.Nonlinear.Agent82OddCubicGraphRemainder
 
 /-! C195-I cubic ruling: a strictly weaker sufficient coefficient identity.
 The graph boundary need not prove K3 itself zero: its remainder modulo Q
@@ -110,6 +111,89 @@ theorem source_cubic_of_obstruction {b : GraphBase F} {v : Input F}
   apply mul_left_cancel₀ (mul_ne_zero
     (pow_ne_zero 2 (sub_ne_zero.mpr o.distinct.symm)) (mul_ne_zero hdl hdm))
   linear_combination hij
+
+
+/-- Root-free form of the *single* cubic obstruction. The graph
+remainders are evaluated symbolically at both conjugate roots; their
+individual vanishing is unnecessary. -/
+theorem obstruction_graph_factor (b : GraphBase F) (p x y : F)
+    (hne : x≠y) (hs : x+y= -cg b.physical) (hp : x*y= -b.A)
+    (hr : Ea b+p*Ec b=0) :
+    obstruction b p =
+      (1-p*cg b.physical-b.A*p^2) •
+        (p • Agent82OddCubicGraph.remainder0 b+
+          (1-p*cg b.physical) • Agent82OddCubicGraph.remainder1 b) := by
+  have hx : qscalar b x= -(0:F)*rulingD p x := by
+    unfold qscalar
+    simp only [neg_zero,zero_mul]
+    linear_combination x*hs-hp
+  have hy : qscalar b y= -(0:F)*rulingD p y := by
+    unfold qscalar
+    simp only [neg_zero,zero_mul]
+    linear_combination y*hs-hp
+  have hprod : rulingD p x*rulingD p y=1-p*cg b.physical-b.A*p^2 := by
+    unfold rulingD
+    linear_combination p*hs+p^2*hp
+  have h := cubic_difference b p x y 0 hx hy
+  rw [Agent82OddCubicGraph.K3_graph_remainder b p x y hs hp hr,
+    Agent82OddCubicGraph.K3_graph_remainder b p y x
+      (by simpa [add_comm] using hs) (by simpa [mul_comm] using hp) hr] at h
+  ext i j
+  have hij := congrFun (congrFun h i) j
+  simp only [Matrix.smul_apply,Matrix.sub_apply,Matrix.add_apply,smul_eq_mul]
+    at hij ⊢
+  apply mul_left_cancel₀ (sub_ne_zero.mpr hne)
+  calc
+    _ = _ := hij.symm
+    _ = (x-y)*(rulingD p x*rulingD p y*
+        (p*Agent82OddCubicGraph.remainder0 b i j+
+          (1+p*(x+y))*Agent82OddCubicGraph.remainder1 b i j)) := by
+      unfold rulingD
+      ring
+    _ = _ := by rw [hprod,hs]; ring
+
+/-- The final fixed graph matrix contains no ruling ratio, no eta,
+no root, and no reference inverse in the root variable. -/
+def fixedGraphObstruction (b : GraphBase F) : M8 :=
+  (-Ea b) • Agent82OddCubicGraph.remainder0 b+
+    (Ec b+Ea b*cg b.physical) • Agent82OddCubicGraph.remainder1 b
+
+theorem obstruction_graph_scaled (b : GraphBase F) (p x y : F)
+    (hne : x≠y) (hs : x+y= -cg b.physical) (hp : x*y= -b.A)
+    (hr : Ea b+p*Ec b=0) :
+    Ec b • obstruction b p =
+      (1-p*cg b.physical-b.A*p^2) • fixedGraphObstruction b := by
+  rw [obstruction_graph_factor b p x y hne hs hp hr]
+  simp only [smul_smul]
+  rw [mul_comm (Ec b) (1-p*cg b.physical-b.A*p^2), ← smul_smul]
+  congr 1
+  simp only [fixedGraphObstruction,smul_add,smul_smul]
+  rw [show Ec b*p= -Ea b by linear_combination hr,
+    show Ec b*(1-p*cg b.physical)=Ec b+Ea b*cg b.physical by
+      linear_combination -cg b.physical*hr]
+
+/-- On the physical unit-open locus, exactly one ratio-free graph
+matrix must vanish. This is weaker than requiring both remainders
+separately to vanish. -/
+theorem obstruction_zero_iff_fixed_graph (b : GraphBase F) (p x y : F)
+    (hne : x≠y) (hs : x+y= -cg b.physical) (hp : x*y= -b.A)
+    (hr : Ea b+p*Ec b=0) (hc : Ec b≠0)
+    (hd : 1-p*cg b.physical-b.A*p^2≠0) :
+    obstruction b p=0 ↔ fixedGraphObstruction b=0 := by
+  have h := obstruction_graph_scaled b p x y hne hs hp hr
+  constructor
+  · intro hz
+    rw [hz,smul_zero] at h
+    ext i j
+    have hij := congrFun (congrFun h.symm i) j
+    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.zero_apply] at hij
+    exact (mul_eq_zero.mp hij).resolve_left hd
+  · intro hz
+    rw [hz,smul_zero] at h
+    ext i j
+    have hij := congrFun (congrFun h i) j
+    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.zero_apply] at hij
+    exact (mul_eq_zero.mp hij).resolve_left hc
 
 end
 
