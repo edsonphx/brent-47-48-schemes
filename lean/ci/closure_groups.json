@@ -851,7 +851,8 @@
     ],
     "audits": [
       "CubicAdjugatePolarizationAudit",
-      "PhysicalResolventBalanceAudit"
+      "PhysicalResolventBalanceAudit",
+      "SingularPhysicalResolventAudit"
     ]
   }
 ]

@@ -651,3 +651,4 @@ import Brent.Paper2.Spectral.SplitRoots
 import Brent.Paper2.Spectral.SquareZeroTaylor
 import Brent.RankCertificate
 import Brent.RankReplay
+import Brent.Paper2.Nonlinear.SingularPhysicalResolvent

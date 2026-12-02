@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.ActualCubicClosure
+import Brent.Paper2.Nonlinear.SingularPhysicalResolvent
 import Brent.Paper2.Nonlinear.RightChartNumeratorTransport
 import Brent.Paper2.Nonlinear.CrossProjectorBinding
 
@@ -69,10 +70,15 @@ theorem cross_ratio {b : GraphBase K} {v : Input K} {l m : K}
   have hS := S_factor s v l m o.sum o.prod
   have hSu := S_unit s v l m hS o.shiftL o.shiftR
   obtain ⟨ha,hb⟩ := mix_nonzero o
-  exact FiniteBoundaryCrossReduction.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
-    (donorRefUnit b o.graph.physical o.donor)
-    (ActualRulingRatio.cgDen_ne b o.graph) o.r o.refL o.gramL o.gramR
-    o.Qunit o.shiftL o.shiftR ha hb i j
+  by_cases hQ : (Q b).det≠0
+  · exact FiniteBoundaryCrossReduction.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
+      (donorRefUnit b o.graph.physical o.donor)
+      (ActualRulingRatio.cgDen_ne b o.graph) o.r o.refL o.gramL o.gramR
+      hQ o.shiftL o.shiftR ha hb i j
+  · have hz := SingularPhysicalResolvent.cross_cubic_zero s v o.graph.physical
+      (donorRefUnit b o.graph.physical o.donor)
+      (ActualRulingRatio.cgDen_ne b o.graph) o.r (not_ne_iff.mp hQ) l m h i j
+    rw [hz.2.1,hz.2.2.1,zero_mul,zero_mul]
 
 theorem right_ratio {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : Fin 2) (i j : Fin 8) :
