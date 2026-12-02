@@ -1,4 +1,4 @@
-import Brent.Paper2.Residual.RationalAnchorCyclicData
+import Brent.Paper2.Residual.RationalCyclicCoefficientTransport
 import Brent.Paper2.Residual.RationalReduction
 
 /-! The original finite coefficient reduction certificate, independently
@@ -10,6 +10,8 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem coefficient_reduction : ∀ g : Fin 2, ∀ k : I, ∀ j : Fin 4,
     RationalReduction.good (p:=3943) (coefficients g k j) ∧
-      RationalReduction.red (p:=3943) (coefficients g k j)=ActualAnchor.coefficient g k j := by decide
+      RationalReduction.red (p:=3943) (coefficients g k j)=ActualAnchor.coefficient g k j := by
+  intro g k j
+  exact RationalAnchorReduction.coefficient_binding g k j
 
 end Brent.Paper2.Residual.RationalAnchor
