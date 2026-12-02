@@ -100,3 +100,7 @@ import Brent.Paper2.Nonlinear.OddGraphJetRows
 import Brent.RankCertificate
 
 import Brent.Paper2.Spectral.PairedFrames
+
+import Brent.Paper2.Jacobian
+
+import Brent.Paper2.Spectral.CompleteEigenframe
