@@ -1,0 +1,193 @@
+import Brent.Paper2.Nonlinear.ActualCubicClosure
+import Brent.Paper2.Nonlinear.Worker10
+import Brent.Paper2.Nonlinear.CrossProjectorBinding
+
+/-! Actual five-term cross remainders, in the same coordinate order
+as the archived 160-column operator. In both charts the subtracted
+multiple is of the SAME cubic, with pivot c²d. In particular the
+right-chart residual is not silently reduced using a swapped pivot. -/
+namespace Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction
+open PhysicalSource CubicBalance ActualCubic ActualNumerators
+open ActualDonorCancellation ActualMixedCubic ActualCubicClosure
+open PhysicalReference (refR refU refJ0 refJ1 rulingRatio)
+open scoped BigOperators
+variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
+
+structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
+  graph : GraphReflection.GraphOpen b
+  donor : DonorAlgebra.delta b.physical≠0
+  intertwiner : (blockAt (CubicBalance.intertwiner b) 0 1).det≠0
+  Qunit : (Q b).det≠0
+  ruling : (ActualRulingRatio.rulingMatrix b).det≠0
+  p0 : Receiving.ruling b (gauge b) 0≠0
+  ec : Ec b≠0
+  r : b.r≠0
+  fixed : (fixedPencil b (rulingRatio b)).det≠0
+  mobius : rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0
+  distinct : l≠m
+  sum : l+m= -cg b.physical-v.u*Receiving.ruling b (gauge b) 1
+  prod : l*m=v.u*Receiving.ruling b (gauge b) 0-b.A
+  shiftL : (shift (X b) l).det≠0
+  shiftR : (shift (X b) m).det≠0
+  refL : (refR b l).det≠0
+  refR : (PhysicalReference.refR b m).det≠0
+  gramL : (ActualAffineInverse.Lfull b l).det≠0
+  gramR : (ActualAffineInverse.Lfull b m).det≠0
+
+theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) : OpenChart b v m l := by
+  exact ⟨o.graph,o.donor,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
+    o.fixed,o.mobius,o.distinct.symm,by simpa [add_comm] using o.sum,
+    by simpa [mul_comm] using o.prod,o.shiftR,o.shiftL,o.refR,o.refL,o.gramR,o.gramL⟩
+
+theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) :
+    let s := EtaArchive.actualSource b
+    let q := chartCoeff b l m
+    q.ccc=0 ∧ q.ddd=0 ∧
+      q.ccd*mixRight s l m 0=q.cdd*mixLeft s l m 0 :=
+  actual_cubic_coefficients b v o.graph o.donor o.intertwiner o.Qunit
+    o.ruling o.p0 o.ec o.r o.fixed o.mobius l m o.distinct o.sum o.prod
+    o.shiftL o.shiftR o.refL o.refR o.gramL o.gramR
+
+theorem mix_nonzero {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) :
+    mixLeft (EtaArchive.actualSource b) l m 0≠0 ∧
+    mixRight (EtaArchive.actualSource b) l m 0≠0 := by
+  obtain ⟨h1,h2⟩ := Worker19.actual_mix_units_iff b v l m o.graph
+    o.donor o.ruling o.p0 o.sum o.prod o.distinct o.mobius
+  exact ⟨h1.mpr o.ec,h2.mpr o.ec⟩
+
+theorem cross_ratio {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (h : Fin 2) (i j : Fin 8) :
+    let s := EtaArchive.actualSource b
+    let n := crossCoeff s v l m h i j
+    n.ccd*mixRight s l m 0=n.cdd*mixLeft s l m 0 := by
+  dsimp only
+  let s := EtaArchive.actualSource b
+  have hS := S_factor s v l m o.sum o.prod
+  have hSu := S_unit s v l m hS o.shiftL o.shiftR
+  obtain ⟨ha,hb⟩ := mix_nonzero o
+  exact Worker12.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
+    (donorRefUnit b o.graph.physical o.donor)
+    (ActualRulingRatio.cgDen_ne b o.graph) o.r o.refL o.gramL o.gramR
+    o.Qunit o.shiftL o.shiftR ha hb i j
+
+theorem right_ratio {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (h : Fin 2) (i j : Fin 8) :
+    let s := EtaArchive.actualSource b
+    let n := Worker10.rightCross s v l m h i j
+    n.ccd*mixRight s l m 0=n.cdd*mixLeft s l m 0 := by
+  dsimp only
+  let s := EtaArchive.actualSource b
+  have ht := cross_ratio o.swapped h i j
+  change (crossCoeff s v m l h i j).ccd*mixRight s m l 0=
+    (crossCoeff s v m l h i j).cdd*mixLeft s m l 0 at ht
+  have h1 := mix_swap s l m o.distinct
+  have h2 := mix_swap s m l o.distinct.symm
+  rw [← h2, h1] at ht
+  rw [Worker10.rightCross_swap s v l m o.distinct h i j]
+  exact ht.symm
+
+def leftReduced (b : GraphBase K) (v : Input K) (l m : K)
+    (h : Fin 2) (i j : Fin 8) : CubicReduction.Coeff K :=
+  CubicReduction.reduce (crossCoeff (EtaArchive.actualSource b) v l m h i j)
+    (chartCoeff b l m)
+
+def rightReduced (b : GraphBase K) (v : Input K) (l m : K)
+    (h : Fin 2) (i j : Fin 8) : CubicReduction.Coeff K :=
+  CubicReduction.reduce (Worker10.rightCross (EtaArchive.actualSource b) v l m h i j)
+    (chartCoeff b l m)
+
+def Five (n : CubicReduction.Coeff K) : Prop :=
+  n.ccc=0 ∧ n.ccd=0 ∧ n.cdd=0 ∧ n.ddd=0
+
+theorem left_five {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (hq : (chartCoeff b l m).ccd≠0)
+    (h : Fin 2) (i j : Fin 8) : Five (leftReduced b v l m h i j) := by
+  obtain ⟨hc,hd,hm⟩ := cubic_coeffs o
+  obtain ⟨hn0,hn1⟩ := Worker09.cross_pure (EtaArchive.actualSource b) v l m h i j
+  exact Worker12.five_reduced _ _ _ _ (mix_nonzero o).1 hq hn0 hn1 hc hd
+    (cross_ratio o h i j) hm
+
+theorem right_five {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (hq : (chartCoeff b l m).ccd≠0)
+    (h : Fin 2) (i j : Fin 8) : Five (rightReduced b v l m h i j) := by
+  obtain ⟨hc,hd,hm⟩ := cubic_coeffs o
+  obtain ⟨hn0,hn1⟩ := Worker10.rightCross_pure (EtaArchive.actualSource b) v l m h i j
+  exact Worker12.five_reduced _ _ _ _ (mix_nonzero o).1 hq hn0 hn1 hc hd
+    (right_ratio o h i j) hm
+
+def fiveVector (n : CubicReduction.Coeff K) : Fin 5 → K :=
+  ![n.c,n.d,n.cc,n.cd,n.dd]
+
+theorem five_eval (n : CubicReduction.Coeff K) (hn : Five n) (c d : K) :
+    CubicReduction.eval n c d=
+      ∑ k : Fin 5, CrossCoefficient.mon c d k*fiveVector n k := by
+  obtain ⟨h0,h1,h2,h3⟩ := hn
+  simp [CubicReduction.eval,fiveVector,CrossCoefficient.mon,
+    Fin.sum_univ_succ,h0,h1,h2,h3] <;> ring
+
+def leftMatrix (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2)
+    (k : Fin 5) : M8 :=
+  fun i j => fiveVector (leftReduced b v l m h i j) k
+
+def rightMatrix (b : GraphBase K) (v : Input K) (l m : K) (h : Fin 2)
+    (k : Fin 5) : M8 :=
+  fun i j => fiveVector (rightReduced b v l m h i j) k
+
+def evalFive (a : Fin 5 → M8 (K:=K)) (c d : K) : M8 :=
+  ∑ k : Fin 5, CrossCoefficient.mon c d k • a k
+
+theorem affine_even_left (b : GraphBase K) (l c d : K) :
+    affine (evenAffine b l false) c d=refR b l+c • refU b l := by
+  simp [affine,evenAffine]
+
+theorem affine_even_right (b : GraphBase K) (m c d : K) :
+    affine (evenAffine b m true) c d=refR b m+d • refU b m := by
+  simp [affine,evenAffine]
+
+theorem affine_inv_left (b : GraphBase K) (l c d : K) :
+    affine (inverseAffine b l false) c d=refJ0 b l+c • refJ1 b l := by
+  simp [affine,inverseAffine]
+
+theorem affine_inv_right (b : GraphBase K) (m c d : K) :
+    affine (inverseAffine b m true) c d=refJ0 b m+d • refJ1 b m := by
+  simp [affine,inverseAffine]
+
+theorem left_eval {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (hq : (chartCoeff b l m).ccd≠0)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (h : Fin 2) (c d : K) (hz : CubicReduction.eval (chartCoeff b l m) c d=0) :
+    CommutatorIdentities.cross (refR b m+d • refU b m)
+      (refJ0 b l+c • refJ1 b l)
+      (affine (oddAffine (EtaArchive.actualSource b) v l m h) c d)=
+      evalFive (leftMatrix b v l m h) c d := by
+  rw [← affine_even_right b m c d,← affine_inv_left b l c d]
+  ext i j
+  rw [actual_cross_expansion _ v l m c d o.graph.physical o.donor hR hO o.refL h i j,
+    CubicReduction.eval_reduce _ _ c d hz]
+  change CubicReduction.eval (leftReduced b v l m h i j) c d=_
+  rw [five_eval _ (left_five o hq h i j)]
+  simp [evalFive,leftMatrix,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+
+theorem right_eval {b : GraphBase K} {v : Input K} {l m : K}
+    (o : OpenChart b v l m) (hq : (chartCoeff b l m).ccd≠0)
+    (hR : (R b.physical 1).det≠0) (hO : (Om b.physical).det≠0)
+    (h : Fin 2) (c d : K) (hz : CubicReduction.eval (chartCoeff b l m) c d=0) :
+    CommutatorIdentities.cross (refR b l+c • refU b l)
+      (refJ0 b m+d • refJ1 b m)
+      (affine (oddAffine (EtaArchive.actualSource b) v l m h) c d)=
+      evalFive (rightMatrix b v l m h) c d := by
+  rw [← affine_even_left b l c d,← affine_inv_right b m c d]
+  ext i j
+  have h0 := SourceReceiverBaseline.constant_cross b o.graph.physical
+    o.donor hR hO m l o.refR (oddIndex h)
+  rw [comm_expand _ _ _ c d h0 i j]
+  change CubicReduction.eval (Worker10.rightCross _ v l m h i j) c d=_
+  rw [CubicReduction.eval_reduce _ _ c d hz]
+  change CubicReduction.eval (rightReduced b v l m h i j) c d=_
+  rw [five_eval _ (right_five o hq h i j)]
+  simp [evalFive,rightMatrix,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul]
+
+end Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction
