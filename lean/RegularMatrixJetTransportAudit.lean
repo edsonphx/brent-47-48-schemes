@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.RegularMatrixJetTransport
+
+#print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_inverse_jet_of_right_inverse
+#print axioms Brent.Paper2.Nonlinear.ModularRegularAt.transportMatrix_inverse_jet_of_det_ne

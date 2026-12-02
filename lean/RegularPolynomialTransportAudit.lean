@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.RegularPolynomialTransport
+
+#print axioms Brent.Paper2.Nonlinear.RegularPolynomialTransport.polynomial_evaluation

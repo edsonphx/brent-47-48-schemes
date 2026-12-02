@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.RegularReferenceSandwich
+
+#print axioms Brent.Paper2.Nonlinear.RegularReferenceSandwich.sandwich_of_common_reference

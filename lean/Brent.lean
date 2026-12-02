@@ -64,3 +64,17 @@ import Brent.Paper2.Spectral.RiccatiExact
 import Brent.Paper2.Spectral.RootPolynomial
 import Brent.Paper2.Spectral.SplitRoots
 import Brent.RankReplay
+
+import Brent.Paper2.Geometry.RationalClosedPoint
+
+import Brent.Paper2.Nonlinear.RegularMatrixJetTransport
+
+import Brent.Paper2.Nonlinear.RegularPolynomialTransport
+
+import Brent.Paper2.Spectral.TransferFromGraph
+
+import Brent.Paper2.Spectral.JointProjectors
+
+import Brent.Paper2.Nonlinear.RegularReferenceSandwich
+
+import Brent.Paper2.Nonlinear.ParityBlockAssembly

@@ -1,7 +1,9 @@
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Abel
 
 /-! Universal identities from the recovered even/canonical_lemma.py.
 The trace-half scalar is explicit, so the quadratic identity uses
