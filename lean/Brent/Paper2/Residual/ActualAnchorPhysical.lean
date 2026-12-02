@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorPhysicalData
+import Brent.Paper2.Residual.ActualAnchorSchurComplement
 import Brent.Census.Minors
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.NormNum.Prime
@@ -48,24 +49,6 @@ theorem physical_minor_ne_zero : physicalMinor.det≠0 := by
   apply Residual.InverseReplay.det_nonzero
   rw [← inverse_eq]
   exact Matrix.ext physical_inverse_entries
-
-def schurRows : Fin 4 → I := ![4,5,6,7]
-def schurCols : Fin 4 → Fin 64 := ![0,1,4,5]
-
-def flatten (t : Slices) : Matrix I (Fin 64) F :=
-  fun k l => t k (Fin.ofNat 8 (l.val/8)) (Fin.ofNat 8 l.val)
-
-def schurPivot := (flatten (T 0)).submatrix schurRows schurCols
-def schurDerivative (d : Slices) : Matrix I (Fin 64) F :=
-  let A := flatten (T 0)
-  let V := flatten d
-  let B := inverse schurPivot
-  V-V.submatrix id schurCols*B*A.submatrix schurRows id-
-    A.submatrix id schurCols*B*V.submatrix schurRows id+
-    A.submatrix id schurCols*B*V.submatrix schurRows schurCols*B*A.submatrix schurRows id
-
-theorem schur_minor : schurPivot.det=1629 := by decide
-theorem normal_derivative : schurDerivative normalReceiver 0 2=2831 := by decide
 
 def augmentedPhysical : Matrix (Fin 173) (Fin 176) F :=
   fun i j => if h : i.val<172 then physicalJac (selected ⟨i.val,h⟩) j

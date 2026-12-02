@@ -34,6 +34,15 @@
     ]
   },
   {
+    "name": "physical-schur-complement",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorSchurComplement"
+    ],
+    "audits": [
+      "ActualAnchorSchurComplementAudit"
+    ]
+  },
+  {
     "name": "eta-archive-decoding",
     "targets": [
       "Brent.Paper2.Nonlinear.EtaDivisionData",
