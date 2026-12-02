@@ -1,9 +1,9 @@
 import Brent.Paper2.Nonlinear.ActualDonorCancellation
-import Brent.Paper2.Nonlinear.Worker09
+import Brent.Paper2.Nonlinear.OddBoundaryLeadingCross
 
 /-! Exact transport of the actual numerator coefficients to the
 right chart, keeping the original c,d coordinates. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker10
+namespace Brent.Paper2.Nonlinear.Receiving.RightChartNumeratorTransport
 open PhysicalSource ActualNumerators
 open ActualDonorCancellation (mix_swap)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -84,4 +84,4 @@ theorem rightCross_pure (s : Source K) (v : Input K) (l m : K)
     simp [rightCross,commCoeff,ActualCubic.difference,tripleCoeff,
       evenAffine,inverseAffine]
 
-end Brent.Paper2.Nonlinear.Receiving.Worker10
+end Brent.Paper2.Nonlinear.Receiving.RightChartNumeratorTransport

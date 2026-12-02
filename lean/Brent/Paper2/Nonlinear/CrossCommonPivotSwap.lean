@@ -54,10 +54,10 @@ theorem detDiff_neg (A : M8 (K:=K)) : detDiff (-A)=detDiff A := by
 root order together with the coordinate order. -/
 theorem chartCoeff_swap {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
-    chartCoeff b m l=Worker10.swapCoeff (chartCoeff b l m) := by
+    chartCoeff b m l=RightChartNumeratorTransport.swapCoeff (chartCoeff b l m) := by
   apply eval_injective
   intro c d
-  rw [Worker10.swap_eval]
+  rw [RightChartNumeratorTransport.swap_eval]
   have hL := chart_expansion (EtaArchive.actualSource b) v l m d c
     o.graph.physical o.donor o.intertwiner
     (S_factor (EtaArchive.actualSource b) v l m o.sum o.prod)
@@ -69,7 +69,7 @@ theorem chartCoeff_swap {b : GraphBase K} {v : Input K} {l m : K}
   rw [← hR,chart_swap_neg,detDiff_neg,hL]
 
 theorem swap_involutive (q : Coeff K) :
-    Worker10.swapCoeff (Worker10.swapCoeff q)=q := by
+    RightChartNumeratorTransport.swapCoeff (RightChartNumeratorTransport.swapCoeff q)=q := by
   cases q
   rfl
 
@@ -77,11 +77,11 @@ theorem swap_involutive (q : Coeff K) :
 a valid pivot, with exactly the same subtraction multiplier. -/
 theorem reduce_swap (n q : Coeff K) (h0 : q.ccd≠0) (h1 : q.cdd≠0)
     (h : n.ccd*q.cdd=n.cdd*q.ccd) :
-    reduce (Worker10.swapCoeff n) (Worker10.swapCoeff q)=
-      Worker10.swapCoeff (reduce n q) := by
+    reduce (RightChartNumeratorTransport.swapCoeff n) (RightChartNumeratorTransport.swapCoeff q)=
+      RightChartNumeratorTransport.swapCoeff (reduce n q) := by
   have he : n.cdd/q.cdd=n.ccd/q.ccd :=
     (div_eq_div_iff h1 h0).mpr h.symm
-  simp [reduce,subtractMultiple,Worker10.swapCoeff,he]
+  simp [reduce,subtractMultiple,RightChartNumeratorTransport.swapCoeff,he]
 
 theorem cdd_unit {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : (chartCoeff b l m).ccd≠0) :
@@ -107,7 +107,7 @@ theorem rightReduced_swap {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (hp : (chartCoeff b l m).ccd≠0)
     (h : Fin 2) (i j : Fin 8) :
     rightReduced b v l m h i j=
-      Worker10.swapCoeff (leftReduced b v m l h i j) := by
+      RightChartNumeratorTransport.swapCoeff (leftReduced b v m l h i j) := by
   have hs := chartCoeff_swap o.swapped
   have hq : (chartCoeff b m l).ccd≠0 := by
     rw [chartCoeff_swap o]
@@ -116,7 +116,7 @@ theorem rightReduced_swap {b : GraphBase K} {v : Input K} {l m : K}
     rw [chartCoeff_swap o]
     exact hp
   unfold rightReduced leftReduced
-  rw [Worker10.rightCross_swap _ _ _ _ o.distinct,hs]
+  rw [RightChartNumeratorTransport.rightCross_swap _ _ _ _ o.distinct,hs]
   exact reduce_swap _ _ hq hq' (same_multiplier o.swapped h i j)
 
 /-- Exact equality of the omitted axes, even though the original

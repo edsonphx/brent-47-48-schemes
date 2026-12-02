@@ -151,17 +151,17 @@ theorem Lfull_line (b : GraphBase K) (x : K) :
     Matrix.transpose_smul,Matrix.add_mul,Matrix.smul_mul]
 
 theorem Ljet_line (b : GraphBase K) (x v : K) :
-    Ljet b x v=(ActualDonorDivision.Lrow b 0).map Worker01.constHom+
-      (⟨x,v⟩ : DualNumber K) • (ActualDonorDivision.Lrow b 1).map Worker01.constHom := by
-  rw [Ljet,Worker14.l_jet,Lfull_line]
+    Ljet b x v=(ActualDonorDivision.Lrow b 0).map RulingPolynomialJets.constHom+
+      (⟨x,v⟩ : DualNumber K) • (ActualDonorDivision.Lrow b 1).map RulingPolynomialJets.constHom := by
+  rw [Ljet,MovingPfaffianAdjugate.l_jet,Lfull_line]
   ext i j
   apply TrivSqZeroExt.ext <;>
     simp [dj,Matrix.map_apply,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,
-      Worker01.constHom,Worker01.jetHom_C,TrivSqZeroExt.fst_mul,DualNumber.snd_mul]
+      RulingPolynomialJets.constHom,RulingPolynomialJets.jetHom_C,TrivSqZeroExt.fst_mul,DualNumber.snd_mul]
 
 theorem Ljet_even (b : GraphBase K) (x v : K) :
     CrossProjectorBinding.Even8 (Ljet b x v) := by
-  rw [Ljet,Worker14.l_jet]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet]
   exact JetSpectral.dj_even _ _ (L_even b x)
     (even_smul v (ActualDonorDivision.Lrow_even b 1 (by decide)))
 
@@ -169,7 +169,7 @@ theorem Ljet_balance (b : GraphBase K) (u : UnitOpen b.physical) (x v : K) :
     (cb (Ljet b x v) 0).det=(cb (Ljet b x v) 1).det := by
   rw [Ljet_line]
   simpa only [one_smul] using JetSpectral.balanced_pencil_lift
-    Worker01.constHom (ActualDonorDivision.Lrow b 0) (ActualDonorDivision.Lrow b 1)
+    RulingPolynomialJets.constHom (ActualDonorDivision.Lrow b 0) (ActualDonorDivision.Lrow b 1)
     (Lrow_balance b u) 1 (⟨x,v⟩ : DualNumber K)
 
 theorem weighted_quad_jet (b : GraphBase K) (u : UnitOpen b.physical)
@@ -185,13 +185,13 @@ theorem weighted_quad_jet (b : GraphBase K) (u : UnitOpen b.physical)
     rw [Lfull_line,Matrix.add_mul,Matrix.smul_mul,block_add,block_add,
       block_smul,block_smul] at e
     exact e
-  have e := quad_affine_lift Worker01.constHom _ _ _ _ _ _ h (⟨x,v⟩ : DualNumber K)
+  have e := quad_affine_lift RulingPolynomialJets.constHom _ _ _ _ _ _ h (⟨x,v⟩ : DualNumber K)
   rw [Ljet_line,JetSpectral.dj_constant_map,JetSpectral.dj_constant_map,
     Matrix.add_mul,Matrix.smul_mul,← Matrix.map_mul,← Matrix.map_mul]
-  change quadR ((block A 0).map Worker01.constHom+_ • (block B 0).map Worker01.constHom)
-      ((block (weightedZ b) 0).map Worker01.constHom)=
-    quadR ((block A 1).map Worker01.constHom+_ • (block B 1).map Worker01.constHom)
-      ((block (weightedZ b) 1).map Worker01.constHom)
+  change quadR ((block A 0).map RulingPolynomialJets.constHom+_ • (block B 0).map RulingPolynomialJets.constHom)
+      ((block (weightedZ b) 0).map RulingPolynomialJets.constHom)=
+    quadR ((block A 1).map RulingPolynomialJets.constHom+_ • (block B 1).map RulingPolynomialJets.constHom)
+      ((block (weightedZ b) 1).map RulingPolynomialJets.constHom)
   exact e
 
 theorem physical_quad_jet (b : GraphBase K) (u : UnitOpen b.physical)
@@ -214,9 +214,9 @@ theorem physical_quad_jet (b : GraphBase K) (u : UnitOpen b.physical)
   have h := weighted_quad_jet b u hd hc hr x v
   change quadR (cb (L*Rj) 0) (cb Zj 0)=quadR (cb (L*Rj) 1) (cb Zj 1) at h
   rw [← hU,he,he,he,he] at h
-  let c : DualNumber K := Worker01.constHom ((2 : K)⁻¹)
+  let c : DualNumber K := RulingPolynomialJets.constHom ((2 : K)⁻¹)
   have h2 : c*2=1 := by
-    change Worker01.constHom ((2 : K)⁻¹)*Worker01.constHom 2=1
+    change RulingPolynomialJets.constHom ((2 : K)⁻¹)*RulingPolynomialJets.constHom 2=1
     rw [← map_mul,inv_mul_cancel₀ (by norm_num : (2 : K)≠0),map_one]
   rw [quadR_left_mul _ _ _ c h2,quadR_left_mul _ _ _ c h2,
     Ljet_balance b u x v] at h
@@ -232,8 +232,8 @@ theorem physical_quad_jet (b : GraphBase K) (u : UnitOpen b.physical)
 
 theorem refJet_line (b : GraphBase K) (p l m : K) :
     refJet b p l m=dj (R b.physical 0) 0+
-      (⟨l,Worker04.velocity p l m⟩ : DualNumber K) • dj (R b.physical 1) 0 := by
-  rw [refJet,Worker14.r_jet,refR,cache_eq]
+      (⟨l,MovingRulingRootJets.velocity p l m⟩ : DualNumber K) • dj (R b.physical 1) 0 := by
+  rw [refJet,MovingPfaffianAdjugate.r_jet,refR,cache_eq]
   ext i j
   apply TrivSqZeroExt.ext <;>
     simp [dj,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,
@@ -247,7 +247,7 @@ theorem cubicJet_quadratics (b : GraphBase K) (u : UnitOpen b.physical)
     (hr : b.r≠0) (p l m : K)
     (hl : (Lfull b l).det≠0) (hm : (Lfull b m).det≠0) :
     (cubicJet b p l m).cc=0 ∧ (cubicJet b p l m).dd=0 := by
-  let t : DualNumber K := ⟨m-l,Worker04.velocity p m l-Worker04.velocity p l m⟩
+  let t : DualNumber K := ⟨m-l,MovingRulingRootJets.velocity p m l-MovingRulingRootJets.velocity p l m⟩
   have hA : refJet b p m l-refJet b p l m=t • dj (R b.physical 1) 0 := by
     rw [refJet_line,refJet_line]
     change _=(_-_) • dj (R b.physical 1) 0
@@ -256,8 +256,8 @@ theorem cubicJet_quadratics (b : GraphBase K) (u : UnitOpen b.physical)
   have h (g : Fin 2) :
       chartBlock (refJet b p m l-refJet b p l m) g=
       t • cb (dj (R b.physical 1) 0) g := by rw [hA]; rfl
-  have h1 := physical_quad_jet b u hd hc hr l (Worker04.velocity p l m) hl
-  have h2 := physical_quad_jet b u hd hc hr m (Worker04.velocity p m l) hm
+  have h1 := physical_quad_jet b u hd hc hr l (MovingRulingRootJets.velocity p l m) hl
+  have h2 := physical_quad_jet b u hd hc hr m (MovingRulingRootJets.velocity p m l) hm
   change quadR (cb (dj (R b.physical 1) 0) 0) (chartBlock (Ujet b p l m) 0)=
     quadR (cb (dj (R b.physical 1) 0) 1) (chartBlock (Ujet b p l m) 1) at h1
   change quadR (cb (dj (R b.physical 1) 0) 0) (chartBlock (Ujet b p m l) 0)=

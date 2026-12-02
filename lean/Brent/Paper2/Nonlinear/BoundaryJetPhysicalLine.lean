@@ -10,7 +10,7 @@ open GraphRankPhysical (physicalBase)
 open GraphRankBoundary (el em bs bt d0 d1)
 open Receiving.OddJetCoefficients (cubicJet)
 open Receiving.CrossBoundary (mixLeftJet mixRightJet)
-open Receiving.Worker17 (reciprocal reciprocal_right)
+open Receiving.MovingRootInverseJets (reciprocal reciprocal_right)
 noncomputable section
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 variable (o : Fin 2)

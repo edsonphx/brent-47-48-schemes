@@ -90,14 +90,14 @@ theorem moving_rho (b : GraphBase K) (u : UnitOpen b.physical)
   let e := rootEval x dx
   let L := movingLref b x dx
   let R0 := movingR b x dx
-  let Li := Worker17.inverseJet ((refR b x).transpose*Om b.physical)
+  let Li := MovingRootInverseJets.inverseJet ((refR b x).transpose*Om b.physical)
     ((dx • R b.physical 1).transpose*Om b.physical)
   let Ri := movingJ0 b x dx
   let d := L.det*R0.det
   let di := Li.det*Ri.det
   have hli : L*Li=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ hL,dj_one]
+    change dj _ _*MovingRootInverseJets.inverseJet _ _=1
+    rw [MovingRootInverseJets.inverseJet_right _ _ hL,dj_one]
   have hri : R0*Ri=1 := by
     rw [show R0*Ri=dj 1 0 from movingJ0_inverse b x dx hx,dj_one]
   have hunit : di*d=1 := by

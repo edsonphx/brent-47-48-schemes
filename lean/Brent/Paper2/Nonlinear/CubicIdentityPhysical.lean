@@ -7,7 +7,7 @@ namespace Brent.Paper2.Nonlinear.Receiving.CubicIdentity
 open PhysicalSource CubicBalance SourceAlternating SourceAffineBinding
 open ActualAffineInverse ActualMixedCubic ActualPureCubic
 open ActualCrossReduction CrossComplement
-open FixedRulingPolarization Worker16 ActualCubic
+open FixedRulingPolarization CubicHomogeneousPolarization ActualCubic
 open PhysicalReference (refR refU refB)
 open scoped BigOperators
 noncomputable section

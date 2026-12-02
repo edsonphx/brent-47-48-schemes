@@ -89,8 +89,8 @@ theorem movingU_physical (b : GraphBase K) (u : UnitOpen b.physical)
           epsL_right_binding_rootfree b p hQ]
         simp [dj_mul,weightedZ,cache_eq,mul_assoc]
   change dj A B*N=dj (weightedZ b) 0 at hN
-  change Worker17.inverseJet A B*dj (weightedZ b) 0=N
-  rw [← hN,← mul_assoc,Worker17.inverseJet,
+  change MovingRootInverseJets.inverseJet A B*dj (weightedZ b) 0=N
+  rw [← hN,← mul_assoc,MovingRootInverseJets.inverseJet,
     inverseJet_left A B (inv A) (inv_left A hl)]
   have hI : dj (1 : M8 (K:=K)) 0=(1 : Jet8 K) := by
     ext i j

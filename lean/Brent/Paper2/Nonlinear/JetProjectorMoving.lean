@@ -13,7 +13,7 @@ noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def jetEval (p l m : K) (c d : DualNumber K) : P4 K →+* DualNumber K :=
-  MvPolynomial.eval₂Hom Worker01.constHom
+  MvPolynomial.eval₂Hom RulingPolynomialJets.constHom
     (![rootJet p l m,rootJet p m l,c,d] : Fin 4 → DualNumber K)
 
 theorem pencil_jet_left (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
@@ -22,7 +22,7 @@ theorem pencil_jet_left (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
   rw [CrossDerivative.movingR_affine]
   ext i j
   simp [pencil,jetEval,Matrix.map_apply,Matrix.add_apply,
-    Matrix.smul_apply,smul_eq_mul,dj,Worker01.constHom,Worker01.jetHom_C,constantJet]
+    Matrix.smul_apply,smul_eq_mul,dj,RulingPolynomialJets.constHom,RulingPolynomialJets.jetHom_C,constantJet]
 
 theorem pencil_jet_right (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
     (pencil b (MvPolynomial.X 1)).map (jetEval p l m c d)=
@@ -30,7 +30,7 @@ theorem pencil_jet_right (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
   rw [CrossDerivative.movingR_affine]
   ext i j
   simp [pencil,jetEval,Matrix.map_apply,Matrix.add_apply,
-    Matrix.smul_apply,smul_eq_mul,dj,Worker01.constHom,Worker01.jetHom_C,constantJet]
+    Matrix.smul_apply,smul_eq_mul,dj,RulingPolynomialJets.constHom,RulingPolynomialJets.jetHom_C,constantJet]
 
 theorem gram_jet_left (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
     (gram b (MvPolynomial.X 0)).map (jetEval p l m c d)=
@@ -78,14 +78,14 @@ theorem moving_ruling_zero (b : GraphBase K) (p l m : K)
 theorem moving_cofactor_zero {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
     (hs : l+m= -cg b.physical) (hp : l*m= -b.A) :
-    cofactorEval ((SpectralCofactorSource.physicalCoeff b).map Worker01.constHom)
+    cofactorEval ((SpectralCofactorSource.physicalCoeff b).map RulingPolynomialJets.constHom)
       (rootJet (rulingRatio b) l m) (rootJet (rulingRatio b) m l)=0 := by
-  rw [cofactor_factor_map Worker01.constHom o]
+  rw [cofactor_factor_map RulingPolynomialJets.constHom o]
   have h := moving_ruling_zero b (rulingRatio b) l m o.distinct hs hp
   change rootJet (rulingRatio b) l m+rootJet (rulingRatio b) m l+
-    Worker01.constHom (cg b.physical)+Worker01.constHom (rulingRatio b)*
+    RulingPolynomialJets.constHom (cg b.physical)+RulingPolynomialJets.constHom (rulingRatio b)*
     (rootJet (rulingRatio b) l m*rootJet (rulingRatio b) m l+
-      Worker01.constHom b.A)=0 at h
+      RulingPolynomialJets.constHom b.A)=0 at h
   rw [h,mul_zero]
 
 theorem moving_certificate {b : GraphBase K} {v : Input K} {l m : K}
@@ -111,7 +111,7 @@ theorem moving_certificate {b : GraphBase K} {v : Input K} {l m : K}
     ext i j
     simp [e,jetEval,Matrix.map_apply]
   have hb : ((SpectralCofactorSource.physicalCoeff b).map MvPolynomial.C).map e=
-      (SpectralCofactorSource.physicalCoeff b).map Worker01.constHom := by
+      (SpectralCofactorSource.physicalCoeff b).map RulingPolynomialJets.constHom := by
     ext i j
     simp [e,jetEval,Matrix.map_apply]
   rw [hz,hb] at h
@@ -120,7 +120,7 @@ theorem moving_certificate {b : GraphBase K} {v : Input K} {l m : K}
   have he2 : e (MvPolynomial.X 2)=c := by simp [e,jetEval]
   have he3 : e (MvPolynomial.X 3)=d := by simp [e,jetEval]
   rw [he0,he1,he2,he3,moving_cofactor_zero o hs hp] at h
-  simpa [e,jetEval,Worker01.constHom,Worker01.jetHom_C,constantJet] using h
+  simpa [e,jetEval,RulingPolynomialJets.constHom,RulingPolynomialJets.jetHom_C,constantJet] using h
 
 theorem moving_normalized_trace {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
@@ -137,17 +137,17 @@ theorem moving_normalized_trace {b : GraphBase K} {v : Input K} {l m : K}
   let Lx := movingLref b l dx
   let Ly := movingLref b m dy
   let Z := dj (weightedZ b) 0
-  let Li := Worker17.inverseJet ((refR b l).transpose*Om b.physical)
+  let Li := MovingRootInverseJets.inverseJet ((refR b l).transpose*Om b.physical)
     ((dx • R b.physical 1).transpose*Om b.physical)
-  let Lj := Worker17.inverseJet ((refR b m).transpose*Om b.physical)
+  let Lj := MovingRootInverseJets.inverseJet ((refR b m).transpose*Om b.physical)
     ((dy • R b.physical 1).transpose*Om b.physical)
   let Ri := movingJ0 b l dx
   have hl : Lx*Li=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ o.gramL,dj_one]
+    change dj _ _*MovingRootInverseJets.inverseJet _ _=1
+    rw [MovingRootInverseJets.inverseJet_right _ _ o.gramL,dj_one]
   have hm : Ly*Lj=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ o.gramR,dj_one]
+    change dj _ _*MovingRootInverseJets.inverseJet _ _=1
+    rw [MovingRootInverseJets.inverseJet_right _ _ o.gramR,dj_one]
   have hx : Rx*Ri=1 := by
     rw [show Rx*Ri=dj 1 0 from movingJ0_inverse b l dx o.refL,dj_one]
   have he := moving_certificate o hO hs hp c d

@@ -3,7 +3,7 @@ import Brent.Paper2.Nonlinear.CubicIdentityUnits
 /-! Exact determinant coefficient extraction, including right
 multiplication and the mixed trace formula. -/
 namespace Brent.Paper2.Nonlinear.Receiving.CubicIdentity
-open PhysicalSource ActualCubic Worker16 ActualMixedCubic
+open PhysicalSource ActualCubic CubicHomogeneousPolarization ActualMixedCubic
 open ActualPureCubic FixedRulingPolarization
 open scoped BigOperators
 noncomputable section

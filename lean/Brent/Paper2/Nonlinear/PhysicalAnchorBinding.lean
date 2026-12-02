@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.OddRulingData
+import Mathlib.Tactic.FinCases
 
 set_option Elab.async false
 
@@ -22,7 +23,9 @@ def archivedZ : Matrix (Fin 8) (Fin 8) Rat :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem R_binding : ∀ h : Fin 4, ∀ i j : Fin 8,
-    R anchor h i j=archivedR h i j := by decide +kernel
+    R anchor h i j=archivedR h i j := by
+  intro h
+  fin_cases h <;> decide +kernel
 
 theorem Om_binding : ∀ i j : Fin 8, Om anchor i j=archivedOm i j := by decide +kernel
 theorem cg_binding : cg anchor=OddRuling.raw.getD 1 0 := by decide +kernel
@@ -46,12 +49,16 @@ def Z := (R anchor 1).transpose*Om anchor*weighted*D anchor 1
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem Z_binding : ∀ i j : Fin 8,
-    Z i j=archivedZ i j := by decide +kernel
+    Z i j=archivedZ i j := by
+  intro i
+  fin_cases i <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem pairing_at_anchor : ∀ h : Fin 4, ∀ i j : Fin 8,
     ((D anchor h).transpose*Om anchor*R anchor 1) i j=
-      ((D anchor 1).transpose*Om anchor*R anchor h) i j := by decide +kernel
+      ((D anchor 1).transpose*Om anchor*R anchor h) i j := by
+  intro h
+  fin_cases h <;> decide +kernel
 
 end Brent.Paper2.Nonlinear.PhysicalSource

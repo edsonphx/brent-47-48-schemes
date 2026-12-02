@@ -43,8 +43,8 @@ private theorem recover_pair (V : M2 (K:=L o)) (hV : V.det≠0)
       constantJet ((inv V) i 0)*constantJet (V 0 j)+
         constantJet ((inv V) i 1)*constantJet (V 1 j)=
       constantJet ((1 : M2 (K:=L o)) i j) := by
-    change Worker01.constHom _*Worker01.constHom _+
-      Worker01.constHom _*Worker01.constHom _=Worker01.constHom _
+    change RulingPolynomialJets.constHom _*RulingPolynomialJets.constHom _+
+      RulingPolynomialJets.constHom _*RulingPolynomialJets.constHom _=RulingPolynomialJets.constHom _
     rw [← map_mul,← map_mul,← map_add]
     congr 1
     simpa [Matrix.mul_apply,Fin.sum_univ_two] using

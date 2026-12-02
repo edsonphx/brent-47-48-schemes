@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.Worker24
+import Brent.Paper2.Nonlinear.MovingQuadraticNumeratorDerivative
 
 /-! Exact clearing in the normalized moving-root chart.  In particular
 the Pfaffian normalization is a moving scalar, not a constant.
@@ -9,7 +9,7 @@ namespace Brent.Paper2.Nonlinear.Receiving.OddJetClearing
 
 open PhysicalSource ActualDonorCancellation ActualOddRulingDegree
 open ActualOddJetTransport ActualAffineInverse ActualNumerators
-open FirstJetPath Worker01 CubicBalance SourceAffineBinding
+open FirstJetPath RulingPolynomialJets CubicBalance SourceAffineBinding
 noncomputable section
 
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -44,31 +44,31 @@ def Pjet (b : GraphBase K) (x v : K) : DualNumber K :=
   ⟨pg b x,pgVelocity b x v⟩
 
 def Einv (b : GraphBase K) (p x v : K) : DualNumber K :=
-  Worker17.reciprocal (e b p x) (v*(-2-2*p*x))
+  MovingRootInverseJets.reciprocal (e b p x) (v*(-2-2*p*x))
 
 def Pinv (b : GraphBase K) (x v : K) : DualNumber K :=
-  Worker17.reciprocal (pg b x) (pgVelocity b x v)
+  MovingRootInverseJets.reciprocal (pg b x) (pgVelocity b x v)
 
 theorem E_cancel (b : GraphBase K) (p x v : K) (he : e b p x≠0) :
     Ejet b p x v*Einv b p x v=1 := by
-  rw [Ejet,Worker03.ePoly_jet,Einv]
-  exact Worker17.reciprocal_right _ _ he
+  rw [Ejet,AffineRulingJets.ePoly_jet,Einv]
+  exact MovingRootInverseJets.reciprocal_right _ _ he
 
 theorem P_cancel (b : GraphBase K) (x v : K)
     (hR : (PhysicalReference.refR b x).det≠0)
     (hL : (Lfull b x).det≠0) :
     Pjet b x v*Pinv b x v=1 := by
-  exact Worker17.reciprocal_right _ _ (pfG_ne b x hR hL 0)
+  exact MovingRootInverseJets.reciprocal_right _ _ (pfG_ne b x hR hL 0)
 
 def Ljet (b : GraphBase K) (x v : K) : JM :=
   matrixJet (lPoly b) x v
 
 def Linv (b : GraphBase K) (x v : K) : JM :=
-  Worker17.inverseJet (Lfull b x) (v • ActualDonorDivision.Lrow b 1)
+  MovingRootInverseJets.inverseJet (Lfull b x) (v • ActualDonorDivision.Lrow b 1)
 
 theorem L_cancel (b : GraphBase K) (x v : K) (hL : (Lfull b x).det≠0) :
     Ljet b x v*Linv b x v=1 := by
-  rw [Ljet,Worker14.l_jet,Linv,Worker17.inverseJet_right _ _ hL]
+  rw [Ljet,MovingPfaffianAdjugate.l_jet,Linv,MovingRootInverseJets.inverseJet_right _ _ hL]
   ext i j
   by_cases h : i=j <;> simp [dj,Matrix.one_apply,h]
 
@@ -193,7 +193,7 @@ theorem moving_k2_clearing (b : GraphBase K) (p l m : K)
     (hn : p*cg b.physical+b.A*p^2-1≠0)
     (hR : (PhysicalReference.refR b l).det≠0)
     (hL : (Lfull b l).det≠0) :
-    let v := Worker04.velocity p l m
+    let v := MovingRulingRootJets.velocity p l m
     matrixJet (k2Poly b p) l v=
       (Ejet b p l v^2*Pjet b l v) • (Ljet b l v*axisJet b p l v) :=
   k2_clearing b p l _ (moving_E_unit b p l m hne hs hp hn) hR hL

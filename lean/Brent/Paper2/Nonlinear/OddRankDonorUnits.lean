@@ -34,7 +34,7 @@ theorem actualA_regular : MatAt (ctx ()) actualA donorA := by
   have h := referenceAt ()
   have hD := donorAt ()
   have hline0 := ModularRegularAt.div C (ModularRegularAt.neg C
-    (ModularRegularAt.one C)) h.e Worker15.witness_em_unit
+    (ModularRegularAt.one C)) h.e FiniteBoundaryCubic.witness_em_unit
   exact matrix_sub C
     (matrix_smul C (ModularRegularAt.mul C hline0 hD.right3) hD.D2)
     (matrix_smul C (ModularRegularAt.mul C hline0 hD.right1) hD.D3)
@@ -44,7 +44,7 @@ theorem actualB_regular : MatAt (ctx ()) actualB donorB := by
   have h := referenceAt ()
   have hD := donorAt ()
   have hline1 := ModularRegularAt.div C (ModularRegularAt.neg C h.a)
-    h.e Worker15.witness_em_unit
+    h.e FiniteBoundaryCubic.witness_em_unit
   exact matrix_sub C
     (matrix_smul C (ModularRegularAt.add C hD.left3
       (ModularRegularAt.mul C hline1 hD.right3)) hD.D2)

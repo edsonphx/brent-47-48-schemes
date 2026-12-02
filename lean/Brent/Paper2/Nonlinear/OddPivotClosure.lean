@@ -129,7 +129,7 @@ theorem chart_quadratics {b : GraphBase K} {v : Input K} {l m : K}
       (coeff (block (chartConstant b l m) 1) (block (-refU b l) 1)
       (block (refU b m) 1)).cc=0
     rw [cc_eq_quad,cc_eq_quad,hconst 0,hconst 1,
-      Worker08.block_neg,Worker08.block_neg,quad_neg_right,quad_neg_right,
+      CubicRootExchange.block_neg,CubicRootExchange.block_neg,quad_neg_right,quad_neg_right,
       quad_smul_left,quad_smul_left,hl,sub_self]
   · change (coeff (block (chartConstant b l m) 0) (block (-refU b l) 0)
       (block (refU b m) 0)).dd-

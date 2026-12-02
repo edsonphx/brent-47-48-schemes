@@ -13,7 +13,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 theorem reference_jet_binding (b : GraphBase K) (p l m : K) :
     refJet b p l m = movingR b l (rootDot p l m) := by
-  rw [refJet, Worker14.r_jet]
+  rw [refJet, MovingPfaffianAdjugate.r_jet]
   rfl
 
 theorem U_jet_binding (b : GraphBase K) (p l m : K) :

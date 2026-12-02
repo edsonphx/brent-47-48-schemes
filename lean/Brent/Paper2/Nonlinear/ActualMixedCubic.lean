@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualPureCubic
-import Brent.Paper2.Nonlinear.Worker19
+import Brent.Paper2.Nonlinear.GraphMixingObstruction
 
 /-! A root-free reduction of the mixed determinant cubic. The
 homogeneous donor direction is -Ec L (D1-p D0). Its inverse splits
@@ -9,7 +9,7 @@ cubic polarizations at two distinct roots. Thus only a fixed-source
 determinant derivative remains, independent of the ruling parameter.
 No modular evaluation is used in this reduction. -/
 namespace Brent.Paper2.Nonlinear.Receiving.ActualMixedCubic
-open PhysicalSource CubicBalance ActualCubic ActualPureCubic Worker16
+open PhysicalSource CubicBalance ActualCubic ActualPureCubic CubicHomogeneousPolarization
 open ActualDonorCancellation ActualNumerators
 open PhysicalReference (refR refU rulingRatio)
 open scoped BigOperators

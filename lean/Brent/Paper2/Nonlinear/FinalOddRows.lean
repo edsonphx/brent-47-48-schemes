@@ -1,12 +1,12 @@
 import Brent.Paper2.Nonlinear.FinalBoundaryUnits
 import Brent.Paper2.Nonlinear.ActualFiniteBoundaryClosure
-import Brent.Paper2.Nonlinear.Worker11
+import Brent.Paper2.Nonlinear.PhysicalParityTransport
 import Brent.Paper2.Nonlinear.ActualOddRulingDegree
 
 namespace Brent.Paper2.Nonlinear.Receiving.FinalOddRows
 
 open PhysicalSource CubicBalance ActualCubic ActualNumerators
-open ActualCrossReduction ActualOddInfinity Worker06 ActualFiniteBoundaryClosure
+open ActualCrossReduction ActualOddInfinity FiniteOddBoundary ActualFiniteBoundaryClosure
 open DonorCompatibility (normD commute_inverse commute_L)
 open PhysicalReference (refR refU refJ0 refJ1)
 open FinalBoundaryTransfer FinalBoundaryUnits
@@ -91,10 +91,10 @@ theorem actual_boundary_both {R : Type*} [CommRing R]
   have hJ : J.det≠0 := actual_leftJ_unit C o h c d hl hz
   have hN : (N 1).det≠0 := actual_odd1_unit C o h hD c d hl hz
   have hH : even H := even_add (SourceAffineBinding.reference_even b m)
-    (even_smul d (Worker11.refU_even b o.graph.physical m hd o.gramR))
+    (even_smul d (PhysicalParityTransport.refU_even b o.graph.physical m hd o.gramR))
   have hA : even (H*J) := even_mul hH
     (even_add (even_inv (SourceAffineBinding.reference_even b l) o.refL)
-      (even_smul c (Worker11.refJ1_even b o.graph.physical l hd o.refL o.gramL)))
+      (even_smul c (PhysicalParityTransport.refJ1_even b o.graph.physical l hd o.refL o.gramL)))
   have hcross (i : Fin 2) : Commute (H*J) (N i*J) := by
     change (H*J)*(N i*J)=(N i*J)*(H*J)
     have hi : H*J*N i=N i*J*H := sub_eq_zero.mp (hc i)
@@ -104,7 +104,7 @@ theorem actual_boundary_both {R : Type*} [CommRing R]
     rw [block_mul _ _ hH]
     simpa only [H,J,block_add,block_smul] using boundary_minors C o h c d hl hz g
   obtain ⟨k,hk⟩ := finite_boundary_proportional s v o.graph.physical o.donor hS
-    l m c d hd hl J (H*J) hJ hN (Worker11.actual_ratio_even s v l m c d hd hS hN)
+    l m c d hd hl J (H*J) hJ hN (PhysicalParityTransport.actual_ratio_even s v l m c d hd hS hN)
     hA o.intertwiner hcross hm
   change N 0*J'*N 1-N 1*J'*N 0=0
   rw [show N 0=k • N 1 from hk,Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_smul,sub_self]

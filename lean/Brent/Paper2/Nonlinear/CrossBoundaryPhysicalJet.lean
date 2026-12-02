@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.CrossBoundaryRows
-import Brent.Paper2.Nonlinear.Worker17
+import Brent.Paper2.Nonlinear.MovingRootInverseJets
 
 /-! Moving-root reference and mixing jets, before taking any
 coefficient derivative. The constant graph base is frozen and the
@@ -36,11 +36,11 @@ def movingLref (b : GraphBase K) (x dx : K) : Jet8 K :=
     ((dx • R b.physical 1).transpose*Om b.physical)
 
 def movingU (b : GraphBase K) (x dx : K) : Jet8 K :=
-  Worker17.inverseJet ((refR b x).transpose*Om b.physical)
+  MovingRootInverseJets.inverseJet ((refR b x).transpose*Om b.physical)
     ((dx • R b.physical 1).transpose*Om b.physical)*dj (weightedZ b) 0
 
 def movingJ0 (b : GraphBase K) (x dx : K) : Jet8 K :=
-  Worker17.inverseJet (refR b x) (dx • R b.physical 1)
+  MovingRootInverseJets.inverseJet (refR b x) (dx • R b.physical 1)
 
 def movingA (b : GraphBase K) (x dx : K) : Jet8 K :=
   movingU b x dx*movingJ0 b x dx
@@ -57,7 +57,7 @@ def movingJ1 (b : GraphBase K) (x dx : K) : Jet8 K :=
 
 @[simp] theorem movingU_fst (b : GraphBase K) (x dx : K) :
     (movingU b x dx).map jetFst=refU b x := by
-  simp [movingU,Worker17.inverseJet,Matrix.map_mul,refU,cache_eq]
+  simp [movingU,MovingRootInverseJets.inverseJet,Matrix.map_mul,refU,cache_eq]
 
 @[simp] theorem movingJ0_fst (b : GraphBase K) (x dx : K) :
     (movingJ0 b x dx).map jetFst=refJ0 b x := rfl
@@ -88,13 +88,13 @@ theorem movingU_pairing (b : GraphBase K) (x dx : K)
     (hu : ((refR b x).transpose*Om b.physical).det≠0) :
     movingLref b x dx*movingU b x dx=dj (weightedZ b) 0 := by
   unfold movingLref movingU
-  rw [← mul_assoc,Worker17.inverseJet_right _ _ hu,dj_mul]
+  rw [← mul_assoc,MovingRootInverseJets.inverseJet_right _ _ hu,dj_mul]
   simp
 
 theorem movingJ0_inverse (b : GraphBase K) (x dx : K)
     (hx : (refR b x).det≠0) :
     movingR b x dx*movingJ0 b x dx=dj 1 0 :=
-  Worker17.inverseJet_right _ _ hx
+  MovingRootInverseJets.inverseJet_right _ _ hx
 
 theorem movingLref_binding (b : GraphBase K) (x dx : K) :
     movingLref b x dx=(movingR b x dx).transpose*dj (Om b.physical) 0 := by

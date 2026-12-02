@@ -3,7 +3,7 @@ import Brent.Paper2.Nonlinear.ActualOddJetTransport
 /-! Exact first jet of the pole-cleared affine ruling numerator.
 The derivative is the actual slope of the source pencil, not an
 independently interpolated coefficient. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker03
+namespace Brent.Paper2.Nonlinear.Receiving.AffineRulingJets
 open PhysicalSource ActualDonorCancellation ActualOddRulingDegree
 open ActualOddJetTransport FirstJetPath
 noncomputable section
@@ -72,4 +72,4 @@ theorem ePoly_jet (b : GraphBase K) (p x v : K) :
     <;> ring
 
 end
-end Brent.Paper2.Nonlinear.Receiving.Worker03
+end Brent.Paper2.Nonlinear.Receiving.AffineRulingJets

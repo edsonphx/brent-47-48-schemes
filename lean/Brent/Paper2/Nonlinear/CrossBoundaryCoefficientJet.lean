@@ -233,7 +233,7 @@ theorem movingRaw_fst (b : GraphBase K) (p l m : K) (h s : Fin 2)
     (i j : Fin 8) (a d : K) (hQ : (Q b).det≠0) :
     CubicReduction.mapCoeff jetFst (movingRaw b p l m h s i j)=
       if s=0 then crossCoeff (EtaArchive.actualSource b) ⟨0,a,d⟩ l m h i j
-      else Worker10.rightCross (EtaArchive.actualSource b) ⟨0,a,d⟩ l m h i j := by
+      else RightChartNumeratorTransport.rightCross (EtaArchive.actualSource b) ⟨0,a,d⟩ l m h i j := by
   fin_cases s
   · simp only [movingRaw,if_true,ringComm_map,movingEvenAffine_fst,
       movingInverseAffine_fst,movingOddAffine_fst b p l m h a d hQ]

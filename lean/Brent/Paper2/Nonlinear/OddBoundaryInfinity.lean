@@ -156,7 +156,7 @@ theorem actual_infinity_rows {b : GraphBase K} {v : Input K} {l m : K}
     have h := FinalOddRows.actual_infinity_both o a t
     fin_cases ch
     · simpa [oddLeft,oddOddCoeff,c,d] using h.1
-    · simpa [oddRight,Worker10.rightOdd,c,d] using h.2
+    · simpa [oddRight,RightChartNumeratorTransport.rightOdd,c,d] using h.2
   rw [hmat]
   rfl
 

@@ -42,7 +42,7 @@ theorem value_regular {b : GraphBase K} {l m x : K} {y : F}
     At C (actualValue b l m x) (witnessValue y) := by
   have hd := ModularRegularAt.div C
     (ModularRegularAt.neg C (ModularRegularAt.add C (ModularRegularAt.one C)
-      (ModularRegularAt.mul C h.a hx))) h.e Worker15.witness_em_unit
+      (ModularRegularAt.mul C h.a hx))) h.e FiniteBoundaryCubic.witness_em_unit
   have hn : MatAt C (-refU b l) (-OddRuling.leftRef.u) :=
     fun i j => ModularRegularAt.neg C (h.ul i j)
   have hh := matrix_add C (matrix_add C (matrix_sub C h.rm h.rl)
@@ -88,7 +88,7 @@ theorem witness_line (t : Fin 2) :
     line0 OddRuling.em+line1 OddRuling.el OddRuling.em*
       (OddRuling.boundaryPoints t).1=(OddRuling.boundaryPoints t).2 := by
   rw [← partner_affine]
-  exact (Worker15.witness_partner t).symm
+  exact (FiniteBoundaryCubic.witness_partner t).symm
 
 /-- The two physical rank-15 minors are forced to be nonzero at
 every root of the actual finite boundary, provided the original
@@ -104,7 +104,7 @@ theorem boundary_minors {b : GraphBase K} {v : Input K} {l m : K}
   let a := mixLeft (EtaArchive.actualSource b) l m 0
   let e := mixRight (EtaArchive.actualSource b) l m 0
   have he : e≠0 := (mix_nonzero o).2
-  have hd : d=partner a e c := Worker15.boundary_coordinate _ _ _ _ he
+  have hd : d=partner a e c := FiniteBoundaryCubic.boundary_coordinate _ _ _ _ he
     (by simpa [combined,a,e,mul_comm] using hl)
   have hq := ne_of_at C (coefficients_regular C h).2.2 witness_q2_nonzero
   have hroot := actual_root o c d hq hl hz
@@ -112,9 +112,9 @@ theorem boundary_minors {b : GraphBase K} {v : Input K} {l m : K}
   obtain ⟨sr,hsj,hsm⟩ := hs
   obtain ⟨tr,htj,htm⟩ := ht
   obtain ⟨d0,hd0j,hd0m⟩ := ModularRegularAt.div C
-    (ModularRegularAt.neg C (ModularRegularAt.one C)) h.e Worker15.witness_em_unit
+    (ModularRegularAt.neg C (ModularRegularAt.one C)) h.e FiniteBoundaryCubic.witness_em_unit
   obtain ⟨d1,hd1j,hd1m⟩ := ModularRegularAt.div C
-    (ModularRegularAt.neg C h.a) h.e Worker15.witness_em_unit
+    (ModularRegularAt.neg C h.a) h.e FiniteBoundaryCubic.witness_em_unit
   obtain ⟨Xr,hXj,hXm⟩ := matrix_lift C (ModularRegularAt.block C h.x g)
   obtain ⟨rr,hrj,hrm⟩ := matrix_lift C (ModularRegularAt.block C h.rm g)
   obtain ⟨ur,huj,hum⟩ := matrix_lift C (ModularRegularAt.block C h.um g)

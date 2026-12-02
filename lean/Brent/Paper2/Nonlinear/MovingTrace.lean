@@ -33,7 +33,7 @@ theorem pencil_at (b : GraphBase K) (p l m : K) (c d : DualNumber K) :
 theorem constant_at (p l m : K) (c d : DualNumber K)
     {n : Nat} (A : Matrix (Fin n) (Fin n) K) :
     (A.map (MvPolynomial.C : K →+* P4 K)).map (jetEval p l m c d)=
-      A.map Worker01.constHom := by
+      A.map RulingPolynomialJets.constHom := by
   ext i j
   simp [jetEval,Matrix.map_apply]
 
@@ -56,7 +56,7 @@ theorem ruling_jet_zero (b : GraphBase K) (l m : K)
 theorem actual_cofactor_jet {b : GraphBase K} {v : Input K} {l m : K}
     (o : ActualCrossReduction.OpenChart b v l m)
     (hs : l+m= -cg b.physical) (hp : l*m= -b.A) (hne : l≠m) :
-    cofactorEval ((physicalCoeff b).map Worker01.constHom)
+    cofactorEval ((physicalCoeff b).map RulingPolynomialJets.constHom)
       (rootJet (rulingRatio b) l m) (rootJet (rulingRatio b) m l)=0 := by
   exact JetProjector.moving_cofactor_zero o hs hp
 

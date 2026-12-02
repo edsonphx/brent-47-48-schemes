@@ -1,12 +1,12 @@
-import Brent.Paper2.Nonlinear.Worker01
-import Brent.Paper2.Nonlinear.Worker03
-import Brent.Paper2.Nonlinear.Worker04
+import Brent.Paper2.Nonlinear.RulingPolynomialJets
+import Brent.Paper2.Nonlinear.AffineRulingJets
+import Brent.Paper2.Nonlinear.MovingRulingRootJets
 
 /-! Exact block Pfaffian adjugate transport along the moving root.
 The adjugate is linear in alternating entries, even over dual numbers. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker14
+namespace Brent.Paper2.Nonlinear.Receiving.MovingPfaffianAdjugate
 open PhysicalSource ActualOddRulingDegree ActualOddJetTransport
-open FirstJetPath Worker01
+open FirstJetPath RulingPolynomialJets
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -86,4 +86,4 @@ theorem gram_adjugate_jet (b : GraphBase K) (x v : K) :
   rw [padj_product_jet,l_jet,r_jet,dj_mul,blockAdj_dj]
 
 end
-end Brent.Paper2.Nonlinear.Receiving.Worker14
+end Brent.Paper2.Nonlinear.Receiving.MovingPfaffianAdjugate

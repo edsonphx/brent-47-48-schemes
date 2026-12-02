@@ -12,7 +12,7 @@ Each is divisible by the primitive graph ratio relation. The Lean
 script below checks the unreduced identity, with denominators
 cleared, by ring normalization; it does not import a zero receipt. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization
-open PhysicalSource ActualCubic Worker16 ActualPureCubic ActualMixedCubic
+open PhysicalSource ActualCubic CubicHomogeneousPolarization ActualPureCubic ActualMixedCubic
 open CubicBalance ActualDonorCancellation
 open RulingDeterminant
 open scoped BigOperators
@@ -213,7 +213,7 @@ theorem cleared_physical_polarization (b : Base K) (u : UnitOpen b) :
 theorem ec_clear (b : GraphBase K) (u : GraphReflection.GraphOpen b) :
     (DonorDivisionBoundary.xN b.physical*GraphReflection.lvN b.physical)*Ec b=
       -ratioDen b.physical := by
-  rw [Worker19.ec_factor b u,GraphReflection.gauge_lv b u]
+  rw [GraphMixingObstruction.ec_factor b u,GraphReflection.gauge_lv b u]
   unfold ratioDen
   field_simp [u.oddScalar,u.refl,u.physical.z1] <;> ring
 

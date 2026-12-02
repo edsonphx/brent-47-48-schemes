@@ -64,8 +64,8 @@ theorem actual_quadratic_jets_zero :
 to the complete K2 jets. Neither root velocity nor clearing factor
 is treated as constant. -/
 theorem actual_K2_jets_zero :
-    matrixJet (k2Poly b p) l (Worker04.velocity p l m)=0 ∧
-    matrixJet (k2Poly b p) m (Worker04.velocity p m l)=0 := by
+    matrixJet (k2Poly b p) l (MovingRulingRootJets.velocity p l m)=0 ∧
+    matrixJet (k2Poly b p) m (MovingRulingRootJets.velocity p m l)=0 := by
   let op := GraphAxis.physical_graph_chart o 0 b.A⁻¹
   have hs := GraphAxis.physical_graph_sum o
   have hp := GraphAxis.physical_graph_prod o
@@ -99,18 +99,18 @@ theorem actual_graph_factor :
   have hs := GraphAxis.physical_graph_sum o
   have hp := GraphAxis.physical_graph_prod o
   have hj := actual_K2_jets_zero o
-  obtain ⟨h0,hd0⟩ := (Worker24.moving_k2_zero_iff b p l m op.distinct hs hp
+  obtain ⟨h0,hd0⟩ := (MovingQuadraticNumeratorDerivative.moving_k2_zero_iff b p l m op.distinct hs hp
     op.mobius).mp hj.1
-  obtain ⟨h1,hd1⟩ := (Worker24.moving_k2_zero_iff b p m l op.distinct.symm
+  obtain ⟨h1,hd1⟩ := (MovingQuadraticNumeratorDerivative.moving_k2_zero_iff b p m l op.distinct.symm
     (by simpa only [add_comm] using hs) (by simpa only [mul_comm] using hp)
     op.mobius).mp hj.2
   apply quadratic_factor b p l m op.distinct
     (GraphRankPhysical.physical_root_left o) (GraphRankPhysical.physical_root_right o)
     h0 h1
   · intro i j
-    rw [Worker24.k2_derivative_explicit,hd0,Matrix.zero_apply]
+    rw [MovingQuadraticNumeratorDerivative.k2_derivative_explicit,hd0,Matrix.zero_apply]
   · intro i j
-    rw [Worker24.k2_derivative_explicit,hd1,Matrix.zero_apply]
+    rw [MovingQuadraticNumeratorDerivative.k2_derivative_explicit,hd1,Matrix.zero_apply]
 
 include o
 

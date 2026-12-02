@@ -147,13 +147,13 @@ theorem moving_pure_gap (b : GraphBase K) (u : UnitOpen b.physical)
     (hr : b.r≠0) (x dx : K) (hR : (refR b x).det≠0)
     (hL : ((refR b x).transpose*Om b.physical).det≠0) :
     pureGap (dj (R b.physical 1) 0) (movingU b x dx)=0 := by
-  let Li := Worker17.inverseJet ((refR b x).transpose*Om b.physical)
+  let Li := MovingRootInverseJets.inverseJet ((refR b x).transpose*Om b.physical)
     ((dx • R b.physical 1).transpose*Om b.physical)
   let Ri := movingJ0 b x dx
   have hl : (polyL b).map (rootEval x dx)*Li=1 := by
     rw [polyL_jet]
     simpa [movingLref,Li,dj,Matrix.one_apply] using
-      Worker17.inverseJet_right _ _ hL
+      MovingRootInverseJets.inverseJet_right _ _ hL
   have hri : (polyR b).map (rootEval x dx)*Ri=1 := by
     rw [polyR_jet]
     simpa [Ri,dj,Matrix.one_apply] using movingJ0_inverse b x dx hR

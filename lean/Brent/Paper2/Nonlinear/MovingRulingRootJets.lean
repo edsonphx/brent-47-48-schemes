@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.ActualOddJetTransport
 
 /-! Explicit first-order roots of the normalized moving ruling quadratic. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker04
+namespace Brent.Paper2.Nonlinear.Receiving.MovingRulingRootJets
 open PhysicalSource ActualDonorCancellation FirstJetPath
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -88,4 +88,4 @@ theorem physical_root_pair (b : GraphBase K) (l m : K)
       DualNumber.snd_mul,smul_eq_mul,div_eq_mul_inv,mul_comm,h0]
 
 end
-end Brent.Paper2.Nonlinear.Receiving.Worker04
+end Brent.Paper2.Nonlinear.Receiving.MovingRulingRootJets

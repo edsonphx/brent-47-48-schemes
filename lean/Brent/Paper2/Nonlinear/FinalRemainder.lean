@@ -8,7 +8,7 @@ coefficients are proved zero from the actual physical parity. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FinalRemainder
 open scoped BigOperators
 open PhysicalSource CubicBalance ActualNumerators ActualCrossReduction
-open ActualCrossQuotient Worker11
+open ActualCrossQuotient PhysicalParityTransport
 open PhysicalReference (refR refJ0 refJ1)
 open OddJetCoefficients (physIndex column)
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
@@ -32,14 +32,14 @@ def coefficient (b : GraphBase K) (v : Input K) (l m : K) (ch : Fin 2)
 theorem left_pure {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (i j : Fin 8) : (reduced b v l m 0 i j).ddd=0 := by
   have hq := (cubic_coeffs o).2.1
-  have hn := Worker10.leftOdd_ddd (EtaArchive.actualSource b) v l m i j
+  have hn := RightChartNumeratorTransport.leftOdd_ddd (EtaArchive.actualSource b) v l m i j
   change (unreduced b v l m 0 i j).ddd=0 at hn
   simp [reduced,CubicReduction.reduce,CubicReduction.subtractMultiple,hn,hq]
 
 theorem right_pure {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (i j : Fin 8) : (reduced b v l m 1 i j).ccc=0 := by
   have hq := (cubic_coeffs o).1
-  have hn := Worker10.rightOdd_ccc (EtaArchive.actualSource b) v l m i j
+  have hn := RightChartNumeratorTransport.rightOdd_ccc (EtaArchive.actualSource b) v l m i j
   change (unreduced b v l m 1 i j).ccc=0 at hn
   simp [reduced,CubicReduction.reduce,CubicReduction.subtractMultiple,hn,hq]
 

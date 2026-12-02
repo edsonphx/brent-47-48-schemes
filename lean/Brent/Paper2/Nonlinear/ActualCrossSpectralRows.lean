@@ -27,7 +27,7 @@ theorem referenceH_even (f : K →+* A) (b : GraphBase K)
     (hL : (ActualAffineInverse.Lfull b x).det≠0) :
     CrossProjectorBinding.Even8 (referenceH f b x c) :=
   even_lift_add f _ _ c (SourceAffineBinding.reference_even b x)
-    (Worker11.refU_even b u x hd hL)
+    (PhysicalParityTransport.refU_even b u x hd hL)
 
 theorem referenceJ_even (f : K →+* A) (b : GraphBase K)
     (u : UnitOpen b.physical) (x : K) (c : A)
@@ -36,7 +36,7 @@ theorem referenceJ_even (f : K →+* A) (b : GraphBase K)
     CrossProjectorBinding.Even8 (referenceJ f b x c) :=
   even_lift_add f _ _ c
     (CubicBalance.even_inv (SourceAffineBinding.reference_even b x) hR)
-    (Worker11.refJ1_even b u x hd hR hL)
+    (PhysicalParityTransport.refJ1_even b u x hd hR hL)
 
 /-- The exact outstanding even spectral condition, stated for the
 whole determinant pencil in the target ring. The scalar regularity

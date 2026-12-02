@@ -1,10 +1,10 @@
-import Brent.Paper2.Nonlinear.Worker14
+import Brent.Paper2.Nonlinear.MovingPfaffianAdjugate
 
 /-! The actual ruling denominator and root difference in the
 dual-number chart. No field structure on dual numbers is used. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker17
+namespace Brent.Paper2.Nonlinear.Receiving.MovingRootInverseJets
 open PhysicalSource ActualDonorCancellation ActualOddRulingDegree
-open ActualOddJetTransport FirstJetPath Worker01
+open ActualOddJetTransport FirstJetPath RulingPolynomialJets
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -22,14 +22,14 @@ theorem reciprocal_left (a da : K) (ha : a≠0) :
   rw [mul_comm,reciprocal_right a da ha]
 
 theorem moving_difference (p l m : K) :
-    Worker04.root p m l-Worker04.root p l m=
-      (⟨m-l,Worker04.velocity p m l-Worker04.velocity p l m⟩ :
+    MovingRulingRootJets.root p m l-MovingRulingRootJets.root p l m=
+      (⟨m-l,MovingRulingRootJets.velocity p m l-MovingRulingRootJets.velocity p l m⟩ :
         DualNumber K) := by
   rfl
 
 theorem moving_difference_unit (p l m : K) (hne : l≠m) :
-    (Worker04.root p m l-Worker04.root p l m)*
-      reciprocal (m-l) (Worker04.velocity p m l-Worker04.velocity p l m)=1 := by
+    (MovingRulingRootJets.root p m l-MovingRulingRootJets.root p l m)*
+      reciprocal (m-l) (MovingRulingRootJets.velocity p m l-MovingRulingRootJets.velocity p l m)=1 := by
   rw [moving_difference]
   exact reciprocal_right _ _ (sub_ne_zero.mpr hne.symm)
 
@@ -37,15 +37,15 @@ theorem moving_difference_unit (p l m : K) (hne : l≠m) :
 the moving root difference, including its nilpotent coefficient. -/
 theorem moving_e (b : GraphBase K) (p l m : K)
     (hne : l≠m) (hs : l+m= -cg b.physical) (hp : l*m= -b.A) :
-    polyJet (ePoly b p) l (Worker04.velocity p l m)=
-      (1+(⟨p,0⟩ : DualNumber K)*Worker04.root p l m)*
-        (Worker04.root p m l-Worker04.root p l m) := by
-  have hm := Worker04.moving_mobius b p l m hne hs hp
-  change jetHom l (Worker04.velocity p l m) (ePoly b p)=_
+    polyJet (ePoly b p) l (MovingRulingRootJets.velocity p l m)=
+      (1+(⟨p,0⟩ : DualNumber K)*MovingRulingRootJets.root p l m)*
+        (MovingRulingRootJets.root p m l-MovingRulingRootJets.root p l m) := by
+  have hm := MovingRulingRootJets.moving_mobius b p l m hne hs hp
+  change jetHom l (MovingRulingRootJets.velocity p l m) (ePoly b p)=_
   rw [ePoly,map_sub,map_neg,map_add,jetHom_X,jetHom_C,map_mul,
     map_add,map_one,map_mul,jetHom_C,jetHom_X]
-  change -(Worker04.root p l m+⟨cg b.physical+b.A*p,0⟩)-
-    Worker04.root p l m*(1+⟨p,0⟩*Worker04.root p l m)=_
+  change -(MovingRulingRootJets.root p l m+⟨cg b.physical+b.A*p,0⟩)-
+    MovingRulingRootJets.root p l m*(1+⟨p,0⟩*MovingRulingRootJets.root p l m)=_
   rw [← hm]
   ring
 
@@ -63,11 +63,11 @@ theorem inverseJet_right (A B : M8 (K:=K)) (hA : A.det≠0) :
 
 theorem reference_inverse_jet (b : GraphBase K) (p l m : K)
     (hR : (PhysicalReference.refR b l).det≠0) :
-    matrixJet (rPoly b) l (Worker04.velocity p l m)*
+    matrixJet (rPoly b) l (MovingRulingRootJets.velocity p l m)*
       inverseJet (PhysicalReference.refR b l)
-        (Worker04.velocity p l m • R b.physical 1)=dj 1 0 := by
-  rw [Worker14.r_jet]
+        (MovingRulingRootJets.velocity p l m • R b.physical 1)=dj 1 0 := by
+  rw [MovingPfaffianAdjugate.r_jet]
   exact inverseJet_right _ _ hR
 
 end
-end Brent.Paper2.Nonlinear.Receiving.Worker17
+end Brent.Paper2.Nonlinear.Receiving.MovingRootInverseJets

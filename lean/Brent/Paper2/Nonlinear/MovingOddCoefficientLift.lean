@@ -56,7 +56,7 @@ theorem inverse_affine_lift (ch : Fin 2) :
   · intro k
     fin_cases ch <;> fin_cases k <;>
       simp [inverseAffineJet,hJLj,hVLj,hJRj,hVRj,
-        Worker04.velocity,ActualDonorCancellation.rulingD,rootDot] at *
+        MovingRulingRootJets.velocity,ActualDonorCancellation.rulingD,rootDot] at *
 
 theorem raw_coefficient_lift (ch : Fin 2) (i j : Fin 8) :
     ∃ n : CubicReduction.Coeff (Local o),

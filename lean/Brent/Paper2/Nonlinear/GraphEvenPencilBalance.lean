@@ -150,13 +150,13 @@ theorem evenOne_from_vertex :
       congrArg (fun M : M2 (K:=L o) => M 1 1) hi
   have hj0 : constantJet ((inv V) 1 0)*constantJet (V 0 0)+
       constantJet ((inv V) 1 1)*constantJet (V 1 0)=0 := by
-    change Worker01.constHom _*Worker01.constHom _+
-      Worker01.constHom _*Worker01.constHom _=0
+    change RulingPolynomialJets.constHom _*RulingPolynomialJets.constHom _+
+      RulingPolynomialJets.constHom _*RulingPolynomialJets.constHom _=0
     rw [← map_mul,← map_mul,← map_add,h0,map_zero]
   have hj1 : constantJet ((inv V) 1 0)*constantJet (V 0 1)+
       constantJet ((inv V) 1 1)*constantJet (V 1 1)=1 := by
-    change Worker01.constHom _*Worker01.constHom _+
-      Worker01.constHom _*Worker01.constHom _=1
+    change RulingPolynomialJets.constHom _*RulingPolynomialJets.constHom _+
+      RulingPolynomialJets.constHom _*RulingPolynomialJets.constHom _=1
     rw [← map_mul,← map_mul,← map_add,h1,map_one]
   change constantJet ((inv V) 1 0) •
       (constantJet (V 0 0) • evenZero b+constantJet (V 0 1) • evenOne b)+

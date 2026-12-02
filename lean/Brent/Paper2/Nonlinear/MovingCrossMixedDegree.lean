@@ -79,7 +79,7 @@ private theorem reference_affine_lifts {x : K} {a : E}
 def genericRaw (h s : Fin 2) (i j : Fin 8) : CubicReduction.Coeff K :=
   if s=0 then crossCoeff (EtaArchive.actualSource base)
     (OrderedCoverPhysicalUnits.orderedInput 0 0) firstRoot secondRoot h i j
-  else Worker10.rightCross (EtaArchive.actualSource base)
+  else RightChartNumeratorTransport.rightCross (EtaArchive.actualSource base)
     (OrderedCoverPhysicalUnits.orderedInput 0 0) firstRoot secondRoot h i j
 
 /-- The complete original raw cross polynomial has a lift with the

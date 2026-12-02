@@ -1,12 +1,12 @@
-import Brent.Paper2.Nonlinear.Worker17
+import Brent.Paper2.Nonlinear.MovingRootInverseJets
 import Brent.Paper2.Nonlinear.OddJetCoefficient
 
 /-! Entrywise derivative of the actual pole-cleared K2 numerator.
 The Gram adjugate and clearing factor both move. The formula does
 not assert that the physical diagonal path kills every coefficient. -/
-namespace Brent.Paper2.Nonlinear.Receiving.Worker24
+namespace Brent.Paper2.Nonlinear.Receiving.MovingQuadraticNumeratorDerivative
 open PhysicalSource ActualOddRulingDegree ActualOddJetTransport
-open FirstJetPath Worker01
+open FirstJetPath RulingPolynomialJets
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
@@ -28,7 +28,7 @@ def gramDot (b : GraphBase K) (x : K) : M8 :=
 
 def k2Dot (b : GraphBase K) (p x : K) : M8 :=
   let F := ActualDonorCancellation.rulingF b p x
-  let f := Worker03.slope b p
+  let f := AffineRulingJets.slope b p
   let G := padj (ActualAffineInverse.Lfull b x*PhysicalReference.refR b x)
   let g := gramDot b x
   let Z := padj (PhysicalReference.weightedZ b)
@@ -51,8 +51,8 @@ theorem k2_jet_explicit (b : GraphBase K) (p x : K) :
     matrixJet (k2Poly b p) x 1=dj (K2 b p x) (k2Dot b p x) := by
   rw [k2_jet_expansion]
   dsimp only
-  simp only [Worker03.rulingF_jet,Worker14.gram_adjugate_jet,
-    Worker14.gs_jet,Worker03.ePoly_jet,one_smul,one_mul,
+  simp only [AffineRulingJets.rulingF_jet,MovingPfaffianAdjugate.gram_adjugate_jet,
+    MovingPfaffianAdjugate.gs_jet,AffineRulingJets.ePoly_jet,one_smul,one_mul,
     dj_triple,dj_add,dj_sub,dj_smul]
   unfold K2 k2Dot gramDot
   rw [ActualAffineInverse.Gfull]
@@ -68,17 +68,17 @@ theorem k2_derivative_explicit (b : GraphBase K) (p x : K)
 /-- At either simple graph root, the moving-root derivative is
 the explicit physical derivative times the actual root velocity. -/
 theorem moving_k2_entry (b : GraphBase K) (p l m : K) (i j : Fin 8) :
-    (matrixJet (k2Poly b p) l (Worker04.velocity p l m) i j).snd=
-      Worker04.velocity p l m*k2Dot b p l i j := by
+    (matrixJet (k2Poly b p) l (MovingRulingRootJets.velocity p l m) i j).snd=
+      MovingRulingRootJets.velocity p l m*k2Dot b p l i j := by
   rw [matrixJet_entry]
   simp [polyJet,k2_derivative_explicit]
 
 theorem moving_k2_zero_iff (b : GraphBase K) (p l m : K)
     (hne : l≠m) (hs : l+m= -cg b.physical) (hp : l*m= -b.A)
     (hn : p*cg b.physical+b.A*p^2-1≠0) :
-    matrixJet (k2Poly b p) l (Worker04.velocity p l m)=0 ↔
+    matrixJet (k2Poly b p) l (MovingRulingRootJets.velocity p l m)=0 ↔
       K2 b p l=0 ∧ k2Dot b p l=0 := by
-  have hv := Worker04.velocity_nonzero b p l m hne hs hp hn
+  have hv := MovingRulingRootJets.velocity_nonzero b p l m hne hs hp hn
   constructor
   · intro h
     constructor
@@ -90,7 +90,7 @@ theorem moving_k2_zero_iff (b : GraphBase K) (p l m : K)
       have he := congrArg (fun M : Matrix (Fin 8) (Fin 8) (DualNumber K) =>
         (M i j).snd) h
       rw [moving_k2_entry] at he
-      exact (mul_eq_zero.mp (show Worker04.velocity p l m*k2Dot b p l i j=0 by
+      exact (mul_eq_zero.mp (show MovingRulingRootJets.velocity p l m*k2Dot b p l i j=0 by
         simpa using he)).resolve_left hv
   · rintro ⟨h0,h1⟩
     ext i j
@@ -101,4 +101,4 @@ theorem moving_k2_zero_iff (b : GraphBase K) (p l m : K)
       rfl
 
 end
-end Brent.Paper2.Nonlinear.Receiving.Worker24
+end Brent.Paper2.Nonlinear.Receiving.MovingQuadraticNumeratorDerivative

@@ -56,7 +56,7 @@ private theorem even_odd {A B : Jet8 (L o)} (ha : Even8 A) (hb : Odd8 B) :
 private theorem receiver_jet_odd (h : Fin 2) :
     Odd8 (dj (R b.physical (ActualNumerators.oddIndex h)) 0) := by
   have hh : 2≤(ActualNumerators.oddIndex h).val := by fin_cases h <;> decide
-  have hz := (Worker11.odd_support _).mp (Worker11.receiver_odd b.physical _ hh)
+  have hz := (PhysicalParityTransport.odd_support _).mp (PhysicalParityTransport.receiver_odd b.physical _ hh)
   intro i j hij
   change (⟨R b.physical (ActualNumerators.oddIndex h) i j,0⟩ :
     DualNumber (L o))=0
@@ -65,7 +65,7 @@ private theorem receiver_jet_odd (h : Fin 2) :
 
 private theorem donor_jet_odd (h : Fin 4) (hh : 2≤h.val) :
     Odd8 (dj (D b.physical h) 0) := by
-  have hz := (Worker11.odd_support _).mp (Worker11.donor_odd b.physical h hh)
+  have hz := (PhysicalParityTransport.odd_support _).mp (PhysicalParityTransport.donor_odd b.physical h hh)
   intro i j hij
   change (⟨D b.physical h i j,0⟩ : DualNumber (L o))=0
   rw [hz i j hij]

@@ -137,10 +137,10 @@ theorem multiplier_transport :
   let p := rulingRatio b
   have hQ : (Receiving.Q b).det≠0 :=
     (Receiving.GraphAxis.physical_graph_chart o 0 b.A⁻¹).Qunit
-  let J := Worker17.inverseJet (Receiving.Q b) (dir b p)
+  let J := MovingRootInverseJets.inverseJet (Receiving.Q b) (dir b p)
   have hj : epsS b p*J=1 := by
-    change dj _ _*Worker17.inverseJet _ _=1
-    rw [Worker17.inverseJet_right _ _ hQ]
+    change dj _ _*MovingRootInverseJets.inverseJet _ _=1
+    rw [MovingRootInverseJets.inverseJet_right _ _ hQ]
     exact matrixJet_one
   have he : transportMatrix C f (multiplier_regular o)*epsS b p=
       epsL b p*epsS b p := by

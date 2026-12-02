@@ -182,7 +182,7 @@ theorem numerator_odd (h : Fin 2) : parity*N h= -(N h*parity) := by
   intro i j hij
   let o := OrderedCoverPhysicalUnits.actual_openChart 0 0
   have hz (k : Fin 3) : oddAffine s actualInput firstRoot secondRoot h k i j=0 :=
-    (Receiving.Worker11.odd_support _).mp
+    (Receiving.PhysicalParityTransport.odd_support _).mp
       (Receiving.FinalRemainder.odd_slots o h k) i j hij
   simp [N,liftAffine,Matrix.add_apply,Matrix.smul_apply,Matrix.map_apply,hz]
 
@@ -196,12 +196,12 @@ theorem E_even : Even8 E := by
   apply CrossProjectorBinding.even8_mul
   · exact even_lift_add f _ _ d
       (SourceAffineBinding.reference_even base secondRoot)
-      (Receiving.Worker11.refU_even base o.graph.physical secondRoot
+      (Receiving.PhysicalParityTransport.refU_even base o.graph.physical secondRoot
         (OrderedCoverPhysicalUnits.donor_reference 0) o.gramR)
   · rw [J0_binding]
     exact even_lift_add f _ _ c
       (CubicBalance.even_inv (SourceAffineBinding.reference_even base firstRoot) o.refL)
-      (Receiving.Worker11.refJ1_even base o.graph.physical firstRoot
+      (Receiving.PhysicalParityTransport.refJ1_even base o.graph.physical firstRoot
         (OrderedCoverPhysicalUnits.donor_reference 0) o.refL o.gramL)
 
 theorem E_block_binding (g : Fin 2) :
@@ -211,7 +211,7 @@ theorem E_block_binding (g : Fin 2) :
     let o := OrderedCoverPhysicalUnits.actual_openChart 0 0
     exact even_lift_add f _ _ d
       (SourceAffineBinding.reference_even base secondRoot)
-      (Receiving.Worker11.refU_even base o.graph.physical secondRoot
+      (Receiving.PhysicalParityTransport.refU_even base o.graph.physical secondRoot
         (OrderedCoverPhysicalUnits.donor_reference 0) o.gramR)
   have hp := CrossProjectorBinding.blockAt8_left Hm (J 0) he g g
   change block E g=block Hm g*block (J 0) g at hp

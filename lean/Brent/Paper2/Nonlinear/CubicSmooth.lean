@@ -1,6 +1,5 @@
 import Brent.Paper2.Residual.ModularMinor
 import Brent.Paper2.Residual.InverseReplay
-import Mathlib.Tactic
 import Brent.Paper2.Closure
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic

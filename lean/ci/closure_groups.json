@@ -20,12 +20,15 @@
   {
     "name": "physical-receiving-anchor",
     "targets": [
-      "Brent.Paper2.Nonlinear.ReceivingAnchor"
+      "Brent.Paper2.Nonlinear.ReceivingAnchor",
+      "Brent.Paper2.Nonlinear.PhysicalReference"
     ],
     "audits": [
       "PhysicalReceivingMapAudit",
       "ReceivingAnchorAudit",
-      "ActualAnchorPartitionAudit"
+      "ActualAnchorPartitionAudit",
+      "PhysicalAnchorBindingAudit",
+      "PhysicalReferenceAudit"
     ]
   },
   {
@@ -195,6 +198,51 @@
     ],
     "audits": [
       "CrossRankReferenceAudit"
+    ]
+  },
+  {
+    "name": "cross-first-root-upper-rank",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank00"
+    ],
+    "audits": [
+      "CrossFirstRootUpperRankAudit"
+    ]
+  },
+  {
+    "name": "cross-first-root-lower-rank",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank01"
+    ],
+    "audits": [
+      "CrossFirstRootLowerRankAudit"
+    ]
+  },
+  {
+    "name": "cross-second-root-upper-rank",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank10"
+    ],
+    "audits": [
+      "CrossSecondRootUpperRankAudit"
+    ]
+  },
+  {
+    "name": "cross-second-root-lower-rank",
+    "targets": [
+      "Brent.Paper2.Nonlinear.CrossRank11"
+    ],
+    "audits": [
+      "CrossSecondRootLowerRankAudit"
+    ]
+  },
+  {
+    "name": "odd-ruling-rank",
+    "targets": [
+      "Brent.Paper2.Nonlinear.OddRulingRank"
+    ],
+    "audits": [
+      "OddRulingRankAudit"
     ]
   }
 ]

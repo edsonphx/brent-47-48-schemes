@@ -157,10 +157,10 @@ end Ring
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 def refJet (b : GraphBase K) (p l m : K) : JM :=
-  matrixJet (rPoly b) l (Worker04.velocity p l m)
+  matrixJet (rPoly b) l (MovingRulingRootJets.velocity p l m)
 
 def Ujet (b : GraphBase K) (p l m : K) : JM :=
-  Linv b l (Worker04.velocity p l m)*dj (PhysicalReference.weightedZ b) 0
+  Linv b l (MovingRulingRootJets.velocity p l m)*dj (PhysicalReference.weightedZ b) 0
 
 def chartBlock (a : JM (K:=K)) (g : Fin 2) :
     Mat (DualNumber K) 4 :=
@@ -183,9 +183,9 @@ def physicalOddAffine (b : GraphBase K) (p l m : K) (h : Fin 2) :
 def inverseAffineJet (b : GraphBase K) (p l m : K) (ch : Fin 2) :
     Fin 3 → JM (K:=K) :=
   if ch=0 then
-    ![J0jet b l (Worker04.velocity p l m),J1jet b l (Worker04.velocity p l m),0]
+    ![J0jet b l (MovingRulingRootJets.velocity p l m),J1jet b l (MovingRulingRootJets.velocity p l m),0]
   else
-    ![J0jet b m (Worker04.velocity p m l),0,J1jet b m (Worker04.velocity p m l)]
+    ![J0jet b m (MovingRulingRootJets.velocity p m l),0,J1jet b m (MovingRulingRootJets.velocity p m l)]
 
 def oddCoeffJet (b : GraphBase K) (p l m : K) (ch : Fin 2)
     (i j : Fin 8) : CubicReduction.Coeff (DualNumber K) :=
@@ -193,7 +193,7 @@ def oddCoeffJet (b : GraphBase K) (p l m : K) (ch : Fin 2)
     (inverseAffineJet b p l m ch) (physicalOddAffine b p l m 1) i j
 
 def pivotInv (q : CubicReduction.Coeff (DualNumber K)) : DualNumber K :=
-  Worker17.reciprocal q.ccd.fst q.ccd.snd
+  MovingRootInverseJets.reciprocal q.ccd.fst q.ccd.snd
 
 theorem pivot_cancel (q : CubicReduction.Coeff (DualNumber K))
     (hq : q.ccd.fst≠0) : q.ccd*pivotInv q=1 := by
@@ -202,8 +202,8 @@ theorem pivot_cancel (q : CubicReduction.Coeff (DualNumber K))
   rw [pivotInv]
   calc
     _ = (⟨q.ccd.fst,q.ccd.snd⟩ : DualNumber K)*
-        Worker17.reciprocal q.ccd.fst q.ccd.snd := by rw [← he]
-    _ = 1 := Worker17.reciprocal_right _ _ hq
+        MovingRootInverseJets.reciprocal q.ccd.fst q.ccd.snd := by rw [← he]
+    _ = 1 := MovingRootInverseJets.reciprocal_right _ _ hq
 
 def reduceJet (n q : CubicReduction.Coeff (DualNumber K)) :
     CubicReduction.Coeff (DualNumber K) :=

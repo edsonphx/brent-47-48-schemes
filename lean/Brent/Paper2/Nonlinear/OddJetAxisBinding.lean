@@ -14,7 +14,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 theorem L_cancel_left (b : GraphBase K) (x v : K)
     (hL : (Lfull b x).det≠0) :
     Linv b x v*Ljet b x v=1 := by
-  rw [Linv,Worker17.inverseJet,Ljet,Worker14.l_jet,dj_mul,inv_left _ hL]
+  rw [Linv,MovingRootInverseJets.inverseJet,Ljet,MovingPfaffianAdjugate.l_jet,dj_mul,inv_left _ hL]
   have h : inv (Lfull b x)*(v • ActualDonorDivision.Lrow b 1)+
       (-(inv (Lfull b x)*(v • ActualDonorDivision.Lrow b 1)*
         inv (Lfull b x)))*Lfull b x=0 := by
@@ -33,8 +33,8 @@ theorem physicalT_eq (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hRatio : Ea b+p*Ec b=0)
     (hn : p*cg b.physical+b.A*p^2-1≠0)
     (hL : (Lfull b l).det≠0) (h : Fin 2) :
-    Tjet b p l (Worker04.velocity p l m) h=physicalT b p l m h := by
-  let v := Worker04.velocity p l m
+    Tjet b p l (MovingRulingRootJets.velocity p l m) h=physicalT b p l m h := by
+  let v := MovingRulingRootJets.velocity p l m
   have hE := E_cancel b p l v (moving_E_unit b p l m hne hs hp hn)
   unfold Tjet
   rw [physical_F_binding b u p l m hne hs hp hd hQ href hr he hRatio h,
@@ -43,8 +43,8 @@ theorem physicalT_eq (b : GraphBase K) (u : GraphReflection.GraphOpen b)
 
 def physicalQuadratic (b : GraphBase K) (p l m : K) : JM :=
   let T := physicalT b p l m
-  let J0 := J0jet b l (Worker04.velocity p l m)
-  let J1 := J1jet b l (Worker04.velocity p l m)
+  let J0 := J0jet b l (MovingRulingRootJets.velocity p l m)
+  let J1 := J1jet b l (MovingRulingRootJets.velocity p l m)
   let N := Rconst b
   T 0*J0*T 1+T 0*J1*N 1+N 0*J1*T 1-
     (T 1*J0*T 0+T 1*J1*N 0+N 1*J1*T 0)
@@ -73,14 +73,14 @@ theorem physical_k2_jet (b : GraphBase K) (u : GraphReflection.GraphOpen b)
     (hn : p*cg b.physical+b.A*p^2-1≠0)
     (hR : (PhysicalReference.refR b l).det≠0)
     (hL : (Lfull b l).det≠0) :
-    let v := Worker04.velocity p l m
+    let v := MovingRulingRootJets.velocity p l m
     matrixJet (k2Poly b p) l v=
       (Ejet b p l v^2*Pjet b l v) •
         (Ljet b l v*physicalQuadratic b p l m) := by
   dsimp only
   rw [moving_k2_clearing b p l m hne hs hp hn hR hL]
   have ht (h : Fin 2) :
-      Tjet b p l (Worker04.velocity p l m) h=physicalT b p l m h :=
+      Tjet b p l (MovingRulingRootJets.velocity p l m) h=physicalT b p l m h :=
     physicalT_eq b u p l m hne hs hp hd hQ href hr he hRatio hn hL h
   unfold axisJet physicalQuadratic
   rw [ht 0,ht 1]

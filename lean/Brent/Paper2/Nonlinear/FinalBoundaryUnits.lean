@@ -146,12 +146,12 @@ theorem actual_donor_mix_unit {b : GraphBase K} {v : Input K} {l m : K}
   let B := (mixLeft s l m 3+line1 a e*mixRight s l m 3) • M 2-
     (mixLeft s l m 1+line1 a e*mixRight s l m 1) • M 3
   have he : e≠0 := (mix_nonzero o).2
-  have hd : d=partner a e c := Worker15.boundary_coordinate _ _ _ _ he
+  have hd : d=partner a e c := FiniteBoundaryCubic.boundary_coordinate _ _ _ _ he
     (by simpa [combined,a,e,mul_comm,add_assoc] using hl)
   have hline0 := ModularRegularAt.div C (ModularRegularAt.neg C
-    (ModularRegularAt.one C)) h.e Worker15.witness_em_unit
+    (ModularRegularAt.one C)) h.e FiniteBoundaryCubic.witness_em_unit
   have hline1 := ModularRegularAt.div C (ModularRegularAt.neg C h.a)
-    h.e Worker15.witness_em_unit
+    h.e FiniteBoundaryCubic.witness_em_unit
   have hA : MatAt C A donorA := matrix_sub C
     (matrix_smul C (ModularRegularAt.mul C hline0 hD.right3) hD.D2)
     (matrix_smul C (ModularRegularAt.mul C hline0 hD.right1) hD.D3)
@@ -188,7 +188,7 @@ theorem actual_odd1_unit {b : GraphBase K} {v : Input K} {l m : K}
   have hL : (L s v).det≠0 := by
     rw [L,cache_eq,Matrix.det_mul]
     exact mul_ne_zero o.Qunit hInv
-  rw [Worker06.finite_boundary_binding s v l m c d 1 hd hl,leadingNorm,
+  rw [FiniteOddBoundary.finite_boundary_binding s v l m c d 1 hd hl,leadingNorm,
     Matrix.det_mul,Matrix.det_mul]
   exact mul_ne_zero (mul_ne_zero hL
     (actual_donor_mix_unit C o h hD c d hl hz)) hd

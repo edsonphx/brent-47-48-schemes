@@ -105,12 +105,12 @@ theorem direction_transport {x : K} {a : E}
       transportMatrix C f h.u=movingLref (physicalBase o) z dz*
       movingU (physicalBase o) z dz :=
     ht.trans (movingU_pairing (physicalBase o) z dz hz).symm
-  let Ginv := Worker17.inverseJet
+  let Ginv := MovingRootInverseJets.inverseJet
     ((refR (physicalBase o) z).transpose*PhysicalSource.Om (physicalBase o).physical)
     ((dz • PhysicalSource.R (physicalBase o).physical 1).transpose*
       PhysicalSource.Om (physicalBase o).physical)
   have hinv : Ginv*movingLref (physicalBase o) z dz=1 := by
-    change Worker17.inverseJet _ _*dj _ _=1
+    change MovingRootInverseJets.inverseJet _ _*dj _ _=1
     rw [JetSpectral.inverseJet_left _ _ hz,JetSpectral.dj_one]
   have hc := congrArg (fun M : Jet8 (L o) => Ginv*M) hp
   simpa only [← mul_assoc,hinv,one_mul] using hc

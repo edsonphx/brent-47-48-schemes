@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualCubicClosure
-import Brent.Paper2.Nonlinear.Worker10
+import Brent.Paper2.Nonlinear.RightChartNumeratorTransport
 import Brent.Paper2.Nonlinear.CrossProjectorBinding
 
 /-! Actual five-term cross remainders, in the same coordinate order
@@ -54,7 +54,7 @@ theorem mix_nonzero {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
     mixLeft (EtaArchive.actualSource b) l m 0≠0 ∧
     mixRight (EtaArchive.actualSource b) l m 0≠0 := by
-  obtain ⟨h1,h2⟩ := Worker19.actual_mix_units_iff b v l m o.graph
+  obtain ⟨h1,h2⟩ := GraphMixingObstruction.actual_mix_units_iff b v l m o.graph
     o.donor o.ruling o.p0 o.sum o.prod o.distinct o.mobius
   exact ⟨h1.mpr o.ec,h2.mpr o.ec⟩
 
@@ -68,7 +68,7 @@ theorem cross_ratio {b : GraphBase K} {v : Input K} {l m : K}
   have hS := S_factor s v l m o.sum o.prod
   have hSu := S_unit s v l m hS o.shiftL o.shiftR
   obtain ⟨ha,hb⟩ := mix_nonzero o
-  exact Worker12.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
+  exact FiniteBoundaryCrossReduction.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
     (donorRefUnit b o.graph.physical o.donor)
     (ActualRulingRatio.cgDen_ne b o.graph) o.r o.refL o.gramL o.gramR
     o.Qunit o.shiftL o.shiftR ha hb i j
@@ -76,7 +76,7 @@ theorem cross_ratio {b : GraphBase K} {v : Input K} {l m : K}
 theorem right_ratio {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : Fin 2) (i j : Fin 8) :
     let s := EtaArchive.actualSource b
-    let n := Worker10.rightCross s v l m h i j
+    let n := RightChartNumeratorTransport.rightCross s v l m h i j
     n.ccd*mixRight s l m 0=n.cdd*mixLeft s l m 0 := by
   dsimp only
   let s := EtaArchive.actualSource b
@@ -86,7 +86,7 @@ theorem right_ratio {b : GraphBase K} {v : Input K} {l m : K}
   have h1 := mix_swap s l m o.distinct
   have h2 := mix_swap s m l o.distinct.symm
   rw [← h2, h1] at ht
-  rw [Worker10.rightCross_swap s v l m o.distinct h i j]
+  rw [RightChartNumeratorTransport.rightCross_swap s v l m o.distinct h i j]
   exact ht.symm
 
 def leftReduced (b : GraphBase K) (v : Input K) (l m : K)
@@ -96,7 +96,7 @@ def leftReduced (b : GraphBase K) (v : Input K) (l m : K)
 
 def rightReduced (b : GraphBase K) (v : Input K) (l m : K)
     (h : Fin 2) (i j : Fin 8) : CubicReduction.Coeff K :=
-  CubicReduction.reduce (Worker10.rightCross (EtaArchive.actualSource b) v l m h i j)
+  CubicReduction.reduce (RightChartNumeratorTransport.rightCross (EtaArchive.actualSource b) v l m h i j)
     (chartCoeff b l m)
 
 def Five (n : CubicReduction.Coeff K) : Prop :=
@@ -106,16 +106,16 @@ theorem left_five {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (hq : (chartCoeff b l m).ccd≠0)
     (h : Fin 2) (i j : Fin 8) : Five (leftReduced b v l m h i j) := by
   obtain ⟨hc,hd,hm⟩ := cubic_coeffs o
-  obtain ⟨hn0,hn1⟩ := Worker09.cross_pure (EtaArchive.actualSource b) v l m h i j
-  exact Worker12.five_reduced _ _ _ _ (mix_nonzero o).1 hq hn0 hn1 hc hd
+  obtain ⟨hn0,hn1⟩ := OddBoundaryLeadingCross.cross_pure (EtaArchive.actualSource b) v l m h i j
+  exact FiniteBoundaryCrossReduction.five_reduced _ _ _ _ (mix_nonzero o).1 hq hn0 hn1 hc hd
     (cross_ratio o h i j) hm
 
 theorem right_five {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (hq : (chartCoeff b l m).ccd≠0)
     (h : Fin 2) (i j : Fin 8) : Five (rightReduced b v l m h i j) := by
   obtain ⟨hc,hd,hm⟩ := cubic_coeffs o
-  obtain ⟨hn0,hn1⟩ := Worker10.rightCross_pure (EtaArchive.actualSource b) v l m h i j
-  exact Worker12.five_reduced _ _ _ _ (mix_nonzero o).1 hq hn0 hn1 hc hd
+  obtain ⟨hn0,hn1⟩ := RightChartNumeratorTransport.rightCross_pure (EtaArchive.actualSource b) v l m h i j
+  exact FiniteBoundaryCrossReduction.five_reduced _ _ _ _ (mix_nonzero o).1 hq hn0 hn1 hc hd
     (right_ratio o h i j) hm
 
 def fiveVector (n : CubicReduction.Coeff K) : Fin 5 → K :=
@@ -184,7 +184,7 @@ theorem right_eval {b : GraphBase K} {v : Input K} {l m : K}
   have h0 := SourceReceiverBaseline.constant_cross b o.graph.physical
     o.donor hR hO m l o.refR (oddIndex h)
   rw [comm_expand _ _ _ c d h0 i j]
-  change CubicReduction.eval (Worker10.rightCross _ v l m h i j) c d=_
+  change CubicReduction.eval (RightChartNumeratorTransport.rightCross _ v l m h i j) c d=_
   rw [CubicReduction.eval_reduce _ _ c d hz]
   change CubicReduction.eval (rightReduced b v l m h i j) c d=_
   rw [five_eval _ (right_five o hq h i j)]

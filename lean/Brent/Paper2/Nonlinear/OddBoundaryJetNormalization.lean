@@ -16,7 +16,7 @@ open Receiving.CrossBoundary (jetFst mixLeftJet_fst mixRightJet_fst)
 open Receiving.OddBoundary
 open Receiving.FinalBoundary (q0 q1 q2 actualValue)
 open Receiving.FinalBoundaryTransfer (line0 line1)
-open Receiving.Worker17 (reciprocal)
+open Receiving.MovingRootInverseJets (reciprocal)
 noncomputable section
 local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
 variable (o : Fin 2)

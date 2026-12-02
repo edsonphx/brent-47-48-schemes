@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.ActualOddInfinity
 
-namespace Brent.Paper2.Nonlinear.Receiving.Worker09
+namespace Brent.Paper2.Nonlinear.Receiving.OddBoundaryLeadingCross
 open PhysicalSource ActualNumerators ActualOddInfinity
 open PhysicalReference (refU refR refJ1 refB)
 open DonorCompatibility (commute_inverse)
@@ -76,4 +76,4 @@ theorem cross_pure (s : Source K) (v : Input K) (l m : K)
     simp [crossCoeff,commCoeff,ActualCubic.difference,tripleCoeff,
       evenAffine,inverseAffine]
 
-end Brent.Paper2.Nonlinear.Receiving.Worker09
+end Brent.Paper2.Nonlinear.Receiving.OddBoundaryLeadingCross

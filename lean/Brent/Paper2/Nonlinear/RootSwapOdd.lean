@@ -51,7 +51,7 @@ theorem left_vector_zero (n : CubicReduction.Coeff F)
 theorem reduced_swap_zero (n q : CubicReduction.Coeff F)
     (h0 : q.ccd≠0) (h1 : q.cdd≠0)
     (hz : CubicReduction.reduce n q=zeroCoeff) :
-    CubicReduction.reduce (Worker10.swapCoeff n) (Worker10.swapCoeff q)=zeroCoeff := by
+    CubicReduction.reduce (RightChartNumeratorTransport.swapCoeff n) (RightChartNumeratorTransport.swapCoeff q)=zeroCoeff := by
   have he := congrArg (fun a : CubicReduction.Coeff F => a.cdd) hz
   change n.cdd-(n.ccd/q.ccd)*q.cdd=0 at he
   have hh := sub_eq_zero.mp he
@@ -100,9 +100,9 @@ theorem odd_right_zero_of_swapped_left {b : GraphBase F} {v : Input F}
   have h1 : (ActualCubic.chartCoeff b m l).cdd≠0 := by
     rw [chartCoeff_swap o]
     exact hp
-  change CubicReduction.reduce (Worker10.rightOdd (EtaArchive.actualSource b)
+  change CubicReduction.reduce (RightChartNumeratorTransport.rightOdd (EtaArchive.actualSource b)
     v l m i j) (ActualCubic.chartCoeff b l m)=zeroCoeff
-  rw [Worker10.rightOdd_swap _ _ _ _ o.distinct,chartCoeff_swap o.swapped]
+  rw [RightChartNumeratorTransport.rightOdd_swap _ _ _ _ o.distinct,chartCoeff_swap o.swapped]
   exact reduced_swap_zero _ _ h0 h1 hz
 
 end Algebra

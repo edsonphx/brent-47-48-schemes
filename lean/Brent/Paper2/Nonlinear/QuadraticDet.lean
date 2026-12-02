@@ -126,7 +126,7 @@ theorem actual_pure_quadratic (b : GraphBase K) (u : UnitOpen b.physical)
     simpa using quad_scale (m-l) (1 : K) A B
   constructor
   · simp only [chartCoeff,difference,cc_eq_quad,chartConstant_eq,
-      block_smul,Worker08.block_neg,quad_neg_right,hs]
+      block_smul,CubicRootExchange.block_neg,quad_neg_right,hs]
     rw [pure_quadratic_polarization b u hd hc hr l hlR hlL,sub_self]
   · simp only [chartCoeff,difference,dd_eq_quad,chartConstant_eq,
       block_smul,hs]
