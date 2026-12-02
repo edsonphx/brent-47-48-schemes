@@ -260,6 +260,20 @@ theorem reduceJet_fst (n q : CubicReduction.Coeff (DualNumber K)) :
   simp [CubicReduction.mapCoeff,scalarJetInv,jetFst_apply,
     TrivSqZeroExt.fst_mul,div_eq_mul_inv]
 
+/-- The common pivot vanishes as a dual number, not merely after
+projection to the graph. Thus both its value and its derivative
+are absent from the packed five-monomial coefficient vector. -/
+theorem reduceJet_ccd_zero (n q : CubicReduction.Coeff (DualNumber K))
+    (hq : q.ccd.fst≠0) : (reduceJet n q).ccd=0 := by
+  have hi : q.ccd*scalarJetInv q.ccd.fst q.ccd.snd=1 := by
+    have he : q.ccd=(⟨q.ccd.fst,q.ccd.snd⟩ : DualNumber K) := by
+      apply TrivSqZeroExt.ext <;> rfl
+    conv_lhs => rw [he]
+    exact scalarJetInv_mul _ _ hq
+  change n.ccd-(n.ccd*scalarJetInv q.ccd.fst q.ccd.snd)*q.ccd=0
+  rw [mul_assoc,mul_comm (scalarJetInv q.ccd.fst q.ccd.snd) q.ccd,hi,
+    mul_one,sub_self]
+
 theorem reduceJet_on_cubic (n q : CubicReduction.Coeff (DualNumber K))
     (c d : DualNumber K) (hz : CubicReduction.eval q c d=0) :
     CubicReduction.eval (reduceJet n q) c d=CubicReduction.eval n c d :=
@@ -277,6 +291,17 @@ theorem movingReduced_fst (b : GraphBase K) (p l m : K) (h s : Fin 2)
   rw [movingReduced,reduceJet_fst,movingRaw_fst b p l m h s i j a d hQ,
     movingCubic_fst]
   fin_cases s <;> rfl
+
+/-- The physical field pivot certificate suffices for the dual
+common-pivot cancellation in either chart and every matrix entry. -/
+theorem movingReduced_ccd_zero (b : GraphBase K) (p l m : K)
+    (h s : Fin 2) (i j : Fin 8)
+    (hq : (ActualCubic.chartCoeff b l m).ccd≠0) :
+    (movingReduced b p l m h s i j).ccd=0 := by
+  apply reduceJet_ccd_zero
+  have he := congrArg CubicReduction.Coeff.ccd (movingCubic_fst b p l m)
+  change (movingCubic b p l m).ccd.fst=(ActualCubic.chartCoeff b l m).ccd at he
+  exact he.symm ▸ hq
 
 def jetFive (n : CubicReduction.Coeff (DualNumber K)) : Fin 5 → K :=
   ![n.c.snd,n.d.snd,n.cc.snd,n.cd.snd,n.dd.snd]
