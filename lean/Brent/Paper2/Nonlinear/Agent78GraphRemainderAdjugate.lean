@@ -9,7 +9,7 @@ namespace Brent.Paper2.Nonlinear.Receiving.Agent78GraphRemainder
 open PhysicalSource CubicBalance Agent35CrossComplement
 open ActualDonorCancellation ActualDonorDivision
 open DonorDivisionActualCoefficients DonorDivisionPolynomial DonorDivisionBoundary
-open ActualMixedCubic (block_inv)
+open ActualMixedCubic (block_inv block_det_ne)
 open SpectralCofactorSource (adj4 adj4_inverse)
 noncomputable section
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
