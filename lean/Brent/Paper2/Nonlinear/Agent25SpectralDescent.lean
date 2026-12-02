@@ -100,7 +100,7 @@ theorem free_coefficients {b : GraphBase K} {v : Input K} {l m : K}
     SmallDet.c3 (blk T 0)=SmallDet.c3 (blk T 1) ∧
     SmallDet.c1 (blk T 0)=SmallDet.c1 (blk T 1) ∧
     SmallDet.c2 (blk T 0)-SmallDet.c2 (blk T 1)=
-      f ((PhysicalSource.block (refR b l) 0).det⁻¹)*detGap (M-H) := by
+      f ((block (refR b l) 0).det⁻¹)*detGap (M-H) := by
   dsimp only
   let f : K →+* Free K := MvPolynomial.C
   let c := MvPolynomial.X i
@@ -113,7 +113,7 @@ theorem free_coefficients {b : GraphBase K} {v : Input K} {l m : K}
   let U := H*I
   let q := referenceQ f b l c
   let r := referenceQ f b m d
-  let e := f ((PhysicalSource.block (refR b l) 0).det⁻¹)
+  let e := f ((block (refR b l) 0).det⁻¹)
   have hd := CubicBalance.donorRefUnit b o.graph.physical o.donor
   have hc := ActualRulingRatio.cgDen_ne b o.graph
   have hH := referenceH_even f b o.graph.physical l c hd o.gramL
