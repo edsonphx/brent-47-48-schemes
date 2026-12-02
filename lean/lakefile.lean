@@ -155,3 +155,9 @@ lean_lib RulingGraphNumeratorAudit
 
 @[default_target]
 lean_lib RulingMatrixUnitsAudit
+
+@[default_target]
+lean_lib QuarticCoefficientSamplingAudit
+
+@[default_target]
+lean_lib GraphCofactorPolarizationAudit
