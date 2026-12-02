@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.Agent72MarkedOddNumerator
+import Brent.Paper2.Nonlinear.Agent95MarkedDefect1
 
 /-! Root-free reduction of the marked odd evaluation. A new cyclic
 generator eliminates the constant companion-root coefficient once
@@ -102,53 +102,8 @@ places the second odd matrix in the root-free cyclic centralizer.
 Both physical commutators then vanish in the original formal field. -/
 theorem constant_defect_of_linear (ha : Agent66Completion.SingleAxis)
     (h1 : defect1=0) : defect0=0 := by
-  have hZB := cross_of_single_axis ha
-  have hiB := Agent65CyclicClosure.inverse_commutes normMatrix B
-    norm_nonzero (norm_commutes B hZB)
-  have hiZ := Agent65CyclicClosure.inverse_commutes normMatrix Z
-    norm_nonzero (norm_commutes Z (Commute.refl Z))
-  have hGB : Commute rootFreeGenerator B := by
-    show (B*inv normMatrix)*B=B*(B*inv normMatrix)
-    rw [mul_assoc,hiB.eq,← mul_assoc]
-  have hGZ : Commute rootFreeGenerator Z := by
-    show (B*inv normMatrix)*Z=Z*(B*inv normMatrix)
-    calc
-      _ = B*(inv normMatrix*Z) := by noncomm_ring
-      _ = B*(Z*inv normMatrix) := by rw [hiZ.eq]
-      _ = (B*Z)*inv normMatrix := by noncomm_ring
-      _ = (Z*B)*inv normMatrix := by rw [hZB.eq]
-      _ = _ := by noncomm_ring
-  have he : B*adjNorm*C=C*adjNorm*B := sub_eq_zero.mp h1
-  rw [adjNorm,ActualReceiverRemainder.adj_eq_scaled _ norm_nonzero] at he
-  simp only [Matrix.mul_smul,Matrix.smul_mul] at he
-  have he' : B*inv normMatrix*C=C*inv normMatrix*B := by
-    ext i j
-    have hij := congrArg (fun X : FM => X i j) he
-    simp only [Matrix.smul_apply,smul_eq_mul] at hij
-    exact mul_left_cancel₀ norm_nonzero hij
-  have hGC : Commute rootFreeGenerator C := by
-    show B*inv normMatrix*C=C*(B*inv normMatrix)
-    rw [he',mul_assoc,hiB.eq]
-  have hBC := Agent65CyclicClosure.cyclic_centralizer_commutes
-    rootFreeGenerator B C rootFree_cyclic hGB hGC
-  have hZC := Agent65CyclicClosure.cyclic_centralizer_commutes
-    rootFreeGenerator Z C rootFree_cyclic hGZ hGC
-  have hTC := adj_commutes C hZC
-  have hTB := adj_commutes B hZB
-  apply sub_eq_zero.mpr
-  change B*Z*adjNorm*C=C*Z*adjNorm*B
-  calc
-    _ = B*Z*(adjNorm*C) := by noncomm_ring
-    _ = B*Z*(C*adjNorm) := by rw [hTC.eq]
-    _ = B*(Z*C)*adjNorm := by noncomm_ring
-    _ = B*(C*Z)*adjNorm := by rw [hZC.eq]
-    _ = (B*C)*Z*adjNorm := by noncomm_ring
-    _ = (C*B)*Z*adjNorm := by rw [hBC.eq]
-    _ = C*(B*Z)*adjNorm := by noncomm_ring
-    _ = C*(Z*B)*adjNorm := by rw [hZB.eq]
-    _ = C*Z*(B*adjNorm) := by noncomm_ring
-    _ = C*Z*(adjNorm*B) := by rw [hTB.eq]
-    _ = _ := by noncomm_ring
+  exact Agent95MarkedDefect1.defect0_of_cross_defect1
+    (Agent46FinalTheorem.one_cross (Agent66Completion.one_axes_of_single ha)) h1
 
 theorem marked_odd_of_single_coefficient
     (ha : Agent66Completion.SingleAxis) (h1 : defect1=0) :
@@ -158,8 +113,7 @@ theorem marked_odd_of_single_coefficient
 theorem dimension_rank_of_single_coefficient
     (ha : Agent66Completion.SingleAxis) (h1 : defect1=0) :
     ringKrullDim DPS48LocalRing=151 ∧ actualJacobian.rank=2153 :=
-  Agent66Completion.dimension_rank_of_single_axis_left_evaluation ha
-    (marked_odd_of_single_coefficient ha h1)
+  Agent95MarkedDefect1.dimension_rank_of_single_axis_defect1 ha h1
 
 end
 end Brent.Paper2.Nonlinear.Agent72MarkedOdd
