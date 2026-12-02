@@ -831,5 +831,15 @@
     "audits": [
       "ActualDonorDivisionAudit"
     ]
+  },
+  {
+    "name": "relative-receiving-root",
+    "targets": [
+      "Brent.Paper2.Residual.RelativeReceivingRoot"
+    ],
+    "audits": [
+      "RelativeMovingRegularAudit",
+      "RelativeReceivingRootAudit"
+    ]
   }
 ]
