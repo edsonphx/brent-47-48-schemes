@@ -8,7 +8,7 @@ need only be a constant matrix times D=1+pX. This uses the exact affine
 physical numerator and does not use quadratic ruling closure. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent73CubicRulingClosure
 open PhysicalSource ActualDonorCancellation ActualOddRulingDegree
-open ActualAffineInverse CubicBalance
+open ActualAffineInverse CubicBalance ActualCrossReduction
 open PhysicalReference (rulingRatio)
 noncomputable section
 variable {F : Type*} [Field F] [CharZero F] [DecidableEq F]
