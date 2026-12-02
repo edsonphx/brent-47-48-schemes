@@ -50,6 +50,7 @@ import FrameContractionAudit
 import AdjugatePencilCoefficientsAudit
 import AdjugatePencilGaugeAudit
 import Lean.Util.CollectAxioms
+import PhysicalReferenceUnitsAudit
 
 /-! Transitive trust and production naming gates for imported Brent declarations.
 
