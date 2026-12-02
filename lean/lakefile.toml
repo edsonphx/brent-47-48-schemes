@@ -244,3 +244,6 @@ name = "QuarticQuadraticRemainderAudit"
 
 [[lean_lib]]
 name = "QuadraticRemainderUnitsAudit"
+
+[[lean_lib]]
+name = "CubicAdjugatePolarizationAudit"

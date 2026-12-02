@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CubicDeterminantCoefficients
 import Brent.Paper2.Nonlinear.CubicBalance
 import Brent.Paper2.Nonlinear.CubicReduction
 
@@ -9,76 +10,6 @@ namespace Brent.Paper2.Nonlinear.Receiving.ActualCubic
 open PhysicalSource CubicBalance
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def rowDet (A B C : M4 (K:=K)) (r : Fin 4 → Fin 3) : K :=
-  SmallDet.det4 (fun i j => if r i=0 then A i j else if r i=1 then B i j else C i j)
-
-def coeff (A B C : M4 (K:=K)) : CubicReduction.Coeff K :=
-  ⟨
-    rowDet A B C ![1,0,0,0]+
-      rowDet A B C ![0,1,0,0]+
-      rowDet A B C ![0,0,1,0]+
-      rowDet A B C ![0,0,0,1],
-    rowDet A B C ![2,0,0,0]+
-      rowDet A B C ![0,2,0,0]+
-      rowDet A B C ![0,0,2,0]+
-      rowDet A B C ![0,0,0,2],
-    rowDet A B C ![1,1,0,0]+
-      rowDet A B C ![1,0,1,0]+
-      rowDet A B C ![0,1,1,0]+
-      rowDet A B C ![1,0,0,1]+
-      rowDet A B C ![0,1,0,1]+
-      rowDet A B C ![0,0,1,1],
-    rowDet A B C ![2,1,0,0]+
-      rowDet A B C ![1,2,0,0]+
-      rowDet A B C ![2,0,1,0]+
-      rowDet A B C ![0,2,1,0]+
-      rowDet A B C ![1,0,2,0]+
-      rowDet A B C ![0,1,2,0]+
-      rowDet A B C ![2,0,0,1]+
-      rowDet A B C ![0,2,0,1]+
-      rowDet A B C ![0,0,2,1]+
-      rowDet A B C ![1,0,0,2]+
-      rowDet A B C ![0,1,0,2]+
-      rowDet A B C ![0,0,1,2],
-    rowDet A B C ![2,2,0,0]+
-      rowDet A B C ![2,0,2,0]+
-      rowDet A B C ![0,2,2,0]+
-      rowDet A B C ![2,0,0,2]+
-      rowDet A B C ![0,2,0,2]+
-      rowDet A B C ![0,0,2,2],
-    rowDet A B C ![1,1,1,0]+
-      rowDet A B C ![1,1,0,1]+
-      rowDet A B C ![1,0,1,1]+
-      rowDet A B C ![0,1,1,1],
-    rowDet A B C ![2,1,1,0]+
-      rowDet A B C ![1,2,1,0]+
-      rowDet A B C ![1,1,2,0]+
-      rowDet A B C ![2,1,0,1]+
-      rowDet A B C ![1,2,0,1]+
-      rowDet A B C ![2,0,1,1]+
-      rowDet A B C ![0,2,1,1]+
-      rowDet A B C ![1,0,2,1]+
-      rowDet A B C ![0,1,2,1]+
-      rowDet A B C ![1,1,0,2]+
-      rowDet A B C ![1,0,1,2]+
-      rowDet A B C ![0,1,1,2],
-    rowDet A B C ![2,2,1,0]+
-      rowDet A B C ![2,1,2,0]+
-      rowDet A B C ![1,2,2,0]+
-      rowDet A B C ![2,2,0,1]+
-      rowDet A B C ![2,0,2,1]+
-      rowDet A B C ![0,2,2,1]+
-      rowDet A B C ![2,1,0,2]+
-      rowDet A B C ![1,2,0,2]+
-      rowDet A B C ![2,0,1,2]+
-      rowDet A B C ![0,2,1,2]+
-      rowDet A B C ![1,0,2,2]+
-      rowDet A B C ![0,1,2,2],
-    rowDet A B C ![2,2,2,0]+
-      rowDet A B C ![2,2,0,2]+
-      rowDet A B C ![2,0,2,2]+
-      rowDet A B C ![0,2,2,2]⟩
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

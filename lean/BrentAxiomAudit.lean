@@ -1,3 +1,4 @@
+import CubicAdjugatePolarizationAudit
 import PolynomialMatrixExtensionAudit
 import QuinticCofactorPencilAudit
 import QuinticCoefficientSamplingAudit

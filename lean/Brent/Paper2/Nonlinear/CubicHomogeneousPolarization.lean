@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CubicDeterminantCoefficients
 import Brent.Paper2.Nonlinear.ActualCubic
 import Brent.Paper2.Nonlinear.FiniteBoundaryCrossReduction
 
@@ -8,9 +9,6 @@ namespace Brent.Paper2.Nonlinear.Receiving.CubicHomogeneousPolarization
 open PhysicalSource CubicBalance ActualCubic ActualNumerators
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def homogeneous (A B : M4 (K:=K)) : K :=
-  (coeff A B 0).ccc
 
 set_option maxHeartbeats 0 in
 theorem homogeneous_expand (A B C : M4 (K:=K)) (c d : K) :
