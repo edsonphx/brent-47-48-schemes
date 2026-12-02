@@ -17,6 +17,8 @@ open Receiving.EtaArchive
 open PhysicalSource (M8)
 noncomputable section
 
+local instance : DecidableEq K := Classical.decEq K
+
 local notation "b" => movingBase
 local notation "b₀" => Receiving.anchorBase
 local notation "g" => Receiving.gauge b
