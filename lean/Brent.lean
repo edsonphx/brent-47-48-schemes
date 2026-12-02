@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorWitnessProduct
 import Brent.Paper2.Residual.ActualAnchorNaturalEntryTransport
 import Brent.Paper2.Residual.ActualAnchorNaturalMinorAssembly
 import Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding

@@ -1175,5 +1175,14 @@
       "ActualAnchorPhysicalEntryBindingAudit",
       "ActualAnchorPowerTableBindingAudit"
     ]
+  },
+  {
+    "name": "physical-witness-literal-product",
+    "targets": [
+      "Brent.Paper2.Residual.ActualAnchorWitnessProduct"
+    ],
+    "audits": [
+      "ActualAnchorWitnessProductAudit"
+    ]
   }
 ]

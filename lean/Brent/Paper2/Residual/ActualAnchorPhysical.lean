@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorWitnessProduct
 import Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding
 import Brent.Paper2.Residual.ActualAnchorAugmentedBorder
 import Brent.Paper2.Residual.ActualAnchorPhysicalData
@@ -440,154 +441,220 @@ set_option maxHeartbeats 0 in
 theorem left_inverse_rows_0 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*0+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*0+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*0+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_1 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*1+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*1+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*1+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_2 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*2+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*2+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*2+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_3 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*3+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*3+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*3+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_4 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*4+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*4+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*4+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_5 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*5+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*5+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*5+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_6 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*6+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*6+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*6+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_7 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*7+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*7+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*7+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_8 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*8+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*8+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*8+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_9 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*9+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*9+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*9+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_10 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*10+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*10+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*10+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_11 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*11+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*11+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*11+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_12 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*12+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*12+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*12+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_13 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*13+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*13+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*13+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_14 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*14+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*14+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*14+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_15 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*15+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*15+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*15+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_16 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*16+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*16+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*16+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_17 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*17+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*17+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*17+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_18 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*18+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*18+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*18+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_19 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*19+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*19+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*19+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_20 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*20+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*20+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*20+o))) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse_rows_21 : ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*21+o)) j =
       (1 : Matrix (Fin 172) (Fin 172) F) (Fin.ofNat 172 (8*21+o)) j := by
-  decide +kernel
+  intro o _ j
+  exact congrFun
+    (congrFun PhysicalWitness.literal_left_inverse_product
+      (Fin.ofNat 172 (8*21+o))) j
 
 theorem left_inverse_rows : ∀ b, b < 22 → ∀ o, o < 8 → ∀ j : Fin 172,
     (leftInverse * litTop) (Fin.ofNat 172 (8*b+o)) j =
