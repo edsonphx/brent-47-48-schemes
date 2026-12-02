@@ -16,11 +16,11 @@ theorem slope_factor (z h d x t : K) :
   unfold graphPhi graphD graphE
   ring
 
-def slopeA (z : K) : Polynomial K := C (z+2)*X
+def slopeA (z : K) : Polynomial K := Polynomial.C (z+2)*Polynomial.X
 def slopeB (z h d : K) : Polynomial K :=
-  C (3*z+4)*X^2+C (2*h*(z+1))*X+C (d*z)
+  Polynomial.C (3*z+4)*Polynomial.X^2+Polynomial.C (2*h*(z+1))*Polynomial.X+Polynomial.C (d*z)
 def slopeC (z h d : K) : Polynomial K :=
-  (C (2*(z+1))*X+C (z*h))*(X^2+C h*X+C d)
+  (Polynomial.C (2*(z+1))*Polynomial.X+Polynomial.C (z*h))*(Polynomial.X^2+Polynomial.C h*Polynomial.X+Polynomial.C d)
 def discPoly (z h d : K) : Polynomial K :=
   monomial 4 (z^2)+monomial 3 (-4*h*z)+
   monomial 2 (4*h^2-2*d*z^2-16*d*z-16*d)+
@@ -96,7 +96,7 @@ theorem disc_not_square (z h d : K)
   let u := q.coeff 2
   let v := q.coeff 1
   let w := q.coeff 0
-  have hform : q=C w+C v*X+C u*X^2 := by
+  have hform : q=Polynomial.C w+Polynomial.C v*Polynomial.X+Polynomial.C u*Polynomial.X^2 := by
     simpa [u,v,w,Finset.sum_range_succ] using
       (Polynomial.as_sum_range_C_mul_X_pow' q (show q.natDegree<3 by omega))
   have hex : q*q=monomial 4 (u^2)+monomial 3 (2*u*v)+
