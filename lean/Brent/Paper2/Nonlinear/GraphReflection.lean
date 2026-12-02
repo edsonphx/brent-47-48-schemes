@@ -42,45 +42,49 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private theorem even_factor (p : Base K) (u : UnitOpen p) :
     Epair p 0=adj (BN p)*evenFactor p := by
+  have hk : p.A + p.T ^ 2 ≠ 0 := u.k
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Epair,E,Eraw,evenFactor,BN,adj,Matrix.mul_apply,
+    simp [Epair,E,Eraw,evenFactor,BN,adj,k,Matrix.mul_apply,
       Fin.sum_univ_two,Fin.ofNat] <;>
-    field_simp [u.A,u.T,u.A1,u.k,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
-    simp [PhysicalSource.L,G,G0,k,f,W] <;> ring
+    field_simp [u.A,u.T,u.A1,hk,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
+    (try simp [PhysicalSource.L,G,G0,k,f,W]) <;> ring_nf <;> simp
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private theorem even_prime_factor (p : Base K) (u : UnitOpen p) :
     p.z • EprimePair p 0=(p.z+2) • (BN p*evenFactor p) := by
+  have hk : p.A + p.T ^ 2 ≠ 0 := u.k
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [EprimePair,Eprime,Eraw,pair,reflectScale,evenFactor,BN,
+    simp [EprimePair,Eprime,Eraw,pair,reflectScale,evenFactor,BN,k,
       Matrix.mul_apply,Matrix.smul_apply,Fin.sum_univ_two,smul_eq_mul,Fin.ofNat] <;>
-    field_simp [u.A,u.T,u.A1,u.k,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
-    simp [PhysicalSource.L,G,G0,k,f,W] <;> ring
+    field_simp [u.A,u.T,u.A1,hk,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
+    (try simp [PhysicalSource.L,G,G0,k,f,W]) <;> ring_nf <;> simp
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private theorem odd_factor (p : Base K) (u : UnitOpen p) :
     Epair p 1=adj (ON p)*oddFactor p := by
+  have hk : p.A + p.T ^ 2 ≠ 0 := u.k
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Epair,E,Eraw,columnSign,oddFactor,ON,adj,Matrix.mul_apply,
+    simp [Epair,E,Eraw,columnSign,oddFactor,ON,adj,k,Matrix.mul_apply,
       Fin.sum_univ_two,Fin.ofNat] <;>
-    field_simp [u.A,u.T,u.A1,u.k,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
-    simp [PhysicalSource.L,G,G0,k,f,W] <;> ring
+    field_simp [u.A,u.T,u.A1,hk,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
+    (try simp [PhysicalSource.L,G,G0,k,f,W]) <;> ring_nf <;> simp
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private theorem odd_prime_factor (p : Base K) (u : UnitOpen p) :
     p.z • EprimePair p 1=(-(p.z+2)) • (ON p*oddFactor p) := by
+  have hk : p.A + p.T ^ 2 ≠ 0 := u.k
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [EprimePair,Eprime,Eraw,pair,reflectScale,oddFactor,ON,
+    simp [EprimePair,Eprime,Eraw,pair,reflectScale,oddFactor,ON,k,
       Matrix.mul_apply,Matrix.smul_apply,Fin.sum_univ_two,smul_eq_mul,Fin.ofNat] <;>
-    field_simp [u.A,u.T,u.A1,u.k,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
-    simp [PhysicalSource.L,G,G0,k,f,W] <;> ring
+    field_simp [u.A,u.T,u.A1,hk,u.w,u.wz,u.z,u.z1,u.z2,u.G] <;>
+    (try simp [PhysicalSource.L,G,G0,k,f,W]) <;> ring_nf <;> simp
 
 private theorem even_adjugate_core (M : M2 (K:=K)) (z : K) :
     (((4*det M*(z+1)^2-tr M*tr M*z*(z+2)-
@@ -137,10 +141,10 @@ private theorem odd_physical_core (p : Base K) :
   rw [odd_numerator,odd_scalar]
   exact odd_adjugate_core (ON p) p.z
 
-/-- All eight even reflection entries, cleared in the original
-physical coordinate polynomials. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+/-- All eight even reflection entries, cleared in the original
+physical coordinate polynomials. -/
 theorem even_reflection (p : Base K) (u : UnitOpen p) :
     VN p*(Epair p 0-EprimePair p 0)=F p • Epair p 0 := by
   have h : p.z • (VN p*(Epair p 0-EprimePair p 0))=
@@ -161,10 +165,10 @@ theorem even_reflection (p : Base K) (u : UnitOpen p) :
   simpa only [Matrix.smul_apply,smul_eq_mul] using
     congrArg (fun M : Matrix (Fin 2) (Fin 4) K => M i j) h
 
-/-- All eight odd reflection entries, including the corrected Eraw(3,3).
-The integer coefficient identity does not invoke any modular rank. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+/-- All eight odd reflection entries, including the corrected Eraw(3,3).
+The integer coefficient identity does not invoke any modular rank. -/
 theorem odd_reflection (p : Base K) (u : UnitOpen p) :
     adj (NN p)*(Epair p 1-EprimePair p 1)=lvN p • Epair p 1 := by
   have h : p.z • (adj (NN p)*(Epair p 1-EprimePair p 1))=
@@ -189,10 +193,12 @@ theorem actual_reflection (b : GraphBase K) (u : GraphOpen b) (e : Fin 2) :
     (if e=0 then (gauge b).V else (gauge b).Vo) *
       (Epair b.physical e-EprimePair b.physical e)=Epair b.physical e := by
   fin_cases e
-  · simp only [Fin.isValue,if_pos rfl]
+  · change (gauge b).V * (Epair b.physical 0-EprimePair b.physical 0)=
+      Epair b.physical 0
     rw [gaugeV_binding b u,Matrix.smul_mul,even_reflection _ u.physical,
       smul_smul,inv_mul_cancel₀ u.refl,one_smul]
-  · simp only [show (1 : Fin 2)≠0 by decide,if_false]
+  · change (gauge b).Vo * (Epair b.physical 1-EprimePair b.physical 1)=
+      Epair b.physical 1
     rw [gaugeVo_binding b u,Matrix.smul_mul,odd_reflection _ u.physical,
       smul_smul,inv_mul_cancel₀ u.oddScalar,one_smul]
 
