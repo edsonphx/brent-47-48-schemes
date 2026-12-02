@@ -117,6 +117,43 @@ theorem unpack_pack_full (B : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
   · simp [unpack,hij,he ch k i j hij]
 
 
+/-- Reconstruction has even support for every vector, without a
+physical or rank hypothesis. -/
+theorem unpack_even (w : Fin 448 → A) (ch : Fin 2) (k : Fin 7) :
+    CrossProjectorBinding.Even8 (unpack w ch k) := by
+  intro i j hij
+  simp [unpack,hij]
+
+/-- The archive ordering is a genuine two-sided coordinate system:
+every vector, not only vectors known to come from physical matrices,
+is recovered after unpacking and packing. -/
+theorem pack_unpack (w : Fin 448 → A) : pack (unpack w)=w := by
+  have h (g ch : Fin 2) (k : Fin 7) (e : Fin 16) :
+      pack (unpack w) (column g ch k e)=w (column g ch k e) := by
+    simp only [pack,grade_column,chart_column,mon_column,entry_column]
+    fin_cases g <;> fin_cases e <;> rfl
+  funext j
+  calc
+    pack (unpack w) j =
+        pack (unpack w) (column (grade j) (chartIndex j) (monIndex j) (entry j)) :=
+      congrArg (pack (unpack w)) (column_decode j).symm
+    _ = w (column (grade j) (chartIndex j) (monIndex j) (entry j)) := h _ _ _ _
+    _ = w j := congrArg w (column_decode j)
+
+/-- Equality of archive vectors is equivalent to equality of all
+fourteen even coefficient matrices, not just of selected rows. -/
+theorem pack_eq_iff_even (B C : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
+    (hB : ∀ ch k,CrossProjectorBinding.Even8 (B ch k))
+    (hC : ∀ ch k,CrossProjectorBinding.Even8 (C ch k)) :
+    pack B=pack C ↔ B=C := by
+  constructor
+  · intro h
+    have e := congrArg unpack h
+    rwa [unpack_pack_full B hB,unpack_pack_full C hC] at e
+  · intro h
+    exact congrArg pack h
+
+
 theorem pack_zero_blocks (B : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
     (h : pack B=0) (g ch : Fin 2) (k : Fin 7) : block (B ch k) g=0 := by
   rw [← unpack_pack B g ch k,h]
@@ -145,8 +182,14 @@ theorem even_zero_of_blocks (B : Matrix (Fin 8) (Fin 8) A)
 theorem pack_injective_even (B : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A)
     (he : ∀ ch k, CrossProjectorBinding.Even8 (B ch k)) (hz : pack B=0) :
     B=0 := by
-  funext ch k
-  exact even_zero_of_blocks _ (he ch k) (fun g => pack_zero_blocks B hz g ch k)
+  have h0 : ∀ ch k,CrossProjectorBinding.Even8
+      ((0 : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A) ch k) := by
+    intro ch k i j hij
+    rfl
+  apply (pack_eq_iff_even B 0 he h0).mp
+  calc
+    pack B = 0 := hz
+    _ = pack (0 : Fin 2 → Fin 7 → Matrix (Fin 8) (Fin 8) A) := rfl
 
 end Ring
 
