@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.PhysicalGraphGauge
-import Brent.Paper2.Nonlinear.RulingParameters
-import Brent.Paper2.Nonlinear.DonorDivisionBoundary
+import Brent.Paper2.Nonlinear.GraphQuarterTurn
+import Mathlib.Tactic.LinearCombination
 
 /-! The ruling direction has an inverse-free graph numerator.
 This is an identity over the whole graph base, not an interpolation
