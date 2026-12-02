@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualGraphOddClosure
-import Brent.Paper2.Nonlinear.OddQuadraticFieldDescent
+import Brent.Paper2.Nonlinear.OddQuarticCoefficientDescent
 import Brent.Paper2.Nonlinear.OddPivotJet
 import Brent.Paper2.Nonlinear.BoundaryClosureIntegration
 
@@ -114,13 +114,14 @@ theorem actual_graph_factor :
 
 include o
 
-/-- The factor is reconstructed in the original source field at x=0
-and descends through the injective graph extension. -/
+/-- The factor is reconstructed by its fourth finite difference in
+the original source field and descends through the injective graph
+extension without a source-coordinate unit premise. -/
 theorem actual_generic_factor :
     ∃ C : M8 (K:=RankSource.K),∀ x,
       K2 base (rulingRatio base) x=qscalar base x^2 • C := by
-  apply OddQuadraticFieldDescent.factor_descend (baseFieldMap o) base
-    (rulingRatio base) (OrderedCoverPhysicalUnits.graph_open o).physical.A
+  apply OddQuadraticFieldDescent.factor_descend_by_coefficients (baseFieldMap o) base
+    (rulingRatio base)
   rw [ratio_map]
   exact actual_graph_factor o
 
