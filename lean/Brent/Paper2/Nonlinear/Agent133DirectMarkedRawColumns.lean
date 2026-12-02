@@ -71,8 +71,7 @@ adjugation nor an extra polynomial cofactor is necessary. -/
 theorem raw_eval (i : Fin 4) :
     (blockNumerator 2 i).map ev =
       rawWeight i • ((left*iRef)*rightDefect i) := by
-  rw [Agent97SquareRows.numerator_exact, ← right_defect_binding i, ← mul_assoc]
-  rfl
+  rw [Agent97SquareRows.numerator_exact, ← right_defect_binding i, ← mul_assoc] <;> rfl
 
 theorem left_grade : Graded 0 left := by
   intro a b h
