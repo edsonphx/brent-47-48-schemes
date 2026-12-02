@@ -60,8 +60,7 @@ theorem reduced_swap_zero (n q : CubicReduction.Coeff F)
       n.ccd*q.cdd=((n.ccd/q.ccd)*q.ccd)*q.cdd := by rw [div_mul_cancel₀ _ h0]
       _=((n.ccd/q.ccd)*q.cdd)*q.ccd := by ring
       _=n.cdd*q.ccd := by rw [← hh]
-  rw [reduce_swap n q h0 h1 hm,hz]
-  rfl
+  rw [reduce_swap n q h0 h1 hm,hz] <;> rfl
 
 theorem inverseSlots_map (f : F →+* G) (b : GraphBase F) (l m : F)
     (ch : Fin 2) :
@@ -129,7 +128,7 @@ theorem swapped_left_remainder_zero (h : leftOddCoefficients) (i j : Fin 8) :
   have he := odd_reduced_map genericMap base ActualGenericCrossClosure.v
     secondRoot firstRoot 0 i j
   rw [generic_base_binding,generic_second_binding,generic_first_binding,hz] at he
-  apply mapCoeff_injective genericMap
+  apply (mapCoeff_injective genericMap)
   rw [map_zeroCoeff]
   exact he
 
@@ -156,8 +155,7 @@ theorem oddZeros_of_left (h : leftOddCoefficients) :
   change packed base ActualGenericCrossClosure.v firstRoot secondRoot=0
   funext t
   unfold packed
-  rw [all_coefficients_of_left h]
-  rfl
+  rw [all_coefficients_of_left h] <;> rfl
 
 /-- Final composition with only one ordered cross axis and one
 ordered odd remainder as remaining physical vanishing obligations. -/
