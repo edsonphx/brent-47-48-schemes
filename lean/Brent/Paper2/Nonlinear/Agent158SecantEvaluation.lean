@@ -17,7 +17,9 @@ cross zero or reduced-polynomial zero is assumed. -/
 namespace Brent.Paper2.Nonlinear.Receiving.Agent158SecantEvaluation
 
 open Agent27RankSource
-open Agent70GraphAxisCertificate
+open PhysicalSource GraphReflection CubicBalance
+open Agent70GraphAxisCertificate ActualCrossReduction ActualNumerators
+open PhysicalReference
 open Agent137GraphCertificate
 
 noncomputable section
