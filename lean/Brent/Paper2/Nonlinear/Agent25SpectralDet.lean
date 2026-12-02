@@ -78,9 +78,13 @@ theorem reference_det_square (f : K →+* A) (b : GraphBase K)
     ring
   rw [hq,mul_pow,← map_pow,show p^2=L*D from gram_pf_square b x g,map_mul] at hdet
   have hL' : L≠0 := block_det_ne _ (L_even b x) hL g
-  have hi : f L⁻¹*f L=1 := by rw [← map_mul,inv_mul_cancel₀ hL',map_one]
-  have he := congrArg (fun z : A => f L⁻¹*z) hdet
-  simpa only [← mul_assoc,hi,one_mul,mul_assoc] using he
+  have hi : f (L⁻¹)*f L=1 := by rw [← map_mul,inv_mul_cancel₀ hL',map_one]
+  have he := congrArg (fun z : A => f (L⁻¹)*z) hdet
+  calc
+    _ = f (L⁻¹)*(f L*(CrossPolynomialOperator.block (referenceH f b x t) g).det) := by
+      rw [← mul_assoc,hi,one_mul]
+    _ = f (L⁻¹)*(f L*f D*(referenceQ f b x t)^2) := he
+    _ = _ := by rw [← mul_assoc (f (L⁻¹)),hi,one_mul]
 
 /-- Extraction of either affine equation into a diagonal block. -/
 theorem block_inverse (H J : Mat8 A) (q : A)
@@ -137,15 +141,15 @@ theorem free_inverse_det (b : GraphBase K) (u : UnitOpen b.physical) (x : K)
   change (CrossPolynomialOperator.block H g).det*(CrossPolynomialOperator.block J g).det=q^4 at hdet
   rw [hs] at hdet
   have hn : D≠0 := block_det_ne _ (reference_even b x) hR 0
-  have hi : f D⁻¹*f D=1 := by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
-  change (CrossPolynomialOperator.block J g).det=f D⁻¹*q^2
+  have hi : f (D⁻¹)*f D=1 := by rw [← map_mul,inv_mul_cancel₀ hn,map_one]
+  change (CrossPolynomialOperator.block J g).det=f (D⁻¹)*q^2
   apply mul_left_cancel₀ (pow_ne_zero 2 (free_q_ne b x i))
-  have e := congrArg (fun z : Free K => f D⁻¹*z) hdet
+  have e := congrArg (fun z : Free K => f (D⁻¹)*z) hdet
   calc
-    _ = f D⁻¹*((f D*q^2)*(CrossPolynomialOperator.block J g).det) := by
-      rw [← mul_assoc,hi,one_mul]
-      ring
-    _ = f D⁻¹*q^4 := e
+    _ = f (D⁻¹)*((f D*q^2)*(CrossPolynomialOperator.block J g).det) := by
+      rw [show f (D⁻¹)*((f D*q^2)*(CrossPolynomialOperator.block J g).det)=
+        (f (D⁻¹)*f D)*(q^2*(CrossPolynomialOperator.block J g).det) by ring,hi,one_mul]
+    _ = f (D⁻¹)*q^4 := e
     _ = _ := by ring
 
 end Free
