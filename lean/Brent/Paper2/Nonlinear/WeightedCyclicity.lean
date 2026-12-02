@@ -1,5 +1,6 @@
 import Brent.Paper2.MatrixScalarMap
-import Brent.Paper2.Nonlinear.FinalTheoremTwoPencils
+import Brent.Paper2.Nonlinear.MarkedDescentNormalization
+import Brent.Paper2.Residual.ActualReceiverCyclic
 
 /-! development contributor: cyclicity of the actual weighted odd generator at a
 single ordered receiving pencil.  The certificate uses a quadratic
