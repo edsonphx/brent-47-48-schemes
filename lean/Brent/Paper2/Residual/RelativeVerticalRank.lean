@@ -95,7 +95,7 @@ theorem actual_vertical_nonzero : physicalJac.det≠0 := by
 theorem actual_vertical_unit : IsUnit physicalJac.det :=
   actual_vertical_nonzero.isUnit
 
-/-- This is exactly the verticalJac interface of RelativeSourceSections.
+/-! This is exactly the verticalJac interface of RelativeSourceSections.
 The compatibility proof enters only to identify the chart observables
 with the physical entries, not to establish their rank. -/
 variable (hc : ∀ g i k,

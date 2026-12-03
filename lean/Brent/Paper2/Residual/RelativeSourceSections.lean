@@ -286,7 +286,7 @@ theorem section_pullback (s : CompatibleSource) (v : Free → Rat) (p : PS) :
       divisor (RelativeTarget.solution p) := by
   rw [section_restrict,← source_pullback,RingEquiv.symm_apply_apply]
 
-/-- Actual vertical rank, with precisely the source compatibility
+/-! Actual vertical rank, with precisely the source compatibility
 input already required by the principal pair. No differential
 hypothesis is passed to the compatible-source constructor. -/
 section ActualSource
