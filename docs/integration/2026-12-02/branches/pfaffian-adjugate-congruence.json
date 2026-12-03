@@ -1,0 +1,21 @@
+{
+  "branch": "lean/pfaffian-adjugate-congruence",
+  "source_tip": "03a85c36b09f806c9fbcd7c33f44ccfbbd24339c",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 2,
+  "file_disposition_counts": {
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "000-04",
+    "000-07"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

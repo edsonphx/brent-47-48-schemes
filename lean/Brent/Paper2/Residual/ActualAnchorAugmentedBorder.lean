@@ -4,15 +4,6 @@ import Brent.Paper2.Residual.ActualAnchorJacobianData
 physical minor. Only its final column and final row require new entry checks. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 
-/-- Read an original physical entry without constructing its outer arrays. -/
-theorem physicalJac_entry (i : Fin 256) (j : Fin 176) :
-    physicalJac i j =
-      direction (Fin.ofNat 2 (j.val/88)) (Fin.ofNat 88 j.val)
-        (Fin.ofNat 8 (i.val/32)) (Brent.Paper2.Spectral.TransferJacobian.row (Fin.ofNat 32 i.val))
-        (Brent.Paper2.Spectral.TransferJacobian.col
-          (parity (Fin.ofNat 8 (i.val/32))) (Fin.ofNat 32 i.val)) := by
-  simp [physicalJac, Array.getD, Fin.isLt]
-
 /-- The leading block is the original selected physical minor. -/
 theorem augmented_top_left (i j : Fin 172) :
     augmentedMinor i.castSucc j.castSucc = physicalMinor i j := by

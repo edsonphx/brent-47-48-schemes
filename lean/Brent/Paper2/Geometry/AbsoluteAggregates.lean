@@ -3,6 +3,7 @@ import Brent.Paper2.Geometry.ActualReceiverMinor
 import Brent.Paper2.Residual.RelativeTarget
 import Brent.Paper2.Spectral.Marked.Bindings
 import Brent.Paper2.CoreData.Chart
+import Brent.Paper2.Geometry.AbsoluteAggregateCoordinates
 
 /-! Absolute aggregate space, in the original raw five-base
 coordinates and the two ordered eight-term tensors. All 1024
@@ -17,19 +18,6 @@ open scoped BigOperators
 open MvPolynomial
 open Core
 open MarkedSpectral
-
-abbrev Entry := Fin 8
-abbrev AggregateIndex := Fin 2 × CoreEquation
-abbrev Vars := Core.Base ⊕ AggregateIndex
-abbrev P := MvPolynomial Vars Rat
-
-def slot (g : Fin 2) (s : Fin 8) (m : Mode) (i : Entry) : FactorSlot :=
-  (orderedLabel g s,m,i)
-
-def aggregate {R : Type*} [CommRing R]
-    (x : FactorSlot → R) (g : Fin 2) (e : CoreEquation) : R :=
-  ∑ s : Fin 8, x (slot g s .u e.1)*x (slot g s .v e.2.1)*
-    x (slot g s .w e.2.2)
 
 theorem label_bijective : Function.Bijective
     (fun x : Fin 2 × Fin 8 => orderedLabel x.1 x.2) := by

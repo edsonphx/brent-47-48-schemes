@@ -6,6 +6,7 @@ import Brent.Paper2.Nonlinear.OddJetProduct0_0
 import Brent.Paper2.Nonlinear.OddJetProduct0_1
 import Brent.Paper2.Nonlinear.OddJetProduct0_2
 import Brent.Paper2.Nonlinear.OddJetProduct0_3
+import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Residual.MatrixCertificate
 import Brent.Paper2.Closure
 
@@ -213,5 +214,29 @@ namespace Brent.Paper2.Nonlinear.OddJet
 open CrossRuling (F M)
 
 theorem minor_nonzero0 : (minor 0).det≠0 := Witness0.det_ne_zero
+
+open CrossRuling (cache inv)
+private local instance : Fact (Nat.Prime 1021) := ⟨by decide +kernel⟩
+
+def inverse0 : M 448 := inv (cache (minor 0))
+
+theorem inverse_entries0 : ∀ i j : Fin 448,
+    (inverse0*minor 0) i j=(1 : M 448) i j := by
+  intro i j
+  have hcache : cache (minor 0) = minor 0 := by
+    ext r c
+    simp [cache, Array.getD, Fin.isLt]
+  have hraw : inverse0 =
+      Brent.Paper2.Residual.InverseReplay.inverse (minor 0) := by
+    change Brent.Paper2.Residual.InverseReplay.inverse (cache (minor 0)) =
+      Brent.Paper2.Residual.InverseReplay.inverse (minor 0)
+    exact congrArg Brent.Paper2.Residual.InverseReplay.inverse hcache
+  have hB : Witness0.leftInverse * minor 0 = 1 := by
+    rw [Witness0.minor_eq_table]
+    exact Witness0.left_inverse_mul
+  have hproduct := Brent.Paper2.Residual.GaussianEliminationStages.inverse_mul_of_left_inverse
+    (minor 0) Witness0.leftInverse hB
+  exact congrFun (congrFun
+    ((congrArg (fun B : M 448 => B * minor 0) hraw).trans hproduct) i) j
 
 end Brent.Paper2.Nonlinear.OddJet

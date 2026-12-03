@@ -8,3 +8,4 @@ determinant consequence, and the resulting original operator kernel theorem. -/
 #print axioms Brent.Paper2.Nonlinear.OddRuling.Witness.det_ne_zero
 #print axioms Brent.Paper2.Nonlinear.OddRuling.minor_nonzero
 #print axioms Brent.Paper2.Nonlinear.OddRuling.kernel_zero
+#print axioms Brent.Paper2.Nonlinear.OddRuling.inverse_entries

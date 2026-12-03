@@ -16,29 +16,7 @@ theorem projector_weighted (h j : M R 8) (g : Fin 2)
     (he : e*block j (other g)=
       block (h*j) g*x-x*block (h*j) (other g)) :
     w • (projector h j g).mulVec (vec e)=0 := by
-  let a := block (h*j) g
-  let b := block (h*j) (other g)
-  have hstep (m n : Nat) (z : M R 4) :
-      ((kron a 1)^m*(kron 1 b.transpose)^n).mulVec (vec z)=
-        vec (a^m*z*b^n) := by
-    rw [← Matrix.mulVec_mulVec,right_pow_action,left_pow_action,mul_assoc]
-  have hsum {ι : Type*} [Fintype ι] (f : ι → M R 16)
-      (z : Fin 16 → R) :
-      (∑ i,f i).mulVec z=∑ i,(f i).mulVec z := by
-    classical
-    exact Matrix.sum_mulVec Finset.univ f z
-  unfold projector
-  rw [← Matrix.mulVec_mulVec,right_action,he]
-  change w • (((∑ i : Fin 4,(kron a 1)^i.val*(kron 1 b.transpose)^(3-i.val))+
-    ∑ k : Fin 3,SmallDet.coeff a (k.val+1) •
-      (∑ i : Fin 3,if i.val≤k.val then
-        (kron a 1)^i.val*(kron 1 b.transpose)^(k.val-i.val) else 0))).mulVec
-      (vec (a*x-x*b))=0
-  rw [Matrix.add_mulVec,hsum,hsum]
-  simp only [Matrix.smul_mulVec,hsum]
-  simp_rw [hstep]
-  have hz := congrArg vec (weighted_dd a b x w hc)
-  simpa [dd,Fin.sum_univ_succ,hstep,vec_smul,vec_add,vec_zero] using hz
+  rw [projector_action,he,← vec_smul,weighted_dd _ _ x w hc,vec_zero]
 
 theorem cross_weighted (h j n : M R 8) (g : Fin 2) (w : R)
     (hh : Even8 h) (hj : Even8 j)
@@ -95,8 +73,6 @@ theorem block_pair {H B J I : M R 8} {q r : R}
       (block J 0) (block J 1) (block I 0) (block I 1) q r := by
   refine ⟨block_scalar H J q h.evenH h.HJ 0,
     block_scalar H J q h.evenH h.HJ 1,
-    block_scalar J H q h.evenJ h.JH 0,
-    block_scalar J H q h.evenJ h.JH 1,
     block_scalar B I r h.evenB h.BI 0,
     block_scalar B I r h.evenB h.BI 1,
     h.detH,h.detB,h.detDifference,?_,?_⟩

@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.BoundaryCorrectionPolynomials
+import Brent.Paper2.Nonlinear.GraphFrameDeterminants
 import Brent.Paper2.Nonlinear.DonorDivisionBoundary
 
 /-! Exact four-variable reduction of the a-boundary row used in
@@ -11,53 +12,17 @@ open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 set_option Elab.async false
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-/-- Independently checked exact determinant factors. -/
+/-- Exact determinant factors from the original graph invariants. -/
 theorem even_frame_factor (p : Base K) :
     det (VN p)=frameFactor p*F p := by
-  have hdet (a b : K) (M : M2 (K:=K)) :
-      det (a • (1 : M2)+b • M)=a^2+a*b*tr M+b^2*det M := by
-    simp [det,tr,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    ring
-  have hdn : dn p= -4*p.A*p.T*p.w*(p.w+p.z)*G p := by
-    simp [dn,det,BN,PhysicalSource.L,G,G0,k]
-    ring
-  have hf : frameFactor p=dn p*p.z^2 := by
-    rw [hdn]
-    unfold frameFactor
-    ring
-  rw [VN,hdet,hf]
-  change (F p-2*dn p*(p.z+1)*(p.z+2))^2+
-    (F p-2*dn p*(p.z+1)*(p.z+2))*(hn p*p.z*(p.z+2))*hn p+
-    (hn p*p.z*(p.z+2))^2*dn p=dn p*p.z^2*F p
-  unfold F
+  rw [even_frame_determinant,SourceTangentAtZero.dn_physical]
+  unfold frameFactor
   ring
 
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem odd_frame_factor (p : Base K) :
     det (NN p)= -frameFactor p*lvN p*(p.z+1)^2 := by
-  have hdet (a b : K) (M : M2 (K:=K)) :
-      det (a • (1 : M2)-b • M)=a^2-a*b*tr M+b^2*det M := by
-    simp [det,tr,Matrix.sub_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    ring
-  have ht : tr (ON p)=hn p := by
-    simp [hn,tr,BN,ON]
-    ring
-  have hd : det (ON p)=dn p*(p.z+1)^2 := by
-    simp [dn,det,BN,ON,PhysicalSource.L]
-    ring
-  have hdn : dn p= -4*p.A*p.T*p.w*(p.w+p.z)*G p := by
-    simp [dn,det,BN,PhysicalSource.L,G,G0,k]
-    ring
-  have hf : frameFactor p=dn p*p.z^2 := by
-    rw [hdn]
-    unfold frameFactor
-    ring
-  rw [NN,hdet,ht,hd,hf]
-  unfold lvN F
+  rw [odd_frame_determinant,SourceTangentAtZero.dn_physical]
+  unfold frameFactor
   ring
 
 theorem xN_ne (b : GraphBase K) (u : GraphOpen b) :

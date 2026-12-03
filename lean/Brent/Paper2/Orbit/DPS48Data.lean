@@ -1,3 +1,4 @@
+import Brent.Paper2.Orbit.DPS48Directions
 import Brent.Paper2.Orbit.Families
 import Brent.Paper2.RationalUpper
 
@@ -6,19 +7,6 @@ the original DPS48 point. The three omitted generators are 47,
 142 and 143, in the vertex/scaling numbering of Orbit.Base. -/
 namespace Brent.Paper2.Orbit.DPS48
 open Brent.PackedRank
-
-def directions (i : Fin 141) : Generator 48 :=
-  if i.val<47 then ⟨i.val,by omega⟩ else ⟨i.val+1,by omega⟩
-
-theorem directions_inj : Function.Injective directions := by
-  intro i j h
-  apply Fin.ext
-  have hv := congrArg Fin.val h
-  unfold directions at hv
-  split_ifs at hv <;> omega
-
-def rowInt (i : Fin 141) (x : V48) : Int :=
-  coefficient dps48Int (directions i) x
 
 def original (i : Fin 141) : SparseRow.Row :=
   SparseRow.ofIndexed fun j : Fin 2304 =>

@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.CrossSpectralPencil
+import Brent.Paper2.Nonlinear.ActualCrossQuotient
 
 /-! Bind the spectral pencil argument to the actual five-monomial
 cross residuals. The homogeneous determinant theorem is the
@@ -47,9 +48,13 @@ structure PencilOpen (H B : Mat8 A) (q : A) : Prop where
       (CrossPolynomialOperator.block B 0)).det=
     (CrossSpectralPencil.pencil (CrossPolynomialOperator.block H 1)
       (CrossPolynomialOperator.block B 1)).det
-  refdet : (CrossPolynomialOperator.block H 0).det=
-    (CrossPolynomialOperator.block H 1).det
   scalar : Function.Injective (fun x : A => q*x)
+
+/-- The highest pencil coefficient supplies reference balance. -/
+theorem PencilOpen.refdet {H B : Mat8 A} {q : A} (h : PencilOpen H B q) :
+    (CrossPolynomialOperator.block H 0).det=
+      (CrossPolynomialOperator.block H 1).det :=
+  CrossSpectralPencil.reference_det_eq_of_pencil _ _ _ _ h.pencil
 
 theorem physical_projector (f : K →+* A) (b : GraphBase K)
     (u : UnitOpen b.physical) (l m : K) (c d : A)
@@ -73,7 +78,7 @@ theorem physical_projector (f : K →+* A) (b : GraphBase K)
     (referenceH_even f b u l c hd hlL)
     (referenceH_even f b u m d hd hmL)
     (referenceJ_even f b u l c hd hlR hlL)
-    hInv hP.pencil hP.refdet hP.scalar
+    hInv hP.pencil hP.scalar
 
 /-- The 32 spectral rows act on the same coefficient matrices as
 the 16 root-swap rows. In particular both residuals are reduced

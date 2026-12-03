@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.JetSpectralSwap
 import Brent.Paper2.Nonlinear.GraphConstantCross
 import Brent.Paper2.Nonlinear.OddInteriorGraphPolynomial
-import Brent.Paper2.Nonlinear.WeightedCyclicCompletionSingleAxis
+import Brent.Paper2.Nonlinear.WeightedCyclicSingleAxis
 
 /-! Exact differentiation of the 160-column cross operator for either
 original physical odd slice.  The chart indeterminates are held fixed in the

@@ -1,5 +1,5 @@
-import Brent.Paper2.Nonlinear.PhysicalCofactorClosure
 import Brent.Paper2.Nonlinear.SpectralGauge
+import Brent.Paper2.Nonlinear.PhysicalCofactorClosure
 import Brent.Paper2.Nonlinear.FixedRulingPolarization
 
 /-! Denominator-cleared source identities for the two-root spectral
@@ -52,5 +52,6 @@ theorem cleared_a (p : Base K) :
       Matrix.smul_apply,Matrix.neg_apply,Matrix.sub_apply,Matrix.submatrix_apply,
       Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ,smul_eq_mul]
   ring
+
 
 end Brent.Paper2.Nonlinear.Receiving.SpectralCofactor

@@ -1,5 +1,5 @@
-import Brent.Paper2.Nonlinear.SpectralCofactorForms
 import Brent.Paper2.Nonlinear.PfaffianCongruenceWords
+import Brent.Paper2.Nonlinear.SpectralCofactorForms
 import Brent.Paper2.Nonlinear.AdjugatePencilCoefficients
 import Brent.Paper2.Nonlinear.SpectralCofactorBilinear
 

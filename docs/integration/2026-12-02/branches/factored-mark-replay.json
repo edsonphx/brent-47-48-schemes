@@ -1,0 +1,22 @@
+{
+  "branch": "lean/factored-mark-replay",
+  "source_tip": "490fdc16501524fb909299ed94dfa3b2cfb0b982",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "490fdc16501524fb909299ed94dfa3b2cfb0b982",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 2,
+  "file_disposition_counts": {
+    "already_merged_then_revised": 2
+  },
+  "evidence_ids": [
+    "018-16",
+    "018-17"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "7312d67acc2046844adb05c10077afd6354e55ad"
+}

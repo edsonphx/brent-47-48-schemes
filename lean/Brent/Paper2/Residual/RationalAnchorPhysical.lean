@@ -256,7 +256,9 @@ def schurDerivative (d : Slices) : Matrix I (Fin 64) Rat :=
   let B := inverse schurPivot
   V-V.submatrix id schurCols*B*A.submatrix schurRows id-
     A.submatrix id schurCols*B*V.submatrix schurRows id+
-    A.submatrix id schurCols*B*V.submatrix schurRows schurCols*B*A.submatrix schurRows id
+    (A.submatrix id schurCols*B : Matrix I (Fin 4) Rat)*
+      V.submatrix schurRows schurCols*B*A.submatrix schurRows id
+
 
 
 theorem schur_pivot_nonzero : schurPivot.det≠0 := by
@@ -264,11 +266,38 @@ theorem schur_pivot_nonzero : schurPivot.det≠0 := by
   rw [ActualAnchor.schur_minor]
   decide
 
+/-- The original Schur derivative commutes with reduction for every
+admissible input slice. The original fixed modular pivot supplies its inverse. -/
+theorem schur_derivative_binding {d : Slices} {d' : ActualAnchor.Slices}
+    (hd : ∀ k, RationalReduction.MatrixBinding (d k) (d' k)) :
+    RationalReduction.MatrixBinding (schurDerivative d) (ActualAnchor.schurDerivative d') := by
+  have hA : RationalReduction.MatrixBinding
+      (flatten (T 0)) (ActualAnchor.flatten (ActualAnchor.T 0)) :=
+    fun k l => RationalAnchorReduction.slice_binding 0 k
+      (Fin.ofNat 8 (l.val/8)) (Fin.ofNat 8 l.val)
+  have hV : RationalReduction.MatrixBinding (flatten d) (ActualAnchor.flatten d') :=
+    fun k l => hd k (Fin.ofNat 8 (l.val/8)) (Fin.ofNat 8 l.val)
+  have hp : ActualAnchor.schurPivot.det≠0 := by
+    rw [ActualAnchor.schur_minor]
+    decide
+  have hi : ActualAnchor.inverse ActualAnchor.schurPivot*ActualAnchor.schurPivot=1 := by
+    rw [ActualAnchor.inverse_eq]
+    exact GaussianEliminationStages.inverse_mul_of_det_ne_zero _ hp
+  have hB := RationalAnchorReduction.inverse_binding schur_pivot_binding hi
+  have hVB := (hV.submatrix id schurCols).mul hB
+  have hAB := (hA.submatrix id schurCols).mul hB
+  exact ((hV.sub (hVB.mul (hA.submatrix schurRows id))).sub
+    (hAB.mul (hV.submatrix schurRows id))).add
+      (((hAB.mul (hV.submatrix schurRows schurCols)).mul hB).mul
+        (hA.submatrix schurRows id))
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem normal_schur_binding :
     RationalReduction.good (p:=3943) (schurDerivative normalReceiver 0 2) ∧
-      RationalReduction.red (p:=3943) (schurDerivative normalReceiver 0 2)=2831 := by decide +kernel
+      RationalReduction.red (p:=3943) (schurDerivative normalReceiver 0 2)=2831 := by
+  have h := schur_derivative_binding RationalAnchorReduction.normal_receiver_binding 0 2
+  simpa only [ActualAnchor.normal_derivative] using h
 
 theorem normal_schur_nonzero : schurDerivative normalReceiver 0 2≠0 := by
   intro hz

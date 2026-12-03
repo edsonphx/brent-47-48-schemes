@@ -79,6 +79,15 @@ def coeff (A B C : M4 (K:=K)) : CubicReduction.Coeff K :=
       rowDet A B C ![2,0,2,2]+
       rowDet A B C ![0,2,2,2]⟩
 
+/-- If both varying directions vanish, every original nonconstant
+determinant coefficient is zero. -/
+theorem coeff_zero_directions (A : M4 (K:=K)) :
+    coeff A 0 0=⟨0,0,0,0,0,0,0,0,0⟩ := by
+  simp [coeff,rowDet,SmallDet.det4,SmallDet.det3,
+    Matrix.submatrix_apply,Fin.sum_univ_succ,
+    Fin.succAbove,Fin.castSucc,Fin.succ]
+
+
 end ActualCubic
 
 namespace CubicHomogeneousPolarization

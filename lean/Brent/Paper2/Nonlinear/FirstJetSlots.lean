@@ -1,5 +1,6 @@
-import Brent.Paper2.Nonlinear.DonorGraphEntries
 import Brent.Paper2.Nonlinear.FirstJetSlotSupport
+import Brent.Paper2.Nonlinear.FirstJetSlotData
+import Brent.Paper2.Nonlinear.DonorGraphEntries
 import Brent.Paper2.Nonlinear.FirstJetResolvent
 import Brent.Paper2.PolyCertificate
 

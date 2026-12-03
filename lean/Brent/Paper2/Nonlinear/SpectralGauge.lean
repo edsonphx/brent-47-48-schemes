@@ -74,6 +74,7 @@ theorem cofactor_gauge (D C O Z P Q : M4 (K:=K)) (a b rho : K)
   rw [hcycle]
   ring
 
+
 def commonScale (p : Base K) : K :=
   (recDen p)⁻¹^6*(zWeight p*zScale p)*(rec p).det*
     rrFactor p*(col p).det^2

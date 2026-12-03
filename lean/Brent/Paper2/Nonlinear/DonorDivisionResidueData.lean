@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.EtaNumeratorPolynomials
-import Brent.Paper2.Nonlinear.DonorDivisionWordData
-import Brent.Paper2.Nonlinear.DonorPolynomialData
+import Brent.Paper2.Nonlinear.DonorResolventWordData
+import Brent.Paper2.Nonlinear.DonorPencilPolynomialData
 
 /-! The unchanged polynomial residue of the original donor division,
 shared independently of the source binding and scalar certificates. -/

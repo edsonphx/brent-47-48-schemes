@@ -1,0 +1,32 @@
+{
+  "branch": "lean/physical-augmented-boundary",
+  "source_tip": "fca3d0322d7acc09ffd1829b47f32fec2e3795de",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "adce04c98a7224f9f7a8464ec7c1ab3e8539a4ef",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 11,
+  "file_disposition_counts": {
+    "already_represented_exact": 8,
+    "source_integrated": 1,
+    "represented_by_retained_source": 2
+  },
+  "evidence_ids": [
+    "029-40",
+    "029-44",
+    "029-48",
+    "029-49",
+    "030-00",
+    "032-08",
+    "030-02",
+    "030-04",
+    "030-05",
+    "030-07",
+    "030-08"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

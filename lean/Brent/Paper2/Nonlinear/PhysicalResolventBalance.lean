@@ -56,7 +56,7 @@ theorem Q_balanced_of_direction (b : GraphBase K) (u : UnitOpen b.physical)
   have heD := even_inv (donor_even b.physical 1 (by decide)) hd
   have hDi := balanced_inverse (D b.physical 1) (donor_even _ 1 (by decide)) hd hD
   have hQ : refU b x*inv (D b.physical 1)*shift (X b) x=Q b := by
-    rw [← PhysicalReference.resolvent_binding b u hd x hL hx]
+    rw [← PhysicalReference.resolvent_binding b u hd x hL]
     unfold resolvent
     calc
       _ = Q b*inv (shift (X b) x)*
@@ -99,8 +99,8 @@ theorem top_balanced (s : Source K) (v : Input K) (l m c d : K)
   have he : even (L s v) := by
     rw [L,cache_eq]
     exact even_mul (even_Q s.base hd) (even_inv (even_S s v hd) hu)
-  rw [← PhysicalReference.resolvent_binding s.base u hd l hRl hl,
-    ← PhysicalReference.resolvent_binding s.base u hd m hRm hm,
+  rw [← PhysicalReference.resolvent_binding s.base u hd l hRl,
+    ← PhysicalReference.resolvent_binding s.base u hd m hRm,
     ActualCubic.top_pencil s v l m c d hS hl hm hd]
   exact balanced_mul _ _ he hL
     (balanced_donor_pencil s.base.physical u (d-c) (d*l-c*m))

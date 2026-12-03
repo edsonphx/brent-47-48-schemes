@@ -1,0 +1,20 @@
+{
+  "branch": "lean/import-graph-extractor",
+  "source_tip": "40ba265473bc058cdc6602da513968568e04a63d",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 1,
+  "file_disposition_counts": {
+    "already_represented_exact": 1
+  },
+  "evidence_ids": [
+    "025-27"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

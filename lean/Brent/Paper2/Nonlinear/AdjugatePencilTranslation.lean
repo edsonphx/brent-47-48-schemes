@@ -17,7 +17,7 @@ theorem adj4_add_smul_remainder (A B : M4) (u : K) :
     show adjCoeff A B 0=adj4 A from rfl,
     smul_add,smul_smul,pow_succ,mul_assoc,add_assoc]
 
-def adjCoeffShiftRemainder (A B D E : M4) (u : K) (i : Fin 4) : M4 :=
+noncomputable def adjCoeffShiftRemainder (A B D E : M4) (u : K) (i : Fin 4) : M4 :=
   (adjugateShiftRemainder
     (A.map (Polynomial.C : K →+* Polynomial K)+
       (Polynomial.X : Polynomial K) • B.map Polynomial.C)

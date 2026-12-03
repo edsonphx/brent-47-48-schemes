@@ -3,6 +3,7 @@ import Brent.Paper2.Geometry.AnchoredRecovery
 import Brent.Paper2.Geometry.CoreAggregatePullback
 import Brent.Paper2.Spectral.Marked.Recover0
 import Brent.Paper2.Spectral.Marked.Recover1
+import Brent.Paper2.Geometry.MarkedWeightedRecovery
 
 /-! Ordered recovery on the common cover. Fixed rational weights
 remove the marked scaling ambiguity before the two actual anchor
@@ -15,13 +16,6 @@ noncomputable section
 
 variable {hr : Residual.ActualPhysicalClosure.ReceivingCompatible}
 variable (c : Cover hr)
-
-def refUnitMark (g : Fin 2) : (M Rat)ˣ :=
-  if g=0 then refUnit0 else refUnit1
-
-theorem refUnitMark_val (g : Fin 2) :
-    (refUnitMark g : M Rat)=refMark g := by
-  fin_cases g <;> rfl
 
 def reference : Fin 2 → (M c.R)ˣ := fun g =>
   ((Matrix.isUnit_iff_isUnit_det _).mpr (c.reflect _
@@ -51,14 +45,6 @@ theorem inverse_mark (U : (M c.R)ˣ) (V : (M Rat)ˣ)
   have he : Units.map f.toMonoidHom U=V := Units.ext h
   exact congrArg (fun z : (M Rat)ˣ => (↑z⁻¹ : M Rat)) he
 
-def weight (g : Fin 2) (s : Fin 8) : Rat :=
-  if g=0 then weight0 s else weight1 s
-
-theorem weight_ne (g : Fin 2) (s : Fin 8) : weight g s≠0 := by
-  fin_cases g
-  · exact weight0_nonzero s
-  · exact weight1_nonzero s
-
 def diagonalSlice (g : Fin 2) (k : Fin 8) : M c.R :=
   (↑(c.basis g)⁻¹ : M c.R) * (slice g k).map c.f.toRingHom *
     (↑(reference c g)⁻¹ : M c.R) * (c.basis g : M c.R)
@@ -79,15 +65,6 @@ theorem diagonalSlice_mark (g : Fin 2) (k : Fin 8) :
   simp only [diagonalSlice,Matrix.map_mul,Matrix.map_map,hm,slice_mark hr,
     inverse_mark c _ _ (c.basis_mark g),inverse_mark c _ _ (reference_mark c g),
     c.basis_mark]
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-theorem marked_weighted_entries : ∀ (g : Fin 2) (s k : Fin 8),
-    (((↑(eigenUnit g)⁻¹ : M Rat)*markSlice g k*
-      (↑(refUnitMark g)⁻¹ : M Rat)*(eigenUnit g : M Rat)) s s *
-      weight g s = factor g .u s k) ∧
-    ((↑(eigenUnit g)⁻¹ : M Rat)*(refUnitMark g : M Rat)) s k *
-      (weight g s)⁻¹ = factor g .w s k := by decide +kernel
 
 theorem canonical_mark (g : Fin 2) (m : Mode) (s k : Fin 8) :
     c.markR (canonical c g m s k)=factor g m s k := by

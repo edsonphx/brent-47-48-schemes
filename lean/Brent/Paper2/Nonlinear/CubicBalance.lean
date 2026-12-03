@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
 import Brent.Paper2.Nonlinear.EvenBlockAlgebra
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.SourceResolvent
@@ -33,14 +34,6 @@ theorem balanced_intertwiner (A N : M8 (K:=K)) (hA : even A)
   unfold balanced
   change (blockAt A 0 0).det=(blockAt A 1 1).det
   exact mul_right_cancel₀ hN (hd.trans (mul_comm _ _))
-
-theorem donorRefUnit (b : GraphBase K) (u : UnitOpen b.physical)
-    (hδ : DonorAlgebra.delta b.physical≠0) : (D b.physical 1).det≠0 := by
-  have h := congrArg Matrix.det (DonorAlgebra.reference_right b.physical u hδ)
-  rw [Matrix.det_mul,Matrix.det_one] at h
-  intro hz
-  rw [hz,zero_mul] at h
-  exact zero_ne_one h
 
 theorem even_X (b : GraphBase K) (hd : (D b.physical 1).det≠0) : even (X b) := by
   rw [X,cache_eq]

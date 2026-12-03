@@ -61,6 +61,6 @@ def delta (g : Fin 9) := quadCoeff g 3/(2*eta g)
 def kappa (g : Fin 9) := eta g*(delta g)^2-quadCoeff g 4
 def chi (g : Fin 9) := (quadCoeff g 0)^2/4-quadCoeff g 1
 
-theorem quad_units : ∀ g : Fin 9, eta g≠0 ∧ kappa g≠0 ∧ chi g≠0 := by decide
+theorem quad_units : ∀ g : Fin 9, eta g≠0 ∧ kappa g≠0 ∧ chi g≠0 := by decide +kernel
 
 end Brent.Paper2.Residual.ActualAnchor

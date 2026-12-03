@@ -1,13 +1,11 @@
 import Brent.Paper2.Nonlinear.FirstJetCrossTrace
-import Brent.Paper2.Nonlinear.FirstJetCrossData
-import Brent.Paper2.Nonlinear.FirstJetTrace
+import Brent.Paper2.Nonlinear.FirstJetCrossParity
+import Brent.Paper2.Nonlinear.FirstJetCrossClosure
 
-/-! C195's first-order cross equations in a common integer polynomial
-gauge. These expressions use the same source donor polynomials P,
-weighted resolvent Wclear, and etaNumer as the odd diagonal
-certificates. No interpolation in the six physical variables is
-used. The scalar trace denominator is cleared before matrix entries
-are compared. -/
+/-! The original first-order cross equations in the original integer polynomial
+gauge. The bounded remainder certificates retain all four graph variables,
+and separate quartic interpolation covers the complete two-variable source.
+The original public entry statements are preserved. -/
 namespace Brent.Paper2.Nonlinear.Receiving.FirstJetCrossPolynomial
 open scoped BigOperators
 open PhysicalSource SourceAlternating GraphReflection
@@ -15,432 +13,183 @@ open DonorDivisionWords DonorDivisionPolynomial DonorDivisionBoundary
 open FirstJetSlots FirstJetCoefficient
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-/-! The donor involution exchanges the two original reduced blocks.
-All graph quantities are fixed. Prove the transport once, before
-any large symbolic normalization, so each certificate needs only
-one of the two donor-block checks. -/
-
-private theorem donor_flip_involution (p : Base K) :
-    flip (flip p)=p := by
-  cases p
-  simp [PhysicalSource.flip]
-
-private theorem donor_flip_A (p : Base K) : (flip p).A=p.A := rfl
-private theorem donor_flip_z (p : Base K) : (flip p).z=p.z := rfl
-private theorem donor_flip_s (p : Base K) : (flip p).s= -p.s := rfl
-private theorem donor_flip_r (p : Base K) : (flip p).r= -p.r := rfl
-
-private theorem traceWeight_flip (p : Base K) :
-    traceWeight (flip p)=traceWeight p := rfl
-private theorem traceM_flip (p : Base K) :
-    traceM (flip p)=traceM p := rfl
-private theorem traceB_flip (p : Base K) :
-    traceB (flip p)=traceB p := rfl
-private theorem VN_flip (p : Base K) : VN (flip p)=VN p := rfl
-private theorem NN_flip (p : Base K) : NN (flip p)=NN p := rfl
-private theorem F_flip (p : Base K) : F (flip p)=F p := rfl
-private theorem lvN_flip (p : Base K) : lvN (flip p)=lvN p := rfl
-private theorem cgDen_flip (p : Base K) : cgDen (flip p)=cgDen p := rfl
-private theorem scale0_flip (p : Base K) : scale0 (flip p)=scale0 p := rfl
-private theorem Jgraph_flip (p : Base K) : Jgraph (flip p)=Jgraph p := rfl
-
-/-- Exchange of the reduced physical donor blocks, including the
-lower-block sign in the original row/column gauge. -/
+/-- Compatibility names for the original donor-flip API, proved by the
+shared source-parity identities. -/
 theorem mRed_donor_flip (p : Base K) (h : Fin 4) (g : Fin 2)
     (i j : Fin 4) :
-    mRed (flip p) h g i j= -mRed p h (1-g) i j := by
-  fin_cases g
-  · change (1 : K)*DonorPolynomial.P (flip p) h i j =
-        -((-1 : K)*DonorPolynomial.P (flip p) h i j)
-    ring
-  · change (-1 : K)*DonorPolynomial.P (flip (flip p)) h i j =
-        -((1 : K)*DonorPolynomial.P p h i j)
-    rw [donor_flip_involution]
-    ring
+    mRed (flip p) h g i j= -mRed p h (1-g) i j :=
+  mRed_flip p h g i j
 
 theorem wRed_donor_flip (p : Base K) (h : Fin 4) (g : Fin 2)
     (i j : Fin 4) :
-    wRed (flip p) h g i j= -wRed p h (1-g) i j := by
-  fin_cases g
-  · change (1 : K)*Wclear (flip p) h i j =
-        -((-1 : K)*Wclear (flip p) h i j)
-    ring
-  · change (-1 : K)*Wclear (flip (flip p)) h i j =
-        -((1 : K)*Wclear p h i j)
-    rw [donor_flip_involution]
-    ring
+    wRed (flip p) h g i j= -wRed p h (1-g) i j :=
+  wRed_flip p h g i j
 
-private theorem Wsum_donor_flip (p : Base K) (h i : Fin 4) :
-    Wsum (flip p) h i=Wsum p h i := by
-  unfold Wsum
-  rw [donor_flip_involution]
-  exact add_comm _ _
+theorem wd_donor_flip (p : Base K) : wd (flip p)= -wd p :=
+  wd_flip p
 
-theorem wd_donor_flip (p : Base K) : wd (flip p)= -wd p := by
-  simp only [wd,scale_factor,scale0_flip,ratioD_flip,donor_flip_r,neg_mul]
+theorem tm_donor_flip (p : Base K) : tm (flip p)=tm p :=
+  tm_flip p
 
-theorem tm_donor_flip (p : Base K) : tm (flip p)=tm p := by
-  simp only [tm,donor_flip_s,donor_flip_r,donor_flip_z,traceM_flip]
-  ring
+theorem tb_donor_flip (p : Base K) : tb (flip p)=tb p :=
+  tb_flip p
 
-theorem tb_donor_flip (p : Base K) : tb (flip p)=tb p := by
-  simp only [tb,donor_flip_s,donor_flip_r,donor_flip_z,traceB_flip]
-  ring
+theorem tw_donor_flip (p : Base K) : tw (flip p)=tw p :=
+  tw_flip p
 
-theorem tw_donor_flip (p : Base K) : tw (flip p)=tw p := by
-  simp only [tw,traceWeight_flip,VN_flip,Wsum_donor_flip]
-
-/-- Both terms of the trace numerator are even; the odd factors
-in the second term occur in pairs. -/
-theorem traceN_donor_flip (p : Base K) : traceN (flip p)=traceN p := by
-  simp only [traceN,donor_flip_A,cgDen_flip,tw_donor_flip,wd_donor_flip,
-    DonorDivisionActualCoefficients.etaDen_flip,tb_donor_flip]
-  ring
+theorem traceN_donor_flip (p : Base K) : traceN (flip p)=traceN p :=
+  traceN_flip p
 
 theorem etaPart_donor_flip (p : Base K) :
-    etaPart (flip p)= -etaPart p := by
-  simp only [etaPart,NN_flip,Jgraph_flip,
-    DonorDivisionActualCoefficients.etaNumer_flip,Matrix.mul_neg]
+    etaPart (flip p)= -etaPart p :=
+  etaPart_flip p
 
-/-- Transport the even receiving tangent without unfolding any of
-the physical matrix words or graph coefficient polynomials. -/
 theorem evenClear_donor_flip (p : Base K) (h g : Fin 2) (i j : Fin 4) :
-    evenClear (flip p) h g i j= -evenClear p h (1-g) i j := by
-  unfold evenClear
-  rw [← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro k _
-  simp only [VN_flip,donor_flip_A,donor_flip_z,lvN_flip,tm_donor_flip,
-    cgDen_flip,wRed_donor_flip,wd_donor_flip,
-    DonorDivisionActualCoefficients.etaDen_flip,traceN_donor_flip,
-    mRed_donor_flip]
-  by_cases hk : k=1
-  · simp only [if_pos hk]
-    ring
-  · simp only [if_neg hk]
-    ring
+    evenClear (flip p) h g i j= -evenClear p h (1-g) i j :=
+  evenClear_flip p h g i j
 
 theorem oddClear_donor_flip (p : Base K) (h g : Fin 2) (i j : Fin 4) :
-    oddClear (flip p) h g i j= -oddClear p h (1-g) i j := by
-  unfold oddClear
-  rw [← Finset.sum_neg_distrib]
-  apply Finset.sum_congr rfl
-  intro k _
-  simp only [NN_flip,donor_flip_A,donor_flip_z,F_flip,lvN_flip,
-    tm_donor_flip,cgDen_flip,wRed_donor_flip,traceN_donor_flip,
-    mRed_donor_flip,wd_donor_flip,etaPart_donor_flip,Matrix.neg_apply]
-  ring
+    oddClear (flip p) h g i j= -oddClear p h (1-g) i j :=
+  oddClear_flip p h g i j
 
-/-- Exact parity transport for the full cross polynomial, retaining
-the derivative in the opposite block. No nonvanishing condition
-or specialized graph value is required. -/
 theorem crossPolynomial_donor_flip (p : Base K) (h g : Fin 2)
     (i j : Fin 4) :
     crossPolynomial (flip p) h g i j=
-      -crossPolynomial p h (1-g) i j := by
-  have hg : (1 : Fin 2)-(1-g)=g := by
-    fin_cases g <;> decide +kernel
-  simp only [crossPolynomial,FirstJetSlots.graphEntry_flip,
-    oddClear_donor_flip,evenClear_donor_flip,hg]
-  ring
+      -crossPolynomial p h (1-g) i j :=
+  crossPolynomial_flip p h g i j
 
-/-- A universally certified upper block implies the original lower
-block by the exact involution, rather than another expansion. -/
 theorem cross_of_upper_block (p : Base K) (h g : Fin 2) (i j : Fin 4)
     (upper : ∀ q : Base K, crossPolynomial q h 0 i j=0) :
-    crossPolynomial p h g i j=0 := by
-  fin_cases g
-  · exact upper p
-  · have ht := crossPolynomial_donor_flip (flip p) h (1 : Fin 2) i j
-    have hg : (1 : Fin 2)-1=0 := by decide +kernel
-    rw [donor_flip_involution,hg,upper (flip p),neg_zero] at ht
-    exact ht
+    crossPolynomial p h g i j=0 :=
+  cross_zero_of_upper h i j upper p g
 
-/-- A direct symbolic coefficient check. The certificate is split
-by physical entry so that no proof elaboration of a 64-entry matrix
-is required. The trace numerator uses only Wclear and the actual
-source square root for D. -/
-local macro "cross_cert" : tactic =>
-  `(tactic| (simp [crossPolynomial,evenClear,oddClear,etaPart,
-      traceN,wd,tm,tb,tw,evenIndex,oddIndex,baseOf,signOf,mRed,wRed,
-      Wsum,Wclear,traceWeight,traceM,traceB,m,graphEntry,Jgraph,
-      D_slots,FirstJetSlots.dslot,
-      FirstJetSlots.slot,FirstJetSlots.ratioN,FirstJetSlots.ratioD,
-      RulingDeterminant.ratioNum,RulingDeterminant.ratioDen,
-      ellN,alphaN,betaN,aN,bN,xN,DonorDivisionPolynomial.scale,
-      cgDen,VN,NN,adj,F,lvN,hn,dn,BN,ON,tr,det,
-      etaNumer,EtaDivisionData.f10P,EtaDivisionData.f16P,
-      EtaDivisionData.f17P,EtaDivisionData.f18P,
-      EtaDivisionData.f10Terms,EtaDivisionData.f16Terms,
-      EtaDivisionData.f17Terms,EtaDivisionData.f18Terms,
-      EtaDivisionData.value,
-      RulingDeterminant.pp,RulingDeterminant.qq,RulingDeterminant.pqPlus,
-      RulingDeterminant.pqMinus,RulingDeterminant.wSquare,
-      RulingDeterminant.j5,RulingDeterminant.j6,RulingDeterminant.j12,
-      RulingDeterminant.j13,
-      JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
-      DonorPolynomial.smallH,DonorPolynomial.smallH0,
-      DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      flip,flipT,G,G0,k,f,W,PhysicalSource.L,
-      Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,
-      Matrix.smul_apply,Matrix.one_apply,smul_eq_mul,
-      Fin.sum_univ_succ,Fin.prod_univ_succ,List.map_cons,List.sum_cons] <;> ring))
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_000 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 0=0 := by
-  refine cross_of_upper_block p 0 g 0 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_001 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 1=0 := by
-  refine cross_of_upper_block p 0 g 0 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_002 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 2=0 := by
-  refine cross_of_upper_block p 0 g 0 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_003 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 0 3=0 := by
-  refine cross_of_upper_block p 0 g 0 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 0 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_010 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 0=0 := by
-  refine cross_of_upper_block p 0 g 1 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_011 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 1=0 := by
-  refine cross_of_upper_block p 0 g 1 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_012 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 2=0 := by
-  refine cross_of_upper_block p 0 g 1 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_013 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 1 3=0 := by
-  refine cross_of_upper_block p 0 g 1 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 1 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_020 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 0=0 := by
-  refine cross_of_upper_block p 0 g 2 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_021 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 1=0 := by
-  refine cross_of_upper_block p 0 g 2 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_022 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 2=0 := by
-  refine cross_of_upper_block p 0 g 2 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_023 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 2 3=0 := by
-  refine cross_of_upper_block p 0 g 2 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 2 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_030 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 0=0 := by
-  refine cross_of_upper_block p 0 g 3 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_031 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 1=0 := by
-  refine cross_of_upper_block p 0 g 3 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_032 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 2=0 := by
-  refine cross_of_upper_block p 0 g 3 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_033 (p : Base K) (g : Fin 2) :
     crossPolynomial p 0 g 3 3=0 := by
-  refine cross_of_upper_block p 0 g 3 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 0 g 3 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_100 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 0=0 := by
-  refine cross_of_upper_block p 1 g 0 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_101 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 1=0 := by
-  refine cross_of_upper_block p 1 g 0 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_102 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 2=0 := by
-  refine cross_of_upper_block p 1 g 0 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_103 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 0 3=0 := by
-  refine cross_of_upper_block p 1 g 0 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 0 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_110 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 0=0 := by
-  refine cross_of_upper_block p 1 g 1 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_111 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 1=0 := by
-  refine cross_of_upper_block p 1 g 1 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_112 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 2=0 := by
-  refine cross_of_upper_block p 1 g 1 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_113 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 1 3=0 := by
-  refine cross_of_upper_block p 1 g 1 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 1 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_120 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 0=0 := by
-  refine cross_of_upper_block p 1 g 2 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_121 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 1=0 := by
-  refine cross_of_upper_block p 1 g 2 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_122 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 2=0 := by
-  refine cross_of_upper_block p 1 g 2 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_123 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 2 3=0 := by
-  refine cross_of_upper_block p 1 g 2 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 2 3
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_130 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 0=0 := by
-  refine cross_of_upper_block p 1 g 3 0 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 0
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_131 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 1=0 := by
-  refine cross_of_upper_block p 1 g 3 1 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 1
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_132 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 2=0 := by
-  refine cross_of_upper_block p 1 g 3 2 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 2
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem cert_133 (p : Base K) (g : Fin 2) :
     crossPolynomial p 1 g 3 3=0 := by
-  refine cross_of_upper_block p 1 g 3 3 ?_
-  intro q
-  cross_cert
+  exact FirstJetCrossRemainder.crossPolynomial_zero p 1 g 3 3
 
 theorem cross_zero (p : Base K) (h g : Fin 2) (i j : Fin 4) :
     crossPolynomial p h g i j=0 := by

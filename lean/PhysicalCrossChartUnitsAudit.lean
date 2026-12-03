@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.ActualCrossReduction
+import Brent.Paper2.Nonlinear.PhysicalCrossChart
 
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.refL
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.refR
@@ -9,3 +9,4 @@ import Brent.Paper2.Nonlinear.ActualCrossReduction
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.receiver
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.Qunit
 #print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.etaDen
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualCrossReduction.OpenChart.swapped

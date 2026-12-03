@@ -51,9 +51,9 @@ theorem donor_cubic_zero {b : GraphBase K} {v : Input K} {l m : K}
   have hratio : refU b m*inv (refU b l)=
       resolventNorm b m*inv (resolventNorm b l) := by
     rw [show refU b m=resolventNorm b m*D b.physical 1 from
-      (PhysicalReference.resolvent_binding b o.graph.physical hd m o.gramR o.shiftR).symm,
+      (PhysicalReference.resolvent_binding b o.graph.physical hd m o.gramR).symm,
       show refU b l=resolventNorm b l*D b.physical 1 from
-      (PhysicalReference.resolvent_binding b o.graph.physical hd l o.gramL o.shiftL).symm,
+      (PhysicalReference.resolvent_binding b o.graph.physical hd l o.gramL).symm,
       inv_mul _ _ (resolventNorm_unit b l o.Qunit o.shiftL) hd]
     calc
       _ = resolventNorm b m*(D b.physical 1*inv (D b.physical 1))*

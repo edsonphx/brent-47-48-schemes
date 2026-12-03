@@ -1,0 +1,2979 @@
+{
+  "central_snapshot": "7021cf048d64955ccf24b5e29a2284e7b4a548ae",
+  "all_150_frozen_tips_match_existing_ledger": true,
+  "approved_branches": 150,
+  "approved_initially_divergent_branches": 105,
+  "issues": [],
+  "branches": [
+    {
+      "branch": "lean/adjugate-pencil-coefficients",
+      "source_tip": "c9bbe9bc848870d0b4752bcb8c30a9eb68864dbb",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 8,
+      "ledger_path_count": 8,
+      "expanded_unique_history_path_count": 8,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/adjugate-pencil-coefficients.json",
+      "evidence_pointer": "history-review.json#branches:lean/adjugate-pencil-coefficients",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/adjugate-pencil-kernel",
+      "source_tip": "427c2fde613640e2f7a5249f0b9a7abae433ec52",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 434,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/adjugate-pencil-kernel.json",
+      "evidence_pointer": "history-review.json#branches:lean/adjugate-pencil-kernel",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/algebraic-proof-optimization",
+      "source_tip": "7a915457146b79c5e437091edd3148ada8d5dc2e",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 21,
+      "net_delta_path_count": 22,
+      "ledger_path_count": 22,
+      "expanded_unique_history_path_count": 100,
+      "additional_history_path_count": 78,
+      "ledger": "docs/integration/2026-12-02/branches/algebraic-proof-optimization.json",
+      "evidence_pointer": "history-review.json#branches:lean/algebraic-proof-optimization",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/anchor-rank-kernel-validation",
+      "source_tip": "4cb12331afa7fe77f6e79ecfdac55fe0af706642",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 24,
+      "additional_history_path_count": 19,
+      "ledger": "docs/integration/2026-12-02/branches/anchor-rank-kernel-validation.json",
+      "evidence_pointer": "history-review.json#branches:lean/anchor-rank-kernel-validation",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/archive-decoding-foundations-production",
+      "source_tip": "41a0fe87377c729f4c1749cf7f765a67536a8d48",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 10,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/archive-decoding-foundations-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/archive-decoding-foundations-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/arithmetic-transport-production",
+      "source_tip": "6c428e0fea0cd67404ebc0ae8edf610b57de46b3",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 6,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 64,
+      "additional_history_path_count": 54,
+      "ledger": "docs/integration/2026-12-02/branches/arithmetic-transport-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/arithmetic-transport-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/audited-algebraic-foundations",
+      "source_tip": "ec78f9ac8fc75cd2ab3413cfe2c204715e55b7a6",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 31,
+      "net_delta_path_count": 35,
+      "ledger_path_count": 35,
+      "expanded_unique_history_path_count": 107,
+      "additional_history_path_count": 72,
+      "ledger": "docs/integration/2026-12-02/branches/audited-algebraic-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/audited-algebraic-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/augmented-derivative-transport",
+      "source_tip": "020139005b580c4375185e7f9971b3a28b95d648",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 32,
+      "net_delta_path_count": 38,
+      "ledger_path_count": 38,
+      "expanded_unique_history_path_count": 99,
+      "additional_history_path_count": 61,
+      "ledger": "docs/integration/2026-12-02/branches/augmented-derivative-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/augmented-derivative-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/boundary-scalar-norm-production",
+      "source_tip": "a23714aba8e77ee830828e9f67538cc22db7fcf3",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 4,
+      "net_delta_path_count": 9,
+      "ledger_path_count": 9,
+      "expanded_unique_history_path_count": 52,
+      "additional_history_path_count": 43,
+      "ledger": "docs/integration/2026-12-02/branches/boundary-scalar-norm-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/boundary-scalar-norm-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/compact-pencil-foundations",
+      "source_tip": "4ded981d2905b002507a783a60ee5fa4d6e9120d",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 516,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/compact-pencil-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/compact-pencil-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/compact-receiving-adjugate",
+      "source_tip": "a9403d05c4a13badb33ecf628eca2cdff2afc030",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 18,
+      "ledger_path_count": 18,
+      "expanded_unique_history_path_count": 18,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/compact-receiving-adjugate.json",
+      "evidence_pointer": "history-review.json#branches:lean/compact-receiving-adjugate",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/cross-rank-inverse-reuse",
+      "source_tip": "6859dfdbe688a92536aefbdb3ba6426c8f0b193a",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 4,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 124,
+      "additional_history_path_count": 119,
+      "ledger": "docs/integration/2026-12-02/branches/cross-rank-inverse-reuse.json",
+      "evidence_pointer": "history-review.json#branches:lean/cross-rank-inverse-reuse",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/cubic-adjugate-foundations",
+      "source_tip": "148377b4f2ef84a769936ee57aa7c5de3c0d929a",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 9,
+      "ledger_path_count": 9,
+      "expanded_unique_history_path_count": 49,
+      "additional_history_path_count": 40,
+      "ledger": "docs/integration/2026-12-02/branches/cubic-adjugate-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/cubic-adjugate-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/cyclic-tangent-foundations",
+      "source_tip": "d4e103b63cfdea87d817ef0f80ac18bcc22f3d8e",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 534,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/cyclic-tangent-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/cyclic-tangent-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/dependency-cones",
+      "source_tip": "b442d77715c4d6c1bce82107b501e10577208bdd",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 14,
+      "ledger_path_count": 14,
+      "expanded_unique_history_path_count": 14,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/dependency-cones.json",
+      "evidence_pointer": "history-review.json#branches:lean/dependency-cones",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/determinant-integration",
+      "source_tip": "bd5919f9a4ebc95baa1b4371ebeb946d62fe09ef",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 8,
+      "net_delta_path_count": 7,
+      "ledger_path_count": 7,
+      "expanded_unique_history_path_count": 87,
+      "additional_history_path_count": 80,
+      "ledger": "docs/integration/2026-12-02/branches/determinant-integration.json",
+      "evidence_pointer": "history-review.json#branches:lean/determinant-integration",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/diagonal-pencil-determinants",
+      "source_tip": "f7e5025ebf151d34c6f91d61438e26e51a3418ea",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 391,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/diagonal-pencil-determinants.json",
+      "evidence_pointer": "history-review.json#branches:lean/diagonal-pencil-determinants",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-cofactor-source-frame",
+      "source_tip": "c744c2e47845aa00303556f61849e940f7a3675c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 29,
+      "net_delta_path_count": 95,
+      "ledger_path_count": 95,
+      "expanded_unique_history_path_count": 131,
+      "additional_history_path_count": 36,
+      "ledger": "docs/integration/2026-12-02/branches/donor-cofactor-source-frame.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-cofactor-source-frame",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-determinant-source-coordinates",
+      "source_tip": "69486d63e753580e90a96b66299d417b66670699",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 6,
+      "net_delta_path_count": 6,
+      "ledger_path_count": 6,
+      "expanded_unique_history_path_count": 32,
+      "additional_history_path_count": 26,
+      "ledger": "docs/integration/2026-12-02/branches/donor-determinant-source-coordinates.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-determinant-source-coordinates",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-division-source-sampling-production",
+      "source_tip": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 28,
+      "ledger_path_count": 28,
+      "expanded_unique_history_path_count": 28,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/donor-division-source-sampling-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-division-source-sampling-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-division-word-data-verification",
+      "source_tip": "4ae817eea796717a09922780e83c0ffd2d49dbd6",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 18,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 798,
+      "additional_history_path_count": 797,
+      "ledger": "docs/integration/2026-12-02/branches/donor-division-word-data-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-division-word-data-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-intertwiner-units",
+      "source_tip": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 12,
+      "ledger_path_count": 12,
+      "expanded_unique_history_path_count": 12,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/donor-intertwiner-units.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-intertwiner-units",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-polynomial-verification",
+      "source_tip": "f1e9cde6bfecd55e54953284cc82d5dbf989d6f6",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/donor-polynomial-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-polynomial-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/donor-reference-unit-production",
+      "source_tip": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 8,
+      "ledger_path_count": 8,
+      "expanded_unique_history_path_count": 8,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/donor-reference-unit-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/donor-reference-unit-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/dps48-local-dimension-foundations",
+      "source_tip": "a4583de3a8c6401317040b116ce47d4505a45aa0",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 8,
+      "ledger_path_count": 8,
+      "expanded_unique_history_path_count": 33,
+      "additional_history_path_count": 25,
+      "ledger": "docs/integration/2026-12-02/branches/dps48-local-dimension-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/dps48-local-dimension-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/eta-pairing-jet-foundations",
+      "source_tip": "0c86ec04a6b0b7cafd2bce0105b099910a99fcab",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 495,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/eta-pairing-jet-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/eta-pairing-jet-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/eta-source-square",
+      "source_tip": "7a2002eb68154750ccbe32626fcc6ee1f17d0c29",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 5,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/eta-source-square.json",
+      "evidence_pointer": "history-review.json#branches:lean/eta-source-square",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/even-pairing-identities",
+      "source_tip": "06391b3531291ce2c978e962ae4d826f9bd4f718",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 495,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/even-pairing-identities.json",
+      "evidence_pointer": "history-review.json#branches:lean/even-pairing-identities",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/factored-donor-word-contractions",
+      "source_tip": "2ba157f803d095086cce1bf4e655e26cff80c6c4",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/factored-donor-word-contractions.json",
+      "evidence_pointer": "history-review.json#branches:lean/factored-donor-word-contractions",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/factored-graph-ruling",
+      "source_tip": "bada2ad0cb6302a452e4a68ecd8e956c3bc25c0f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 18,
+      "net_delta_path_count": 57,
+      "ledger_path_count": 57,
+      "expanded_unique_history_path_count": 93,
+      "additional_history_path_count": 36,
+      "ledger": "docs/integration/2026-12-02/branches/factored-graph-ruling.json",
+      "evidence_pointer": "history-review.json#branches:lean/factored-graph-ruling",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/factored-graph-ruling-production",
+      "source_tip": "b27acf48e9ed13f84395b7c2f88b855124a7393a",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 478,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/factored-graph-ruling-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/factored-graph-ruling-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/factored-mark-replay",
+      "source_tip": "490fdc16501524fb909299ed94dfa3b2cfb0b982",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/factored-mark-replay.json",
+      "evidence_pointer": "history-review.json#branches:lean/factored-mark-replay",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/first-jet-compact-source-factors",
+      "source_tip": "f684511adc2be68d5d87e43c275468803128927a",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 6,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/first-jet-compact-source-factors.json",
+      "evidence_pointer": "history-review.json#branches:lean/first-jet-compact-source-factors",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/first-jet-cross-parity",
+      "source_tip": "1b7b62b9ded33cfe38d1912777391e2b799d2fc4",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/first-jet-cross-parity.json",
+      "evidence_pointer": "history-review.json#branches:lean/first-jet-cross-parity",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/first-jet-eta-coefficients",
+      "source_tip": "e9fb593ac2a647e54dfafb79285043f46020d981",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 6,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/first-jet-eta-coefficients.json",
+      "evidence_pointer": "history-review.json#branches:lean/first-jet-eta-coefficients",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/first-jet-source-parity",
+      "source_tip": "5f445f2db1981f928b178febdf3f23d1f053177e",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 66,
+      "net_delta_path_count": 250,
+      "ledger_path_count": 250,
+      "expanded_unique_history_path_count": 306,
+      "additional_history_path_count": 56,
+      "ledger": "docs/integration/2026-12-02/branches/first-jet-source-parity.json",
+      "evidence_pointer": "history-review.json#branches:lean/first-jet-source-parity",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/fixed-ruling-polarization",
+      "source_tip": "70ba72a45af81b8e3f208065c649871121b6a850",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 17,
+      "net_delta_path_count": 43,
+      "ledger_path_count": 43,
+      "expanded_unique_history_path_count": 50,
+      "additional_history_path_count": 7,
+      "ledger": "docs/integration/2026-12-02/branches/fixed-ruling-polarization.json",
+      "evidence_pointer": "history-review.json#branches:lean/fixed-ruling-polarization",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/formal-coordinate-foundations",
+      "source_tip": "31e73deb4222af0ed88ce8937288bcd346c0cb07",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 346,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/formal-coordinate-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/formal-coordinate-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/formal-receiving-normalization",
+      "source_tip": "1abb915cf793cabf9c7c235bb1d082ffc910bba7",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 83,
+      "additional_history_path_count": 73,
+      "ledger": "docs/integration/2026-12-02/branches/formal-receiving-normalization.json",
+      "evidence_pointer": "history-review.json#branches:lean/formal-receiving-normalization",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/formal-receiving-normalization-production",
+      "source_tip": "a8d18af1939c3aad4a4ea696e03dfe374b0fcee2",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 7,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 41,
+      "additional_history_path_count": 31,
+      "ledger": "docs/integration/2026-12-02/branches/formal-receiving-normalization-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/formal-receiving-normalization-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/formal-series-equivalence-production",
+      "source_tip": "329a73785f119b526420d76370dacb14219e7385",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 5,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/formal-series-equivalence-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/formal-series-equivalence-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/formal-spectral-geometry-f27db5d",
+      "source_tip": "1989e73d1346fbb24e86f546fe1327984349b81f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 251,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/formal-spectral-geometry-f27db5d.json",
+      "evidence_pointer": "history-review.json#branches:lean/formal-spectral-geometry-f27db5d",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/germ-family-foundations",
+      "source_tip": "13035f1b894094256a29c0b5dc5c72a2678e3c05",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 388,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/germ-family-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/germ-family-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graded-donor-word-assembly",
+      "source_tip": "44368b75adf02a8a2936499b75e4c7658ee42668",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 31,
+      "net_delta_path_count": 97,
+      "ledger_path_count": 97,
+      "expanded_unique_history_path_count": 133,
+      "additional_history_path_count": 36,
+      "ledger": "docs/integration/2026-12-02/branches/graded-donor-word-assembly.json",
+      "evidence_pointer": "history-review.json#branches:lean/graded-donor-word-assembly",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-axis-verification",
+      "source_tip": "b5dcf9052e9b93e2e981442671ea055eced233d1",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 16,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 564,
+      "additional_history_path_count": 563,
+      "ledger": "docs/integration/2026-12-02/branches/graph-axis-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-axis-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-cofactor-polarization-production",
+      "source_tip": "298665e2d8539fa4cef70378d5649f58e2c8de12",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 9,
+      "ledger_path_count": 9,
+      "expanded_unique_history_path_count": 30,
+      "additional_history_path_count": 21,
+      "ledger": "docs/integration/2026-12-02/branches/graph-cofactor-polarization-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-cofactor-polarization-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-coordinate-definitions",
+      "source_tip": "c89dd6e876f962513c2faf418467d001e57c0a1f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 343,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/graph-coordinate-definitions.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-coordinate-definitions",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-frame-determinants",
+      "source_tip": "d9dc05351ef983fb90af357bd4f8f112f44e2b40",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 5,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/graph-frame-determinants.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-frame-determinants",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-frame-determinants-production",
+      "source_tip": "b38259e4a9185f2e7c8ef2111668c8f416696a14",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 432,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/graph-frame-determinants-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-frame-determinants-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-gauge-imports",
+      "source_tip": "4efcf07cae49754165fc8d839ae5b105c88344d0",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 23,
+      "net_delta_path_count": 29,
+      "ledger_path_count": 29,
+      "expanded_unique_history_path_count": 95,
+      "additional_history_path_count": 66,
+      "ledger": "docs/integration/2026-12-02/branches/graph-gauge-imports.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-gauge-imports",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-matrix-verification",
+      "source_tip": "7bf03d95c65b9add23736d350900fb358bbf545f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/graph-matrix-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-matrix-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-reference-units",
+      "source_tip": "857a448dab46bf57995ffa4e030a25b7fcfa0349",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/graph-reference-units.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-reference-units",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-reflection-verification",
+      "source_tip": "96bc1b4789aa23d490663245317ab252291b4c30",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 15,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 563,
+      "additional_history_path_count": 562,
+      "ledger": "docs/integration/2026-12-02/branches/graph-reflection-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-reflection-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/graph-root-family-verification-9c6d2a0",
+      "source_tip": "02c30ef43c3a46ba980fa42989da6d9c8a9c6522",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 333,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/graph-root-family-verification-9c6d2a0.json",
+      "evidence_pointer": "history-review.json#branches:lean/graph-root-family-verification-9c6d2a0",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/import-graph-extractor",
+      "source_tip": "40ba265473bc058cdc6602da513968568e04a63d",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 4,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/import-graph-extractor.json",
+      "evidence_pointer": "history-review.json#branches:lean/import-graph-extractor",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/jacobian-kernel-symmetry-cache",
+      "source_tip": "b9b52d62c3dbd15bc9235bb1d968dc9e004e1702",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 3,
+      "ledger_path_count": 3,
+      "expanded_unique_history_path_count": 3,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/jacobian-kernel-symmetry-cache.json",
+      "evidence_pointer": "history-review.json#branches:lean/jacobian-kernel-symmetry-cache",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/local-geometry-foundations",
+      "source_tip": "c5cd0836adc83d8df9dbf4922b2f17eea575cbf7",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 387,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/local-geometry-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/local-geometry-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/marked-eta-unit-regularity",
+      "source_tip": "a92c9501395e62bfa3c55c4f3dba887b91d57c69",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 5,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/marked-eta-unit-regularity.json",
+      "evidence_pointer": "history-review.json#branches:lean/marked-eta-unit-regularity",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/marked-frame-ambient-performance",
+      "source_tip": "d7cfc68366359eb4b7e5925ef574e52c1b34eed3",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 5,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/marked-frame-ambient-performance.json",
+      "evidence_pointer": "history-review.json#branches:lean/marked-frame-ambient-performance",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/modular-anchor-batch",
+      "source_tip": "e44fbf84511a06172c209250f061ac098777ae0b",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 9,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 84,
+      "additional_history_path_count": 74,
+      "ledger": "docs/integration/2026-12-02/branches/modular-anchor-batch.json",
+      "evidence_pointer": "history-review.json#branches:lean/modular-anchor-batch",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/modular-anchor-validation-f46852d",
+      "source_tip": "ccd3017785a972a4b951b1d6333acb9938d3e5a7",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 7,
+      "net_delta_path_count": 3,
+      "ledger_path_count": 3,
+      "expanded_unique_history_path_count": 51,
+      "additional_history_path_count": 48,
+      "ledger": "docs/integration/2026-12-02/branches/modular-anchor-validation-f46852d.json",
+      "evidence_pointer": "history-review.json#branches:lean/modular-anchor-validation-f46852d",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/natural-minor-residues",
+      "source_tip": "e13998a00347f500c96a37d4bc0b521e97b22df9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 2,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 122,
+      "additional_history_path_count": 120,
+      "ledger": "docs/integration/2026-12-02/branches/natural-minor-residues.json",
+      "evidence_pointer": "history-review.json#branches:lean/natural-minor-residues",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/nonlinear-shared-closure-descent",
+      "source_tip": "ed30e27c9f60396d1014f6576bc4fc3fe442887f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 6,
+      "ledger_path_count": 6,
+      "expanded_unique_history_path_count": 6,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/nonlinear-shared-closure-descent.json",
+      "evidence_pointer": "history-review.json#branches:lean/nonlinear-shared-closure-descent",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/normalized-physical-pairings",
+      "source_tip": "d9aeca92cd855d2e67ae9ed3b7e4414b45037f54",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 14,
+      "ledger_path_count": 14,
+      "expanded_unique_history_path_count": 14,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/normalized-physical-pairings.json",
+      "evidence_pointer": "history-review.json#branches:lean/normalized-physical-pairings",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/orbit-differential-certificates",
+      "source_tip": "b1bb501a623e21ece2d6a487c82dfd052d4d7b94",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 48,
+      "ledger_path_count": 48,
+      "expanded_unique_history_path_count": 256,
+      "additional_history_path_count": 208,
+      "ledger": "docs/integration/2026-12-02/branches/orbit-differential-certificates.json",
+      "evidence_pointer": "history-review.json#branches:lean/orbit-differential-certificates",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-cofactor-kernel",
+      "source_tip": "a810ac4febd1d35969576a32d7bee77975d7593c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 69,
+      "ledger_path_count": 69,
+      "expanded_unique_history_path_count": 69,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/original-cofactor-kernel.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-cofactor-kernel",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-eta-aggregate-production",
+      "source_tip": "103bfa024ebab6acad94ca1976f6741cbf93731f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 11,
+      "ledger_path_count": 11,
+      "expanded_unique_history_path_count": 42,
+      "additional_history_path_count": 31,
+      "ledger": "docs/integration/2026-12-02/branches/original-eta-aggregate-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-eta-aggregate-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-eta-aggregate-regularity",
+      "source_tip": "55391e7cc90c51c8d7be94594b5976bcb5e01075",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 4,
+      "net_delta_path_count": 42,
+      "ledger_path_count": 42,
+      "expanded_unique_history_path_count": 205,
+      "additional_history_path_count": 163,
+      "ledger": "docs/integration/2026-12-02/branches/original-eta-aggregate-regularity.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-eta-aggregate-regularity",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-formal-source-closure",
+      "source_tip": "8cf8367e88a90f3a4a857a1a6c743bfeaccbe2bd",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 34,
+      "ledger_path_count": 34,
+      "expanded_unique_history_path_count": 197,
+      "additional_history_path_count": 163,
+      "ledger": "docs/integration/2026-12-02/branches/original-formal-source-closure.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-formal-source-closure",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-inverse-entries",
+      "source_tip": "05e32a6f37672f0ea4f77d4d8f6da7b13d43e864",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 15,
+      "net_delta_path_count": 22,
+      "ledger_path_count": 22,
+      "expanded_unique_history_path_count": 140,
+      "additional_history_path_count": 118,
+      "ledger": "docs/integration/2026-12-02/branches/original-inverse-entries.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-inverse-entries",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-inverse-interfaces",
+      "source_tip": "b18cf3893ee053d1f55a1ddf66d3cc4cfdc6820c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 11,
+      "ledger_path_count": 11,
+      "expanded_unique_history_path_count": 109,
+      "additional_history_path_count": 98,
+      "ledger": "docs/integration/2026-12-02/branches/original-inverse-interfaces.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-inverse-interfaces",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-ruling-matrix-unit",
+      "source_tip": "0867baa2b354dc6ef05aa31358e7afad7e432420",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 6,
+      "net_delta_path_count": 22,
+      "ledger_path_count": 22,
+      "expanded_unique_history_path_count": 29,
+      "additional_history_path_count": 7,
+      "ledger": "docs/integration/2026-12-02/branches/original-ruling-matrix-unit.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-ruling-matrix-unit",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-tangent-brackets",
+      "source_tip": "1f8ddcd88805b973ec10757e54bd35fa6a2a1176",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 8,
+      "ledger_path_count": 8,
+      "expanded_unique_history_path_count": 8,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/original-tangent-brackets.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-tangent-brackets",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/original-tangent-resolvent",
+      "source_tip": "428a204515c7da7f5f580a8205702dc61e789eac",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 18,
+      "net_delta_path_count": 69,
+      "ledger_path_count": 69,
+      "expanded_unique_history_path_count": 69,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/original-tangent-resolvent.json",
+      "evidence_pointer": "history-review.json#branches:lean/original-tangent-resolvent",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/packed-column-dot",
+      "source_tip": "03d900c93a9dad8bc9d5af91dd992265c1c138fe",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 2,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 2,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/packed-column-dot.json",
+      "evidence_pointer": "history-review.json#branches:lean/packed-column-dot",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/packed-witness-determinants",
+      "source_tip": "82c9fff978d8615cb718b716bca67633e6fdc172",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 10,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 13,
+      "additional_history_path_count": 3,
+      "ledger": "docs/integration/2026-12-02/branches/packed-witness-determinants.json",
+      "evidence_pointer": "history-review.json#branches:lean/packed-witness-determinants",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/packed-witness-dimensions",
+      "source_tip": "39c688fb6879acbd2c339636e1e5e66820966bff",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/packed-witness-dimensions.json",
+      "evidence_pointer": "history-review.json#branches:lean/packed-witness-dimensions",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/pair-chart-symbolic-jets",
+      "source_tip": "26b794ccf5e9d42e3e21c8e990f56496059f1a9b",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 9,
+      "net_delta_path_count": 7,
+      "ledger_path_count": 7,
+      "expanded_unique_history_path_count": 34,
+      "additional_history_path_count": 27,
+      "ledger": "docs/integration/2026-12-02/branches/pair-chart-symbolic-jets.json",
+      "evidence_pointer": "history-review.json#branches:lean/pair-chart-symbolic-jets",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/paired-even-core",
+      "source_tip": "527f8832399f8409f0bbd55c5c9170fbecc8b8af",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 4,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/paired-even-core.json",
+      "evidence_pointer": "history-review.json#branches:lean/paired-even-core",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/paired-pencil-factorization",
+      "source_tip": "f3f9b73035c9f6de16a782e08dc1f8764592339d",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 4,
+      "ledger_path_count": 4,
+      "expanded_unique_history_path_count": 4,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/paired-pencil-factorization.json",
+      "evidence_pointer": "history-review.json#branches:lean/paired-pencil-factorization",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/paired-pencil-kernel",
+      "source_tip": "e4d4b98278c33a1fca2c2ef217f4d27b89f9afec",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 36,
+      "additional_history_path_count": 26,
+      "ledger": "docs/integration/2026-12-02/branches/paired-pencil-kernel.json",
+      "evidence_pointer": "history-review.json#branches:lean/paired-pencil-kernel",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/pfaffian-adjugate-congruence",
+      "source_tip": "03a85c36b09f806c9fbcd7c33f44ccfbbd24339c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 2,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 2,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/pfaffian-adjugate-congruence.json",
+      "evidence_pointer": "history-review.json#branches:lean/pfaffian-adjugate-congruence",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-augmented-boundary",
+      "source_tip": "fca3d0322d7acc09ffd1829b47f32fec2e3795de",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 11,
+      "ledger_path_count": 11,
+      "expanded_unique_history_path_count": 14,
+      "additional_history_path_count": 3,
+      "ledger": "docs/integration/2026-12-02/branches/physical-augmented-boundary.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-augmented-boundary",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-border-verification",
+      "source_tip": "3a76a4fdaba33fb50f412644fc535430a7c54394",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 2,
+      "additional_history_path_count": 1,
+      "ledger": "docs/integration/2026-12-02/branches/physical-border-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-border-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-cross-scalar-units",
+      "source_tip": "d5c507e3d737a03ef2b24953a7bd16d731beada8",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 11,
+      "net_delta_path_count": 38,
+      "ledger_path_count": 38,
+      "expanded_unique_history_path_count": 45,
+      "additional_history_path_count": 7,
+      "ledger": "docs/integration/2026-12-02/branches/physical-cross-scalar-units.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-cross-scalar-units",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-derivative-entries",
+      "source_tip": "f2921ddd1d36f7193039a1a9e8871940f2597115",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 9,
+      "net_delta_path_count": 24,
+      "ledger_path_count": 24,
+      "expanded_unique_history_path_count": 27,
+      "additional_history_path_count": 3,
+      "ledger": "docs/integration/2026-12-02/branches/physical-derivative-entries.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-derivative-entries",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-derivative-expansion",
+      "source_tip": "bf18f332358cf7d004327586e81d01d866738332",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 27,
+      "net_delta_path_count": 41,
+      "ledger_path_count": 41,
+      "expanded_unique_history_path_count": 296,
+      "additional_history_path_count": 255,
+      "ledger": "docs/integration/2026-12-02/branches/physical-derivative-expansion.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-derivative-expansion",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-entry-elaboration-repair",
+      "source_tip": "77b8e9484a76172ae3c9f4844e175b5ee97c3b5b",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 122,
+      "net_delta_path_count": 309,
+      "ledger_path_count": 309,
+      "expanded_unique_history_path_count": 533,
+      "additional_history_path_count": 224,
+      "ledger": "docs/integration/2026-12-02/branches/physical-entry-elaboration-repair.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-entry-elaboration-repair",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-graph-derived-units",
+      "source_tip": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 14,
+      "ledger_path_count": 14,
+      "expanded_unique_history_path_count": 14,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-graph-derived-units.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-graph-derived-units",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-graph-receiving-foundations",
+      "source_tip": "77ee4abd86d595832fc1a6d010c7384acb46c1f5",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 376,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-graph-receiving-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-graph-receiving-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-graph-units-production",
+      "source_tip": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 465,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-graph-units-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-graph-units-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-pairing-moving-algebra",
+      "source_tip": "926f14dcfd8e6fa0721b6f858ae581d37386c13b",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 339,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-pairing-moving-algebra.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-pairing-moving-algebra",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-proof-regeneration",
+      "source_tip": "a677658c5721b997319d0b1ed0c7eb586f7a0e09",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-proof-regeneration.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-proof-regeneration",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-resolvent-certificates",
+      "source_tip": "6dd9fb2a452d42c02d0cb8270a2fefc556a511e5",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 13,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-resolvent-certificates.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-resolvent-certificates",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-resolvent-unit-closure",
+      "source_tip": "164eda766aad1886bf5f9e3b6c45dfd74d6f7531",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 26,
+      "ledger_path_count": 26,
+      "expanded_unique_history_path_count": 110,
+      "additional_history_path_count": 84,
+      "ledger": "docs/integration/2026-12-02/branches/physical-resolvent-unit-closure.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-resolvent-unit-closure",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-scalar-entry-production",
+      "source_tip": "2c071fabe714be8365c0dbba825c797ef990787e",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 21,
+      "ledger_path_count": 21,
+      "expanded_unique_history_path_count": 31,
+      "additional_history_path_count": 10,
+      "ledger": "docs/integration/2026-12-02/branches/physical-scalar-entry-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-scalar-entry-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-source-verification",
+      "source_tip": "b5a23bce5b8f2d91ff8d4d6d5e3d04ab9b044def",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 14,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 550,
+      "additional_history_path_count": 549,
+      "ledger": "docs/integration/2026-12-02/branches/physical-source-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-source-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-witness-border-transport",
+      "source_tip": "c60e53f3eb4c3d08159125d72ce5b098ab842d1f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 80,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-witness-border-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-witness-border-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-witness-partition",
+      "source_tip": "027cc8cbb5f606e3cf8263810eccc7d93069813e",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 4,
+      "net_delta_path_count": 49,
+      "ledger_path_count": 49,
+      "expanded_unique_history_path_count": 49,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-witness-partition.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-witness-partition",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-witness-product-transport",
+      "source_tip": "5fe1229b2d42da14181db601c462651a834937be",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 3,
+      "ledger_path_count": 3,
+      "expanded_unique_history_path_count": 3,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/physical-witness-product-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-witness-product-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/physical-witness-replay",
+      "source_tip": "ab481748b4904ba772253ee05848f16176b14402",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 118,
+      "additional_history_path_count": 117,
+      "ledger": "docs/integration/2026-12-02/branches/physical-witness-replay.json",
+      "evidence_pointer": "history-review.json#branches:lean/physical-witness-replay",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/polynomial-closure-foundations",
+      "source_tip": "39c82ad688fbc8d6723e7b3e2c378187c0a2e256",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 526,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/polynomial-closure-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/polynomial-closure-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/production-algebra-2745591",
+      "source_tip": "e008cfe7bcc4040d3d884f293705f85b07618896",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 200,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/production-algebra-2745591.json",
+      "evidence_pointer": "history-review.json#branches:lean/production-algebra-2745591",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/quadratic-resolvent",
+      "source_tip": "8df7e9ccf03c6f344bf2de688cc79fd4dad639a8",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 401,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/quadratic-resolvent.json",
+      "evidence_pointer": "history-review.json#branches:lean/quadratic-resolvent",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/quintic-coefficient-sampling",
+      "source_tip": "bb73f5f859e951e7bb39d0df19f6f126546b7ec2",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 11,
+      "additional_history_path_count": 6,
+      "ledger": "docs/integration/2026-12-02/branches/quintic-coefficient-sampling.json",
+      "evidence_pointer": "history-review.json#branches:lean/quintic-coefficient-sampling",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-differential-reduction-production",
+      "source_tip": "65632aad9353327d5b833b3d41f385a1ba1a74a9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 7,
+      "net_delta_path_count": 13,
+      "ledger_path_count": 13,
+      "expanded_unique_history_path_count": 68,
+      "additional_history_path_count": 55,
+      "ledger": "docs/integration/2026-12-02/branches/rational-differential-reduction-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-differential-reduction-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-normal-certificates",
+      "source_tip": "9256eb27365c061f50648580dd536068b3782db5",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 145,
+      "net_delta_path_count": 388,
+      "ledger_path_count": 388,
+      "expanded_unique_history_path_count": 621,
+      "additional_history_path_count": 233,
+      "ledger": "docs/integration/2026-12-02/branches/rational-normal-certificates.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-normal-certificates",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-normal-linear-production",
+      "source_tip": "d76d7ac6fadf54de192296ef768fbec214b88af4",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 17,
+      "ledger_path_count": 17,
+      "expanded_unique_history_path_count": 17,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/rational-normal-linear-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-normal-linear-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-physical-derivative-transport",
+      "source_tip": "61da22613468a46f6555dc8e9547371ab0b9c7e8",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 12,
+      "net_delta_path_count": 18,
+      "ledger_path_count": 18,
+      "expanded_unique_history_path_count": 78,
+      "additional_history_path_count": 60,
+      "ledger": "docs/integration/2026-12-02/branches/rational-physical-derivative-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-physical-derivative-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-physical-entry-refresh",
+      "source_tip": "85909a56ac721670ff2df9bf4344bff2cf042c66",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 93,
+      "net_delta_path_count": 270,
+      "ledger_path_count": 270,
+      "expanded_unique_history_path_count": 468,
+      "additional_history_path_count": 198,
+      "ledger": "docs/integration/2026-12-02/branches/rational-physical-entry-refresh.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-physical-entry-refresh",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-reduction-arithmetic",
+      "source_tip": "903241094f744a26d72d20fa2a5b03ecfccfbdc9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 2,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 24,
+      "additional_history_path_count": 22,
+      "ledger": "docs/integration/2026-12-02/branches/rational-reduction-arithmetic.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-reduction-arithmetic",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-reduction-inverse",
+      "source_tip": "be77ba6fbaa20656e264b85d07875c7df723dde8",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 5,
+      "net_delta_path_count": 4,
+      "ledger_path_count": 4,
+      "expanded_unique_history_path_count": 64,
+      "additional_history_path_count": 60,
+      "ledger": "docs/integration/2026-12-02/branches/rational-reduction-inverse.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-reduction-inverse",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-reference-group-transport",
+      "source_tip": "37a5f6eb58b18172412d30406a4ce2d759104402",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 121,
+      "net_delta_path_count": 309,
+      "ledger_path_count": 309,
+      "expanded_unique_history_path_count": 533,
+      "additional_history_path_count": 224,
+      "ledger": "docs/integration/2026-12-02/branches/rational-reference-group-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-reference-group-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/rational-schur-pivot-transport",
+      "source_tip": "478dec4b7ed37ebc9b30aff25451df801bad7ab2",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 124,
+      "net_delta_path_count": 312,
+      "ledger_path_count": 312,
+      "expanded_unique_history_path_count": 536,
+      "additional_history_path_count": 224,
+      "ledger": "docs/integration/2026-12-02/branches/rational-schur-pivot-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/rational-schur-pivot-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-adjugate-factor",
+      "source_tip": "9562d2bf94ac54011b5eb8cec8d79093a5c1d544",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 6,
+      "net_delta_path_count": 21,
+      "ledger_path_count": 21,
+      "expanded_unique_history_path_count": 21,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-adjugate-factor.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-adjugate-factor",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-anchor-cache",
+      "source_tip": "fdf96c42866e95d9ba540d7d7f683b64f949d874",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 21,
+      "net_delta_path_count": 22,
+      "ledger_path_count": 22,
+      "expanded_unique_history_path_count": 90,
+      "additional_history_path_count": 68,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-anchor-cache.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-anchor-cache",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-anchor-simple-root",
+      "source_tip": "50ace7a6ea737fb96a286f3ccdb5ed424af6d82c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-anchor-simple-root.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-anchor-simple-root",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-cofactor-transfer",
+      "source_tip": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 20,
+      "net_delta_path_count": 85,
+      "ledger_path_count": 85,
+      "expanded_unique_history_path_count": 85,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-cofactor-transfer.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-cofactor-transfer",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-cyclic-transport",
+      "source_tip": "389bbf62f4e3a6b300689f1c2cf68f262e64b189",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 7,
+      "net_delta_path_count": 19,
+      "ledger_path_count": 19,
+      "expanded_unique_history_path_count": 19,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-cyclic-transport.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-cyclic-transport",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-normalization-bezout",
+      "source_tip": "c3733a0f36105a31ad903c7be6eb63ce46e03f47",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 5,
+      "ledger_path_count": 5,
+      "expanded_unique_history_path_count": 5,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-normalization-bezout.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-normalization-bezout",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/receiving-normalization-production",
+      "source_tip": "e959a80cbcc88cb4db9df03374604eee9b2c8f7c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 6,
+      "ledger_path_count": 6,
+      "expanded_unique_history_path_count": 6,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/receiving-normalization-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/receiving-normalization-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/reference-resolvent-balance",
+      "source_tip": "9e9d3cc389d4f558c298037c930b20d2800176c9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 145,
+      "net_delta_path_count": 393,
+      "ledger_path_count": 393,
+      "expanded_unique_history_path_count": 626,
+      "additional_history_path_count": 233,
+      "ledger": "docs/integration/2026-12-02/branches/reference-resolvent-balance.json",
+      "evidence_pointer": "history-review.json#branches:lean/reference-resolvent-balance",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/regular-scalar-inverses",
+      "source_tip": "9b663886a146949132297e51781ce7fd80011b2c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 4,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/regular-scalar-inverses.json",
+      "evidence_pointer": "history-review.json#branches:lean/regular-scalar-inverses",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/relative-chart-jet-refresh",
+      "source_tip": "6665c3953fe264947fd6cb8a5ba2bd4a95703ef3",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 119,
+      "net_delta_path_count": 299,
+      "ledger_path_count": 299,
+      "expanded_unique_history_path_count": 525,
+      "additional_history_path_count": 226,
+      "ledger": "docs/integration/2026-12-02/branches/relative-chart-jet-refresh.json",
+      "evidence_pointer": "history-review.json#branches:lean/relative-chart-jet-refresh",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/relative-receiving-verification",
+      "source_tip": "be89e2eff9641763b03a479f5e62bfdba21988f7",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 14,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 699,
+      "additional_history_path_count": 698,
+      "ledger": "docs/integration/2026-12-02/branches/relative-receiving-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/relative-receiving-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/reuse-marked-reference-unit",
+      "source_tip": "bb1fc6d4b09aca808fe7b5226b77dcf391ba4f58",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/reuse-marked-reference-unit.json",
+      "evidence_pointer": "history-review.json#branches:lean/reuse-marked-reference-unit",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/row-certificate-verification",
+      "source_tip": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 11,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/row-certificate-verification.json",
+      "evidence_pointer": "history-review.json#branches:lean/row-certificate-verification",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/ruling-matrix-unit-production",
+      "source_tip": "908f1d201f493d0fb799cd4b9842e314346286df",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 471,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/ruling-matrix-unit-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/ruling-matrix-unit-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/selected-receiving-root-production",
+      "source_tip": "f088815304062034d64f7411e07bf03ed3e0cd7c",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 448,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/selected-receiving-root-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/selected-receiving-root-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/singular-physical-source",
+      "source_tip": "94bc9cbab2b6068b1cdfcc483ed594e5ddb4408a",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 46,
+      "ledger_path_count": 46,
+      "expanded_unique_history_path_count": 69,
+      "additional_history_path_count": 23,
+      "ledger": "docs/integration/2026-12-02/branches/singular-physical-source.json",
+      "evidence_pointer": "history-review.json#branches:lean/singular-physical-source",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/small-determinant-dependency-core",
+      "source_tip": "a6ab1afc5827e26d35da209fa07cee66569545b0",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 9,
+      "ledger_path_count": 9,
+      "expanded_unique_history_path_count": 9,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/small-determinant-dependency-core.json",
+      "evidence_pointer": "history-review.json#branches:lean/small-determinant-dependency-core",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/source-certificate-kernel-fixes",
+      "source_tip": "7d737149a1cb4c92723eba4702a13b39d5eff6ad",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 359,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/source-certificate-kernel-fixes.json",
+      "evidence_pointer": "history-review.json#branches:lean/source-certificate-kernel-fixes",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/sparse-cached-key-normalization",
+      "source_tip": "ebc7d0ced5b23dadddf1650ddcdf132580e87c75",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 2,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/sparse-cached-key-normalization.json",
+      "evidence_pointer": "history-review.json#branches:lean/sparse-cached-key-normalization",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/tensor-frame-contraction-production",
+      "source_tip": "67f5f21805674f04827effc9e6b8bebbe33b48f2",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 432,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/tensor-frame-contraction-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/tensor-frame-contraction-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-frame-data",
+      "source_tip": "9dc233f8701bb00572b27a89e2097cb39740fd5b",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 391,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-frame-data.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-frame-data",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-gaussian-correctness",
+      "source_tip": "12007aa9e401dc8ea0b90fe283806c8304db14f8",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 430,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-gaussian-correctness.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-gaussian-correctness",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-generic-foundations",
+      "source_tip": "6142882d354f3b2d164f008ef5378146930281a3",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 397,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-generic-foundations.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-generic-foundations",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-graph-matrix-identities",
+      "source_tip": "384ddb7d076960fe7dd1c5ba7af2a8dcbfd4a0a3",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 395,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-graph-matrix-identities.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-graph-matrix-identities",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-packed-natural-dot",
+      "source_tip": "9f00dded3d9b4e64d79e24e35a3a004c741afa96",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 450,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-packed-natural-dot.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-packed-natural-dot",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-reference-localization",
+      "source_tip": "4388bb5ded478a3b0da24d979c6d52f964638f98",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 4,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-reference-localization.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-reference-localization",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verified-tensor-frame-contraction",
+      "source_tip": "c9440b2ff5bb0aa4d5ec0a647b0a636151fd79ee",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 2,
+      "net_delta_path_count": 11,
+      "ledger_path_count": 11,
+      "expanded_unique_history_path_count": 11,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verified-tensor-frame-contraction.json",
+      "evidence_pointer": "history-review.json#branches:lean/verified-tensor-frame-contraction",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verify-natural-witness-border",
+      "source_tip": "b95051ba8d318cd9fd7e295356a18c6c94dbcc92",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": true,
+      "unique_commit_count": 0,
+      "net_delta_path_count": 0,
+      "ledger_path_count": 9,
+      "expanded_unique_history_path_count": 0,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verify-natural-witness-border.json",
+      "evidence_pointer": "history-review.json#branches:lean/verify-natural-witness-border",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verify-natural-witness-field",
+      "source_tip": "c696c78fc971fd97fdcbb0fed5d2bdf171b0c7e4",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verify-natural-witness-field.json",
+      "evidence_pointer": "history-review.json#branches:lean/verify-natural-witness-field",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verify-packed-witness-determinants",
+      "source_tip": "82c9fff978d8615cb718b716bca67633e6fdc172",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 10,
+      "net_delta_path_count": 10,
+      "ledger_path_count": 10,
+      "expanded_unique_history_path_count": 13,
+      "additional_history_path_count": 3,
+      "ledger": "docs/integration/2026-12-02/branches/verify-packed-witness-determinants.json",
+      "evidence_pointer": "history-review.json#branches:lean/verify-packed-witness-determinants",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/verify-witness-packed-blocks",
+      "source_tip": "223b353df7b8d5ab71020b2bd889708aa0eb46f9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 4,
+      "net_delta_path_count": 28,
+      "ledger_path_count": 28,
+      "expanded_unique_history_path_count": 28,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/verify-witness-packed-blocks.json",
+      "evidence_pointer": "history-review.json#branches:lean/verify-witness-packed-blocks",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/weighted-diagonal-identities",
+      "source_tip": "30abc98597a384a7efc32413ebb1a4bd58cd07c9",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 7,
+      "net_delta_path_count": 7,
+      "ledger_path_count": 7,
+      "expanded_unique_history_path_count": 72,
+      "additional_history_path_count": 65,
+      "ledger": "docs/integration/2026-12-02/branches/weighted-diagonal-identities.json",
+      "evidence_pointer": "history-review.json#branches:lean/weighted-diagonal-identities",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/weighted-reference-chart-units",
+      "source_tip": "afafbd37bbb15cfd89fee6e398a23876b117a120",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 16,
+      "net_delta_path_count": 44,
+      "ledger_path_count": 44,
+      "expanded_unique_history_path_count": 51,
+      "additional_history_path_count": 7,
+      "ledger": "docs/integration/2026-12-02/branches/weighted-reference-chart-units.json",
+      "evidence_pointer": "history-review.json#branches:lean/weighted-reference-chart-units",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/weighted-reference-unit-production",
+      "source_tip": "8599f64da6070572be6523a5c79b5adfbe779b2a",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 14,
+      "ledger_path_count": 14,
+      "expanded_unique_history_path_count": 40,
+      "additional_history_path_count": 26,
+      "ledger": "docs/integration/2026-12-02/branches/weighted-reference-unit-production.json",
+      "evidence_pointer": "history-review.json#branches:lean/weighted-reference-unit-production",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/weighted-spectral-transfer",
+      "source_tip": "9b335ef53b99a9859b72695b7040be8b1b91d201",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 3,
+      "net_delta_path_count": 17,
+      "ledger_path_count": 17,
+      "expanded_unique_history_path_count": 305,
+      "additional_history_path_count": 288,
+      "ledger": "docs/integration/2026-12-02/branches/weighted-spectral-transfer.json",
+      "evidence_pointer": "history-review.json#branches:lean/weighted-spectral-transfer",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    },
+    {
+      "branch": "lean/witness-column-recursion",
+      "source_tip": "5dd2c9e72005f6255c5c9e5a5128ad02cee1008f",
+      "source_reconciliation_approved": true,
+      "already_central_ancestor": false,
+      "unique_commit_count": 1,
+      "net_delta_path_count": 1,
+      "ledger_path_count": 1,
+      "expanded_unique_history_path_count": 1,
+      "additional_history_path_count": 0,
+      "ledger": "docs/integration/2026-12-02/branches/witness-column-recursion.json",
+      "evidence_pointer": "history-review.json#branches:lean/witness-column-recursion",
+      "issues": [],
+      "conditions": [
+        "Publish archive99fb902dfc4ac5b875bef166d07cae5a577d491e",
+        "Retain reconciled central source and trust gates",
+        "Genuine merge ancestry and final independent remote verification"
+      ]
+    }
+  ],
+  "order": [
+    "lean/archive-decoding-foundations-production",
+    "lean/donor-division-source-sampling-production",
+    "lean/donor-intertwiner-units",
+    "lean/donor-polynomial-verification",
+    "lean/donor-reference-unit-production",
+    "lean/eta-source-square",
+    "lean/formal-series-equivalence-production",
+    "lean/graph-frame-determinants",
+    "lean/graph-matrix-verification",
+    "lean/jacobian-kernel-symmetry-cache",
+    "lean/marked-eta-unit-regularity",
+    "lean/marked-frame-ambient-performance",
+    "lean/nonlinear-shared-closure-descent",
+    "lean/normalized-physical-pairings",
+    "lean/packed-column-dot",
+    "lean/paired-pencil-factorization",
+    "lean/pfaffian-adjugate-congruence",
+    "lean/physical-proof-regeneration",
+    "lean/rational-normal-linear-production",
+    "lean/receiving-normalization-bezout",
+    "lean/receiving-normalization-production",
+    "lean/reuse-marked-reference-unit",
+    "lean/small-determinant-dependency-core",
+    "lean/verify-natural-witness-field",
+    "lean/witness-column-recursion",
+    "lean/anchor-rank-kernel-validation",
+    "lean/dependency-cones",
+    "lean/natural-minor-residues",
+    "lean/original-cofactor-kernel",
+    "lean/original-formal-source-closure",
+    "lean/original-tangent-brackets",
+    "lean/physical-border-verification",
+    "lean/physical-graph-derived-units",
+    "lean/physical-resolvent-unit-closure",
+    "lean/physical-scalar-entry-production",
+    "lean/physical-witness-product-transport",
+    "lean/physical-witness-replay",
+    "lean/quintic-coefficient-sampling",
+    "lean/verified-tensor-frame-contraction",
+    "lean/compact-receiving-adjugate",
+    "lean/orbit-differential-certificates",
+    "lean/original-inverse-interfaces",
+    "lean/rational-reduction-arithmetic",
+    "lean/singular-physical-source",
+    "lean/weighted-reference-unit-production",
+    "lean/weighted-spectral-transfer",
+    "lean/boundary-scalar-norm-production",
+    "lean/cross-rank-inverse-reuse",
+    "lean/import-graph-extractor",
+    "lean/original-eta-aggregate-regularity",
+    "lean/physical-witness-partition",
+    "lean/verify-witness-packed-blocks",
+    "lean/adjugate-pencil-coefficients",
+    "lean/cubic-adjugate-foundations",
+    "lean/dps48-local-dimension-foundations",
+    "lean/formal-receiving-normalization",
+    "lean/graph-cofactor-polarization-production",
+    "lean/original-eta-aggregate-production",
+    "lean/paired-pencil-kernel",
+    "lean/physical-augmented-boundary",
+    "lean/rational-reduction-inverse",
+    "lean/arithmetic-transport-production",
+    "lean/donor-determinant-source-coordinates",
+    "lean/original-ruling-matrix-unit",
+    "lean/receiving-adjugate-factor",
+    "lean/formal-receiving-normalization-production",
+    "lean/modular-anchor-validation-f46852d",
+    "lean/rational-differential-reduction-production",
+    "lean/receiving-cyclic-transport",
+    "lean/weighted-diagonal-identities",
+    "lean/determinant-integration",
+    "lean/modular-anchor-batch",
+    "lean/pair-chart-symbolic-jets",
+    "lean/physical-derivative-entries",
+    "lean/packed-witness-determinants",
+    "lean/verify-packed-witness-determinants",
+    "lean/physical-cross-scalar-units",
+    "lean/rational-physical-derivative-transport",
+    "lean/physical-source-verification",
+    "lean/relative-receiving-verification",
+    "lean/graph-reflection-verification",
+    "lean/original-inverse-entries",
+    "lean/graph-axis-verification",
+    "lean/weighted-reference-chart-units",
+    "lean/fixed-ruling-polarization",
+    "lean/donor-division-word-data-verification",
+    "lean/factored-graph-ruling",
+    "lean/original-tangent-resolvent",
+    "lean/receiving-cofactor-transfer",
+    "lean/algebraic-proof-optimization",
+    "lean/receiving-anchor-cache",
+    "lean/graph-gauge-imports",
+    "lean/physical-derivative-expansion",
+    "lean/donor-cofactor-source-frame",
+    "lean/audited-algebraic-foundations",
+    "lean/graded-donor-word-assembly",
+    "lean/augmented-derivative-transport",
+    "lean/first-jet-source-parity",
+    "lean/rational-physical-entry-refresh",
+    "lean/relative-chart-jet-refresh",
+    "lean/rational-reference-group-transport",
+    "lean/physical-entry-elaboration-repair",
+    "lean/rational-schur-pivot-transport",
+    "lean/rational-normal-certificates",
+    "lean/reference-resolvent-balance"
+  ],
+  "ordering_notes": {
+    "rule": "Process ancestors before descendants; number of unique commits versus frozen central provides a compatible ascending order, with branch-name tie break.",
+    "duplicate_original_lean_tips": [
+      {
+        "tip": "82c9fff978d8615cb718b716bca67633e6fdc172",
+        "branches": [
+          "lean/packed-witness-determinants",
+          "lean/verify-packed-witness-determinants"
+        ]
+      }
+    ],
+    "note": "If another individual reconciliation PR already makes an identical or ancestor originaltip reachable, record the actual containing merge and Git ancestry rather than manufacturing an unnecessary duplicate PR."
+  }
+}

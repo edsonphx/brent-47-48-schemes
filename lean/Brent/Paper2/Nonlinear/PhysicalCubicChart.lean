@@ -68,7 +68,7 @@ theorem actual_on_chart (s : Source K) (v : Input K) (l m : K)
   have hSf := S_factor s v l m hs hp
   have hSu := S_unit s v l m hSf hl hm
   obtain ⟨h1,h2⟩ := PhysicalReference.receiving_pencils s v l m u hne hs hp
-    hd hl hm hRl hRm
+    hd hRl hRm
   have hchart : chart s.base l m (v.a+v.b*l) (v.a+v.b*m)=
       (m-l) • receiving s v 1 := by
     unfold chart chartConstant

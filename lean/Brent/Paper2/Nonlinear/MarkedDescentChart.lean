@@ -135,7 +135,7 @@ def N (h : Fin 2) : M :=
 theorem even_binding :
     V 0+ell • V 1=Hl ∧ V 0+emm • V 1=Hm := by
   have h := PhysicalReference.receiving_pencils es ev ell emm physical_open_ext
-    roots_distinct sum_ext product_ext donor_ext shift_left shift_right gram_left gram_right
+    roots_distinct sum_ext product_ext donor_ext gram_left gram_right
   simp_rw [← value_binding] at h
   constructor
   · calc

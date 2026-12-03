@@ -497,6 +497,18 @@ theorem residual_left_mul : residualLeft * residualTable = 1 :=
 theorem residual_minor_ne_zero : residualMinor.det≠0 := by
   rw [residual_eq_table]
   exact MatrixCertificate.det_ne_zero_of_left_inverse _ _ residual_left_mul
+def residualInverse := inverse residualMinor
+
+theorem residual_inverse_entries : ∀ i j : Fin 84,
+    (residualInverse*residualMinor) i j=
+      (1 : Matrix (Fin 84) (Fin 84) F) i j := by
+  intro i j
+  change (inverse residualMinor * residualMinor) i j =
+    (1 : Matrix (Fin 84) (Fin 84) F) i j
+  rw [inverse_eq]
+  exact congrFun (congrFun
+    (GaussianEliminationStages.inverse_mul_of_det_ne_zero residualMinor residual_minor_ne_zero) i) j
+
 theorem rank84 : Q.rank=84 := by
   apply le_antisymm
   · simpa using Matrix.rank_le_card_width Q

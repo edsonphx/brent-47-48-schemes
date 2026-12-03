@@ -1,0 +1,30 @@
+{
+  "branch": "lean/graph-cofactor-polarization-production",
+  "source_tip": "298665e2d8539fa4cef70378d5649f58e2c8de12",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 9,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "source_integrated": 4,
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "024-37",
+    "009-40",
+    "009-44",
+    "009-45",
+    "010-01",
+    "024-38",
+    "010-11",
+    "010-14",
+    "024-39"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

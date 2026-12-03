@@ -1,0 +1,29 @@
+{
+  "branch": "lean/dps48-local-dimension-foundations",
+  "source_tip": "a4583de3a8c6401317040b116ce47d4505a45aa0",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "6c0962e3fcaf08ec5a2405c4d7de9b97ce2d3c1f",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 8,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 4,
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "017-33",
+    "017-34",
+    "017-35",
+    "017-36",
+    "017-37",
+    "017-38",
+    "017-39",
+    "017-40"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

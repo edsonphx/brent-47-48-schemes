@@ -200,13 +200,37 @@ def final_module(t):
         return f"""{assembly(t).replace(chr(10) + "namespace", chr(10) + DOC.format(t=t) + "namespace", 1)}"""
     o = t.final[-1]
     text = assembly(t).replace("import Brent.Paper2.Residual.MatrixCertificate",
-                               "import Brent.Paper2.Residual.MatrixCertificate\nimport Brent.Paper2.Closure")
+                               "import Brent.Paper2.Residual.GaussianInverseCorrectness\nimport Brent.Paper2.Residual.MatrixCertificate\nimport Brent.Paper2.Closure")
     text = text.replace("\nnamespace", "\n" + DOC.format(t=t) + "namespace", 1)
     return text + f"""
 namespace Brent.Paper2.Nonlinear.OddJet
 open CrossRuling (F M)
 
 theorem minor_nonzero{o} : (minor {o}).det≠0 := Witness{o}.det_ne_zero
+
+open CrossRuling (cache inv)
+private local instance : Fact (Nat.Prime 1021) := ⟨by decide +kernel⟩
+
+def inverse{o} : M 448 := inv (cache (minor {o}))
+
+theorem inverse_entries{o} : ∀ i j : Fin 448,
+    (inverse{o}*minor {o}) i j=(1 : M 448) i j := by
+  intro i j
+  have hcache : cache (minor {o}) = minor {o} := by
+    ext r c
+    simp [cache, Array.getD, Fin.isLt]
+  have hraw : inverse{o} =
+      Brent.Paper2.Residual.InverseReplay.inverse (minor {o}) := by
+    change Brent.Paper2.Residual.InverseReplay.inverse (cache (minor {o})) =
+      Brent.Paper2.Residual.InverseReplay.inverse (minor {o})
+    exact congrArg Brent.Paper2.Residual.InverseReplay.inverse hcache
+  have hB : Witness{o}.leftInverse * minor {o} = 1 := by
+    rw [Witness{o}.minor_eq_table]
+    exact Witness{o}.left_inverse_mul
+  have hproduct := Brent.Paper2.Residual.GaussianEliminationStages.inverse_mul_of_left_inverse
+    (minor {o}) Witness{o}.leftInverse hB
+  exact congrFun (congrFun
+    ((congrArg (fun B : M 448 => B * minor {o}) hraw).trans hproduct) i) j
 
 end Brent.Paper2.Nonlinear.OddJet
 """

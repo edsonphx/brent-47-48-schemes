@@ -1,42 +1,15 @@
-import Brent.Tensor
+import Brent.Equations
 import Mathlib.RingTheory.MvPolynomial.Ideal
 import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.AdicCompletion.Algebra
-import Mathlib.Tactic.DeriveFintype
 
 open scoped BigOperators
 
 namespace Brent
 
-inductive Mode
-  | u | v | w
-  deriving DecidableEq, Fintype
-
-/-- Variable coordinates are summand, mode, then matrix entry, in Appendix A.1 order. -/
-abbrev Variable (α ι : Type*) := ι × Mode × (α × α)
-
-/-- A row of the Brent system, in lexicographic tensor-coordinate order. -/
-abbrev EquationIndex (α : Type*) := (α × α) × (α × α) × (α × α)
-
-namespace Decomposition
-
-variable {R α ι : Type*}
-
-def coordinates (d : Decomposition R α ι) : Variable α ι → R
-  | (s, .u, a) => d.u s a
-  | (s, .v, a) => d.v s a
-  | (s, .w, a) => d.w s a
-
-end Decomposition
-
 section CoordinateRing
 
 variable (R α ι : Type*) [CommRing R] [DecidableEq α] [Fintype ι]
-
-/-- The actual cubic equation, with output-entry convention matching §2. -/
-noncomputable def equation (a b c : α × α) : MvPolynomial (Variable α ι) R :=
-  (∑ s, MvPolynomial.X (s, Mode.u, a) * MvPolynomial.X (s, Mode.v, b) *
-    MvPolynomial.X (s, Mode.w, c)) - MvPolynomial.C (matrixMultiplicationEntry R a b c)
 
 noncomputable def brentIdeal : Ideal (MvPolynomial (Variable α ι) R) :=
   Ideal.span (Set.range (fun (abc : EquationIndex α) =>
