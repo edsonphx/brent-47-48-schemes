@@ -50,8 +50,9 @@ theorem residual_derivative (d : Data) (f : Rat →+* K) (x : Base K)
   rw [map_sub]
   change (tensor z e).derivativeFun-(scaledTensor d f x e).derivativeFun=_
   rw [factor_tensor_derivative d f x z hz,tensor_flow d f x cert hx hu,
-    ← operator_apply,← operator_apply,← Matrix.mulVec_sub]
-  rfl
+    ← operator_apply,← operator_apply]
+  exact (congrFun
+    (Matrix.mulVec_sub (operator d f x) (tensor z) (scaledTensor d f x)) e).symm
 
 theorem residual_ideal (d : Data) (f : Rat →+* K) (x : Base K)
     (cert : ∀ e,check (transportError d e)=true)
