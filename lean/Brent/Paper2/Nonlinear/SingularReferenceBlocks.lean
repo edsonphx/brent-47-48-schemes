@@ -17,7 +17,9 @@ theorem even_diagonal (A : M8 (K:=K)) (he : even A) :
   rw [ParityBlockAssembly.diagonal,ParityBlockAssembly.extract_assemble]
   by_cases h : g=k
   · subst k
-    simpa only [if_pos rfl]
+    -- Substitution may normalize g = g to True before the conditional.
+    simpa only [if_true, if_pos rfl] using
+      (show blockAt A g g = block A g from rfl)
   · rw [if_neg h]
     exact off_zero A he g k h
 
@@ -64,8 +66,8 @@ theorem weighted_pf_zero (b : GraphBase K) (u : UnitOpen b.physical)
     have hn (h : Fin 2) : pf (block (weightedZ b) h)≠0 := by
       fin_cases h
       · exact hp
-      · rw [← pfZ_common b u hd hc hr]
-        exact hp
+      · change pf (block (weightedZ b) (1 : Fin 2)) ≠ 0
+        exact fun hz => hp ((pfZ_common b u hd hc hr).trans hz)
     have hu : ∀ h : Fin 2, (block (weightedZ b) h).det≠0 := by
       intro h
       rw [hdet h]
@@ -73,8 +75,8 @@ theorem weighted_pf_zero (b : GraphBase K) (u : UnitOpen b.physical)
     exact (even_unit_of_block_units (weightedZ b) (Z_even b u hd) hu) hfull
   fin_cases g
   · exact hp0
-  · rw [← pfZ_common b u hd hc hr]
-    exact hp0
+  · change pf (block (weightedZ b) (1 : Fin 2)) = 0
+    exact (pfZ_common b u hd hc hr).symm.trans hp0
 
 
 end Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic
