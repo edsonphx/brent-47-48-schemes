@@ -1,89 +1,47 @@
-import Brent.Paper2.Archive.Ambient.Residual
+import Brent.Paper2.Archive.Ambient.Flatten1.Row00
+import Brent.Paper2.Archive.Ambient.Flatten1.Row01
+import Brent.Paper2.Archive.Ambient.Flatten1.Row02
+import Brent.Paper2.Archive.Ambient.Flatten1.Row03
+import Brent.Paper2.Archive.Ambient.Flatten1.Row04
+import Brent.Paper2.Archive.Ambient.Flatten1.Row05
+import Brent.Paper2.Archive.Ambient.Flatten1.Row06
+import Brent.Paper2.Archive.Ambient.Flatten1.Row07
+import Brent.Paper2.Archive.Ambient.Flatten1.Row08
+import Brent.Paper2.Archive.Ambient.Flatten1.Row09
+import Brent.Paper2.Archive.Ambient.Flatten1.Row10
+import Brent.Paper2.Archive.Ambient.Flatten1.Row11
+import Brent.Paper2.Archive.Ambient.Flatten1.Row12
+import Brent.Paper2.Archive.Ambient.Flatten1.Row13
+import Brent.Paper2.Archive.Ambient.Flatten1.Row14
+import Brent.Paper2.Archive.Ambient.Flatten1.Row15
+import Brent.Paper2.Archive.Ambient.Flatten1.Interface
+import Brent.Paper2.Archive.Ambient.Flatten1.Structural
 
+/-! All 4,096 original mode-1 Boolean checks, assembled from exact residual
+certificates.  Nonpivot leaves are organized by j; the 2,048 pivot
+checks follow structurally from exact embedding and support certificates.
+The theorem's name, arguments and statement are unchanged. -/
 namespace Brent.Paper2.Archive.AmbientChart
-
-/-! The complete mode-1 flattening check; 16 blocks of 256 exact polynomial identities. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check0 : ∀ j k : Fin 16, flattenCheck 1 0 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check1 : ∀ j k : Fin 16, flattenCheck 1 1 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check2 : ∀ j k : Fin 16, flattenCheck 1 2 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check3 : ∀ j k : Fin 16, flattenCheck 1 3 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check4 : ∀ j k : Fin 16, flattenCheck 1 4 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check5 : ∀ j k : Fin 16, flattenCheck 1 5 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check6 : ∀ j k : Fin 16, flattenCheck 1 6 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check7 : ∀ j k : Fin 16, flattenCheck 1 7 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check8 : ∀ j k : Fin 16, flattenCheck 1 8 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check9 : ∀ j k : Fin 16, flattenCheck 1 9 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check10 : ∀ j k : Fin 16, flattenCheck 1 10 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check11 : ∀ j k : Fin 16, flattenCheck 1 11 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check12 : ∀ j k : Fin 16, flattenCheck 1 12 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check13 : ∀ j k : Fin 16, flattenCheck 1 13 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check14 : ∀ j k : Fin 16, flattenCheck 1 14 j k=true := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem check15 : ∀ j k : Fin 16, flattenCheck 1 15 j k=true := by decide +kernel
+open Flatten1Certificate
 
 theorem flatten1_checks (i j k : Fin 16) : flattenCheck 1 i j k=true := by
-  fin_cases i
-  · exact check0 j k
-  · exact check1 j k
-  · exact check2 j k
-  · exact check3 j k
-  · exact check4 j k
-  · exact check5 j k
-  · exact check6 j k
-  · exact check7 j k
-  · exact check8 j k
-  · exact check9 j k
-  · exact check10 j k
-  · exact check11 j k
-  · exact check12 j k
-  · exact check13 j k
-  · exact check14 j k
-  · exact check15 j k
+  rw [original_eq]
+  fin_cases j
+  · exact row00 i k
+  · exact row01 i k
+  · exact row02 i k
+  · exact row03 i k
+  · exact row04 i k
+  · exact row05 i k
+  · exact row06 i k
+  · exact row07 i k
+  · exact row08 i k
+  · exact row09 i k
+  · exact row10 i k
+  · exact row11 i k
+  · exact row12 i k
+  · exact row13 i k
+  · exact row14 i k
+  · exact row15 i k
 
 end Brent.Paper2.Archive.AmbientChart
