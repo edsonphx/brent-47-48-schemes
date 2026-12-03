@@ -1,0 +1,321 @@
+{
+  "status": "partial historical evidence only; final structural integration uncompiled",
+  "stop_instruction": "no build just code",
+  "production_build": false,
+  "reports": [
+    {
+      "toolchain": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+      "limits": {
+        "wall_seconds": 60,
+        "cpu_seconds": 45,
+        "address_space_mib": 6144
+      },
+      "modules_requested": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Arithmetic"
+      ],
+      "dependencies": true,
+      "production_build": false,
+      "results": [
+        {
+          "module": "Brent.Paper2.Archive.StructuralMergeSort",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "12faa3b41af549f5ddc2a84bbd90474b0e3519dfdc6e9bf90f8f84f89f3c4e2f"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparseRat",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "12a9cb306de96567986e61291bc352af1a0c87bc0d89eb6ab5d4e9ab9986f512"
+        },
+        {
+          "module": "Brent.Paper2.Archive.TransportCheck",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "c8f52213d5c5341eba19856daea7381ce39f0a38aac7f9dbf7052e01da88028e"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparsePullback",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "a435cb69736164aa5672635680019eb15a9ee8620a062ad3ad97ad2429120efc"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Polynomial",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "401fd5a7358acad3aff82b7e6af4534c12164cc752fbc4d24670b912d3331482"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparseExpression",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "a7800862f9d11761a51dca4d459901662614348773571ca53e11693ccc02bcfc"
+        },
+        {
+          "module": "Brent.Paper2.Archive.KernelReflexivity",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "7f1064945804a6dffe09337478081eb6343e1c18e6d1bdab4f3194acab3ea6a7"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Certificates.Arithmetic",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Certificates/Arithmetic.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Certificates/Arithmetic.lean"
+          ],
+          "fingerprint": "3da94e195ad8f1799d5fe7c9b189fcbb9116195839bf8be598ad8719ce401906",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 1.7680710599997838,
+          "user_cpu_seconds": 1.178366,
+          "system_cpu_seconds": 0.5375679999999999,
+          "peak_rss_kib": 2388940,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Certificates/Arithmetic.log"
+        }
+      ]
+    },
+    {
+      "toolchain": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+      "limits": {
+        "wall_seconds": 60,
+        "cpu_seconds": 45,
+        "address_space_mib": 6144
+      },
+      "modules_requested": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Data"
+      ],
+      "dependencies": true,
+      "production_build": false,
+      "results": [
+        {
+          "module": "Brent.Paper2.Archive.StructuralMergeSort",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "12faa3b41af549f5ddc2a84bbd90474b0e3519dfdc6e9bf90f8f84f89f3c4e2f"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparseRat",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "12a9cb306de96567986e61291bc352af1a0c87bc0d89eb6ab5d4e9ab9986f512"
+        },
+        {
+          "module": "Brent.Paper2.Archive.TransportCheck",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "c8f52213d5c5341eba19856daea7381ce39f0a38aac7f9dbf7052e01da88028e"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparsePullback",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "a435cb69736164aa5672635680019eb15a9ee8620a062ad3ad97ad2429120efc"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Polynomial",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "401fd5a7358acad3aff82b7e6af4534c12164cc752fbc4d24670b912d3331482"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparseExpression",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "a7800862f9d11761a51dca4d459901662614348773571ca53e11693ccc02bcfc"
+        },
+        {
+          "module": "Brent.Paper2.Archive.KernelReflexivity",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "7f1064945804a6dffe09337478081eb6343e1c18e6d1bdab4f3194acab3ea6a7"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Certificates.Arithmetic",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "3da94e195ad8f1799d5fe7c9b189fcbb9116195839bf8be598ad8719ce401906"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Embedding0",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding0.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Embedding0.lean"
+          ],
+          "fingerprint": "731bb59e51a9d75c1345bdbb471ca65b1bbacfa57587886b3490a2a93382818a",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 4.720233308999923,
+          "user_cpu_seconds": 4.166232,
+          "system_cpu_seconds": 0.508811,
+          "peak_rss_kib": 2397544,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding0.log"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Embedding1",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding1.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Embedding1.lean"
+          ],
+          "fingerprint": "05a6d08f3586fe54fb1a9c20a383288bbfc2fa5d619ddf8f9f70f58cc6c5eefc",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 5.37123947300006,
+          "user_cpu_seconds": 4.979183,
+          "system_cpu_seconds": 0.371832,
+          "peak_rss_kib": 2401096,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding1.log"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Embedding2",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding2.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Embedding2.lean"
+          ],
+          "fingerprint": "bed26d7f276604fbbb3fc42e49fb53f4b620e9424a09623a57b4fc3afdb74e26",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 1.8097240740003144,
+          "user_cpu_seconds": 1.319223,
+          "system_cpu_seconds": 0.46775,
+          "peak_rss_kib": 2384364,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding2.log"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Embedding",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Embedding.lean"
+          ],
+          "fingerprint": "d7eeff1f19b6cf812ff944ef7ef2581be014e690c9b839e2c4ee4a5344853ffc",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 1.8072987410000678,
+          "user_cpu_seconds": 1.3584939999999999,
+          "system_cpu_seconds": 0.39805999999999997,
+          "peak_rss_kib": 2443336,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Embedding.log"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Certificates.Data",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Certificates/Data.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Certificates/Data.lean"
+          ],
+          "fingerprint": "6c47472c9a7562baf67c6fcf75887bba49cfdd83ba04447419253a3454f70509",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 12.753586639000332,
+          "user_cpu_seconds": 12.267018,
+          "system_cpu_seconds": 0.413869,
+          "peak_rss_kib": 2610900,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Certificates/Data.log"
+        }
+      ]
+    },
+    {
+      "toolchain": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+      "limits": {
+        "wall_seconds": 60,
+        "cpu_seconds": 45,
+        "address_space_mib": 6144
+      },
+      "modules_requested": [
+        "Brent.Paper2.Archive.Ambient.Certificates.ResidualData.Row04_14"
+      ],
+      "dependencies": true,
+      "production_build": false,
+      "results": [
+        {
+          "module": "Brent.Paper2.Archive.StructuralMergeSort",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "12faa3b41af549f5ddc2a84bbd90474b0e3519dfdc6e9bf90f8f84f89f3c4e2f"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparseRat",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "12a9cb306de96567986e61291bc352af1a0c87bc0d89eb6ab5d4e9ab9986f512"
+        },
+        {
+          "module": "Brent.Paper2.Archive.TransportCheck",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "c8f52213d5c5341eba19856daea7381ce39f0a38aac7f9dbf7052e01da88028e"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparsePullback",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "a435cb69736164aa5672635680019eb15a9ee8620a062ad3ad97ad2429120efc"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Polynomial",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "401fd5a7358acad3aff82b7e6af4534c12164cc752fbc4d24670b912d3331482"
+        },
+        {
+          "module": "Brent.Paper2.Archive.SparseExpression",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "a7800862f9d11761a51dca4d459901662614348773571ca53e11693ccc02bcfc"
+        },
+        {
+          "module": "Brent.Paper2.Archive.KernelReflexivity",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "7f1064945804a6dffe09337478081eb6343e1c18e6d1bdab4f3194acab3ea6a7"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Certificates.Arithmetic",
+          "status": "reused-local-diagnostic",
+          "fingerprint": "3da94e195ad8f1799d5fe7c9b189fcbb9116195839bf8be598ad8719ce401906"
+        },
+        {
+          "module": "Brent.Paper2.Archive.Ambient.Certificates.ResidualData.Row04_14",
+          "command": [
+            "lean",
+            "-j1",
+            "-DElab.async=false",
+            "-s",
+            "65536",
+            "-o",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Certificates/ResidualData/Row04_14.olean",
+            "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Certificates/ResidualData/Row04_14.lean"
+          ],
+          "fingerprint": "08caf984d511aac4b0706e2501cc5c8a60dfe2ff07ccc79455e432cf4626e760",
+          "status": "kernel-compiled",
+          "exit_code": 0,
+          "wall_limit_hit": false,
+          "wall_seconds": 43.649276397999984,
+          "user_cpu_seconds": 42.190751,
+          "system_cpu_seconds": 0.833646,
+          "peak_rss_kib": 2538180,
+          "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Certificates/ResidualData/Row04_14.log"
+        }
+      ]
+    }
+  ]
+}
