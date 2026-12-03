@@ -58,7 +58,6 @@ theorem mixedResidual_eq (P X Y : Decomposition R α ι) (a b c : α × α) :
   rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun s _ => ?_
   simp only [mixedTerm, add]
-  ring
 
 /-- Two exact deformations superpose exactly iff their mixed residual vanishes. -/
 theorem solves_add_iff [DecidableEq α] {P X Y : Decomposition R α ι}

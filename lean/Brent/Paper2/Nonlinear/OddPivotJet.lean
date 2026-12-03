@@ -125,7 +125,7 @@ abbrev cb {S : Type*} [CommRing S] (M : Matrix (Fin 8) (Fin 8) S) (g : Fin 2) :=
 theorem omega_balance (b : Base K) : balanced (Om b) := by
   unfold balanced
   rw [(omega_block b).1,(omega_block b).2,← SmallDet.det4_eq,← SmallDet.det4_eq]
-  simp [omega,flip,SmallDet.det4,SmallDet.det3,Matrix.submatrix_apply,
+  simp [omega,PhysicalSource.flip,SmallDet.det4,SmallDet.det3,Matrix.submatrix_apply,
     Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
 theorem Lrow_balance (b : GraphBase K) (u : UnitOpen b.physical) (x y : K) :

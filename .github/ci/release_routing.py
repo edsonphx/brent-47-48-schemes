@@ -118,7 +118,8 @@ def wait():
     while True:
         if not eligible(get("pulls/" + pr), head, base):
             raise SystemExit("PR head or main base changed; exact verification required")
-        statuses = get("commits/" + head + "/status")["statuses"]
+        # Full status entries include creator and are returned newest first.
+        statuses = get("commits/" + head + "/statuses?per_page=100")
         status = next((s for s in statuses if s.get("context") == CONTEXT), {})
         state = receipt_state(status, head, base, get)
         print("Cloud receipt:", state, flush=True)

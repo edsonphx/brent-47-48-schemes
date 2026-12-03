@@ -105,7 +105,7 @@ theorem cofactor_factor (b : Base K) (i j : Fin 4) :
   simpa only [neg_mul,neg_inj] using h
 
 theorem divisor_flip (b : Base K) : divisor (flip b)= -divisor b := by
-  simp only [divisor,flip]
+  simp only [divisor,PhysicalSource.flip]
   ring
 
 theorem weight_flip (b : Base K) : weight (flip b)=weight b := by

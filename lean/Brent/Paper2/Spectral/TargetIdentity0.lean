@@ -1,4 +1,5 @@
-import Brent.Paper2.Spectral.CanonicalTargets
+import Brent.Paper2.Spectral.CompactTargetZeroNormalization
+import Brent.Paper2.Spectral.CompactTargetZeroIdentities
 
 namespace Brent.Paper2.Spectral.CanonicalTargets
 open scoped BigOperators
@@ -10,49 +11,25 @@ set_option maxHeartbeats 0 in
 theorem commutation0 (A T s r : K) (hu : unitOpen A T s r 0)
     (i j : Fin 3) :
     Commute (normalized A T s r 0 i) (normalized A T s r 0 j) := by
-  have h0 := hu 0
-  have h1 := hu 1
-  have increasing (i j : Fin 3) (hij : i < j) :
-      Commute (normalized A T s r 0 i) (normalized A T s r 0 j) := by
-    show normalized A T s r 0 i*normalized A T s r 0 j=
-      normalized A T s r 0 j*normalized A T s r 0 i
-    fin_cases i <;> fin_cases j <;> norm_num at hij
-    all_goals
-      ext x y
-      fin_cases x <;> fin_cases y <;>
-        simp [normalized,Matrix.mul_apply,Fin.sum_univ_succ,evenInverse,
-          inverseBlock,Matrix.smul_apply,smul_eq_mul,Fin.ofNat] <;>
-        field_simp [h0,h1] <;>
-        simp [normalized,baseWord,extraWord,evenInverse,inverseBlock,gradeBlock,target,alternate,allSlices,colOrder,E,H,base,flip,Hpoly,H0,H1,Nonlinear.PhysicalSource.flipT,Nonlinear.PhysicalSource.oddSign,Nonlinear.PhysicalSource.columnSign,Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ,Fin.ofNat,Matrix.one_apply,adj4,Nonlinear.SmallDet.det4,Nonlinear.SmallDet.det3,Matrix.submatrix_apply,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
-  rcases lt_trichotomy i j with hij | rfl | hji
-  · exact increasing i j hij
-  · exact Commute.refl _
-  · exact (increasing j i hji).symm
+  exact commutation_of_polynomial A T s r 0 (CompactZero.D A T s r)
+    (CompactZero.numerator A T s r) (CompactZero.normalized_eq A T s r hu)
+    (CompactZero.numerator_commute A T s r) i j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem words0 (A T s r : K) (hu : unitOpen A T s r 0) (j : Fin 3) :
     denom A T s r 0 • extraWord A T s r 0 j=
       ∑ i : Fin 3,relation A T s r 0 i j • baseWord A T s r 0 i := by
-  have h0 := hu 0
-  have h1 := hu 1
-  ext x y
-  fin_cases j <;> fin_cases x <;> fin_cases y <;>
-    simp [baseWord,extraWord,Matrix.sum_apply,Matrix.smul_apply,smul_eq_mul,
-      Fin.sum_univ_succ,denom,relation,normalized,Matrix.mul_apply,evenInverse,
-      inverseBlock,Fin.ofNat] <;>
-    field_simp [h0,h1] <;>
-    simp [normalized,baseWord,extraWord,evenInverse,inverseBlock,gradeBlock,target,alternate,allSlices,colOrder,E,H,base,flip,Hpoly,H0,H1,Nonlinear.PhysicalSource.flipT,Nonlinear.PhysicalSource.oddSign,Nonlinear.PhysicalSource.columnSign,Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ,Fin.ofNat,Matrix.one_apply,adj4,Nonlinear.SmallDet.det4,Nonlinear.SmallDet.det3,Matrix.submatrix_apply,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+  exact words_of_polynomial A T s r 0 (CompactZero.D A T s r)
+    (CompactZero.numerator A T s r) (CompactZero.D_ne_zero A T s r hu)
+    (CompactZero.normalized_eq A T s r hu) (CompactZero.numerator_words A T s r) j
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem trace0 (A T s r : K) (hu : unitOpen A T s r 0) :
     (normalized A T s r 0 0*grading).trace=0 := by
-  have h0 := hu 0
-  have h1 := hu 1
-  simp [Matrix.trace,grading,Matrix.mul_diagonal,normalized,Matrix.mul_apply,
-    Fin.sum_univ_succ,evenInverse,inverseBlock,Matrix.smul_apply,smul_eq_mul,Fin.ofNat] <;>
-    field_simp [h0,h1] <;>
-    simp [normalized,baseWord,extraWord,evenInverse,inverseBlock,gradeBlock,target,alternate,allSlices,colOrder,E,H,base,flip,Hpoly,H0,H1,Nonlinear.PhysicalSource.flipT,Nonlinear.PhysicalSource.oddSign,Nonlinear.PhysicalSource.columnSign,Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,Fin.sum_univ_succ,Fin.ofNat,Matrix.one_apply,adj4,Nonlinear.SmallDet.det4,Nonlinear.SmallDet.det3,Matrix.submatrix_apply,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
+  exact trace_of_polynomial A T s r 0 (CompactZero.D A T s r)
+    (CompactZero.numerator A T s r) (CompactZero.normalized_eq A T s r hu)
+    (CompactZero.numerator_trace A T s r)
 
 end Brent.Paper2.Spectral.CanonicalTargets

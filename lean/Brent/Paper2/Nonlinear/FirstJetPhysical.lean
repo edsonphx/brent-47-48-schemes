@@ -52,7 +52,7 @@ theorem physical_M (p : Base K) (u : UnitOpen p) (h i : Fin 4) :
   linear_combination -a-b
 
 theorem scale_flip (p : Base K) : scale (flip p)= -scale p := by
-  simp [scale,flip]
+  simp [scale,PhysicalSource.flip]
   ring
 
 theorem scale0_nonzero (p : Base K) (u : UnitOpen p) : scale0 p≠0 := by

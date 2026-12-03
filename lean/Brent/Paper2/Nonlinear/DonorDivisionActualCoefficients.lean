@@ -61,10 +61,10 @@ theorem etaNumer_flip (p : Base K) : etaNumer (flip p)= -etaNumer p := by
   have h18 : f18P (flip p)=f18P p := rfl
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [etaNumer,h10,h16,h17,h18,flip,Matrix.neg_apply] <;> ring
+    simp [etaNumer,h10,h16,h17,h18,PhysicalSource.flip,Matrix.neg_apply] <;> ring
 
 theorem etaDen_flip (p : Base K) : etaDen (flip p)= -etaDen p := by
-  simp [etaDen,denomDataP,denomDataTerms,value,flip,Fin.prod_univ_succ] <;> ring
+  simp [etaDen,denomDataP,denomDataTerms,value,PhysicalSource.flip,Fin.prod_univ_succ] <;> ring
 
 theorem eScale_flip (p : Base K) : eScale (flip p)= -eScale p := by
   unfold eScale
@@ -119,7 +119,7 @@ theorem weighted_actual_flip (b : GraphBase K) (u : GraphOpen b)
     simp
   rw [← ha,← hb,← hc,← hm]
   apply weighted_scaled
-  · simpa [flip] using hr
+  · simpa [PhysicalSource.flip] using hr
   · rw [hd]
     exact xN_ne b u
   · simpa [etaDen_flip] using he

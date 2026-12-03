@@ -26,7 +26,7 @@ theorem sample_zero_zero (p : Base K) (h : Fin 2) (i j : Fin 4) :
       denominatorPiece17,denominatorPiece18,commonQuadratic,graphEntry,
       DonorPolynomial.P,DonorPolynomial.rowWeight,DonorPolynomial.smallH,
       DonorPolynomial.smallH0,DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      sourceAt,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+      sourceAt,PhysicalSource.flip,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ,
       Fin.coe_ofNat_eq_mod] <;> sparse_ring [p.A,p.T,p.z,p.w]
@@ -46,7 +46,7 @@ theorem sample_zero_one (p : Base K) (h : Fin 2) (i j : Fin 4) :
       denominatorPiece17,denominatorPiece18,commonQuadratic,graphEntry,
       DonorPolynomial.P,DonorPolynomial.rowWeight,DonorPolynomial.smallH,
       DonorPolynomial.smallH0,DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      sourceAt,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+      sourceAt,PhysicalSource.flip,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ,
       Fin.coe_ofNat_eq_mod] <;> sparse_ring [p.A,p.T,p.z,p.w]
@@ -66,7 +66,7 @@ theorem sample_zero_neg_one (p : Base K) (h : Fin 2) (i j : Fin 4) :
       denominatorPiece17,denominatorPiece18,commonQuadratic,graphEntry,
       DonorPolynomial.P,DonorPolynomial.rowWeight,DonorPolynomial.smallH,
       DonorPolynomial.smallH0,DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      sourceAt,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+      sourceAt,PhysicalSource.flip,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ,
       Fin.coe_ofNat_eq_mod] <;> sparse_ring [p.A,p.T,p.z,p.w]
@@ -86,7 +86,7 @@ theorem sample_zero_two (p : Base K) (h : Fin 2) (i j : Fin 4) :
       denominatorPiece17,denominatorPiece18,commonQuadratic,graphEntry,
       DonorPolynomial.P,DonorPolynomial.rowWeight,DonorPolynomial.smallH,
       DonorPolynomial.smallH0,DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      sourceAt,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+      sourceAt,PhysicalSource.flip,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ,
       Fin.coe_ofNat_eq_mod] <;> sparse_ring [p.A,p.T,p.z,p.w]
@@ -106,7 +106,7 @@ theorem sample_zero_neg_two (p : Base K) (h : Fin 2) (i j : Fin 4) :
       denominatorPiece17,denominatorPiece18,commonQuadratic,graphEntry,
       DonorPolynomial.P,DonorPolynomial.rowWeight,DonorPolynomial.smallH,
       DonorPolynomial.smallH0,DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      sourceAt,flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+      sourceAt,PhysicalSource.flip,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ,
       Fin.coe_ofNat_eq_mod] <;> sparse_ring [p.A,p.T,p.z,p.w]

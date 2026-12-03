@@ -14,7 +14,7 @@ macro "donor_grid_certificate" b:term : tactic =>
     ext i j
     fin_cases i <;> fin_cases j <;>
       norm_num [defect,reducedWord,← adj4_eq,adj4,SmallDet.det4,SmallDet.det3,
-        reduced,sourceAt,next,flip,parity,sourceScale,rowWeight,left,cofactor,
+        reduced,sourceAt,next,PhysicalSource.flip,parity,sourceScale,rowWeight,left,cofactor,
         directions,shift,EvenPencilFrame.leftFrame,EvenPencilFrame.rightCofactor,
         evenPencilFrame,evenPencilDirections,G,G0,k,f,W,L,
         Matrix.mul_apply,Matrix.diagonal_mul,Matrix.mul_diagonal,

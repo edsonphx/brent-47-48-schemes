@@ -66,7 +66,7 @@ theorem smallH_diagonal_parity (p : Base K) (h i : Fin 4) :
       4*p.s*p.r*sourceDiagonalParity p h i := by
   fin_cases h <;> fin_cases i <;>
     simp [DonorPolynomial.smallH,DonorPolynomial.smallH0,
-      DonorPolynomial.smallH1,flip,flipT,sourceDiagonalParity,k] <;> ring
+      DonorPolynomial.smallH1,PhysicalSource.flip,flipT,sourceDiagonalParity,k] <;> ring
 
 theorem sourceDiagonal_weight (p : Base K) (h i : Fin 4) :
     DonorPolynomial.rowWeight p i*sourceDiagonalParity p h i=
@@ -78,7 +78,7 @@ theorem graphEntry_flip (p : Base K) (h i : Fin 4) :
     graphEntry (flip p) h i=graphEntry p h i := rfl
 
 theorem srUnit_donor_flip (p : Base K) : srUnit (flip p)= -srUnit p := by
-  simp [srUnit,flip] <;> ring
+  simp [srUnit,PhysicalSource.flip] <;> ring
 
 /-- Exact common diagonal difference. The graph terms cancel under the
 donor flip, including the corrected final odd diagonal entry. -/
@@ -149,7 +149,7 @@ theorem Zsum_compact_factor (p : Base K) (d : Fin 2) (h i : Fin 4)
     simp [Zsum,zword,Lword,JRed,L0Red,L1Red,DonorPolynomial.P,
       DonorPolynomial.rowWeight,DonorPolynomial.smallH,
       DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-      DonorPolynomial.graphPoly,flip,flipT,srUnit,compactZFactor,
+      DonorPolynomial.graphPoly,PhysicalSource.flip,flipT,srUnit,compactZFactor,
       G,G0,k,f,W,PhysicalSource.L,Matrix.mul_apply,
       Fin.sum_univ_succ,Matrix.smul_apply,smul_eq_mul] <;> ring
 
@@ -303,7 +303,7 @@ theorem ratioD_flip (p : Base K) : ratioD (flip p)=ratioD p := rfl
 theorem Wsum_linear (p : Base K) (h i : Fin 4) :
     Wsum p h i=ratioD p*(p.w+p.z)*Zsum p 1 h i-
       ratioN p*p.A*p.w*Zsum p 0 h i := by
-  simp [Wsum,Wclear,Zsum,zword,Lword,ratioN_flip,ratioD_flip,flip,
+  simp [Wsum,Wclear,Zsum,zword,Lword,ratioN_flip,ratioD_flip,PhysicalSource.flip,
     Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_smul,Matrix.smul_mul,
     Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
 

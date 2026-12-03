@@ -53,7 +53,7 @@ set_option maxHeartbeats 0 in
 theorem cleared22 (b : Base K) : (cleared b 2 2).det=0 := by
   rw [cleared,projected_det _ _ _ _ (p0 b) (p1 b)]
   simp [p,q,x,y,col2,word,next,P,rowWeight,smallH,smallH0,smallH1,
-    graphPoly,flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
+    graphPoly,PhysicalSource.flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
     Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
     Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
@@ -62,7 +62,7 @@ set_option maxHeartbeats 0 in
 theorem cleared23 (b : Base K) : (cleared b 2 3).det=0 := by
   rw [cleared,projected_det _ _ _ _ (p0 b) (p1 b)]
   simp [p,q,x,y,col2,word,next,P,rowWeight,smallH,smallH0,smallH1,
-    graphPoly,flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
+    graphPoly,PhysicalSource.flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
     Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
     Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
@@ -71,7 +71,7 @@ set_option maxHeartbeats 0 in
 theorem cleared33 (b : Base K) : (cleared b 3 3).det=0 := by
   rw [cleared,projected_det _ _ _ _ (p0 b) (p1 b)]
   simp [p,q,x,y,col2,word,next,P,rowWeight,smallH,smallH0,smallH1,
-    graphPoly,flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
+    graphPoly,PhysicalSource.flip,flipT,G,G0,k,f,W,L,adj4,SmallDet.det4,SmallDet.det3,
     Matrix.mul_apply,Matrix.submatrix_apply,Fin.sum_univ_succ,
     Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 

@@ -39,7 +39,7 @@ def reducedWord (b : Base K) (h k : Fin 4) : M4 (K := K) :=
 theorem next_commute (b : Base K) (h k : Fin 4) :
     next (next b h) k=next (next b k) h := by
   by_cases hh : h.val<2 <;> by_cases hk : k.val<2 <;>
-    simp [next,hh,hk,flip]
+    simp [next,hh,hk,PhysicalSource.flip]
 
 /-- The full source-area square remains visible in the word factorization.
 No source coordinate, graph coordinate, or reference determinant is cancelled. -/
