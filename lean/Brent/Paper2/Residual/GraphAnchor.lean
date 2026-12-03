@@ -42,14 +42,28 @@ def restrictJ (g : Fin 9) : PairM := times (eta g) (liftM grading) (graphT g)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem invariant_graph_checks : ∀ g : Fin 9,
-    zeroPair (graphFirst g) ∧ zeroPair (graphSecond g) := by decide +kernel
+    zeroPair (graphFirst g) ∧ zeroPair (graphSecond g) := by
+  intro g
+  -- Reuse the exact group-field certificates instead of replaying the
+  -- original reference construction inside each kernel arithmetic check.
+  simp only [graphFirst, graphSecond, graphT, graphUm, graphUp,
+    ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
+    ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.X_binding,
+    ActualAnchorSpectralData.Z_binding]
+  fin_cases g <;> decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem graph_trace_checks : ∀ g : Fin 9,
     tracePair (restrictS g)=(0,0) ∧
     tracePair (restrictJ g)=(0,0) ∧
-    tracePair (times (eta g) (restrictS g) (restrictJ g))=(0,0) := by decide +kernel
+    tracePair (times (eta g) (restrictS g) (restrictJ g))=(0,0) := by
+  intro g
+  simp only [restrictS, restrictJ, graphT, graphUm,
+    ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
+    ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.X_binding,
+    ActualAnchorSpectralData.Z_binding]
+  fin_cases g <;> decide +kernel
 
 def targetMinor (g : Fin 9) : Matrix (Fin 3) (Fin 3) F :=
   fun i j => quadMatrix g (quadRows g (Fin.ofNat 5 i.val)) (Fin.ofNat 5 j.val)
@@ -57,7 +71,12 @@ def targetMinor (g : Fin 9) : Matrix (Fin 3) (Fin 3) F :=
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem target_minor_values : ∀ g : Fin 9,
-    (targetMinor g).det=(![3376,1976,1976,1151,2142,2108,923,1783,599] : Fin 9 → F) g := by decide +kernel
+    (targetMinor g).det=(![3376,1976,1976,1151,2142,2108,923,1783,599] : Fin 9 → F) g := by
+  intro g
+  simp only [targetMinor, quadMatrix, quadWords, transferWords,
+    ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
+    ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.Z_binding]
+  fin_cases g <;> decide +kernel
 
 theorem target_minor_nonzero (g : Fin 9) : (targetMinor g).det≠0 := by
   rw [target_minor_values]
@@ -76,6 +95,11 @@ set_option maxRecDepth 1000000 in
 theorem target_word_checks : ∀ g : Fin 9, ∀ j : Fin 2, ∀ i : Fin 64,
     quadMatrix g (Fin.ofNat 128 i.val) (Fin.ofNat 5 (3+j.val))=
       ∑ l : Fin 3, quadMatrix g (Fin.ofNat 128 i.val) (Fin.ofNat 5 l.val) *
-        targetCoefficient g j l := by decide +kernel
+        targetCoefficient g j l := by
+  intro g
+  simp only [targetCoefficient, targetMinor, quadMatrix, quadWords, transferWords,
+    ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
+    ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.Z_binding]
+  fin_cases g <;> decide +kernel
 
 end Brent.Paper2.Residual.ActualAnchor

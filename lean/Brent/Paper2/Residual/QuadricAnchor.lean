@@ -44,12 +44,25 @@ def quadMinor (g : Fin 9) : Matrix (Fin 5) (Fin 5) F :=
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem quad_checks : ∀ g : Fin 9, ∀ i : Fin 128,
-    (quadMatrix g).mulVec (quadCoeff g) i=quadRhs g i := by decide +kernel
+    (quadMatrix g).mulVec (quadCoeff g) i=quadRhs g i := by
+  intro g
+  -- Transport the original fields before finite arithmetic. The coefficient
+  -- bindings have already certified all physical reference inversions.
+  simp only [quadMatrix, quadWords, transferWords, quadRhs,
+    ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
+    ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.X_binding,
+    ActualAnchorSpectralData.Z_binding]
+  fin_cases g <;> decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem quad_inverse : ∀ g : Fin 9, ∀ i j : Fin 5,
-    (inverse (quadMinor g)*quadMinor g) i j=(1 : Matrix (Fin 5) (Fin 5) F) i j := by decide +kernel
+    (inverse (quadMinor g)*quadMinor g) i j=(1 : Matrix (Fin 5) (Fin 5) F) i j := by
+  intro g
+  simp only [quadMinor, quadMatrix, quadWords, transferWords,
+    ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
+    ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.Z_binding]
+  fin_cases g <;> decide +kernel
 
 theorem quad_minor_ne_zero (g : Fin 9) : (quadMinor g).det≠0 := by
   apply Residual.InverseReplay.det_nonzero

@@ -57,11 +57,11 @@ def rem1 (p : Base K) : K :=
   let c:=cd p; let e:=cn p; let A:=p.A; let q:=coeff p
   c^4*(q 1+A*q 3)-c^3*e*(q 2+2*A*q 4)+c^2*e^2*q 3-c*e^3*q 4
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- The coefficient certificate is an integer polynomial identity
 in the six physical variables.  In particular it is not inferred
 from the rational mark or from modular evaluation. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem exact_remainder (p : Base K) :
     n p*rem0 p+d p*rem1 p=0 := by
   simp [n,d,rem0,rem1,cd,cn,SourceAlternating.cgDen,

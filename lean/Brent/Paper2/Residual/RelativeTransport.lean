@@ -224,10 +224,10 @@ end Physical
 section Regular
 variable {R K : Type*} [CommRing R] [Field K] [DecidableEq K]
 
-/-- The archived rational anchor is an actual open point of the lower
-graph frame. This determinant test uses its original matrix formula. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The archived rational anchor is an actual open point of the lower
+graph frame. This determinant test uses its original matrix formula. -/
 theorem lowerGraph_anchor_nonzero :
     (lowerGraph Receiving.anchorBase).det≠0 := by decide +kernel
 
