@@ -1,0 +1,93 @@
+{
+  "reviewed_central": "7021cf048d64955ccf24b5e29a2284e7b4a548ae",
+  "reviewed_main": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+  "skip_marker": "[skip ci]",
+  "policy": "All reconciliation source-head commits and genuine PR merge commits include [skip ci]. No workflow dispatch, rerun, build, proof execution, or gate modification is permitted.",
+  "pull_request_target": {
+    "file": ".github/workflows/release-cloud.yml",
+    "base": "main",
+    "types": [
+      "opened",
+      "reopened",
+      "synchronize",
+      "ready_for_review"
+    ],
+    "job_guard": "same repository; head branch starts with release/; not draft",
+    "retirement_impact": "No release branch or PR116 is changed. All divergent retirement source branches have certificates/ or lean/ prefixes. Existing development PRs are retargeted to lean/to-compile before marking ready.",
+    "skip_marker_not_relied_on_for_this_event": true
+  },
+  "workflows": [
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/lean-audit.yml",
+      "blob": "d55b80fcc939fae6f1ba0cf64deb8e78e9464529",
+      "header": "name: Lean development verification\non:\n  push:\n    branches: ['lean/to-compile']\n  pull_request:\n    branches: ['lean/to-compile']\n  workflow_dispatch:\n    inputs:\n      release_gate:\n        type: boolean\n        default: false\n        description: Require unconditional public API and committed dependency lock\npermissions:\n  contents: read\nconcurrency:\n  # Coalesce only automatic development pushes, never manual dispatches or reruns.\n  group: lean-development-auto-${{ github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}\n  cancel-in-progress: false"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/lean-closure-foundations.yml",
+      "blob": "e305590d3617f40031c8bf1e8312e6fd9fc3b4de",
+      "header": "name: Lean closure foundations\non:\n  push:\n    branches: ['lean/to-compile']\n    paths:\n      - '.github/workflows/lean-closure-foundations.yml'\n      - 'lean/**'\n  workflow_dispatch:\npermissions:\n  contents: read\nconcurrency:\n  # Coalesce only automatic development pushes, never manual dispatches or reruns.\n  group: lean-closure-auto-${{ github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}\n  cancel-in-progress: false"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/lean-development-candidates.yml",
+      "blob": "050e17d404967c27dd168a1ff8c0eddc611a15c4",
+      "header": "name: Lean development candidate cones\n# Focused PR diagnostics are separate from cumulative development coverage.\n# This workflow is never accepted as a full-closure verification baseline.\non:\n  pull_request:\n    branches: ['lean/to-compile']\n    paths:\n      - 'lean/**'\n      - '.github/workflows/lean-development-candidates.yml'\npermissions:\n  contents: read\nconcurrency:\n  group: lean-candidate-cones-${{ github.event.pull_request.number }}\n  cancel-in-progress: false"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/lean-physical-algebra.yml",
+      "blob": "7c26e3e486e5071768ee7ec60325ffe2d19d9dd2",
+      "header": "name: Physical source algebra\n# Automatic physical checks use the transitive dependency matrix.\n# Keep explicit replay separate from automatic push verification.\non:\n  workflow_dispatch:\npermissions:\n  contents: read"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/lean-verification.yml",
+      "blob": "aab11d0ca49837d4b3c72bab737ed225d54b9d1d",
+      "header": "name: Lean production verification\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\npermissions:\n  contents: read"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/normalize-lean-names.yml",
+      "blob": "a78f6a71dc8f2cf45491936dca327160bb3c4a36",
+      "header": "name: Normalize Lean development module names\non:\n  push:\n    branches: ['lean/to-compile']\n    paths:\n      - 'lean/ci/normalize_lean_names.mjs'\n      - '.github/workflows/normalize-lean-names.yml'\n  workflow_dispatch:\npermissions:\n  contents: read\nconcurrency:\n  group: lean-development-naming-migration\n  cancel-in-progress: false"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/release-cloud.yml",
+      "blob": "423f4dd0ae8b87a0803c949d572154b46190983a",
+      "header": "name: Google Cloud Batch\non:\n  pull_request_target:\n    branches: [main]\n    types: [opened, reopened, synchronize, ready_for_review]\npermissions:\n  contents: read\n  statuses: write\nconcurrency:\n  group: cloud-release-pr-${{ github.event.pull_request.number }}\n  cancel-in-progress: false"
+    },
+    {
+      "ref": "origin/lean/to-compile",
+      "path": ".github/workflows/verify.yml",
+      "blob": "ba9cf70f77567d023a411e618c8b5218ddc9f653",
+      "header": "name: Verify certificates and build manuscript\non:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\npermissions:\n  contents: read"
+    },
+    {
+      "ref": "origin/main",
+      "path": ".github/workflows/lean-verification.yml",
+      "blob": "aab11d0ca49837d4b3c72bab737ed225d54b9d1d",
+      "header": "name: Lean production verification\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n  workflow_dispatch:\npermissions:\n  contents: read"
+    },
+    {
+      "ref": "origin/main",
+      "path": ".github/workflows/release-cloud.yml",
+      "blob": "423f4dd0ae8b87a0803c949d572154b46190983a",
+      "header": "name: Google Cloud Batch\non:\n  pull_request_target:\n    branches: [main]\n    types: [opened, reopened, synchronize, ready_for_review]\npermissions:\n  contents: read\n  statuses: write\nconcurrency:\n  group: cloud-release-pr-${{ github.event.pull_request.number }}\n  cancel-in-progress: false"
+    },
+    {
+      "ref": "origin/main",
+      "path": ".github/workflows/verify.yml",
+      "blob": "ba9cf70f77567d023a411e618c8b5218ddc9f653",
+      "header": "name: Verify certificates and build manuscript\non:\n  push:\n    branches: [main]\n  pull_request:\n  workflow_dispatch:\npermissions:\n  contents: read"
+    }
+  ],
+  "active_release": {
+    "pr": 116,
+    "branch": "release/dps48-optimized-e3dad0b",
+    "frozen_tip": "cf5b632d5fd7be9432c0fcb2980d53e0e642b324",
+    "action": "read-only snapshot; no retarget, ref update, cancellation, dispatch, or waiting"
+  }
+}
