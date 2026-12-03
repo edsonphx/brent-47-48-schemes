@@ -28,12 +28,12 @@ variable {R n ι : Type*} [CommRing R] [Fintype n] [DecidableEq n]
 /-- The core identity: three moved factors around vertex `G0`. -/
 theorem loop_conj (G0 G1 G2 : (Matrix n n R)ˣ) (l0 l1 l2 : R) (h : l0 * l1 * l2 = 1)
     (X0 X1 X2 : Matrix n n R) :
-    (l0 • ((G0 : Matrix n n R) * X0 * ↑G1⁻¹)) * (l1 • ((G1 : Matrix n n R) * X1 * ↑G2⁻¹)) *
-        (l2 • ((G2 : Matrix n n R) * X2 * ↑G0⁻¹)) =
-      (G0 : Matrix n n R) * (X0 * X1 * X2) * ↑G0⁻¹ := by
+    (l0 • ((G0 : Matrix n n R) * X0 * (↑(G1⁻¹) : Matrix n n R))) * (l1 • ((G1 : Matrix n n R) * X1 * (↑(G2⁻¹) : Matrix n n R))) *
+        (l2 • ((G2 : Matrix n n R) * X2 * (↑(G0⁻¹) : Matrix n n R))) =
+      (G0 : Matrix n n R) * (X0 * X1 * X2) * (↑(G0⁻¹) : Matrix n n R) := by
   calc
-    _ = (l0 * l1 * l2) • ((G0 : Matrix n n R) * X0 * ↑G1⁻¹ *
-          ((G1 : Matrix n n R) * X1 * ↑G2⁻¹) * ((G2 : Matrix n n R) * X2 * ↑G0⁻¹)) := by
+    _ = (l0 * l1 * l2) • ((G0 : Matrix n n R) * X0 * (↑(G1⁻¹) : Matrix n n R) *
+          ((G1 : Matrix n n R) * X1 * (↑(G2⁻¹) : Matrix n n R)) * ((G2 : Matrix n n R) * X2 * (↑(G0⁻¹) : Matrix n n R))) := by
       simp only [Matrix.smul_mul, Matrix.mul_smul, smul_smul]
       congr 1 <;> ring
     _ = _ := by
@@ -43,7 +43,7 @@ theorem loop_conj (G0 G1 G2 : (Matrix n n R)ˣ) (l0 l1 l2 : R) (h : l0 * l1 * l2
 /-- The action on a cyclic table. -/
 def act (G : Fin 3 → (Matrix n n R)ˣ) (l : ι → Fin 3 → R) (X : ι → Fin 3 → Matrix n n R) :
     ι → Fin 3 → Matrix n n R :=
-  fun s m => l s m • ((G m : Matrix n n R) * X s m * ↑(G (m + 1))⁻¹)
+  fun s m => l s m • ((G m : Matrix n n R) * X s m * (↑((G (m + 1))⁻¹) : Matrix n n R))
 
 /-- The cyclic loop at vertex `m`. -/
 def loop (X : ι → Fin 3 → Matrix n n R) (s : ι) (m : Fin 3) : Matrix n n R :=
@@ -51,23 +51,30 @@ def loop (X : ι → Fin 3 → Matrix n n R) (s : ι) (m : Fin 3) : Matrix n n R
 
 theorem loop_act (G : Fin 3 → (Matrix n n R)ˣ) (l : ι → Fin 3 → R)
     (hl : ∀ s, ∏ m, l s m = 1) (X : ι → Fin 3 → Matrix n n R) (s : ι) (m : Fin 3) :
-    loop (act G l X) s m = (G m : Matrix n n R) * loop X s m * ↑(G m)⁻¹ := by
+    loop (act G l X) s m = (G m : Matrix n n R) * loop X s m * (↑((G m)⁻¹) : Matrix n n R) := by
   have e : m + 1 + 1 + 1 = m := by revert m; decide
   have hp : l s m * l s (m + 1) * l s (m + 1 + 1) = 1 := by
     rw [← hl s, Fin.prod_univ_three]
-    fin_cases m <;> simp [mul_comm, mul_left_comm, mul_assoc]
+    fin_cases m
+    · change l s 0 * l s 1 * l s 2 = l s 0 * l s 1 * l s 2
+      rfl
+    · change l s 1 * l s 2 * l s 0 = l s 0 * l s 1 * l s 2
+      ac_rfl
+    · change l s 2 * l s 0 * l s 1 = l s 0 * l s 1 * l s 2
+      ac_rfl
   unfold loop act
   rw [e]
   exact loop_conj (G m) (G (m + 1)) (G (m + 1 + 1)) _ _ _ hp _ _ _
 
 /-- Conjugation does not change the trace of a product of two loops. -/
 theorem trace_conj_pair (G : (Matrix n n R)ˣ) (A B : Matrix n n R) :
-    trace ((G : Matrix n n R) * A * ↑G⁻¹ * ((G : Matrix n n R) * B * ↑G⁻¹)) =
+    trace ((G : Matrix n n R) * A * (↑(G⁻¹) : Matrix n n R) * ((G : Matrix n n R) * B * (↑(G⁻¹) : Matrix n n R))) =
       trace (A * B) := by
-  have : (G : Matrix n n R) * A * ↑G⁻¹ * ((G : Matrix n n R) * B * ↑G⁻¹) =
-      (G : Matrix n n R) * (A * B * ↑G⁻¹) := by
+  have : (G : Matrix n n R) * A * (↑(G⁻¹) : Matrix n n R) * ((G : Matrix n n R) * B * (↑(G⁻¹) : Matrix n n R)) =
+      (G : Matrix n n R) * (A * B * (↑(G⁻¹) : Matrix n n R)) := by
     simp only [mul_assoc, Units.inv_mul_cancel_left]
-  rw [this, Matrix.trace_mul_comm, mul_assoc, Units.inv_mul_cancel_left]
+  rw [this]
+  simpa only [mul_assoc] using Matrix.trace_units_conj G (A * B)
 
 /-- The pair trace entering the statistic `B`. -/
 def pairTrace (X : ι → Fin 3 → Matrix n n R) (s r : ι) (m : Fin 3) : R :=
