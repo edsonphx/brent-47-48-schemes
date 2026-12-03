@@ -152,7 +152,7 @@ theorem ringRowDet_map (f : S →+* T)
   rw [CrossPolynomialOperator.map_det4]
   congr 1
   ext i j
-  simp [Matrix.map_apply,apply_ite]
+  simp only [Matrix.map_apply,apply_ite (f : S → T)]
 
 theorem ringDetCoeff_map (f : S →+* T)
     (A B C : Matrix (Fin 4) (Fin 4) S) :
