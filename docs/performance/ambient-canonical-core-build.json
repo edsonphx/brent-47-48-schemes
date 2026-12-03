@@ -1,0 +1,37 @@
+{
+  "toolchain": "Lean (version 4.29.1, x86_64-unknown-linux-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)",
+  "limits": {
+    "wall_seconds": 60,
+    "cpu_seconds": 45,
+    "address_space_mib": 6144
+  },
+  "modules_requested": [
+    "Brent.Paper2.Archive.Ambient.Flatten0.Canonical"
+  ],
+  "dependencies": false,
+  "production_build": false,
+  "results": [
+    {
+      "module": "Brent.Paper2.Archive.Ambient.Flatten0.Canonical",
+      "command": [
+        "/workspace/scratch/2a514dac654e/lean-4.29.1-linux/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "65536",
+        "-o",
+        "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Flatten0/Canonical.olean",
+        "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/Brent/Paper2/Archive/Ambient/Flatten0/Canonical.lean"
+      ],
+      "fingerprint": "fa4f6585ac66854faa0ed0fb160900bbbad55bc0baea26ef142ad09096f775fe",
+      "status": "kernel-compiled",
+      "exit_code": 0,
+      "wall_limit_hit": false,
+      "wall_seconds": 1.9570743750000474,
+      "user_cpu_seconds": 1.5602939999999998,
+      "system_cpu_seconds": 0.392277,
+      "peak_rss_kib": 2395096,
+      "log": "/workspace/scratch/2a514dac654e/brent-47-48-schemes/lean/.lake/ambient-bench/Brent/Paper2/Archive/Ambient/Flatten0/Canonical.log"
+    }
+  ]
+}
