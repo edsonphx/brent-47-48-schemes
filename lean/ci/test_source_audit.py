@@ -72,7 +72,8 @@ class SourceAuditTests(unittest.TestCase):
                      "LocalGeometryFoundationsAxiomAudit.lean", "GermFamilyAudit.lean",
                      "FormalSliceGeometryAxiomAudit.lean",
                      "ResidualOperatorAxiomAudit.lean", "SpectralGraphReductionAxiomAudit.lean",
-                     "SpectralDescentAxiomAudit.lean"]:
+                     "SpectralDescentAxiomAudit.lean", "MatrixCertificateAudit.lean",
+                     "WeightedReferenceMinorsAudit.lean"]:
             with self.subTest(audit=name):
                 code, report = self.audit(snippet, name)
                 self.assertEqual(code, 0)
@@ -133,7 +134,8 @@ class SourceAuditTests(unittest.TestCase):
 
     def test_new_collectors_exempt_only_the_exact_field_token(self):
         names = ["FormalCoordinateFoundationsAudit.lean",
-                 "LocalGeometryFoundationsAxiomAudit.lean", "GermFamilyAudit.lean"]
+                 "LocalGeometryFoundationsAxiomAudit.lean", "GermFamilyAudit.lean",
+                 "MatrixCertificateAudit.lean", "WeightedReferenceMinorsAudit.lean"]
         for name in names:
             with self.subTest(audit=name):
                 code, report = self.audit(

@@ -75,6 +75,8 @@ for m,f in mods.items():
                                "lean/ResidualOperatorAxiomAudit.lean",
                                "lean/SpectralGraphReductionAxiomAudit.lean",
                                "lean/SpectralDescentAxiomAudit.lean",
+                               "lean/MatrixCertificateAudit.lean",
+                               "lean/WeightedReferenceMinorsAudit.lean",
                            } else None)
         for x in tokens.finditer(l):
             if collector_field and x.span()==collector_field.span(1):
