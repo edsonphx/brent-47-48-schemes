@@ -43,7 +43,9 @@ def restrictJ (g : Fin 9) : PairM := times (eta g) (liftM grading) (graphT g)
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem invariant_graph_checks : ∀ g : Fin 9,
-    zeroPair (graphFirst g) ∧ zeroPair (graphSecond g) := by decide +kernel
+    zeroPair (graphFirst g) ∧ zeroPair (graphSecond g) := by
+  unfold zeroPair
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
@@ -59,7 +61,9 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem target_minor_binding : ∀ g : Fin 9, ∀ i j : Fin 3,
     RationalReduction.good (p:=3943) (targetMinor g i j) ∧
-      RationalReduction.red (p:=3943) (targetMinor g i j)=ActualAnchor.targetMinor g i j := by decide +kernel
+      RationalReduction.red (p:=3943) (targetMinor g i j)=ActualAnchor.targetMinor g i j := by
+  unfold RationalReduction.good
+  decide +kernel
 
 theorem target_minor_nonzero (g : Fin 9) : (targetMinor g).det≠0 :=
   RationalReduction.det_nonzero_of_binding _ _ (target_minor_binding g)

@@ -31,7 +31,9 @@ def W (g : Fin 9) (k : Fin 4) (i : I) : Rat :=
 
 theorem W_binding : ∀ g : Fin 9, ∀ k : Fin 4, ∀ i : I,
     RationalReduction.good (p:=3943) (W g k i) ∧
-      RationalReduction.red (p:=3943) (W g k i)=ActualAnchor.W g k i := by decide
+      RationalReduction.red (p:=3943) (W g k i)=ActualAnchor.W g k i := by
+  unfold RationalReduction.good
+  decide +kernel
 
 def inverse {n : Nat} (a : Matrix (Fin n) (Fin n) Rat) := inv a
 

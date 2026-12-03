@@ -183,6 +183,7 @@ set_option maxHeartbeats 0 in
 theorem firstPivot_certificate :
     RationalReduction.good (p:=3943) firstPivotReplay ∧
       RationalReduction.red (p:=3943) firstPivotReplay=(600 : ActualAnchor.F) := by
+  unfold RationalReduction.good
   decide +kernel
 
 theorem first_row_binding : ∀ j : Fin 3,
@@ -193,8 +194,10 @@ theorem first_row_binding : ∀ j : Fin 3,
   · rw [first_row_pivot,firstPivot_eq_replay]
     exact firstPivot_certificate
   · rw [first_row_offdiag _ (by decide)]
+    unfold RationalReduction.good
     decide
   · rw [first_row_offdiag _ (by decide)]
+    unfold RationalReduction.good
     decide
 
 /-- The first vertical row is eliminated exactly. Only four entries
