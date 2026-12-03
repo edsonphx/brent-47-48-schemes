@@ -26,18 +26,40 @@ theorem core_contraction (v : Fin 3 → Fin 16 → Fin 8 → R)
         mappedCore v z q 2 k := by
   unfold coreAggregate mappedCore
   simp only [Finset.mul_sum,Finset.sum_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro q _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro a _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro b _
-  apply Finset.sum_congr rfl
-  intro c _
-  ring
+  -- The expansion orders are a,b,c,q on the left and q,c,b,a on
+  -- the right. Move q across the three inner sums explicitly before
+  -- reversing the three coordinate indices; never guess a sum_comm match.
+  let f (q : Fin 16) (a b c : Fin 8) : R :=
+    v 0 i a * v 1 j b * v 2 k c * (z q 0 a * z q 1 b * z q 2 c)
+  change (∑ a : Fin 8, ∑ b : Fin 8, ∑ c : Fin 8, ∑ q : Fin 16, f q a b c) = _
+  calc
+    _ = ∑ a : Fin 8, ∑ b : Fin 8, ∑ q : Fin 16, ∑ c : Fin 8, f q a b c := by
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      refine Finset.sum_congr rfl (fun b _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ a : Fin 8, ∑ q : Fin 16, ∑ b : Fin 8, ∑ c : Fin 8, f q a b c := by
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ q : Fin 16, ∑ a : Fin 8, ∑ b : Fin 8, ∑ c : Fin 8, f q a b c := by
+      exact Finset.sum_comm
+    _ = ∑ q : Fin 16, ∑ a : Fin 8, ∑ c : Fin 8, ∑ b : Fin 8, f q a b c := by
+      refine Finset.sum_congr rfl (fun q _ => ?_)
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ q : Fin 16, ∑ c : Fin 8, ∑ a : Fin 8, ∑ b : Fin 8, f q a b c := by
+      refine Finset.sum_congr rfl (fun q _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ q : Fin 16, ∑ c : Fin 8, ∑ b : Fin 8, ∑ a : Fin 8, f q a b c := by
+      refine Finset.sum_congr rfl (fun q _ => ?_)
+      refine Finset.sum_congr rfl (fun c _ => ?_)
+      exact Finset.sum_comm
+    _ = _ := by
+      refine Finset.sum_congr rfl (fun q _ => ?_)
+      refine Finset.sum_congr rfl (fun c _ => ?_)
+      refine Finset.sum_congr rfl (fun b _ => ?_)
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      dsimp only [f]
+      ring
 
 theorem forward_lift (E : P 6 →+* R)
     (v : Fin 3 → Fin 16 → Fin 8 → R)
