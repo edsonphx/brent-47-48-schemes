@@ -11,10 +11,10 @@ open SpectralCofactorSource SpectralCofactorBilinear
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-/-- Adjugate coefficients transform under the same diagonal gauges,
-including at singular values of the reference scalar. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Adjugate coefficients transform under the same diagonal gauges,
+including at singular values of the reference scalar. -/
 theorem adjCoeff_diagonal (a : K) (d e : Fin 4 → K)
     (P Q : M4 (K:=K)) (i : Fin 4) :
     adjCoeff (a • (Matrix.diagonal d*P*Matrix.diagonal e))

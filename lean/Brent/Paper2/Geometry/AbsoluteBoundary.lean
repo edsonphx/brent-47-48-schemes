@@ -367,11 +367,11 @@ theorem raw_regular (g : Fin 2) :
     (RegularAt.matrix_mul ctx frame0_regular (ungauge_regular g))
     rightFrame_regular
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Closed rational check of the original marked aggregate coordinates,
 including the corrected ordered labels. This check only identifies the
 mark, and does not identify generic components. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem raw_mark :
     ∀ p : AbsoluteAggregates.AggregateIndex,
       entries 1 1 1 1 (1:Rat) physicalMark p=

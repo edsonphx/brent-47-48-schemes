@@ -269,10 +269,10 @@ theorem cg_regular :
   unfold PhysicalSource.cg
   regular_scalar
 
-/-- The even ruling matrix tg is the remaining gauge component
-not needed by the common total. Its actual formula is regular. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The even ruling matrix tg is the remaining gauge component
+not needed by the common total. Its actual formula is regular. -/
 theorem tg_regular :
     MatAt (ctx o) (Receiving.gauge base).tg
       (Receiving.gauge anchor).tg := by

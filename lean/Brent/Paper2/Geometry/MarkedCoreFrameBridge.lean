@@ -109,11 +109,15 @@ private theorem witness_left_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
     (frameWitness m * frameTable m) i j =
       (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide +kernel
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+/- A checked left inverse of a square matrix supplies the right inverse.
+Do not repeat the closed rational product in the opposite order. -/
 private theorem witness_right_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
     (frameTable m * frameWitness m) i j =
-      (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide +kernel
+      (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
+  intro m i j
+  have h : frameTable m * frameWitness m = 1 :=
+    Matrix.mul_eq_one_comm.mp (Matrix.ext (witness_left_entries m))
+  exact congrFun (congrFun h i) j
 
 def scalar (s : Fin 16) (m : Fin 3) : Rat :=
   if m=0 then scale0 s*scale (labels s) 0
@@ -157,24 +161,12 @@ theorem frame_left_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
       (frame m) (frameWitness m) hW
   exact congrFun (congrFun h i) j
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem frame_right_entries : ∀ m : Fin 3, ∀ i j : Fin 8,
     (frame m*frameInverse m) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
   intro m i j
-  have hL : frameInverse m * frame m = 1 :=
-    Matrix.ext (frame_left_entries m)
-  have hR : frame m * frameWitness m = 1 := by
-    rw [frame_eq_table m]
-    exact Matrix.ext (witness_right_entries m)
-  have hI : frameInverse m = frameWitness m := by
-    calc
-      frameInverse m = frameInverse m * 1 := (mul_one _).symm
-      _ = frameInverse m * (frame m * frameWitness m) := by rw [hR]
-      _ = (frameInverse m * frame m) * frameWitness m := (mul_assoc _ _ _).symm
-      _ = frameWitness m := by rw [hL, one_mul]
-  rw [hI]
-  exact congrFun (congrFun hR i) j
+  have h : frame m * frameInverse m = 1 :=
+    Matrix.mul_eq_one_comm.mp (Matrix.ext (frame_left_entries m))
+  exact congrFun (congrFun h i) j
 
 theorem frame_left (m : Fin 3) : frameInverse m*frame m=1 :=
   Matrix.ext (frame_left_entries m)

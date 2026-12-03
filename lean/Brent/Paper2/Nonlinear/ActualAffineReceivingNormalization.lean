@@ -32,10 +32,10 @@ local notation "Rsrc" => PhysicalSource.R g.physical
 local notation "Dsrc" => PhysicalSource.D g.physical
 local notation "Bsrc" => ActualOddElimination.B g
 
-/-- The modular and rational anchors are not used to prove a zero.
-Here the exact rational anchor is used only to certify a unit. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The modular and rational anchors are not used to prove a zero.
+Here the exact rational anchor is used only to certify a unit. -/
 theorem Q_anchor_nonzero : (Receiving.Q anchorBase).det ≠ 0 := by
   decide +kernel
 

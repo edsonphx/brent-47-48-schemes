@@ -95,12 +95,12 @@ theorem rawW_expand (b : Base K) (x : K) :
   simp [rawW,rawW0,rawW1,pencil,gram,Matrix.transpose_add,
     Matrix.transpose_smul,Matrix.add_mul,Matrix.smul_mul]
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- The three identities below are independent polynomial identities,
 with integer coefficients in A,T,s,r,z,w. The tiny alternating matrix
 is the exact zNumer factor, not an independently selected matrix.
 They deliberately retain the unsymmetrized cross Gram matrix. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem quad0_flip (b : Base K) :
     quad (rawW0 (flip b)) (tiny (flip b))=quad (rawW0 b) (tiny b) := by
   simp [quad,coeff,rowDet,rawW0,p0,p1,gram,rr,tiny,SkewProduct.skew,

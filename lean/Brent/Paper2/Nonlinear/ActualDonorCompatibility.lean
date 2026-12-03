@@ -36,10 +36,10 @@ theorem mix2_one (t : Fin 4 → M8) (h : Fin 4) :
 theorem J_eq (b : GraphBase K) :
     (gauge b).J=!![0,-b.A;1,0] := rfl
 
-/-- Before the graph reflection, the vertex J cancels the upper
-polynomial source H. Only the difference of the two graph rows remains. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+/-- Before the graph reflection, the vertex J cancels the upper
+polynomial source H. Only the difference of the two graph rows remains. -/
 theorem J_difference (b : GraphBase K) (ha : b.A≠0) (h : Fin 4) :
     mix2 (gauge b).J (fun k => R b.physical k+extra b k) h=
       OriginalTotal.shiftFromPhysical b.physical h-reflectedShift b.physical h := by
@@ -59,9 +59,9 @@ theorem Eprime_flip (p : Base K) (h j : Fin 4) :
 def Vpair (b : GraphBase K) (h : Fin 4) : M2 (K:=K) :=
   if h.val<2 then (gauge b).V else (gauge b).Vo
 
-/-- The exact physical lift of all sixteen reflected graph equations. -/
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+/-- The exact physical lift of all sixteen reflected graph equations. -/
 theorem reflected_shift (b : GraphBase K) (u : GraphOpen b) (h : Fin 4) :
     mix2 (Vpair b h)
       (fun k => OriginalTotal.shiftFromPhysical b.physical k-

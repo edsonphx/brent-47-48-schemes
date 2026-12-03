@@ -136,11 +136,11 @@ theorem compactZFactor_atDonor (p : Base K) (a b : K)
     (d : Fin 2) (h i : Fin 4) :
     compactZFactor (atDonor p a b) d h i=compactZFactor p d h i := rfl
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Verify the six factorizations directly from the original reduced
 matrices over characteristic zero. The proof does not infer support
 from samples and does not require srUnit to be nonzero. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem Zsum_compact_factor (p : Base K) (d : Fin 2) (h i : Fin 4)
     (hc : HasCompactZFactor d h i) :
     Zsum p d h i=p.s*p.r^2*srUnit p*compactZFactor p d h i := by

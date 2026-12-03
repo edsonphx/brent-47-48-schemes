@@ -43,9 +43,9 @@ theorem ringBalanced_map {U : Type*} [CommRing U] (f : T →+* U)
   have e := congrArg f h
   simpa only [ringBalanced,RingHom.map_det,map_block] using e
 
-/-- The actual 81-term determinant expansion, now without Field. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- The actual 81-term determinant expansion, now without Field. -/
 theorem ringDet_expand (A B C : Matrix (Fin 4) (Fin 4) T) (c d : T) :
     SmallDet.det4 (A+c • B+d • C)=SmallDet.det4 A+
       CubicReduction.eval (ringDetCoeff A B C) c d+SmallDet.det4 (c • B+d • C) := by

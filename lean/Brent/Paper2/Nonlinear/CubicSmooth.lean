@@ -1,5 +1,6 @@
 import Brent.Paper2.Residual.ModularMinor
 import Brent.Paper2.Residual.InverseReplay
+import Brent.Paper2.Residual.GaussianInverseCorrectness
 import Brent.Paper2.Closure
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
@@ -58,9 +59,10 @@ abbrev F := ZMod 3943
 local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def minorF : Matrix (Fin 15) (Fin 15) F := minor.map (Int.castRingHom F)
 
-/- The two finite tables are checked against the original derivative minor
-and its elimination output before they are used. Keeping these equalities
-opaque prevents recomputation of the elimination for each product entry. -/
+/- The minor table is checked against the original derivative minor. The
+inverse table is a candidate witness whose product is checked below.
+Total correctness then certifies the unchanged Gaussian inverse program;
+there is no need to reduce that program to its complete output array. -/
 private def minorValues : Matrix (Fin 15) (Fin 15) F :=
   ![
   ![3667,0,0,0,0,0,913,0,0,0,0,0,0,0,0],
@@ -101,25 +103,23 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 private theorem minorF_values : minorF=minorValues := by decide +kernel
 
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
-private theorem inverseArray_values :
-    Residual.InverseReplay.inverseArray minorF=inverseValues := by
-  rw [minorF_values]
-  decide +kernel
+private def inverseWitness : Matrix (Fin 15) (Fin 15) F :=
+  fun i j => (inverseValues.getD i.val #[]).getD j.val 0
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+private theorem inverseWitness_left : inverseWitness * minorF = 1 := by
+  rw [minorF_values]
+  apply Matrix.ext
+  decide +kernel
+
 theorem inverse_entries : ∀ i j : Fin 15,
     (Residual.InverseReplay.inverse minorF*minorF) i j=
       (1 : Matrix (Fin 15) (Fin 15) F) i j := by
-  have hi : Residual.InverseReplay.inverse minorF=
-      fun i j => (inverseValues.getD i.val #[]).getD j.val 0 := by
-    funext i j
-    change ((Residual.InverseReplay.inverseArray minorF).getD i.val #[]).getD j.val 0=_
-    rw [inverseArray_values]
-  rw [hi,minorF_values]
-  decide +kernel
+  intro i j
+  exact congrFun (congrFun
+    (Residual.GaussianEliminationStages.inverse_mul_of_left_inverse
+      minorF inverseWitness inverseWitness_left) i) j
 
 theorem minor_nonzero : minor.det≠0 := by
   apply Residual.ModularMinor.det_int_ne_zero_of_modular (p:=3943)
