@@ -2,6 +2,7 @@ import Brent.Paper2.Nonlinear.SquareCrossEquivalence
 import Brent.Paper2.Nonlinear.MarkedReceivingIntegration
 import Brent.Paper2.Nonlinear.MarkedRows
 import Brent.Paper2.Nonlinear.MarkedDivisibility
+import Brent.Paper2.Geometry.ActualJacobianRank
 
 /-!
 Integration 2: explicit integration smoke test, not the release gate.
