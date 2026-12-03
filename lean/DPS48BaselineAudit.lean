@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.MarkedReceivingFrontier
 import Brent.Paper2.Orbit
 import Brent.Paper2.Integral
+import Brent.Paper2.Geometry.ActualJacobianRank
 
 #print axioms Brent.Paper2.dps48_actual_jacobian_rank
 #print axioms Brent.Paper2.dps48_jacobian_rank_rat
