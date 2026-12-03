@@ -1,0 +1,496 @@
+{
+  "mode": 2,
+  "public_theorem": "Brent.Paper2.Archive.AmbientChart.flatten2_checks",
+  "public_statement": "(i j k : Fin 16) : flattenCheck 2 i j k=true",
+  "coordinate_count": 4096,
+  "leaf_count": 256,
+  "coordinates_per_leaf": 16,
+  "proof_method": "structural pivots from key chains; kernel_rfl elsewhere; exact Boolean bridge",
+  "structural_pivot_coordinates": 2048,
+  "closed_checker_coordinates": 2048,
+  "local_key_chain_obligations": 0,
+  "shared_residual_key_chain_coordinates": 4096,
+  "kernel_verification": "pending compilation of the pinned toolchain",
+  "support_metadata_status": "source-reviewed; not used as a proof premise",
+  "pivot_rows_in_pivot_order": [
+    12,
+    7,
+    9,
+    10,
+    11,
+    14,
+    5,
+    2
+  ],
+  "zero_embedding_rows": [
+    6,
+    13
+  ],
+  "nonzero_embedding_entries": 44,
+  "rows": [
+    {
+      "k": 0,
+      "kind": "nonpivot",
+      "nonzero_columns": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK00I15"
+      ]
+    },
+    {
+      "k": 1,
+      "kind": "nonpivot",
+      "nonzero_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK01I15"
+      ]
+    },
+    {
+      "k": 2,
+      "kind": "pivot",
+      "nonzero_columns": [
+        7
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK02I15"
+      ]
+    },
+    {
+      "k": 3,
+      "kind": "nonpivot",
+      "nonzero_columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK03I15"
+      ]
+    },
+    {
+      "k": 4,
+      "kind": "nonpivot",
+      "nonzero_columns": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK04I15"
+      ]
+    },
+    {
+      "k": 5,
+      "kind": "pivot",
+      "nonzero_columns": [
+        6
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK05I15"
+      ]
+    },
+    {
+      "k": 6,
+      "kind": "zero",
+      "nonzero_columns": [],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK06I15"
+      ]
+    },
+    {
+      "k": 7,
+      "kind": "pivot",
+      "nonzero_columns": [
+        1
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK07I15"
+      ]
+    },
+    {
+      "k": 8,
+      "kind": "nonpivot",
+      "nonzero_columns": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK08I15"
+      ]
+    },
+    {
+      "k": 9,
+      "kind": "pivot",
+      "nonzero_columns": [
+        2
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK09I15"
+      ]
+    },
+    {
+      "k": 10,
+      "kind": "pivot",
+      "nonzero_columns": [
+        3
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK10I15"
+      ]
+    },
+    {
+      "k": 11,
+      "kind": "pivot",
+      "nonzero_columns": [
+        4
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK11I15"
+      ]
+    },
+    {
+      "k": 12,
+      "kind": "pivot",
+      "nonzero_columns": [
+        0
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK12I15"
+      ]
+    },
+    {
+      "k": 13,
+      "kind": "zero",
+      "nonzero_columns": [],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK13I15"
+      ]
+    },
+    {
+      "k": 14,
+      "kind": "pivot",
+      "nonzero_columns": [
+        5
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK14I15"
+      ]
+    },
+    {
+      "k": 15,
+      "kind": "nonpivot",
+      "nonzero_columns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "coordinates": 256,
+      "leaves": [
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I00",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I01",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I02",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I03",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I04",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I05",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I06",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I07",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I08",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I09",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I10",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I11",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I12",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I13",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I14",
+        "Brent.Paper2.Archive.Ambient.Certificates.Flatten2.CheckK15I15"
+      ]
+    }
+  ],
+  "coverage": {
+    "coordinate_order": [
+      "i",
+      "j",
+      "k"
+    ],
+    "ranges": [
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "excluded_coordinates": []
+  }
+}
