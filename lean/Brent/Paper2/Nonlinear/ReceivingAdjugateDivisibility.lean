@@ -23,7 +23,8 @@ theorem coefficient_zero_zero_two (b : Base K) :
   simp only [adjCoeff,minorCoeff,Matrix.submatrix_apply,
     Matrix.smul_apply,smul_eq_mul,Matrix.neg_apply,recvP,recvWeight,
     recvGraph,DonorPolynomial.smallH,DonorPolynomial.smallH1,
-    SmallDet.det3,Fin.succAbove,Fin.castSucc,Fin.succ]
+    SmallDet.det3,Fin.succAbove,Fin.castSucc,Fin.castAdd,Fin.castLE,Fin.succ,
+    Fin.lt_def,Fin.ext_iff]
   norm_num
   ring
 
