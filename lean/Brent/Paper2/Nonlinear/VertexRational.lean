@@ -1,4 +1,6 @@
 import Brent.Paper2.Nonlinear.VertexBinding
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-! Undo the certified column denominators and the primitive
 normalization. This is the vertex relation used in the receiving
@@ -23,9 +25,9 @@ theorem binding (b : Base K) (hd : b.delta≠0) (hm : b.M≠0)
   have he := congrFun (congrFun hv i) j
   simp only [Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] at he
   simp only [mix,reflected,graph,Matrix.mul_apply,Matrix.sub_apply,
-    Matrix.smul_apply,smul_eq_mul]
+    Matrix.smul_apply,smul_eq_mul,sub_mul]
   rw [Finset.sum_sub_distrib]
-  simp only [Matrix.one_apply,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  simp only [Matrix.one_apply,ite_mul,one_mul,zero_mul,Finset.sum_ite_eq,Finset.mem_univ,if_true]
   have hh := he
   rw [Fin.sum_univ_two] at hh
   rw [Fin.sum_univ_two,Fin.sum_univ_two]

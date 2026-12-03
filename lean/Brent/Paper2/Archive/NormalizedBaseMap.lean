@@ -1,4 +1,5 @@
 import Brent.Paper2.Archive.SectionBinding.Certified
+import Mathlib.Tactic.FieldSimp
 
 /-! The explicit rational change between raw five-base parameters
 and the normalized t2=1 slice, with its inverse on the marked-unit
@@ -61,23 +62,19 @@ theorem inverse_forward (s : Fin 5 → K)
     rw [sum_ab_sub_one s hH,d_add_one s h2 h4]
     unfold a
     field_simp [h0,h1,h2,h4,hS,hH]
-    ring
   · change 2*a s/(a s+b s)=s 1
     rw [sum_ab s hH]
     unfold a
     field_simp [h0,hS,hH]
-    ring
   · change a s*(d s+1)/(c s*(a s+b s))=s 2
     rw [d_add_one s h2 h4,sum_ab s hH]
     unfold a c
     field_simp [h0,h1,h2,h4,hS,hH]
-    ring
   · rfl
   · change 2*c s/(d s*(d s+1))=s 4
     rw [d_add_one s h2 h4]
     unfold c d
     field_simp [h1,h2,h4,hS]
-    ring
 
 theorem marked_forward :
     forward (fun _ : Fin 5 => (1 : Rat))=(fun _ : Fin 6 => 1) := by
