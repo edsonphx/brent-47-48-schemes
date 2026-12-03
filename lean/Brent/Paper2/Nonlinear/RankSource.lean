@@ -20,7 +20,7 @@ noncomputable section
 abbrev P := MvPolynomial (Fin 7) ℤ
 abbrev K := FractionRing P
 abbrev E := CrossRuling.F
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq K
 
 def marks (o : Fin 2) : Fin 7 → E :=

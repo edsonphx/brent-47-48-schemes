@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorCyclicData
+import Brent.Paper2.Spectral.TransferJacobian
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Tactic.FinCases
 
@@ -40,9 +41,8 @@ def leftInverse (e : Fin 2) : M :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse (e : Fin 2) : leftInverse e*pivot e=1 := by
-  apply Matrix.ext
-  intro i
-  fin_cases e <;> fin_cases i <;> decide +kernel
+  -- Each parity shares one kernel reduction of the original inverse and powers.
+  fin_cases e <;> apply Matrix.ext <;> decide +kernel
 
 theorem det_ne_zero (e : Fin 2) : (pivot e).det≠0 :=
   Matrix.det_ne_zero_of_left_inverse (left_inverse e)

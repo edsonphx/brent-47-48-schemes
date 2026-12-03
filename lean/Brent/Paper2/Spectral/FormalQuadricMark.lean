@@ -28,7 +28,8 @@ structure AtMark (g : Fin 9) (d : Target (σ:=σ) (K:=K)) : Prop where
 theorem map_scalar_matrix (x : P (σ:=σ) (K:=K)) :
     (scalar (I:=Fin 8) x).map constantCoeff=scalar (constantCoeff x) := by
   ext i j
-  simp [scalar,Matrix.smul_apply,smul_eq_mul,Matrix.one_apply,apply_ite]
+  simp [scalar,Matrix.smul_apply,smul_eq_mul,Matrix.one_apply,
+    apply_ite (constantCoeff : P (σ:=σ) (K:=K) → K)]
 
 theorem map_smul_matrix (x : P (σ:=σ) (K:=K)) (m : N) :
     (x • m).map constantCoeff=constantCoeff x • m.map constantCoeff := by

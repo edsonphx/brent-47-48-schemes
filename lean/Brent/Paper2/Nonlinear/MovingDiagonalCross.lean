@@ -35,7 +35,7 @@ theorem matrixInverse_left (A : Jet8 K) (ha : (A.map jetFst).det≠0) :
 
 end Inverse
 
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 local notation "b" => physicalBase o

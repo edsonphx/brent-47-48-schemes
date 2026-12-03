@@ -10,7 +10,7 @@ open FinalBoundary FinalBoundaryTransfer
 open PhysicalReference (refR refU refJ0 refJ1)
 open ModularRegularAt
 open OddRuling (F)
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 noncomputable section
 
 variable {R K : Type*} [CommRing R] [Field K] [CharZero K] [DecidableEq K]

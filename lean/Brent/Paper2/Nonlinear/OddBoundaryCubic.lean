@@ -173,7 +173,7 @@ open Receiving.FinalBoundaryTransfer
 open Receiving.OddBoundary (mapped_boundary_cubic mapped_boundary_line)
 noncomputable section
 local instance : DecidableEq K := Classical.decEq K
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 def boundaryHom : K →+* GenericBoundary := AdjoinRoot.of genericQuadratic
 def firstBoundary : GenericBoundary := AdjoinRoot.root genericQuadratic

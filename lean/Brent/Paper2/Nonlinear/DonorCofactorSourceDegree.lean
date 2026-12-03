@@ -28,7 +28,7 @@ def sourceAt (b : Base K) (s r : K) : Base K := {b with s:=s,r:=r}
 
 theorem next_at (b : Base K) (s r : K) (h : Fin 4) :
     next (sourceAt b s r) h=sourceAt b (parity h*s) (parity h*r) := by
-  by_cases hh : h.val<2 <;> simp [next,parity,hh,sourceAt,flip]
+  by_cases hh : h.val<2 <;> simp [next,parity,hh,sourceAt,PhysicalSource.flip]
 
 theorem reduced_first_affine (b : Base K) (h : Fin 4) (s0 s1 r x : K) :
     reduced (sourceAt b (s0+x*s1) r) h=

@@ -14,7 +14,7 @@ open MvPolynomial
 variable {R S : Type*} [CommRing R] [CommRing S]
 
 open CrossRuling (F)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 def ofWitness (a : CrossRuling.Ref) : Ref F :=
   ⟨a.r,a.u,a.j0,a.j1,a.s,a.b⟩

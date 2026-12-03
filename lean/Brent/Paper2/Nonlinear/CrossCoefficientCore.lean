@@ -1,6 +1,6 @@
 import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Mathlib.Tactic.FinCases
-import Mathlib.LinearAlgebra.Matrix.Basic
+import Mathlib.Data.Matrix.Basic
 
 /-! The original cross coefficient rows and their naturality over arbitrary
 commutative rings. This module contains no archived rank verification. -/
@@ -66,20 +66,22 @@ def mapData (f : R →+* S) (d : Data R) : Data S :=
 
 theorem map_pointRow (f : R →+* S) (s : Sample R) (i : Fin 48) (j : Fin 160) :
     f (pointRow s i j)=pointRow (mapSample f s) i j := by
-  simp [pointRow,mapSample,apply_ite,Matrix.map_apply]
+  simp only [pointRow,mapSample,apply_ite (f : R → S),Matrix.map_apply,
+    map_mul,map_zero,map_mon]
 
 theorem map_rulingRow (f : R →+* S) (d : Data R) (i : Fin 16) (j : Fin 160) :
     f (rulingRow d i j)=rulingRow (mapData f d) i j := by
-  simp [rulingRow,mapData,apply_ite]
+  simp only [rulingRow,mapData,apply_ite (f : R → S),map_neg,map_zero]
 
 theorem map_diagonalRow (f : R →+* S) (d : Data R) (i : Fin 32) (j : Fin 160) :
     f (diagonalRow d i j)=diagonalRow (mapData f d) i j := by
-  simp [diagonalRow,mapData,apply_ite]
+  simp only [diagonalRow,mapData,apply_ite (f : R → S),map_mon,map_zero]
 
 theorem operator_map (f : R →+* S) (d : Data R) :
     (operator d).map f=operator (mapData f d) := by
   ext i j
   change f (operator d i j)=operator (mapData f d) i j
-  simp [operator,apply_ite,map_pointRow,map_rulingRow,map_diagonalRow,mapData]
+  simp only [operator,apply_ite (f : R → S),map_pointRow,map_rulingRow,
+    map_diagonalRow,mapData]
 
 end Brent.Paper2.Nonlinear.CrossCoefficient

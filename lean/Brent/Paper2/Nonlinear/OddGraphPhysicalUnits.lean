@@ -11,8 +11,8 @@ open RankSource (base firstRoot secondRoot)
 open OrderedCoverPhysicalUnits (orderedInput)
 
 noncomputable section
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq RankSource.K := Classical.decEq _
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0

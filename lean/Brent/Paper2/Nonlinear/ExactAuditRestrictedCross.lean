@@ -10,7 +10,7 @@ open scoped BigOperators
 open MvPolynomial CrossPolynomialOperator
 open OddRankSource
 open GenericCrossRank128 (axisColumn selected witness coords rowIndex point row80 polyRow80)
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 abbrev retained := GenericCrossRank128.retained
 abbrev splitColumn := GenericCrossRank128.splitColumn

@@ -23,6 +23,9 @@ theorem jCoefficient_second_constant (p : Base K) (r : K) (n : Fin 3) :
 theorem lCoefficient_second_constant (p : Base K) (r : K) (d : Fin 2) (n : Fin 3) :
     lCoefficient (sourceAt p p.s r) d n=lCoefficient p d n := rfl
 
+-- Keep the graph parameters opaque until their exact invariance equations
+-- have been applied; unfolding sourceAt first hides those redexes.
+set_option maxHeartbeats 2000000 in
 theorem jCoefficient_first_affine (p : Base K) (s : K) (n : Fin 3) :
     jCoefficient (sourceAt p s p.r) n=
       jCoefficient (sourceAt p 0 p.r) n+
@@ -31,19 +34,27 @@ theorem jCoefficient_first_affine (p : Base K) (s : K) (n : Fin 3) :
   all_goals
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [jCoefficient,graph_G,graph_k,graph_L,sourceAt,
-        Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
+      simp only [jCoefficient,graph_G,graph_k,graph_L] <;>
+      simp [sourceAt,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem lCoefficient_first_affine (p : Base K) (s : K) (d : Fin 2) (n : Fin 3) :
     lCoefficient (sourceAt p s p.r) d n=
       lCoefficient (sourceAt p 0 p.r) d n+
         s • (lCoefficient (sourceAt p 1 p.r) d n-lCoefficient (sourceAt p 0 p.r) d n) := by
-  fin_cases d <;> fin_cases n
-  all_goals
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [lCoefficient,l0Coefficient,l1Coefficient,graph_G,graph_k,graph_L,sourceAt,
-        Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
+  fin_cases d
+  · change l0Coefficient (sourceAt p s p.r) n =
+        l0Coefficient (sourceAt p 0 p.r) n +
+          s • (l0Coefficient (sourceAt p 1 p.r) n - l0Coefficient (sourceAt p 0 p.r) n)
+    fin_cases n <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp only [l0Coefficient,graph_G,graph_k,graph_L] <;>
+      simp [sourceAt,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
+  · change l1Coefficient (sourceAt p s p.r) n =
+        l1Coefficient (sourceAt p 0 p.r) n +
+          s • (l1Coefficient (sourceAt p 1 p.r) n - l1Coefficient (sourceAt p 0 p.r) n)
+    fin_cases n <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+      simp only [l1Coefficient,graph_G,graph_k,graph_L] <;>
+      simp [sourceAt,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul] <;> ring
 
 /-- Bilinearity of the explicit quotient in its two coefficient vectors. -/
 theorem productQuotient_affine (c c' d d' : Fin 3 → M4 (K:=K)) (r s : K) :

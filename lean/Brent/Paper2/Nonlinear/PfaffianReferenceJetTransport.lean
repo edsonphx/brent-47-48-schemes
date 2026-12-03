@@ -88,7 +88,7 @@ end Physical
 open RankSource RankGraph GraphRankLocal (L)
 open GraphRankPhysical (physicalBase)
 open RegularOrderedRootJet (localJet)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq RankSource.K := Classical.decEq _
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
@@ -114,7 +114,7 @@ theorem inverse_coefficients {x : RankSource.K} {a : E}
   let LL := R.transpose*O
   let P := gramPf (LL*R)
   have hLe : LL.map (emb o)=Lfull base x := by
-    simp only [LL,Matrix.map_mul,Matrix.map_transpose,hRe,hOe,Lfull]
+    simp only [LL,Matrix.map_mul,Matrix.transpose_map,hRe,hOe,Lfull]
   have hPe : emb o P=pg base x := by
     rw [show P=gramPf (LL*R) from rfl,gramPf_map,Matrix.map_mul,hLe,hRe]
     exact gramPf_source base x
@@ -126,7 +126,7 @@ theorem inverse_coefficients {x : RankSource.K} {a : E}
       omega_transport]
     rfl
   have hLj : LL.map f=Ljet (physicalBase o) z dz := by
-    rw [show LL=R.transpose*O from rfl,Matrix.map_mul,Matrix.map_transpose,
+    rw [show LL=R.transpose*O from rfl,Matrix.map_mul,Matrix.transpose_map,
       hRj,hOj,← movingLref_binding,← Ljet_moving]
   have hPj : f P=Pjet (physicalBase o) z dz := by
     rw [show P=gramPf (LL*R) from rfl,gramPf_map,Matrix.map_mul,hLj,hRj,

@@ -102,26 +102,29 @@ def mapData (f : R →+* S) (d : Data R) : Data S :=
 
 @[simp] theorem map_mon (f : R →+* S) (c d : R) (ch : Nat) (k : Fin 7) :
     f (mon c d ch k)=mon (f c) (f d) ch k := by
-  fin_cases k <;> simp [mon,apply_ite]
+  fin_cases k <;> simp [mon,apply_ite (f : R → S)]
 
 theorem map_pointRow (f : R →+* S) (s : Sample R) (i : Fin 104) (j : Fin 448) :
     f (pointRow s i j)=pointRow (mapSample f s) i j := by
-  simp [pointRow,mapSample,apply_ite,Matrix.map_apply]
+  simp only [pointRow,mapSample,apply_ite (f : R → S),Matrix.map_apply,
+    map_mul,map_neg,map_zero,map_mon]
 
 theorem map_evalRow (f : R →+* S) (c d : R)
     (i : Fin 64) (j : Fin 448) (leading : Bool) :
     f (evalRow c d i j leading)=evalRow (f c) (f d) i j leading := by
-  simp [evalRow,apply_ite]
+  simp only [evalRow,apply_ite (f : R → S),map_zero,map_mon]
 
 theorem map_rulingRow (f : R →+* S) (d : Data R) (i : Fin 32) (j : Fin 448) :
     f (rulingRow d i j)=rulingRow (mapData f d) i j := by
-  simp [rulingRow,mapData,apply_ite,Matrix.map_apply]
+  simp only [rulingRow,mapData,apply_ite (f : R → S),Matrix.map_apply,
+    map_neg,map_zero]
 
 theorem operator_map (f : R →+* S) (d : Data R) :
     (operator d).map f=operator (mapData f d) := by
   ext i j
   change f (operator d i j)=operator (mapData f d) i j
-  simp [operator,apply_ite,map_pointRow,map_evalRow,map_rulingRow,mapData]
+  simp only [operator,apply_ite (f : R → S),map_pointRow,map_evalRow,
+    map_rulingRow,mapData]
 
 open CrossRuling (F)
 

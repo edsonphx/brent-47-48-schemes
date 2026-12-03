@@ -12,7 +12,7 @@ open RegularOrderedRootJet (localJet)
 open MovingRootPhysicalTransport ModularRegularAt
 open PhysicalReference (rulingRatio)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _

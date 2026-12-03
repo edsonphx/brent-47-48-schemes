@@ -43,7 +43,7 @@ theorem map_weights {S : Type*} [CommRing S] (f : R →+* S)
     (fun i => f (weights A T t w d i)) =
       weights (f A) (f T) (f t) (fun i => f (w i)) (fun i => f (d i)) := by
   funext i
-  fin_cases i <;> simp [weights]
+  fin_cases i <;> simp [weights] <;> norm_num
 
 theorem map_sourceCoefficients {S : Type*} [CommRing S] (f : R →+* S)
     (A T t : R) (w d : Fin 4 → R) :

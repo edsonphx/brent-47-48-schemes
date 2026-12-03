@@ -16,7 +16,7 @@ open PhysicalReference (rulingRatio)
 open RegularOrderedRootJet (localJet)
 open CrossPolynomialOperator
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq RankSource.K := Classical.decEq _
 local instance (o : Fin 2) : DecidableEq (L o) := Classical.decEq _
 set_option maxHeartbeats 0

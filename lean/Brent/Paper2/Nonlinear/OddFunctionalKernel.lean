@@ -16,7 +16,7 @@ namespace Brent.Paper2.Nonlinear.OddFunctional
 
 open scoped BigOperators
 open OddRuling (F)
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
 

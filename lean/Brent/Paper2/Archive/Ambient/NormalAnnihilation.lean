@@ -41,7 +41,8 @@ theorem exact_annihilation : sourceZ*normalZ=0 := by
   rfl
 
 theorem rational_annihilation : sourceQ*normalQ=0 := by
-  rw [← sourceQ_eq,← normalQ_eq,← Matrix.map_mul,exact_annihilation,Matrix.map_zero]
+  rw [← sourceQ_eq,← normalQ_eq,← Matrix.map_mul,exact_annihilation,
+    Matrix.map_zero _ (map_zero _)]
 
 theorem projected_rank : normalQ.rank=1805 := by
   have h := Matrix.rank_add_rank_le_card_of_mul_eq_zero rational_annihilation

@@ -177,8 +177,12 @@ theorem gauge_natural (b : Receiving.GraphBase F) :
   let h' := Receiving.tr B'
   let d := Receiving.det B
   let d' := Receiving.det B'
-  have hh : f h=h' := by rw [h,h',tr_natural,hB]
-  have hd : f d=d' := by rw [d,d',det_natural,hB]
+  have hh : f h=h' := by
+    dsimp only [h,h']
+    rw [tr_natural,hB]
+  have hd : f d=d' := by
+    dsimp only [d,d']
+    rw [det_natural,hB]
   let den := 4*d*(b.z+1)^2-h*h*b.z*(b.z+2)
   let den' := 4*d'*(b'.z+1)^2-h'*h'*b'.z*(b'.z+2)
   have hden : f den=den' := by

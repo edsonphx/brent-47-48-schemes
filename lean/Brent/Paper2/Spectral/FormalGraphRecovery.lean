@@ -46,7 +46,7 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 def matrixHom (f : R →+* S) : M I R →+* M I S where
   toFun := fun A => A.map f
   map_zero' := by ext i j; simp
-  map_one' := by ext i j; simp [Matrix.one_apply,apply_ite]
+  map_one' := by ext i j; simp [Matrix.one_apply,apply_ite (f : R → S)]
   map_add' := by intro A B; ext i j; simp [Matrix.add_apply]
   map_mul' := by intro A B; ext i j; simp [Matrix.mul_apply,map_sum,_root_.map_mul]
 

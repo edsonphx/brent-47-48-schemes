@@ -12,7 +12,7 @@ open CrossPolynomialOperator (Ref M H J q block kron)
 open OddRankPolynomial (comm)
 open CrossRuling (F)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
@@ -70,18 +70,20 @@ private theorem matrix_one_map (f : R →+* S) {n : Nat} :
 theorem sample_map (f : R →+* S) (a : Data R) (c d : R) :
     OddJetCoefficient.mapSample f (sample a c d)=sample (a.map f) (f c) (f d) := by
   simp [OddJetCoefficient.mapSample,sample,Data.map,OddRankPolynomial.Data.map,
-    Matrix.map_mul,Matrix.map_pow,Matrix.map_transpose,matrix_one_map,apply_ite]
+    Matrix.map_mul,Matrix.map_pow,Matrix.transpose_map,matrix_one_map,
+    apply_ite (fun A : M R 8 => A.map f)]
 
 theorem row_map (f : R →+* S) (a : Data R) (c d : R) (i : Fin 328) (j : Fin 448) :
     f (row a c d i j)=row (a.map f) (f c) (f d) i j := by
-  simp [row,apply_ite,OddJetCoefficient.map_pointRow,sample_map,
+  simp only [row,apply_ite (f : R → S),OddJetCoefficient.map_pointRow,sample_map,
     OddJetCoefficient.map_evalRow,OddRankPolynomial.rulingRow_map,
-    Data.map,OddRankPolynomial.Data.map]
+    Data.map,OddRankPolynomial.Data.map,map_add,map_mul,map_neg]
 
 theorem equation_map (f : R →+* S) (a : Data R) (c d : R) (i : Fin 328) :
     f (equation a c d i)=equation (a.map f) (f c) (f d) i := by
-  simp [equation,apply_ite,CrossPolynomialOperator.cubic_map,
-    CrossPolynomialOperator.Data.map,Data.map,OddRankPolynomial.Data.map]
+  simp only [equation,apply_ite (f : R → S),CrossPolynomialOperator.cubic_map,
+    CrossPolynomialOperator.Data.map,Data.map,OddRankPolynomial.Data.map,
+    map_add,map_mul,map_pow,map_zero]
 
 def polyRow (a : Data R) (i : Fin 328) (j : Fin 448) : MvPolynomial (Fin 2) R :=
   row (a.map C) (X 0) (X 1) i j

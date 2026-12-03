@@ -10,7 +10,7 @@ namespace Brent.Paper2.Nonlinear.WeightedRank
 open scoped BigOperators
 open CrossPolynomialOperator
 open CrossRuling (F)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 def sampleWeight (o : Fin 2) (i : Fin 20) : F :=
   WeightedCrossProjector.commonWeight
@@ -66,7 +66,7 @@ open GraphRankLocal (L context regular_ne)
 open GraphRankPhysical (physicalBase)
 open scoped BigOperators
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 

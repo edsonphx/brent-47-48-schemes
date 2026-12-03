@@ -136,7 +136,7 @@ section ActualGraph
 open RankGraph GraphRankLocal
 open GraphRankPhysical (physicalBase)
 open FirstJetPath (diagonalInput)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 
