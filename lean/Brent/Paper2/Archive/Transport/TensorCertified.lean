@@ -33,6 +33,7 @@ import Brent.Paper2.Archive.Transport.Check31
 
 namespace Brent.Paper2.Archive.ActualTransport
 open SparseRat TransportCheck
+open scoped BigOperators
 def blockIndex (b : Fin 32) (i : Fin 16) : Fin 512 := ⟨16*b.val+i.val,by omega⟩
 
 theorem tensorBlocks (b : Fin 32) (i : Fin 16) :
@@ -136,8 +137,17 @@ theorem transportChecks (e : Equation) : check (transportError actual e)=true :=
   exact hh
 
 
-theorem tensorBinding (e : Equation) := tensor_identity actual e (tensorChecks e)
+theorem tensorBinding (e : Equation) :
+    denote actual.scale * denote (actual.tensorNum e) =
+      denote (actual.tensorDen e) * denote (actual.scaled e) :=
+  tensor_identity actual e (tensorChecks e)
 
-theorem allTransport (e : Equation) := transport_identity actual e (transportChecks e)
+theorem allTransport (e : Equation) :
+    denote actual.commonDen * MvPolynomial.pderiv 2 (denote (actual.scaled e)) =
+      (∑ m : Fin 3, ∑ j : Fin 8,
+        denote (actual.cleared (modeIdx e m j)) * denote (actual.scaled (replaceMode e m j))) +
+      ∑ i : Fin 6, if i = 2 then 0 else
+        denote (actual.cleared (baseIdx i)) * MvPolynomial.pderiv i (denote (actual.scaled e)) :=
+  transport_identity actual e (transportChecks e)
 
 end Brent.Paper2.Archive.ActualTransport
