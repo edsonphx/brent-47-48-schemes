@@ -56,8 +56,13 @@ theorem chain_rule (f : Rat →+* K) (x : Base K) (p : P 6) :
       apply Finset.sum_congr rfl
       intro i _
       ring
-    rw [h₁,h₂]
-    abel
+    change E p * (x j).derivativeFun +
+        x j * (∑ i : Fin 6, E (MvPolynomial.pderiv i p) * (x i).derivativeFun) =
+      (∑ i : Fin 6, E (MvPolynomial.pderiv i p) * E (MvPolynomial.X j) *
+        (x i).derivativeFun) +
+      (∑ i : Fin 6, E p * E (MvPolynomial.pderiv i (MvPolynomial.X j)) *
+        (x i).derivativeFun)
+    rw [hx,h₁,h₂] <;> abel
 
 theorem constant_eval (f : Rat →+* K) (x : Base K) (p : P 6) :
     constantCoeff (evaluation f x p)=
@@ -68,7 +73,6 @@ theorem constant_eval (f : Rat →+* K) (x : Base K) (p : P 6) :
     ext a
     simp
   rw [h]
-  rfl
 
 theorem eval_close (f : Rat →+* K) {n : Nat} {x y : Base K}
     (h : CausalODE.Agree n x y) (p : P 6) :
@@ -100,8 +104,8 @@ theorem base_causal (d : Data) (f : Rat →+* K) :
     CausalODE.Causal (baseField d f) := by
   intro n x y h i
   by_cases hi : i=2
-  · simp only [baseField,hi,if_true]
-    exact fun _ _ => rfl
+  · intro m hm
+    simp only [baseField,hi,if_true]
   · simp only [baseField,hi,if_false,velocity,denominator,value]
     exact RationalCausality.neg_close
       (RationalCausality.mul_close (eval_close f h _)
@@ -120,7 +124,7 @@ theorem denominator_at_start (d : Data) (f : Rat →+* K)
   rw [constant_eval]
   have he : (fun i => constantCoeff (x i))=a := by
     funext i
-    simpa [← PowerSeries.coeff_zero_eq_constantCoeff_apply] using hx i
+    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hx i
   rw [he]
   exact hu
 

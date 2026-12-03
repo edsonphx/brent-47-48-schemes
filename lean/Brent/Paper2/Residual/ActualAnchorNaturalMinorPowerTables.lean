@@ -1,13 +1,14 @@
 import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntries
 import Brent.Paper2.Residual.ActualCyclicReference
 import Brent.Paper2.Residual.GaussianInverseCorrectness
+import Mathlib.Tactic.NormNum.Prime
 
 /-! Field interpretations of the existing natural power and basis tables.
 The original inverse and generator are bound symbolically to the independent
 reference witnesses before either finite generator seed is checked. -/
 namespace Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor
 
-private local instance : Fact (Nat.Prime 3943) := ⟨by decide +kernel⟩
+private local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def generatorPowerMatrix (g : Fin 2) (n : Fin 8) : M :=
   Matrix.of fun i j => (generatorPowerEntry g n i j : F)

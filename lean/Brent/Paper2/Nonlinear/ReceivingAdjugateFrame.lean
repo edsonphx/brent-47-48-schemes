@@ -72,10 +72,11 @@ theorem unshifted_factor (b : Base K) (i : Fin 4) :
   simp only [one_smul,mul_one,one_pow,h1,one_mul] at hg
   dsimp only [unshiftedConstant,unshiftedLinear]
   rw [hg,SourceAdjugateFrame.coefficient_factor,Matrix.smul_mul]
+  rfl
 
 /-- A polynomial receiving quotient: a gauged source term plus the
 explicit cubic translation remainder. -/
-def quotient (b : Base K) (i : Fin 4) : M4 (K := K) :=
+noncomputable def quotient (b : Base K) (i : Fin 4) : M4 (K := K) :=
   divisor b • (SourceAdjugateFrame.quotient b i*adj4 (rowGauge b))+
     adjCoeffShiftRemainder (unshiftedConstant b) (unshiftedLinear b)
       (constantShift b) (linearShift b) (divisor b) i
