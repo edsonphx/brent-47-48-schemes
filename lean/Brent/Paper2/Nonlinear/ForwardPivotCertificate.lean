@@ -90,7 +90,7 @@ end Checker
 
 section Cross
 open CrossRuling (F M)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 /-- Row order discovered by independent exact elimination for block 00.
 It is data, not a trusted rank receipt. -/

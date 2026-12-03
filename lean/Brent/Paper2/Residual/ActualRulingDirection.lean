@@ -109,7 +109,8 @@ theorem det_pencil_binding (b : GraphBase K) (u : GraphOpen b)
       (DonorPolynomial.denominator_ne p u.physical)))
       (Finset.prod_ne_zero_iff.mpr fun i _ => DonorPolynomial.rowScale_ne p u.physical i)
   have hR : R.det≠0 := by
-    rw [R,Matrix.det_diagonal]
+    dsimp only [R]
+    rw [Matrix.det_diagonal]
     exact Finset.prod_ne_zero_iff.mpr fun i _ => DonorPolynomial.colScale_ne p u.physical i
   have h := congrArg Matrix.det he
   simp only [Matrix.det_mul,h1] at h

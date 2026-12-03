@@ -12,7 +12,7 @@ open RankSource RankPhysical ModularRegularAt
 open RankGraph GraphRankLocal GraphRankPhysical
 open scoped BigOperators
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq RankSource.K := Classical.decEq _
 variable (o : Fin 2)
 local instance : DecidableEq (GraphRankLocal.L o) := Classical.decEq _

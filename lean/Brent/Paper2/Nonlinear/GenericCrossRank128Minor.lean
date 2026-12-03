@@ -10,7 +10,7 @@ namespace Brent.Paper2.Nonlinear.GenericCrossRank128
 open scoped BigOperators
 open MvPolynomial CrossPolynomialOperator
 open OddRankSource
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 def axisColumn (i : Fin 32) : Fin 160 :=
   ⟨if i.val<16 then i.val else 80+i.val,by

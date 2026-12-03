@@ -66,7 +66,7 @@ theorem factor_descend (b : GraphBase F) (p : F) (hA : b.A≠0)
 
 end Naturality
 
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq OddRankSource.K := Classical.decEq _
 
 /-- The quartic factorization holds in the original independent

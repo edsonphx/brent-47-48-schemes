@@ -88,7 +88,7 @@ theorem scalar_of_minor {K : Type*} [Field K] (x a z : M K 4)
 
 section Witness
 open OddRuling (F)
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 /-- X is reconstructed by the alternating pairing, using the same
 archived R and Omega as the final odd operator. -/

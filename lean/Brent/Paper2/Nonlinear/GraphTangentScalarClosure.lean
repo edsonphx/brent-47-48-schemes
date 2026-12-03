@@ -18,7 +18,7 @@ open RankGraph GraphRankLocal (L) GraphRankPhysical (physicalBase)
 open MarkedDescentNaturality DonorCyclicBasis
 open PhysicalReference (rulingRatio)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq RankSource.K := Classical.decEq _
 local instance (o : Fin 2) : DecidableEq (L o) := Classical.decEq _
 

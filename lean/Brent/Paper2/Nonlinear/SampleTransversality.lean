@@ -33,7 +33,7 @@ theorem direction_eq (a b : M4 R) :
 
 namespace Cross
 open CrossRuling
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 def pencil (o : Fin 2) (c d : F) : M 8 :=
   (rightRef o).r+d • (rightRef o).u-((leftRef o).r+c • (leftRef o).u)
@@ -69,7 +69,7 @@ end Cross
 
 namespace Odd
 open OddRuling
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 def pencil (c d : F) : M 8 :=
   rightRef.r+d • rightRef.u-(leftRef.r+c • leftRef.u)

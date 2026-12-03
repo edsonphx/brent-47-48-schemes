@@ -50,7 +50,7 @@ end Interpolation
 
 section Witness
 open OddRuling (F)
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 def witnessValue (x : F) : F :=
   boundaryValue OddRuling.leftRef.r OddRuling.leftRef.u

@@ -7,7 +7,7 @@ namespace Brent.Paper2.Nonlinear.OddRankExtension
 open scoped BigOperators
 open OddRankSource OddRankActual OddRankPolynomial
 noncomputable section
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 theorem physical_kernel_extension {L : Type*} [Field L]
     (f : K →+* L) (v : Fin 448 → L)

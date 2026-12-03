@@ -18,7 +18,7 @@ noncomputable section
 section OriginalField
 open RankSource
 open RankPhysical (gauge_regular z_regular)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000

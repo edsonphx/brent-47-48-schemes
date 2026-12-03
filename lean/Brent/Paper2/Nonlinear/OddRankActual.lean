@@ -15,7 +15,7 @@ open Receiving.FinalBoundary (actualValue q0 q1 q2)
 open Receiving.FinalBoundaryTransfer (line0 line1 normalized_regular)
 open CrossPolynomialOperator (Ref)
 noncomputable section
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq K
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
