@@ -34,6 +34,12 @@ def projectedCheck (a b c : Fin 8) : Bool :=
   eqCheck (ActualTransport.actual.tensorDen e * residual (pivots 0 a) (pivots 1 b) (pivots 2 c))
     (denominator * ActualTransport.actual.tensorNum e)
 
-theorem denominator_mark : mark denominator≠0 := by decide
+theorem denominator_mark : mark denominator≠0 := by
+  have hm (a b : S) : mark (a*b)=mark a*mark b := by
+    rw [← eval_mark (a*b), denote_mulP, map_mul, eval_mark a, eval_mark b]
+  rw [denominator, hm (outDen 0 * outDen 1) (outDen 2),
+    hm (outDen 0) (outDen 1)]
+  exact mul_ne_zero (mul_ne_zero (outDen_mark 0) (outDen_mark 1))
+    (outDen_mark 2)
 
 end Brent.Paper2.Archive.AmbientChart
