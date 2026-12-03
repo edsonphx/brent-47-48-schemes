@@ -69,10 +69,17 @@ theorem coeff_bind_scale (l : ι → R) (μ : ι →₀ ℕ) (p : MvPolynomial �
 
 theorem pencil_scale (l : ι → R) (Y : ι → Matrix n n R) (H : Finset ι) :
     pencil (fun s => l s • Y s) H = (pencil Y H).map (bind₁ fun s => C (l s) * X s) := by
-  ext i j
-  simp only [pencil, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
+  apply Matrix.ext
+  intro i j
+  change (∑ s ∈ H, (X s : MvPolynomial ι R) •
+      (l s • Y s).map (C : R →+* MvPolynomial ι R)) i j =
+    (bind₁ (fun s => C (l s) * X s))
+      ((∑ s ∈ H, (X s : MvPolynomial ι R) •
+        (Y s).map (C : R →+* MvPolynomial ι R)) i j)
+  simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul,
     map_sum, map_mul, bind₁_X_right, bind₁_C_right]
-  refine Finset.sum_congr rfl fun s _ => ?_
+  apply Finset.sum_congr rfl
+  intro s hs
   ring
 
 theorem pencil_conj (A B : Matrix n n R) (Y : ι → Matrix n n R) (H : Finset ι) :
@@ -83,32 +90,44 @@ theorem pencil_conj (A B : Matrix n n R) (Y : ι → Matrix n n R) (H : Finset �
   rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.map_mul, Matrix.map_mul]
 
 /-- One mode: the basis determinants and the layer rescalings factor out. -/
+set_option maxHeartbeats 800000 in
 theorem coef_act_mode (G : Fin 3 → (Matrix n n R)ˣ) (l : ι → Fin 3 → R) (μ : ι →₀ ℕ)
     (H : Finset ι) (Xt : ι → Fin 3 → Matrix n n R) (m : Fin 3) :
     coef μ (fun s => Invariants.act G l Xt s m) H =
       (G m : Matrix n n R).det * (↑(G (m + 1))⁻¹ : Matrix n n R).det *
         (μ.prod fun s e => l s m ^ e) * coef μ (fun s => Xt s m) H := by
-  have h1 : pencil (fun s => l s m • ((G m : Matrix n n R) * Xt s m * ↑(G (m + 1))⁻¹)) H =
-      ((G m : Matrix n n R).map C * pencil (fun s => Xt s m) H *
-        (↑(G (m + 1))⁻¹ : Matrix n n R).map C).map (bind₁ fun s => C (l s m) * X s) := by
-    rw [← pencil_conj]
-    exact pencil_scale (fun s => l s m) _ H
-  have hdet : ∀ N : Matrix n n (MvPolynomial ι R),
-      (N.map (bind₁ fun s => C (l s m) * X s)).det = bind₁ (fun s => C (l s m) * X s) N.det :=
-    fun N => by rw [AlgHom.map_det]; rfl
-  have hmapC : ∀ A : Matrix n n R, (A.map (C : R →+* MvPolynomial ι R)).det = C A.det :=
-    fun A => by rw [RingHom.map_det, RingHom.mapMatrix_apply]
-  have e : ∀ x : MvPolynomial ι R,
-      C (G m : Matrix n n R).det * x * C (↑(G (m + 1))⁻¹ : Matrix n n R).det =
-        C ((G m : Matrix n n R).det * (↑(G (m + 1))⁻¹ : Matrix n n R).det) * x :=
-    fun x => by rw [map_mul]; ring
-  show coeff μ (pencil (fun s => l s m • ((G m : Matrix n n R) * Xt s m *
-    ↑(G (m + 1))⁻¹)) H).det = _
+  let A : Matrix n n R := G m
+  let B : Matrix n n R := ↑((G (m + 1))⁻¹)
+  let f : MvPolynomial ι R →ₐ[R] MvPolynomial ι R :=
+    bind₁ (fun s => C (l s m) * X s)
+  let N : Matrix n n (MvPolynomial ι R) := pencil (fun s => Xt s m) H
+  have hscale := pencil_scale (fun s => l s m) (fun s => A * Xt s m * B) H
+  have hconj := pencil_conj (ι := ι) A B (fun s => Xt s m) H
+  have h1 : pencil (fun s => l s m • (A * Xt s m * B)) H =
+      (A.map (C : R →+* MvPolynomial ι R) * N *
+        B.map (C : R →+* MvPolynomial ι R)).map f := by
+    rw [hscale, hconj]
+    rfl
+  have hdet (M : Matrix n n (MvPolynomial ι R)) :
+      (M.map f).det = f M.det := (AlgHom.map_det f M).symm
+  have hmapC (M : Matrix n n R) :
+      (M.map (C : R →+* MvPolynomial ι R)).det = C M.det :=
+    (RingHom.map_det (C : R →+* MvPolynomial ι R) M).symm
+  change coeff μ (pencil (fun s => l s m • (A * Xt s m * B)) H).det =
+    A.det * B.det * (μ.prod fun s e => l s m ^ e) * coeff μ N.det
   rw [h1, hdet, Matrix.det_mul, Matrix.det_mul, hmapC, hmapC]
-  simp only [map_mul, bind₁_C_right]
-  rw [e, coeff_C_mul, coeff_bind_scale]
-  unfold coef
+  have hf (r : R) : f (C r) = C r := bind₁_C_right _ _
+  simp only [map_mul, hf]
+  have he : C A.det * f N.det * C B.det = C (A.det * B.det) * f N.det := by
+    rw [map_mul]
+    ring
+  rw [he, coeff_C_mul]
+  have hc : coeff μ (f N.det) =
+      (μ.prod fun s e => l s m ^ e) * coeff μ N.det :=
+    coeff_bind_scale (fun s => l s m) μ N.det
+  rw [hc]
   ring
+
 
 private theorem cancel {a0 b0 a1 b1 a2 b2 p0 p1 p2 c0 c1 c2 : R}
     (h0 : a0 * b0 = 1) (h1 : a1 * b1 = 1) (h2 : a2 * b2 = 1) (hp : p0 * p1 * p2 = 1) :
