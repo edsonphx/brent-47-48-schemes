@@ -114,7 +114,7 @@ theorem inverse_coefficients_transport {x : K} {a : E}
   let G := LL*R
   let P := gramPf G
   have hLe : LL.map (emb o)=Lfull base x := by
-    rw [show LL=R.transpose*O from rfl,Matrix.map_mul,Matrix.map_transpose,hRe,hOe]
+    rw [show LL=R.transpose*O from rfl,Matrix.map_mul,Matrix.transpose_map,hRe,hOe]
     rfl
   have hGe : G.map (emb o)=Gfull base x := by
     rw [show G=LL*R from rfl,Matrix.map_mul,hLe,hRe]
@@ -130,7 +130,7 @@ theorem inverse_coefficients_transport {x : K} {a : E}
       omega_transport]
     rfl
   have hLj : LL.map f=Ljet b z dz := by
-    rw [show LL=R.transpose*O from rfl,Matrix.map_mul,Matrix.map_transpose,hRj,hOj,
+    rw [show LL=R.transpose*O from rfl,Matrix.map_mul,Matrix.transpose_map,hRj,hOj,
       ← movingLref_binding,← Ljet_binding]
   have hGj : G.map f=dj (Gfull b z) (gramVelocity b z dz) := by
     rw [show G=LL*R from rfl,Matrix.map_mul,hLj,hRj,gram_jet_binding]

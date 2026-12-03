@@ -111,12 +111,13 @@ private theorem matrix_smul_map (f : R →+* S) {n : Nat} (x : R) (A : M R n) :
 theorem sample_map (f : R →+* S) (a : Data R) (c d : R) :
     OddRulingCoefficient.mapSample f (sample a c d)=sample (a.map f) (f c) (f d) := by
   simp [OddRulingCoefficient.mapSample,sample,Data.map,Matrix.map_mul,
-    Matrix.map_pow,matrix_transpose_map,matrix_one_map,apply_ite]
+    Matrix.map_pow,matrix_transpose_map,matrix_one_map,
+    apply_ite (fun A : M R 8 => A.map f)]
 
 theorem rulingM_map (f : R →+* S) (a : Data R) (right quadratic : Bool) (g : Fin 2) :
     (rulingM a right quadratic g).map f=rulingM (a.map f) right quadratic g := by
   cases right <;> cases quadratic <;>
-    simp [rulingM,Data.map,matrix_smul_map,Matrix.map_mul,matrix_transpose_map]
+    simp [rulingM,Data.map,Ref.map,matrix_smul_map,Matrix.map_mul,matrix_transpose_map]
 
 theorem rulingRow_map (f : R →+* S) (a : Data R) (quadratic : Bool)
     (i : Fin 32) (j : Fin 448) :
@@ -129,17 +130,17 @@ theorem rulingRow_map (f : R →+* S) (a : Data R) (quadratic : Bool)
       f (rulingM a true quadratic g u v)=
         rulingM (a.map f) true quadratic g u v :=
     congrFun (congrFun (rulingM_map f a true quadratic g) u) v
-  simp [rulingRow,apply_ite,hL,hR]
+  simp only [rulingRow,apply_ite (f : R → S),hL,hR,map_zero,map_neg]
 
 theorem row_map (f : R →+* S) (a : Data R) (c d : R) (i : Fin 296) (j : Fin 448) :
     f (row a c d i j)=row (a.map f) (f c) (f d) i j := by
-  simp [row,apply_ite,OddRulingCoefficient.map_pointRow,sample_map,
-    OddJetCoefficient.map_evalRow,rulingRow_map,Data.map]
+  simp only [row,apply_ite (f : R → S),OddRulingCoefficient.map_pointRow,sample_map,
+    OddJetCoefficient.map_evalRow,rulingRow_map,Data.map,map_add,map_mul,map_neg]
 
 theorem equation_map (f : R →+* S) (a : Data R) (c d : R) (i : Fin 296) :
     f (equation a c d i)=equation (a.map f) (f c) (f d) i := by
-  simp [equation,apply_ite,CrossPolynomialOperator.cubic_map,
-    CrossPolynomialOperator.Data.map,Data.map]
+  simp only [equation,apply_ite (f : R → S),CrossPolynomialOperator.cubic_map,
+    CrossPolynomialOperator.Data.map,Data.map,map_add,map_mul,map_pow,map_zero]
 
 def polyRow (a : Data R) (i : Fin 296) (j : Fin 448) : MvPolynomial (Fin 2) R :=
   row (a.map C) (X 0) (X 1) i j
