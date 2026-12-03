@@ -44,6 +44,9 @@ theorem coefficientChecks (n : Idx) : check (coefficientError actual n)=true := 
   exact hh
 
 
-theorem coefficientBinding (i : Idx) := coefficient_identity actual i (coefficientChecks i)
+theorem coefficientBinding (i : Idx) :
+    denote actual.commonDen * denote (actual.coefficientNum i) =
+      denote (actual.coefficientDen i) * denote (actual.cleared i) :=
+  coefficient_identity actual i (coefficientChecks i)
 
 end Brent.Paper2.Archive.ActualTransport
