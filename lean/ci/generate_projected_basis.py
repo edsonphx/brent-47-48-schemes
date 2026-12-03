@@ -289,6 +289,7 @@ open SparseRat
     for mode in range(3):
         parts = ["""import Brent.Paper2.Archive.Ambient.ProjectedBasis.Values
 import Brent.Paper2.Archive.KernelReflexivity
+import Mathlib.Tactic.FinCases
 
 namespace Brent.Paper2.Archive.AmbientChart.ProjectedBasis
 open SparseRat
