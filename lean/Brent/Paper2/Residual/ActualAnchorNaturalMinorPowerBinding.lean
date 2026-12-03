@@ -43,7 +43,7 @@ theorem generator_power_matrix_eq (g : Fin 2) (n : Fin 8) :
       generatorPowerMatrix g k.succ =
           generatorPowerMatrix g 1 * generatorPowerMatrix g k.castSucc := power_step g k
       _ = ActualAnchor.gen g * ActualAnchor.gen g ^ k.val := by
-        rw [generator_matrix_eq, ih]
+        rw [generator_matrix_eq, ih, Fin.val_castSucc]
       _ = ActualAnchor.gen g ^ k.succ.val := by
         simp only [Fin.val_succ, pow_succ']
 
@@ -52,13 +52,13 @@ private theorem basis_power_eq (g : Fin 2) (n : Fin 8) :
   refine Fin.induction
     (motive := fun k : Fin 8 =>
       basisMatrix g k = ActualAnchor.gen g ^ k.val * ActualAnchor.ref g) ?_ ?_ n
-  · simpa only [pow_zero, one_mul] using basis_zero g
+  · simpa only [Fin.val_zero, pow_zero, one_mul] using basis_zero g
   · intro k ih
     calc
       basisMatrix g k.succ =
           generatorPowerMatrix g 1 * basisMatrix g k.castSucc := basis_step g k
       _ = ActualAnchor.gen g * (ActualAnchor.gen g ^ k.val * ActualAnchor.ref g) := by
-        rw [generator_matrix_eq, ih]
+        rw [generator_matrix_eq, ih, Fin.val_castSucc]
       _ = ActualAnchor.gen g ^ k.succ.val * ActualAnchor.ref g := by
         simp only [Fin.val_succ, pow_succ', mul_assoc]
 
