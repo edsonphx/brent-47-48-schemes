@@ -71,7 +71,7 @@ theorem vertical_unit_of_binding
       RationalReduction.red (p:=3943) (verticalJac P i j)=
         ActualAnchor.verticalMinorF i j) :
     IsUnit (verticalJac P).det := by
-  letI : Fact (Nat.Prime 3943) := ⟨by decide⟩
+  letI : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
   apply (RationalReduction.det_nonzero_of_binding _ _ hb _).isUnit
   rw [ActualAnchor.vertical_minor_mod]
   decide

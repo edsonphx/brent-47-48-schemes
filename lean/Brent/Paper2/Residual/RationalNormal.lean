@@ -47,7 +47,7 @@ def velocity (g : Fin 2) (k : Fin 4) : M :=
   cache (normal 0 ⟨k.val,by omega⟩+
     if g=0 then 0 else ∑ l : I, frameDerivative k l • T 0 l)
 
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def normalResidues : Fin 64 → F :=
   ![0,0,3740,1810,2355,784,575,2064,3911,3283,2373,2399,1682,176,413,2373,
     2869,355,575,1405,2957,915,3931,3482,1177,295,465,489,2390,2727,2010,3426,

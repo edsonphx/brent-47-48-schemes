@@ -10,7 +10,7 @@ namespace Brent.Paper2.Residual.ReceivingCyclicReduction
 open Nonlinear Receiving
 open RelativeSpectralCoordinates (krylov)
 open RationalReduction
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 private theorem aggregate_binding (k : Fin 8) (i j : Fin 8) :
     good (p:=3943) (anchorAggregate 0 k i j) ∧

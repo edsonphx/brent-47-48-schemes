@@ -5,7 +5,7 @@ of physical rank, residual charts and the normal-vector replay. -/
 namespace Brent.Paper2.Residual.RationalAnchor
 open scoped BigOperators
 open Brent.Paper2.Nonlinear.Receiving
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

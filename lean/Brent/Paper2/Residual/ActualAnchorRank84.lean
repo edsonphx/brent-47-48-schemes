@@ -16,7 +16,7 @@ left inverses reuse the original packed certificates after exact table
 binding; the residual minor and its left inverse retain their checks. `GaussianEliminationStages.inverse_mul_of_left_inverse` then gives
 the original statement about the Gaussian program. -/
 namespace Brent.Paper2.Residual.ActualAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def pivotTable (g : Nat) : Matrix (Fin 46) (Fin 46) F :=
   fun i j => ((((Rank84Witness.pivotRows.getD g #[]).getD i.val #[]).getD j.val 0 : Nat) : F)

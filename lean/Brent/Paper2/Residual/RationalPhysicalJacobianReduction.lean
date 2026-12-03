@@ -9,7 +9,7 @@ and multiplication; the original coefficient certificate is reused. -/
 namespace Brent.Paper2.Residual.RationalAnchorReduction
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 private theorem zero_binding :
     ∀ i j : Fin 8,

@@ -13,7 +13,7 @@ open scoped BigOperators
 open RationalReduction RationalAnchorReduction
 open ActualAnchor (F I)
 open Brent.Paper2.Spectral.TransferJacobian (row col)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 theorem sign_binding (g : Fin 2) :
     good (p:=3943) (RationalAnchor.sign g) ∧

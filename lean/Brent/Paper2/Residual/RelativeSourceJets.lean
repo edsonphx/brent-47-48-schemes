@@ -216,7 +216,7 @@ theorem physicalJac_nonzero
     (hb : ∀ i j, RationalReduction.good (p:=3943) (physicalJac i j) ∧
       RationalReduction.red (p:=3943) (physicalJac i j)=ActualAnchor.verticalMinorF i j) :
     physicalJac.det≠0 := by
-  letI : Fact (Nat.Prime 3943) := ⟨by decide⟩
+  letI : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
   apply RationalReduction.det_nonzero_of_binding _ _ hb
   rw [ActualAnchor.vertical_minor_mod]
   decide

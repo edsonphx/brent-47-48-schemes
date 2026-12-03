@@ -9,7 +9,7 @@ namespace Brent.Paper2.Residual.ModularNormalModel
 open scoped BigOperators
 open ActualAnchor (F I M)
 open Brent.Paper2.Spectral.TransferJacobian (row col)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def sign (g : Fin 2) : F := if g=0 then 1 else -1
 

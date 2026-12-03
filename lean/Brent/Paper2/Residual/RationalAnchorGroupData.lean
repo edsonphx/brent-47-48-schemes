@@ -7,7 +7,7 @@ is reconstructed from the physical Jacobian, not fitted to Q. -/
 namespace Brent.Paper2.Residual.RationalAnchor
 open scoped BigOperators
 open Brent.Paper2.Nonlinear.Receiving (cache inv)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def W (g : Fin 9) (k : Fin 4) (i : I) : Rat :=
   if g=3 then

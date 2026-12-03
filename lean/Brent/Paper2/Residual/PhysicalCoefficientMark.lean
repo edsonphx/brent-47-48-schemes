@@ -86,7 +86,7 @@ def N0 (g : Fin 9) (j : Fin 84) : M Rat :=
   let G := group g
   let u := normColumn g j 0
   let v := normColumn g j 1
-  let w := normColumn g j 2
+  let w := normColumn g j 2;
   -(RationalAnchor.commDiff G.a G.c u w-
     G.X*RationalAnchor.commDiff G.b G.c v w+
     G.Z*RationalAnchor.commDiff G.b G.a v u)

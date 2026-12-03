@@ -9,7 +9,7 @@ namespace Brent.Paper2.Residual.RationalAnchor
 open Brent.Paper2.Spectral
 open Brent.Paper2.Nonlinear.Receiving (cache)
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 /- Each rational pivot is reduced and compared with the kernel-checked modular
 table `ActualAnchor.pivotTable`, one reference group per theorem. -/

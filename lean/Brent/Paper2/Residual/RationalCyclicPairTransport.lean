@@ -6,7 +6,7 @@ pivot. Its modular nonsingularity proves rational nonsingularity without
 replaying the rational inverse product. -/
 namespace Brent.Paper2.Residual.RationalAnchorReduction
 open Brent.Paper2.Spectral.TransferJacobian (row col)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 theorem pair_pivot_binding (e : Fin 2) :
     ∀ i j, RationalReduction.good (p:=3943) (RationalAnchor.pairPivot e.val i j) ∧

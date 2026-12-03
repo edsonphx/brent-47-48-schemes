@@ -7,7 +7,7 @@ These witnesses establish nonsingularity only. The original reference
 matrices and original inverse program remain unchanged. -/
 namespace Brent.Paper2.Residual.ActualCyclicReference
 open ActualAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def leftInverse (g : Fin 2) : M :=
   if g=0 then

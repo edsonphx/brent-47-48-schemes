@@ -8,7 +8,7 @@ transported using its established modular left-inverse certificate. -/
 namespace Brent.Paper2.Residual.RationalAnchorReduction
 open RationalReduction
 open RationalAnchor (I M Slices)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 theorem cache_binding {m n : Nat}
     {A : Matrix (Fin m) (Fin n) Rat}
@@ -184,7 +184,7 @@ end Brent.Paper2.Residual.RationalAnchorReduction
 
 namespace Brent.Paper2.Residual.RationalAnchor
 open RationalAnchorReduction
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in

@@ -10,7 +10,7 @@ The existing receiving-anchor binding supplies the original slices.
 The original certified rational inverse and original modular Gaussian
 getter are identified by their established inverse specifications. -/
 namespace Brent.Paper2.Residual.RationalAnchorReduction
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 theorem slice_binding (g : Fin 2) (k : Fin 8) :
     ∀ i j, RationalReduction.good (p:=3943) (RationalAnchor.T g k i j) ∧

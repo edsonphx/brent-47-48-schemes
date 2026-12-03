@@ -8,7 +8,7 @@ coefficient is used as an independent closed-computation premise. -/
 namespace Brent.Paper2.Residual.RationalAnchorReduction
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 theorem coefficient_pivot_binding (g e : Fin 2) :
     ∀ i j, RationalReduction.good (p:=3943) (RationalAnchor.basisPivot g e.val i j) ∧
