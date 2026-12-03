@@ -4,7 +4,7 @@ import Brent.Paper2.Nonlinear.CrossSecondOriginalMinorCertificate
 import Brent.Paper2.Nonlinear.CrossSecondLowerOriginalMinorCertificate
 
 namespace Brent.Paper2.Nonlinear.CrossRuling
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 theorem minor_nonzero (o g : Fin 2) : (minor o g).det≠0 := by
   fin_cases o <;> fin_cases g

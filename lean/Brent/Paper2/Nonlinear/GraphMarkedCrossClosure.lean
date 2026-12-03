@@ -20,7 +20,7 @@ open MarkedDescentChart (Hm Jl N)
 open MarkedDescentFinal (Z)
 open MarkedOdd (B C)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance (o : Fin 2) : DecidableEq (L o) := Classical.decEq _
 
 /-- The actual derivative vector vanishes for either original odd

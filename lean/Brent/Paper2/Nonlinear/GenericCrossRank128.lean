@@ -17,7 +17,7 @@ namespace Brent.Paper2.Nonlinear.GenericCrossRank128
 open scoped BigOperators
 open MvPolynomial CrossPolynomialOperator
 open OddRankSource
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 /-- A kernel-checked left inverse of each restricted minor. -/
 theorem restricted_left_inverse (g : Fin 2) :

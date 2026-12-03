@@ -37,7 +37,7 @@ open GraphRankPhysical (physicalBase)
 open GraphAxis (physical_graph_open physical_graph_donor physical_graph_Q
   physical_graph_sum physical_graph_prod physical_graph_chart)
 open CubicRulingClosureIdentities (obstruction cubic_difference_zero_iff)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _

@@ -81,7 +81,7 @@ end Actual
 
 section Witness
 open OddRuling
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 
 theorem witness_em_unit : em≠0 := by decide
 

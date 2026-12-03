@@ -13,7 +13,7 @@ open CrossRigidityFixedField MarkedDescentNaturality
 open RegularOrderedRootJet (localJet)
 open MovingRootPhysicalTransport ModularRegularAt
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 local instance : DecidableEq F6 := Classical.decEq _
 variable (o : Fin 2)

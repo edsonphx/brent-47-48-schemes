@@ -11,7 +11,7 @@ open scoped BigOperators
 open RankSource ModularRegularAt
 open Receiving (GraphBase)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq K
 variable (o : Fin 2)
 set_option maxHeartbeats 0

@@ -121,7 +121,7 @@ section Graph
 open RankSource (K base)
 open RankGraph (baseFieldMap graphRoot graphOther graph_sum graph_product)
 open GraphRankPhysical (physicalBase graphA_binding graphCg_binding)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 variable (o : Fin 2)
 local instance : DecidableEq (GraphRankLocal.L o) := Classical.decEq _

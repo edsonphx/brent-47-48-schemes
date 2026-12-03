@@ -12,7 +12,7 @@ open Receiving.FinalBoundary
 open Receiving.FinalBoundaryTransfer (line0 line1 witness_line)
 open OddRuling (F)
 noncomputable section
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
 

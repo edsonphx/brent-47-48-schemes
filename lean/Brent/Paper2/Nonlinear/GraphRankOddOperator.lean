@@ -12,7 +12,7 @@ open CrossPolynomialOperator (Ref M H J q block kron)
 open OddRankPolynomial (comm)
 open CrossRuling (F)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000
 variable {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]

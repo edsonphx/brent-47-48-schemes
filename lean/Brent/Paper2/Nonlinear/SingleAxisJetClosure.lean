@@ -16,7 +16,7 @@ open RankGraph (graphRoot graphOther)
 open GraphRankLocal (L)
 open GraphRankPhysical (physicalBase graphA_binding graphCg_binding)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 
 /-- Recover the actual generic axis from just the two parity

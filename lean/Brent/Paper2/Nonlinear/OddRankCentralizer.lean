@@ -9,7 +9,7 @@ open OddRankInterfaces (referenceAt)
 open Receiving
 open BoundaryCentralizerRank (minor)
 noncomputable section
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq K
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000

@@ -11,7 +11,7 @@ open ModularRegularAt
 open RankSource
 open scoped BigOperators
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq K
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0

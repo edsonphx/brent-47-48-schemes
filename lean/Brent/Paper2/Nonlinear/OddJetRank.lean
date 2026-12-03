@@ -4,7 +4,7 @@ import Brent.Paper2.Nonlinear.RankSpecialization
 
 namespace Brent.Paper2.Nonlinear.OddJet
 open CrossRuling (F M)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 theorem minor_nonzero (o : Fin 2) : (minor o).det≠0 := by
   fin_cases o

@@ -158,7 +158,7 @@ theorem diagonal_iff :
 section AnchorObstruction
 open OddRankSource (ctx anchor)
 open ModularRegularAt
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 set_option maxRecDepth 1000000
 
 /-- The receiver-only diagonal is not a zero identity: the original

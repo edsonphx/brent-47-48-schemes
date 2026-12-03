@@ -10,7 +10,7 @@ open BoundaryQuadraticRankTransfer
 open Polynomial
 open scoped BigOperators
 noncomputable section
-local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq K
 
 def localData : Data (Local ()) := Classical.choose (lift_data ())

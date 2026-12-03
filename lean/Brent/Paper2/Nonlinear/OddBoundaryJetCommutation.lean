@@ -11,7 +11,7 @@ open Receiving PhysicalSource FirstJetPath
 open CrossProjectorBinding (Even8)
 open Receiving.OddInterior (Odd8)
 noncomputable section
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 variable (o : Fin 2)
 local instance : DecidableEq (L o) := Classical.decEq _
 set_option maxHeartbeats 0

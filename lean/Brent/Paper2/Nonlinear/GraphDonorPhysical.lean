@@ -45,7 +45,7 @@ open RankGraph (graphRoot graphOther)
 open GraphRankPhysical (physicalBase)
 open GraphRankLocal (L)
 open GraphAxis
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 local instance : DecidableEq K := Classical.decEq _
 local instance (o : Fin 2) : DecidableEq (L o) := Classical.decEq _
 

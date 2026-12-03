@@ -11,7 +11,7 @@ open MvPolynomial
 open WeightedCrossProjector (commonWeight)
 variable {R : Type*} [CommRing R]
 open CrossRuling (F)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 noncomputable def polyWeight (a : Data R) : MvPolynomial (Fin 2) R :=
   commonWeight (q (a.left.map C) (X 0)) (q (a.right.map C) (X 1))

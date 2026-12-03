@@ -10,7 +10,7 @@ open scoped BigOperators
 open CrossPolynomialOperator MvPolynomial
 open WeightedCrossProjector (commonWeight)
 open CrossRuling (F)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 section Transfer
 variable {R K : Type*} [CommRing R] [Field K]

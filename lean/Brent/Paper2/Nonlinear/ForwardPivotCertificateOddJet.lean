@@ -7,7 +7,7 @@ first-jet operators. Independent determinant replay gives 456 and
 checks the actual row-reordered operator and uses pivotCheck_sound. -/
 namespace Brent.Paper2.Nonlinear.ForwardPivotCertificate
 open CrossRuling (F)
-local instance : Fact (Nat.Prime 1021) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
 
 def oddJetOrder : Fin 448 → Fin 448 :=
   ![0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,
