@@ -26,10 +26,10 @@ theorem right_regular : RegularAt.MatAt ctx rightGen rightAnchor :=
     (RegularAt.matrix_inv ctx ref_regular anchor_reference_nonzero)
     (RelativeAggregateRegular.receiving_regular 2)
 
-/-- Packed anchor replay (undo sliceChange at 6) gives determinant
-3513 modulo 3943. The Lean check is directly over Rat. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Packed anchor replay (undo sliceChange at 6) gives determinant
+3513 modulo 3943. The Lean check is directly over Rat. -/
 theorem right_anchor_cyclic : (krylov rightAnchor).det ≠ 0 := by
   decide +kernel
 

@@ -16,10 +16,10 @@ denominator open, not identities at a rational or modular sample.
 namespace Brent.Paper2.Nonlinear.PhysicalSource
 variable {F : Type*} [Field F] [CharZero F]
 
-/-- The original two even Eraw rows at the transformed source are
-exactly the original two odd rows, before the column signs. -/
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
+/-- The original two even Eraw rows at the transformed source are
+exactly the original two odd rows, before the column signs. -/
 theorem Eraw_parity (b : Base F) (u : UnitOpen b)
     (h : Fin 2) (j : Fin 4) :
     Eraw (parityInvolution b) (parityEvenIndex h) j =

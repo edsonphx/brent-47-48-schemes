@@ -18,11 +18,11 @@ open CubicBalance ActualDonorDivision GraphReflection
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- The original integer square root, with its original sign and
 content. This also identifies the denominator in the archived eta
 slots and in the archived Wstar with the compact quartic certificate. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem archive_D (p : Base K) :
     EtaDivisionData.etaDen p=RulingDeterminant.sourceSquareRoot p := by
   simp [EtaDivisionData.etaDen,EtaDivisionData.denomDataP,

@@ -20,10 +20,10 @@ noncomputable section
 local instance : DecidableEq Extension := Classical.decEq _
 local instance : DecidableEq FormalField := Classical.decEq _
 
-/-- Unlike the ordered-pencil cyclicity check, this is entirely over
-the original marked coefficient field. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Unlike the ordered-pencil cyclicity check, this is entirely over
+the original marked coefficient field. -/
 theorem norm_weight_anchor_cyclic :
     (krylov WeightedCyclicity.Q0).det ≠ 0 := by
   decide +kernel

@@ -104,11 +104,11 @@ theorem rawD_polarization (b : Base K) :
   unfold rawD rawW
   rw [homogeneous_left_mul,homogeneous_left_mul,raw_donor_polarization] <;> rfl
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Exact six-variable polynomial certificate for the static
 graph cofactor. No invertibility or specialized rank is assumed.
 The cofactor identity is separated from all moving coordinates. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem diagonal_certificate (b : Base K) :
     (∑ i : Fin 4,delta b i*cof b i)=
       ∑ i : Fin 4,delta (flip b) i*cof (flip b) i := by

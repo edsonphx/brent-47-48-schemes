@@ -83,12 +83,12 @@ def markedJet : Matrix I (Fin 64) (DualNumber F) :=
 
 theorem mark_minor_zero : minor markedFlatten=0 := by decide
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Direct first jet of the actual five-minor. This check does not
 assume the Schur derivative is nonzero: the determinant is evaluated
 in the dual-number ring, so all higher-order terms are discarded
 by its multiplication law. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem actual_minor_jet : (minor markedJet).snd=2332 := by decide +kernel
 
 theorem actual_minor_nonzero_jet : (minor markedJet).snd≠0 := by

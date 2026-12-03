@@ -144,9 +144,9 @@ theorem defect_regular (i : Fin 4) :
   RegularAt.matrix_sub ctx (RegularAt.matrix_mul ctx gen_regular (slice_regular i))
     (RegularAt.matrix_mul ctx (slice_regular i) gen_regular)
 
-/-- Exact rational residue checks, not a claim of formal vanishing. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Exact rational residue checks, not a claim of formal vanishing. -/
 theorem anchor_row0 (j : Fin 4) : rowData (anchorDefect 0) 1 j=0 := by
   fin_cases j <;> decide +kernel
 

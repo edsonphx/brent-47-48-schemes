@@ -22,11 +22,11 @@ linear coefficient of the quadratic-root Krylov construction. -/
 abbrev G : FM := WeightedCyclicity.Q
 abbrev G0 : RM := WeightedCyclicity.Q0
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- Independent exact rational nonvanishing at the actual anchor.
 A separate residue replay gives det = 3920 modulo 3943.
 The residue is not used to prove a characteristic-zero zero. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem anchor_norm_cyclic : (krylov G0).det ≠ 0 := by
   decide +kernel
 

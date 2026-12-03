@@ -33,10 +33,10 @@ theorem smallH1_tinyAdj_factor (p : Base K) :
       srUnit,adjugateSourceCore,k,Matrix.mul_apply,Matrix.smul_apply,
       smul_eq_mul,Fin.sum_univ_succ] <;> ring
 
-/-- Only the diagonal graph correction and the sparse source
-contraction remain in the reduced donor word. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Only the diagonal graph correction and the sparse source
+contraction remain in the reduced donor word. -/
 theorem J_graph_entry (p : Base K) (i j : Fin 4) :
     DonorPolynomial.rowWeight p i*adjugateSourceCore p i j-
       donorDiagonal p 1 i*tinyAdj p i j=(p.z+1)*JRed p i j := by
@@ -45,10 +45,10 @@ theorem J_graph_entry (p : Base K) (i j : Fin 4) :
       tinyAdj,entries,tiny,PfaffianAdjugate.adj,PfaffianAdjugate.star,
       SkewProduct.skew,JRed,G,G0,k,W,PhysicalSource.L] <;> ring
 
-/-- Reuse the exact contracted receiving row. The common source
-factor is already extracted by receiving_pairing_factor. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+/-- Reuse the exact contracted receiving row. The common source
+factor is already extracted by receiving_pairing_factor. -/
 theorem L0_graph_entry (p : Base K) (i j : Fin 4) :
     sourceRow p 1 i j*pairingColumn p j-
       receiverDiagonal p 1 i*rd p i j=p.w*L0Red p i j := by

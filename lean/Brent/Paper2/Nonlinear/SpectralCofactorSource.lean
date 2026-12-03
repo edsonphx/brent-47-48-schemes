@@ -28,11 +28,11 @@ theorem padj_skew (O : M4 (K:=K)) : (padj O).transpose= -padj O := by
     simp [padj,PfaffianAdjugate.adj,PfaffianAdjugate.star,
       SkewProduct.skew,Matrix.transpose_apply,Matrix.neg_apply]
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 /-- Complementary compound identity, with no nonsingularity
 assumption on the receiver matrix. This is a polynomial
 congruence of degree six in its sixteen independent entries. -/
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
 theorem adj_congruence (A O : M4 (K:=K)) (hO : O.transpose= -O) :
     adj4 A*padj O*(adj4 A).transpose=
       A.det • padj (A.transpose*O*A) := by

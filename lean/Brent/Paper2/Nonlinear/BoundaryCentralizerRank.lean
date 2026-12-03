@@ -114,11 +114,11 @@ theorem cache_eq {n : Nat} (a : M F n) : OddRuling.cache a=a := by
   ext i j
   simp [OddRuling.cache,Array.getD]
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- The verifier checks the complete inverse, not only a number
 reported by modular Gaussian elimination. Both points and both
 blocks are included. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem witness_inverse_entries : ∀ t g : Fin 2, ∀ i j : Fin 15,
     (witnessInverse t g*witnessMinor t g) i j=(1 : M F 15) i j := by decide +kernel
 

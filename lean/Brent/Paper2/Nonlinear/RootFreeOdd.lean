@@ -22,11 +22,11 @@ open ActualReceiverBlockCertificate
 noncomputable section
 local instance : DecidableEq FormalField := Classical.decEq _
 
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
 /-- This is a nonvanishing test only, over the actual rational anchor.
 The upper odd block is invertible (also a consequence of cyclicity
 of the first row of the odd generator). -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
 theorem upper_anchor_nonzero :
     (blockAt ActualReceiverCyclic.anchorGenerator 0 1).det ≠ 0 := by
   decide +kernel

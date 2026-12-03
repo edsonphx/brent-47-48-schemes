@@ -99,18 +99,23 @@ def basisInverse849 (g : Fin 2) : M 4 :=
   else
     !![1,0,590,92; 0,0,744,976; 0,1,392,791; 0,0,623,854]
 
-/-- Both inverse identities are checked for the original bases. -/
+/-- Check one product for the original square basis and derive the other
+algebraically, avoiding a second reduction of the same inverse data. -/
 theorem basis837_inverse (g : Fin 2) :
     basisInverse837 g*referenceBasis reference837 g=1 ∧
       referenceBasis reference837 g*basisInverse837 g=1 := by
-  simp only [basis837_eq]
-  fin_cases g <;> constructor <;> apply Matrix.ext <;> decide +kernel
+  have h : basisInverse837 g*referenceBasis reference837 g=1 := by
+    rw [basis837_eq]
+    fin_cases g <;> apply Matrix.ext <;> decide +kernel
+  exact ⟨h, Matrix.mul_eq_one_comm.mp h⟩
 
 theorem basis849_inverse (g : Fin 2) :
     basisInverse849 g*referenceBasis reference849 g=1 ∧
       referenceBasis reference849 g*basisInverse849 g=1 := by
-  simp only [basis849_eq]
-  fin_cases g <;> constructor <;> apply Matrix.ext <;> decide +kernel
+  have h : basisInverse849 g*referenceBasis reference849 g=1 := by
+    rw [basis849_eq]
+    fin_cases g <;> apply Matrix.ext <;> decide +kernel
+  exact ⟨h, Matrix.mul_eq_one_comm.mp h⟩
 
 theorem basis837_det (g : Fin 2) :
     (referenceBasis reference837 g).det=(775 : F) := by
