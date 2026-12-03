@@ -89,18 +89,21 @@ def mapData (f : R →+* S) (d : Data R) : Data S :=
 
 theorem map_pointRow (f : R →+* S) (s : Sample R) (i : Fin 104) (j : Fin 448) :
     f (pointRow s i j)=pointRow (mapSample f s) i j := by
-  simp [pointRow,mapSample,apply_ite,Matrix.map_apply]
+  simp only [pointRow,mapSample,apply_ite (f : R → S),Matrix.map_apply,
+    map_mul,map_neg,map_zero,OddJetCoefficient.map_mon]
 
 theorem map_rulingRow (f : R →+* S) (d : Data R) (q : Bool)
     (i : Fin 32) (j : Fin 448) :
     f (rulingRow d q i j)=rulingRow (mapData f d) q i j := by
-  simp [rulingRow,mapData,apply_ite,Matrix.map_apply]
+  simp only [rulingRow,mapData,apply_ite (f : R → S),Matrix.map_apply,
+    map_neg,map_zero]
 
 theorem operator_map (f : R →+* S) (d : Data R) :
     (operator d).map f=operator (mapData f d) := by
   ext i j
   change f (operator d i j)=operator (mapData f d) i j
-  simp [operator,apply_ite,map_pointRow,OddJetCoefficient.map_evalRow,map_rulingRow,mapData]
+  simp only [operator,apply_ite (f : R → S),map_pointRow,
+    OddJetCoefficient.map_evalRow,map_rulingRow,mapData]
 
 open OddRuling (F)
 
