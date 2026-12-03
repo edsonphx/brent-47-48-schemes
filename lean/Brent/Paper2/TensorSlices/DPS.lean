@@ -1,6 +1,6 @@
 import Brent.Paper2.TensorSlices.DPS48Tensor
 import Brent.CoordinateRing
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Field.ZMod
 
 namespace Brent.Paper2
 open scoped BigOperators
@@ -16,10 +16,8 @@ theorem dps48_solves (K : Type*) [Field K] (h16 : (16 : K) ≠ 0) :
   have h := congrArg (fun z : Int => (z : K)) (dps48Int_scaled_solves a b c)
   push_cast at h
   simp only [Decomposition.entry, Int.cast_sum, Int.cast_mul, int_target_map] at h
-  unfold dps48 Decomposition.entry
-  simp only [mul_div_assoc, ← Finset.sum_div]
-  rw [h]
-  field_simp
+  simp only [dps48, Decomposition.entry, div_eq_mul_inv, ← mul_assoc, ← Finset.sum_mul]
+  rw [h, mul_comm (16 : K), mul_assoc, mul_inv_cancel₀ h16, mul_one]
 
 theorem dps48_rat_solves : (dps48 Rat).Solves := dps48_solves Rat (by decide)
 

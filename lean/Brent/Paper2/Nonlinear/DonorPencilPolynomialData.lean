@@ -61,4 +61,3 @@ def diagonal (b : Base K) (x y : K) : Fin 4 → K :=
     b.A*b.w*b.z*(b.A-b.T)*(b.T+1)*(b.z+2)*x-b.z*L b*y]
 
 end Brent.Paper2.Nonlinear.DonorEvenPencilDeterminant
-

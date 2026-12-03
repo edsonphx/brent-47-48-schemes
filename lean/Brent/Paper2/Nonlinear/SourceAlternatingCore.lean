@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.AlternatingPencilForms
 import Brent.Paper2.Nonlinear.AlternatingScalarForms
 import Brent.Paper2.Nonlinear.SourceGraphScalars
 import Brent.Paper2.Nonlinear.SourceEvenDet
@@ -39,9 +40,6 @@ def rdFactor (b : Base K) : K :=
   (b.z+1)*(b.w+b.z)*(b.z+2)*b.w*b.T^2*b.A*
     (b.A+1)^2*k b^2*G b
 
-def rr (b : Base K) : M4 (K := K) :=
-  SkewProduct.skew ![0,b.s*(b.r+1)*(b.w+b.z)*G b,
-    -b.r*(b.s-1)*b.w*G b,b.r*(b.s-1)*(b.w+b.z),b.r*(b.r+1)*b.w,0]
 def rd (b : Base K) : M4 (K := K) :=
   let a := b.s*(b.r+1)
   let c := b.r*(b.s-1)
@@ -68,8 +66,6 @@ theorem rd_binding (b : Base K) :
     simp [rdFactor,rd,SourceEvenDet.recvRow,DonorPolynomial.rowScale,omega,
       Matrix.diagonal_mul,Matrix.mul_diagonal,Matrix.smul_apply,smul_eq_mul] <;> ring
 
-def p0 (b : Base K) : M4 (K := K) := b.A • SourceEvenDet.recvP b 1
-def p1 (b : Base K) : M4 (K := K) := -SourceEvenDet.recvP b 0
 def pencil (b : Base K) (x : K) : M4 (K := K) := p0 b+x • p1 b
 def gram (a o b : M4 (K:=K)) : M4 (K := K) := a.transpose*o*b
 
@@ -77,10 +73,5 @@ def zNumer (b : Base K) : M4 (K := K) :=
   cgDen b • gram (p0 b) (rd b) (DonorPolynomial.P b 0)-
   cgNum b • gram (p0 b) (rd b) (DonorPolynomial.P b 1)-
   (b.A*cgDen b) • gram (p1 b) (rd b) (DonorPolynomial.P b 1)
-
-def tiny (b : Base K) : M4 (K := K) :=
-  SkewProduct.skew ![-4*(b.A+1)*k b*b.s*b.r,
-    2*b.s*(b.T*b.r+1),-2*b.r*(b.A*b.s+b.T),
-    -2*b.r*(b.A+b.T*b.s),-2*b.A*b.r*(b.T+b.r),b.r]
 
 end Brent.Paper2.Nonlinear.SourceAlternating

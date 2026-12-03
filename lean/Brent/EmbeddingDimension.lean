@@ -145,6 +145,26 @@ theorem toPointLocalRing_apply (p : Decomposition k α ι) (hp : p.Solves)
 
 variable [Fintype α] [DecidableEq ι]
 
+private theorem maximalIdeal_spanFinrank_le_of_span_sup_sq
+    {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    {n : ℕ} (f : Fin n → A) (hf : ∀ i, f i ∈ IsLocalRing.maximalIdeal A)
+    (hgen : IsLocalRing.maximalIdeal A ≤
+      Ideal.span (Set.range f) ⊔ (IsLocalRing.maximalIdeal A) ^ 2) :
+    (IsLocalRing.maximalIdeal A).spanFinrank ≤ (n : ℕ∞) := by
+  let m := IsLocalRing.maximalIdeal A
+  let I : Ideal A := Ideal.span (Set.range f)
+  have hI : I ≤ m := Ideal.span_le.mpr (Set.range_subset_iff.mpr hf)
+  have hfirst : m ^ 1 ≤ I ⊔ m ^ (1 + 1) := by
+    simpa only [pow_one] using hgen
+  have hpow : m ^ 1 ≤ I := maximalIdeal_pow_le_of_le_sup_pow_succ (A := A) I 1 hfirst
+  have hm : m ≤ I := by simpa only [pow_one] using hpow
+  have hcard : (Set.range f).encard ≤ (n : ℕ∞) := by
+    rw [← Set.image_univ]
+    simpa using Set.encard_image_le f Set.univ
+  change (m.spanFinrank : ℕ∞) ≤ (n : ℕ∞)
+  rw [le_antisymm hm hI]
+  exact (Submodule.spanFinrank_span_le_encard (Set.range f)).trans hcard
+
 set_option maxHeartbeats 1000000 in
 /-- The Jacobian bounds the number of generators of the maximal ideal
 at the marked Brent solution. -/
@@ -268,18 +288,9 @@ theorem pointMaximalIdeal_spanFinrank_le (p : Decomposition k α ι) (hp : p.Sol
       | zero => rw [map_zero]; exact Ideal.zero_mem _
       | add z w _ _ hz hw => rw [map_add]; exact Ideal.add_mem _ hz hw
       | smul c z _ hz => rw [map_smul]; exact Submodule.smul_of_tower_mem _ _ hz
-  have hspan : m = Ideal.span (Set.range f) := by
-    refine le_antisymm ?_ (Ideal.span_le.mpr (Set.range_subset_iff.mpr fun i => hΨ (b i)))
-    have hfirst : m ^ 1 ≤ Ideal.span (Set.range f) ⊔ m ^ (1 + 1) := by
-      simpa only [pow_one] using hgen
-    simpa only [pow_one] using
-      (maximalIdeal_pow_le_of_le_sup_pow_succ (Ideal.span (Set.range f)) 1 hfirst)
-  have hcard : (Set.range f).encard ≤ (Module.finrank k Cs : ℕ∞) := by
-    rw [← Set.image_univ]
-    simpa using Set.encard_image_le f Set.univ
-  rw [show IsLocalRing.maximalIdeal (PointLocalRing p hp) = m from rfl, hspan]
-  refine (Submodule.spanFinrank_span_le_encard (Set.range f)).trans
-    (hcard.trans (ENat.coe_le_coe.mpr ?_))
+  have hbound : m.spanFinrank ≤ (Module.finrank k Cs : ℕ∞) :=
+    maximalIdeal_spanFinrank_le_of_span_sup_sq (A := A) f (fun i => hΨ (b i)) hgen
+  refine hbound.trans (ENat.coe_le_coe.mpr ?_)
   omega
 
 /-- The local Krull dimension is at most the number of variables
@@ -289,7 +300,7 @@ theorem pointLocalDimension_le (p : Decomposition k α ι) (hp : p.Solves) :
       ((Fintype.card (Variable α ι) -
         Module.finrank k (Submodule.span k (Set.range fun x : Variable α ι =>
           fun e : EquationIndex α => p.jacobianColumn x e.1 e.2.1 e.2.2)) : ℕ) : WithBot ℕ∞) :=
-  (ringKrullDim_le_spanFinrank_maximalIdeal _).trans
+  (ringKrullDim_le_spanFinrank_maximalIdeal (PointLocalRing p hp)).trans
     (WithBot.coe_le_coe.mpr (pointMaximalIdeal_spanFinrank_le p hp))
 
 /-- A matching dimension lower bound makes the marked Brent local ring regular. -/
@@ -299,7 +310,7 @@ theorem pointLocalRing_regular (p : Decomposition k α ι) (hp : p.Solves)
           fun e : EquationIndex α => p.jacobianColumn x e.1 e.2.1 e.2.2)) : ℕ) : WithBot ℕ∞) ≤
       ringKrullDim (PointLocalRing p hp)) :
     IsRegularLocalRing (PointLocalRing p hp) :=
-  IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
+  IsRegularLocalRing.of_spanFinrank_maximalIdeal_le (PointLocalRing p hp)
     ((WithBot.coe_le_coe.mpr (pointMaximalIdeal_spanFinrank_le p hp)).trans h)
 
 end LocalRing
