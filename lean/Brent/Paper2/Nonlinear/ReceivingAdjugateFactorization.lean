@@ -76,7 +76,7 @@ theorem unshifted_factor (b : Base K) (i : Fin 4) :
 
 /-- A polynomial receiving quotient: a gauged source term plus the
 explicit cubic translation remainder. -/
-def quotient (b : Base K) (i : Fin 4) : M4 (K := K) :=
+noncomputable def quotient (b : Base K) (i : Fin 4) : M4 (K := K) :=
   divisor b • (SourceAdjugateFactorization.quotient b i*adj4 (rowGauge b))+
     adjCoeffShiftRemainder (unshiftedConstant b) (unshiftedLinear b)
       (constantShift b) (linearShift b) (divisor b) i
