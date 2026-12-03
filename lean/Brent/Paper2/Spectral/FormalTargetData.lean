@@ -53,7 +53,8 @@ theorem exists_target (g : Fin 9) (a b c gamma : M) (q : Fin 5 → S)
   let chi := alpha*alpha-q 1
   let kval := eta*delta*delta-q 4
   have halpha : 2*alpha=q 0 := by
-    rw [alpha,← mul_assoc,hhalf,one_mul]
+    dsimp only [alpha]
+    rw [← mul_assoc,hhalf,one_mul]
   have hA : constantCoeff alpha=algebraMap Rat K (quadCoeff g 0/2) := by
     simp [alpha,half,hm,map_div₀,div_eq_mul_inv,mul_comm]
   have hD : constantCoeff delta=algebraMap Rat K (Residual.RationalAnchor.delta g) := by
@@ -62,15 +63,18 @@ theorem exists_target (g : Fin 9) (a b c gamma : M) (q : Fin 5 → S)
       change constantCoeff (hden.unit : S)=_
       rw [hden.unit_spec,map_mul,map_ofNat,hm 2,map_mul,map_ofNat]
       rfl
-    rw [delta,map_mul,FormalSpectralRoots.unit_inverse_mark den _ hden',hm 3]
+    dsimp only [delta]
+    rw [map_mul,FormalSpectralRoots.unit_inverse_mark den _ hden',hm 3]
     simp [Residual.RationalAnchor.delta,map_div₀,div_eq_mul_inv,mul_comm]
   have hE : constantCoeff eta=algebraMap Rat K (Residual.RationalAnchor.eta g) := hm 2
   have hC : constantCoeff chi=algebraMap Rat K (Residual.RationalAnchor.chi g) := by
-    rw [chi,map_sub,map_mul,hA,hm 1]
+    dsimp only [chi]
+    rw [map_sub,map_mul,hA,hm 1]
     simp [Residual.RationalAnchor.chi,map_div₀,pow_two]
     ring
   have hK : constantCoeff kval=algebraMap Rat K (Residual.RationalAnchor.kappa g) := by
-    rw [kval,map_sub,map_mul,map_mul,hE,hD,hm 4]
+    dsimp only [kval]
+    rw [map_sub,map_mul,map_mul,hE,hD,hm 4]
     simp [Residual.RationalAnchor.kappa,pow_two]
   have hku : IsUnit kval := by
     apply isUnit_iff_constantCoeff.mpr

@@ -4,7 +4,7 @@ import Mathlib.Tactic
 
 namespace Brent.Paper2.Spectral.MarkedPhysical
 
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 /-- Modular nonvanishing of the reconstructed marked 172-minor.
 The inverse product is checked against the chart Jacobian itself.

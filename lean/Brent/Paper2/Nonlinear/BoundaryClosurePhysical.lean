@@ -268,7 +268,8 @@ theorem actual_numerators_proportional_of_left
   obtain ⟨u,hu⟩ := donor1_unit
   let B : M := donor 0*(↑u⁻¹ : M)
   have hB : B*donor 1=donor 0 := by
-    rw [← hu,B,mul_assoc,Units.inv_mul,mul_one]
+    dsimp only [B]
+    rw [← hu,mul_assoc,Units.inv_mul,mul_one]
   have hD (i : Fin 4) : Commute (Dn i) B :=
     commute_of_ratio_relation B _ _ _ donor1_unit hB
       (commute_donor _ (Dn_commutes i 2) (Dn_commutes i 3) 0)

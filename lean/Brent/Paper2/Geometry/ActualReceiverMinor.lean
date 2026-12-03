@@ -73,7 +73,7 @@ theorem schur_separates {R : Type*} [CommRing R] [IsDomain R]
   rw [minor_schur]
   exact mul_ne_zero hp.ne_zero hs
 
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def markedFlatten : Matrix I (Fin 64) F := flatten (T 0)
 def normalFlatten : Matrix I (Fin 64) F := flatten normalReceiver

@@ -5,7 +5,7 @@ coordinate directions. Only the finite-field determinant jets are
 evaluated; rational transport is proved separately. -/
 namespace Brent.Paper2.Geometry.ActualReceiverMinor
 open Residual.ActualAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def cyclicJet (p : Fin 88) : Matrix I (Fin 64) (DualNumber F) :=
   fun k l => ⟨T 0 k (Fin.ofNat 8 (l.val/8)) (Fin.ofNat 8 l.val),

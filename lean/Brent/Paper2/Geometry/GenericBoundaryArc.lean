@@ -200,14 +200,16 @@ theorem zero_derivative : (pBar.map rho).derivative.eval zeroInput.b≠0 := by
   let p := cubicPolynomial L M
   have he : GenericCubicLocal.ctx.emb (p.derivative.eval v)=
       (pBar.map rho).derivative.eval zeroInput.b := by
-    rw [← Polynomial.eval_map_apply,← Polynomial.derivative_map,p,map_cubicPolynomial,
+    dsimp only [p]
+    rw [← Polynomial.eval_map_apply,← Polynomial.derivative_map,map_cubicPolynomial,
       hLe,hMe,hve,pBar_mark]
   have hm : GenericCubicLocal.ctx.mark (p.derivative.eval v)=
       (cubicPolynomial (offset GenericCubicLocal.markedSource 0
         (ZeroSection.input Receiving.anchorBase).a)
         (slope GenericCubicLocal.markedSource)).derivative.eval
           (ZeroSection.input Receiving.anchorBase).b := by
-    rw [← Polynomial.eval_map_apply,← Polynomial.derivative_map,p,map_cubicPolynomial,
+    dsimp only [p]
+    rw [← Polynomial.eval_map_apply,← Polynomial.derivative_map,map_cubicPolynomial,
       hLm,hMm,hvm]
   exact GenericCubicLocal.scalar_ne ⟨_,he,hm⟩ (by decide)
 

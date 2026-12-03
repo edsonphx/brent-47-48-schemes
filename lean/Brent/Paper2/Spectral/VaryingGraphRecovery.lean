@@ -42,9 +42,10 @@ theorem recover_off_shell
     rw [map_unit_inverse,hvw]
   let B := top (↑v⁻¹ : BM (Fin 8) (A (τ:=τ) (K:=K))) T
   have hQ : (↑w⁻¹ : BM (Fin 8) (S (σ:=σ) (K:=K)))*W=1 := by
-    rw [← hW.unit_spec,Units.inv_mul]
+    simpa only [hW.unit_spec] using hW.unit.inv_mul
   have hB : B.map f=(↑u⁻¹ : MS) := by
-    rw [B,BlockCoefficientMap.map_top,hi,hT]
+    dsimp only [B]
+    rw [BlockCoefficientMap.map_top,hi,hT]
     exact (inverse_chart W (↑w⁻¹ : BM (Fin 8) (S (σ:=σ) (K:=K))) x u hu hQ).1
   have hmark : B.map constantCoeff=(B.map f).map constantCoeff := by
     ext i j

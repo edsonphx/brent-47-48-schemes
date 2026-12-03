@@ -117,9 +117,11 @@ theorem movingY_restrict :
   let x := restrict movingY
   let y := restrict (referenceSeries 5)
   have hx : constantCoeff x= -5/2 := by
-    rw [x,restrict_mark,movingY_mark]
+    dsimp only [x]
+    rw [restrict_mark,movingY_mark]
   have hy : constantCoeff y= -5/2 := by
-    rw [y,restrict_mark,referenceSeries_mark]
+    dsimp only [y]
+    rw [restrict_mark,referenceSeries_mark]
     rfl
   have hd : constantCoeff (q.derivative.eval y)=189288960/89 := by
     rw [← Polynomial.eval_map_apply,← Polynomial.derivative_map,q_mark,hy]

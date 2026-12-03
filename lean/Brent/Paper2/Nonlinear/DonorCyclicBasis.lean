@@ -33,14 +33,16 @@ theorem reduced_cyclic_unit (b : Base K)
   have h0 : Z.mulVec (fun i => C i 0)=
       DonorAlgebra.delta b • (fun i => C i 1) := by
     change Z.mulVec (DonorWordSpan.p b)=DonorAlgebra.delta b • DonorWordSpan.q b
-    rw [Z,block_mulVec_lift4]
+    dsimp only [Z]
+    rw [block_mulVec_lift4]
     funext i
     have hi := congrFun (DonorWordSpan.N_v b)
       (Fin.castLE (by decide : 4≤8) i)
     simpa only [DonorWordSpan.v,DonorWordSpan.vq,Pi.smul_apply,lift4_top] using hi
   have h1 : Z.mulVec (fun i => C i 1)=(fun i => C i 2) := by
     change Z.mulVec (DonorWordSpan.q b)=DonorWordSpan.x b
-    rw [Z,block_mulVec_lift4]
+    dsimp only [Z]
+    rw [block_mulVec_lift4]
     funext i
     have hi := congrFun (DonorWordSpan.N_vq b)
       (Fin.castLE (by decide : 4≤8) i)
@@ -48,7 +50,8 @@ theorem reduced_cyclic_unit (b : Base K)
   have h2 : Z.mulVec (fun i => C i 2)=(fun i => C i 3) := by
     change Z.mulVec (DonorWordSpan.x b)=
       fun i => DonorWordSpan.vz b (Fin.castLE (by decide : 4≤8) i)
-    rw [Z,block_mulVec_lift4]
+    dsimp only [Z]
+    rw [block_mulVec_lift4]
     rfl
   exact CyclicAlternatingForms.cyclic_unit_chain Z C (DonorAlgebra.delta b)
     hC hd h0 h1 h2
