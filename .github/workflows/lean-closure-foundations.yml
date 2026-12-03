@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  # Coalesce only automatic development pushes, never manual dispatches or reruns.
+  # Supersede obsolete automatic pushes. Selection remains cumulative from the
+  # last compatible successful ancestor; cancelled runs never establish coverage.
+  # Manual dispatches and deliberate reruns keep isolated concurrency groups.
   group: lean-closure-auto-${{ github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' && github.run_attempt == 1 }}
 jobs:
   select_cones:
     runs-on: ubuntu-24.04
