@@ -4,16 +4,20 @@ name: Lean development candidate cones
 on:
   pull_request:
     branches: ['lean/to-compile']
+    types: [opened, synchronize, reopened, closed]
     paths:
       - 'lean/**'
       - '.github/workflows/lean-development-candidates.yml'
 permissions:
   contents: read
 concurrency:
-  group: lean-candidate-cones-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
+  # A merged/closed PR no longer needs its candidate matrix. Keep deliberate
+  # reruns separate from automatic updates and closure cleanup.
+  group: lean-candidate-cones-${{ github.run_attempt == 1 && github.event.pull_request.number || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
 jobs:
   select_cones:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
