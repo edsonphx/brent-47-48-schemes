@@ -4,7 +4,7 @@ import Brent.Paper2.Residual.ActualAnchorSchurData
 /-! The original rational receiving Schur pivot reduces entrywise through
 its unchanged receiving-slice binding. No rational determinant is replayed. -/
 namespace Brent.Paper2.Residual.RationalAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def schurRows : Fin 4 → I := ![4,5,6,7]
 def schurCols : Fin 4 → Fin 64 := ![0,1,4,5]

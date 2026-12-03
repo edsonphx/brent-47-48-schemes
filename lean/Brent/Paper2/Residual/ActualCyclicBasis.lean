@@ -9,7 +9,7 @@ namespace Brent.Paper2.Residual.ActualCyclicBasis
 open scoped BigOperators
 open ActualAnchor
 open Brent.Paper2.Spectral.TransferJacobian (row col)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def rowIndex (i : Fin 4) : Fin 32 := ⟨i.val,by omega⟩
 

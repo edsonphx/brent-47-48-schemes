@@ -1,6 +1,7 @@
 import Brent.Paper2.Residual.ActualAnchorInputData
 import Brent.Paper2.Residual.GradedSpectralCoordinates
 import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.NormNum.Prime
 
 /-! Finite nonvanishing certificates for the unchanged original receiving
 generator at u=1. The first odd slice is recovered from the original
@@ -11,7 +12,7 @@ namespace Brent.Paper2.Residual.ReceivingCyclicCertificate
 open ActualAnchor (F M T)
 open RelativeSpectralCoordinates (krylov)
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def reference : M := T 0 5
 

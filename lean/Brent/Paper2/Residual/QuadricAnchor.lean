@@ -6,7 +6,7 @@ reference groups. The rows and coefficients are reconstructed from
 the physical rank-84 anchor, including the divided references. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def quadIndex (i : Fin 128) : I × I :=
   (Fin.ofNat 8 (i.val/8),Fin.ofNat 8 i.val)
@@ -23,7 +23,7 @@ def quadMatrix (g : Fin 9) : Matrix (Fin 128) (Fin 5) F :=
 
 def quadRhs (g : Fin 9) (i : Fin 128) : F :=
   let G := group g
-  let (r,c) := quadIndex i
+  let (r,c) := quadIndex i;
   -(if i.val<64 then G.a*G.a else G.X*G.X) r c
 
 def quadRows (g : Fin 9) : Fin 5 → Fin 128 :=

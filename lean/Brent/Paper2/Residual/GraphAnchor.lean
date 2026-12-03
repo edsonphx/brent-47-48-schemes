@@ -7,7 +7,7 @@ we do not choose a square root in the finite field or assume
 that this quadratic algebra is a field. -/
 namespace Brent.Paper2.Residual.ActualAnchor
 open scoped BigOperators
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 abbrev PairM := M × M
 
@@ -46,7 +46,7 @@ theorem invariant_graph_checks : ∀ g : Fin 9,
   intro g
   -- Reuse the exact group-field certificates instead of replaying the
   -- original reference construction inside each kernel arithmetic check.
-  simp only [graphFirst, graphSecond, graphT, graphUm, graphUp,
+  simp only [zeroPair, graphFirst, graphSecond, graphT, graphUm, graphUp,
     ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
     ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.X_binding,
     ActualAnchorSpectralData.Z_binding]
@@ -73,7 +73,8 @@ set_option maxRecDepth 1000000 in
 theorem target_minor_values : ∀ g : Fin 9,
     (targetMinor g).det=(![3376,1976,1976,1151,2142,2108,923,1783,599] : Fin 9 → F) g := by
   intro g
-  simp only [targetMinor, quadMatrix, quadWords, transferWords,
+  unfold targetMinor
+  simp only [quadMatrix, quadWords, transferWords,
     ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
     ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.Z_binding]
   fin_cases g <;> decide +kernel
@@ -97,7 +98,8 @@ theorem target_word_checks : ∀ g : Fin 9, ∀ j : Fin 2, ∀ i : Fin 64,
       ∑ l : Fin 3, quadMatrix g (Fin.ofNat 128 i.val) (Fin.ofNat 5 l.val) *
         targetCoefficient g j l := by
   intro g
-  simp only [targetCoefficient, targetMinor, quadMatrix, quadWords, transferWords,
+  unfold targetCoefficient targetMinor
+  simp only [quadMatrix, quadWords, transferWords,
     ActualAnchorSpectralData.a_binding, ActualAnchorSpectralData.b_binding,
     ActualAnchorSpectralData.c_binding, ActualAnchorSpectralData.Z_binding]
   fin_cases g <;> decide +kernel

@@ -8,7 +8,7 @@ no square root needs to be chosen. -/
 namespace Brent.Paper2.Residual.RationalAnchor
 open scoped BigOperators
 open Brent.Paper2.Nonlinear.Receiving (cache)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 abbrev PairM := M × M
 

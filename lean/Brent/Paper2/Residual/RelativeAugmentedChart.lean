@@ -104,7 +104,7 @@ def derivative : Matrix Aug Aug Rat :=
     RationalAnchor.physicalJac (ActualAnchor.selected ⟨i.val,hi⟩) (augCol j)
   else (receiverMinor (Brent.Jets.constant Rat) (dual (augCol j))).snd
 
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 def scaledAugmented : Matrix Aug Aug (ZMod 3943) :=
   fun i j => if i.val<172 then ActualAnchor.augmentedMinor i j
     else ActualAnchor.schurPivot.det*ActualAnchor.augmentedMinor i j

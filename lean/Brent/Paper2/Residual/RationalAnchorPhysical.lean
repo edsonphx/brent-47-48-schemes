@@ -7,7 +7,7 @@ namespace Brent.Paper2.Residual.RationalAnchor
 open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
 open Brent.Paper2.Nonlinear.Receiving (cache)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 
 /-! The rational minor is reduced entrywise and compared with the literal

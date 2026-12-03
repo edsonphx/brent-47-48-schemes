@@ -59,7 +59,7 @@ def lowerMinorF : Matrix (Fin 2) (Fin 2) ActualAnchor.F :=
 theorem lowerMinorF_nonzero : lowerMinorF.det≠0 := by decide
 
 theorem lowerReplay_nonzero : lowerReplay.det≠0 := by
-  letI : Fact (Nat.Prime 3943) := ⟨by decide⟩
+  letI : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
   exact RationalReduction.det_nonzero_of_binding lowerReplay lowerMinorF
     lowerReplay_certificate lowerMinorF_nonzero
 

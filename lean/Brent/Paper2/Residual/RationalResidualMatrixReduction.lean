@@ -10,7 +10,7 @@ open RationalReduction
 open RationalAnchor (I M)
 open Brent.Paper2.Spectral
 open Brent.Paper2.Spectral.TransferJacobian (row col)
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 theorem elementary_binding (e : Nat) (k : Fin 32) :
     MatrixBinding (TransferJacobian.elementary (R:=Rat) e k)

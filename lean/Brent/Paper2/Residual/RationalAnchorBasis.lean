@@ -15,6 +15,6 @@ open scoped BigOperators
 open Brent.Paper2.Spectral.TransferJacobian
 open Brent.Paper2.Nonlinear.Receiving
 abbrev F := ActualAnchor.F
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 end Brent.Paper2.Residual.RationalAnchor

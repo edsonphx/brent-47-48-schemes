@@ -6,7 +6,7 @@ The characteristic-zero source still needs an exact binding; the
 following entries are the modular derivative certificate, not a
 standalone proof of generic compatibility or source dominance. -/
 namespace Brent.Paper2.Residual.ActualAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def verticalRows : Fin 3 → Fin 512 := ![0,256,257]
 def verticalMinorF : Matrix (Fin 3) (Fin 3) F :=
