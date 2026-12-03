@@ -1,42 +1,65 @@
 name: Google Cloud Batch
 on:
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: [Release cloud request]
+    types: [completed]
+    branches: ['release/**']
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open release PR number
+        required: true
+        type: string
+      expected_head:
+        description: Exact release head SHA
+        required: true
+        type: string
+      expected_base:
+        description: Exact main base SHA
+        required: true
+        type: string
 permissions:
   contents: read
+  pull-requests: read
   statuses: write
+  actions: read
 concurrency:
-  group: cloud-release-pr-${{ github.event.pull_request.number }}
+  group: cloud-release-${{ github.event.workflow_run.head_sha || inputs.expected_head }}
   cancel-in-progress: false
 jobs:
   dispatch:
     name: Request Google Cloud Batch
-    if: github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/') && !github.event.pull_request.draft
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'release/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       run_id: ${{ steps.dispatch.outputs.run_id }}
-    env:
-      PUBLIC_TOKEN: ${{ github.token }}
-      PRIVATE_TOKEN: ${{ secrets.BRENT_CI_TOKEN }}
-      PR_HEAD: ${{ github.event.pull_request.head.sha }}
-      PR_BASE: ${{ github.event.pull_request.base.sha }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
-      REQUEST_ID: ${{ format('{0}-{1}', github.run_id, github.run_attempt) }}
+      head: ${{ steps.resolve.outputs.head }}
+      base: ${{ steps.resolve.outputs.base }}
+      pr: ${{ steps.resolve.outputs.pr }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: .github/ci/release_bridge.py
-          sparse-checkout-cone-mode: false
+      - id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/ci/release_routing.py resolve
       - id: dispatch
+        env:
+          PUBLIC_TOKEN: ${{ github.token }}
+          PRIVATE_TOKEN: ${{ secrets.BRENT_CI_TOKEN }}
+          PR_HEAD: ${{ steps.resolve.outputs.head }}
+          PR_BASE: ${{ steps.resolve.outputs.base }}
+          PR_NUMBER: ${{ steps.resolve.outputs.pr }}
+          REQUEST_ID: ${{ format('{0}-{1}', github.run_id, github.run_attempt) }}
         run: python3 .github/ci/release_bridge.py dispatch
+
   window1:
     name: Follow Google Cloud Batch (window 1)
     needs: dispatch
-    if: needs.dispatch.result == 'success'
+    if: ${{ needs.dispatch.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
@@ -44,9 +67,9 @@ jobs:
     env:
       PUBLIC_TOKEN: ${{ github.token }}
       PRIVATE_TOKEN: ${{ secrets.BRENT_CI_TOKEN }}
-      PR_HEAD: ${{ github.event.pull_request.head.sha }}
-      PR_BASE: ${{ github.event.pull_request.base.sha }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD: ${{ needs.dispatch.outputs.head }}
+      PR_BASE: ${{ needs.dispatch.outputs.base }}
+      PR_NUMBER: ${{ needs.dispatch.outputs.pr }}
       REQUEST_ID: ${{ format('{0}-{1}', github.run_id, github.run_attempt) }}
       PRIVATE_RUN_ID: ${{ needs.dispatch.outputs.run_id }}
     steps:
@@ -54,14 +77,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: .github/ci/release_bridge.py
-          sparse-checkout-cone-mode: false
       - id: follow
         run: python3 -u .github/ci/release_bridge.py follow
+
   window2:
     name: Follow Google Cloud Batch (window 2)
     needs: [dispatch, window1]
-    if: needs.window1.outputs.state == 'continuing'
+    if: ${{ needs.dispatch.result == 'success' && needs.window1.outputs.state == 'continuing' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
@@ -69,9 +91,9 @@ jobs:
     env:
       PUBLIC_TOKEN: ${{ github.token }}
       PRIVATE_TOKEN: ${{ secrets.BRENT_CI_TOKEN }}
-      PR_HEAD: ${{ github.event.pull_request.head.sha }}
-      PR_BASE: ${{ github.event.pull_request.base.sha }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD: ${{ needs.dispatch.outputs.head }}
+      PR_BASE: ${{ needs.dispatch.outputs.base }}
+      PR_NUMBER: ${{ needs.dispatch.outputs.pr }}
       REQUEST_ID: ${{ format('{0}-{1}', github.run_id, github.run_attempt) }}
       PRIVATE_RUN_ID: ${{ needs.dispatch.outputs.run_id }}
     steps:
@@ -79,14 +101,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: .github/ci/release_bridge.py
-          sparse-checkout-cone-mode: false
       - id: follow
         run: python3 -u .github/ci/release_bridge.py follow
+
   window3:
     name: Follow Google Cloud Batch (window 3)
     needs: [dispatch, window2]
-    if: needs.window2.outputs.state == 'continuing'
+    if: ${{ needs.dispatch.result == 'success' && needs.window2.outputs.state == 'continuing' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     outputs:
@@ -94,9 +115,9 @@ jobs:
     env:
       PUBLIC_TOKEN: ${{ github.token }}
       PRIVATE_TOKEN: ${{ secrets.BRENT_CI_TOKEN }}
-      PR_HEAD: ${{ github.event.pull_request.head.sha }}
-      PR_BASE: ${{ github.event.pull_request.base.sha }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD: ${{ needs.dispatch.outputs.head }}
+      PR_BASE: ${{ needs.dispatch.outputs.base }}
+      PR_NUMBER: ${{ needs.dispatch.outputs.pr }}
       REQUEST_ID: ${{ format('{0}-{1}', github.run_id, github.run_attempt) }}
       PRIVATE_RUN_ID: ${{ needs.dispatch.outputs.run_id }}
     steps:
@@ -104,22 +125,21 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: .github/ci/release_bridge.py
-          sparse-checkout-cone-mode: false
       - id: follow
         run: python3 -u .github/ci/release_bridge.py follow
+
   result:
-    name: Google Cloud Batch / Lean Build
+    name: Verified release ${{ needs.dispatch.outputs.head }} on ${{ needs.dispatch.outputs.base }}
     needs: [dispatch, window1, window2, window3]
-    if: always() && (github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/') && !github.event.pull_request.draft)
+    if: ${{ always() && needs.dispatch.outputs.head != '' && needs.dispatch.outputs.base != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
       PUBLIC_TOKEN: ${{ github.token }}
       PRIVATE_TOKEN: ${{ secrets.BRENT_CI_TOKEN }}
-      PR_HEAD: ${{ github.event.pull_request.head.sha }}
-      PR_BASE: ${{ github.event.pull_request.base.sha }}
-      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_HEAD: ${{ needs.dispatch.outputs.head }}
+      PR_BASE: ${{ needs.dispatch.outputs.base }}
+      PR_NUMBER: ${{ needs.dispatch.outputs.pr }}
       REQUEST_ID: ${{ format('{0}-{1}', github.run_id, github.run_attempt) }}
       PRIVATE_RUN_ID: ${{ needs.dispatch.outputs.run_id }}
       DISPATCH_RESULT: ${{ needs.dispatch.result }}
@@ -134,6 +154,4 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: .github/ci/release_bridge.py
-          sparse-checkout-cone-mode: false
       - run: python3 .github/ci/release_bridge.py finish

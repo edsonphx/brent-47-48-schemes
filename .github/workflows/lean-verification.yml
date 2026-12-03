@@ -4,11 +4,17 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
+  statuses: read
+  actions: read
 jobs:
-  kernel:
+  local_kernel:
+    name: Local Lean verification
+    if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -89,3 +95,101 @@ jobs:
         with:
           name: lean-production-receipts
           path: receipts/
+
+  cloud_wait1:
+    name: Await trusted cloud receipt (1/3)
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/') && !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      state: ${{ steps.wait.outputs.state }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_HEAD: ${{ github.event.pull_request.head.sha }}
+      PR_BASE: ${{ github.event.pull_request.base.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      WINDOW: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - id: wait
+        run: python3 -u .github/ci/release_routing.py wait
+
+  cloud_wait2:
+    name: Await trusted cloud receipt (2/3)
+    needs: cloud_wait1
+    if: ${{ needs.cloud_wait1.outputs.state == 'continuing' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      state: ${{ steps.wait.outputs.state }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_HEAD: ${{ github.event.pull_request.head.sha }}
+      PR_BASE: ${{ github.event.pull_request.base.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      WINDOW: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - id: wait
+        run: python3 -u .github/ci/release_routing.py wait
+
+  cloud_wait3:
+    name: Await trusted cloud receipt (3/3)
+    needs: cloud_wait2
+    if: ${{ needs.cloud_wait2.outputs.state == 'continuing' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    outputs:
+      state: ${{ steps.wait.outputs.state }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_HEAD: ${{ github.event.pull_request.head.sha }}
+      PR_BASE: ${{ github.event.pull_request.base.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      WINDOW: '3'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - id: wait
+        run: python3 -u .github/ci/release_routing.py wait
+
+  kernel:
+    name: kernel
+    needs: [local_kernel, cloud_wait1, cloud_wait2, cloud_wait3]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      RELEASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/') }}
+      LOCAL: ${{ needs.local_kernel.result }}
+      WAIT1: ${{ needs.cloud_wait1.result }}
+      STATE1: ${{ needs.cloud_wait1.outputs.state }}
+      WAIT2: ${{ needs.cloud_wait2.result }}
+      STATE2: ${{ needs.cloud_wait2.outputs.state }}
+      WAIT3: ${{ needs.cloud_wait3.result }}
+      STATE3: ${{ needs.cloud_wait3.outputs.state }}
+    steps:
+      - name: Require successful selected route
+        run: |
+          set -euo pipefail
+          if [[ "$RELEASE" == true ]]; then
+            for i in 1 2 3; do
+              result="WAIT$i"
+              state="STATE$i"
+              if [[ "${!result}" == success && "${!state}" == success ]]; then
+                echo "Exact cloud compilation and audits verified."
+                exit 0
+              fi
+            done
+            echo "Cloud release not verified" >&2
+            exit 1
+          fi
+          test "$LOCAL" = success
