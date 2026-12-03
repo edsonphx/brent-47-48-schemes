@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.DonorCofactorFrame
 import Brent.Paper2.Nonlinear.QuinticCofactorPencil
+import Brent.Paper2.Nonlinear.PairingOpen
 
 /-! The original reduced donor matrices are affine in either source
 coordinate while the other five physical coordinates remain fixed.

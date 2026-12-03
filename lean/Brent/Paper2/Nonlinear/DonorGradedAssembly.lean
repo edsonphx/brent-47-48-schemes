@@ -22,9 +22,16 @@ private theorem word_full_of_blocks_generic (b : Base K) (h k : Fin 4)
   simp only [graded_eq_assemble,ParityBlockAssembly.assemble_mul]
   apply congrArg ParityBlockAssembly.assemble
   funext g l
-  fin_cases h <;> fin_cases k <;> fin_cases g <;> fin_cases l <;>
-    norm_num [gradedBlocks,Fin.sum_univ_two,next,flip_twice] at hp hm ⊢ <;>
-    first | exact hp | exact hm | rfl
+  have hdiv : h.val / 2 = if h.val < 2 then 0 else 1 := by
+    split_ifs <;> omega
+  have kdiv : k.val / 2 = if k.val < 2 then 0 else 1 := by
+    split_ifs <;> omega
+  by_cases hh : h.val < 2 <;> by_cases hk : k.val < 2
+  all_goals
+    simp only [next,hh,hk,if_true,if_false,flip_twice] at hp hm
+    fin_cases g <;> fin_cases l <;>
+      norm_num [gradedBlocks,Fin.sum_univ_two,hdiv,kdiv,hh,hk] <;>
+      first | exact hp | exact hm | rfl
 
 /-- The two original source words, at b and its prescribed parity flip,
 are exactly the two nonzero blocks of the full physical word. -/
