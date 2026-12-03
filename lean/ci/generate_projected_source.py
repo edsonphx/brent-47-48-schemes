@@ -79,9 +79,12 @@ def main():
     parser.add_argument('repo', nargs='?', type=Path,
                         default=Path(__file__).resolve().parents[2])
     parser.add_argument('--json', type=Path,
-                        help='Optional candidate polynomial inventory for other generators.')
+                        help=('Export the candidate polynomial inventory after generation or '
+                              'a successful --check; this requested export is also written in '
+                              'check mode.'))
     parser.add_argument('--check', action='store_true',
-                        help='Compare generated Lean/manifest bytes without writing files.')
+                        help=('Compare committed Lean/manifest bytes without changing them; '
+                              'an optional --json export is written only after a successful check.'))
     args = parser.parse_args()
     text = (args.repo / 'lean/Brent/Paper2/Archive/Transport/TransportLineData.lean').read_text()
     fields = {int(i): bytes(map(int, filter(None, raw.split(',')))).decode('ascii')
@@ -268,8 +271,6 @@ end Brent.Paper2.Archive.AmbientChart.ProjectedSource
         'verification': 'Deterministic generation only; this manifest does not record a Lean compilation.',
     }
     targets = [(path, rendered), (manifest_path, json.dumps(manifest, indent=2) + '\n')]
-    if args.json is not None:
-        targets.append((args.json, inventory))
     if args.check:
         changed = [str(p) for p, expected in targets
                    if not p.exists() or p.read_text() != expected]
@@ -280,6 +281,9 @@ end Brent.Paper2.Archive.AmbientChart.ProjectedSource
         for target, contents in targets:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(contents)
+    if args.json is not None:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(inventory)
     print(json.dumps({'status': 'deterministic_check_passed' if args.check else 'candidates_generated',
                       'lean_file': str(path), 'bytes': len(rendered.encode()),
                       'numerator_inputs': len(num_inputs), 'denominator_inputs': len(den_inputs),
