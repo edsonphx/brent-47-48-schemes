@@ -29,7 +29,14 @@ def arr(v):
     return "#[" + ",".join(map(str, v)) + "]"
 
 
-def table(name, rows):
+def table(name, rows, *, share_rows=False):
+    if share_rows:
+        # Separate row literals keep elaboration shallow without changing any entry.
+        names = [f"{name}Row{i}" for i in range(len(rows))]
+        out = [f"private def {row_name} : Array Nat := {arr(row)}"
+               for row_name, row in zip(names, rows)]
+        out.append(f"def {name} : Array (Array Nat) := {arr(names)}")
+        return "\n".join(out)
     return f"def {name} : Array (Array Nat) := #[\n  " + ",\n  ".join(arr(r) for r in rows) + "]"
 
 
@@ -65,8 +72,8 @@ def witness(pivots, minor, left):
                ",".join(f"pivotRows{g}" for g in range(9)) + "]")
     out.append("def pivotLeftRows : Array (Array (Array Nat)) := #[" +
                ",".join(f"pivotLeftRows{g}" for g in range(9)) + "]")
-    out.append(table("residualRows", minor))
-    out.append(table("residualLeftRows", left))
+    out.append(table("residualRows", minor, share_rows=True))
+    out.append(table("residualLeftRows", left, share_rows=True))
     out += ["", "end Brent.Paper2.Residual.ActualAnchor.Rank84Witness", ""]
     return "\n".join(out)
 
@@ -121,7 +128,7 @@ left inverses reuse the original packed certificates after exact table
 binding; the residual minor and its left inverse retain their checks. `GaussianEliminationStages.inverse_mul_of_left_inverse` then gives
 the original statement about the Gaussian program. -/
 namespace Brent.Paper2.Residual.ActualAnchor
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def pivotTable (g : Nat) : Matrix (Fin 46) (Fin 46) F :=
   fun i j => ((((Rank84Witness.pivotRows.getD g #[]).getD i.val #[]).getD j.val 0 : Nat) : F)
@@ -354,6 +361,7 @@ theorem residual_left_6 : ∀ i : Fin 84, i.val / 12 = 6 → ∀ j : Fin 84,
     (residualLeft * residualTable) i j = (1 : Matrix (Fin 84) (Fin 84) F) i j := by
   intro i hi j
   exact residual_product_of_residue i j (Rank84NaturalProduct.product_6 i hi j)
+
 {dispatch("residual_lefts", nl, res_left("k"), lambda k: f"residual_left_{k}")}
 theorem residual_left_mul : residualLeft * residualTable = 1 :=
   Matrix.ext fun i j => residual_lefts (i.val / {LEFT_ROWS}) (by have := i.isLt; omega) i rfl j
