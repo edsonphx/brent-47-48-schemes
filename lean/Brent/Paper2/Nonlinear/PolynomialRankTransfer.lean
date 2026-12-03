@@ -37,7 +37,8 @@ theorem matrix_kernel (s : R →+* F) (j : R →+* K)
       exact Matrix.mulVec_zero _
   have hr : (M.map s).rank=Fintype.card J := by
     have h := LinearMap.finrank_range_add_finrank_ker (M.map s).mulVecLin
-    simpa [Matrix.rank,hk,Module.finrank_pi] using h
+    rw [hk,finrank_bot,add_zero] at h
+    simpa [Matrix.rank,Module.finrank_pi] using h
   have hc : Fintype.card J≤Module.finrank F
       (Submodule.span F (Set.range (M.map s).row)) := by
     rw [←Matrix.rank_eq_finrank_span_row,hr]
@@ -53,7 +54,9 @@ theorem matrix_kernel (s : R →+* F) (j : R →+* K)
   have hB : B.det≠0 := by
     intro hz
     apply hdet
-    rw [←RingHom.map_det,RingHom.mapMatrix_apply,hz,map_zero]
+    calc
+      (B.map s).det = s B.det := (RingHom.map_det s B).symm
+      _ = 0 := by rw [hz,map_zero]
   have hBj : (B.map j).det≠0 := by
     intro hz
     apply hB
@@ -66,6 +69,17 @@ theorem matrix_kernel (s : R →+* F) (j : R →+* K)
   exact Closure.mulVec_zero_of_unit_det _ (Ne.isUnit hBj) _ hsmall
 
 variable {σ : Type*}
+
+private theorem coeff_sum_smul_map {L : Type*} [Field L]
+    (P : I → J → MvPolynomial σ R) (f : R →+* L)
+    (w : J → L) (i : I) (d : σ →₀ Nat) :
+    coeff d (∑ k : J,w k • map f (P i k))=
+      ∑ k : J,f (coeff d (P i k))*w k := by
+  classical
+  simp only [coeff_sum,coeff_smul,coeff_map,smul_eq_mul]
+  apply Finset.sum_congr rfl
+  intro k _
+  exact mul_comm _ _
 
 /-- A finite collection of polynomial columns is injective after
 specialization if and only if its finite coefficient matrix is.
@@ -85,20 +99,12 @@ theorem polynomial_kernel (s : R →+* F) (j : R →+* K)
       Finset.mem_biUnion.mpr ⟨k,Finset.mem_univ k,hd⟩⟩
   let M : Matrix (I × {d // d∈T}) J R :=
     fun i k => coeff i.2.val (P i.1 k)
-  have hcoeff {L : Type*} [Field L] (f : R →+* L)
-      (w : J → L) (i : I) (d : σ →₀ Nat) :
-      coeff d (∑ k : J,w k • map f (P i k))=
-        ∑ k : J,f (coeff d (P i k))*w k := by
-    simp only [coeff_sum,coeff_smul,coeff_map,smul_eq_mul]
-    apply Finset.sum_congr rfl
-    intro k _
-    exact mul_comm _ _
-  apply matrix_kernel s j hj M _ v
+  refine matrix_kernel s j hj M ?_ v ?_
   · intro w hw
     apply hs w
     intro i
     ext d
-    rw [hcoeff,coeff_zero]
+    rw [coeff_sum_smul_map P s w i d,coeff_zero]
     by_cases hd : d∈T
     · exact congrFun hw (i,⟨d,hd⟩)
     · apply Finset.sum_eq_zero
@@ -107,7 +113,7 @@ theorem polynomial_kernel (s : R →+* F) (j : R →+* K)
       rw [h,map_zero,zero_mul]
   · funext i
     have h := congrArg (coeff i.2.val) (hv i.1)
-    rw [hcoeff,coeff_zero] at h
+    rw [coeff_sum_smul_map P j v i.1 i.2.val,coeff_zero] at h
     exact h
 
 /-- A polynomial supported on the finite monomial set is reconstructed
@@ -167,7 +173,7 @@ theorem augmented_sum {L : Type*} [Field L]
   rw [Finset.sum_eq_single i]
   · rw [sub_eq_add_neg]
     congr 1
-    simp only [if_pos rfl,map_neg,map_mul,map_monomial,map_one,
+    simp only [if_true,map_neg,map_mul,map_monomial,map_one,
       smul_neg,Finset.sum_neg_distrib,fromSupport,Finset.mul_sum]
     congr 1
     apply Finset.sum_congr rfl
@@ -205,7 +211,7 @@ theorem kernel_mod_equations {E : Type*} [Fintype E]
   let w : J ⊕ (I × {d // d∈T}) → K :=
     Sum.elim v (fun a => coeff a.2.val (q a.1))
   have hw : w=0 := by
-    apply polynomial_kernel s j hj (augmented P C₀ T) _ w
+    refine polynomial_kernel s j hj (augmented P C₀ T) ?_ w ?_
     · intro z hz
       have hv' : (fun k : J => z (.inl k))=0 := by
         apply hs
