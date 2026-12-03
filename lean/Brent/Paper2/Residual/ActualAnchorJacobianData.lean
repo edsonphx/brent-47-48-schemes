@@ -49,6 +49,8 @@ theorem physicalJac_entry (i : Fin 256) (j : Fin 176) :
         (Fin.ofNat 8 (i.val/32)) (Brent.Paper2.Spectral.TransferJacobian.row (Fin.ofNat 32 i.val))
         (Brent.Paper2.Spectral.TransferJacobian.col
           (parity (Fin.ofNat 8 (i.val/32))) (Fin.ofNat 32 i.val)) := by
-  simp [physicalJac, Array.getD, Fin.isLt]
+  have hk : i.val / 32 % 8 < 8 := Nat.mod_lt _ (by decide)
+  simp [physicalJac, Array.getD, hk]
+  rfl
 
 end Brent.Paper2.Residual.ActualAnchor

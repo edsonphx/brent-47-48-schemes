@@ -43,9 +43,7 @@ theorem physical_minor_direction (i j : Fin 172) :
         (col (parity (Fin.ofNat 8 (selectedRow i / 32)))
           (Fin.ofNat 32 (selectedRow i))) := by
   rw [ActualAnchor.physicalMinor, ActualAnchor.cache_eq]
-  change ActualAnchor.physicalJac (ActualAnchor.selected i)
-    (ActualAnchor.physicalCols j) = _
-  rw [ActualAnchor.physicalJac_entry]
+  rw [Matrix.submatrix_apply, ActualAnchor.physicalJac_entry]
   simp only [ActualAnchor.physicalCols, ← selected_row_eq, ← row_eq, ← col_eq,
     ← parity_eq]
 
