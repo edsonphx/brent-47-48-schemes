@@ -30,7 +30,7 @@ theorem pivot_eqCheck (d : Term 6) (a : Fin 8) (r : Fin 8 → S) (e : Fin 8 → 
         rw [he b]
         by_cases hab : a = b
         · subst b
-          simp only [if_pos rfl]
+          simp only [if_true]
         · simp only [if_neg hab] <;> rfl
       _ = _ := sumFin_delta8 a _
   rw [hs, normalEq_eq, eqCheckEq_eq]
