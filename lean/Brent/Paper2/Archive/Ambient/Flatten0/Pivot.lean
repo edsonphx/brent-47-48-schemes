@@ -9,9 +9,9 @@ private def denominator0Term : Term 6 := (![0,2,0,1,0,0], 1)
 
 private theorem denominator0_literal : embDenPoly 0 = [denominator0Term] := rfl
 
+set_option maxRecDepth 1000000 in
 /-- The exact sparse lists at the eight mode-0 pivot rows. This small
 finite premise is independent of every residual coordinate. -/
-set_option maxRecDepth 1000000 in
 private theorem embedding0_pivot_exact : ∀ a b : Fin 8,
     embPoly 0 (pivots 0 a) b = if a = b then embDenPoly 0 else [] := by
   decide +kernel
