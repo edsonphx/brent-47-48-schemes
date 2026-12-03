@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oddjet_model  # noqa: E402
 import oddruling_model  # noqa: E402
 import cross128_model  # noqa: E402
+import odd_sparse_witness  # noqa: E402
 
 N = 448
 BIND = 8      # minor rows per binding theorem
@@ -277,14 +278,19 @@ def modules():
         left = oddjet_model.inverse(minor)
         assert oddjet_model.mul(left, minor) == oddjet_model.eye(t.size)
         out[f"{t.data}.lean"] = data_module(t, minor, left)
+        out.update(odd_sparse_witness.modules(t, minor, HEADER, parts, BIND))
         for k, chunks in enumerate(parts(t.size // BIND)):
             out[f"{t.binding}{k}.lean"] = chunk_module(
                 t, [t.source, MODULE + t.data], f"entries of `{t.minor}` equal the packed table",
                 chunks, BIND, "minor_rows", binding_stmt)
         for k, chunks in enumerate(parts(t.size // PROD)):
-            out[f"{t.product}{k}.lean"] = chunk_module(
-                t, [MODULE + t.data], f"the natural left-inverse product modulo {t.prime}",
-                chunks, PROD, "natural_rows", product_stmt)
+            if odd_sparse_witness.prefix(t) is not None:
+                out[f"{t.product}{k}.lean"] = odd_sparse_witness.product_module(
+                    t, chunks, HEADER, PROD, product_stmt)
+            else:
+                out[f"{t.product}{k}.lean"] = chunk_module(
+                    t, [MODULE + t.data], f"the natural left-inverse product modulo {t.prime}",
+                    chunks, PROD, "natural_rows", product_stmt)
         if t.final.startswith("OddJetRank"):
             out[f"OddJetMinorBinding{t.final[-1]}.lean"] = minor_binding_module(t)
         out[f"{t.final}.lean"] = final_module(t)
