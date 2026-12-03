@@ -32,6 +32,7 @@ theorem initial_target (f : Rat →+* K) (x : Base K)
       constantCoeff (value f x d.scale)*constantCoeff (target d f x e) := by
   have h := target_binding d f x ActualTransport.tensorChecks hs hd e
   have h' := congrArg (fun w => value f x d.scale*w) h
+  dsimp only at h'
   rw [← mul_assoc,mul_unitInv _ hs,one_mul] at h'
   exact (congrArg constantCoeff h').trans (map_mul _ _ _)
 
@@ -70,7 +71,7 @@ theorem start_units (f : Rat →+* K) (x : Base K) (a : Fin 6 → K)
     IsUnit (constantCoeff (value f x p)) := by
   have he : (fun i => constantCoeff (x i))=a := by
     funext i
-    simpa [← coeff_zero_eq_constantCoeff_apply] using hx i
+    exact (coeff_zero_eq_constantCoeff_apply (x i)).symm.trans (hx i)
   change IsUnit (constantCoeff (evaluation f x (denote p)))
   rw [constant_eval,he]
   exact hp
