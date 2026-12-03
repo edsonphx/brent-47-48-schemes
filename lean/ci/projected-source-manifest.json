@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "generator": "lean/ci/generate_projected_source.py",
+  "generator_sha256": "b24141dc4784def92f334fae29c83d876bdf45f9aa7e81976a83905f73b4a732",
+  "source": "lean/Brent/Paper2/Archive/Transport/TransportLineData.lean",
+  "source_sha256": "1b7db082f96e157df5ff21a127a0f65d3bdac9948ede90a25e4151e5a8bf83c4",
+  "output": "lean/Brent/Paper2/Archive/Ambient/ProjectedSource.lean",
+  "output_sha256": "758ba38becb17287c1de7b67734ab20425525c575fee0ef424c4da9f7f791499",
+  "entries": 512,
+  "unique_fraction_records": 263,
+  "unique_numerator_inputs": 218,
+  "unique_denominator_inputs": 47,
+  "unique_numerator_terms": 2845,
+  "unique_denominator_terms": 359,
+  "maximum_numerator_terms": 90,
+  "maximum_denominator_terms": 27,
+  "verification": "Deterministic generation only; this manifest does not record a Lean compilation."
+}
