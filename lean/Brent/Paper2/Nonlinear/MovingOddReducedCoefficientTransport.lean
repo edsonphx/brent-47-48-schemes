@@ -146,7 +146,7 @@ private theorem vector_map {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (n : CubicReduction.Coeff R) (ch : Nat) (k : Fin 7) :
     f (CubicReduction.vector n ch k)=
       CubicReduction.vector (CubicReduction.mapCoeff f n) ch k := by
-  fin_cases k <;> simp [CubicReduction.vector,CubicReduction.mapCoeff,apply_ite]
+  fin_cases k <;> simp [CubicReduction.vector,CubicReduction.mapCoeff,apply_ite (f : R → S)]
 
 /-- One regular lift of every entry of the actual packed vector. -/
 theorem packed_lift :
