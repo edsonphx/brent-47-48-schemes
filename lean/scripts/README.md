@@ -20,8 +20,9 @@ projected cached-key evaluator while retaining the original archive data.
 This isolates one optimization; it does **not** measure the fully bound
 literal-certificate path. To measure that path, provide its concrete
 certificate source using `--source lean/Brent/.../Coordinate000.lean`.
-The source must be under `--project-root` (default: this script's parent
-Lean project). `--compiled-root` can select another checkout's existing
+`--project-root` defaults to this script's parent Lean project. A supplied
+source outside that directory is compiled as a standalone module rooted at
+its own directory. `--compiled-root` can select another checkout's existing
 `.lake` import directories. The caller must ensure these compiled imports
 correspond to the intended source revision; this harness does not rebuild
 or independently recheck imported dependencies.

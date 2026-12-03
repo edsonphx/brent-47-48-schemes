@@ -180,8 +180,6 @@ def main() -> int:
     if supplied_source is not None:
         if not supplied_source.is_file() or supplied_source.suffix != ".lean":
             parser.error("--source must be an existing Lean source file")
-        if not supplied_source.is_relative_to(project_root):
-            parser.error("--source must be inside --project-root")
     output = args.output.resolve()
     if output.exists():
         parser.error("--output must be a new directory; prior measurements are never overwritten")
@@ -194,7 +192,7 @@ def main() -> int:
                  "variant": args.variant}
     else:
         source = supplied_source
-        module_root = project_root
+        module_root = project_root if source.is_relative_to(project_root) else source.parent
         scope = {"kind": "supplied_certificate_module", "source": str(source)}
     olean, ilean = output / "certificate.olean", output / "certificate.ilean"
     env = lean_environment(compiled_root)
@@ -216,6 +214,7 @@ def main() -> int:
         "prebuilt_dependencies_rechecked": False,
         "source_sha256": sha256(source),
         "source_bytes": source.stat().st_size,
+        "module_root": str(module_root),
         "olean_bytes": olean.stat().st_size if olean.is_file() else None,
         "ilean_bytes": ilean.stat().st_size if ilean.is_file() else None,
         "command": command,
