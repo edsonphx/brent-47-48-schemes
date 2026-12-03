@@ -207,6 +207,7 @@ theorem lowerReplay_certificate :
     ∀ i k : Fin 2, RationalReduction.good (p:=3943) (lowerReplay i k) ∧
       RationalReduction.red (p:=3943) (lowerReplay i k)=
         ActualAnchor.verticalMinorF (Fin.succ i) (Fin.succ k) := by
+  unfold RationalReduction.good
   decide +kernel
 
 end

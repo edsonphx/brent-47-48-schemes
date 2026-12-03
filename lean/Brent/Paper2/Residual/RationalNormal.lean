@@ -58,12 +58,16 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem normal_vector_binding : ∀ i : Fin 64,
     RationalReduction.good (p:=3943) (normalVector i) ∧
-      RationalReduction.red (p:=3943) (normalVector i)=normalResidues i := by decide +kernel
+      RationalReduction.red (p:=3943) (normalVector i)=normalResidues i := by
+  unfold RationalReduction.good
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem velocity_binding : ∀ g : Fin 2, ∀ k : Fin 4, ∀ i j : I,
     RationalReduction.good (p:=3943) (velocity g k i j) ∧
-      RationalReduction.red (p:=3943) (velocity g k i j)=ActualAnchor.velocity g k i j := by decide +kernel
+      RationalReduction.red (p:=3943) (velocity g k i j)=ActualAnchor.velocity g k i j := by
+  unfold RationalReduction.good
+  decide +kernel
 
 end Brent.Paper2.Residual.RationalAnchor

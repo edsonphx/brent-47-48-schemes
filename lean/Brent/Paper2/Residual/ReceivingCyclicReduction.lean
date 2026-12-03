@@ -35,6 +35,7 @@ theorem odd_binding (i j : Fin 8) :
   have h7 := aggregate_binding 7 i j
   have hc : good (p:=3943) (-3 : Rat) ∧
       RationalReduction.red (p:=3943) (-3 : Rat)=(-3 : ActualAnchor.F) := by
+    unfold good
     decide
   have hs : receiving anchorSource anchorInput 2 i j=
       anchorAggregate 0 6 i j+(-3 : Rat)*anchorAggregate 0 7 i j := by

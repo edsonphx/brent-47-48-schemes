@@ -273,7 +273,7 @@ theorem derivative_final_row_binding : ∀ j : Aug,
   intro j
   by_cases hz : j.val<64 ∨ 68≤j.val
   · rw [derivative_final_row_zero j hz,scaledAugmented_final_row_zero j hz]
-    exact ⟨by decide,by decide⟩
+    exact ⟨RationalReduction.good_zero, RationalReduction.red_zero⟩
   · let l : Fin 4 := ⟨j.val-64,by omega⟩
     have he : (⟨64+l.val,by have := l.isLt; omega⟩ : Aug)=j := by
       apply Fin.ext
