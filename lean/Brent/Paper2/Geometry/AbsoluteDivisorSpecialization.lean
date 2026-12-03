@@ -118,7 +118,7 @@ theorem bases_source (p : RelativeCenteredPair.RegularPair ctx)
     ← RelativeTargetBinding.referenceBase_natural]
   exact bases_field _ _ (RingHom.ext RelativeGraphSource.fieldMap_base)
 
-/-- The actual source specialization, with the exact two inputs of the
+/-! The actual source specialization, with the exact two inputs of the
 source-family development contributor. All 1024 entries are bound simultaneously. -/
 section Actual
 variable (hc : ∀ g i j,
