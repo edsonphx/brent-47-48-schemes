@@ -19,7 +19,8 @@ theorem rank_rat_ge_of_rank3 {m n r : Nat}
   have hr := Residual.ModularMinor.det_rat_ne_zero_of_int _
     (Residual.ModularMinor.det_int_ne_zero_of_modular _ hi)
   by_contra hn
-  exact hr (Census.Minors.det_submatrix_eq_zero _ i j (by omega))
+  exact hr (Census.Minors.det_submatrix_eq_zero
+    (A.map (Int.castRingHom Rat)) i j (by omega))
 
 def sourceZ : Matrix (Fin 499) (Fin 2304) Int := fun i j => (sourceEntry i j).num
 def sourceQ : Matrix (Fin 499) (Fin 2304) Rat := sourceEntry
@@ -47,7 +48,7 @@ def normalQ : Matrix (Fin 2304) (Fin 4096) Rat := normalEntry
 
 theorem normalQ_eq : normalZ.map (Int.castRingHom Rat)=normalQ := by
   ext j k
-  simp only [normalZ,normalQ,normalInt,normalEntry,Matrix.map_apply,red,
+  simp only [normalZ,normalQ,normalInt,normalEntry,Matrix.map_apply,red,Int.coe_castRingHom,
     Int.cast_sub,Int.cast_mul]
   simp only [Rat.coe_int_num_of_den_eq_one (variation_integral j _ _).1,
     Rat.coe_int_num_of_den_eq_one (variation_integral j _ _).2]
