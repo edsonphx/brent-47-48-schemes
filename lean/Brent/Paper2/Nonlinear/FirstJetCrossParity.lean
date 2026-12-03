@@ -13,7 +13,7 @@ variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 private theorem source_flip_twice (p : Base K) : flip (flip p) = p := by
   cases p
-  simp [flip]
+  simp [PhysicalSource.flip]
 
 private theorem reflection_VN_flip (p : Base K) : VN (flip p) = VN p := rfl
 private theorem reflection_NN_flip (p : Base K) : NN (flip p) = NN p := rfl

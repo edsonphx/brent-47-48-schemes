@@ -106,7 +106,7 @@ theorem quad0_flip (b : Base K) :
   simp [quad,coeff,rowDet,rawW0,p0,p1,gram,rr,tiny,SkewProduct.skew,
     SourceEvenDet.recvP,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
     DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    G,G0,k,f,W,L,flip,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
+    G,G0,k,f,W,L,PhysicalSource.flip,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
     Matrix.transpose_apply,Matrix.submatrix_apply,Matrix.smul_apply,
     Matrix.neg_apply,Matrix.sub_apply,smul_eq_mul,Fin.sum_univ_succ,
     Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
@@ -118,7 +118,7 @@ theorem quad1_flip (b : Base K) :
   simp [quad,coeff,rowDet,rawW1,p1,gram,rr,tiny,SkewProduct.skew,
     SourceEvenDet.recvP,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
     DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    G,G0,k,f,W,L,flip,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
+    G,G0,k,f,W,L,PhysicalSource.flip,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
     Matrix.transpose_apply,Matrix.submatrix_apply,Matrix.smul_apply,
     Matrix.neg_apply,Matrix.sub_apply,smul_eq_mul,Fin.sum_univ_succ,
     Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
@@ -131,7 +131,7 @@ theorem quad01_flip (b : Base K) :
   simp [quad,coeff,rowDet,rawW0,rawW1,p0,p1,gram,rr,tiny,SkewProduct.skew,
     SourceEvenDet.recvP,SourceEvenDet.recvWeight,SourceEvenDet.recvGraph,
     DonorPolynomial.smallH,DonorPolynomial.smallH0,DonorPolynomial.smallH1,
-    G,G0,k,f,W,L,flip,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
+    G,G0,k,f,W,L,PhysicalSource.flip,SmallDet.det4,SmallDet.det3,Matrix.mul_apply,
     Matrix.transpose_apply,Matrix.submatrix_apply,Matrix.smul_apply,
     Matrix.add_apply,Matrix.neg_apply,Matrix.sub_apply,smul_eq_mul,
     Fin.sum_univ_succ,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring

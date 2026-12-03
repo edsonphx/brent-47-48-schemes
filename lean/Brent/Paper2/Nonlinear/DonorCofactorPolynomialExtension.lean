@@ -20,11 +20,11 @@ def atT (b : Base K) (t : K) : Base K := {b with T:=t}
 
 theorem next_atA (b : Base K) (a : K) (h : Fin 4) :
     next (atA b a) h=atA (next b h) a := by
-  by_cases hh : h.val<2 <;> simp [next,atA,flip,hh]
+  by_cases hh : h.val<2 <;> simp [next,atA,PhysicalSource.flip,hh]
 
 theorem next_atT (b : Base K) (t : K) (h : Fin 4) :
     next (atT b t) h=atT (next b h) t := by
-  by_cases hh : h.val<2 <;> simp [next,atT,flip,hh]
+  by_cases hh : h.val<2 <;> simp [next,atT,PhysicalSource.flip,hh]
 
 macro "donor_polynomial_family" : tactic =>
   `(tactic| repeat' first
