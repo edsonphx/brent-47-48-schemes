@@ -8,7 +8,7 @@ namespace Brent.Paper2.Residual.ActualAnchor
 theorem augmented_top_left (i j : Fin 172) :
     augmentedMinor i.castSucc j.castSucc = physicalMinor i j := by
   simp only [augmentedMinor, physicalMinor, cache_eq, Matrix.submatrix_apply,
-    augmentedPhysical, Fin.val_castSucc, dif_pos i.isLt, physicalCols]
+    id_eq, augmentedPhysical, Fin.val_castSucc, dif_pos i.isLt, physicalCols]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
