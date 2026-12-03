@@ -24,8 +24,11 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Test change-scope policy
-        run: python3 .github/ci/test_classify_changes.py
+      - name: Test change scope and release receipt policies
+        run: |
+          python3 .github/ci/test_classify_changes.py
+          python3 .github/ci/test_release_routing.py
+          python3 .github/ci/test_main_release_receipt.py
       - name: Classify exact checkout
         id: scope
         run: python3 .github/ci/classify_changes.py
@@ -47,6 +50,12 @@ jobs:
               raise SystemExit("Temporary development names in production:\n" + "\n".join(bad))
           print("Production names verified.")
           PY
+      - name: Check completed verification of an identical release merge
+        id: release_receipt
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/ci/main_release_receipt.py
       - name: Document-only integrity verification
         if: steps.scope.outputs.mode == 'docs-only'
         run: |
@@ -54,7 +63,7 @@ jobs:
           sha256sum --strict --check SHA256SUMS.txt
           echo "Document-only check: production Lean inputs unchanged; kernel compilation not run."
       - name: Install pinned Lean
-        if: steps.scope.outputs.mode != 'docs-only'
+        if: steps.scope.outputs.mode != 'docs-only' && steps.release_receipt.outputs.verified != 'true'
         run: |
           set -euxo pipefail
           mkdir -p receipts
@@ -64,7 +73,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
       - name: Resolve pinned dependencies
-        if: steps.scope.outputs.mode != 'docs-only'
+        if: steps.scope.outputs.mode != 'docs-only' && steps.release_receipt.outputs.verified != 'true'
         working-directory: lean
         run: |
           set -euxo pipefail
@@ -75,13 +84,13 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
           lake exe cache get
       - name: Build production library
-        if: steps.scope.outputs.mode != 'docs-only'
+        if: steps.scope.outputs.mode != 'docs-only' && steps.release_receipt.outputs.verified != 'true'
         working-directory: lean
         run: |
           set -euxo pipefail
           lake build 2>&1 | tee ../receipts/build.log
       - name: Verify transitive axiom receipts
-        if: steps.scope.outputs.mode != 'docs-only'
+        if: steps.scope.outputs.mode != 'docs-only' && steps.release_receipt.outputs.verified != 'true'
         working-directory: lean
         run: |
           set -euxo pipefail
