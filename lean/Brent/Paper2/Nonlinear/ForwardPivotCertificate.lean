@@ -1,9 +1,15 @@
 import Brent.Paper2.Nonlinear.CrossRuling
+import Brent.Paper2.Nonlinear.CrossFirstMinorBinding
+import Brent.Paper2.Nonlinear.CrossFirstLowerMinorBinding
+import Brent.Paper2.Nonlinear.CrossSecondMinorBinding
+import Brent.Paper2.Nonlinear.CrossSecondLowerMinorBinding
 
 /-! development contributor: forward Schur elimination as an exact rank certificate.
 The only computational obligation is that the successive pivots of
 the actual row-reordered minor are nonzero. No inverse matrix or
 quadratic collection of inverse-product entries needs to be checked.
+Exact source-to-table bindings are reused before elimination, so the
+physical inverse and projector construction is not reduced again.
 The soundness proof does not trust the row ordering or the arithmetic
 generator. The caller's original row identities imply the reordered
 row identities even if the order were not a permutation. -/
@@ -107,24 +113,32 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check00 :
     pivotCheck 160 ((CrossRuling.operator 0 0).submatrix (crossRows 0 0) id) = true := by
+  change pivotCheck 160 ((CrossRuling.minor 0 0).submatrix order00 id) = true
+  rw [CrossFirstPackedWitness.minor_eq_table]
   decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check01 :
     pivotCheck 160 ((CrossRuling.operator 0 1).submatrix (crossRows 0 1) id) = true := by
+  change pivotCheck 160 ((CrossRuling.minor 0 1).submatrix order01 id) = true
+  rw [CrossFirstLowerPackedWitness.minor_eq_table]
   decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check10 :
     pivotCheck 160 ((CrossRuling.operator 1 0).submatrix (crossRows 1 0) id) = true := by
+  change pivotCheck 160 ((CrossRuling.minor 1 0).submatrix order01 id) = true
+  rw [CrossSecondPackedWitness.minor_eq_table]
   decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check11 :
     pivotCheck 160 ((CrossRuling.operator 1 1).submatrix (crossRows 1 1) id) = true := by
+  change pivotCheck 160 ((CrossRuling.minor 1 1).submatrix order01 id) = true
+  rw [CrossSecondLowerPackedWitness.minor_eq_table]
   decide +kernel
 
 /-- Drop-in alternative to CrossRuling.kernel_zero. Unlike the original
