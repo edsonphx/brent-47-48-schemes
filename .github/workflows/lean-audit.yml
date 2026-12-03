@@ -14,10 +14,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  # Supersede automatic PR diagnostics on updates or closure. Preserve cumulative
-  # push builds, manual dispatches, and deliberate reruns in their existing groups.
+  # New automatic candidates supersede older diagnostics on the same branch/PR.
+  # Each push checks the complete closure; manual dispatches and reruns stay isolated.
   group: lean-development-auto-${{ github.event_name == 'pull_request' && github.run_attempt == 1 && format('pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.run_attempt == 1 }}
+  cancel-in-progress: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && github.run_attempt == 1 }}
 jobs:
   source-audit:
     if: github.event_name != 'pull_request' || github.event.action != 'closed'
