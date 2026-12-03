@@ -371,6 +371,6 @@ theorem coordinate057 : projectedCheck 0 5 7 = true :=
 
 /-- Eight opaque leaf proofs, with no decision-procedure reconstruction. -/
 theorem row05 (c : Fin 8) : projectedCheck 0 5 c = true :=
-  allFin8 coordinate050 coordinate051 coordinate052 coordinate053 coordinate054 coordinate055 coordinate056 coordinate057 c
+  allFin8 (P := fun c => projectedCheck 0 5 c = true) coordinate050 coordinate051 coordinate052 coordinate053 coordinate054 coordinate055 coordinate056 coordinate057 c
 
 end Brent.Paper2.Archive.AmbientChart.ProjectedCertificates

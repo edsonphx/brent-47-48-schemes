@@ -72,28 +72,28 @@ source-bound literal polynomials. This final module only assembles the
 8 × 8 × 8 finite coverage; it does not evaluate the polynomial checker. -/
 
 private theorem projected0 (b c : Fin 8) : projectedCheck 0 b c = true :=
-  allFin8 row00 row01 row02 row03 row04 row05 row06 row07 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 0 b c = true) row00 row01 row02 row03 row04 row05 row06 row07 b c
 
 private theorem projected1 (b c : Fin 8) : projectedCheck 1 b c = true :=
-  allFin8 row10 row11 row12 row13 row14 row15 row16 row17 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 1 b c = true) row10 row11 row12 row13 row14 row15 row16 row17 b c
 
 private theorem projected2 (b c : Fin 8) : projectedCheck 2 b c = true :=
-  allFin8 row20 row21 row22 row23 row24 row25 row26 row27 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 2 b c = true) row20 row21 row22 row23 row24 row25 row26 row27 b c
 
 private theorem projected3 (b c : Fin 8) : projectedCheck 3 b c = true :=
-  allFin8 row30 row31 row32 row33 row34 row35 row36 row37 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 3 b c = true) row30 row31 row32 row33 row34 row35 row36 row37 b c
 
 private theorem projected4 (b c : Fin 8) : projectedCheck 4 b c = true :=
-  allFin8 row40 row41 row42 row43 row44 row45 row46 row47 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 4 b c = true) row40 row41 row42 row43 row44 row45 row46 row47 b c
 
 private theorem projected5 (b c : Fin 8) : projectedCheck 5 b c = true :=
-  allFin8 row50 row51 row52 row53 row54 row55 row56 row57 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 5 b c = true) row50 row51 row52 row53 row54 row55 row56 row57 b c
 
 private theorem projected6 (b c : Fin 8) : projectedCheck 6 b c = true :=
-  allFin8 row60 row61 row62 row63 row64 row65 row66 row67 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 6 b c = true) row60 row61 row62 row63 row64 row65 row66 row67 b c
 
 private theorem projected7 (b c : Fin 8) : projectedCheck 7 b c = true :=
-  allFin8 row70 row71 row72 row73 row74 row75 row76 row77 b c
+  allFin8 (P := fun b => ∀ c, projectedCheck 7 b c = true) row70 row71 row72 row73 row74 row75 row76 row77 b c
 
 theorem projected_checks (a b c : Fin 8) : projectedCheck a b c=true := by
   fin_cases a

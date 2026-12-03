@@ -153,7 +153,7 @@ set_option Elab.async false
     footer = f"""
 /-- Eight opaque leaf proofs, with no decision-procedure reconstruction. -/
 theorem row{a}{b} (c : Fin 8) : projectedCheck {a} {b} c = true :=
-  allFin8 {leaves} c
+  allFin8 (P := fun c => projectedCheck {a} {b} c = true) {leaves} c
 
 end {NAMESPACE}
 """
@@ -171,7 +171,7 @@ def projected_module() -> str:
         slices.append(
             f"private theorem projected{a} (b c : Fin 8) : "
             f"projectedCheck {a} b c = true :=\n"
-            f"  allFin8 {rows} b c\n"
+            f"  allFin8 (P := fun b => ∀ c, projectedCheck {a} b c = true) {rows} b c\n"
         )
     cases = "\n".join(f"  · exact projected{a} b c" for a in range(8))
     slice_proofs = "\n".join(slices)
