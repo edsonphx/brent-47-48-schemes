@@ -16,7 +16,7 @@ theorem upper_binding0 (A T s r c z w : K) (u : GaugeOpen A T s r c)
   fin_cases i <;> fin_cases j <;>
     simp [gaugedUpper,diagonalG,diagonalC,sign,pencil,parityA,parityB,parityC,
       parityA0,parityB0,parityC0,graph_d A T s r c u,graph_e A T s r c u,
-      graph_n A T s r c u,graphModuli,upper,graded,H,Hpoly,H0,H1,flip,flipT,
+      graph_n A T s r c u,graphModuli,upper,graded,H,Hpoly,H0,H1,PhysicalSource.flip,flipT,
       sourceDen,PhysicalSource.k,oddSign,columnSign,Fin.sum_univ_succ] <;>
     field_simp [u.A,u.T,u.A1,u.s,u.r,u.sr,u.sr1,u.k,u.c,hsr,hrs,hsr'] <;> ring
 

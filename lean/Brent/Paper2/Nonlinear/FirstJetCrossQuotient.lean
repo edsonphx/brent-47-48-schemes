@@ -25,7 +25,7 @@ theorem wRed_factor (p : Base K) (h : Fin 4) (g : Fin 2) (i j : Fin 4) :
     wRed p h g i j=p.r*reducedWEntry p h g i j := by
   fin_cases g <;>
     simp [wRed,reducedWEntry,baseOf,signOf,Wclear_factor,
-      Matrix.smul_apply,smul_eq_mul,flip] <;> ring
+      Matrix.smul_apply,smul_eq_mul,PhysicalSource.flip] <;> ring
 
 theorem wd_factor (p : Base K) : wd p=p.r*scalarW p := by
   simp only [wd,scale_factor,scalarW]

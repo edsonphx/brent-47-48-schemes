@@ -46,7 +46,7 @@ local macro "trace_eta_certificate" : tactic =>
       JRed,L0Red,L1Red,DonorPolynomial.P,DonorPolynomial.rowWeight,
       DonorPolynomial.smallH,DonorPolynomial.smallH0,
       DonorPolynomial.smallH1,DonorPolynomial.graphPoly,
-      flip,flipT,G,G0,k,f,W,PhysicalSource.L,
+      PhysicalSource.flip,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,
       Matrix.smul_apply,Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,
       Fin.sum_univ_succ,Fin.prod_univ_succ,List.map_cons,List.sum_cons] <;> ring))

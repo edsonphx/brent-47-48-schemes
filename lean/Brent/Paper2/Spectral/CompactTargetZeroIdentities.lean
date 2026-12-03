@@ -64,7 +64,8 @@ theorem numerator_words (A T s r : K) (j : Fin 3) :
 
 theorem numerator_trace (A T s r : K) :
     (numerator A T s r 0 * grading).trace = 0 := by
-  simp only [Matrix.trace, grading, Matrix.mul_diagonal, Fin.sum_univ_succ]
+  simp only [Matrix.trace, grading, Matrix.mul_diagonal, Fin.sum_univ_succ,
+    Fin.sum_univ_zero, add_zero]
   simp [numerator, blocks, Matrix.submatrix_apply, K0, Matrix.fromBlocks,
     finSumFinEquiv, Fin.addCases]
   ring

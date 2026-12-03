@@ -46,7 +46,7 @@ theorem J_difference (b : GraphBase K) (ha : b.A≠0) (h : Fin 4) :
   rw [J_eq]
   ext i j
   fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    simp [mix2,extra,R,D,graded,receiver,donor,diag,pair,flip,
+    simp [mix2,extra,R,D,graded,receiver,donor,diag,pair,PhysicalSource.flip,
       OriginalTotal.shiftFromPhysical,reflectedShift,Matrix.sum_apply,
       Matrix.add_apply,Matrix.sub_apply,Matrix.neg_apply,Matrix.smul_apply,
       smul_eq_mul,Fin.sum_univ_two,Fin.ofNat] <;>

@@ -90,7 +90,7 @@ theorem weighted_full (b : GraphBase K) (u : GraphOpen b)
     hb0 (boundaryMatrix b 0) (boundaryMatrix b 2) (etaMatrix b) h
     (weighted_actual b u hr he h)
   have h1 := raw_weighted_division (flip b.physical) u.physical.flip
-    (by simpa [flip] using hr) hc _ hb1
+    (by simpa [PhysicalSource.flip] using hr) hc _ hb1
     (boundaryMatrix b 0) (boundaryMatrix b 2) (etaMatrix b) h
     (weighted_actual_flip b u hr he h)
   apply full_eq_of_blocks

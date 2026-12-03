@@ -211,7 +211,7 @@ theorem weighted_fullStar (b : GraphBase K) (u : GraphOpen b)
   have w0 := weighted_Wstar b.physical u.physical hr hc
     (block (inv (D b.physical 1)) 0) h0 t h
   have w1 := weighted_Wstar (flip b.physical) u.physical.flip
-    (by simpa [flip] using hr) (by simpa [cgDen,flip] using hc)
+    (by simpa [PhysicalSource.flip] using hr) (by simpa [cgDen,PhysicalSource.flip] using hc)
     (block (inv (D b.physical 1)) 1) h1 t h
   have hl := even_sub (Lrow_even b 1 (by decide))
     (even_smul t (Lrow_even b 0 (by decide)))
