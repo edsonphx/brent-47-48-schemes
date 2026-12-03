@@ -130,7 +130,8 @@ private theorem map_matrix_zero (f : R →+* S) {n : Nat} :
   -- Use the matrix ring homomorphism so powers and finite sums map
   -- without expanding the 16-by-16 matrix products.
   unfold projector
-  simp [Matrix.map_mul,Matrix.map_pow,apply_ite,
+  simp [Matrix.map_mul,Matrix.map_pow,
+    apply_ite (fun a : M R 16 => a.map f),
     map_matrix_add, map_matrix_sum, map_matrix_smul, map_matrix_transpose,
     map_matrix_one, map_matrix_zero]
 
@@ -146,17 +147,17 @@ theorem data_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R) :
 theorem row_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R)
     (i : Fin 96) (k : Fin 160) :
     f (row a g c d i k)=row (a.map f) g (f c) (f d) i k := by
-  simp [row,apply_ite,CrossCoefficient.map_pointRow,CrossCoefficient.map_rulingRow,
-    CrossCoefficient.map_diagonalRow,sample_map,data_map]
+  simp only [row,apply_ite (f : R → S),CrossCoefficient.map_pointRow,
+    CrossCoefficient.map_rulingRow,CrossCoefficient.map_diagonalRow,sample_map,data_map]
 
 theorem cubic_map (f : R →+* S) (a : Data R) (c d : R) :
     f (cubic a c d)=cubic (a.map f) (f c) (f d) := by
   simp [cubic,Data.map,map_matrix_sub]
 
-def polyRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
+noncomputable def polyRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
     MvPolynomial (Fin 2) R := row (a.map C) g (X 0) (X 1) i k
 
-def polyCubic (a : Data R) : MvPolynomial (Fin 2) R :=
+noncomputable def polyCubic (a : Data R) : MvPolynomial (Fin 2) R :=
   cubic (a.map C) (X 0) (X 1)
 
 theorem map_map_data {T : Type*} [CommRing T] (f : R →+* S) (h : S →+* T)
