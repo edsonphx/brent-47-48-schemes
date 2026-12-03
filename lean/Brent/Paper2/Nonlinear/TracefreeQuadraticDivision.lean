@@ -27,7 +27,8 @@ theorem rightForm_skew (O : M (K:=K)) (N : Fin 2 → M (K:=K))
     (T : Mixing (K:=K)) (hO : O.transpose= -O) (hT : T 1 1= -T 0 0) :
     (rightForm O N T).transpose= -rightForm O N T := by
   simp only [rightForm,mix,Matrix.transpose_sub,Matrix.transpose_mul,
-    Matrix.transpose_add,Matrix.transpose_smul,Matrix.transpose_transpose,hO,hT,
+    Matrix.transpose_add,Matrix.transpose_smul,Matrix.transpose_transpose,
+    Matrix.transpose_neg,hO,hT,
     Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
     smul_add,smul_neg,neg_smul,neg_mul,mul_neg,mul_assoc]
   module
@@ -36,7 +37,8 @@ theorem leftForm_skew (O : M (K:=K)) (N : Fin 2 → M (K:=K))
     (T : Mixing (K:=K)) (hO : O.transpose= -O) (hT : T 1 1= -T 0 0) :
     (leftForm O N T).transpose= -leftForm O N T := by
   simp only [leftForm,mix,Matrix.transpose_sub,Matrix.transpose_mul,
-    Matrix.transpose_add,Matrix.transpose_smul,Matrix.transpose_transpose,hO,hT,
+    Matrix.transpose_add,Matrix.transpose_smul,Matrix.transpose_transpose,
+    Matrix.transpose_neg,hO,hT,
     Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
     smul_add,smul_neg,neg_smul,neg_mul,mul_neg,mul_assoc]
   module
@@ -91,9 +93,10 @@ theorem rightDefect_skew (X E A : M (K:=K)) (c : K)
 theorem transpose_division (X Q E A C : M (K:=K))
     (hE : E.transpose= -E) (hA : A.transpose= -A) (hC : C.transpose= -C)
     (h : E*Q=A*X+C) : Q.transpose*E=X.transpose*A+C := by
-  have ht := congrArg (fun T : M (K:=K) => -T.transpose) h
-  simpa only [Matrix.transpose_mul,Matrix.transpose_add,hE,hA,hC,
-    neg_mul,mul_neg,neg_add,neg_neg] using ht
+  have ht := congrArg Matrix.transpose h
+  simp only [Matrix.transpose_mul,Matrix.transpose_add,hE,hA,hC,
+    neg_mul,mul_neg] at ht
+  exact neg_injective (ht.trans (neg_add _ _).symm)
 
 /-- The quadratic division relation forces the remaining defect to
 intertwine X with its transpose. -/
@@ -133,9 +136,10 @@ theorem left_linear (X E A C : M (K:=K)) (c a : K) (v : Fin 4 → K)
     (h : quadratic X c a*E=X*A+C) :
     A+c • E=X*E+E*X.transpose := by
   have ht : E*(quadratic X c a).transpose=A*X.transpose+C := by
-    have hh := congrArg (fun T : M (K:=K) => -T.transpose) h
-    simpa only [Matrix.transpose_mul,Matrix.transpose_add,hE,hA,hC,
-      neg_mul,mul_neg,neg_add,neg_neg] using hh
+    have hh := congrArg Matrix.transpose h
+    simp only [Matrix.transpose_mul,Matrix.transpose_add,hE,hA,hC,
+      neg_mul,mul_neg] at hh
+    exact neg_injective (hh.trans (neg_add _ _).symm)
   rw [quadratic_transpose] at ht
   have hi := rightDefect_intertwines X.transpose E A C c a hE hA hC ht
   have his : X*rightDefect X.transpose E A c=
