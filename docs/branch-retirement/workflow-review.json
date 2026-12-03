@@ -89,5 +89,23 @@
     "branch": "release/dps48-optimized-e3dad0b",
     "frozen_tip": "cf5b632d5fd7be9432c0fcb2980d53e0e642b324",
     "action": "read-only snapshot; no retarget, ref update, cancellation, dispatch, or waiting"
+  },
+  "ready_for_review_check": {
+    "official_reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request",
+    "default_pr_event_types": [
+      "opened",
+      "synchronize",
+      "reopened"
+    ],
+    "development_workflows_have_explicit_types": false,
+    "only_explicit_ready_for_review_workflow": ".github/workflows/release-cloud.yml",
+    "that_workflow_base_filter": [
+      "main"
+    ],
+    "retirement_pr_base": "lean/to-compile",
+    "result": "Ready transition does not match any workflow trigger on retirement PRs. Reconciliation and merge commits additionally carry [skip ci].",
+    "pr145_resolution_head": "91d162bfba3a4106e77cf408d781eeb1aea2cb2d",
+    "pr145_workflow_runs_after_ready_and_merge": 0,
+    "automatic_review": "Initial concern about a ready event was resolved by inspecting all workflow triggers and official GitHub event defaults; the same transition was then approved."
   }
 }
