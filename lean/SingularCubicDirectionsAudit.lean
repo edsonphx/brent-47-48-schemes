@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.SingularReferenceCubic
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualCubic.coeff_zero_directions
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.mixed_polarization_zero_of_singular
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.chart_coefficients_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.mixed_polarization_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularReferenceCubic.chart_cubic_coefficients_zero

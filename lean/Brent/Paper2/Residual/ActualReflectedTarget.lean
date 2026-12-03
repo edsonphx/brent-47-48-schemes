@@ -43,32 +43,16 @@ theorem graphOpen (b : Receiving.GraphBase K) (hb : Marked b) :
   have hT := hb.T
   have hz := hb.z
   have hw := RelativeGraphSource.w_regular b hb
-  have hY : MatAt ctx (Receiving.graphY b.A b.T b.z b.y b.c)
-      (Receiving.graphY β₀.A β₀.T β₀.z β₀.y β₀.c) :=
-    matrix_add ctx (matrix_smul ctx hb.z (RelativeFrameAt.rawP_regular b hb))
-      (matrix_smul ctx hb.y (RelativeFrameAt.rawQ_regular b hb))
-  have hYo : MatAt ctx (had b.physical (Receiving.graphY b.A b.T b.z b.y b.c))
-      (had β₀.physical (Receiving.graphY β₀.A β₀.T β₀.z β₀.y β₀.c)) :=
-    fun i j => RegularAt.mul ctx (hY i j) (RelativeFrameAt.had_regular b hb i j)
   have hF : At ctx (F b.physical) (F β₀.physical) := by
     simp [F,dn,hn,BN,Receiving.tr,Receiving.det,PhysicalSource.L]
     reg
   have hL : At ctx (lvN b.physical) (lvN β₀.physical) := by
     simp [lvN,F,dn,hn,BN,Receiving.tr,Receiving.det,PhysicalSource.L]
     reg
-  obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := RelativeFrameAt.gauge_regular b hb
   exact ⟨unitOpen b hb,
-    ne_of_regular (RegularAt.add ctx hA hT) (by decide),
     ne_of_regular (RegularAt.sub ctx hA hT) (by decide),
     ne_of_regular (RegularAt.add ctx hT (one ctx)) (by decide),
-    RelativeGraphSource.graphDen_nonzero b hb,
-    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx hY (by decide))).ne_zero,
-    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx hYo (by decide))).ne_zero,
-    ne_of_regular hF (by decide),ne_of_regular hL (by decide),
-    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx
-      (matrix_mul ctx hV hJ) (by decide))).ne_zero,
-    ((Matrix.isUnit_iff_isUnit_det _).mp (RelativeSpectralCoordinates.det_unit_of_regular ctx
-      (matrix_mul ctx hVo hJ) (by decide))).ne_zero⟩
+    ne_of_regular hF (by decide),ne_of_regular hL (by decide)⟩
 
 theorem raw_total_flat :
     full physicalTotal=change (stack

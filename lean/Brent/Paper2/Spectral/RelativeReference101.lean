@@ -97,11 +97,11 @@ def derivative (g : Fin 2) (k : I) : M :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem structural_zeros : ∀ g : Fin 2, ∀ k i j : I,
-    ¬allowed k i j → slice g k i j=0 := by decide
+    ¬allowed k i j → slice g k i j=0 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem derivative_total_zero : ∀ k i j : I,
-    derivative 0 k i j+derivative 1 k i j=0 := by decide
+    derivative 0 k i j+derivative 1 k i j=0 := by decide +kernel
 
 end Brent.Paper2.Spectral.RelativeReference101

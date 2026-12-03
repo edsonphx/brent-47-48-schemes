@@ -1,6 +1,7 @@
 import Brent.Paper2.Nonlinear.OddRankActual
 import Brent.Paper2.Nonlinear.OddRankElimination
 import Brent.Paper2.Nonlinear.OddRulingAlternativeCertificate
+import Brent.Paper2.Residual.GaussianInverseCorrectness
 
 /-! Independent alternative to the final quadratic ruling row.
 
@@ -25,7 +26,7 @@ def selectedRow (i : Fin 448) : Fin 296 :=
   OddRankWitness.rowIndex (OddRuling.selected i)
 
 theorem selected_no_quadratic :
-    ∀ i : Fin 448, i.val < 447 → (selectedRow i).val < 264 := by decide
+    ∀ i : Fin 448, i.val < 447 → (selectedRow i).val < 264 := by decide +kernel
 
 def P {R : Type*} [CommRing R] (a : Data R)
     (i j : Fin 448) : MvPolynomial (Fin 2) R :=
@@ -55,6 +56,18 @@ theorem minor_eq_alternative : minor=OddRuling.alternativeMinor := rfl
 theorem minor_nonzero : minor.det≠0 := by
   rw [minor_eq_alternative]
   exact OddRuling.AlternativeWitness.det_ne_zero
+
+def leftInverse : OddRuling.M 448 := OddRuling.inv minor
+
+theorem inverse_entries : ∀ i j : Fin 448,
+    (leftInverse*minor) i j=(1 : OddRuling.M 448) i j := by
+  intro i j
+  have hB : OddRuling.AlternativeWitness.leftInverse * minor = 1 := by
+    rw [minor_eq_alternative, OddRuling.AlternativeWitness.minor_eq_table]
+    exact OddRuling.AlternativeWitness.left_inverse_mul
+  have hproduct := Brent.Paper2.Residual.GaussianEliminationStages.inverse_mul_of_left_inverse
+    minor OddRuling.AlternativeWitness.leftInverse hB
+  exact congrFun (congrFun hproduct i) j
 
 theorem eval_P {R : Type*} [CommRing R] (s : R →+* OddRuling.F)
     (a : Data R) (ha : a.map s=OddRankWitness.witness)

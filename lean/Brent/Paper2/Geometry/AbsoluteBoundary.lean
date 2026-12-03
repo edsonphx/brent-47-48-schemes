@@ -375,7 +375,7 @@ set_option maxHeartbeats 0 in
 theorem raw_mark :
     ∀ p : AbsoluteAggregates.AggregateIndex,
       entries 1 1 1 1 (1:Rat) physicalMark p=
-        AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2 := by decide
+        AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2 := by decide +kernel
 
 theorem entry_regular (p : AbsoluteAggregates.AggregateIndex) :
     At ctx (boundaryEntries p) (AbsoluteAggregates.aggregate ActualCore.markFactor p.1 p.2) := by

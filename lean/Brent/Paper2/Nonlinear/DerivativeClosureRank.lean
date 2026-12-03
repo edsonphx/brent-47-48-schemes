@@ -74,7 +74,7 @@ theorem graph_cubic_nonzero :
 
 /-- All interior, ruling and diagonal templates are now assembled
 in the exact original weighted 160-column graph rank system. -/
-theorem graph_oddSlice_derivative_zero (h : Fin 2)
+theorem graph_oddSlice_weighted_rows (h : Fin 2)
     (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
       (graphRoot o) (graphOther o))
     (hR : (R (physicalBase o).physical 1).det≠0)
@@ -96,8 +96,11 @@ theorem graph_oddSlice_derivative_zero (h : Fin 2)
       (other g)).map (Polynomial.evalRingHom (graphOther o))=0)
     (hArchive : ∀ g : Fin 2,ArchiveAxisBinding (physicalBase o)
       (graphRoot o) (graphOther o) h g)
-    (g : Fin 2) :
-    GraphRankElimination.crossDerivative o h g=0 := by
+    (g : Fin 2) (i : Fin 96) :
+    polyCubic (physicalData (physicalBase o) (graphRoot o) (graphOther o)) ∣
+      ∑ j : Fin 160, GraphRankElimination.crossDerivative o h g j •
+        WeightedCrossRank.weightedRow
+          (physicalData (physicalBase o) (graphRoot o) (graphOther o)) g i j := by
   let b := physicalBase o
   let l := graphRoot o
   let m := graphOther o
@@ -116,9 +119,6 @@ theorem graph_oddSlice_derivative_zero (h : Fin 2)
     rw [GraphRankElimination.crossDerivative]
     change actualDerivativeVector b (GraphRankJet.p o) l m h g=_
     rw [← graph_ratio o]
-  apply GraphRankCross.graph_cross_weighted_kernel o g
-  rw [GraphRankPhysical.actual_cross_data]
-  intro i
   by_cases hi : i.val<48
   · let t : Fin 48 := ⟨i.val,hi⟩
     have ht : (⟨t.val,by have hh := t.isLt; omega⟩ : Fin 96)=i := by
@@ -149,6 +149,36 @@ theorem graph_oddSlice_derivative_zero (h : Fin 2)
       rw [hv]
       exact oddSlice_diagonal_row_from_reduced_tangent b l m 0 0 h g
         hDiag hGraph hDegree s t
+
+/-- Consume the same weighted rows with the original graph rank certificate. -/
+theorem graph_oddSlice_derivative_zero (h : Fin 2)
+    (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o))
+    (hR : (R (physicalBase o).physical 1).det≠0)
+    (hO : (Om (physicalBase o).physical).det≠0)
+    (hConst : ∀ g : Fin 2,ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h g=0)
+    (hDegree : ∀ s i j,
+      let n := movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) h s i j
+      n.ccc=0 ∧ n.ccd=0 ∧ n.cdd=0 ∧ n.ddd=0)
+    (hDiag : ∀ s i j, (CubicReduction.eval
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) h s i j)
+      (diagonalChartJet (physicalBase o) (graphRoot o) (graphOther o))
+      (diagonalChartJet (physicalBase o) (graphOther o) (graphRoot o))).snd=0)
+    (hCommonL : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) h g
+      (other g)).map (Polynomial.evalRingHom (graphRoot o))=0)
+    (hCommonM : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) h g
+      (other g)).map (Polynomial.evalRingHom (graphOther o))=0)
+    (hArchive : ∀ g : Fin 2,ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) h g)
+    (g : Fin 2) :
+    GraphRankElimination.crossDerivative o h g=0 := by
+  apply GraphRankCross.graph_cross_weighted_kernel o g
+  rw [GraphRankPhysical.actual_cross_data]
+  exact graph_oddSlice_weighted_rows o h op hR hO hConst hDegree hDiag
+    hCommonL hCommonM hArchive g
 
 theorem graph_first_derivative_zero
     (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))

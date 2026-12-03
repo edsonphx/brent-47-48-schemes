@@ -1,0 +1,27 @@
+{
+  "branch": "lean/pair-chart-symbolic-jets",
+  "source_tip": "26b794ccf5e9d42e3e21c8e990f56496059f1a9b",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "0498701018417397aacb6f807531dd41d0d6f979",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 7,
+  "file_disposition_counts": {
+    "already_represented_exact": 2,
+    "represented_by_retained_source": 5
+  },
+  "evidence_ids": [
+    "010-23",
+    "031-41",
+    "031-42",
+    "031-43",
+    "010-46",
+    "031-44",
+    "011-07"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

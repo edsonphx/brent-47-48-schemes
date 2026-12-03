@@ -128,7 +128,7 @@ theorem correction_regular (j : Fin 3) :
         Matrix.head_cons,Matrix.head_fin_const] <;> reg
     · exact slot_regular o i (Fin.ofNat 4 j.val)
   · exact denominator_regular o
-  · decide
+  · decide +kernel
 
 theorem boundary_regular (i : Fin 3) :
     MatAt (ctx o) (boundaryVector base i) (boundaryVector anchor i) := by
@@ -208,7 +208,7 @@ theorem mixing_regular :
     · exact correction_regular o 2
 
 theorem mixing_archive : ∀ i : Fin 3, ∀ j : Fin 4,
-    mixing anchor (gauge anchor) (correction anchor) i j=OddJet.mix i j := by decide
+    mixing anchor (gauge anchor) (correction anchor) i j=OddJet.mix i j := by decide +kernel
 
 theorem mixing_binding :
     MatAt (ctx o) (mixing base (gauge base) (correction base)) OddJet.mix := by

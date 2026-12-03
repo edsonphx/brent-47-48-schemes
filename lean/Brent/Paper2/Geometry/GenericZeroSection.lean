@@ -52,7 +52,6 @@ theorem g1_regular : At ctx (ActualGraph.g1 b.A b.T b.z b.y)
     | decide
 
 theorem graphOpen : GraphOpen b := by
-  obtain ⟨hB,hBo,hV,hVo,hJ,hh,hd,ha,hbv,hlv⟩ := gauge_regular
   have hF : At ctx (GraphReflection.F b.physical) (GraphReflection.F b₀.physical) := by
     have hA := A_regular
     have hT := T_regular
@@ -92,15 +91,9 @@ theorem graphOpen : GraphOpen b := by
       | exact RegularAt.one _
       | exact RegularAt.zero _
   exact ⟨generic_unitOpen,
-    scalar_ne (RegularAt.add ctx A_regular T_regular) (by decide),
     scalar_ne (RegularAt.sub ctx A_regular T_regular) (by decide),
     scalar_ne (RegularAt.add ctx T_regular (RegularAt.one ctx)) (by decide),
-    scalar_ne g1_regular (by decide),
-    determinant_ne graph_regular (by decide),
-    determinant_ne oddGraph_regular (by decide),
-    scalar_ne hF (by decide),scalar_ne hN (by decide),
-    determinant_ne (matrix_mul ctx hV hJ) (by decide),
-    determinant_ne (matrix_mul ctx hVo hJ) (by decide)⟩
+    scalar_ne hF (by decide),scalar_ne hN (by decide)⟩
 
 theorem B01_ne : (gauge b).B 0 1≠0 :=
   scalar_ne (gauge_regular.1 0 1) (by decide)

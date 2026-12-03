@@ -152,8 +152,8 @@ theorem weighted_reduced (b : Base K) :
   have hp10 := reduced_pairing b 1 0
   have hp11 := reduced_pairing b 1 1
   have hp01 := reduced_pairing b 0 1
-  have hc0 : (Fin.castLE (by decide : 2 ≤ 4) (0 : Fin 2) : Fin 4)=0 := by decide
-  have hc1 : (Fin.castLE (by decide : 2 ≤ 4) (1 : Fin 2) : Fin 4)=1 := by decide
+  have hc0 : (Fin.castLE (by decide : 2 ≤ 4) (0 : Fin 2) : Fin 4)=0 := by decide +kernel
+  have hc1 : (Fin.castLE (by decide : 2 ≤ 4) (1 : Fin 2) : Fin 4)=1 := by decide +kernel
   rw [hc0] at hp10
   rw [hc1] at hp11 hp01
   have hm : sourceRow b 1*sourceMatrix b 0+sourceRow b 0*sourceMatrix b 1=

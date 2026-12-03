@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.RulingMatrixData
 import Brent.Paper2.Nonlinear.DonorReferenceAlgebra
 import Brent.Paper2.Nonlinear.RulingDeterminant
 import Brent.Paper2.Nonlinear.CubicBalance
@@ -115,16 +116,11 @@ theorem remainder_actual1 (b : GraphBase K) (u : UnitOpen b.physical)
   field_simp [hc]
   ring
 
-def rulingMatrix (b : GraphBase K) : M2 (K:=K) :=
-  let t := (gauge b).tg 1 1
-  let e := -(gauge b).tg 1 0
-  !![t,b.A*e;e,t-cg b.physical*e]
-
 theorem ruling_vector (b : GraphBase K) (h : (rulingMatrix b).det≠0) :
     (rulingMatrix b).mulVec (ruling b (gauge b))=quarticRemainder b := by
   change (rulingMatrix b).mulVec
     ((inv (rulingMatrix b)).mulVec (quarticRemainder b))=_
-  rw [← Matrix.mulVec_mulVec,inv_right _ h,Matrix.one_mulVec]
+  rw [Matrix.mulVec_mulVec,inv_right _ h,Matrix.one_mulVec]
 
 theorem boundary_weighted (b : GraphBase K) (u : GraphOpen b) (a c : K)
     (h : ratioDen b.physical*c=ratioNum b.physical*a) :

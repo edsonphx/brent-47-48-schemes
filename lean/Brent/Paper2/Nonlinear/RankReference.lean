@@ -134,23 +134,23 @@ theorem ratio_regular :
   ModularRegularAt.div (ctx o) (ruling_regular o 1) (ruling_regular o 0) (by decide)
 
 -- These are source evaluations, not assumptions about the witness.
-theorem A_binding : anchor.physical.A=CrossRuling.A := by decide
-theorem cg_binding : PhysicalSource.cg anchor.physical=CrossRuling.cg := by decide
-theorem ratio_binding : rulingRatio anchor=CrossRuling.p := by decide
+theorem A_binding : anchor.physical.A=CrossRuling.A := by decide +kernel
+theorem cg_binding : PhysicalSource.cg anchor.physical=CrossRuling.cg := by decide +kernel
+theorem ratio_binding : rulingRatio anchor=CrossRuling.p := by decide +kernel
 
 theorem receiver_binding : ∀ h i j : Fin 4,
     PhysicalSource.R anchor.physical h (Fin.ofNat 8 i.val)
       (Fin.ofNat 8 j.val)=CrossRuling.R h (Fin.ofNat 8 i.val)
-      (Fin.ofNat 8 j.val) := by decide
+      (Fin.ofNat 8 j.val) := by decide +kernel
 
 theorem receiver_all_entries : ∀ h : Fin 4, ∀ i j : Fin 8,
-    PhysicalSource.R anchor.physical h i j=CrossRuling.R h i j := by decide
+    PhysicalSource.R anchor.physical h i j=CrossRuling.R h i j := by decide +kernel
 
 theorem omega_all_entries : ∀ i j : Fin 8,
-    PhysicalSource.Om anchor.physical i j=CrossRuling.Om i j := by decide
+    PhysicalSource.Om anchor.physical i j=CrossRuling.Om i j := by decide +kernel
 
 theorem weighted_all_entries : ∀ i j : Fin 8,
-    weightedZ anchor i j=CrossRuling.Z i j := by decide
+    weightedZ anchor i j=CrossRuling.Z i j := by decide +kernel
 
 theorem second_regular :
     At (ctx o) secondRoot (CrossRuling.mu o) := by
@@ -159,7 +159,7 @@ theorem second_regular :
   have hp := ratio_regular o
   have hl := first_regular o
   have hden : 1+rulingRatio anchor*CrossRuling.ell o ≠ 0 := by
-    fin_cases o <;> decide
+    fin_cases o <;> decide +kernel
   have hm : At (ctx o) secondRoot
       (companion anchor.A (PhysicalSource.cg anchor.physical)
         (rulingRatio anchor) (CrossRuling.ell o)) := by
@@ -240,12 +240,12 @@ theorem anchor_ref_entries : ∀ t : Fin 2, ∀ e : Fin 2, ∀ i j : Fin 8,
     refR anchor a i j=b.r i j ∧
     refU anchor a i j=b.u i j ∧
     refJ0 anchor a i j=b.j0 i j ∧
-    refJ1 anchor a i j=b.j1 i j := by decide
+    refJ1 anchor a i j=b.j1 i j := by decide +kernel
 
 theorem anchor_ref_scalars : ∀ t : Fin 2, ∀ e : Fin 2,
     let a := if e=0 then CrossRuling.ell t else CrossRuling.mu t
     let b := CrossRuling.ref a
-    refS anchor a=b.s ∧ refB anchor a=b.b := by decide
+    refS anchor a=b.s ∧ refB anchor a=b.b := by decide +kernel
 
 theorem anchor_ref_binding (t e : Fin 2) :
     let a := if e=0 then CrossRuling.ell t else CrossRuling.mu t

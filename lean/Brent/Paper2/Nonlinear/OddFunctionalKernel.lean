@@ -53,7 +53,7 @@ def entries : Array F := #[
 
 def nullVector (j : Fin 448) : F := entries.getD j.val 0
 
-theorem normalized : nullVector 0 = 1 := by decide
+theorem normalized : nullVector 0 = 1 := by decide +kernel
 
 def retained (v : Fin 448 → F) : Prop :=
   ∀ i : Fin 1504, i.val < 1472 → OddRuling.operator.mulVec v i = 0
@@ -61,7 +61,7 @@ def retained (v : Fin 448 → F) : Prop :=
 /-- Direct residual certificate against every retained row, including
 the rows not selected in development contributor's minor. -/
 theorem null_retained : retained nullVector := by
-  decide
+  decide +kernel
 
 theorem null_nonzero : nullVector ≠ 0 := by
   intro h
@@ -76,7 +76,7 @@ theorem null_support (j : Fin 448) :
         (j.val / 16 % 7 = 0 ∨ j.val / 16 % 7 = 1 ∨
          j.val / 16 % 7 = 3 ∨ j.val / 16 % 7 = 4)) := by
   revert j
-  decide
+  decide +kernel
 
 theorem null_cubic (j : Fin 448) (hj : 5 ≤ j.val / 16 % 7) :
     nullVector j = 0 := by
@@ -86,7 +86,7 @@ theorem null_cubic (j : Fin 448) (hj : 5 ≤ j.val / 16 % 7) :
 
 theorem selected_retained :
     ∀ i : Fin 448, i.val < 447 → (OddRuling.selected i).val < 1472 := by
-  decide
+  decide +kernel
 
 /-- The first 447 selected rows suffice. Keeping this predicate separate
 from the full retained operator avoids requiring all 1472 rows when

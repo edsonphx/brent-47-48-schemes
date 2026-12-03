@@ -5,6 +5,6 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem aug_at47_steps : ∀ i : Fin 2257, checkStep 2 (augmentedOriginal .at47) (augmentedTrace .at47) i = true := by decide
+theorem aug_at47_steps : ∀ i : Fin 2257, checkStep 2 (augmentedOriginal .at47) (augmentedTrace .at47) i = true := by decide +kernel
 
 end Brent.Paper2

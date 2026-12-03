@@ -13,17 +13,17 @@ set_option maxHeartbeats 0
 
 theorem dps_slice_1_0 :
     ∀ b c : MatEntry, dps48Int.entry (1, 0) b c =
-      16 * matrixMultiplicationEntry Int (1, 0) b c := by decide
+      16 * matrixMultiplicationEntry Int (1, 0) b c := by decide +kernel
 
 theorem dps_slice_1_1 :
     ∀ b c : MatEntry, dps48Int.entry (1, 1) b c =
-      16 * matrixMultiplicationEntry Int (1, 1) b c := by decide
+      16 * matrixMultiplicationEntry Int (1, 1) b c := by decide +kernel
 
 theorem dps_slice_1_2 :
     ∀ b c : MatEntry, dps48Int.entry (1, 2) b c =
-      16 * matrixMultiplicationEntry Int (1, 2) b c := by decide
+      16 * matrixMultiplicationEntry Int (1, 2) b c := by decide +kernel
 
 theorem dps_slice_1_3 :
     ∀ b c : MatEntry, dps48Int.entry (1, 3) b c =
-      16 * matrixMultiplicationEntry Int (1, 3) b c := by decide
+      16 * matrixMultiplicationEntry Int (1, 3) b c := by decide +kernel
 end Brent.Paper2

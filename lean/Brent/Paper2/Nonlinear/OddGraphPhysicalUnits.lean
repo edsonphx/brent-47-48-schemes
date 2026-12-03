@@ -22,7 +22,7 @@ theorem odd_eta_anchor_ne :
       OddRankSource.anchor.T OddRankSource.anchor.s
       OddRankSource.anchor.r OddRankSource.anchor.z
       OddRankSource.anchor.physical.w ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem generic_eta_den_nonzero :
     EtaDivisionData.etaDen base.physical ≠ 0 := by

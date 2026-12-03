@@ -1,4 +1,5 @@
 import Brent.Paper2.DPS48Closure
+import Brent.Paper2.Geometry.MarkedRegularity
 import Brent.Paper2.Residual.ActualPhysicalClosure
 
 namespace Brent.Paper2.DPS48Release
@@ -19,3 +20,4 @@ end Brent.Paper2.DPS48Release
 #print axioms Brent.Paper2.dps48_receiving_compatible
 #print axioms Brent.Paper2.dps48_local_dimension
 #print axioms Brent.Paper2.dps48_dimension_and_jacobian
+#print axioms Brent.Paper2.dps48_regular

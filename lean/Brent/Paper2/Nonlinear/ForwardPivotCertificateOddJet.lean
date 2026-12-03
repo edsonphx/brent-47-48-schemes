@@ -45,13 +45,13 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem oddJet_pivot_check0 :
     pivotCheck 448 ((OddJet.operator 0).submatrix oddJetRows id) = true := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem oddJet_pivot_check1 :
     pivotCheck 448 ((OddJet.operator 1).submatrix oddJetRows id) = true := by
-  decide
+  decide +kernel
 
 theorem oddJet_kernel_zero (o : Fin 2) (v : Fin 448 → F)
     (hv : (OddJet.operator o).mulVec v = 0) : v = 0 := by

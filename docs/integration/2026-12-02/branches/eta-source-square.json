@@ -1,0 +1,25 @@
+{
+  "branch": "lean/eta-source-square",
+  "source_tip": "7a2002eb68154750ccbe32626fcc6ee1f17d0c29",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "1f485bc875ba80502b835ccfee01fbc51df84b53",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "represented_by_retained_source": 1,
+    "already_represented_exact": 4
+  },
+  "evidence_ids": [
+    "018-06",
+    "018-07",
+    "018-08",
+    "018-09",
+    "018-10"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

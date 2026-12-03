@@ -7,12 +7,12 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 theorem source_integral : ∀ j : Fin 499, ∀ k : Fin 2304,
-    (sourceEntry j k).den=1 := by decide
+    (sourceEntry j k).den=1 := by decide +kernel
 
-theorem source_steps : ∀ i : Fin 499, checkStep 3 sourceRow sourceTrace i=true := by decide
-theorem source_pivots : ∀ i : Fin 499, checkPivot 3 sourceTrace i=true := by decide
-theorem source_cover : ∀ i : Fin 499, checkCover sourceTrace i=true := by decide
-theorem source_order : ∀ i : Fin 498, checkOrder sourceTrace i=true := by decide
+theorem source_steps : ∀ i : Fin 499, checkStep 3 sourceRow sourceTrace i=true := by decide +kernel
+theorem source_pivots : ∀ i : Fin 499, checkPivot 3 sourceTrace i=true := by decide +kernel
+theorem source_cover : ∀ i : Fin 499, checkCover sourceTrace i=true := by decide +kernel
+theorem source_order : ∀ i : Fin 498, checkOrder sourceTrace i=true := by decide +kernel
 
 theorem source_mod3 :
     Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range

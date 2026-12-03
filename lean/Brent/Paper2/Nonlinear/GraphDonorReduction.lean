@@ -34,7 +34,7 @@ theorem graph_resolvent (b : GraphBase K) (u : UnitOpen b.physical)
     (hS : (shift (X b) l).det≠0) :
     ActualOddInfinity.resolventNorm b l=shift (X b) m := by
   have he : ActualOddInfinity.resolventNorm b l*D b.physical 1=
-      refU b l := PhysicalReference.resolvent_binding b u hd l hL hS
+      refU b l := PhysicalReference.resolvent_binding b u hd l hL
   rw [graph_U_factor b u hd l m hs hp hL] at he
   have hh := congrArg (fun M : M8 (K:=K) => M*inv (D b.physical 1)) he
   simpa only [mul_assoc,inv_right _ hd,mul_one] using hh

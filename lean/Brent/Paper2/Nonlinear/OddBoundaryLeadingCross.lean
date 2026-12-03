@@ -46,7 +46,7 @@ theorem cross_leading (s : Source K) (v : Input K)
     commute_inverse _ _ (resolventNorm_unit s.base l hQ hl)
       (resolventNorm_commutes s.base l B hl hBX)
   have hu : refU s.base m = A*M :=
-    (PhysicalReference.resolvent_binding s.base u hd m hLm hm).symm
+    (PhysicalReference.resolvent_binding s.base u hd m hLm).symm
   have hb : leading s v l m c d h = B*M :=
     leading_binding s v l m c d h hd hq
   have hj : M*refJ1 s.base l = refB s.base l • E :=

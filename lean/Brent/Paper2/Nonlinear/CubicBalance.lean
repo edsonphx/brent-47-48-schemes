@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
 import Brent.Paper2.Nonlinear.EvenBlockAlgebra
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.SourceResolvent
@@ -33,14 +34,6 @@ theorem balanced_intertwiner (A N : M8 (K:=K)) (hA : even A)
   unfold balanced
   change (blockAt A 0 0).det=(blockAt A 1 1).det
   exact mul_right_cancel₀ hN (hd.trans (mul_comm _ _))
-
-theorem donorRefUnit (b : GraphBase K) (u : UnitOpen b.physical)
-    (hδ : DonorAlgebra.delta b.physical≠0) : (D b.physical 1).det≠0 := by
-  have h := congrArg Matrix.det (DonorAlgebra.reference_right b.physical u hδ)
-  rw [Matrix.det_mul,Matrix.det_one] at h
-  intro hz
-  rw [hz,zero_mul] at h
-  exact zero_ne_one h
 
 theorem even_X (b : GraphBase K) (hd : (D b.physical 1).det≠0) : even (X b) := by
   rw [X,cache_eq]
@@ -104,5 +97,56 @@ theorem balanced_receiver_pencil (b : Base K) (u : UnitOpen b) (x y : K) :
     (block_receiver b 1 (by decide)).1,(block_receiver b 1 (by decide)).2]
   simpa [receiver,pair,SourceEvenDet.recvRaw,smul_smul,add_comm] using
     SourceEvenDet.receiver_raw_pencil b u (y*(-b.A⁻¹)) x
+
+/-- Physical parity of the original normalized even operator is
+independent of reference regularity. -/
+theorem even_X_total (b : GraphBase K) : even (X b) := by
+  rw [X,cache_eq]
+  exact even_mul (donor_even _ 0 (by decide))
+    (even_inv_total (donor_even _ 1 (by decide)))
+
+theorem even_Q_total (b : GraphBase K) : even (Q b) := by
+  rw [Q,cache_eq]
+  exact even_sub (even_sub (even_mul (even_X_total b) (even_X_total b))
+    (even_smul _ (even_X_total b))) (even_smul _ even_one)
+
+theorem even_S_total (s : Source K) (v : Input K) : even (S s v) := by
+  rw [S,cache_eq]
+  exact even_add (even_Q_total s.base)
+    (even_smul _ (even_sub (even_smul _ even_one)
+      (even_smul _ (even_X_total s.base))))
+
+/-- The original donor source condition suffices for this commutation;
+no reference unit is used or recovered. -/
+theorem X_commutes_of_source (b : GraphBase K) (u : UnitOpen b.physical) :
+    Commute (intertwiner b) (X b) := by
+  rw [intertwiner,X,cache_eq]
+  exact DonorAlgebra.physical_commutes_of_source b.physical u 2 0
+
+theorem Q_commutes_of_source (b : GraphBase K) (u : UnitOpen b.physical) :
+    Commute (intertwiner b) (Q b) := by
+  have h := X_commutes_of_source b u
+  rw [Q,cache_eq]
+  exact ((h.mul_right h).sub_right (commute_smul _ _ _ h)).sub_right
+    (commute_smul _ _ _ (commute_one _))
+
+theorem S_commutes_of_source (s : Source K) (v : Input K)
+    (u : UnitOpen s.base.physical) : Commute (intertwiner s.base) (S s v) := by
+  rw [S,cache_eq]
+  exact (Q_commutes_of_source s.base u).add_right
+    (commute_smul _ _ _ ((commute_smul _ _ _ (commute_one _)).sub_right
+      (commute_smul _ _ _ (X_commutes_of_source s.base u))))
+
+/-- The actual nonzero intertwiner block remains the cancellation input
+for determinant balance. No independent donor reference unit is required. -/
+theorem balanced_Q_of_source (b : GraphBase K) (u : UnitOpen b.physical)
+    (hN : (blockAt (intertwiner b) 0 1).det≠0) : balanced (Q b) :=
+  balanced_intertwiner _ _ (even_Q_total b) hN (Q_commutes_of_source b u).symm
+
+theorem balanced_S_of_source (s : Source K) (v : Input K)
+    (u : UnitOpen s.base.physical)
+    (hN : (blockAt (intertwiner s.base) 0 1).det≠0) : balanced (S s v) :=
+  balanced_intertwiner _ _ (even_S_total s v) hN
+    (S_commutes_of_source s v u).symm
 
 end Brent.Paper2.Nonlinear.Receiving.CubicBalance

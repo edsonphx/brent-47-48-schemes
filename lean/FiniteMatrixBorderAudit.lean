@@ -1,0 +1,3 @@
+import Brent.LinearAlgebra.FiniteMatrixBorder
+
+#print axioms Brent.LinearAlgebra.FiniteMatrixBorder.eq_of_leading_and_border

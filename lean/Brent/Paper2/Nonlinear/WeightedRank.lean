@@ -26,7 +26,7 @@ def weightReceipt (o : Fin 2) : Fin 20 → F :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem sample_weight_receipt : ∀ o i, sampleWeight o i = weightReceipt o i := by
-  decide
+  decide +kernel
 
 /-- The boundary templates use sample zero, not a fabricated
 extra weight. All 1008 rows, including the 48 boundary rows,

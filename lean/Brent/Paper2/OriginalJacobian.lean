@@ -1,13 +1,11 @@
 import Brent.Paper2.Jacobian
+import Brent.Paper2.DPS48Coordinates
 
 /-! The integral Jacobian and its exact column scaling to the original
 ordered rational DPS48 decomposition. These definitions do not depend on
 any numerical rank certificate. -/
 namespace Brent.Paper2
 open scoped BigOperators
-
-abbrev V48 := Variable Vertex Term48
-abbrev E48 := EquationIndex Vertex
 
 def JInt : Matrix E48 V48 Int :=
   fun e x => dps48Int.jacobianColumn x e.1 e.2.1 e.2.2

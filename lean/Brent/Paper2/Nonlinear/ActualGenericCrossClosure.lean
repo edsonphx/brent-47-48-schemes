@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.ActualGenericCrossRows
+import Brent.Paper2.Nonlinear.GenericCrossRank128
 import Brent.Paper2.Nonlinear.MarkedDescentFinal
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsCubic
 

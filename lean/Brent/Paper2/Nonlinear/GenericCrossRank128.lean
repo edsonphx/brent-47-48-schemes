@@ -1,5 +1,7 @@
-import Brent.Paper2.Nonlinear.OddRankActual
-import Brent.Paper2.Nonlinear.RankCoefficient
+import Brent.Paper2.Nonlinear.GenericCrossRank128Minor
+import Brent.Paper2.Nonlinear.Cross128Certificate0
+import Brent.Paper2.Nonlinear.Cross128Certificate1
+import Brent.Paper2.Residual.GaussianInverseCorrectness
 
 /-! C195-F, GENERIC restricted cross rank. The 160-column graph
 derivative system must not be used at a generic moving root.
@@ -17,114 +19,36 @@ open MvPolynomial CrossPolynomialOperator
 open OddRankSource
 local instance : Fact (Nat.Prime 1013) := ⟨by decide⟩
 
-def axisColumn (i : Fin 32) : Fin 160 :=
-  ⟨if i.val<16 then i.val else 80+i.val,by
-    have hi := i.isLt
-    split <;> omega⟩
+/-- A kernel-checked left inverse of each restricted minor. -/
+theorem restricted_left_inverse (g : Fin 2) :
+    ∃ B : OddRuling.M 128, B * restrictedMinor g = 1 := by
+  have hg := g.isLt
+  by_cases h : g.val = 0
+  · have hg0 : g = 0 := Fin.ext h
+    subst hg0
+    exact ⟨Witness0.leftInverse, by
+      rw [Witness0.minor_eq_table]
+      exact Witness0.left_inverse_mul⟩
+  · have hg1 : g = 1 := Fin.ext (by omega)
+    subst hg1
+    exact ⟨Witness1.leftInverse, by
+      rw [Witness1.minor_eq_table]
+      exact Witness1.left_inverse_mul⟩
 
-def selected : Fin 128 → Fin 576 := ![0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,240,241,242,243,244,245,246,247,248,249,250,251,256,257,258,259,288,289,290,291,292,293,294,295,296,297,298,299]
-
--- Use explicit zero coordinates instead of choosing arbitrary
--- diagonal parameters; the two unused fields do not enter any row.
-def view {R : Type*} [Zero R] (a : OddRankPolynomial.Data R) : Data R :=
-  ⟨a.left,a.right,0,0⟩
-
-def witness : Data E := view OddRankWitness.witness
-
-def coords (i : Fin 160) : E × E :=
-  if h : i.val<128 then
-    OddRuling.points ⟨(selected ⟨i.val,h⟩).val/48,by
-      have hi := (selected ⟨i.val,h⟩).isLt
-      omega⟩
-  else OddRuling.points 0
-
-def rowIndex (i : Fin 160) : Fin 80 :=
-  ⟨if h : i.val<128 then (selected ⟨i.val,h⟩).val%48
-    else 48+i.val-128,by
-      have hi := i.isLt
-      split
-      · have hh := Nat.mod_lt (selected ⟨i.val,‹i.val<128›⟩).val (by decide : 0<48)
-        omega
-      · omega⟩
-
-def point (i : Fin 160) : Fin 2 → E := ![(coords i).1,(coords i).2]
-
-def row80 {R : Type*} [CommRing R] (a : Data R) (g : Fin 2)
-    (c d : R) (i : Fin 80) (k : Fin 160) : R :=
-  if h : i.val<48 then row a g c d ⟨i.val,by omega⟩ k
-  else if k=axisColumn ⟨i.val-48,by have hi := i.isLt; omega⟩ then 1 else 0
-
-def polyRow80 {R : Type*} [CommRing R] (a : Data R) (g : Fin 2)
-    (i : Fin 80) (k : Fin 160) : MvPolynomial (Fin 2) R :=
-  if h : i.val<48 then polyRow a g ⟨i.val,by omega⟩ k
-  else if k=axisColumn ⟨i.val-48,by have hi := i.isLt; omega⟩ then 1 else 0
-
-theorem eval_row80 {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (a : Data R) (g : Fin 2) (c d : S)
-    (i : Fin 80) (k : Fin 160) :
-    eval ![c,d] (MvPolynomial.map f (polyRow80 a g i k))=
-      row80 (a.map f) g c d i k := by
-  unfold polyRow80 row80
-  split
-  · rw [dif_pos ‹i.val<48›,eval_polyRow]
-  · rw [dif_neg ‹¬i.val<48›]
-    split <;> simp
-
-theorem map_row80 {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (a : Data R) (g : Fin 2) (i : Fin 80) (k : Fin 160) :
-    MvPolynomial.map f (polyRow80 a g i k)=polyRow80 (a.map f) g i k := by
-  unfold polyRow80
-  split
-  · rw [dif_pos ‹i.val<48›,RankCoefficient.map_poly_row]
-  · rw [dif_neg ‹¬i.val<48›]
-    split <;> simp
-
-def retained (i : Fin 128) : Fin 160 :=
-  ⟨if i.val < 80 then i.val + 16 else i.val + 32, by
-    have h := i.isLt
-    split <;> omega⟩
-
-def splitColumn (j : Fin 160) : Fin 128 ⊕ Fin 32 :=
-  if h : j.val < 16 then
-    .inr ⟨j.val, by omega⟩
-  else if h' : j.val < 96 then
-    .inl ⟨j.val - 16, by omega⟩
-  else if h'' : j.val < 112 then
-    .inr ⟨j.val - 80, by omega⟩
-  else
-    .inl ⟨j.val - 32, by have hj := j.isLt; omega⟩
-
-theorem partition_left : Function.LeftInverse splitColumn
-    (Sum.elim retained axisColumn) := by decide
-
-theorem partition_right : Function.RightInverse splitColumn
-    (Sum.elim retained axisColumn) := by decide
-
-def partition : (Fin 128 ⊕ Fin 32) ≃ Fin 160 :=
-  ⟨Sum.elim retained axisColumn, splitColumn, partition_left, partition_right⟩
-
-theorem selected_injective : Function.Injective selected := by decide
-
-def restrictedMinor (g : Fin 2) : OddRuling.M 128 :=
-  OddRuling.cache fun i k =>
-    row80 witness g (coords ⟨i.val, by omega⟩).1
-      (coords ⟨i.val, by omega⟩).2
-      (rowIndex ⟨i.val, by omega⟩) (retained k)
-
-def restrictedInverse (g : Fin 2) : OddRuling.M 128 :=
-  OddRuling.inv (restrictedMinor g)
-
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+/-- The original Gaussian inverse is a left inverse. The elimination is not
+run in the kernel: its correctness theorem is applied to the certificate. -/
 theorem restricted_inverse_entries : ∀ g : Fin 2, ∀ i j : Fin 128,
     (restrictedInverse g * restrictedMinor g) i j =
-      (1 : OddRuling.M 128) i j := by decide
+      (1 : OddRuling.M 128) i j := by
+  intro g i j
+  obtain ⟨B, hB⟩ := restricted_left_inverse g
+  have h := Residual.GaussianEliminationStages.inverse_mul_of_left_inverse
+    (restrictedMinor g) B hB
+  exact congrFun (congrFun h i) j
 
 theorem restricted_det_ne (g : Fin 2) : (restrictedMinor g).det ≠ 0 := by
-  intro hz
-  have h := congrArg Matrix.det (Matrix.ext (restricted_inverse_entries g))
-  rw [Matrix.det_mul, hz, mul_zero, Matrix.det_one] at h
-  exact zero_ne_one h
+  obtain ⟨B, hB⟩ := restricted_left_inverse g
+  exact Residual.MatrixCertificate.det_ne_zero_of_left_inverse _ B hB
 
 theorem restricted_entry (g : Fin 2) (i k : Fin 128) :
     restrictedMinor g i k =
@@ -189,8 +113,13 @@ theorem residue_kernel (g : Fin 2) (w : Fin 160 → E)
       row80 witness g (coords j).1 (coords j).2 (rowIndex j)
         (retained k) * w (retained k)) = 0 at hp
     simpa only [restricted_entry, j] using hp
-  have hz := Closure.mulVec_zero_of_unit_det (restrictedMinor g)
-    (Ne.isUnit (restricted_det_ne g)) _ hr
+  obtain ⟨B, hB⟩ := restricted_left_inverse g
+  have hz : (fun k => w (retained k)) = 0 := by
+    calc
+      (fun k => w (retained k)) = (B * restrictedMinor g).mulVec (fun k => w (retained k)) := by
+        rw [hB, Matrix.one_mulVec]
+      _ = 0 := by
+        rw [← Matrix.mulVec_mulVec, hr, Matrix.mulVec_zero]
   funext j
   obtain ⟨k, rfl⟩ := partition.surjective j
   cases k with
@@ -247,7 +176,7 @@ theorem witness_points (i : Fin 160) :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem cubic_nonzero : cubic witness 1 0≠0 := by decide
+theorem cubic_nonzero : cubic witness 1 0≠0 := by decide +kernel
 
 /-- Exact coefficient transfer using only the interior equations
 and the two pure-axis zero conditions. No graph row is retained. -/

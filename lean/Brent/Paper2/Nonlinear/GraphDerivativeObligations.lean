@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphCertificateClosure
 import Brent.Paper2.Nonlinear.DerivativeRepair
+import Brent.Paper2.Nonlinear.DerivativeClosureRank
 import Brent.Paper2.Nonlinear.MarkedDefect1
 
 /-! development contributor, independent graph-to-generic route, pinned to 81751ee.
@@ -36,21 +37,9 @@ theorem diagonalRows_from_reduced_tangent (b : GraphBase K) (l m c d : K)
     (s : Fin 2) (i : Fin 16) :
     (∑ j,CrossPolynomialOperator.row (CrossPolynomialOperator.physicalData b l m)
       g c d (diagonalIndex s i) j*
-        actualDerivativeVector b (PhysicalReference.rulingRatio b) l m h g j)=0 := by
-  let p := PhysicalReference.rulingRatio b
-  let x := Fin.ofNat 8 (4*g.val+i.val/4)
-  let y := Fin.ofNat 8 (4*(CrossPolynomialOperator.other g).val+i.val%4)
-  let n := movingReduced b p l m h s x y
-  obtain ⟨hc,hd,hcc,hcd,hdd⟩ := hGraph s x y
-  have he := derivative_eval n (diagonalChartJet b l m)
-    (diagonalChartJet b m l) hc hd hcc hcd hdd (hDegree s x y)
-  have hz : (CubicReduction.eval n (diagonalChartJet b l m)
-      (diagonalChartJet b m l)).snd=0 := hDiag s x y
-  rw [hz,diagonalChartJet_fst,diagonalChartJet_fst] at he
-  simp_rw [actual_diagonal_row]
-  unfold actualDerivativeVector
-  rw [diagonal_row_action]
-  exact he.symm
+        actualDerivativeVector b (PhysicalReference.rulingRatio b) l m h g j)=0 :=
+  DerivativeClosure.oddSlice_diagonal_row_from_reduced_tangent b l m c d h g
+    hDiag hGraph hDegree s i
 end Diagonal
 
 section Graph
@@ -160,55 +149,9 @@ theorem graph_weighted_rows_of_reduced_tangent
     polyCubic (physicalData (physicalBase o) (graphRoot o) (graphOther o)) ∣
       ∑ j : Fin 160, GraphRankElimination.crossDerivative o 0 g j •
         WeightedCrossRank.weightedRow
-          (physicalData (physicalBase o) (graphRoot o) (graphOther o)) g i j := by
-  let b := physicalBase o
-  let l := graphRoot o
-  let m := graphOther o
-  let p := rulingRatio b
-  let a := physicalData b l m
-  have hs : l+m= -cg b.physical := by
-    rw [← graphCg_binding o]
-    exact RankGraph.graph_sum o
-  have hp : l*m= -b.A := by
-    rw [← graphA_binding o]
-    exact RankGraph.graph_product o
-  have h0 := firstPacked_constant_zero b p l m g op.Qunit (hConst g)
-  have hGraph := graph_constant_coefficients b p l m op hConst
-  have hv : GraphRankElimination.crossDerivative o 0 g=
-      actualDerivativeVector b p l m 0 g := by
-    rw [GraphRankElimination.crossDerivative]
-    change actualDerivativeVector b (GraphRankJet.p o) l m 0 g=_
-    rw [← graph_ratio o]
-  by_cases hi : i.val<48
-  · let t : Fin 48 := ⟨i.val,hi⟩
-    have ht : (⟨t.val,by have hh := t.isLt; omega⟩ : Fin 96)=i := by
-      apply Fin.ext
-      rfl
-    have h := first_interior_weighted_divisibility op hR hO hs hp hDegree g t
-    rw [ht] at h
-    rw [hv]
-    exact first_weighted_derivative_divisibility b p l m g i
-      (graph_cubic_nonzero o) h0 h
-  · apply weight_boundary
-    by_cases hr : i.val<64
-    · let t : Fin 16 := ⟨i.val-48,by omega⟩
-      have ht : rulingIndex t=i := by
-        apply Fin.ext
-        simp [rulingIndex,t] <;> omega
-      rw [← ht]
-      exact actual_graph_ruling_divisibility o op hR hO 0 g
-        (hCommonL g) (hCommonM g) (hArchive g) t
-    · let s : Fin 2 := ⟨(i.val-64)/16,by have hh := i.isLt; omega⟩
-      let t : Fin 16 := ⟨(i.val-64)%16,Nat.mod_lt _ (by decide)⟩
-      have ht : diagonalIndex s t=i := by
-        apply Fin.ext
-        simp [diagonalIndex,s,t] <;> omega
-      rw [← ht]
-      apply GraphConstant.cross_constant_divisibility a g _ (diagonalIndex s t)
-        (by simp [diagonalIndex])
-      rw [hv]
-      exact diagonalRows_from_reduced_tangent b l m 0 0 0 g
-        hDiag hGraph hDegree s t
+          (physicalData (physicalBase o) (graphRoot o) (graphOther o)) g i j :=
+  DerivativeClosure.graph_oddSlice_weighted_rows o 0 op hR hO hConst hDegree hDiag
+    hCommonL hCommonM hArchive g i
 
 /-- The actual graph constants, chart, receiver and pairing are supplied
 by existing theorems. Only the three moving interfaces remain. -/

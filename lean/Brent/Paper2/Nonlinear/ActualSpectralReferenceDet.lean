@@ -64,8 +64,8 @@ theorem mapped_det (f : K →+* A) (M : M4 (K:=K)) :
     (M.map f).det=f M.det := by
   rw [← RingHom.mapMatrix_apply,← RingHom.map_det]
 
-/-- Discharges PencilOpen.refdet for every actual reference on its
-original physical unit open, independently of the cubic or q. -/
+/-- Reference balance also follows directly from the actual Gram
+matrices, independently of the full determinant pencil, cubic or q. -/
 theorem reference_det_equal (f : K →+* A) (b : GraphBase K)
     (u : UnitOpen b.physical) (x : K) (t : A)
     (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0) (hr : b.r≠0)
@@ -85,13 +85,10 @@ theorem reference_det_equal (f : K →+* A) (b : GraphBase K)
   have he := congrArg (fun z : A => f (((block (Lfull b x) 0).det)⁻¹)*z) h
   simpa only [← mul_assoc,hi,one_mul] using he
 
-/-- The old three-premise spectral gate now has only the full
-pencil balance and regularity premises: reference balance is
-proved directly from the actual Gram matrices. -/
+/-- The full pencil balance and scalar regularity construct the
+spectral gate directly, without physical unit or Gram hypotheses. -/
 theorem physical_pencil_open (f : K →+* A) (b : GraphBase K)
-    (u : UnitOpen b.physical) (x y : K) (c d : A)
-    (hd : (D b.physical 1).det≠0) (hc : cgDen b.physical≠0) (hr : b.r≠0)
-    (hR : (refR b x).det≠0) (hL : (Lfull b x).det≠0)
+    (x y : K) (c d : A)
     (hp : (CrossSpectralPencil.pencil
         (CrossPolynomialOperator.block (referenceH f b x c) 0)
         (CrossPolynomialOperator.block (referenceH f b y d) 0)).det=
@@ -101,6 +98,6 @@ theorem physical_pencil_open (f : K →+* A) (b : GraphBase K)
     (hq : Function.Injective (fun z : A => referenceQ f b x c*z)) :
     PencilOpen (referenceH f b x c) (referenceH f b y d)
       (referenceQ f b x c) :=
-  ⟨hp,reference_det_equal f b u x c hd hc hr hR hL,hq⟩
+  ⟨hp,hq⟩
 
 end Brent.Paper2.Nonlinear.Receiving.ActualSpectralReferenceDet

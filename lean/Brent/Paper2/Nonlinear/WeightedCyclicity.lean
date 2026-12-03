@@ -1,5 +1,6 @@
 import Brent.Paper2.MatrixScalarMap
-import Brent.Paper2.Nonlinear.FinalTheoremTwoPencils
+import Brent.Paper2.Nonlinear.MarkedDescentNormalization
+import Brent.Paper2.Residual.ActualReceiverCyclic
 
 /-! development contributor: cyclicity of the actual weighted odd generator at a
 single ordered receiving pencil.  The certificate uses a quadratic
@@ -114,7 +115,7 @@ theorem R_regular : RegularAt.MatAt ctx R R0 :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem L0_nonzero : L0.det≠0 := by
-  decide
+  decide +kernel
 
 theorem L_nonzero : L.det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp (det_unit_of_regular ctx L_regular L0_nonzero)).ne_zero
@@ -135,7 +136,7 @@ theorem krylovNorm_regular : RegularAt.MatAt ctx krylovNorm krylovNorm0 :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem krylovNorm0_nonzero : krylovNorm0.det≠0 := by
-  decide
+  decide +kernel
 
 theorem krylovNorm_nonzero : krylovNorm.det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp

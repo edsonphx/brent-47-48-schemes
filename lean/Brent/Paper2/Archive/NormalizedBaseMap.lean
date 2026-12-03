@@ -89,11 +89,20 @@ theorem marked_inverse :
   funext i
   fin_cases i <;> norm_num [inverse]
 
-/-- The six source-coordinate fractions at the mark really give
-the normalized marked base. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
+private theorem archive_coordinate_mark_factored : ∀ i : Fin 6,
+    let f := NormalizedSection.coordinate i
+    f.scalar * NormalizedSection.factorMarks f.numerator =
+      NormalizedSection.factorMarks f.denominator := by decide +kernel
+
+/-- The six source-coordinate fractions at the mark really give
+the normalized marked base. -/
 theorem archive_coordinate_mark : ∀ i : Fin 6,
-    mark (SectionBinding.N i)=mark (SectionBinding.D i) := by decide
+    mark (SectionBinding.N i)=mark (SectionBinding.D i) := by
+  intro i
+  unfold SectionBinding.N SectionBinding.D
+  rw [NormalizedSection.num_mark, NormalizedSection.den_mark]
+  exact archive_coordinate_mark_factored i
 
 end Brent.Paper2.Archive.NormalizedBaseMap

@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.WeightedCyclicCompletionSingleAxis
+import Brent.Paper2.Nonlinear.WeightedCyclicSingleAxis
 
 /-! The ordered-root axis argument applies to either original odd slice.
 The same fixed-source root swap and the same 128-column characteristic-zero

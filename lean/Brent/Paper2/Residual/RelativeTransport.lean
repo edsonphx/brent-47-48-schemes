@@ -1,6 +1,6 @@
 import Brent.Paper2.Residual.RelativeFrame
 import Brent.Paper2.Residual.RelativeAugmentedChart
-import Brent.Paper2.Nonlinear.ReceivingAnchor
+import Brent.Paper2.Nonlinear.ReceivingAnchorData
 import Brent.Paper2.Nonlinear.RegularAt
 
 /-!
@@ -229,7 +229,7 @@ graph frame. This determinant test uses its original matrix formula. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem lowerGraph_anchor_nonzero :
-    (lowerGraph Receiving.anchorBase).det≠0 := by decide
+    (lowerGraph Receiving.anchorBase).det≠0 := by decide +kernel
 
 /-- Regular lifting of the actual lower graph matrix automatically
 supplies the unit required by the common-total frame. -/

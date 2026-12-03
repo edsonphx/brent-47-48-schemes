@@ -68,7 +68,7 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem pair_jet_binding : ∀ g : Fin 2, ∀ k i j : I,
     RelativePairChart.pair (Brent.Jets.constant Rat) dualNormal g k i j=
-      (⟨T g k i j,normal g k i j⟩ : DualNumber Rat) := by decide
+      (⟨T g k i j,normal g k i j⟩ : DualNumber Rat) := by decide +kernel
 
 def ambientDirection : Vars → Rat :=
   Sum.elim (Sum.elim (fun _ => 0)

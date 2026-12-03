@@ -164,18 +164,18 @@ theorem cyclic8_regular {b : Base K} {q : Base Rat} (h : MarkedPhysical b q) :
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem cyclic4_anchor : (cyclic4 Receiving.anchorBase.physical).det≠0 := by
-  decide
+  decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem cyclic8_anchor : (cyclic8 Receiving.anchorBase.physical).det≠0 := by
-  decide
+  decide +kernel
 
 theorem delta_nonzero (b : Receiving.GraphBase K) (h : Marked b) :
     DonorAlgebra.delta b.physical≠0 := by
   apply ((Matrix.isUnit_iff_isUnit_det _).mp
     (det_unit_of_regular ctx (P_regular (markedPhysical b h) 1) _)).ne_zero
-  decide
+  decide +kernel
 
 theorem cyclic4_unit (b : Receiving.GraphBase K) (h : Marked b) :
     IsUnit (cyclic4 b.physical) :=

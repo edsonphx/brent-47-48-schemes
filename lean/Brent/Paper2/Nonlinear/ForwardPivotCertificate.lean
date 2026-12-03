@@ -107,25 +107,25 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check00 :
     pivotCheck 160 ((CrossRuling.operator 0 0).submatrix (crossRows 0 0) id) = true := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check01 :
     pivotCheck 160 ((CrossRuling.operator 0 1).submatrix (crossRows 0 1) id) = true := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check10 :
     pivotCheck 160 ((CrossRuling.operator 1 0).submatrix (crossRows 1 0) id) = true := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem cross_pivot_check11 :
     pivotCheck 160 ((CrossRuling.operator 1 1).submatrix (crossRows 1 1) id) = true := by
-  decide
+  decide +kernel
 
 /-- Drop-in alternative to CrossRuling.kernel_zero. Unlike the original
 proof, this module does not import any of the four inverse certificates. -/

@@ -78,6 +78,47 @@ def leftCommonJet (h g : Fin 2) :=
     (-(cg (physicalBase o).physical+(physicalBase o).A*rulingRatio (physicalBase o)))
     (graphRoot o) (rootDot (rulingRatio (physicalBase o)) (graphRoot o) (graphOther o))
 
+/-- Descend one original common quadratic from the graph value and
+its full first jet. The nonzero constant of the normalization is
+the only cancellation used. -/
+theorem commonPoly_zero_of_graph_rank_and_binding (h g : Fin 2)
+    (h0 : (actualCommonPoly (physicalBase o) h g
+      (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o))=0)
+    (h1 : (actualCommonPoly (physicalBase o) h g
+      (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphOther o))=0)
+    (hrank : GraphRankElimination.crossDerivative o h g=0)
+    (f : DualNumber (L o))
+    (hf : f.fst≠0)
+    (hbind : leftCommonJet o h g =
+      f • (dj (block (Om (physicalBase o).physical) g) 0 *
+        axisJetBlock (physicalBase o) (GraphRankJet.p o)
+          (graphRoot o) (graphOther o) h g *
+        dj (block (fixedGauge (physicalBase o)) (CrossPolynomialOperator.other g)) 0)) :
+    actualCommonPoly base h g (CrossPolynomialOperator.other g)=0 := by
+  have hs : graphRoot o+graphOther o= -cg (physicalBase o).physical := by
+    rw [← graphCg_binding o]
+    exact RankGraph.graph_sum o
+  have hp : graphRoot o*graphOther o= -(physicalBase o).A := by
+    rw [← graphA_binding o]
+    exact RankGraph.graph_product o
+  have hD : 1+rulingRatio (physicalBase o)*graphRoot o≠0 := by
+    rw [graph_ratio o]
+    exact GraphRankJet.left_den_ne o
+  have ht : ∀ i j, (leftCommonJet o h g i j).snd=0 := by
+    rw [hbind]
+    apply normalized_block_tangent_zero _ _ _ _ hf
+    · intro i j
+      rw [← hbind,leftCommonJet,commonJet_exact]
+      change (actualCommonPoly (physicalBase o) h g
+        (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o)) i j=0
+      rw [h0]
+      rfl
+    · exact axisJetBlock_tangent_zero _ _ _ _ _ _ hrank
+  have hz := actual_zero_of_left_jet (physicalBase o) h g
+    (CrossPolynomialOperator.other g) (graphRoot o) (graphOther o)
+    (GraphRankLocal.distinct o) hs hp hD (h0) (h1) ht
+  exact generic_zero_of_graph_zero o h g (CrossPolynomialOperator.other g) hz
+
 /-- The remaining physical dual identity is deliberately explicit:
 it must bind the actual common quadratic to the actual reduced
 axis, rather than postulating the vanishing of its tangent. -/
@@ -97,29 +138,8 @@ theorem crossZeros_of_graph_rank_and_binding
     MarkedDescentChart.CrossZeros := by
   apply generic_crossZeros_of_commonPoly
   intro h g
-  have hs : graphRoot o+graphOther o= -cg (physicalBase o).physical := by
-    rw [← graphCg_binding o]
-    exact RankGraph.graph_sum o
-  have hp : graphRoot o*graphOther o= -(physicalBase o).A := by
-    rw [← graphA_binding o]
-    exact RankGraph.graph_product o
-  have hD : 1+rulingRatio (physicalBase o)*graphRoot o≠0 := by
-    rw [graph_ratio o]
-    exact GraphRankJet.left_den_ne o
-  have ht : ∀ i j, (leftCommonJet o h g i j).snd=0 := by
-    rw [hbind h g]
-    apply normalized_block_tangent_zero _ _ _ _ (hf h g)
-    · intro i j
-      rw [← hbind h g,leftCommonJet,commonJet_exact]
-      change (actualCommonPoly (physicalBase o) h g
-        (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o)) i j=0
-      rw [h0 h g]
-      rfl
-    · exact axisJetBlock_tangent_zero _ _ _ _ _ _ (hrank h g)
-  have hz := actual_zero_of_left_jet (physicalBase o) h g
-    (CrossPolynomialOperator.other g) (graphRoot o) (graphOther o)
-    (GraphRankLocal.distinct o) hs hp hD (h0 h g) (h1 h g) ht
-  have hg := generic_zero_of_graph_zero o h g (CrossPolynomialOperator.other g) hz
+  have hg := commonPoly_zero_of_graph_rank_and_binding o h g
+    (h0 h g) (h1 h g) (hrank h g) (f h g) (hf h g) (hbind h g)
   rw [hg]
   simp
 

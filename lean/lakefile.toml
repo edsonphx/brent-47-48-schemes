@@ -1,8 +1,15 @@
 name = "brent"
 version = "0.1.0"
-defaultTargets = ["Brent"]
+defaultTargets = ["Brent","GraphCoordinateAxiomAudit","FormalCoordinateFoundationsAudit","LocalGeometryFoundationsAxiomAudit","GermFamilyAudit","BrentAxiomAudit","OriginalFrameDataAudit","PrimeImageSuccessorDimensionAudit","LeftLinearRecurrenceAudit","IdentityPrefixPivotAudit","BorderedMatrixAudit","GaussianEliminationBlocksAudit","GaussianEliminationCompatibilityAudit","GaussianEliminationInvariantAudit","GaussianEliminationMatrixStepAudit","GaussianEliminationPreparationAudit","GaussianEliminationRowEntriesAudit","GaussianEliminationRowsAudit","GaussianEliminationShapeAudit","GaussianEliminationStagesAudit","GaussianInputOutputRowsAudit","GaussianInverseCorrectnessAudit","GaussianPivotAudit","GaussianPivotNormalizationAudit","InverseReplayKernelAudit","MatrixRowOperationsAudit","RelativeMovingRegularAudit","RelativeReceivingRootAudit","PackedNaturalDotAudit","GraphDenominatorUnitsAudit","GraphReferenceUnitsAudit","PhysicalGraphGaugeAudit","GraphFrameDeterminantsAudit","FrameContractionAudit","AdjugatePencilCoefficientsAudit","AdjugatePencilGaugeAudit","RulingGraphAlgebraAudit","RulingGraphDirectionAudit","RulingGraphNumeratorAudit","RulingMatrixUnitsAudit","GraphIntertwinerFoundationsAudit","PhysicalAnchorBindingAudit","RootFreeEvenAudit","PolynomialMatrixExtensionAudit","QuinticCofactorPencilAudit","QuinticCoefficientSamplingAudit","QuarticQuadraticRemainderAudit","QuadraticRemainderUnitsAudit","ActualAnchorAugmentedBorderAudit","ActualAnchorDerivativeEntriesAudit","ActualAnchorNaturalEntryTransportAudit","ActualAnchorNaturalMinorAssemblyAudit","ActualAnchorPhysicalEntryBindingAudit","ActualAnchorPowerTableBindingAudit","ActualAnchorSliceBindingAudit","ActualAnchorWitnessBorderBindingAudit","ActualAnchorWitnessProductAudit","ActualAnchorPhysicalAudit","FormalReceivingNormalizationAudit","ReceivingNormalizationCertificateAudit","PhysicalCoefficientRegularityAudit","ReceivingGaugeAnchorAudit","ReceivingPencilAnchorAudit","RelativeGraphSourceCoreAudit","RelativeSourceCoordinatesAudit","PfaffianCongruenceAudit","AdjugatePencilTranslationAudit","PairedPencilFactorizationAudit","ReceivingAdjugateFrameAudit","ReducedEvenPencilFactorizationAudit","SourceAdjugateFrameAudit","CyclicAlternatingFormsAudit","CyclicBasisTransportAudit","QuadraticTangentReductionAudit","TracefreeQuadraticDivisionAudit","CubicAdjugatePolarizationAudit","AnchorRankAxiomAudit","ArchiveByteBufferAudit","BorderedMatrixNonzeroAudit","FiniteMatrixBorderAudit","GaussianInverseUniquenessAudit","ActualAnchorNaturalMinorCoordinatesAudit","ActualAnchorNaturalMinorDataBindingAudit","ActualAnchorNaturalMinorPowerBindingAudit","ActualAnchorNaturalMinorPowerCertificatesOneAudit","ActualAnchorNaturalMinorPowerCertificatesZeroAudit","ActualAnchorNaturalMinorPowerTablesAudit","ActualAnchorPackedBorderDeterminantAudit","ActualAnchorPhysicalWitnessPackedCastAudit","ActualAnchorResidualInverseAudit","ActualReceiverCyclicAudit","AdjugateCoefficientTraceAudit","AdjugateCubicPolarizationAudit","AnchorGeometryAxiomAudit","ArchiveBoundedIterationAudit","ArchiveBoundedIterationCompositionAudit","BoundaryScalarNormAudit","CertifiedInverseSingularAudit","CrossSpectralPencilAudit","DPS48OrbitKernelAudit","DonorDeterminantSourceCoordinatesAudit","DonorDivisionResidueAudit","DonorDivisionResidueQuotientAudit","DonorDivisionSourceDegreeAudit","DonorIntertwinerReferenceAudit","DonorPencilPolynomialDataAudit","DonorResolventSourceDegreeAudit","DonorResolventSourcePolynomialAudit","EtaAnchorCertificatesAudit","EvenPencilCoreAudit","EvenPencilFrameAudit","FixedRulingDiagonalAudit","GraphCofactorPolarizationAudit","GraphReflectionAudit","MarkedEtaRegularityAudit","MarkedFactorRecoveryAudit","MarkedFiniteRecoveryAudit","MarkedFrameContractionAudit","MatrixAdjugateCoefficientTransferAudit","MatrixCertificateAudit","OddJetInverseAudit","OddJetPackedWitnessAudit","OddRankAlternativeInverseAudit","OrbitDifferentialAudit","OrderedCommonCoverAudit","PackedModularWitnessAudit","PairedPencilAlternatingTransferAudit","PfaffianAdjugateIdentityAudit","PhysicalGraphPolarizationAudit","PhysicalPencilAlternatingTransferAudit","PhysicalReferenceUnitsAudit","PhysicalSourceNaturalityAudit","QuarticCoefficientSamplingAudit","QuarticMatrixSamplingAudit","RangeSumSupportAudit","RationalAnchorSlicesAudit","RationalLocalHomAudit","RationalNormalJacobianAudit","RationalReductionArithmeticAudit","RationalReductionDualNumbersAudit","RationalReductionInverseAudit","RationalReductionMatrixBindingAudit","ReceivingAdjugateDivisibilityAudit","ReceivingAdjugateFactorizationAudit","ReceivingAnchorAudit","ReceivingCofactorFrameAudit","ReceivingCofactorGraphDataAudit","ReceivingCofactorLeadingSamplesAudit","ReceivingCofactorMixedLinearSamplesAudit","ReceivingCofactorMixedQuadraticSamplesAudit","ReceivingCofactorProportionalityAudit","ReceivingCofactorSourceExpansionAudit","ReceivingCofactorSourcePatternAudit","ReceivingCofactorSourcePolynomialAudit","ReceivingCyclicCertificateAudit","ReceivingCyclicReductionAudit","RegularSpectralCoordinatesAudit","RelativeAggregateRegularAudit","RulingDeterminantRemaindersAudit","RulingGraphNormAudit","RulingSourceSquareDataAudit","SeriesCurryAudit","SingularPhysicalSourceAudit","SourceAdjugateFactorizationAudit","SourceCofactorPatternAudit","SourceCofactorPolarizationAudit","SourcePairingAudit","SourceParityInterpolationAudit","SparseExpressionAudit","SpectralCofactorDataAudit","SpectralCofactorFrameBindingAudit","SpectralCofactorUnitRelationsAudit","StructuralMergeSortAudit","WeightedReferenceMinorsAudit","WeightedSpectralQuarticAudit"]
 # Exact archive encoding certificates require a larger native kernel stack.
+# `Elab.async=false`: check the theorems of one file one after another. With
+# async elaboration every chunked `decide +kernel` certificate of a file is
+# checked at the same time, so splitting a check into chunks no longer bounds
+# its memory; 308 heavy files already set this, the flag covers the rest.
 moreLeanArgs = ["-s", "65536"]
+# Elaboration scheduling changes memory use, not the mathematical input.
+# Lake deliberately excludes weakLeanArgs from module input hashes.
+weakLeanArgs = ["-DElab.async=false"]
 
 [[require]]
 name = "mathlib"
@@ -86,3 +93,1677 @@ name = "BrentAxiomAudit"
 
 [[lean_lib]]
 name = "GraphCoordinateAxiomAudit"
+
+# Preserve production audit targets.
+[[lean_lib]]
+name = "MatrixPencilSpectralTransferAudit"
+
+[[lean_lib]]
+name = "FormalCoordinateFoundationsAudit"
+
+[[lean_lib]]
+name = "EvenPencilFrameAudit"
+
+[[lean_lib]]
+name = "HomogeneousGraphParityAudit"
+
+[[lean_lib]]
+name = "LocalGeometryFoundationsAxiomAudit"
+
+[[lean_lib]]
+name = "GermFamilyAudit"
+
+[[lean_lib]]
+name = "MatrixQuadraticResolventAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSchurComplementAudit"
+
+[[lean_lib]]
+name = "OriginalFrameDataAudit"
+
+[[lean_lib]]
+name = "PrimeImageSuccessorDimensionAudit"
+
+[[lean_lib]]
+name = "LeftLinearRecurrenceAudit"
+
+[[lean_lib]]
+name = "IdentityPrefixPivotAudit"
+
+[[lean_lib]]
+name = "BorderedMatrixAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationBlocksAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationCompatibilityAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationInvariantAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationMatrixStepAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationPreparationAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationRowEntriesAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationRowsAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationShapeAudit"
+
+[[lean_lib]]
+name = "GaussianEliminationStagesAudit"
+
+[[lean_lib]]
+name = "GaussianInputOutputRowsAudit"
+
+[[lean_lib]]
+name = "GaussianInverseCorrectnessAudit"
+
+[[lean_lib]]
+name = "GaussianPivotAudit"
+
+[[lean_lib]]
+name = "GaussianPivotNormalizationAudit"
+
+[[lean_lib]]
+name = "InverseReplayKernelAudit"
+
+[[lean_lib]]
+name = "MatrixRowOperationsAudit"
+
+[[lean_lib]]
+name = "RelativeMovingRegularAudit"
+
+[[lean_lib]]
+name = "RelativeReceivingRootAudit"
+
+[[lean_lib]]
+name = "PackedNaturalDotAudit"
+
+[[lean_lib]]
+name = "GraphDenominatorUnitsAudit"
+
+[[lean_lib]]
+name = "GraphReferenceUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalGraphGaugeAudit"
+
+[[lean_lib]]
+name = "GraphFrameDeterminantsAudit"
+
+[[lean_lib]]
+name = "FrameContractionAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilCoefficientsAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilGaugeAudit"
+
+[[lean_lib]]
+name = "RulingGraphAlgebraAudit"
+
+[[lean_lib]]
+name = "RulingGraphDirectionAudit"
+
+[[lean_lib]]
+name = "RulingGraphNumeratorAudit"
+
+[[lean_lib]]
+name = "RulingMatrixUnitsAudit"
+
+[[lean_lib]]
+name = "GraphIntertwinerFoundationsAudit"
+
+[[lean_lib]]
+name = "PhysicalAnchorBindingAudit"
+
+[[lean_lib]]
+name = "RootFreeEvenAudit"
+
+[[lean_lib]]
+name = "PolynomialMatrixExtensionAudit"
+
+[[lean_lib]]
+name = "QuinticCofactorPencilAudit"
+
+[[lean_lib]]
+name = "QuinticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "QuarticQuadraticRemainderAudit"
+
+[[lean_lib]]
+name = "QuadraticRemainderUnitsAudit"
+
+[[lean_lib]]
+name = "CubicAdjugatePolarizationAudit"
+
+[[lean_lib]]
+name = "ActualAnchorAugmentedBorderAudit"
+
+[[lean_lib]]
+name = "ActualAnchorDerivativeEntriesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalEntryTransportAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorAssemblyAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalEntryBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPowerTableBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSliceBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessBorderBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessProductAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalAudit"
+
+[[lean_lib]]
+name = "FormalReceivingNormalizationAudit"
+
+[[lean_lib]]
+name = "ReceivingNormalizationCertificateAudit"
+
+[[lean_lib]]
+name = "PhysicalCoefficientRegularityAudit"
+
+[[lean_lib]]
+name = "ReceivingGaugeAnchorAudit"
+
+[[lean_lib]]
+name = "ReceivingPencilAnchorAudit"
+
+[[lean_lib]]
+name = "RelativeGraphSourceCoreAudit"
+
+[[lean_lib]]
+name = "RelativeSourceCoordinatesAudit"
+
+[[lean_lib]]
+name = "PfaffianCongruenceAudit"
+
+[[lean_lib]]
+name = "AdjugatePencilTranslationAudit"
+
+[[lean_lib]]
+name = "PairedPencilFactorizationAudit"
+
+[[lean_lib]]
+name = "ReceivingAdjugateFrameAudit"
+
+[[lean_lib]]
+name = "ReducedEvenPencilFactorizationAudit"
+
+[[lean_lib]]
+name = "SourceAdjugateFrameAudit"
+
+[[lean_lib]]
+name = "CyclicAlternatingFormsAudit"
+
+[[lean_lib]]
+name = "CyclicBasisTransportAudit"
+
+[[lean_lib]]
+name = "QuadraticTangentReductionAudit"
+
+[[lean_lib]]
+name = "TracefreeQuadraticDivisionAudit"
+
+[[lean_lib]]
+name = "AnchorRankAxiomAudit"
+
+[[lean_lib]]
+name = "ArchiveByteBufferAudit"
+
+[[lean_lib]]
+name = "BorderedMatrixNonzeroAudit"
+
+[[lean_lib]]
+name = "FiniteMatrixBorderAudit"
+
+[[lean_lib]]
+name = "GaussianInverseUniquenessAudit"
+
+# Audit wrappers are independently addressable by the release workflow.
+
+[[lean_lib]]
+name = "ActualAffineInverseAudit"
+
+[[lean_lib]]
+name = "ActualAffineReceivingNormalizationAudit"
+
+[[lean_lib]]
+name = "ActualAnchorDerivativeExpansionAudit"
+
+[[lean_lib]]
+name = "ActualAnchorGaussianInverseAudit"
+
+[[lean_lib]]
+name = "ActualAnchorGroupsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorInputDataAudit"
+
+[[lean_lib]]
+name = "ActualAnchorMatrixOperationsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorCoordinatesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorDataBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorEntryRowsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorFirstRowAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorFirstRowsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorPowerBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorPowerCertificatesOneAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorPowerCertificatesZeroAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorPowerTablesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorProductBindingAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalMinorResiduesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessBorderAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessBorderCastAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessBorderSumAudit"
+
+[[lean_lib]]
+name = "ActualAnchorNaturalWitnessSchurAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPackedBorderDeterminantAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPackedMinorCertificateAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPackedMinorFirstRowsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPackedMinorProductAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPartitionAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalDataAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalWitnessPackedAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalWitnessPackedBlocksAudit"
+
+[[lean_lib]]
+name = "ActualAnchorPhysicalWitnessPackedCastAudit"
+
+[[lean_lib]]
+name = "ActualAnchorResidualColumnAudit"
+
+[[lean_lib]]
+name = "ActualAnchorResidualErrorAudit"
+
+[[lean_lib]]
+name = "ActualAnchorResidualInverseAudit"
+
+[[lean_lib]]
+name = "ActualAnchorResidualReferencesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSpectralCertificatesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSpectralCoordinatesAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSpectralFirstRowsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSpectralFirstTransitionAudit"
+
+[[lean_lib]]
+name = "ActualAnchorSpectralNormalizedRowsAudit"
+
+[[lean_lib]]
+name = "ActualAnchorWitnessBorderAudit"
+
+[[lean_lib]]
+name = "ActualBoundaryCorrectionAudit"
+
+[[lean_lib]]
+name = "ActualCyclicBasisAudit"
+
+[[lean_lib]]
+name = "ActualCyclicPairAudit"
+
+[[lean_lib]]
+name = "ActualCyclicReferenceAudit"
+
+[[lean_lib]]
+name = "ActualDonorDivisionAudit"
+
+[[lean_lib]]
+name = "ActualDonorUnitsAudit"
+
+[[lean_lib]]
+name = "ActualGraphCrossClosureAudit"
+
+[[lean_lib]]
+name = "ActualGraphDerivativeClosureAudit"
+
+[[lean_lib]]
+name = "ActualGraphOddClosureAudit"
+
+[[lean_lib]]
+name = "ActualJacobianKernelAudit"
+
+[[lean_lib]]
+name = "ActualMarkedOddClosureAudit"
+
+[[lean_lib]]
+name = "ActualOddDonorCorrectionAudit"
+
+[[lean_lib]]
+name = "ActualOddReceivingParametersAudit"
+
+[[lean_lib]]
+name = "ActualParityEtaTransportAudit"
+
+[[lean_lib]]
+name = "ActualParityGraphOpenAudit"
+
+[[lean_lib]]
+name = "ActualReceiverCyclicAudit"
+
+[[lean_lib]]
+name = "ActualReceiverGradedBasisAudit"
+
+[[lean_lib]]
+name = "AdjugateCoefficientTraceAudit"
+
+[[lean_lib]]
+name = "AdjugateCubicPolarizationAudit"
+
+[[lean_lib]]
+name = "AffineGraphCommutationAudit"
+
+[[lean_lib]]
+name = "AffineInverseScalarNonvanishingAudit"
+
+[[lean_lib]]
+name = "AffinePrimeImageAudit"
+
+[[lean_lib]]
+name = "AffineQuadraticEvaluationDeterminantAudit"
+
+[[lean_lib]]
+name = "AffineReceivingNormalizationAudit"
+
+[[lean_lib]]
+name = "AlternatingPairingDiagonalAudit"
+
+[[lean_lib]]
+name = "AlternatingSourceFactorsAudit"
+
+[[lean_lib]]
+name = "AnchorGeometryAxiomAudit"
+
+[[lean_lib]]
+name = "ArchiveAmbientCertificatesAudit"
+
+[[lean_lib]]
+name = "ArchiveBoundedIterationAudit"
+
+[[lean_lib]]
+name = "ArchiveBoundedIterationCompositionAudit"
+
+[[lean_lib]]
+name = "ArchiveChunkedDecompressionAudit"
+
+[[lean_lib]]
+name = "ArchiveInverseJetTransportAudit"
+
+[[lean_lib]]
+name = "ArchiveOuterCertificatesAudit"
+
+[[lean_lib]]
+name = "ArchiveSparseExponentTableAudit"
+
+[[lean_lib]]
+name = "ArchiveTensorTransportAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportBase64Audit"
+
+[[lean_lib]]
+name = "ArchiveTransportBlock00Audit"
+
+[[lean_lib]]
+name = "ArchiveTransportBlock01Audit"
+
+[[lean_lib]]
+name = "ArchiveTransportByteAccessAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportByteBlocksAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportCharactersAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportCoefficient00Audit"
+
+[[lean_lib]]
+name = "ArchiveTransportCoefficient18Audit"
+
+[[lean_lib]]
+name = "ArchiveTransportCoefficient18DataAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportDataAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportDecodeAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportDecompressedBytesAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportDecompressionAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportDictionaryAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportLengthCertificateAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportLengthReaderAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportParserConcatenationAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportReaderAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportSourceDataAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportSourceReaderAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportTextAudit"
+
+[[lean_lib]]
+name = "ArchiveTransportTextCertificateAudit"
+
+[[lean_lib]]
+name = "BoundaryScalarNormAudit"
+
+[[lean_lib]]
+name = "CatalogueFormalComparisonAudit"
+
+[[lean_lib]]
+name = "CenteredEquationsAudit"
+
+[[lean_lib]]
+name = "CertifiedInverseAudit"
+
+[[lean_lib]]
+name = "CertifiedInverseSingularAudit"
+
+[[lean_lib]]
+name = "ClosureSpectralAudit"
+
+[[lean_lib]]
+name = "CofactorCommutationAudit"
+
+[[lean_lib]]
+name = "CompanionAlternatingBlocksAudit"
+
+[[lean_lib]]
+name = "CompanionPolarReductionAudit"
+
+[[lean_lib]]
+name = "CrossFirstLowerOriginalMinorAudit"
+
+[[lean_lib]]
+name = "CrossFirstOriginalMinorAudit"
+
+[[lean_lib]]
+name = "CrossPolynomialCubicNonvanishingAudit"
+
+[[lean_lib]]
+name = "CrossRank00Audit"
+
+[[lean_lib]]
+name = "CrossRank01Audit"
+
+[[lean_lib]]
+name = "CrossRank10Audit"
+
+[[lean_lib]]
+name = "CrossRank11Audit"
+
+[[lean_lib]]
+name = "CrossRankReferenceAudit"
+
+[[lean_lib]]
+name = "CrossRulingCubicCertificateAudit"
+
+[[lean_lib]]
+name = "CrossRulingCubicNonvanishingAudit"
+
+[[lean_lib]]
+name = "CrossRulingCubicPolynomialAudit"
+
+[[lean_lib]]
+name = "CrossRulingDataAudit"
+
+[[lean_lib]]
+name = "CrossRulingProductBlocksAudit"
+
+[[lean_lib]]
+name = "CrossRulingQuarticCertificateAudit"
+
+[[lean_lib]]
+name = "CrossRulingQuarticPolynomialAudit"
+
+[[lean_lib]]
+name = "CrossRulingReferenceBlocksAudit"
+
+[[lean_lib]]
+name = "CrossRulingReferenceCompanionAudit"
+
+[[lean_lib]]
+name = "CrossRulingReferencePencilsAudit"
+
+[[lean_lib]]
+name = "CrossRulingTraceCertificatesAudit"
+
+[[lean_lib]]
+name = "CrossSecondLowerOriginalMinorAudit"
+
+[[lean_lib]]
+name = "CrossSecondOriginalMinorAudit"
+
+[[lean_lib]]
+name = "CrossSpectralPencilAudit"
+
+[[lean_lib]]
+name = "CubicIdentityChartEtaAudit"
+
+[[lean_lib]]
+name = "CubicSmoothCertificateAudit"
+
+[[lean_lib]]
+name = "CyclicCommutatorRecoveryAudit"
+
+[[lean_lib]]
+name = "CyclicMatrixCentralizerAudit"
+
+[[lean_lib]]
+name = "CyclicReceiverMinorAudit"
+
+[[lean_lib]]
+name = "DPS48BaselineAudit"
+
+[[lean_lib]]
+name = "DPS48ClosureAudit"
+
+[[lean_lib]]
+name = "DPS48OrbitKernelAudit"
+
+[[lean_lib]]
+name = "DPS48ReleaseAudit"
+
+[[lean_lib]]
+name = "DPSFactorsAudit"
+
+[[lean_lib]]
+name = "DerivativeWeightFactorsAudit"
+
+[[lean_lib]]
+name = "DerivativeWordFactorsAudit"
+
+[[lean_lib]]
+name = "DonorCofactorFrameAudit"
+
+[[lean_lib]]
+name = "DonorCofactorGridAudit"
+
+[[lean_lib]]
+name = "DonorCofactorPolynomialExtensionAudit"
+
+[[lean_lib]]
+name = "DonorCofactorSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorCofactorWordAudit"
+
+[[lean_lib]]
+name = "DonorCofactorWordsAudit"
+
+[[lean_lib]]
+name = "DonorCompatibilityAudit"
+
+[[lean_lib]]
+name = "DonorCyclicBasisAudit"
+
+[[lean_lib]]
+name = "DonorCyclicNaturalityAudit"
+
+[[lean_lib]]
+name = "DonorDeterminantRemainderRowsAudit"
+
+[[lean_lib]]
+name = "DonorDeterminantSourceBridgeAudit"
+
+[[lean_lib]]
+name = "DonorDeterminantSourceCoordinatesAudit"
+
+[[lean_lib]]
+name = "DonorDivisionResidueAudit"
+
+[[lean_lib]]
+name = "DonorDivisionResidueQuotientAudit"
+
+[[lean_lib]]
+name = "DonorDivisionSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorDivisionWordDataAudit"
+
+[[lean_lib]]
+name = "DonorDivisionWordsAudit"
+
+[[lean_lib]]
+name = "DonorEvenExchangeAudit"
+
+[[lean_lib]]
+name = "DonorEvenResolventAudit"
+
+[[lean_lib]]
+name = "DonorGradedAssemblyAudit"
+
+[[lean_lib]]
+name = "DonorGraphCofactorsAudit"
+
+[[lean_lib]]
+name = "DonorGraphFactorsAudit"
+
+[[lean_lib]]
+name = "DonorGraphPolynomialAudit"
+
+[[lean_lib]]
+name = "DonorGraphSparseCoefficientAudit"
+
+[[lean_lib]]
+name = "DonorIntertwinerReferenceAudit"
+
+[[lean_lib]]
+name = "DonorIntertwinerUnitsAudit"
+
+[[lean_lib]]
+name = "DonorInverseAudit"
+
+[[lean_lib]]
+name = "DonorPencilPolynomialDataAudit"
+
+[[lean_lib]]
+name = "DonorPolynomialBindingAudit"
+
+[[lean_lib]]
+name = "DonorReferenceCofactorsAudit"
+
+[[lean_lib]]
+name = "DonorReferenceDeterminantAudit"
+
+[[lean_lib]]
+name = "DonorResolventSourceDegreeAudit"
+
+[[lean_lib]]
+name = "DonorResolventSourcePolynomialAudit"
+
+[[lean_lib]]
+name = "DonorTotalCommutationAudit"
+
+[[lean_lib]]
+name = "DonorTracefreeContractionsAudit"
+
+[[lean_lib]]
+name = "DotSeparatedListAudit"
+
+[[lean_lib]]
+name = "DotSeparatedStringAudit"
+
+[[lean_lib]]
+name = "DualNumberTransportAudit"
+
+[[lean_lib]]
+name = "DualPowerProductAudit"
+
+[[lean_lib]]
+name = "EmbeddingDimensionAudit"
+
+[[lean_lib]]
+name = "EtaAnchorCertificatesAudit"
+
+[[lean_lib]]
+name = "EtaArchiveCharactersAudit"
+
+[[lean_lib]]
+name = "EtaArchiveDecodingAudit"
+
+[[lean_lib]]
+name = "EtaArchivePolynomialBindingAudit"
+
+[[lean_lib]]
+name = "EtaPolynomialFactorizationAudit"
+
+[[lean_lib]]
+name = "EvenBlockAlgebraAudit"
+
+[[lean_lib]]
+name = "EvenPairingGraphAudit"
+
+[[lean_lib]]
+name = "EvenPencilCoreAudit"
+
+[[lean_lib]]
+name = "EvenSourcePairingAudit"
+
+[[lean_lib]]
+name = "EvenSourceReferenceAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossParityAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossPolynomialAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossQuotientAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossRemainderAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossRemainderBindingAudit"
+
+[[lean_lib]]
+name = "FirstJetCrossSourceDegreeAudit"
+
+[[lean_lib]]
+name = "FirstJetDiagonalBindingAudit"
+
+[[lean_lib]]
+name = "FirstJetDiagonalClosureAudit"
+
+[[lean_lib]]
+name = "FirstJetDiagonalSamplesAudit"
+
+[[lean_lib]]
+name = "FirstJetGraphDirectionsAudit"
+
+[[lean_lib]]
+name = "FirstJetSlotRemainderAudit"
+
+[[lean_lib]]
+name = "FirstJetSlotSupportAudit"
+
+[[lean_lib]]
+name = "FirstJetTraceEtaAudit"
+
+[[lean_lib]]
+name = "FirstJetTraceFactorsAudit"
+
+[[lean_lib]]
+name = "FirstJetTraceNormalizationAudit"
+
+[[lean_lib]]
+name = "FixedRulingDiagonalAudit"
+
+[[lean_lib]]
+name = "FormalNormalEliminationAudit"
+
+[[lean_lib]]
+name = "FormalTransportFoundationAudit"
+
+[[lean_lib]]
+name = "FundamentalMatrixAudit"
+
+[[lean_lib]]
+name = "GeometryFamilyFoundationsAudit"
+
+[[lean_lib]]
+name = "GradedKrylovBasisAudit"
+
+[[lean_lib]]
+name = "GradedKrylovReconstructionAudit"
+
+[[lean_lib]]
+name = "GradedMatrixSpecializationAudit"
+
+[[lean_lib]]
+name = "GradedSpectralCoordinatesAudit"
+
+[[lean_lib]]
+name = "GraphAnchorFinalChordAudit"
+
+[[lean_lib]]
+name = "GraphAnchorSampleDeterminantAudit"
+
+[[lean_lib]]
+name = "GraphAxisCertificateAudit"
+
+[[lean_lib]]
+name = "GraphCenterCurveAudit"
+
+[[lean_lib]]
+name = "GraphCentralLinearUnitAudit"
+
+[[lean_lib]]
+name = "GraphCentralSampleUnitsAudit"
+
+[[lean_lib]]
+name = "GraphCertificateInterpolationAudit"
+
+[[lean_lib]]
+name = "GraphCofactorPolarizationAudit"
+
+[[lean_lib]]
+name = "GraphComplementAudit"
+
+[[lean_lib]]
+name = "GraphCoordinateFoundationsAudit"
+
+[[lean_lib]]
+name = "GraphFivePointInterpolationAudit"
+
+[[lean_lib]]
+name = "GraphGaugeCenterAudit"
+
+[[lean_lib]]
+name = "GraphMarkedCrossAudit"
+
+[[lean_lib]]
+name = "GraphMovingCrossClosureAudit"
+
+[[lean_lib]]
+name = "GraphOddClosureAudit"
+
+[[lean_lib]]
+name = "GraphOddDiagonalAudit"
+
+[[lean_lib]]
+name = "GraphOddInteriorAudit"
+
+[[lean_lib]]
+name = "GraphParityInvolutionAudit"
+
+[[lean_lib]]
+name = "GraphParityMatricesAudit"
+
+[[lean_lib]]
+name = "GraphParityOpenAudit"
+
+[[lean_lib]]
+name = "GraphParityPhysicalMatricesAudit"
+
+[[lean_lib]]
+name = "GraphParityScalarAudit"
+
+[[lean_lib]]
+name = "GraphPhysicalFirstJetAudit"
+
+[[lean_lib]]
+name = "GraphPlaneCoordinatesAudit"
+
+[[lean_lib]]
+name = "GraphReflectionAudit"
+
+[[lean_lib]]
+name = "GraphSampleClosureAudit"
+
+[[lean_lib]]
+name = "GraphSampleCurveMembershipAudit"
+
+[[lean_lib]]
+name = "GraphSampleRankCoordinatesAudit"
+
+[[lean_lib]]
+name = "GraphSampleRankRegularityAudit"
+
+[[lean_lib]]
+name = "GraphSecantCenterAudit"
+
+[[lean_lib]]
+name = "GraphSecantCurveMembershipAudit"
+
+[[lean_lib]]
+name = "GraphSecantDeterminantAudit"
+
+[[lean_lib]]
+name = "GraphSecantPolynomialAudit"
+
+[[lean_lib]]
+name = "GraphSecantRankCenterAudit"
+
+[[lean_lib]]
+name = "GraphSecantRankDenominatorsAudit"
+
+[[lean_lib]]
+name = "GraphSecantRegularityAudit"
+
+[[lean_lib]]
+name = "GraphSecantSampleRankAudit"
+
+[[lean_lib]]
+name = "GraphTangentScalarClosureAudit"
+
+[[lean_lib]]
+name = "InterleavedParityBasisAudit"
+
+[[lean_lib]]
+name = "LocalMarkDimensionAudit"
+
+[[lean_lib]]
+name = "MarkedDonorCyclicBasisAudit"
+
+[[lean_lib]]
+name = "MarkedEtaRegularityAudit"
+
+[[lean_lib]]
+name = "MarkedFactorRecoveryAudit"
+
+[[lean_lib]]
+name = "MarkedFiniteRecoveryAudit"
+
+[[lean_lib]]
+name = "MarkedFrameContractionAudit"
+
+[[lean_lib]]
+name = "MarkedGraphAudit"
+
+[[lean_lib]]
+name = "MarkedInverseScalarAudit"
+
+[[lean_lib]]
+name = "MarkedReceivingIntegrationAudit"
+
+[[lean_lib]]
+name = "MarkedTangentPolarReductionAudit"
+
+[[lean_lib]]
+name = "MatrixAdjugateCoefficientTransferAudit"
+
+[[lean_lib]]
+name = "MatrixCertificateAudit"
+
+[[lean_lib]]
+name = "MatrixCubicBezoutianAudit"
+
+[[lean_lib]]
+name = "MatrixEntryWedgeContractionAudit"
+
+[[lean_lib]]
+name = "MatrixReferenceExchangeAudit"
+
+[[lean_lib]]
+name = "MatrixScalarInverseAudit"
+
+[[lean_lib]]
+name = "MatrixScalarMapAudit"
+
+[[lean_lib]]
+name = "ModularNormalModelAudit"
+
+[[lean_lib]]
+name = "ModularRegularTransportAudit"
+
+[[lean_lib]]
+name = "MovingArchiveAxisTransportAudit"
+
+[[lean_lib]]
+name = "MovingCubicRulingRowsAudit"
+
+[[lean_lib]]
+name = "MovingDiagonalCrossAudit"
+
+[[lean_lib]]
+name = "MovingDiagonalOddAudit"
+
+[[lean_lib]]
+name = "MovingRootPhysicalTransportAudit"
+
+[[lean_lib]]
+name = "NormalizedCrossJetBlocksAudit"
+
+[[lean_lib]]
+name = "NormalizedCrossJetMatricesAudit"
+
+[[lean_lib]]
+name = "NormalizedOddJetMatricesAudit"
+
+[[lean_lib]]
+name = "OddJetInverseAudit"
+
+[[lean_lib]]
+name = "OddJetOperatorAudit"
+
+[[lean_lib]]
+name = "OddJetPackedWitnessAudit"
+
+[[lean_lib]]
+name = "OddPairingGraphAudit"
+
+[[lean_lib]]
+name = "OddQuadraticFieldDescentAudit"
+
+[[lean_lib]]
+name = "OddRankAlternativeInverseAudit"
+
+[[lean_lib]]
+name = "OddReceivingParameterTransportAudit"
+
+[[lean_lib]]
+name = "OddReferenceCorrectionAlgebraAudit"
+
+[[lean_lib]]
+name = "OddReferenceMarkedClosureAudit"
+
+[[lean_lib]]
+name = "OddReferenceTransportAudit"
+
+[[lean_lib]]
+name = "OddRulingCubicCertificateAudit"
+
+[[lean_lib]]
+name = "OddRulingRankAudit"
+
+[[lean_lib]]
+name = "OddTangentKernelAudit"
+
+[[lean_lib]]
+name = "OrbitDifferentialAudit"
+
+[[lean_lib]]
+name = "OrderedAlgebraicCoverAudit"
+
+[[lean_lib]]
+name = "OrderedCommonCoverAudit"
+
+[[lean_lib]]
+name = "OrderedCoreSectionAudit"
+
+[[lean_lib]]
+name = "OriginalEtaArchiveAudit"
+
+[[lean_lib]]
+name = "OriginalPhysicalFramesAudit"
+
+[[lean_lib]]
+name = "PackedColumnDotAudit"
+
+[[lean_lib]]
+name = "PackedModularWitnessAudit"
+
+[[lean_lib]]
+name = "PackedTraceAudit"
+
+[[lean_lib]]
+name = "PairedPencilAlternatingTransferAudit"
+
+[[lean_lib]]
+name = "PairedSpectralFramesAudit"
+
+[[lean_lib]]
+name = "ParityArchivedEtaAudit"
+
+[[lean_lib]]
+name = "ParityCorrectionInvolutionAudit"
+
+[[lean_lib]]
+name = "ParityEtaCoefficientsAudit"
+
+[[lean_lib]]
+name = "ParityGraphFramesAudit"
+
+[[lean_lib]]
+name = "PfaffianAdjugateIdentityAudit"
+
+[[lean_lib]]
+name = "PfaffianCofactorSandwichAudit"
+
+[[lean_lib]]
+name = "PfaffianInsertionWordsAudit"
+
+[[lean_lib]]
+name = "PfaffianReferenceJetTransportAudit"
+
+[[lean_lib]]
+name = "PhysicalCofactorClosureAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossChartUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossJetRecoveryAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossRatioAudit"
+
+[[lean_lib]]
+name = "PhysicalCrossScalarUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalDonorAlgebraAudit"
+
+[[lean_lib]]
+name = "PhysicalEtaUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalGraphPolarizationAudit"
+
+[[lean_lib]]
+name = "PhysicalPairingAudit"
+
+[[lean_lib]]
+name = "PhysicalParityCertificatesAudit"
+
+[[lean_lib]]
+name = "PhysicalParitySourceTransportAudit"
+
+[[lean_lib]]
+name = "PhysicalPencilAlternatingTransferAudit"
+
+[[lean_lib]]
+name = "PhysicalReceivingMapAudit"
+
+[[lean_lib]]
+name = "PhysicalReferenceAudit"
+
+[[lean_lib]]
+name = "PhysicalReferenceMapAudit"
+
+[[lean_lib]]
+name = "PhysicalReferencePolynomialProductAudit"
+
+[[lean_lib]]
+name = "PhysicalReferenceUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalResolventBalanceAudit"
+
+[[lean_lib]]
+name = "PhysicalResolventPolynomialAudit"
+
+[[lean_lib]]
+name = "PhysicalResolventUnitsAudit"
+
+[[lean_lib]]
+name = "PhysicalSourceAudit"
+
+[[lean_lib]]
+name = "PhysicalSourceNaturalityAudit"
+
+[[lean_lib]]
+name = "PhysicalTangentSandwichAudit"
+
+[[lean_lib]]
+name = "PhysicalWeightedInverseAudit"
+
+[[lean_lib]]
+name = "PowerSeriesDimensionAudit"
+
+[[lean_lib]]
+name = "QRingTransportFactorsAudit"
+
+[[lean_lib]]
+name = "QRingTransportFlowAudit"
+
+[[lean_lib]]
+name = "QuadraticCompanionPencilAudit"
+
+[[lean_lib]]
+name = "QuarticCoefficientSamplingAudit"
+
+[[lean_lib]]
+name = "QuarticFactorDescentAudit"
+
+[[lean_lib]]
+name = "QuarticMatrixSamplingAudit"
+
+[[lean_lib]]
+name = "RangeSumSupportAudit"
+
+[[lean_lib]]
+name = "RankWitnessCubicAudit"
+
+[[lean_lib]]
+name = "RationalAnchorGroupReductionAudit"
+
+[[lean_lib]]
+name = "RationalAnchorPowerReductionAudit"
+
+[[lean_lib]]
+name = "RationalAnchorSliceBindingAudit"
+
+[[lean_lib]]
+name = "RationalAnchorSlicesAudit"
+
+[[lean_lib]]
+name = "RationalAnchorUnitsAudit"
+
+[[lean_lib]]
+name = "RationalCyclicCoefficientTransportAudit"
+
+[[lean_lib]]
+name = "RationalCyclicPairTransportAudit"
+
+[[lean_lib]]
+name = "RationalLocalHomAudit"
+
+[[lean_lib]]
+name = "RationalMatrixReductionAudit"
+
+[[lean_lib]]
+name = "RationalNormalJacobianAudit"
+
+[[lean_lib]]
+name = "RationalNormalReductionAudit"
+
+[[lean_lib]]
+name = "RationalNormalSolveAudit"
+
+[[lean_lib]]
+name = "RationalPhysicalJacobianReductionAudit"
+
+[[lean_lib]]
+name = "RationalReductionArithmeticAudit"
+
+[[lean_lib]]
+name = "RationalReductionAudit"
+
+[[lean_lib]]
+name = "RationalReductionDualNumbersAudit"
+
+[[lean_lib]]
+name = "RationalReductionInverseAudit"
+
+[[lean_lib]]
+name = "RationalReductionMatrixBindingAudit"
+
+[[lean_lib]]
+name = "RationalReductionMatrixOperationsAudit"
+
+[[lean_lib]]
+name = "RationalReductionVectorOperationsAudit"
+
+[[lean_lib]]
+name = "RationalResidualMatrixReductionAudit"
+
+[[lean_lib]]
+name = "RationalSchurDerivativeAudit"
+
+[[lean_lib]]
+name = "RationalSchurPivotAudit"
+
+[[lean_lib]]
+name = "RationalUpperAudit"
+
+[[lean_lib]]
+name = "ReceiverRankAudit"
+
+[[lean_lib]]
+name = "ReceivingAdjugateDivisibilityAudit"
+
+[[lean_lib]]
+name = "ReceivingAdjugateFactorizationAudit"
+
+[[lean_lib]]
+name = "ReceivingAlgebraFoundationsAudit"
+
+[[lean_lib]]
+name = "ReceivingAnchorAudit"
+
+[[lean_lib]]
+name = "ReceivingAnchorInverseAudit"
+
+[[lean_lib]]
+name = "ReceivingAnchorSimpleRootAudit"
+
+[[lean_lib]]
+name = "ReceivingBoundaryPlaneAudit"
+
+[[lean_lib]]
+name = "ReceivingCertificateAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorFirstSourceCoefficientAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorFrameAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorGraphDataAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorLeadingSamplesAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorMixedLinearSamplesAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorMixedQuadraticSamplesAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorProportionalityAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorSourceExpansionAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorSourcePatternAudit"
+
+[[lean_lib]]
+name = "ReceivingCofactorSourcePolynomialAudit"
+
+[[lean_lib]]
+name = "ReceivingCyclicCertificateAudit"
+
+[[lean_lib]]
+name = "ReceivingCyclicReductionAudit"
+
+[[lean_lib]]
+name = "ReceivingGraphMatrixAudit"
+
+[[lean_lib]]
+name = "ReducedSourcePairingAudit"
+
+[[lean_lib]]
+name = "ReferenceFrameRecoveryAudit"
+
+[[lean_lib]]
+name = "RegularAtAudit"
+
+[[lean_lib]]
+name = "RegularFractionTransportAudit"
+
+[[lean_lib]]
+name = "RegularSpectralCoordinatesAudit"
+
+[[lean_lib]]
+name = "RegularTransportAudit"
+
+[[lean_lib]]
+name = "RelativeAggregateRegularAudit"
+
+[[lean_lib]]
+name = "RelativeAugmentedChartJetsAudit"
+
+[[lean_lib]]
+name = "RelativeFrameAudit"
+
+[[lean_lib]]
+name = "RelativeGraphLiftAudit"
+
+[[lean_lib]]
+name = "RelativePairChartJetsAudit"
+
+[[lean_lib]]
+name = "RiccatiAudit"
+
+[[lean_lib]]
+name = "RootFreeResolventAudit"
+
+[[lean_lib]]
+name = "RulingDeterminantAudit"
+
+[[lean_lib]]
+name = "RulingDeterminantRemaindersAudit"
+
+[[lean_lib]]
+name = "RulingEuclidAudit"
+
+[[lean_lib]]
+name = "RulingGraphNormAudit"
+
+[[lean_lib]]
+name = "RulingNumeratorNaturalityAudit"
+
+[[lean_lib]]
+name = "RulingSourceEtaAudit"
+
+[[lean_lib]]
+name = "RulingSourceSquareDataAudit"
+
+[[lean_lib]]
+name = "RulingTangentRemainderAudit"
+
+[[lean_lib]]
+name = "ScalarTangentClosureAudit"
+
+[[lean_lib]]
+name = "SeriesCurryAudit"
+
+[[lean_lib]]
+name = "SingularCubicDirectionsAudit"
+
+[[lean_lib]]
+name = "SingularPhysicalResolventAudit"
+
+[[lean_lib]]
+name = "SingularPhysicalSourceAudit"
+
+[[lean_lib]]
+name = "SourceAdjugateFactorizationAudit"
+
+[[lean_lib]]
+name = "SourceAffineBindingAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingEtaScaleAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingGramAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingMixedGramAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingMixedScalarsAudit"
+
+[[lean_lib]]
+name = "SourceAlternatingWeightedAudit"
+
+[[lean_lib]]
+name = "SourceBoundaryReciprocityAudit"
+
+[[lean_lib]]
+name = "SourceCofactorPatternAudit"
+
+[[lean_lib]]
+name = "SourceCofactorPolarizationAudit"
+
+[[lean_lib]]
+name = "SourceDiagonalGeometryAudit"
+
+[[lean_lib]]
+name = "SourceEtaParityAudit"
+
+[[lean_lib]]
+name = "SourceEvenPencilAudit"
+
+[[lean_lib]]
+name = "SourceEvenSpectralBasisAudit"
+
+[[lean_lib]]
+name = "SourcePairingAudit"
+
+[[lean_lib]]
+name = "SourcePairingContractionsAudit"
+
+[[lean_lib]]
+name = "SourceParityInterpolationAudit"
+
+[[lean_lib]]
+name = "SourceParityMatrixAudit"
+
+[[lean_lib]]
+name = "SourceResolventAudit"
+
+[[lean_lib]]
+name = "SourceTangentAtInfinityAudit"
+
+[[lean_lib]]
+name = "SourceTangentBoundaryWedgeAudit"
+
+[[lean_lib]]
+name = "SourceTangentBracketContractionAudit"
+
+[[lean_lib]]
+name = "SourceTangentDonorResolventAudit"
+
+[[lean_lib]]
+name = "SourceTangentInfinityContractionsAudit"
+
+[[lean_lib]]
+name = "SourceTangentInfinityGraphAudit"
+
+[[lean_lib]]
+name = "SourceTangentPencilProductsAudit"
+
+[[lean_lib]]
+name = "SourceTangentWeightedBindingAudit"
+
+[[lean_lib]]
+name = "SourceWeightedPfaffianAudit"
+
+[[lean_lib]]
+name = "SparseExpressionAudit"
+
+[[lean_lib]]
+name = "SparseExpressionCertificatesAudit"
+
+[[lean_lib]]
+name = "SpectralCofactorDataAudit"
+
+[[lean_lib]]
+name = "SpectralCofactorFrameBindingAudit"
+
+[[lean_lib]]
+name = "SpectralCofactorUnitRelationsAudit"
+
+[[lean_lib]]
+name = "SpectralComplementAudit"
+
+[[lean_lib]]
+name = "SpectralGaugeCoefficientAudit"
+
+[[lean_lib]]
+name = "SpectralJacobianCoordinatesAudit"
+
+[[lean_lib]]
+name = "SpectralQuarticDefectAudit"
+
+[[lean_lib]]
+name = "SpectralTransportAudit"
+
+[[lean_lib]]
+name = "SpectralTransportFoundationsAudit"
+
+[[lean_lib]]
+name = "StructuralMergeSortAudit"
+
+[[lean_lib]]
+name = "TangentBezoutCertificateAudit"
+
+[[lean_lib]]
+name = "TangentPackedBoundaryAudit"
+
+[[lean_lib]]
+name = "TangentPolarReductionAudit"
+
+[[lean_lib]]
+name = "TangentPolynomialAlgebraAudit"
+
+[[lean_lib]]
+name = "TangentPolynomialCertificateAudit"
+
+[[lean_lib]]
+name = "TangentPolynomialDataAudit"
+
+[[lean_lib]]
+name = "TangentReferenceNormalizationAudit"
+
+[[lean_lib]]
+name = "TangentSourceAlgebraAudit"
+
+[[lean_lib]]
+name = "TangentSourceNaturalityAudit"
+
+[[lean_lib]]
+name = "TangentSourceResidualsAudit"
+
+[[lean_lib]]
+name = "TotalDonorBalanceAudit"
+
+[[lean_lib]]
+name = "UnitReferenceCommutationAudit"
+
+[[lean_lib]]
+name = "VertexInverseFoundationsAudit"
+
+[[lean_lib]]
+name = "WeightedReferenceMinorsAudit"
+
+[[lean_lib]]
+name = "WeightedSpectralQuarticAudit"

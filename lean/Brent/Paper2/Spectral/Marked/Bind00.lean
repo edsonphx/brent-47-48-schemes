@@ -9,6 +9,6 @@ theorem bind00 :
     ∀ s k : Fin 8,
       frame0.mulVec (a0 s) k =
         ActualCore.markFactor (labels0 s, Mode.u, k) := by
-  decide
+  decide +kernel
 
 end Brent.Paper2.MarkedSpectral

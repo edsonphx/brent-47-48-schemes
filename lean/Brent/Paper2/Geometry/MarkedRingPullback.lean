@@ -1,6 +1,6 @@
 import Brent.Paper2.TensorSlices.DPS
-import Brent.Paper2.OriginalJacobian
-import Brent.Paper2.GermFamily
+import Brent.Paper2.DPS48Coordinates
+import Brent.Paper2.GermCoordinates
 
 /-! Exact maps out of the original marked ordered Brent local ring.
 Unlike GermFamily.pull, the target can be any rational coefficient ring
@@ -89,10 +89,10 @@ theorem pull_centered (f : Rat →+* R) (ρ : R →+* Rat)
   rw [GermFamily.coord,pull_algebraMap]
   simp [quotient,poly]
 
-/-- Two pullbacks to a domain agree if they agree on all original
+/-- Two pullbacks to a commutative ring agree if they agree on all original
 ordered coordinates and on rational constants. Denominators do not
 introduce any further comparison condition. -/
-theorem ext_from_coordinates {D : Type} [CommRing D] [IsDomain D]
+theorem ext_from_coordinates {D : Type} [CommRing D]
     (F G : DPS48LocalRing →+* D)
     (hc : ∀ c : Rat,
       F (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk _ (C c))) =
@@ -109,20 +109,7 @@ theorem ext_from_coordinates {D : Type} [CommRing D] [IsDomain D]
       exact hc c
     · intro x
       exact hx x
-  have he (p : CoordinateRing Rat Vertex Term48) :
-      F (algebraMap _ DPS48LocalRing p) = G (algebraMap _ DPS48LocalRing p) :=
-    DFunLike.congr_fun hq p
-  ext y
-  obtain ⟨⟨p,s⟩,rfl⟩ := IsLocalization.mk'_surjective
-    (pointIdeal (dps48 Rat) dps48_rat_solves).primeCompl y
-  have hs := IsLocalization.mk'_spec DPS48LocalRing p s
-  have hF := congrArg F hs
-  have hG := congrArg G hs
-  rw [map_mul,he,he] at hF
-  rw [map_mul] at hG
-  have hu : IsUnit (G (algebraMap _ DPS48LocalRing
-      (s : CoordinateRing Rat Vertex Term48))) :=
-    (IsLocalization.map_units DPS48LocalRing s).map G
-  exact mul_right_cancel₀ hu.ne_zero (hF.trans hG.symm)
+  exact IsLocalization.ringHom_ext
+    (pointIdeal (dps48 Rat) dps48_rat_solves).primeCompl hq
 
 end Brent.Paper2.Geometry.MarkedLocalPullback

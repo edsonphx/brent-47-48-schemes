@@ -289,7 +289,7 @@ theorem witness_equation (o : Fin 2) (i : Fin 1536) :
           simp [equation,hn,hr,Fin.val_ofNat,Nat.mod_eq_of_lt he,h0,h1]
 
 theorem boundary_constant_ne (o : Fin 2) : witnessBt o≠0 := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem equation_nonzero (o : Fin 2) (f : R →+* F)
     (a : Data R) (ha : a.map f=witness o) (i : Fin 328) :

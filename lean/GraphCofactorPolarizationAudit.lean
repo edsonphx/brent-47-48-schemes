@@ -1,0 +1,12 @@
+import Brent.Paper2.Nonlinear.HomogeneousGraphPolarization
+import Brent.Paper2.Nonlinear.DiagonalCofactorPolarization
+
+#print axioms Brent.Paper2.Nonlinear.GraphPolynomialPolarization.quadric_extraction
+#print axioms Brent.Paper2.Nonlinear.GraphPolynomialPolarization.cubic_extraction
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphPolarization.quadric_polar_zero
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphPolarization.cubic_polar_factor
+#print axioms Brent.Paper2.Nonlinear.HomogeneousGraphPolarization.cubic_polar_at_boundary
+#print axioms Brent.Paper2.Nonlinear.DiagonalCofactorPolarization.extraction
+#print axioms Brent.Paper2.Nonlinear.DiagonalCofactorPolarization.value_neg
+#print axioms Brent.Paper2.Nonlinear.DiagonalCofactorPolarization.value_scale
+#print axioms Brent.Paper2.Nonlinear.DiagonalCofactorPolarization.paired_extraction

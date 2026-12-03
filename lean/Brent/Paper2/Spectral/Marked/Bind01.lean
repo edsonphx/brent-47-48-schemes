@@ -25,6 +25,6 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem bind01 : ∀ s k : Fin 8,
     frame1.mulVec (b0 s) k =
-      ActualCore.markFactor (labels0 s, Mode.v, k) := by decide
+      ActualCore.markFactor (labels0 s, Mode.v, k) := by decide +kernel
 
 end Brent.Paper2.MarkedSpectral

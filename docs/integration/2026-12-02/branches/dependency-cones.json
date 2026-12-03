@@ -1,0 +1,36 @@
+{
+  "branch": "lean/dependency-cones",
+  "source_tip": "b442d77715c4d6c1bce82107b501e10577208bdd",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 14,
+  "file_disposition_counts": {
+    "registrations_reconciled": 1,
+    "source_integrated": 11,
+    "already_represented_exact": 1,
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "014-09",
+    "014-10",
+    "014-11",
+    "014-12",
+    "014-13",
+    "014-14",
+    "014-15",
+    "014-16",
+    "014-17",
+    "014-18",
+    "014-19",
+    "014-20",
+    "014-21",
+    "014-22"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

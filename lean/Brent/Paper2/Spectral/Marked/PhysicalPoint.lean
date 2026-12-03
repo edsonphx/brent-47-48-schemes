@@ -29,6 +29,6 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem all_slice_entries : ∀ g : G, ∀ k i j : I,
     slice g (pair marked g) k i j =
-      (if g=0 then slice0 k else slice1 k) i j := by decide
+      (if g=0 then slice0 k else slice1 k) i j := by decide +kernel
 
 end Brent.Paper2.Spectral.MarkedPhysical

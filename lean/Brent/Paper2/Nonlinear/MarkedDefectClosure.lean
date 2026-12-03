@@ -130,7 +130,7 @@ def anchorConjugatedGenerator : Matrix (Fin 8) (Fin 8) Rat :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_conjugated_cyclic :
-    (krylov anchorConjugatedGenerator).det≠0 := by decide
+    (krylov anchorConjugatedGenerator).det≠0 := by decide +kernel
 
 theorem conjugated_cyclic : IsUnit (krylov conjugatedGenerator) :=
   det_unit_of_regular ctx

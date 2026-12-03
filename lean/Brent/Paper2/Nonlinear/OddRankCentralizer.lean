@@ -76,7 +76,7 @@ theorem genericMinor_unit (g : Fin 2) : IsUnit (genericMinor g) := by
         (OddRuling.block OddRuling.leftRef.j0 g.val+
           (OddRuling.boundaryPoints i).1 • OddRuling.block OddRuling.leftRef.j1 g.val) := by
       ext a b
-      fin_cases i <;> fin_cases g <;> fin_cases a <;> fin_cases b <;> decide
+      fin_cases i <;> fin_cases g <;> fin_cases a <;> fin_cases b <;> decide +kernel
     rw [hb] at hw
     exact hw
   have hu := matrix_unit_of_two_residues N hm

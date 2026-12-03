@@ -1,5 +1,12 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChart
+import Brent.Paper2.Nonlinear.PhysicalEtaUnits
+import Brent.Paper2.Nonlinear.PhysicalResolventUnits
+import Brent.Paper2.Nonlinear.PhysicalReferenceUnits
+import Brent.Paper2.Nonlinear.RulingMatrixUnits
+import Brent.Paper2.Nonlinear.DonorIntertwinerUnits
 import Brent.Paper2.Nonlinear.CrossQuadraticEvaluation
 import Brent.Paper2.Nonlinear.ActualCubicClosure
+import Brent.Paper2.Nonlinear.PhysicalCrossRatio
 import Brent.Paper2.Nonlinear.RightChartNumeratorTransport
 import Brent.Paper2.Nonlinear.CrossProjectorBinding
 
@@ -14,40 +21,13 @@ open PhysicalReference (refR refU refJ0 refJ1 rulingRatio)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
-structure OpenChart (b : GraphBase K) (v : Input K) (l m : K) : Prop where
-  graph : GraphReflection.GraphOpen b
-  donor : DonorAlgebra.delta b.physical≠0
-  intertwiner : (blockAt (CubicBalance.intertwiner b) 0 1).det≠0
-  Qunit : (Q b).det≠0
-  ruling : (ActualRulingRatio.rulingMatrix b).det≠0
-  p0 : Receiving.ruling b (gauge b) 0≠0
-  ec : Ec b≠0
-  r : b.r≠0
-  fixed : (fixedPencil b (rulingRatio b)).det≠0
-  mobius : rulingRatio b*cg b.physical+b.A*(rulingRatio b)^2-1≠0
-  distinct : l≠m
-  sum : l+m= -cg b.physical-v.u*Receiving.ruling b (gauge b) 1
-  prod : l*m=v.u*Receiving.ruling b (gauge b) 0-b.A
-  shiftL : (shift (X b) l).det≠0
-  shiftR : (shift (X b) m).det≠0
-  refL : (refR b l).det≠0
-  refR : (PhysicalReference.refR b m).det≠0
-  gramL : (ActualAffineInverse.Lfull b l).det≠0
-  gramR : (ActualAffineInverse.Lfull b m).det≠0
-
-theorem OpenChart.swapped {b : GraphBase K} {v : Input K} {l m : K}
-    (o : OpenChart b v l m) : OpenChart b v m l := by
-  exact ⟨o.graph,o.donor,o.intertwiner,o.Qunit,o.ruling,o.p0,o.ec,o.r,
-    o.fixed,o.mobius,o.distinct.symm,by simpa [add_comm] using o.sum,
-    by simpa [mul_comm] using o.prod,o.shiftR,o.shiftL,o.refR,o.refL,o.gramR,o.gramL⟩
-
 theorem cubic_coeffs {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) :
     let s := EtaArchive.actualSource b
     let q := chartCoeff b l m
     q.ccc=0 ∧ q.ddd=0 ∧
       q.ccd*mixRight s l m 0=q.cdd*mixLeft s l m 0 :=
-  actual_cubic_coefficients b v o.graph o.donor o.intertwiner o.Qunit
+  actual_cubic_coefficients_of_reference b v o.graph o.donor
     o.ruling o.p0 o.ec o.r o.fixed o.mobius l m o.distinct o.sum o.prod
     o.shiftL o.shiftR o.refL o.refR o.gramL o.gramR
 
@@ -69,10 +49,10 @@ theorem cross_ratio {b : GraphBase K} {v : Input K} {l m : K}
   have hS := S_factor s v l m o.sum o.prod
   have hSu := S_unit s v l m hS o.shiftL o.shiftR
   obtain ⟨ha,hb⟩ := mix_nonzero o
-  exact FiniteBoundaryCrossReduction.cross_mixed_ratio s v o.graph.physical o.donor hSu l m h
+  exact PhysicalCrossRatio.mixed_ratio s v o.graph.physical o.donor hSu l m h
     (donorRefUnit b o.graph.physical o.donor)
     (ActualRulingRatio.cgDen_ne b o.graph) o.r o.refL o.gramL o.gramR
-    o.Qunit o.shiftL o.shiftR ha hb i j
+    o.shiftL o.shiftR ha hb i j
 
 theorem right_ratio {b : GraphBase K} {v : Input K} {l m : K}
     (o : OpenChart b v l m) (h : Fin 2) (i j : Fin 8) :

@@ -88,11 +88,27 @@ theorem right_entries : ∀ m : Fin 3, ∀ i j : Fin 4,
 theorem left (m : Fin 3) : Gi m*G m=1 := Matrix.ext (left_entries m)
 theorem right (m : Fin 3) : G m*Gi m=1 := Matrix.ext (right_entries m)
 
+private def replaySparse (s : Fin 48) (m : Fin 3) : M :=
+  fun i j => sparseMarkReplay s m
+    (Fin.ofNat 16 (if m=2 then 4*j.val+i.val else 4*i.val+j.val))
+
+private theorem sparse_replay (s : Fin 48) (m : Fin 3) :
+    sparse s m = replaySparse s m := by
+  ext i j
+  exact sparseMark_replay s m _
+
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+private theorem gauge_entries_replay : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
+    (scale s m • (G m*original s m)) i j =
+      (replaySparse s m*G (next m)) i j := by decide +kernel
+
 theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
     (scale s m • (G m*original s m)) i j =
-      (sparse s m*G (next m)) i j := by decide
+      (sparse s m*G (next m)) i j := by
+  intro s m i j
+  rw [sparse_replay s m]
+  exact gauge_entries_replay s m i j
 
 theorem gauge (s : Fin 48) (m : Fin 3) :
     scale s m • (G m*original s m)=sparse s m*G (next m) :=

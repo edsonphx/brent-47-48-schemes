@@ -14,20 +14,20 @@ set_option maxHeartbeats 0
 theorem binary_slice_0_0 (p : BinaryPoint) :
     ∀ b c : MatEntry, (binary p).entry (0, 0) b c =
       matrixMultiplicationEntry (ZMod 2) (0, 0) b c := by
-  cases p <;> decide
+  cases p <;> decide +kernel
 
 theorem binary_slice_0_1 (p : BinaryPoint) :
     ∀ b c : MatEntry, (binary p).entry (0, 1) b c =
       matrixMultiplicationEntry (ZMod 2) (0, 1) b c := by
-  cases p <;> decide
+  cases p <;> decide +kernel
 
 theorem binary_slice_0_2 (p : BinaryPoint) :
     ∀ b c : MatEntry, (binary p).entry (0, 2) b c =
       matrixMultiplicationEntry (ZMod 2) (0, 2) b c := by
-  cases p <;> decide
+  cases p <;> decide +kernel
 
 theorem binary_slice_0_3 (p : BinaryPoint) :
     ∀ b c : MatEntry, (binary p).entry (0, 3) b c =
       matrixMultiplicationEntry (ZMod 2) (0, 3) b c := by
-  cases p <;> decide
+  cases p <;> decide +kernel
 end Brent.Paper2

@@ -20,14 +20,14 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem support1 :
     ∀ i j : Fin 8, ((rowSel1).transpose*(rowSel1*firstMatrix1)) i j =
-      firstMatrix1 i j := by decide
+      firstMatrix1 i j := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem pivot1 :
     ∀ i j : Fin 4,
       (pivotInv1*(rowSel1*firstMatrix1*colSel1)) i j =
-        (1 : Matrix (Fin 4) (Fin 4) Rat) i j := by decide
+        (1 : Matrix (Fin 4) (Fin 4) Rat) i j := by decide +kernel
 
 theorem first_rank1 : firstMatrix1.rank=4 := by
   have hs : rowSel1.transpose*(rowSel1*firstMatrix1)=firstMatrix1 :=

@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.PfaffianPencilCoefficients
-import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.SmallDetCore
 
 /-! The mixed cofactor coefficients as eighteen scalar products.
 This avoids expanding three complete affine determinants when the

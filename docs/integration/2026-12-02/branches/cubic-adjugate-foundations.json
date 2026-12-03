@@ -1,0 +1,29 @@
+{
+  "branch": "lean/cubic-adjugate-foundations",
+  "source_tip": "148377b4f2ef84a769936ee57aa7c5de3c0d929a",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 9,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 6
+  },
+  "evidence_ids": [
+    "013-29",
+    "013-30",
+    "013-31",
+    "013-32",
+    "013-33",
+    "013-34",
+    "013-35",
+    "013-36",
+    "013-37"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

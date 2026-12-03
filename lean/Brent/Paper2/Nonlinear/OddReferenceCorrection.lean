@@ -156,7 +156,7 @@ noncomputable section
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem odd_reference_anchor_nonzero : (PhysicalSource.D anchorBase.physical 3).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem odd_reference_nonzero : (PhysicalSource.D movingBase.physical 3).det ≠ 0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp
@@ -165,11 +165,11 @@ theorem odd_reference_nonzero : (PhysicalSource.D movingBase.physical 3).det ≠
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem alpha_anchor_nonzero : alpha anchorBase ≠ 0 := by decide
+theorem alpha_anchor_nonzero : alpha anchorBase ≠ 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem delta_anchor_nonzero : delta anchorBase ≠ 0 := by decide
+theorem delta_anchor_nonzero : delta anchorBase ≠ 0 := by decide +kernel
 
 theorem alpha_nonzero : alpha movingBase ≠ 0 :=
   ne_of_regular (RelativeAggregateRegular.boundaryRow_regular 0 1) alpha_anchor_nonzero
@@ -201,7 +201,7 @@ theorem odd_quadratic_regular : RegularAt.MatAt ctx
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem odd_quadratic_anchor_nonzero : (oddQuadratic anchorBase).det ≠ 0 := by decide
+theorem odd_quadratic_anchor_nonzero : (oddQuadratic anchorBase).det ≠ 0 := by decide +kernel
 
 theorem odd_quadratic_nonzero : (oddQuadratic movingBase).det ≠ 0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp
@@ -210,7 +210,7 @@ theorem odd_quadratic_nonzero : (oddQuadratic movingBase).det ≠ 0 :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem quadratic_anchor_nonzero : (Q anchorBase).det ≠ 0 := by decide
+theorem quadratic_anchor_nonzero : (Q anchorBase).det ≠ 0 := by decide +kernel
 
 theorem quadratic_nonzero : (Q movingBase).det ≠ 0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp

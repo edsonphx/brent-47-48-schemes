@@ -1,0 +1,12 @@
+import Brent.Paper2.Nonlinear.SingularPhysicalResolvent
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.tiny_pf_value
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.tiny_pf_nonzero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.weighted_block_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.weighted_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.reference_direction_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.inverse_direction_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.cross_cubic_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.resolvent_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.multiplier_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.SingularPhysicalResolvent.receiving_source

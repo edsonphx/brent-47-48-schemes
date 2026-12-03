@@ -156,8 +156,8 @@ theorem anchor_frame_units :
     (OriginalFrames.frame1 (OriginalFrames.graphModuli b₀.A b₀.T b₀.s b₀.r b₀.c)).det≠0 ∧
     (OriginalFrames.frame2 (OriginalFrames.graphModuli b₀.A b₀.T b₀.s b₀.r b₀.c)).det≠0 := by
   constructor
-  · decide
-  constructor <;> decide
+  · decide +kernel
+  constructor <;> decide +kernel
 
 theorem map_unit_matrix {n : Nat} (A : Matrix (Fin n) (Fin n) RelativeTarget.K)
     (h : IsUnit A) : IsUnit (A.map fieldMap) :=

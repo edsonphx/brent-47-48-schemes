@@ -54,8 +54,8 @@ theorem mix_right (j : Fin 4) :
         (ModularRegularAt.mul C (ModularRegularAt.pow C hl 2) (h 1 j)))
       (h 2 j)) (ModularRegularAt.sub C hm hl) (by decide)
 
-theorem left0_binding : leftMark 0=OddRuling.el := by decide
-theorem right0_binding : rightMark 0=OddRuling.em := by decide
+theorem left0_binding : leftMark 0=OddRuling.el := by decide +kernel
+theorem right0_binding : rightMark 0=OddRuling.em := by decide +kernel
 
 theorem norm_regular (h : Fin 4) :
     MatAt (ctx o) (DonorCompatibility.normD (EtaArchive.actualSource base) h)
@@ -66,7 +66,7 @@ theorem norm_regular (h : Fin 4) :
 
 theorem norm_binding : ∀ h : Fin 4, ∀ i j : Fin 8,
     DonorCompatibility.normD (EtaArchive.actualSource anchor) h i j=
-      donorWitness h i j := by decide
+      donorWitness h i j := by decide +kernel
 
 theorem norm_archive (h : Fin 4) :
     MatAt (ctx o) (DonorCompatibility.normD (EtaArchive.actualSource base) h)
@@ -76,7 +76,7 @@ theorem norm_archive (h : Fin 4) :
   exact norm_regular o h i j
 
 theorem X_binding : ∀ i j : Fin 8,
-    Receiving.X anchor i j=BoundaryCentralizerRank.donorX i j := by decide
+    Receiving.X anchor i j=BoundaryCentralizerRank.donorX i j := by decide +kernel
 
 theorem referenceAt : ReferenceAt (ctx o) base firstRoot secondRoot := by
   have hl := left_regular o

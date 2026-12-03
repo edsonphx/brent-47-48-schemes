@@ -47,7 +47,7 @@ theorem units_entries : ∀ i j : I,
     (Yinv*Y 0) i j=(1 : M) i j ∧
     (Rinv*R 0) i j=(1 : M) i j ∧
     (Binv*B 1) i j=(1 : M) i j ∧
-    (Cinv*C) i j=(1 : M) i j := by decide
+    (Cinv*C) i j=(1 : M) i j := by decide +kernel
 
 def dY (k : Fin 4) : M := combine (fun i => slice 0 i+slice 1 i) (dw k)
 def dtarget (i : Fin 3) : M := (dY i.succ-target i*dY 0)*Yinv
@@ -58,12 +58,12 @@ def dcomm (i j : Fin 3) : M :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem lift_preserves_commutation : ∀ i j : Fin 3, ∀ a b : I,
-    dcomm i j a b=0 := by decide
+    dcomm i j a b=0 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem spectral_equations : ∀ i j : I,
     bracket X Z i j=0 ∧
-      CommutatorVariation.transfer (target 0) (target 1) (target 2) X Z i j=0 := by decide
+      CommutatorVariation.transfer (target 0) (target 1) (target 2) X Z i j=0 := by decide +kernel
 
 end Brent.Paper2.Spectral.RelativeMoving101

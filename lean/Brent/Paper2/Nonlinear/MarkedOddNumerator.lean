@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.WeightedCyclicCompletionSingleAxis
+import Brent.Paper2.Nonlinear.WeightedCyclicSingleAxis
 import Brent.Paper2.Nonlinear.CyclicClosure
 
 /-! Exact denominator-cleared marked odd numerator over the original

@@ -1,4 +1,5 @@
 import Brent.Paper2.Orbit.DPS48Data
+import Brent.Paper2.Rank.DPS48KernelTraceData
 
 namespace Brent.Paper2.Orbit.DPS48
 open Brent.PackedRank
@@ -6,10 +7,35 @@ open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem steps : ∀ i : Fin 141, checkStep 3 original trace i=true := by decide
-theorem pivots : ∀ i : Fin 141, checkPivot 3 trace i=true := by decide
-theorem cover : ∀ i : Fin 141, checkCover trace i=true := by decide
-theorem order : ∀ i : Fin 140, checkOrder trace i=true := by decide
+def cachedTrace : Trace 141 2304 141 :=
+  traceOfRaw DPS48KernelTraceData.orbitRaw
+
+set_option Elab.async false in
+private theorem raw_binding :
+    buildRaw 3 2304 original = DPS48KernelTraceData.orbitRaw := by
+  decide +kernel
+
+/-- The cached prefix is bound to the unchanged original orbit trace.
+Its row, pivot, coverage and ordering checks retain their exact statements. -/
+theorem trace_eq_cached : trace = cachedTrace := by
+  unfold trace build cachedTrace
+  rw [raw_binding]
+
+theorem steps : ∀ i : Fin 141, checkStep 3 original trace i=true := by
+  rw [trace_eq_cached]
+  decide +kernel
+
+theorem pivots : ∀ i : Fin 141, checkPivot 3 trace i=true := by
+  rw [trace_eq_cached]
+  decide +kernel
+
+theorem cover : ∀ i : Fin 141, checkCover trace i=true := by
+  rw [trace_eq_cached]
+  decide +kernel
+
+theorem order : ∀ i : Fin 140, checkOrder trace i=true := by
+  rw [trace_eq_cached]
+  decide +kernel
 
 theorem rank_mod3 :
     Module.finrank (ZMod 3) (Submodule.span (ZMod 3)

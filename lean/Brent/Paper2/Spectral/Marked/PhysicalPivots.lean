@@ -30,6 +30,6 @@ def minorF : Matrix (Fin 172) (Fin 172) (ZMod 3943) :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem good_denominators : ∀ i j : Fin 172,
-    ((minorQ i j).den : ZMod 3943)≠0 := by decide
+    ((minorQ i j).den : ZMod 3943)≠0 := by decide +kernel
 
 end Brent.Paper2.Spectral.MarkedPhysical

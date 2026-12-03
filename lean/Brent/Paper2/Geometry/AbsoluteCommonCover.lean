@@ -1,4 +1,5 @@
 import Brent.Paper2.Geometry.AbsoluteMarkedSpectra
+import Brent.Paper2.Geometry.LocalMarkDimension
 
 /-! A single marked local root cover for both actual aggregates.
 The second tower is adjoined over the first marked localization.
@@ -73,7 +74,7 @@ theorem exists_cover : Nonempty (Cover hr) := by
   let C0 := Units.map liftM.toMonoidHom B0
   have hm : m1.comp f1=m0 := mark_localBase t1
   have hd : (9 : WithBot ℕ∞)≤ringKrullDim (Local t1) := by
-    rw [Local,t1.dim_eq]
+    rw [Local,t1.dim_eq,local_mark_dimension m0]
     exact h9
   refine ⟨{
     R := Local t1

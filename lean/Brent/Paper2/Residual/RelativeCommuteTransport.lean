@@ -1,4 +1,6 @@
+import Brent.Paper2.Nonlinear.ReceivingNormalizationCertificate
 import Brent.Paper2.Residual.RelativeFrameAt
+import Brent.Paper2.Residual.RelativeCenteredPair
 
 /-! Simultaneous linear recombination and change of normalizing
 reference preserve pairwise commutativity. This is the precise
@@ -172,7 +174,14 @@ set_option maxHeartbeats 0 in
 theorem old_anchor_nonzero (g : Fin 2) :
     (Receiving.aggregate Receiving.anchorSource Receiving.anchorInput g
       (oldRefIndex g)).det≠0 := by
-  fin_cases g <;> decide
+  fin_cases g
+  · exact Nonlinear.ReceivingNormalizationCertificate.reference_nonsingular
+  · have h := congrArg Matrix.det Receiving.anchor_donor_inverse_left
+    rw [Matrix.det_mul, Matrix.det_one] at h
+    intro hz
+    change (PhysicalSource.D Receiving.anchorBase.physical 1).det = 0 at hz
+    rw [hz, mul_zero] at h
+    exact zero_ne_one h
 
 theorem oldReference_nonzero (g : Fin 2) : (oldReference g).det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det (oldReference g)).mp

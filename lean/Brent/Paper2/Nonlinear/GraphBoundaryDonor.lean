@@ -95,7 +95,7 @@ theorem normD_regular (h : Fin 4) :
   have hw : PhysicalSource.D anchor.physical h*inv (PhysicalSource.D anchor.physical 1)=
       witnessDonor h := by
     ext i j
-    fin_cases h <;> fin_cases i <;> fin_cases j <;> decide
+    fin_cases h <;> fin_cases i <;> fin_cases j <;> decide +kernel
   rw [hw] at hb
   unfold Receiving.DonorCompatibility.normD
   change MatAt (context o) (PhysicalSource.D (physicalBase o).physical h*
@@ -150,7 +150,7 @@ def witnessDonorAt (i : Fin 2) : CrossRuling.M 8 :=
 theorem donor_inverse_entries : ∀ i : Fin 2, ∀ a b : Fin 8,
     (CrossRuling.inv (CrossRuling.cache (witnessDonorAt o i))*
       witnessDonorAt o i) a b=(1 : CrossRuling.M 8) a b := by
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem donor_witness_ne (i : Fin 2) : (witnessDonorAt o i).det≠0 := by
   have h := congrArg Matrix.det (Matrix.ext (donor_inverse_entries o i))
