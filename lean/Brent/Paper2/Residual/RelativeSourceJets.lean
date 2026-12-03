@@ -179,7 +179,7 @@ theorem receivingB_jet (j : Fin 3) :
   · exact receivingB_mark
   · exact receivingB_first j
 
-/-- The original source observable is exactly the lift of the
+/-! The original source observable is exactly the lift of the
 corresponding physical slice. The spectral coordinate choice
 cannot change the vertical derivative. -/
 variable (hc : ∀ g i j,
