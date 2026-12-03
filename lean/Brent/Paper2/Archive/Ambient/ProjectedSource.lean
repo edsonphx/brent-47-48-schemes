@@ -5041,18 +5041,30 @@ def readerCheck (a b c : Fin 8) : Bool :=
   eqCheck (targetDen a b c * residual (pivots 0 a) (pivots 1 b) (pivots 2 c))
     (denominator * targetNum a b c)
 
+/-- Transport the two source fields before applying the checker. Keeping
+`Data` out of the checker congruence prevents reduction of the full archived
+data record while Lean matches the endpoints of the equality. -/
 theorem original_eq_reader (a b c : Fin 8) :
-    AmbientChart.projectedCheck a b c = readerCheck a b c :=
-  congrArg
-    (fun d : Data =>
-      eqCheck (d.tensorDen (a,b,c) * residual (pivots 0 a) (pivots 1 b) (pivots 2 c))
-        (denominator * d.tensorNum (a,b,c)))
-    actual_eq_readerData
+    AmbientChart.projectedCheck a b c = readerCheck a b c := by
+  have hden : actual.tensorDen (a,b,c) = targetDen a b c :=
+    congrArg (fun d : Data => d.tensorDen (a,b,c)) actual_eq_readerData
+  have hnum : actual.tensorNum (a,b,c) = targetNum a b c :=
+    congrArg (fun d : Data => d.tensorNum (a,b,c)) actual_eq_readerData
+  unfold AmbientChart.projectedCheck readerCheck
+  exact congrArg₂
+    (fun den num : S =>
+      eqCheck (den * residual (pivots 0 a) (pivots 1 b) (pivots 2 c))
+        (denominator * num)) hden hnum
 
 theorem original_eq_values (a b c : Fin 8) :
     AmbientChart.projectedCheck a b c =
       eqCheck (targetDenValue a b c * residual (pivots 0 a) (pivots 1 b) (pivots 2 c))
         (denominator * targetNumValue a b c) := by
-  rw [original_eq_reader, readerCheck, targetDen_binding, targetNum_binding]
+  unfold AmbientChart.projectedCheck
+  exact congrArg₂
+    (fun den num : S =>
+      eqCheck (den * residual (pivots 0 a) (pivots 1 b) (pivots 2 c))
+        (denominator * num))
+    (actual_targetDen_binding a b c) (actual_targetNum_binding a b c)
 
 end Brent.Paper2.Archive.AmbientChart.ProjectedSource
