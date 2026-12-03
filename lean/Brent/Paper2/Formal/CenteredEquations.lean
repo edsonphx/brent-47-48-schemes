@@ -25,8 +25,8 @@ theorem eval₂_equation_gen {R : Type} [CommRing R] (f : k →+* R) (g : (Varia
     (abc : EquationIndex Vertex) :
     MvPolynomial.eval₂Hom f g (equation k Vertex (Fin r) abc.1 abc.2.1 abc.2.2) =
       (ofCoords g).entry abc.1 abc.2.1 abc.2.2 - f (matrixMultiplicationEntry k abc.1 abc.2.1 abc.2.2) := by
-  rw [equation, map_sub, map_sum]
-  simp [Decomposition.entry, ofCoords]
+  simp only [equation, map_sub, map_sum, map_mul, MvPolynomial.eval₂Hom_X',
+    MvPolynomial.eval₂Hom_C, Decomposition.entry, ofCoords]
 
 /-- The Brent equation centered at `q`. -/
 noncomputable def eqAt (q : Decomposition k Vertex (Fin r))

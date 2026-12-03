@@ -20,14 +20,14 @@ theorem basisDerivative_closed_form (g : Fin 2) (dR dG : M) (n : Nat) :
 
 /-- A physical coordinate matrix selects one row entry on its right. -/
 theorem mul_elementary_entry (A : M) (e : Nat) (k : Fin 32) (a b : I) :
-    (A*elementary e k) a b = if b=col e k then A a (row k) else 0 := by
+    (A*(elementary e k : M)) a b = if b=col e k then A a (row k) else 0 := by
   by_cases hb : b=col e k <;>
     simp [Matrix.mul_apply, elementary, hb, mul_ite]
 
 /-- The two sides of the coordinate matrix separate into two scalar entries. -/
 theorem mul_elementary_mul_entry (A B : M) (e : Nat) (k : Fin 32) (a b : I) :
-    (A*elementary e k*B) a b = A a (row k)*B (col e k) b := by
-  change (∑ t : I, (A*elementary e k) a t*B t b)=_
+    (A*(elementary e k : M)*B) a b = A a (row k)*B (col e k) b := by
+  change (∑ t : I, (A*(elementary e k : M)) a t*B t b)=_
   simp only [mul_elementary_entry, ite_mul, zero_mul]
   simp
 
@@ -81,8 +81,9 @@ theorem direction_entry (g : Fin 2) (j : Fin 88) (k a b : I) :
   by_cases hj : j.val<64
   · simp only [direction, scalarEntry, if_pos hj, cache_eq, Matrix.sum_apply,
       Matrix.smul_apply, smul_eq_mul, basisDerivative_variation_entry]
-  · by_cases hk : k=retained (Fin.ofNat 6 ((j.val-64)/4)) <;>
-      simp [direction, scalarEntry, hj, hk]
+  · by_cases hk : k=retained (Fin.ofNat 6 ((j.val-64)/4))
+    · simp only [direction, scalarEntry, if_neg hj, if_pos hk]
+    · simp only [direction, scalarEntry, if_neg hj, if_neg hk, Matrix.zero_apply]
 
 /-- Every entry of the unchanged physical Jacobian has the scalar formula. -/
 theorem physical_entry (i : Fin 256) (j : Fin 176) :
@@ -94,7 +95,7 @@ theorem physical_entry (i : Fin 256) (j : Fin 176) :
     _ = direction (Fin.ofNat 2 (j.val/88)) (Fin.ofNat 88 j.val)
         (Fin.ofNat 8 (i.val/32)) (row (Fin.ofNat 32 i.val))
         (col (parity (Fin.ofNat 8 (i.val/32))) (Fin.ofNat 32 i.val)) := by
-      simp [physicalJac, Array.getD, Fin.isLt]
+      exact physicalJac_entry i j
     _ = _ := direction_entry _ _ _ _ _
 
 end Brent.Paper2.Residual.ActualAnchor.PhysicalDerivative
