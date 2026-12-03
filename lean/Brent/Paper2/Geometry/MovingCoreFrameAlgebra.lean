@@ -239,18 +239,36 @@ theorem aggregate_transform (M : Fin 3 → Matrix (Fin 8) (Fin 8) R)
       tensorTransform M (Archive.AnchorNormalization.aggregate z) e := by
   unfold Archive.AnchorNormalization.aggregate transform tensorTransform
   simp only [Matrix.mulVec,dotProduct,Finset.sum_mul,Finset.mul_sum]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro k hk
-  apply Finset.sum_congr rfl
-  intro s hs
-  ring
+  -- Product expansion orders the left coordinates as k,j,i. Keep
+  -- each index explicit while moving the summand index to the inside.
+  let f (s : Fin 16) (i j k : Fin 8) : R :=
+    (M 0 e.1 i*z s 0 i)*(M 1 e.2.1 j*z s 1 j)*(M 2 e.2.2 k*z s 2 k)
+  change (∑ s : Fin 16,∑ k : Fin 8,∑ j : Fin 8,∑ i : Fin 8,f s i j k)=_
+  calc
+    _ = ∑ k : Fin 8,∑ s : Fin 16,∑ j : Fin 8,∑ i : Fin 8,f s i j k := by
+      exact Finset.sum_comm
+    _ = ∑ k : Fin 8,∑ j : Fin 8,∑ s : Fin 16,∑ i : Fin 8,f s i j k := by
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ k : Fin 8,∑ j : Fin 8,∑ i : Fin 8,∑ s : Fin 16,f s i j k := by
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ k : Fin 8,∑ i : Fin 8,∑ j : Fin 8,∑ s : Fin 16,f s i j k := by
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      exact Finset.sum_comm
+    _ = ∑ i : Fin 8,∑ k : Fin 8,∑ j : Fin 8,∑ s : Fin 16,f s i j k := by
+      exact Finset.sum_comm
+    _ = ∑ i : Fin 8,∑ j : Fin 8,∑ k : Fin 8,∑ s : Fin 16,f s i j k := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      exact Finset.sum_comm
+    _ = _ := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      refine Finset.sum_congr rfl (fun j _ => ?_)
+      refine Finset.sum_congr rfl (fun k _ => ?_)
+      refine Finset.sum_congr rfl (fun s _ => ?_)
+      dsimp only [f]
+      ring
 
 theorem section_transform (e : Equation) :
     Archive.AnchorNormalization.aggregate (transform (frame c) (rawSection c)) e =
