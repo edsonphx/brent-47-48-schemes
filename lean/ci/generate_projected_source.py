@@ -2,7 +2,6 @@
 """Generate candidate target literals; Lean independently certifies every value."""
 
 import argparse
-from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 import hashlib
@@ -133,6 +132,8 @@ def main():
         'import Brent.Paper2.Archive.Ambient.Residual\n'
         'import Brent.Paper2.Archive.Transport.SourceReader\n'
         'import Brent.Paper2.Archive.SparseExponentTable\n\n'
+        'import Brent.Paper2.Archive.KernelReflexivity\n'
+        'import Mathlib.Tactic.FinCases\n\n'
         '/-! Reusable projected target values, certified against the unchanged archive.\n'
         'The 512 fraction records select 218 numerator and 47 denominator expansions.\n'
         'Each distinct expansion is kernel-checked once; each coordinate only checks\n'
@@ -141,6 +142,7 @@ def main():
         'namespace Brent.Paper2.Archive.AmbientChart.ProjectedSource\n'
         'open SparseRat SparsePullback TransportCheck ActualTransport\n'
         'open scoped AmbientChart\n\n'
+        'set_option Elab.async false\n\n'
         'def readLine (i : Nat) : List Nat := TransportLineData.lineList.getD i []\n\n'
         'def readerData : Data := SourceReader.fromReader readLine\n\n'
         'theorem actual_eq_readerData : actual = readerData :=\n'

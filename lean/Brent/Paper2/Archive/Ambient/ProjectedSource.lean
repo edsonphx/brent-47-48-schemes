@@ -2,6 +2,9 @@ import Brent.Paper2.Archive.Ambient.Residual
 import Brent.Paper2.Archive.Transport.SourceReader
 import Brent.Paper2.Archive.SparseExponentTable
 
+import Brent.Paper2.Archive.KernelReflexivity
+import Mathlib.Tactic.FinCases
+
 /-! Reusable projected target values, certified against the unchanged archive.
 The 512 fraction records select 218 numerator and 47 denominator expansions.
 Each distinct expansion is kernel-checked once; each coordinate only checks
@@ -10,6 +13,8 @@ is introduced: `original_eq_values` starts at the original `projectedCheck`. -/
 namespace Brent.Paper2.Archive.AmbientChart.ProjectedSource
 open SparseRat SparsePullback TransportCheck ActualTransport
 open scoped AmbientChart
+
+set_option Elab.async false
 
 def readLine (i : Nat) : List Nat := TransportLineData.lineList.getD i []
 
