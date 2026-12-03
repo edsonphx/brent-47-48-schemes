@@ -89,8 +89,8 @@ theorem pencil_conj (A B : Matrix n n R) (Y : ι → Matrix n n R) (H : Finset �
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.map_mul, Matrix.map_mul]
 
-/-- One mode: the basis determinants and the layer rescalings factor out. -/
 set_option maxHeartbeats 800000 in
+/-- One mode: the basis determinants and the layer rescalings factor out. -/
 theorem coef_act_mode (G : Fin 3 → (Matrix n n R)ˣ) (l : ι → Fin 3 → R) (μ : ι →₀ ℕ)
     (H : Finset ι) (Xt : ι → Fin 3 → Matrix n n R) (m : Fin 3) :
     coef μ (fun s => Invariants.act G l Xt s m) H =
@@ -107,7 +107,6 @@ theorem coef_act_mode (G : Fin 3 → (Matrix n n R)ˣ) (l : ι → Fin 3 → R) 
       (A.map (C : R →+* MvPolynomial ι R) * N *
         B.map (C : R →+* MvPolynomial ι R)).map f := by
     rw [hscale, hconj]
-    rfl
   have hdet (M : Matrix n n (MvPolynomial ι R)) :
       (M.map f).det = f M.det := (AlgHom.map_det f M).symm
   have hmapC (M : Matrix n n R) :
