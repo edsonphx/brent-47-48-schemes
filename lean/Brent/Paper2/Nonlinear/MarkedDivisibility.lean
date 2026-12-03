@@ -94,7 +94,7 @@ theorem lift_quotient (Q : PM)
           left.map (Polynomial.C : K →+* Polynomial K))) := by
   rw [normalized_factor,h,Matrix.smul_mul]
 
-/-- Constant-gauge quadratic alternative. Its coefficient ring
+/-! Constant-gauge quadratic alternative. Its coefficient ring
 contains the selected root, so it must use the linear root factor,
 NOT the full cubic. This distinction avoids an invalid inference
 from a marked evaluation to all three cubic roots. -/

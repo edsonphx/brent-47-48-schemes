@@ -29,7 +29,7 @@ theorem factor_through_selected (U : Matrix ι (Fin 3) R)
     _ = U*(B*B⁻¹)*V := by noncomm_ring
     _ = _ := by rw [Matrix.mul_nonsing_inv _ hb,mul_one]
 
-/-- Six even homogeneous products: I,a,a²,c²,bc,b².
+/-! Six even homogeneous products: I,a,a²,c²,bc,b².
 The canonical pencil identities give a three-column factorization
 of these six products. This notion survives a parity-preserving
 change of the four homogeneous coordinates. -/
