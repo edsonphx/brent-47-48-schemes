@@ -7,7 +7,7 @@ the 499-dimensional source because their projected images form
 a nonsingular minor. This constructs the differential required
 for the formal inverse-function theorem. -/
 namespace Brent.Paper2.Archive.AmbientChart.Differential
-open scoped BigOperators
+open scoped BigOperators Matrix
 
 noncomputable def normalRows : Fin 1805 → Fin 2304 :=
   Classical.choose (Census.Minors.exists_minor_ne_zero normalQ (n:=1805)
@@ -38,7 +38,7 @@ noncomputable def fullDifferential : Matrix (Fin 499 ⊕ Fin 1805) (Fin 2304) Ra
 
 theorem source_independent : LinearIndependent Rat sourceQ.row := by
   apply (linearIndependent_iff_card_eq_finrank_span).mpr
-  rw [← Matrix.rank_eq_finrank_span_row,source_rank,Fintype.card_fin]
+  rw [Set.finrank,← Matrix.rank_eq_finrank_span_row,source_rank,Fintype.card_fin]
 
 /-- The full source-plus-normal matrix has trivial left kernel.
 A dependence first projects to the nonsingular normal minor,
@@ -52,11 +52,11 @@ theorem full_left_kernel (a : Fin 499 → Rat) (b : Fin 1805 → Rat)
   rw [Matrix.add_vecMul,Matrix.vecMul_vecMul,Matrix.vecMul_vecMul,
     rational_annihilation,Matrix.vecMul_zero,zero_add] at hmul
   have hb : (normalQ.submatrix normalRows normalCols).transpose.mulVec b=0 := by
-    funext j
-    have hj := congrFun hmul (normalCols j)
-    rw [← complement_projected]
-    simpa [Matrix.vecMul,Matrix.mulVec,dotProduct,Matrix.transpose_apply,
-      Matrix.submatrix_apply,mul_comm] using hj
+    rw [Matrix.mulVec_transpose,← complement_projected]
+    calc
+      _ = (b ᵥ* (complement*normalQ)) ∘ normalCols :=
+        Matrix.submatrix_vecMul_equiv _ _ (Equiv.refl (Fin 1805)) _
+      _ = 0 := by rw [hmul]; rfl
   have hdet : (normalQ.submatrix normalRows normalCols).transpose.det≠0 := by
     rw [Matrix.det_transpose]
     exact normal_minor
