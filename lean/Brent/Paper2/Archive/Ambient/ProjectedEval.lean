@@ -22,8 +22,14 @@ theorem fastNormalize_eq (p : S) :
 
 def fastMul (p q : S) : S := fastNormalize (SparseRat.mul p q)
 
-theorem fastMul_eq (p q : S) : fastMul p q = p*q :=
+/-- Explicit normalized multiplication avoids relying on reduction of the
+scoped `Mul S` instance when rewriting a recursive sparse product. -/
+theorem fastMul_eq_mulN (p q : S) :
+    fastMul p q = SparsePullback.mulN p q :=
   fastNormalize_eq (SparseRat.mul p q)
+
+theorem fastMul_eq (p q : S) : fastMul p q = p*q :=
+  fastMul_eq_mulN p q
 
 def fastSub (p q : S) : S := fastNormalize (p++SparseRat.neg q)
 
@@ -47,7 +53,7 @@ theorem fastProduct_eq (ps : List S) :
   induction ps with
   | nil => rfl
   | cons p ps ih =>
-    simp only [fastProduct, SparsePullback.product, fastMul_eq, ih]
+    simp only [fastProduct, SparsePullback.product, fastMul_eq_mulN, ih]
 
 /-! These optional evaluators retain the original factor and multiplication
 order. Checked literal basis entries can use their equalities once; the
