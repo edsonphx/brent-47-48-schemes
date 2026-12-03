@@ -58,14 +58,15 @@ def status(state, description, run=""):
     api(PUBLIC, "statuses/" + HEAD, PUBLIC_TOKEN, {
         "state": state,
         "context": CONTEXT,
-        "description": description[:140],
-        "target_url": private_url(run),
+        "description": (description + " | base " + BASE)[:140],
+        "target_url": PUBLIC_URL,
     })
 
 def current():
     p = api(PUBLIC, "pulls/" + PR, PUBLIC_TOKEN)
     return (p["state"] == "open" and not p["draft"]
             and p["head"]["sha"] == HEAD and p["head"]["repo"]["full_name"] == PUBLIC
+            and p["base"]["sha"] == BASE
             and p["head"]["ref"].startswith("release/") and p["base"]["ref"] == "main")
 
 def dispatch():
@@ -77,7 +78,7 @@ def dispatch():
     api(PRIVATE, "actions/workflows/batch-lean.yml/dispatches", PRIVATE_TOKEN, {
         "ref": "main",
         "inputs": {"pr_number": PR, "request_id": REQUEST,
-                   "expected_head": HEAD, "retry": "false"},
+                   "expected_head": HEAD, "expected_base": BASE, "retry": "false"},
     })
     title = f"Release PR #{PR} / {REQUEST}"
     deadline = time.monotonic() + 180
@@ -98,11 +99,15 @@ def dispatch():
     raise RuntimeError("Private workflow did not appear after dispatch")
 
 def follow():
+    if not current():
+        raise RuntimeError("Release head or production base changed")
     if not RUN.isdecimal():
         raise RuntimeError("Missing exact private run ID")
     title = f"Release PR #{PR} / {REQUEST}"
     deadline = time.monotonic() + 5 * 3600 + 15 * 60
     while True:
+        if not current():
+            raise RuntimeError("Release head or production base changed")
         run = api(PRIVATE, "actions/runs/" + RUN, PRIVATE_TOKEN)
         if run.get("display_title") != title or run.get("event") != "workflow_dispatch":
             raise RuntimeError("Private run identity mismatch")
@@ -127,7 +132,7 @@ def finish():
         a == "success" and b == "success" for a, b in zip(states, results)
     )
     if ok and current():
-        status("success", "Release snapshot compiled and audited on Google Cloud Batch", RUN)
+        status("success", "Verified release", RUN)
         print("Verified Google Cloud Batch result:", private_url(RUN))
     else:
         status("failure", "Cloud build not verified, cancelled, or release head changed", RUN)
