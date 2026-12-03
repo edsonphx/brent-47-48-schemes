@@ -31,6 +31,6 @@ theorem etaNumer_flip (p : Base K) : etaNumer (flip p) = -etaNumer p := by
   dsimp only [etaNumer]
   simp only [h10, h16, h17, h18]
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [flip, Matrix.neg_apply] <;> ring
+  fin_cases i <;> fin_cases j <;> simp [PhysicalSource.flip, Matrix.neg_apply] <;> ring
 
 end Brent.Paper2.Nonlinear.Receiving.SourceEtaParity

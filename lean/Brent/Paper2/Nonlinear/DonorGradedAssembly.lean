@@ -9,17 +9,30 @@ open PhysicalSource DonorPolynomial
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
+-- Perform the finite parity bookkeeping with abstract block functions.
+-- The concrete donor entries and adjugate are not normalization inputs.
+private theorem word_full_of_blocks_generic (b : Base K) (h k : Fin 4)
+    (p : Base K → Fin 4 → M4 (K := K)) (j : Base K → M4 (K := K))
+    (hp : p b h*j (next b h)*p (next b h) k =
+      p b k*j (next b k)*p (next b k) h)
+    (hm : p (flip b) h*j (next (flip b) h)*p (next (flip b) h) k =
+      p (flip b) k*j (next (flip b) k)*p (next (flip b) k) h) :
+    graded b h p * graded b 0 (fun x _ => j x) * graded b k p =
+      graded b k p * graded b 0 (fun x _ => j x) * graded b h p := by
+  simp only [graded_eq_assemble,ParityBlockAssembly.assemble_mul]
+  apply congrArg ParityBlockAssembly.assemble
+  funext g l
+  fin_cases h <;> fin_cases k <;> fin_cases g <;> fin_cases l <;>
+    norm_num [gradedBlocks,Fin.sum_univ_two,next,flip_twice] at hp hm ⊢ <;>
+    first | exact hp | exact hm | rfl
+
 /-- The two original source words, at b and its prescribed parity flip,
 are exactly the two nonzero blocks of the full physical word. -/
 theorem word_full_of_blocks (b : Base K) (h k : Fin 4)
     (hp : word b h k=word b k h)
     (hm : word (flip b) h k=word (flip b) k h) :
     P8 b h*J8 b*P8 b k=P8 b k*J8 b*P8 b h := by
-  simp only [P8,J8,graded_eq_assemble,ParityBlockAssembly.assemble_mul]
-  apply congrArg ParityBlockAssembly.assemble
-  funext g l
-  fin_cases h <;> fin_cases k <;> fin_cases g <;> fin_cases l <;>
-    norm_num [gradedBlocks,Fin.sum_univ_two,word,next,flip_twice] at hp hm ⊢ <;>
-    first | exact hp | exact hm | rfl
+  exact word_full_of_blocks_generic b h k P
+    (fun x => Spectral.CanonicalTargets.adj4 (P x 1)) hp hm
 
 end Brent.Paper2.Nonlinear.DonorAlgebra

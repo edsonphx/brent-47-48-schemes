@@ -98,18 +98,27 @@ theorem right_det_next (b : Base K) (h : Fin 4) :
     simpa only [pow_two] using (parity_square (K := K) h)
   rw [hs,one_mul]
 
+set_option maxHeartbeats 2000000 in
 theorem smallH_factor (b : Base K) (h : Fin 4) :
     smallH b h=left b*Matrix.diagonal (directions b h)*right (next b h) := by
   fin_cases h
   · simpa [smallH,next,directions,left,right] using reduced_even_two_sided b 1 0
   · simpa [smallH,next,directions,left,right] using reduced_even_two_sided b 0 1
   · ext i j
+    -- Expand the outer multiplication only, then collapse the diagonal
+    -- product before expanding any concrete four-dimensional entries.
+    conv_rhs => rw [Matrix.mul_apply]
+    simp only [Matrix.mul_diagonal]
     fin_cases i <;> fin_cases j <;>
       simp [smallH,smallH0,smallH1,next,directions,left,right,
         EvenPencilFrame.leftFrame,EvenPencilFrame.rightFrame,evenPencilFrame,
         PhysicalSource.flip,flipT,k,Matrix.mul_apply,Matrix.mul_diagonal,
         Matrix.vecMul,dotProduct,Matrix.of_apply,Fin.sum_univ_four] <;> ring
   · ext i j
+    -- Expand the outer multiplication only, then collapse the diagonal
+    -- product before expanding any concrete four-dimensional entries.
+    conv_rhs => rw [Matrix.mul_apply]
+    simp only [Matrix.mul_diagonal]
     fin_cases i <;> fin_cases j <;>
       simp [smallH,smallH0,smallH1,next,directions,left,right,
         EvenPencilFrame.leftFrame,EvenPencilFrame.rightFrame,evenPencilFrame,
