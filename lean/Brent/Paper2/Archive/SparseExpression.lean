@@ -18,11 +18,41 @@ inductive Expression (n : Nat) where
   | negate : Expression n → Expression n
   | power : Expression n → Nat → Expression n
 
-def normalize {n : Nat} (p : Sparse n) : Sparse n := collapse (sortTerms p)
+/-- Decorate each term with its exponent key before sorting. The
+comparison no longer evaluates the full exponent function at every
+comparison. The exponent vector itself is retained, so key collisions
+cannot identify distinct monomials. -/
+def sortWithCachedKey {n : Nat} (p : Sparse n) : Sparse n :=
+  (StructuralMergeSort.sort
+    (p.map (fun t : Term n => (key t.1,t)))
+    (fun x y => decide (x.1 ≤ y.1))).map Prod.snd
+
+/-- Exact stable-order equivalence, including colliding keys. No
+injectivity of the packed key or bound on the exponents is needed. -/
+theorem sortWithCachedKey_eq {n : Nat} (p : Sparse n) :
+    sortWithCachedKey p = sortTerms p := by
+  rw [sortWithCachedKey,StructuralMergeSort.sort_eq_mergeSort,sortTerms_eq_mergeSort]
+  have h :
+      (p.mergeSort (fun x y => decide (key x.1 ≤ key y.1))).map
+        (fun t : Term n => (key t.1,t)) =
+      (p.map (fun t : Term n => (key t.1,t))).mergeSort
+        (fun x y => decide (x.1 ≤ y.1)) :=
+    List.map_mergeSort (fun _ _ _ _ => rfl)
+  rw [← h]
+  simp [List.map_map,Function.comp_def]
+
+def normalize {n : Nat} (p : Sparse n) : Sparse n :=
+  collapse (sortWithCachedKey p)
+
+/-- The optimized normalizer returns the original sparse list, not
+merely a polynomial with the same evaluation. -/
+theorem normalize_eq {n : Nat} (p : Sparse n) :
+    normalize p = collapse (sortTerms p) := by
+  rw [normalize,sortWithCachedKey_eq]
 
 theorem denote_normalize {n : Nat} (p : Sparse n) :
     denote (normalize p)=denote p := by
-  rw [normalize,denote_collapse,denote_sortTerms]
+  rw [normalize_eq,denote_collapse,denote_sortTerms]
 
 def natural {n : Nat} (a : Nat) : Sparse n := [(fun _ => 0,(a : Rat))]
 def atom {n : Nat} (i : Fin n) : Sparse n :=

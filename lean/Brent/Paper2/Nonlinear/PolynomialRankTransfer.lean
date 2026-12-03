@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.RankSpecialization
+import Brent.Paper2.UnitDeterminantCancellation
 import Brent.Census.Minors
 import Mathlib.Algebra.MvPolynomial.Eval
 

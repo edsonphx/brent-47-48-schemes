@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.DonorDivisionPolynomial
 import Brent.Paper2.Nonlinear.EtaArchivePolynomialBinding
+import Brent.Paper2.Nonlinear.DonorDivisionBoundaryA
 
 /-! Bind the reduced polynomials to the actual archived correction
 and to the two boundary rows of the receiving graph. -/

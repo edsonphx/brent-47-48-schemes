@@ -105,7 +105,7 @@ theorem weighted_rows_of_symmetryNumerator {b : GraphBase K} {l m : K}
   let k := CrossPolynomialOperator.other g
   let p := rulingRatio b
   let d := actualAxisData b h g k
-  have hgk : g≠k := by fin_cases g <;> decide
+  have hgk : g≠k := by fin_cases g <;> decide +kernel
   have hd := donorRefUnit b o.graph.physical o.donor
   have hlrow : (ActualDonorDivision.Lrow b 1).det≠0 := by
     rw [ActualDonorDivision.Lrow,Matrix.det_mul,Matrix.det_transpose]

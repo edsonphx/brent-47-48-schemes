@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorPowerBinding
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.generator_power_matrix_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.basis_matrix_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.generator_power_entry_cast_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.basis_entry_cast_eq

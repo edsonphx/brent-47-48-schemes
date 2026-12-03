@@ -1,0 +1,3 @@
+import Brent.Paper2.Residual.GradedMatrixSpecialization
+
+#print axioms Brent.Paper2.Residual.GradedMatrixSpecialization.graded_of_injective_lift

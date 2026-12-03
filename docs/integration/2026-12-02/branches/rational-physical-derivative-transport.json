@@ -1,0 +1,39 @@
+{
+  "branch": "lean/rational-physical-derivative-transport",
+  "source_tip": "61da22613468a46f6555dc8e9547371ab0b9c7e8",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "c3a0beb1a2d0e2c09251d583859240e1eead6630",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 18,
+  "file_disposition_counts": {
+    "already_represented_exact": 11,
+    "represented_by_retained_source": 5,
+    "source_integrated": 2
+  },
+  "evidence_ids": [
+    "010-22",
+    "010-27",
+    "039-23",
+    "039-24",
+    "010-30",
+    "010-31",
+    "010-33",
+    "010-36",
+    "010-37",
+    "010-38",
+    "010-39",
+    "010-41",
+    "033-39",
+    "010-47",
+    "011-01",
+    "011-02",
+    "011-04",
+    "011-05"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

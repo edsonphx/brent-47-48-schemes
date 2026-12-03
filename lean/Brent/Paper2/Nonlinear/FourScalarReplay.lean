@@ -238,7 +238,7 @@ theorem quotient_nodes :
     ∀ (j : Fin 4) (k : Fin 7),
       nv j (k.val : Rat) = cv (k.val : Rat)*
         (q0 j+q1 j*(k.val : Rat)+q2 j*(k.val : Rat)^2) := by
-  decide
+  decide +kernel
 
 theorem aq_bound (j : Fin 4) : (aq j).natDegree ≤ 2 := by
   unfold aq

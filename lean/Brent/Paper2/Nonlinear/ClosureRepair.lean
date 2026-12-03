@@ -173,18 +173,18 @@ theorem cross_square_not_enough :
     Commute testG testZ ∧ Commute testZ testC ∧
     ¬Commute testG testC := by
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · decide
+  · decide +kernel
   · simpa only [testZ,pow_two] using
       (graded_mul (show Graded 1 testG by decide) (show Graded 1 testG by decide))
-  · decide
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   · exact (Commute.refl testG).pow_right 2
   · change testZ*testC=testC*testZ
-    decide
+    decide +kernel
   · intro h
     have he := congrFun (congrFun h.eq 0) 1
-    have hn : (testG*testC) 0 1≠(testC*testG) 0 1 := by decide
+    have hn : (testG*testC) 0 1≠(testC*testG) 0 1 := by decide +kernel
     exact hn he
 
 end

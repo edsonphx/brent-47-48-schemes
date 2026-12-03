@@ -1,0 +1,47 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows001To008
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows009To016
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows017To024
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows025To032
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows033To040
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows041To048
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows049To056
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows057To064
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows065To072
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows073To080
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows081To088
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows089To096
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows097To104
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows105To112
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows113To120
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows121To128
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows129To136
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows137To144
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows145To152
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows153To160
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows161To168
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorEntryRows.Rows169To171
+
+/-! Axiom dependencies of every core scalar-minor residue row block. -/
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_1_8
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_9_16
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_17_24
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_25_32
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_33_40
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_41_48
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_49_56
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_57_64
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_65_72
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_73_80
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_81_88
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_89_96
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_97_104
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_105_112
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_113_120
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_121_128
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_129_136
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_137_144
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_145_152
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_153_160
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_161_168
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.rows_169_171

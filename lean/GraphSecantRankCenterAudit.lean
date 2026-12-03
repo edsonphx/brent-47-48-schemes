@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.GraphSecantRankCenter
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.sample_det_zero_of_repeated_points
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_leading_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_linear_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_axis_coordinate_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_axis_den_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.centerDen_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_center_of_sample_det_ne_zero

@@ -1,0 +1,7 @@
+import Brent.Paper2.Residual.GaussianEliminationRowEntries
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.size_eliminatedRow
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminatedRow_get
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.size_eliminateAt
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminateAt_get_row
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.eliminateAt_get_entry

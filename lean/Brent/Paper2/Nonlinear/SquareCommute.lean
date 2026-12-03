@@ -1,5 +1,5 @@
-import Brent.Paper2.Nonlinear.MarkedCyclicClosureSquareRow
-import Brent.Paper2.Nonlinear.WeightedCyclicCompletionSingleAxis
+import Brent.Paper2.Nonlinear.MarkedCyclicClosureRows
+import Brent.Paper2.Nonlinear.WeightedCyclicSingleAxis
 
 /-! development contributor: exact physical square blocks and independent first
 cross descent. The first square commutation and its four row
@@ -82,53 +82,8 @@ even/odd commutation; unlike the existing two-commutator theorem,
 there is no hypothesis on the marked odd numerator. -/
 theorem original_first_of_cross
     (hc : CommutatorIdentities.cross Hm Jl (N 0)=0) :
-    Commute (V 0*Fref) (V 2*Fref) := by
-  let W := Hl*Fref
-  let H := Hm*Fref
-  let J := Iref*Jl
-  let B := N 0*Fref
-  have hFI : Fref*Iref=1 := inv_left _ Iref_nonzero
-  have hIF : Iref*Fref=1 := inv_right _ Iref_nonzero
-  have hH : H=W+(emm-ell) • (1 : MarkedDescentChart.M) := by
-    dsimp [H,W]
-    rw [← even_binding.1,← even_binding.2,Matrix.add_mul,Matrix.add_mul,
-      Matrix.smul_mul,Matrix.smul_mul,hIF]
-    module
-  have hWJ : W*J=ql • (1 : MarkedDescentChart.M) := by
-    dsimp [W,J]
-    calc
-      _ = Hl*(Fref*Iref)*Jl := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one,inverse_left.1]
-  have hJW : J*W=ql • (1 : MarkedDescentChart.M) := by
-    dsimp [J,W]
-    calc
-      _ = Iref*(Jl*Hl)*Fref := by noncomm_ring
-      _ = _ := by rw [inverse_left.2,Matrix.mul_smul,mul_one,Matrix.smul_mul,hIF]
-  have hTriple (X Y : MarkedDescentChart.M) :
-      (X*Fref)*(Iref*Jl)*(Y*Fref)=(X*Jl*Y)*Fref := by
-    calc
-      _ = (X*(Fref*Iref)*Jl*Y)*Fref := by noncomm_ring
-      _ = _ := by rw [hFI,mul_one]
-  have hx : CommutatorIdentities.cross H J B=0 := by
-    have he : Hm*Jl*N 0=N 0*Jl*Hm := sub_eq_zero.mp hc
-    change (Hm*Fref)*(Iref*Jl)*(N 0*Fref)-
-      (N 0*Fref)*(Iref*Jl)*(Hm*Fref)=0
-    simp only [hTriple,he,sub_self]
-  have hb := FinalTheoremIdentities.single_cross W H J B ql (emm-ell)
-    ql_nonzero (sub_ne_zero.mpr roots_distinct.symm) hH hWJ hJW hx
-  have hW : W=V 0*Fref+ell • (1 : MarkedDescentChart.M) := by
-    dsimp [W]
-    rw [← even_binding.1,Matrix.add_mul,Matrix.smul_mul,hIF]
-  have hB : B=qoActual • (V 2*Fref) := by
-    simpa [B,ActualNumerators.oddIndex,Matrix.smul_mul] using
-      congrArg (fun X : MarkedDescentChart.M => X*Fref) (odd_binding_actual 0)
-  have he := hb.eq
-  rw [hW,hB] at he
-  simp only [Matrix.mul_smul,Matrix.smul_mul] at he
-  have he := cancel_scalar _ qo_nonzero _ _ he
-  simp only [Matrix.add_mul,Matrix.mul_add,Matrix.smul_mul,Matrix.mul_smul,
-    Matrix.one_mul,Matrix.mul_one] at he
-  exact add_right_cancel he
+    Commute (V 0*Fref) (V 2*Fref) :=
+  MarkedDescentFinal.original_cross_of_reduced 0 hc
 
 theorem first_commute_of_single_axis (ha : WeightedCyclicCompletion.SingleAxis) :
     Commute gen (slice 0) :=

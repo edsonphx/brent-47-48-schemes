@@ -85,12 +85,12 @@ end Grading
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem anchor_ref_grade : ∀ (g : Fin 2) (i j : I),
-    grade i j≠0 → RationalAnchor.ref g i j=0 := by decide
+    grade i j≠0 → RationalAnchor.ref g i j=0 := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem anchor_gen_grade : ∀ (g : Fin 2) (i j : I),
-    grade i j≠1 → RationalAnchor.gen g i j=0 := by decide
+    grade i j≠1 → RationalAnchor.gen g i j=0 := by decide +kernel
 
 section Pair
 variable {R : Type*} [CommRing R]

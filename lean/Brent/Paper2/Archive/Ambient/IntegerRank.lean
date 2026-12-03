@@ -40,7 +40,7 @@ theorem source_rank : sourceQ.rank=499 := by
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem variation_integral : ∀ j : Fin 2304, ∀ m : Fin 3, ∀ i : Fin 16,
-    (factorVariation j m i).den=1 ∧ (projectedFactor j m i).den=1 := by decide
+    (factorVariation j m i).den=1 ∧ (projectedFactor j m i).den=1 := by decide +kernel
 
 def normalZ : Matrix (Fin 2304) (Fin 4096) Int := normalInt
 def normalQ : Matrix (Fin 2304) (Fin 4096) Rat := normalEntry

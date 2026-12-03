@@ -29,7 +29,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem upper_anchor_nonzero :
     (blockAt ActualReceiverCyclic.anchorGenerator 0 1).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem upper_regular :
     RegularAt.MatAt ctx (blockAt B 0 1)

@@ -1,7 +1,7 @@
 import Brent.Paper2.Nonlinear.ActualGraphOddClosure
 import Brent.Paper2.Nonlinear.OddQuarticCoefficientDescent
 import Brent.Paper2.Nonlinear.OddPivotJet
-import Brent.Paper2.Nonlinear.BoundaryClosureIntegration
+import Brent.Paper2.Nonlinear.BoundaryClosurePhysical
 
 /-! Close the actual marked odd commutator from the full physical graph
 jet. The pure quadratic pivot correction is identically zero; both

@@ -33,7 +33,7 @@ theorem productRow_entry (i : Fin 499) (k : Fin 4096) :
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem all_product_rows : ∀ i : Fin 499, productRow i=[] := by decide
+theorem all_product_rows : ∀ i : Fin 499, productRow i=[] := by decide +kernel
 
 theorem exact_annihilation : sourceZ*normalZ=0 := by
   ext i k

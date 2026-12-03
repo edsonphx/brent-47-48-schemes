@@ -17,10 +17,14 @@ def scale0 : Fin 16 → Rat := ![1/2,1,-1,-1/2,-1/2,1,1,-1,1,-1,1/2,1,1/2,1/2,1/
 def scale1 : Fin 16 → Rat := ![2,1,1,4,2,-1,-1,1,-1,1,2,-1,-4,2,-4,4]
 def scale2 : Fin 16 → Rat := ![1,1,-1,-1/2,-1,-1,-1,-1,-1,-1,1,-1,-1/2,1,-1/2,1/2]
 
-theorem scale_product : ∀ s : Fin 16, scale0 s*scale1 s*scale2 s=1 := by decide
+theorem scale_product : ∀ s : Fin 16, scale0 s*scale1 s*scale2 s=1 := by
+  intro s
+  fin_cases s <;> norm_num [scale0, scale1, scale2]
 
 theorem scales_nonzero : ∀ s : Fin 16,
-    scale0 s≠0 ∧ scale1 s≠0 ∧ scale2 s≠0 := by decide
+    scale0 s≠0 ∧ scale1 s≠0 ∧ scale2 s≠0 := by
+  intro s
+  fin_cases s <;> norm_num [scale0, scale1, scale2]
 
 def entry (a : Fin 16) : MatEntry := ((Fin.ofNat 4 (a.val/4)),Fin.ofNat 4 a.val)
 

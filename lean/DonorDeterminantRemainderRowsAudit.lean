@@ -1,0 +1,27 @@
+import Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows
+
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceParity.square_linear_zero
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceParity.linear_square_zero
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceParity.cube_square_zero
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceParity.square_cube_zero
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderData.source_square_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_r
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_r
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_r_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_r_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_cubed_r
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_cubed_r
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_squared_r_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_squared_r_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_r_cubed
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_r_cubed
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_fourth_r_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_fourth_r_squared
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_cubed_r_cubed
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_cubed_r_cubed
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_s_squared_r_fourth
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_s_squared_r_fourth
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.constant_factor
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantRemainderRows.linear_factor

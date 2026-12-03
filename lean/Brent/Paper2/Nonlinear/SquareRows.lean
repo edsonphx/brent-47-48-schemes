@@ -148,12 +148,12 @@ theorem defect_regular (i : Fin 4) :
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_row0 (j : Fin 4) : rowData (anchorDefect 0) 1 j=0 := by
-  fin_cases j <;> decide
+  fin_cases j <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_row3 (j : Fin 4) : rowData (anchorDefect 3) 0 j=0 := by
-  fin_cases j <;> decide
+  fin_cases j <;> decide +kernel
 
 theorem actual_row0_at_mark (j : Fin 4) :
     RegularAt.At ctx (rowData (defect 0) 1 j) 0 := by

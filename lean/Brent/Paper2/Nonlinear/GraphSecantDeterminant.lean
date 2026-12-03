@@ -39,11 +39,12 @@ theorem three_collinear_evaluation_det (a t : Fin 6 → R)
     rcases i with i | i <;> rcases j with j | j <;>
       fin_cases i <;> fin_cases j <;>
       simp [B,A,C,D,e,sixPointEvaluation,quadraticRow,Matrix.submatrix_apply,
-        Equiv.swap_apply_def,h0,h1,h2]
+        Equiv.swap_apply_def,finSumFinEquiv,Fin.castAdd,Fin.natAdd,h0,h1,h2]
   have hB : B.det=A.det*D.det := by
     rw [← Matrix.det_submatrix_equiv_self e B,hblocks,Matrix.det_fromBlocks_zero₁₂]
   have hperm : B.det=-(sixPointEvaluation a t).det := by
-    norm_num [B,Matrix.det_permute',Equiv.Perm.sign_swap]
+    have hswap : (2 : Fin 6)≠3 := by decide
+    norm_num [B,Matrix.det_permute',Equiv.Perm.sign_swap,hswap]
   have he : (sixPointEvaluation a t).det=-(A.det*D.det) := by
     rw [← hB,hperm,neg_neg]
   rw [he]
@@ -142,13 +143,29 @@ theorem sampleMatrix_det_chord_factors (z h d : F) :
     let x := chordC z h d p1 (p6 z h d)/chordA z h d p1 (p6 z h d)
     (sampleMatrix z h d).det=
       chordChainFactor u v w x*(triangleArea p1 (p2 z) (p3 h))^4 := by
-  dsimp only
-  simpa only [sixPointEvaluation,quadraticRow,sampleMatrix,samples,chordChain,
-    affineChord,pow_two] using
-    chord_chain_evaluation_det (p1 : F × F) (p2 z) (p3 h)
-      (chordC z h d (p2 z) (p3 h)/chordA z h d (p2 z) (p3 h))
-      (chordC z h d p1 (p4 z h d)/chordA z h d p1 (p4 z h d))
-      (chordC z h d (p2 z) (p5 z h d)/chordA z h d (p2 z) (p5 z h d))
-      (chordC z h d p1 (p6 z h d)/chordA z h d p1 (p6 z h d))
+  let u := chordC z h d (p2 z) (p3 h)/chordA z h d (p2 z) (p3 h)
+  let v := chordC z h d p1 (p4 z h d)/chordA z h d p1 (p4 z h d)
+  let w := chordC z h d (p2 z) (p5 z h d)/chordA z h d (p2 z) (p5 z h d)
+  let x := chordC z h d p1 (p6 z h d)/chordA z h d p1 (p6 z h d)
+  change (sampleMatrix z h d).det=
+    chordChainFactor u v w x*(triangleArea p1 (p2 z) (p3 h))^4
+  have h4 : affineChord (p2 z) (p3 h) u=p4 z h d := rfl
+  have h5 : affineChord p1 (p4 z h d) v=p5 z h d := rfl
+  have h6 : affineChord (p2 z) (p5 z h d) w=p6 z h d := rfl
+  have h7 : affineChord p1 (p6 z h d) x=p7 z h d := rfl
+  have hchain : chordChain p1 (p2 z) (p3 h) u v w x=samples z h d := by
+    dsimp only [chordChain]
+    rw [h4,h5,h6,h7]
+    rfl
+  have he := chord_chain_evaluation_det (p1 : F × F) (p2 z) (p3 h) u v w x
+  rw [hchain] at he
+  have hm : sampleMatrix z h d=
+      sixPointEvaluation (fun i => (samples z h d i).1)
+        (fun i => (samples z h d i).2) := by
+    ext i j
+    fin_cases j <;> simp only [sampleMatrix,sixPointEvaluation,quadraticRow,pow_two,
+      Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_succ]
+  rw [hm]
+  exact he
 
 end Brent.Paper2.Nonlinear.Receiving.GraphCertificate

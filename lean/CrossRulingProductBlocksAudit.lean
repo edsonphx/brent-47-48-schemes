@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.CrossRulingProductBlocks
+
+#print axioms Brent.Paper2.Nonlinear.CrossRulingProductBlocks.affine_product_blocks
+#print axioms Brent.Paper2.Nonlinear.CrossRulingProductBlocks.right_product_blocks
+#print axioms Brent.Paper2.Nonlinear.CrossRulingProductBlocks.left_product_blocks

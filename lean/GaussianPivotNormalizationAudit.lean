@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.GaussianPivotNormalization
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.normalizedPivot_eq_of_product
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.preparedRows_eq_of_normalized_pivot
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.rowResult_eq_of_normalized_pivot
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.pivotStep_eq_of_normalized_rows

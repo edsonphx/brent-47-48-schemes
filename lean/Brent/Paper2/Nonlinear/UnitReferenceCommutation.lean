@@ -28,8 +28,7 @@ theorem rebase_weighted_triple (A B C D Di J : Matrix ι ι R) (q : R)
       _ = _ := by rw [hBJ, Matrix.mul_smul, mul_one]
   have he := WeightedReferenceCommutation.rebase_weighted_triple
     A (u : Matrix ι ι R) C D Di Bi 1 hD isRegular_one
-    (by simpa only [one_smul] using hBI)
-    (by simpa only [one_smul] using hIB) hAB hAC hBC
+    (by simpa only [one_smul] using hBI) hAB hAC hBC
   rw [hJ]
   simpa only [Matrix.mul_smul, Matrix.smul_mul] using
     congrArg (fun M : Matrix ι ι R => q • M) he

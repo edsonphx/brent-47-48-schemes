@@ -1,4 +1,6 @@
-import Brent.Paper2.Nonlinear.FinalTheoremTwoPencils
+import Brent.Paper2.MatrixScalarMap
+import Brent.Paper2.Nonlinear.MarkedDescentNormalization
+import Brent.Paper2.Residual.ActualReceiverCyclic
 
 /-! development contributor: cyclicity of the actual weighted odd generator at a
 single ordered receiving pencil.  The certificate uses a quadratic
@@ -113,7 +115,7 @@ theorem R_regular : RegularAt.MatAt ctx R R0 :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem L0_nonzero : L0.det≠0 := by
-  decide
+  decide +kernel
 
 theorem L_nonzero : L.det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp (det_unit_of_regular ctx L_regular L0_nonzero)).ne_zero
@@ -134,7 +136,7 @@ theorem krylovNorm_regular : RegularAt.MatAt ctx krylovNorm krylovNorm0 :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem krylovNorm0_nonzero : krylovNorm0.det≠0 := by
-  decide
+  decide +kernel
 
 theorem krylovNorm_nonzero : krylovNorm.det≠0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp
@@ -190,7 +192,7 @@ theorem weighted_binding :
     weighted=gen.map inclusion*inv (A+ell • (1 : M)) := by
   rw [inverse_pencil]
   simp only [weighted,evalPair,P,Q,Matrix.map_mul,add_map,smul_map,Matrix.map_one,
-    Matrix.map_neg,← A]
+    MatrixScalarMap.map_neg,← A]
   rw [← root_sum]
   simp only [add_smul,Matrix.mul_add,Matrix.mul_smul,Matrix.add_mul,
     Matrix.smul_mul,smul_neg,mul_assoc]

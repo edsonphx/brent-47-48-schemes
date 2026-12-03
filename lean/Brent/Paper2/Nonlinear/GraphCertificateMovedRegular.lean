@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.GraphCertificateInterpolation
+import Brent.Paper2.Nonlinear.GraphCertificateSecants
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsGraph
 
 /-! Reuse the source regular-lift calculations at the six exact
@@ -346,19 +347,12 @@ theorem odd_scalar_regular :
   sample_scalar
 
 theorem graph_open : Receiving.GraphReflection.GraphOpen src := by
-  obtain ⟨_,_,hV,hVo,hJ,_,_,_,_,_⟩ := gauge_regular C n src hsrc
   exact ⟨physical_open C n src hsrc,
-    ne_of_at C (ModularRegularAt.add C (A_regular C n src hsrc) (T_regular C n src hsrc)) (by fin_cases n <;> decide),
     ne_of_at C (ModularRegularAt.sub C (A_regular C n src hsrc) (T_regular C n src hsrc)) (by fin_cases n <;> decide),
     ne_of_at C (ModularRegularAt.add C (T_regular C n src hsrc)
       (ModularRegularAt.one C)) (by fin_cases n <;> decide),
-    ne_of_at C (graph_g1_regular C n src hsrc) (by fin_cases n <;> decide),
-    ne_of_at C (matrix_det C (graphY_regular C n src hsrc)) (by fin_cases n <;> decide),
-    ne_of_at C (matrix_det C (graphY_odd_regular C n src hsrc)) (by fin_cases n <;> decide),
     ne_of_at C (reflection_regular C n src hsrc) (by fin_cases n <;> decide),
-    ne_of_at C (odd_scalar_regular C n src hsrc) (by fin_cases n <;> decide),
-    ne_of_at C (matrix_det C (matrix_mul C hV hJ)) (by fin_cases n <;> decide),
-    ne_of_at C (matrix_det C (matrix_mul C hVo hJ)) (by fin_cases n <;> decide)⟩
+    ne_of_at C (odd_scalar_regular C n src hsrc) (by fin_cases n <;> decide)⟩
 
 theorem donor_delta_nonzero : DonorAlgebra.delta src.physical ≠ 0 :=
   Receiving.ActualDonorUnits.delta_of_reference _ (physical_open C n src hsrc) (donor_reference C n src hsrc)

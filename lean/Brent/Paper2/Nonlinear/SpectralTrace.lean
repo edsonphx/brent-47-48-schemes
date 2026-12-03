@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.SpectralCofactor
+import Brent.Paper2.Nonlinear.PhysicalCofactorClosure
 
 /-! Both normalized traces, in any receiving coefficient ring.
 The field identities are mapped coefficient by coefficient, not

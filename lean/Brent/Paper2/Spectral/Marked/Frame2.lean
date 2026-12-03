@@ -1,6 +1,5 @@
 import Brent.Paper2.CoreData.Section
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
 
 /-! Marked common mode frame 2 of the original aggregate construction.
 Data source: aggregate/inputs/canonical.json and parity.json in
@@ -34,7 +33,7 @@ theorem frame2_inverse_entries :
     ∀ a b : Fin 8,
       (frame2 * frameInv2) a b = (1 : Matrix (Fin 8) (Fin 8) Rat) a b ∧
       (frameInv2 * frame2) a b = (1 : Matrix (Fin 8) (Fin 8) Rat) a b := by
-  decide
+  decide +kernel
 
 def frameUnit2 : (Matrix (Fin 8) (Fin 8) Rat)ˣ where
   val := frame2

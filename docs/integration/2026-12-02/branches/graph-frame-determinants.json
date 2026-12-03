@@ -1,0 +1,25 @@
+{
+  "branch": "lean/graph-frame-determinants",
+  "source_tip": "d9dc05351ef983fb90af357bd4f8f112f44e2b40",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "58fc00f33d99c3b6dd107c3326c4e379b147899d",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "source_integrated": 1,
+    "already_represented_exact": 4
+  },
+  "evidence_ids": [
+    "024-44",
+    "024-45",
+    "024-46",
+    "024-47",
+    "024-48"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

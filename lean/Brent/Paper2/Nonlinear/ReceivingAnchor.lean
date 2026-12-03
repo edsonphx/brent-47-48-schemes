@@ -20,6 +20,7 @@ theorem actual_anchor_binding : ∀ g : Fin 2, ∀ h i j : Fin 8,
   have hp := funext anchor_ruling_f
   have he := funext anchorEta_entries
   intro g h i
+  simp only [anchorAggregateF, cache_eq]
   fin_cases g <;> fin_cases h <;> fin_cases i <;>
     simp only [anchorAggregateF,sliceChange,aggregate,receiving,L,
       anchor_s_inverse_f,anchor_q_matrix_f,anchor_x_matrix_f] <;>
@@ -33,6 +34,7 @@ theorem rational_anchor_binding : ∀ g : Fin 2, ∀ h i j : Fin 8,
   have hp := funext anchor_ruling
   have he := funext anchorEta_entries
   intro g h i
+  simp only [anchorAggregate, cache_eq]
   fin_cases g <;> fin_cases h <;> fin_cases i <;>
     simp only [anchorAggregate,sliceChange,aggregate,receiving,L,
       anchor_s_inverse,anchor_q_matrix,anchor_x_matrix] <;>

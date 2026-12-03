@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossRuling
 import Brent.Paper2.Nonlinear.CrossRankReferenceData
 
 /-! Kernel-checked links between the finite-field tables and the original

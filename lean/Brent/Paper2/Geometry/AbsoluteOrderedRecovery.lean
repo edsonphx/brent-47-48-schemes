@@ -3,6 +3,7 @@ import Brent.Paper2.Geometry.AnchoredRecovery
 import Brent.Paper2.Geometry.CoreAggregatePullback
 import Brent.Paper2.Spectral.Marked.Recover0
 import Brent.Paper2.Spectral.Marked.Recover1
+import Brent.Paper2.Geometry.MarkedWeightedRecovery
 
 /-! Recover all ordered rank-one factors over the single actual marked
 root cover. The construction uses the eight diagonal coefficients of
@@ -28,8 +29,6 @@ def V (g : Fin 2) : (M c.R)ˣ := (AbsoluteJointCover.reference_unit hr c g).unit
 
 theorem V_val (g : Fin 2) : (V c g : M c.R)=(ref g).map c.f :=
   (AbsoluteJointCover.reference_unit hr c g).unit_spec
-
-def markedV (g : Fin 2) : (M Rat)ˣ := if g=0 then refUnit0 else refUnit1
 
 theorem V_mark (g : Fin 2) : (V c g : M c.R).map c.residue=(markedV g : M Rat) := by
   rw [V_val]

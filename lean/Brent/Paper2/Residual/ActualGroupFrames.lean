@@ -102,12 +102,12 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem Hframe_anchor :
     joinRat (sumFirst Rat) (sumFirst Rat*vertexMark*undoLower Rat)=
-      RationalAnchor.W 3 := by decide
+      RationalAnchor.W 3 := by decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem reflectedFrame_anchor :
-    joinRat 1 (reflectedMark*undoLower Rat)=RationalAnchor.W 4 := by decide
+    joinRat 1 (reflectedMark*undoLower Rat)=RationalAnchor.W 4 := by decide +kernel
 
 def fixed (g : Fin 9) : W4 Hull := (Matrix.of (RationalAnchor.W g)).map C
 

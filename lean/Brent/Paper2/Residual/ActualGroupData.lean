@@ -114,7 +114,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem moving_receiver_zero (g : Fin 9) (hm : moving g=true) :
     RationalAnchor.tt g 0 0=0 := by
-  fin_cases g <;> simp [moving] at hm <;> decide
+  fin_cases g <;> simp [moving] at hm <;> decide +kernel
 theorem V_mark (g : Fin 9) :
     (V s g).map constantCoeff=
       if moving g then 1 else 1-RationalAnchor.tt g 0 0*(group g).Yinv := by

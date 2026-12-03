@@ -91,7 +91,7 @@ theorem endpoint_units_of_regular (m : L o) (t : Fin 2)
   have hsc : At (context o) (endpointScale b m) (endpointScale a n) := by
     unfold endpointScale endpointEigen
     reg93
-  have hBne : (gauge a).B 1 0≠0 := by decide
+  have hBne : (gauge a).B 1 0≠0 := by decide +kernel
   have hα : At (context o) (endpointAlpha b m) (endpointAlpha a n) := by
     unfold endpointAlpha
     reg93

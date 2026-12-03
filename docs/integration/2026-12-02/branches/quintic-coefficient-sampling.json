@@ -1,0 +1,25 @@
+{
+  "branch": "lean/quintic-coefficient-sampling",
+  "source_tip": "bb73f5f859e951e7bb39d0df19f6f126546b7ec2",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "e4f61590d2805ab79b5edbbdad2df7845edf77f9",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "038-28",
+    "010-02",
+    "038-29",
+    "010-15",
+    "038-30"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

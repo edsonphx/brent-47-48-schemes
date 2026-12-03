@@ -75,38 +75,15 @@ theorem odd_scalar_map (b : PhysicalSource.Base F) :
 
 theorem graph_open_map (b : GraphBase F) (u : GraphOpen b) :
     GraphOpen (mapGraph f b) := by
-  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  refine ⟨?_,?_,?_,?_,?_⟩
   · rw [← physical_map]
     exact physical_open_map f _ u.physical
-  · simpa [mapGraph] using mapped_ne f _ u.plus
   · simpa [mapGraph] using mapped_ne f _ u.minus
   · simpa [mapGraph] using mapped_ne f _ u.Tp
-  · simpa [mapGraph,ActualGraph.g1,ActualGraph.q,ActualGraph.κbase,ActualGraph.pencil] using
-      mapped_ne f _ u.g1
-  · rw [← graphY_map]
-    exact mapped_det_ne f _ u.evenGraph
-  · rw [← graphY_map,← physical_map,← reflected_had_map]
-    exact mapped_det_ne f _ u.oddGraph
   · rw [← physical_map,← reflection_map]
     exact mapped_ne f _ u.refl
   · rw [← physical_map,← odd_scalar_map]
     exact mapped_ne f _ u.oddScalar
-  · have h := mapped_det_ne f _ u.evenFrame
-    rw [Matrix.map_mul] at h
-    have hg := gauge_map f b
-    have hv := congrArg Gauge.V hg
-    have hj := congrArg Gauge.J hg
-    change (gauge b).V.map f=(gauge (mapGraph f b)).V at hv
-    change (gauge b).J.map f=(gauge (mapGraph f b)).J at hj
-    rwa [hv,hj] at h
-  · have h := mapped_det_ne f _ u.oddFrame
-    rw [Matrix.map_mul] at h
-    have hg := gauge_map f b
-    have hv := congrArg Gauge.Vo hg
-    have hj := congrArg Gauge.J hg
-    change (gauge b).Vo.map f=(gauge (mapGraph f b)).Vo at hv
-    change (gauge b).J.map f=(gauge (mapGraph f b)).J at hj
-    rwa [hv,hj] at h
 
 theorem rulingMatrix_map (b : GraphBase F) :
     (ActualRulingRatio.rulingMatrix b).map f=
@@ -187,7 +164,7 @@ theorem physical_graph_prod :
   rw [← graphA_binding o]
   exact graph_product o
 
-/-- All nineteen chart fields, with independently transferred fixed
+/-- All independent chart fields, with independently transferred fixed
 units and the reference determinants in the actual graph fields. -/
 theorem physical_graph_chart (a d : GraphRankLocal.L o) :
     OpenChart (physicalBase o) ⟨0,a,d⟩ (graphRoot o) (graphOther o) := by
@@ -197,48 +174,22 @@ theorem physical_graph_chart (a d : GraphRankLocal.L o) :
   let m := graphOther o
   have hu := physical_graph_open o
   have hD := physical_graph_donor o
-  have hQ := physical_graph_Q o
   have hO := physical_graph_omega o
   have hL := GraphPivot.graph_ref_left_nonzero o
   have hM := GraphPivot.graph_ref_right_nonzero o
   have hs := physical_graph_sum o
   have hp := physical_graph_prod o
-  have hSl : (shift (X b) l).det≠0 := by
-    have h := congrArg Matrix.det (PhysicalReference.reference_linear b hu.physical hD l)
-    rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_mul] at h
-    intro hz
-    rw [hz,mul_zero] at h
-    exact (mul_ne_zero hL hO) h
-  have hSm : (shift (X b) m).det≠0 := by
-    have h := congrArg Matrix.det (PhysicalReference.reference_linear b hu.physical hD m)
-    rw [Matrix.det_mul,Matrix.det_transpose,Matrix.det_mul] at h
-    intro hz
-    rw [hz,mul_zero] at h
-    exact (mul_ne_zero hM hO) h
-  refine ⟨hu,ActualDonorUnits.delta_of_reference _ hu.physical hD,?_,
-    hQ,?_,?_,?_,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,
-    hSl,hSm,hL,hM,?_,?_⟩
+  refine ⟨hu,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,?_,?_⟩
   · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
     rw [← intertwiner_block_map]
     exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.intertwiner_nonzero o)
-  · change (ActualRulingRatio.rulingMatrix (mapGraph f base)).det≠0
-    rw [← rulingMatrix_map]
-    exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.ruling_matrix_nonzero o)
   · change ruling (mapGraph f base) (gauge (mapGraph f base)) 0≠0
     rw [← actual_ruling_map]
     exact mapped_ne f _ (OrderedCoverPhysicalUnits.ruling_zero_nonzero o)
-  · change Ec (mapGraph f base)≠0
-    rw [← Ec_map]
-    exact mapped_ne f _ (OrderedCoverPhysicalUnits.Ec_nonzero o)
-  · exact mapped_ne f _ (OrderedCoverPhysicalUnits.r_nonzero o)
   · change (ActualMixedCubic.fixedPencil (mapGraph f base)
       (rulingRatio (mapGraph f base))).det≠0
     rw [← fixedPencil_map]
     exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.fixed_pencil_nonzero o)
-  · change rulingRatio (mapGraph f base)*cg (mapGraph f base).physical+
-      (mapGraph f base).A*(rulingRatio (mapGraph f base))^2-1≠0
-    rw [← ratio_map,← physical_map,← cg_map]
-    simpa [mapGraph] using mapped_ne f _ (OrderedCoverPhysicalUnits.mobius_nonzero o)
   · simpa only [Input.u,zero_mul,sub_zero] using hs
   · simpa only [Input.u,zero_mul,zero_sub] using hp
   · unfold ActualAffineInverse.Lfull

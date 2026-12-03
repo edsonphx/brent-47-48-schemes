@@ -7,16 +7,16 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 theorem raw_steps : ∀ i : Fin 384,
-    checkStep 3 (original raw) rawTrace i = true := by decide
+    checkStep 3 (original raw) rawTrace i = true := by decide +kernel
 
 theorem raw_pivots : ∀ i : Fin 350,
-    checkPivot 3 rawTrace i = true := by decide
+    checkPivot 3 rawTrace i = true := by decide +kernel
 
 theorem raw_cover : ∀ i : Fin 384,
-    checkCover rawTrace i = true := by decide
+    checkCover rawTrace i = true := by decide +kernel
 
 theorem raw_order : ∀ i : Fin 349,
-    checkOrder rawTrace i = true := by decide
+    checkOrder rawTrace i = true := by decide +kernel
 
 theorem raw_rank_mod3 :
     Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range

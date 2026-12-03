@@ -37,7 +37,7 @@ def L1 : Matrix (Fin 8) (Fin 16) Rat :=
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem left_inverse1_entries : ∀ i j : Fin 8,
-    (L1*E1) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide
+    (L1*E1) i j=(1 : Matrix (Fin 8) (Fin 8) Rat) i j := by decide +kernel
 
 theorem left_inverse1 : L1*E1=1 := Matrix.ext left_inverse1_entries
 
@@ -45,6 +45,6 @@ set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem factor_binding1 : ∀ s : Fin 16, ∀ i : Fin 16,
     scale1 s * (E1.mulVec (fun j => ActualCore.markFactor (s,Mode.v,j))) i =
-      (dps48 Rat).w (labels s) (entry i) := by decide
+      (dps48 Rat).w (labels s) (entry i) := by decide +kernel
 
 end Brent.Paper2.Ambient.MarkedEmbedding

@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.CyclicAlternatingForms
+
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.right_companion_zero
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.left_companion_zero
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.right_zero_of_companion
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.left_zero_of_companion
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.cyclic_companion
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.right_zero_of_cyclic
+#print axioms Brent.Paper2.Nonlinear.CyclicAlternatingForms.left_zero_of_cyclic

@@ -1,0 +1,15 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorSourcePolynomial
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_constant
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_sVar
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_rVar
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_alternating
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_tiny
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_sourceAdjugate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_leftMatrix
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_rightMatrix
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_numerator
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.evaluation_difference
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.numerator03_single_adjugate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.numerator13_single_adjugate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.numerator02_single_adjugate

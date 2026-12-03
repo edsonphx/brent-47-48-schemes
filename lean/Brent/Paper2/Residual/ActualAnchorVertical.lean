@@ -17,7 +17,7 @@ theorem cubic_b_partial_mod : (2300 : F)≠0 := by decide
 def baseModuliMinorQ : Rat := 10152765/32444416
 theorem base_moduli_minor : baseModuliMinorQ≠0 := by decide
 theorem base_moduli_residue :
-    ((baseModuliMinorQ.num : F)/(baseModuliMinorQ.den : F))=1664 := by decide
+    ((baseModuliMinorQ.num : F)/(baseModuliMinorQ.den : F))=1664 := by decide +kernel
 
 theorem joint_minor_mod : (1664 : F)*verticalMinorF.det=3794 := by
   rw [vertical_minor_mod]

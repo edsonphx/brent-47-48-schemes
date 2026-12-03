@@ -6,6 +6,7 @@ import Brent.Paper2.Residual.GroupBinding
 import Brent.Paper2.Residual.ActualAnchorData
 import Brent.Paper2.Residual.ActualAnchorGroups
 import Brent.Paper2.Residual.ActualAnchorCoefficient
+import Brent.Paper2.Residual.ActualAnchorPhysical
 import Lean.Util.CollectAxioms
 
 /-! Transitive trust audit for certified matrix inverses, residual operators,
@@ -32,6 +33,13 @@ rational source and generic compatibility remain separate obligations.
 #check @Brent.Paper2.Residual.ActualAnchor.cache_eq
 #check @Brent.Paper2.Residual.ActualAnchor.inverse_eq
 #check @Brent.Paper2.Residual.ActualAnchor.reference_inverses
+#check @Brent.Paper2.Residual.ActualAnchor.slice_binding
+#check @Brent.Paper2.Residual.ActualAnchor.physical_inverse_entries
+#check @Brent.Paper2.Residual.ActualAnchor.physical_minor_ne_zero
+#check @Brent.Paper2.Residual.ActualAnchor.schur_minor
+#check @Brent.Paper2.Residual.ActualAnchor.normal_derivative
+#check @Brent.Paper2.Residual.ActualAnchor.augmented_inverse_entries
+#check @Brent.Paper2.Residual.ActualAnchor.augmented_minor_ne_zero
 
 open Lean in
 run_cmd do
@@ -119,7 +127,32 @@ run_cmd do
     ``Brent.Paper2.Residual.ActualAnchor.pivot,
     ``Brent.Paper2.Residual.ActualAnchor.Qgroup,
     ``Brent.Paper2.Residual.ActualAnchor.Q,
-    ``Brent.Paper2.Residual.ActualAnchor.residualMinor
+    ``Brent.Paper2.Residual.ActualAnchor.residualMinor,
+    ``Brent.Paper2.Residual.ActualAnchor.coefficient,
+    ``Brent.Paper2.Residual.ActualAnchor.ref,
+    ``Brent.Paper2.Residual.ActualAnchor.gen,
+    ``Brent.Paper2.Residual.ActualAnchor.powerBasis,
+    ``Brent.Paper2.Residual.ActualAnchor.sliceFromBasis,
+    ``Brent.Paper2.Residual.ActualAnchor.slice_binding,
+    ``Brent.Paper2.Residual.ActualAnchor.retained,
+    ``Brent.Paper2.Residual.ActualAnchor.basisDerivative,
+    ``Brent.Paper2.Residual.ActualAnchor.direction,
+    ``Brent.Paper2.Residual.ActualAnchor.physicalJac,
+    ``Brent.Paper2.Residual.ActualAnchor.physicalCols,
+    ``Brent.Paper2.Residual.ActualAnchor.physicalMinor,
+    ``Brent.Paper2.Residual.ActualAnchor.physical_inverse_entries,
+    ``Brent.Paper2.Residual.ActualAnchor.physical_minor_ne_zero,
+    ``Brent.Paper2.Residual.ActualAnchor.schurRows,
+    ``Brent.Paper2.Residual.ActualAnchor.schurCols,
+    ``Brent.Paper2.Residual.ActualAnchor.flatten,
+    ``Brent.Paper2.Residual.ActualAnchor.schurPivot,
+    ``Brent.Paper2.Residual.ActualAnchor.schurDerivative,
+    ``Brent.Paper2.Residual.ActualAnchor.schur_minor,
+    ``Brent.Paper2.Residual.ActualAnchor.normal_derivative,
+    ``Brent.Paper2.Residual.ActualAnchor.augmentedPhysical,
+    ``Brent.Paper2.Residual.ActualAnchor.augmentedMinor,
+    ``Brent.Paper2.Residual.ActualAnchor.augmented_inverse_entries,
+    ``Brent.Paper2.Residual.ActualAnchor.augmented_minor_ne_zero
   ]
   let mut state : Lean.CollectAxioms.State := {}
   for declaration in declarations do
@@ -227,3 +260,30 @@ run_cmd do
 #print axioms Brent.Paper2.Residual.ActualAnchor.Qgroup
 #print axioms Brent.Paper2.Residual.ActualAnchor.Q
 #print axioms Brent.Paper2.Residual.ActualAnchor.residualMinor
+
+-- Brent.Paper2.Residual.ActualAnchorPhysical
+#print axioms Brent.Paper2.Residual.ActualAnchor.coefficient
+#print axioms Brent.Paper2.Residual.ActualAnchor.ref
+#print axioms Brent.Paper2.Residual.ActualAnchor.gen
+#print axioms Brent.Paper2.Residual.ActualAnchor.powerBasis
+#print axioms Brent.Paper2.Residual.ActualAnchor.sliceFromBasis
+#print axioms Brent.Paper2.Residual.ActualAnchor.slice_binding
+#print axioms Brent.Paper2.Residual.ActualAnchor.retained
+#print axioms Brent.Paper2.Residual.ActualAnchor.basisDerivative
+#print axioms Brent.Paper2.Residual.ActualAnchor.direction
+#print axioms Brent.Paper2.Residual.ActualAnchor.physicalJac
+#print axioms Brent.Paper2.Residual.ActualAnchor.physicalCols
+#print axioms Brent.Paper2.Residual.ActualAnchor.physicalMinor
+#print axioms Brent.Paper2.Residual.ActualAnchor.physical_inverse_entries
+#print axioms Brent.Paper2.Residual.ActualAnchor.physical_minor_ne_zero
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurRows
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurCols
+#print axioms Brent.Paper2.Residual.ActualAnchor.flatten
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurPivot
+#print axioms Brent.Paper2.Residual.ActualAnchor.schurDerivative
+#print axioms Brent.Paper2.Residual.ActualAnchor.schur_minor
+#print axioms Brent.Paper2.Residual.ActualAnchor.normal_derivative
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmentedPhysical
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmentedMinor
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmented_inverse_entries
+#print axioms Brent.Paper2.Residual.ActualAnchor.augmented_minor_ne_zero

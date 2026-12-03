@@ -47,16 +47,16 @@ def weights (g : Fin 2) : Fin 4 × Fin 4 → Rat :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem left_annihilates : ∀ g : Fin 2, ∀ i j, (left g*A g) i j=0 := by decide
+theorem left_annihilates : ∀ g : Fin 2, ∀ i j, (left g*A g) i j=0 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem right_annihilates : ∀ g : Fin 2, ∀ i j, (A g*right g) i j=0 := by decide
+theorem right_annihilates : ∀ g : Fin 2, ∀ i j, (A g*right g) i j=0 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem normal_factor : ∀ g : Fin 2, ∀ ij k,
-    normal g ij k=weights g ij*covector g k := by decide
+    normal g ij k=weights g ij*covector g k := by decide +kernel
 
 theorem nonzero_covectors :
     covector 0 0≠0 ∧ covector 1 2≠0 := by decide

@@ -1,0 +1,30 @@
+{
+  "branch": "lean/original-inverse-interfaces",
+  "source_tip": "b18cf3893ee053d1f55a1ddf66d3cc4cfdc6820c",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 11,
+  "file_disposition_counts": {
+    "source_integrated": 11
+  },
+  "evidence_ids": [
+    "030-12",
+    "030-13",
+    "030-14",
+    "030-15",
+    "030-16",
+    "030-17",
+    "030-18",
+    "030-19",
+    "030-20",
+    "030-21",
+    "030-22"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

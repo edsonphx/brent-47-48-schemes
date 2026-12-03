@@ -84,6 +84,7 @@ jobs:
         run: |
           set -euxo pipefail
           for audit in ${{ matrix.audits }}; do
+            mkdir -p "$(dirname "../receipts/$audit.log")"
             lake env lean -s 65536 "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
             python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
           done

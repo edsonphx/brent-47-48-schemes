@@ -1,0 +1,28 @@
+{
+  "branch": "lean/original-tangent-brackets",
+  "source_tip": "1f8ddcd88805b973ec10757e54bd35fa6a2a1176",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 8,
+  "file_disposition_counts": {
+    "already_represented_exact": 7,
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "018-34",
+    "021-34",
+    "021-35",
+    "030-23",
+    "022-22",
+    "022-45",
+    "022-46",
+    "022-49"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

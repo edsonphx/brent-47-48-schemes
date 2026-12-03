@@ -1,6 +1,6 @@
 import Brent.Paper2.CoreData.Section
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.Tactic.Ext
 
 /-! Group 0 from canonical.json at the all-ones raw base mark.
 Original canonical.json SHA-256:
@@ -86,7 +86,7 @@ set_option maxHeartbeats 0 in
 theorem ref0_binding :
     ∀ i j : Fin 8,
       ref0 i j = slice0 0 i j + 2*slice0 1 i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -94,7 +94,7 @@ theorem generator0_binding :
     ∀ i j : Fin 8,
       (generator0 * ref0) i j =
         slice0 2 i j + 3*slice0 3 i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -102,7 +102,7 @@ theorem ref0_inverse_entries :
     ∀ i j : Fin 8,
       (ref0 * refInv0) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j ∧
       (refInv0 * ref0) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
@@ -110,16 +110,16 @@ theorem B0_inverse_entries :
     ∀ i j : Fin 8,
       (B0 * BInv0) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j ∧
       (BInv0 * B0) i j = (1 : Matrix (Fin 8) (Fin 8) Rat) i j := by
-  decide
+  decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
 theorem generator0_eigenbasis :
     ∀ i j : Fin 8, (generator0 * B0) i j = B0 i j * roots0 j := by
-  decide
+  decide +kernel
 
 theorem roots0_distinct : ∀ i j : Fin 8, i ≠ j → roots0 i ≠ roots0 j := by
-  decide
+  decide +kernel
 
 def refUnit0 : (Matrix (Fin 8) (Fin 8) Rat)ˣ where
   val := ref0

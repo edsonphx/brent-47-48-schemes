@@ -1,5 +1,4 @@
-import Brent.Paper2.Orbit.DPS48Data
-import Brent.Paper2.Archive.Transport.Decode
+import Brent.Paper2.Archive.Transport.ScalarEncoding
 
 /-! Ten integer kernel vectors supplementing the 141 catalogue symmetry
 directions. The producer used modular elimination and rational reconstruction;

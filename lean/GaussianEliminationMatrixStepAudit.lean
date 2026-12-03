@@ -1,0 +1,8 @@
+import Brent.Paper2.Residual.GaussianEliminationMatrixStep
+
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.leftBlock_preparedRows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.rightBlock_preparedRows
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.leftBlock_eliminateAt
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.rightBlock_eliminateAt
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.EliminationInvariant.eliminateAt
+#print axioms Brent.Paper2.Residual.GaussianEliminationStages.EliminationInvariant.step

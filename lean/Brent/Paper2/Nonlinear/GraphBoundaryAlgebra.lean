@@ -126,7 +126,7 @@ theorem root_sum :
   change GraphRankLocal.residue o (localData o).source.bs=
     GraphRankBoundary.witnessBs o at h
   rw [h]
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem root_prod :
     (OddJet.boundaryPoints o 0).1*(OddJet.boundaryPoints o 1).1=
@@ -135,7 +135,7 @@ theorem root_prod :
   change GraphRankLocal.residue o (localData o).source.bt=
     GraphRankBoundary.witnessBt o at h
   rw [h]
-  fin_cases o <;> decide
+  fin_cases o <;> decide +kernel
 
 theorem affine_form (x : LocalBoundary o) :
     ∃ a b : GraphRankLocal.R o, x=ofLocal o a+ofLocal o b*z o := by

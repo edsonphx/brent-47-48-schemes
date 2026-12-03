@@ -120,7 +120,7 @@ blocks are included. -/
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem witness_inverse_entries : ∀ t g : Fin 2, ∀ i j : Fin 15,
-    (witnessInverse t g*witnessMinor t g) i j=(1 : M F 15) i j := by decide
+    (witnessInverse t g*witnessMinor t g) i j=(1 : M F 15) i j := by decide +kernel
 
 theorem witness_nonzero (t g : Fin 2) :
     (minor (witnessX g) (witnessA t g)).det≠0 := by

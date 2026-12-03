@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphPlaneClosure
 import Brent.Paper2.Nonlinear.GraphCertificate
+import Brent.Paper2.Nonlinear.GraphReferenceUnits
 import Mathlib
 
 /-! Exact nonsquare discriminant of the original C161 cubic.
@@ -149,11 +150,6 @@ theorem slope_no_rational_root (z h d : K)
 section Physical
 variable [DecidableEq K]
 open PhysicalSource
-
-theorem rawQ_det (A T : K) (hA : A+1≠0) (hQ : A+T≠0) :
-    det (MarkedGraph.rawQ A T)=4*A*(A+T^2)^2/(A+T)^4 := by
-  simp [det,MarkedGraph.rawQ,ActualGraph.q]
-  field_simp [hA,hQ] <;> ring
 
 /-- d≠0 follows from the actual source units; it is not an extra
 genericity premise in the physical nonsquare theorem. -/

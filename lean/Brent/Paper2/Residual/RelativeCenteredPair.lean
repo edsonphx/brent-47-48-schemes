@@ -93,14 +93,14 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_ref_grade (g : Fin 2) : Graded 0 (RationalAnchor.ref g) := by
   have h : ∀ i j : I, (i.val/4+j.val/4)%2≠0 →
-      RationalAnchor.ref g i j=0 := by fin_cases g <;> decide
+      RationalAnchor.ref g i j=0 := by fin_cases g <;> decide +kernel
   exact h
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem anchor_gen_grade (g : Fin 2) : Graded 1 (RationalAnchor.gen g) := by
   have h : ∀ i j : I, (i.val/4+j.val/4)%2≠1 →
-      RationalAnchor.gen g i j=0 := by fin_cases g <;> decide
+      RationalAnchor.gen g i j=0 := by fin_cases g <;> decide +kernel
   exact h
 
 theorem anchor_ref_nonzero (g : Fin 2) : (RationalAnchor.ref g).det≠0 :=

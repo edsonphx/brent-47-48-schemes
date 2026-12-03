@@ -1,5 +1,8 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossChartData
+import Brent.Paper2.Nonlinear.EvenBlockAlgebra
 import Brent.Paper2.Nonlinear.SourceEvenDet
 import Brent.Paper2.Nonlinear.SourceResolvent
+import Brent.Paper2.Nonlinear.DonorAlgebra
 import Brent.Paper2.Nonlinear.DonorCompatibility
 
 /-! Actual determinant balance of the even donor operators. The
@@ -11,124 +14,6 @@ open PhysicalSource
 open DonorCompatibility (commute_smul commute_inverse commute_one)
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
-
-def even (A : M8 (K:=K)) : Prop :=
-  ∀ i j : Fin 8, i.val/4≠j.val/4 → A i j=0
-
-def sign (i : Fin 8) : K := if i.val<4 then 1 else -1
-def parityMatrix : M8 (K:=K) := Matrix.diagonal sign
-
-theorem even_commute (A : M8 (K:=K)) :
-    even A ↔ Commute parityMatrix A := by
-  constructor
-  · intro h
-    show parityMatrix*A=A*parityMatrix
-    ext i j
-    have hi := i.isLt
-    have hj := j.isLt
-    by_cases hs : i.val/4=j.val/4
-    · have he : (i.val<4)=(j.val<4) := by
-        apply propext
-        omega
-      simp [parityMatrix,Matrix.diagonal_mul,Matrix.mul_diagonal,sign,he,mul_comm]
-    · simp [parityMatrix,Matrix.diagonal_mul,Matrix.mul_diagonal,h i j hs]
-  · intro h i j hij
-    have he := congrArg (fun M : M8 => M i j) h.eq
-    have hi := i.isLt
-    have hj := j.isLt
-    by_cases h1 : i.val<4 <;> by_cases h2 : j.val<4
-    · omega
-    · simp [parityMatrix,Matrix.diagonal_mul,Matrix.mul_diagonal,sign,h1,h2] at he
-      linear_combination he / 2
-    · simp [parityMatrix,Matrix.diagonal_mul,Matrix.mul_diagonal,sign,h1,h2] at he
-      linear_combination -he / 2
-    · omega
-
-theorem even_one : even (1 : M8 (K:=K)) :=
-  (even_commute _).mpr (commute_one _)
-
-theorem even_add {A B : M8 (K:=K)} (hA : even A) (hB : even B) :
-    even (A+B) :=
-  (even_commute _).mpr (((even_commute _).mp hA).add_right ((even_commute _).mp hB))
-
-theorem even_sub {A B : M8 (K:=K)} (hA : even A) (hB : even B) :
-    even (A-B) :=
-  (even_commute _).mpr (((even_commute _).mp hA).sub_right ((even_commute _).mp hB))
-
-theorem even_smul {A : M8 (K:=K)} (c : K) (hA : even A) :
-    even (c • A) :=
-  (even_commute _).mpr (commute_smul _ _ c ((even_commute _).mp hA))
-
-theorem even_mul {A B : M8 (K:=K)} (hA : even A) (hB : even B) :
-    even (A*B) :=
-  (even_commute _).mpr (((even_commute _).mp hA).mul_right ((even_commute _).mp hB))
-
-theorem even_inv {A : M8 (K:=K)} (hA : even A) (hu : A.det≠0) :
-    even (inv A) :=
-  (even_commute _).mpr (commute_inverse _ _ hu ((even_commute _).mp hA))
-
-def blockAt (A : M8 (K:=K)) (g h : Fin 2) : M4 (K:=K) :=
-  fun i j => A (Fin.ofNat 8 (4*g.val+i.val)) (Fin.ofNat 8 (4*h.val+j.val))
-
-theorem off_zero (A : M8 (K:=K)) (hA : even A) (g h : Fin 2) (hgh : g≠h) :
-    blockAt A g h=0 := by
-  ext i j
-  unfold blockAt
-  apply hA
-  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;> simp_all [Fin.ofNat]
-
-theorem blockAt_mul (A B : M8 (K:=K)) (g h : Fin 2) :
-    blockAt (A*B) g h=
-      blockAt A g 0*blockAt B 0 h+blockAt A g 1*blockAt B 1 h := by
-  ext i j
-  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [blockAt,Matrix.mul_apply,Matrix.add_apply,Fin.sum_univ_succ,Fin.ofNat] <;> ring
-
-theorem block_mul (A B : M8 (K:=K)) (hA : even A) (g : Fin 2) :
-    block (A*B) g=block A g*block B g := by
-  change blockAt (A*B) g g=blockAt A g g*blockAt B g g
-  rw [blockAt_mul]
-  fin_cases g
-  · rw [off_zero A hA 0 1 (by decide),zero_mul,add_zero]
-  · rw [off_zero A hA 1 0 (by decide),zero_mul,zero_add]
-
-theorem block_add (A B : M8 (K:=K)) (g : Fin 2) :
-    block (A+B) g=block A g+block B g := rfl
-theorem block_sub (A B : M8 (K:=K)) (g : Fin 2) :
-    block (A-B) g=block A g-block B g := rfl
-theorem block_smul (a : K) (A : M8 (K:=K)) (g : Fin 2) :
-    block (a • A) g=a • block A g := rfl
-
-theorem block_one (g : Fin 2) : block (1 : M8 (K:=K)) g=1 := by
-  ext i j
-  fin_cases g <;> fin_cases i <;> fin_cases j <;>
-    norm_num [block,Matrix.one_apply,Fin.ofNat]
-
-theorem donor_even (b : Base K) (h : Fin 4) (hh : h.val<2) : even (D b h) := by
-  intro i j hij
-  have hi := i.isLt
-  have hj := j.isLt
-  have hp : (i.val/4+j.val/4)%2≠h.val/2 := by omega
-  simp [D,graded,hp]
-
-theorem receiver_even (b : Base K) (h : Fin 4) (hh : h.val<2) : even (R b h) := by
-  intro i j hij
-  have hi := i.isLt
-  have hj := j.isLt
-  have hp : (i.val/4+j.val/4)%2≠h.val/2 := by omega
-  simp [R,graded,hp]
-
-theorem block_donor (b : Base K) (h : Fin 4) (hh : h.val<2) :
-    block (D b h) 0=donor b h ∧ block (D b h) 1=donor (flip b) h := by
-  constructor <;> ext i j <;>
-    fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [block,D,graded,Fin.ofNat] at hh ⊢
-
-theorem block_receiver (b : Base K) (h : Fin 4) (hh : h.val<2) :
-    block (R b h) 0=receiver b h ∧ block (R b h) 1=receiver (flip b) h := by
-  constructor <;> ext i j <;>
-    fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [block,R,graded,Fin.ofNat] at hh ⊢
 
 def balanced (A : M8 (K:=K)) : Prop := (block A 0).det=(block A 1).det
 
@@ -149,17 +34,6 @@ theorem balanced_intertwiner (A N : M8 (K:=K)) (hA : even A)
   unfold balanced
   change (blockAt A 0 0).det=(blockAt A 1 1).det
   exact mul_right_cancel₀ hN (hd.trans (mul_comm _ _))
-
-def intertwiner (b : GraphBase K) : M8 (K:=K) :=
-  D b.physical 2*inv (D b.physical 1)
-
-theorem donorRefUnit (b : GraphBase K) (u : UnitOpen b.physical)
-    (hδ : DonorAlgebra.delta b.physical≠0) : (D b.physical 1).det≠0 := by
-  have h := congrArg Matrix.det (DonorAlgebra.reference_right b.physical u hδ)
-  rw [Matrix.det_mul,Matrix.det_one] at h
-  intro hz
-  rw [hz,zero_mul] at h
-  exact zero_ne_one h
 
 theorem even_X (b : GraphBase K) (hd : (D b.physical 1).det≠0) : even (X b) := by
   rw [X,cache_eq]
@@ -223,5 +97,56 @@ theorem balanced_receiver_pencil (b : Base K) (u : UnitOpen b) (x y : K) :
     (block_receiver b 1 (by decide)).1,(block_receiver b 1 (by decide)).2]
   simpa [receiver,pair,SourceEvenDet.recvRaw,smul_smul,add_comm] using
     SourceEvenDet.receiver_raw_pencil b u (y*(-b.A⁻¹)) x
+
+/-- Physical parity of the original normalized even operator is
+independent of reference regularity. -/
+theorem even_X_total (b : GraphBase K) : even (X b) := by
+  rw [X,cache_eq]
+  exact even_mul (donor_even _ 0 (by decide))
+    (even_inv_total (donor_even _ 1 (by decide)))
+
+theorem even_Q_total (b : GraphBase K) : even (Q b) := by
+  rw [Q,cache_eq]
+  exact even_sub (even_sub (even_mul (even_X_total b) (even_X_total b))
+    (even_smul _ (even_X_total b))) (even_smul _ even_one)
+
+theorem even_S_total (s : Source K) (v : Input K) : even (S s v) := by
+  rw [S,cache_eq]
+  exact even_add (even_Q_total s.base)
+    (even_smul _ (even_sub (even_smul _ even_one)
+      (even_smul _ (even_X_total s.base))))
+
+/-- The original donor source condition suffices for this commutation;
+no reference unit is used or recovered. -/
+theorem X_commutes_of_source (b : GraphBase K) (u : UnitOpen b.physical) :
+    Commute (intertwiner b) (X b) := by
+  rw [intertwiner,X,cache_eq]
+  exact DonorAlgebra.physical_commutes_of_source b.physical u 2 0
+
+theorem Q_commutes_of_source (b : GraphBase K) (u : UnitOpen b.physical) :
+    Commute (intertwiner b) (Q b) := by
+  have h := X_commutes_of_source b u
+  rw [Q,cache_eq]
+  exact ((h.mul_right h).sub_right (commute_smul _ _ _ h)).sub_right
+    (commute_smul _ _ _ (commute_one _))
+
+theorem S_commutes_of_source (s : Source K) (v : Input K)
+    (u : UnitOpen s.base.physical) : Commute (intertwiner s.base) (S s v) := by
+  rw [S,cache_eq]
+  exact (Q_commutes_of_source s.base u).add_right
+    (commute_smul _ _ _ ((commute_smul _ _ _ (commute_one _)).sub_right
+      (commute_smul _ _ _ (X_commutes_of_source s.base u))))
+
+/-- The actual nonzero intertwiner block remains the cancellation input
+for determinant balance. No independent donor reference unit is required. -/
+theorem balanced_Q_of_source (b : GraphBase K) (u : UnitOpen b.physical)
+    (hN : (blockAt (intertwiner b) 0 1).det≠0) : balanced (Q b) :=
+  balanced_intertwiner _ _ (even_Q_total b) hN (Q_commutes_of_source b u).symm
+
+theorem balanced_S_of_source (s : Source K) (v : Input K)
+    (u : UnitOpen s.base.physical)
+    (hN : (blockAt (intertwiner s.base) 0 1).det≠0) : balanced (S s v) :=
+  balanced_intertwiner _ _ (even_S_total s v) hN
+    (S_commutes_of_source s v u).symm
 
 end Brent.Paper2.Nonlinear.Receiving.CubicBalance

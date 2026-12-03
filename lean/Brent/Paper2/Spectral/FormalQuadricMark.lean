@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Spectral.FormalQuadricGraph
 
 /-! Marked specialization of the moving spectral operators. The
@@ -62,7 +63,7 @@ theorem mark_S (g : Fin 9) (d : Target (σ:=σ) (K:=K))
     (he : constantCoeff (r.eps : P)=e) :
     BlockCoefficientMap.map constantCoeff (S d r)=MarkedJointOperators.S g e := by
   rw [S,QuadricOperatorFamily.S,GraphOperators.S,BlockCoefficientMap.map_block,
-    Matrix.map_neg,Matrix.map_mul,Matrix.map_neg,h.b,mark_um g d h r e he,
+    MatrixScalarMap.map_neg,Matrix.map_mul,MatrixScalarMap.map_neg,h.b,mark_um g d h r e he,
     mark_up g d h r e he,MarkedJointOperators.S_shape]
   rw [QuadricOperatorFamily.scalarUnit_inv,map_scalar_matrix,unit_inverse_mark d.k _ h.k,
     QuadricOperatorFamily.scalar_mul_left]
@@ -72,7 +73,7 @@ theorem mark_J (g : Fin 9) (d : Target (σ:=σ) (K:=K)) (h : AtMark g d)
     (e : K) :
     BlockCoefficientMap.map constantCoeff (J d)=MarkedJointOperators.J g e := by
   rw [J,QuadricOperatorFamily.J,GraphOperators.J,BlockCoefficientMap.map_block,
-    Matrix.map_zero,Matrix.map_zero,Matrix.map_mul,Matrix.map_neg,
+    Matrix.map_zero,Matrix.map_zero,Matrix.map_mul,MatrixScalarMap.map_neg,
     QuadricOperatorFamily.scalarUnit_val,map_scalar_matrix,h.k,h.gamma,
     MarkedJointOperators.J_shape]
   rw [neg_mul,QuadricOperatorFamily.scalar_mul_left]

@@ -23,7 +23,7 @@ def w1 (g : Fin 2) (s : Fin 8) : Rat :=
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem binding1 : ∀ g : Fin 2, ∀ s i : Fin 8,
-    M1.mulVec (vec g s .v) i = w1 g s*vec g (swap g s) .v i := by decide
+    M1.mulVec (vec g s .v) i = w1 g s*vec g (swap g s) .v i := by decide +kernel
 
 theorem square1_entries : ∀ i j : Fin 8,
     (M1*M1) i j=(d1 • (1 : Matrix (Fin 8) (Fin 8) Rat)) i j := by decide

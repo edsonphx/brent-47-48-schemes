@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalWitnessBorderCast
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_border_column_sum
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_column_product_eq_cast
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_column_solution
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_solution

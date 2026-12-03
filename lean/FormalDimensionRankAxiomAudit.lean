@@ -6,6 +6,7 @@ import Brent.Differential
 import Brent.LocalDimension
 import Brent.RankReplay
 import Brent.Census.Minors
+import Brent.Paper2.PackedTrace
 
 /-! Public declaration receipts for formal power series, tensor deformations,
 local dimension bounds and exact rank certificates.
@@ -139,3 +140,13 @@ The default Brent audit separately checks every transitive dependency.
 #print axioms Brent.Census.Minors.det_submatrix_eq_zero
 #check @Brent.Census.Minors.rank_le_iff_minors
 #print axioms Brent.Census.Minors.rank_le_iff_minors
+
+-- Checked packed elimination and its pivot-order certificate.
+#check @Brent.PackedRank.replay_valid
+#print axioms Brent.PackedRank.replay_valid
+#check @Brent.PackedRank.replay_value
+#print axioms Brent.PackedRank.replay_value
+#check @Brent.PackedRank.rank_of_checks
+#print axioms Brent.PackedRank.rank_of_checks
+#check @Brent.PackedRank.order_of_checks
+#print axioms Brent.PackedRank.order_of_checks

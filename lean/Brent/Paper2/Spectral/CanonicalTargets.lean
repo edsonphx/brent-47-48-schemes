@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.PhysicalSource
-import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.SmallDetCore
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-! Canonical target pencils of the exact symbolic target audit.

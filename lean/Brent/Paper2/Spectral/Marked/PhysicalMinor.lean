@@ -14,7 +14,7 @@ def invF := Residual.InverseReplay.inverse minorF
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem inverse_entries : ∀ i j : Fin 172,
-    (invF*minorF) i j=(1 : Matrix (Fin 172) (Fin 172) (ZMod 3943)) i j := by decide
+    (invF*minorF) i j=(1 : Matrix (Fin 172) (Fin 172) (ZMod 3943)) i j := by decide +kernel
 
 theorem minor_nonzero_mod3943 : minorF.det≠0 :=
   Residual.InverseReplay.det_nonzero minorF (Matrix.ext inverse_entries)

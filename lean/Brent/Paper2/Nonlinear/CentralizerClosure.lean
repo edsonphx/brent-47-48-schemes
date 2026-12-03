@@ -35,7 +35,7 @@ theorem oddBasis_regular : RegularAt.MatAt ctx oddBasis oddBasis0 :=
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem oddBasis_anchor_nonzero : oddBasis0.det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem oddBasis_nonzero : oddBasis.det ≠ 0 :=
   ((Matrix.isUnit_iff_isUnit_det _).mp

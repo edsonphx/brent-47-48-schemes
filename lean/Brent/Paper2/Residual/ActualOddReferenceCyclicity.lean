@@ -30,15 +30,15 @@ def otherReference : M := value 3
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem anchor_reference_nonzero : anchorReference.det ≠ 0 := by decide
+theorem anchor_reference_nonzero : anchorReference.det ≠ 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem anchor_cyclic : (krylov anchorGenerator).det ≠ 0 := by decide
+theorem anchor_cyclic : (krylov anchorGenerator).det ≠ 0 := by decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem anchor_other_reference_nonzero : anchorOtherReference.det ≠ 0 := by decide
+theorem anchor_other_reference_nonzero : anchorOtherReference.det ≠ 0 := by decide +kernel
 
 theorem reference_regular : MatAt ctx reference anchorReference :=
   RelativeAggregateRegular.receiving_regular 2

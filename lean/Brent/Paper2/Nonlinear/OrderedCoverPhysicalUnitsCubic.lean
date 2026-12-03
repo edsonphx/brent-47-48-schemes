@@ -61,11 +61,11 @@ theorem chart_ccd_regular (o : Fin 2) :
 Both marks use the actual source, not substituted reference matrices. -/
 theorem ccd_mark_zero_order :
     (chartCoeff anchor (CrossRuling.ell 0) (CrossRuling.mu 0)).ccd =
-      (124 : E) := by decide
+      (124 : E) := by decide +kernel
 
 theorem ccd_mark_one_order :
     (chartCoeff anchor (CrossRuling.ell 1) (CrossRuling.mu 1)).ccd =
-      (881 : E) := by decide
+      (881 : E) := by decide +kernel
 
 theorem ccd_mark_nonzero (o : Fin 2) :
     (chartCoeff anchor (CrossRuling.ell o) (CrossRuling.mu o)).ccd ≠ 0 := by

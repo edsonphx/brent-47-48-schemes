@@ -41,7 +41,7 @@ def K : Matrix (Fin 64) (Fin 20) F :=
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem kernel_entries : ∀ i j, (J*K) i j=0 := by decide
+theorem kernel_entries : ∀ i j, (J*K) i j=0 := by decide +kernel
 
 theorem kernel : J*K=0 := Matrix.ext kernel_entries
 
@@ -67,7 +67,7 @@ def inverseMinor := Residual.InverseReplay.inverse minor
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem inverse_entries : ∀ i j : Fin 44,
-    (inverseMinor*minor) i j=(1 : Matrix (Fin 44) (Fin 44) F) i j := by decide
+    (inverseMinor*minor) i j=(1 : Matrix (Fin 44) (Fin 44) F) i j := by decide +kernel
 
 theorem rank_J : J.rank=44 := by
   have h := Matrix.rank_add_rank_le_card_of_mul_eq_zero kernel

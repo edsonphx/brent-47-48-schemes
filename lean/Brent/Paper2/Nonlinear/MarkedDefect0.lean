@@ -26,7 +26,7 @@ set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem norm_weight_anchor_cyclic :
     (krylov WeightedCyclicity.Q0).det ≠ 0 := by
-  decide
+  decide +kernel
 
 theorem norm_weight_cyclic :
     IsUnit (krylov WeightedCyclicity.Q) :=

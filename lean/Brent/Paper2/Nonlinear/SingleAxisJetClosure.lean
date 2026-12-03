@@ -66,29 +66,8 @@ theorem oddAxis_of_graph_rank_and_binding (h : Fin 2)
     WeightedCyclicCompletion.OddAxis h := by
   apply oddAxis_of_common_polynomial_zero h
   intro g
-  have hs : graphRoot o+graphOther o= -cg (physicalBase o).physical := by
-    rw [← graphCg_binding o]
-    exact RankGraph.graph_sum o
-  have hp : graphRoot o*graphOther o= -(physicalBase o).A := by
-    rw [← graphA_binding o]
-    exact RankGraph.graph_product o
-  have hD : 1+rulingRatio (physicalBase o)*graphRoot o≠0 := by
-    rw [graph_ratio o]
-    exact GraphRankJet.left_den_ne o
-  have ht : ∀ i j, (leftCommonJet o h g i j).snd=0 := by
-    rw [hbind g]
-    apply normalized_block_tangent_zero _ _ _ _ (hf g)
-    · intro i j
-      rw [← hbind g,leftCommonJet,commonJet_exact]
-      change (actualCommonPoly (physicalBase o) h g
-        (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o)) i j=0
-      rw [h0 g]
-      rfl
-    · exact axisJetBlock_tangent_zero _ _ _ _ _ _ (hrank g)
-  have hz := actual_zero_of_left_jet (physicalBase o) h g
-    (CrossPolynomialOperator.other g) (graphRoot o) (graphOther o)
-    (GraphRankLocal.distinct o) hs hp hD (h0 g) (h1 g) ht
-  exact generic_zero_of_graph_zero o h g (CrossPolynomialOperator.other g) hz
+  exact CrossRigidity.commonPoly_zero_of_graph_rank_and_binding o h g
+    (h0 g) (h1 g) (hrank g) (f g) (hf g) (hbind g)
 
 theorem singleAxis_of_first_graph_rank_and_binding
     (h0 : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g

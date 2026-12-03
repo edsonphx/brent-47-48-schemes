@@ -1,16 +1,17 @@
+import Brent.CoordinateRing
 import Brent.LocalDimension
 import Brent.Differential
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.RingTheory.RegularLocalRing.Defs
 
 /-!
 # Embedding-dimension bound for the Brent local ring
 
 At any solution `p` of the Brent equations, the Krull dimension of the local
 ring of the ordered Brent scheme at `p` is at most the number of variables
-minus the rank of the Jacobian at `p`. The proof is Nakayama plus Krull's
-height theorem (`localDimension_le_of_power_le_span_sup_pow` with `d = 1`):
-the cubic expansion `Decomposition.entry_line` shows that each linearized
+minus the rank of the Jacobian at `p`. The proof uses Nakayama and the Krull dimension bound by the number of
+maximal-ideal generators. The cubic expansion `Decomposition.entry_line` shows that each linearized
 equation lies in the square of the maximal ideal, so a linear complement of
 the Jacobian row space spans the maximal ideal modulo its square.
 -/
@@ -145,13 +146,13 @@ theorem toPointLocalRing_apply (p : Decomposition k α ι) (hp : p.Solves)
 variable [Fintype α] [DecidableEq ι]
 
 set_option maxHeartbeats 1000000 in
-/-- **Embedding-dimension bound.** At a solution, the local Krull dimension is at most
-the number of variables minus the rank of the Jacobian. -/
-theorem pointLocalDimension_le (p : Decomposition k α ι) (hp : p.Solves) :
-    ringKrullDim (PointLocalRing p hp) ≤
+/-- The Jacobian bounds the number of generators of the maximal ideal
+at the marked Brent solution. -/
+theorem pointMaximalIdeal_spanFinrank_le (p : Decomposition k α ι) (hp : p.Solves) :
+    (IsLocalRing.maximalIdeal (PointLocalRing p hp)).spanFinrank ≤
       ((Fintype.card (Variable α ι) -
         Module.finrank k (Submodule.span k (Set.range fun x : Variable α ι =>
-          fun e : EquationIndex α => p.jacobianColumn x e.1 e.2.1 e.2.2)) : ℕ) : WithBot ℕ∞) := by
+          fun e : EquationIndex α => p.jacobianColumn x e.1 e.2.1 e.2.2)) : ℕ) : ℕ∞) := by
   classical
   set A := PointLocalRing p hp
   set φ := toPointLocalRing p hp
@@ -236,41 +237,70 @@ theorem pointLocalDimension_le (p : Decomposition k α ι) (hp : p.Solves) :
   rw [Module.finrank_fintype_fun_eq_card] at hdim
   let b := Module.finBasis k Cs
   let f : Fin (Module.finrank k Cs) → A := fun i => Ψ (b i)
-  have hle := localDimension_le_of_power_le_span_sup_pow (A := A) f (fun i => hΨ _)
-    one_ne_zero ?_
-  · refine hle.trans (WithBot.coe_le_coe.mpr (ENat.coe_le_coe.mpr ?_))
-    omega
-  rw [pow_one, show 1 + 1 = 2 from rfl]
-  refine hmy.le.trans ?_
-  rw [Ideal.span_le]
-  rintro _ ⟨x, rfl⟩
-  have hx : (Pi.single x 1 : Variable α ι → k) ∈ Rs ⊔ Cs := by
-    rw [hC.sup_eq_top]; trivial
-  obtain ⟨u, hu, v, hv, huv⟩ := Submodule.mem_sup.mp hx
-  have hy : y x = Ψ v + Ψ u := by
-    rw [← map_add, add_comm, huv, Fintype.linearCombination_apply_single, one_smul]
-  rw [SetLike.mem_coe, hy]
-  apply Submodule.add_mem_sup
-  · have key : ∀ z ∈ Submodule.span k (Set.range b),
-        Ψ (z : Variable α ι → k) ∈ Ideal.span (Set.range f) := by
-      intro z hz
-      induction hz using Submodule.span_induction with
+  have hgen : m ≤ Ideal.span (Set.range f) ⊔ m ^ 2 := by
+    refine hmy.le.trans ?_
+    rw [Ideal.span_le]
+    rintro _ ⟨x, rfl⟩
+    have hx : (Pi.single x 1 : Variable α ι → k) ∈ Rs ⊔ Cs := by
+      rw [hC.sup_eq_top]; trivial
+    obtain ⟨u, hu, v, hv, huv⟩ := Submodule.mem_sup.mp hx
+    have hy : y x = Ψ v + Ψ u := by
+      rw [← map_add, add_comm, huv, Fintype.linearCombination_apply_single, one_smul]
+    rw [SetLike.mem_coe, hy]
+    apply Submodule.add_mem_sup
+    · have key : ∀ z ∈ Submodule.span k (Set.range b),
+          Ψ (z : Variable α ι → k) ∈ Ideal.span (Set.range f) := by
+        intro z hz
+        induction hz using Submodule.span_induction with
+        | mem z hz =>
+          obtain ⟨i, rfl⟩ := hz
+          exact Ideal.subset_span ⟨i, rfl⟩
+        | zero => rw [Submodule.coe_zero, map_zero]; exact Ideal.zero_mem _
+        | add z w _ _ hz hw => rw [Submodule.coe_add, map_add]; exact Ideal.add_mem _ hz hw
+        | smul c z _ hz =>
+          rw [Submodule.coe_smul, map_smul]; exact Submodule.smul_of_tower_mem _ _ hz
+      exact key ⟨v, hv⟩ (b.mem_span _)
+    · clear huv hy
+      induction hu using Submodule.span_induction with
       | mem z hz =>
-        obtain ⟨i, rfl⟩ := hz
-        exact Ideal.subset_span ⟨i, rfl⟩
-      | zero => rw [Submodule.coe_zero, map_zero]; exact Ideal.zero_mem _
-      | add z w _ _ hz hw => rw [Submodule.coe_add, map_add]; exact Ideal.add_mem _ hz hw
-      | smul c z _ hz =>
-        rw [Submodule.coe_smul, map_smul]; exact Submodule.smul_of_tower_mem _ _ hz
-    exact key ⟨v, hv⟩ (b.mem_span _)
-  · clear huv hy
-    induction hu using Submodule.span_induction with
-    | mem z hz =>
-      obtain ⟨e, rfl⟩ := hz
-      exact hΨr e
-    | zero => rw [map_zero]; exact Ideal.zero_mem _
-    | add z w _ _ hz hw => rw [map_add]; exact Ideal.add_mem _ hz hw
-    | smul c z _ hz => rw [map_smul]; exact Submodule.smul_of_tower_mem _ _ hz
+        obtain ⟨e, rfl⟩ := hz
+        exact hΨr e
+      | zero => rw [map_zero]; exact Ideal.zero_mem _
+      | add z w _ _ hz hw => rw [map_add]; exact Ideal.add_mem _ hz hw
+      | smul c z _ hz => rw [map_smul]; exact Submodule.smul_of_tower_mem _ _ hz
+  have hspan : m = Ideal.span (Set.range f) := by
+    refine le_antisymm ?_ (Ideal.span_le.mpr (Set.range_subset_iff.mpr fun i => hΨ (b i)))
+    have hfirst : m ^ 1 ≤ Ideal.span (Set.range f) ⊔ m ^ (1 + 1) := by
+      simpa only [pow_one] using hgen
+    simpa only [pow_one] using
+      (maximalIdeal_pow_le_of_le_sup_pow_succ (Ideal.span (Set.range f)) 1 hfirst)
+  have hcard : (Set.range f).encard ≤ (Module.finrank k Cs : ℕ∞) := by
+    rw [← Set.image_univ]
+    simpa using Set.encard_image_le f Set.univ
+  rw [show IsLocalRing.maximalIdeal (PointLocalRing p hp) = m from rfl, hspan]
+  refine (Submodule.spanFinrank_span_le_encard (Set.range f)).trans
+    (hcard.trans (ENat.coe_le_coe.mpr ?_))
+  omega
+
+/-- The local Krull dimension is at most the number of variables
+minus the rank of the Jacobian. -/
+theorem pointLocalDimension_le (p : Decomposition k α ι) (hp : p.Solves) :
+    ringKrullDim (PointLocalRing p hp) ≤
+      ((Fintype.card (Variable α ι) -
+        Module.finrank k (Submodule.span k (Set.range fun x : Variable α ι =>
+          fun e : EquationIndex α => p.jacobianColumn x e.1 e.2.1 e.2.2)) : ℕ) : WithBot ℕ∞) :=
+  (ringKrullDim_le_spanFinrank_maximalIdeal _).trans
+    (WithBot.coe_le_coe.mpr (pointMaximalIdeal_spanFinrank_le p hp))
+
+/-- A matching dimension lower bound makes the marked Brent local ring regular. -/
+theorem pointLocalRing_regular (p : Decomposition k α ι) (hp : p.Solves)
+    (h : ((Fintype.card (Variable α ι) -
+        Module.finrank k (Submodule.span k (Set.range fun x : Variable α ι =>
+          fun e : EquationIndex α => p.jacobianColumn x e.1 e.2.1 e.2.2)) : ℕ) : WithBot ℕ∞) ≤
+      ringKrullDim (PointLocalRing p hp)) :
+    IsRegularLocalRing (PointLocalRing p hp) :=
+  IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
+    ((WithBot.coe_le_coe.mpr (pointMaximalIdeal_spanFinrank_le p hp)).trans h)
 
 end LocalRing
 end Brent

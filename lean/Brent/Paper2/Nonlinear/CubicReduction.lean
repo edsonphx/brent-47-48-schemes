@@ -1,3 +1,4 @@
+import Brent.Paper2.Nonlinear.CubicCoefficientData
 import Brent.Paper2.Nonlinear.OddJetCoefficient
 
 /-! Exact degree-three normal form in the two ruling coordinates.
@@ -7,17 +8,6 @@ The reduction identity is a ring identity, not a test on points. -/
 namespace Brent.Paper2.Nonlinear.CubicReduction
 
 open scoped BigOperators
-
-structure Coeff (R : Type*) where
-  c : R
-  d : R
-  cc : R
-  cd : R
-  dd : R
-  ccc : R
-  ccd : R
-  cdd : R
-  ddd : R
 
 variable {R : Type*} [CommRing R]
 

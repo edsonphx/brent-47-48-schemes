@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorPowerTables
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.generatorPowerMatrix
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.basisMatrix
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.reference_inverse_binding
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.generator_matrix_eq

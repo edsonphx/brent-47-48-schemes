@@ -314,6 +314,13 @@ theorem boundaryClosure_of_cross (hx : MarkedDescentChart.CrossZeros) :
     OddClosure.BoundaryClosure :=
   boundaryClosure_of_left_cross hx.1
 
+/-- The full odd closure needs only the physical boundary argument and
+its two ruling identities. The alternative rank certificate is not used. -/
+theorem oddZeros_of_cross_and_rulings
+    (hx : MarkedDescentChart.CrossZeros)
+    (h3 : OddClosure.CubicRulingClosure) (h2 : OddClosure.QuadraticRulingClosure) :
+    MarkedDescentChart.OddZeros :=
+  OddClosure.oddZeros_of_physical_closure hx (boundaryClosure_of_cross hx) h3 h2
 
 /-- The finite-boundary donor coefficient determinant is the only
 scalar obstruction in the direct two-donor factorization. The

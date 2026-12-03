@@ -1,3 +1,4 @@
+import Brent.Paper2.MatrixScalarMap
 import Brent.Paper2.Spectral.FixedTransferFamily
 import Brent.Paper2.Spectral.FormalGraphRecovery
 
@@ -63,9 +64,9 @@ noncomputable def mapTarget (f : P (σ:=σ) (K:=K) →+* P (σ:=τ) (K:=K))
   parity_a := by
     rw [← Matrix.map_mul,← Matrix.map_mul,d.parity_a]
   parity_b := by
-    rw [← Matrix.map_mul,← Matrix.map_mul,← Matrix.map_neg,d.parity_b]
+    rw [← Matrix.map_mul,← Matrix.map_mul,← MatrixScalarMap.map_neg,d.parity_b]
   parity_c := by
-    rw [← Matrix.map_mul,← Matrix.map_mul,← Matrix.map_neg,d.parity_c]
+    rw [← Matrix.map_mul,← Matrix.map_mul,← MatrixScalarMap.map_neg,d.parity_c]
   grading_square := by rw [← Matrix.map_mul,d.grading_square,Matrix.map_one]
   quadric := by
     have h := congrArg (fun A : N (σ:=σ) (K:=K) => A.map f) d.quadric
@@ -106,10 +107,10 @@ theorem map_S (f : P (σ:=σ) (K:=K) →+* P (σ:=τ) (K:=K))
     (d : Target (σ:=σ) (K:=K)) (r : Roots d.eta d.chi d.k) :
     BlockCoefficientMap.map f (S d r)=S (mapTarget f d) (mapRoots f d r) := by
   unfold S QuadricOperatorFamily.S GraphOperators.S
-  rw [BlockCoefficientMap.map_block,Matrix.map_neg,Matrix.map_mul,
+  rw [BlockCoefficientMap.map_block,MatrixScalarMap.map_neg,Matrix.map_mul,
     map_unit_scalar_inv]
   simp only [QuadricOperatorFamily.um,QuadricOperatorFamily.up,Matrix.map_add,
-    Matrix.map_sub,Matrix.map_neg,map_scalar,map_smul]
+    Matrix.map_sub,MatrixScalarMap.map_neg,map_scalar,map_smul]
   rfl
 
 theorem map_J (f : P (σ:=σ) (K:=K) →+* P (σ:=τ) (K:=K))
@@ -117,7 +118,7 @@ theorem map_J (f : P (σ:=σ) (K:=K) →+* P (σ:=τ) (K:=K))
     BlockCoefficientMap.map f (J d)=J (mapTarget f d) := by
   unfold J QuadricOperatorFamily.J GraphOperators.J
   rw [BlockCoefficientMap.map_block,Matrix.map_zero,Matrix.map_zero,
-    Matrix.map_mul,Matrix.map_neg,map_unit_scalar]
+    Matrix.map_mul,MatrixScalarMap.map_neg,map_unit_scalar]
   rfl
 
 theorem map_projectors (f : P (σ:=σ) (K:=K) →+* P (σ:=τ) (K:=K))

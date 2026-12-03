@@ -1,4 +1,6 @@
 import Brent.Paper2.Geometry.AbsoluteOrderedRecovery
+import Brent.Paper2.Geometry.AbsoluteRecoveredFactors
+import Brent.Paper2.Geometry.MarkedFactorCoefficients
 
 /-! Restore the archived ordering and normalization, using only the
 32 actual marked anchor units. The normalization is termwise, so
@@ -11,19 +13,6 @@ noncomputable section
 
 variable {hr : Residual.ActualPhysicalClosure.ReceivingCompatible}
 variable (c : Cover hr)
-
-def weight (g : Fin 2) (s : Fin 8) : Rat :=
-  if g=0 then MarkedSpectral.weight0 s else MarkedSpectral.weight1 s
-
-theorem weight_ne (g : Fin 2) (s : Fin 8) : weight g s ≠ 0 := by
-  fin_cases g
-  · exact MarkedSpectral.weight0_nonzero s
-  · exact MarkedSpectral.weight1_nonzero s
-
-def markedCoeffs (g : Fin 2) : M Rat := fun k s =>
-  ((↑(eigenUnit g)⁻¹ : M Rat) *
-    (markSlice g k * (↑(markedV g)⁻¹ : M Rat)) *
-    (eigenUnit g : M Rat)) s s
 
 theorem coeffs_mark (g : Fin 2) :
     (coeffs c g).map c.residue = markedCoeffs g := by
@@ -57,67 +46,6 @@ theorem rawThird_mark (g : Fin 2) :
   congr 1
   ext i j
   exact scalar_mark c _
-
-/-- Only closed rational entries are checked; each group and mode is
-separate. No computation in the local ring is required. -/
-def markCandidate (g : Fin 2) (s : Fin 8) : Mode → Fin 8 → Rat
-  | .u, i => weight g s * (MarkedSpectral.frame0 * markedCoeffs g) i s
-  | .v, i => (MarkedSpectral.frame1 * (eigenUnit g : M Rat)) i s
-  | .w, i => (weight g s)⁻¹ *
-      (((↑(eigenUnit g)⁻¹ : M Rat)*(markedV g : M Rat))*
-        MarkedSpectral.frame2.transpose) s i
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem mark_0u : ∀ s i : Fin 8,
-    markCandidate 0 s .u i =
-      ActualCore.markFactor (slot 0 s .u i) := by
-  decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem mark_0v : ∀ s i : Fin 8,
-    markCandidate 0 s .v i =
-      ActualCore.markFactor (slot 0 s .v i) := by
-  decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem mark_0w : ∀ s i : Fin 8,
-    markCandidate 0 s .w i =
-      ActualCore.markFactor (slot 0 s .w i) := by
-  decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem mark_1u : ∀ s i : Fin 8,
-    markCandidate 1 s .u i =
-      ActualCore.markFactor (slot 1 s .u i) := by
-  decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem mark_1v : ∀ s i : Fin 8,
-    markCandidate 1 s .v i =
-      ActualCore.markFactor (slot 1 s .v i) := by
-  decide
-
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-theorem mark_1w : ∀ s i : Fin 8,
-    markCandidate 1 s .w i =
-      ActualCore.markFactor (slot 1 s .w i) := by
-  decide
-
-theorem markCandidate_eq (g : Fin 2) (s : Fin 8) (m : Mode) (i : Fin 8) :
-    markCandidate g s m i = ActualCore.markFactor (slot g s m i) := by
-  fin_cases g <;> cases m
-  · exact mark_0u s i
-  · exact mark_0v s i
-  · exact mark_0w s i
-  · exact mark_1u s i
-  · exact mark_1v s i
-  · exact mark_1w s i
 
 def pre (g : Fin 2) (s : Fin 8) : Mode → Fin 8 → c.R
   | .u, i => scalar c (weight g s) * rawFirst c g i s

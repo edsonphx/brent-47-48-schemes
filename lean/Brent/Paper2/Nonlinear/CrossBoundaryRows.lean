@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.CrossBoundaryClearing
+import Brent.Paper2.Nonlinear.CrossPolynomialPhysicalData
 import Brent.Paper2.Nonlinear.CrossBoundaryRootJet
 
 /-! C195-G degree descent and the 160-column boundary interface.

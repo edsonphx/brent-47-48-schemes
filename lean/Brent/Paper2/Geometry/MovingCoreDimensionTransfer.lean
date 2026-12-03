@@ -1,10 +1,11 @@
 import Brent.Paper2.Geometry.MovingCoreSliceInverse
 import Brent.Paper2.RationalUpper
+import Mathlib.RingTheory.KrullDimension.Basic
 
 /-! The moving equations descend to the actual marked completion.
 The map from the archived formal slice is surjective by the explicit
-right inverse; strict prime chains therefore pull back. Compose with
-the catalogue equivalence and the marked local-ring comparison. -/
+right inverse. The catalogue surjects onto the slice, so the
+independent lower bound transfers to its marked local ring. -/
 namespace Brent.Paper2.Geometry.MovingCoreSlice
 open MvPowerSeries
 open Archive.SparseRat Archive.TransportCheck
@@ -143,36 +144,27 @@ abbrev SliceIdeal : Ideal Z := Closure.equationsIdeal
 def sliceToCompletion : (Z ⧸ SliceIdeal) →+* Completed :=
   Ideal.Quotient.lift SliceIdeal (toCompletion.comp forward) (by
     intro x hx
-    have h : SliceIdeal≤RingHom.ker (toCompletion.comp forward) := by
-      apply Ideal.span_le.mpr
-      rintro _ ⟨e,rfl⟩
-      exact completed_initial_residual e
-    exact h hx)
+    refine (Ideal.span_le.mpr ?_ : SliceIdeal ≤ RingHom.ker
+      (toCompletion.comp forward)) hx
+    rintro _ ⟨e,rfl⟩
+    exact completed_initial_residual e)
 
-theorem slice_surjective : Function.Surjective sliceToCompletion := by
-  intro y
-  obtain ⟨z,hz⟩ := toCompletion_surjective y
-  obtain ⟨x,hx⟩ := forward_surjective z
-  exact ⟨Ideal.Quotient.mk SliceIdeal x,by
-    change toCompletion (forward x)=y
-    rw [hx,hz]⟩
+theorem slice_surjective : Function.Surjective sliceToCompletion :=
+  Ideal.Quotient.lift_surjective_of_surjective _ _
+    (toCompletion_surjective.comp forward_surjective)
 
 /-- This map starts from the formal equations of the original ordered
-DPS48 catalogue, not from an independently chosen core ring. -/
+DPS48 catalogue. -/
 def catalogueToCompletion : CatalogueFormalComparison.Q →+* Completed :=
-  sliceToCompletion.comp CatalogueSparseEquiv.catalogueToSlice.toRingHom
+  sliceToCompletion.comp CatalogueSparseEquiv.catalogueToSliceHom
 
 theorem catalogue_surjective : Function.Surjective catalogueToCompletion :=
-  slice_surjective.comp CatalogueSparseEquiv.catalogueToSlice.surjective
+  slice_surjective.comp CatalogueSparseEquiv.catalogueToSliceHom_surjective
 
 theorem catalogue_lower (hr : Residual.ActualPhysicalClosure.ReceivingCompatible) :
-    (151 : WithBot ℕ∞)≤ringKrullDim CatalogueFormalComparison.Q := by
-  obtain ⟨l,hlen⟩ := Order.le_krullDim_iff.mp (completed_dimension hr)
-  have hm : StrictMono (PrimeSpectrum.comap catalogueToCompletion) :=
-    Monotone.strictMono_of_injective (fun a b h => Ideal.comap_mono h)
-      (PrimeSpectrum.comap_injective_of_surjective _ catalogue_surjective)
-  have h := Order.LTSeries.length_le_krullDim (l.map (PrimeSpectrum.comap catalogueToCompletion) hm)
-  simpa only [LTSeries.map_length,hlen] using h
+    (151 : WithBot ℕ∞)≤ringKrullDim CatalogueFormalComparison.Q :=
+  (completed_dimension hr).trans
+    (ringKrullDim_le_of_surjective catalogueToCompletion catalogue_surjective)
 
 end
 end Brent.Paper2.Geometry.MovingCoreSlice
