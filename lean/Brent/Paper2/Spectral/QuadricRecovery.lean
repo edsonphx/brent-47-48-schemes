@@ -22,7 +22,7 @@ def words (a b c Z : M R) (i : Fin 128) (j : Fin 5) : R :=
    else (![0,0,Z*Z,Z,1] : Fin 5 → M R) j) r s
 
 def rhs (a X : M R) (i : Fin 128) : R :=
-  let (r,s) := index i
+  let (r,s) := index i;
   -(if i.val<64 then a*a else X*X) r s
 
 def pivot (a b c Z : M R) (sel : Fin 5 → Fin 128) :

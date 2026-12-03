@@ -67,7 +67,14 @@ theorem ordered_mark_recovered (x : Core.FactorSlot) :
   exact ⟨g,i,h,by simpa [h] using raw_factor_binding g m i k⟩
 
 /-- Backward-compatible names for the pre-repair audit. -/
-theorem candidate_factor_binding := raw_factor_binding
-theorem ordered_candidate_recovered := ordered_mark_recovered
+theorem candidate_factor_binding (g : Fin 2) (m : Mode) (s k : Fin 8) :
+    (frame m).mulVec (factor g m s) k =
+      ActualCore.markFactor (orderedLabel g s,m,k) := raw_factor_binding g m s k
+
+theorem ordered_candidate_recovered (x : Core.FactorSlot) :
+    ∃ g : Fin 2, ∃ i : Fin 8,
+      orderedLabel g i=x.1 ∧
+      (frame x.2.1).mulVec (factor g x.2.1 i) x.2.2 =
+        ActualCore.markFactor x := ordered_mark_recovered x
 
 end Brent.Paper2.MarkedSpectral

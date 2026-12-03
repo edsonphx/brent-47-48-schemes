@@ -99,7 +99,8 @@ theorem right_zero_of_companion (X S C : M (K:=K)) (c : Fin 4 → K)
     (hC : IsUnit C) (hXC : X*C=C*companion c)
     (hs : S.transpose= -S) (h : S*X=X.transpose*S) : S=0 := by
   let Ci : M (K:=K) := ↑hC.unit⁻¹
-  have hCC : C*Ci=1 := by rw [Ci,← hC.unit_spec,Units.mul_inv]
+  have hCC : C*Ci=1 := by
+    simpa only [hC.unit_spec] using hC.unit.mul_inv
   have hCt : Ci.transpose*C.transpose=1 := by
     rw [← Matrix.transpose_mul,hCC,Matrix.transpose_one]
   have hskew : (C.transpose*S*C).transpose= -(C.transpose*S*C) := by
@@ -124,8 +125,10 @@ theorem left_zero_of_companion (X S C : M (K:=K)) (c : Fin 4 → K)
     (hC : IsUnit C) (hXC : X*C=C*companion c)
     (hs : S.transpose= -S) (h : X*S=S*X.transpose) : S=0 := by
   let Ci : M (K:=K) := ↑hC.unit⁻¹
-  have hCC : C*Ci=1 := by rw [Ci,← hC.unit_spec,Units.mul_inv]
-  have hCiC : Ci*C=1 := by rw [Ci,← hC.unit_spec,Units.inv_mul]
+  have hCC : C*Ci=1 := by
+    simpa only [hC.unit_spec] using hC.unit.mul_inv
+  have hCiC : Ci*C=1 := by
+    simpa only [hC.unit_spec] using hC.unit.inv_mul
   have hshift : companion c*Ci=Ci*X := by
     calc
       _ = (Ci*C)*companion c*Ci := by rw [hCiC,one_mul]
@@ -164,9 +167,11 @@ theorem cyclic_companion (X : M (K:=K)) (v : Fin 4 → K)
   let Ci : M (K:=K) := ↑hC.unit⁻¹
   let w : Fin 4 → K := X.mulVec (fun i => C i 3)
   let c : Fin 4 → K := Ci.mulVec w
-  have hCC : C*Ci=1 := by rw [C,Ci,← hC.unit_spec,Units.mul_inv]
+  have hCC : C*Ci=1 := by
+    simpa only [hC.unit_spec] using hC.unit.mul_inv
   have hc : C.mulVec c=w := by
-    rw [c,Matrix.mulVec_mulVec,hCC,Matrix.one_mulVec]
+    dsimp only [c]
+    rw [Matrix.mulVec_mulVec,hCC,Matrix.one_mulVec]
   refine ⟨c,?_⟩
   change X*C=C*companion c
   ext i j

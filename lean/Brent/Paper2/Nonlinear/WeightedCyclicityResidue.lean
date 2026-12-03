@@ -13,7 +13,7 @@ open scoped BigOperators
 
 abbrev F := ZMod 3943
 abbrev Mat := Matrix (Fin 8) (Fin 8) F
-local instance : Fact (Nat.Prime 3943) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
 
 def rawRef : Mat := Residual.ActualAnchor.T 0 5
 def rawEven : Mat := Residual.ActualAnchor.T 0 4

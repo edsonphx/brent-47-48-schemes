@@ -68,7 +68,8 @@ theorem middle_sandwich (b : GraphBase K) (u : UnitOpen b.physical)
   have hJB : block J g=
       PfaffianAdjugate.adj (entries (block (Gfull b x) g))*
         block (Lfull b x) g := by
-    rw [J,block_mul _ _ (padj_even _),padj_block]
+    dsimp only [J]
+    rw [block_mul _ _ (padj_even _),padj_block]
   have hN : block (refR b x*padj (weightedZ b)*(refR b x).transpose) g =
       block (refR b x) g*PfaffianAdjugate.adj (entries (block (weightedZ b) g))*
         (block (refR b x) g).transpose := by
@@ -179,10 +180,12 @@ theorem reference_sandwich (b : GraphBase K) (u : UnitOpen b.physical)
   intro g
   have hEB : block E g=block (refR b x) g*
       PfaffianAdjugate.adj (entries (block (Gfull b x) g)) := by
-    rw [E,block_mul _ _ (reference_even b x),padj_block]
+    dsimp only [E]
+    rw [block_mul _ _ (reference_even b x),padj_block]
   have hJB : block J g=PfaffianAdjugate.adj (entries (block (Gfull b x) g))*
       block (Lfull b x) g := by
-    rw [J,block_mul _ _ (padj_even _),padj_block]
+    dsimp only [J]
+    rw [block_mul _ _ (padj_even _),padj_block]
   have hN : block (refR b x*padj (weightedZ b)*(refR b x).transpose) g =
       block (refR b x) g*PfaffianAdjugate.adj (entries (block (weightedZ b) g))*
         (block (refR b x) g).transpose := by
@@ -252,7 +255,8 @@ theorem right_contraction (b : GraphBase K) (u : UnitOpen b.physical)
     exact DonorCompatibility.commute_smul _ _ _
       (DonorCompatibility.commute_inverse _ _ hx hNS)
   have hBrec : N*D b.physical 1=B := by
-    rw [N,mul_assoc,inv_left _ hd,mul_one]
+    dsimp only [N]
+    rw [mul_assoc,inv_left _ hd,mul_one]
   have hW : weightedZ b=Lrow b 1*Q b*D b.physical 1 := by
     rw [weightedZ,cache_eq] <;> rfl
   change E*(Lrow b 1*Q b*B)*J=

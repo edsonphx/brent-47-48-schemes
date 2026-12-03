@@ -182,9 +182,11 @@ theorem three_coeff (b : Base K) (h k : Fin 4)
       fun i => c 0*p b i+c 1*q b i+c 2*x b i := by
   let C := cyclic4 b
   let w := (↑hu.unit⁻¹ : M4).mulVec (y b h k)
-  have hC : C*(↑hu.unit⁻¹ : M4)=1 := by rw [← hu.unit_spec,Units.mul_inv]
+  have hC : C*(↑hu.unit⁻¹ : M4)=1 := by
+    simpa only [hu.unit_spec] using hu.unit.mul_inv
   have hw : C.mulVec w=y b h k := by
-    rw [w,Matrix.mulVec_mulVec,hC,Matrix.one_mulVec]
+    dsimp only [w]
+    rw [Matrix.mulVec_mulVec,hC,Matrix.one_mulVec]
   let E : M4 := fun i j => if j=3 then w i else if i=j then 1 else 0
   have hE : E.det=w 3 := by
     rw [← SmallDet.det4_eq]

@@ -126,7 +126,8 @@ theorem reference_lift (f : K →+* A) (b : GraphBase K) (u : UnitOpen b.physica
       (PhysicalReference.reference_inverse_left b x hR)
     simpa [B,I,Matrix.map_mul] using h
   have hU : M*B=refU b x := by
-    rw [M,refA,cache_eq,B,mul_assoc,PhysicalReference.reference_inverse_left b x hR,mul_one]
+    dsimp only [M,B]
+    rw [refA,cache_eq,mul_assoc,PhysicalReference.reference_inverse_left b x hR,mul_one]
   have hH : AffineReferenceInverse.H (M.map f) (B.map f) c=
       B.map f+c • (refU b x).map f := by
     rw [AffineReferenceInverse.H,Matrix.add_mul,one_mul,Matrix.smul_mul,← Matrix.map_mul,hU]
