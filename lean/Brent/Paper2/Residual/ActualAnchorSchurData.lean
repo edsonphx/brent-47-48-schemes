@@ -1,4 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorMatrixOperations
+import Mathlib.Data.Matrix.Mul
 
 /-! Original selected Schur pivot and Schur derivative at the modular anchor.
 Both numerical certificates remain in ActualAnchorSchurComplement. -/

@@ -1,5 +1,5 @@
 import Brent.Paper2.Residual.ActualAnchorSchurData
-import Brent.Paper2.Residual.ActualAnchorGroups
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! Exact Schur-complement certificates at the original modular anchor.
 These scalar checks are independent of the 172- and 173-dimensional
