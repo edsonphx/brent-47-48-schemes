@@ -4,6 +4,18 @@ The previous sparse rational pilot is superseded by the eleven-entry CRONOS
 integer generator in commit `3e361958bca9440a62a4399e1607ea5d418d709b`. The historical pilot is preserved in
 PR #218. ATLAS and BOREAS contributions remain in the integrated history.
 
+## Shared helper integration
+
+CRONOS rollout `52bfa78466ac47ebd648eaf885b751425ff4b9ef` is integrated using its shared
+ATLAS integer transport, already compiled in cloud run 47356852722.
+All eleven original witnesses, gauge theorem types and theorem tails are
+preserved; the prior bounded identity/inverse permutation proofs remain
+unchanged. The generator regenerates 46 source files byte-identically
+from this integrated overlay. See [the rollout manifest](cronos-catalogue18-rollout-manifest.json).
+The prior manifest records the earlier independent denominator implementation.
+The unused CronosInteger helper is retained for compatibility; no new
+certificate depends on it.
+
 ## Verification structure
 
 - CRONOS: five independent integer-certificate families and six exact

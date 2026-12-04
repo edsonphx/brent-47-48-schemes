@@ -77,10 +77,10 @@ class IntegerPlanTests(unittest.TestCase):
         self.assertEqual(self.manifest["aliases"], 6)
         self.assertTrue(all(e["checks"] == 2304 for e in self.entries.values()))
         files = list((self.stage / CAT).rglob("*.lean"))
-        self.assertEqual(len(files), 47)
+        self.assertEqual(len(files), 46)
         for p in files:
             top = p.relative_to(self.stage / CAT).parts[0]
-            self.assertTrue(top in OWNED or top == "CronosInteger.lean" or
+            self.assertTrue(top in OWNED or
                             top.removesuffix(".lean") in OWNED, p)
         for name in OWNED:
             e = self.entries[name]
@@ -90,7 +90,7 @@ class IntegerPlanTests(unittest.TestCase):
             else:
                 ids = []
                 for p in blocks:
-                    pairs = re.findall(r"^theorem cronosGauge(\d+) : CronosGaugeZ (\d+) := by$",
+                    pairs = re.findall(r"^private theorem cronosIntGauge(\d+) : CronosGaugeZ (\d+) := by$",
                                        p.read_text(), re.M)
                     self.assertTrue(all(a == b for a, b in pairs))
                     self.assertLessEqual(len(pairs), 8)
@@ -127,11 +127,12 @@ class IntegerPlanTests(unittest.TestCase):
                     staged = (self.stage / CAT / name / "Data.lean").read_text()
                     self.assertEqual(unpack(packed_rows(staged, "cronosPackedRows")), b)
                     mu = re.search(r"def cronosMu : Fin 48 → Fin 3 → Int :=(.*?)"
-                                   r"\ndef cronosDenom", staged, re.S)
+                                   r"\nset_option maxHeartbeats 0 in", staged, re.S)
                     self.assertIsNotNone(mu)
                     values = [[int(x) for x in row.split(",")] for row in
                               re.findall(r"!\[([^\[\]]+)\]", mu.group(1))]
-                    self.assertEqual(values, [[int(d*v) for v in row] for row in scale])
+                    self.assertEqual(e["certificateDenominator"], 4)
+                    self.assertEqual(values, [[int(4*v) for v in row] for row in scale])
 
     def test_exact_original_definitions_and_theorem_types(self):
         for name, e in self.entries.items():
@@ -167,13 +168,14 @@ class IntegerPlanTests(unittest.TestCase):
                     data = (self.stage / CAT / name / "Data.lean").read_text()
                     for expected in [
                         "theorem cronos_table_binding : table = unpackTable cronosPackedRows",
-                        "CronosInteger.castM (cronosGZ m) i j = G m i j",
-                        "scale s m = (cronosMu s m : ℚ) / (cronosDenom : ℚ)",
-                        "CronosInteger.packedZ cronosPackedRows (perm s) m",
+                        "G m i j = (cronosGZ m i j : ℚ)",
+                        "scale s m = (cronosMu s m : ℚ) / 4",
+                        "atlasPackedCycInt cronosPackedRows (perm s) m",
+                        "import Brent.Paper2.Early.Catalogue18.AtlasIntegerGauge",
                     ]:
                         self.assertIn(expected, data)
-                    self.assertIn("CronosInteger.restore", main)
-                    self.assertIn("dps48Table_eq_unpackTable, cronos_table_binding", main)
+                    self.assertIn("atlasPackedGaugeSound", data)
+                    self.assertIn("dps48Table_eq_unpackTable, cronos_table_binding", data)
         for p in (self.stage / CAT).rglob("*.lean"):
             self.assertNotRegex(p.read_text(),
                                 r"\b(?:sorry|admit|sorryAx|axiom|unsafe|native_decide)\b",
@@ -190,8 +192,10 @@ class IntegerPlanTests(unittest.TestCase):
             stage_command(p, "--entry", "sparse", "--block-size", "7", "--check")
             data = p / CAT / "sparse/Data.lean"
             original = data.read_text()
-            data.write_text(original.replace("def cronosDenom : Int := 4",
-                                             "def cronosDenom : Int := 3"))
+            mutated = original.replace("def cronosMu : Fin 48",
+                                       "def cronosMuCorrupt : Fin 48", 1)
+            self.assertNotEqual(mutated, original)
+            data.write_text(mutated)
             self.assertNotEqual(stage_command(p, "--entry", "sparse", "--block-size",
                                              "7", "--check", check=False).returncode, 0)
             data.write_text(original)
