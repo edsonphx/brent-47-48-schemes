@@ -10,7 +10,8 @@ open Spectral
 def weight1 (s : Fin 8) : Rat := a1 s 4 + 2*a1 s 5
 
 theorem weight1_nonzero (s : Fin 8) : weight1 s ≠ 0 := by
-  fin_cases s <;> norm_num [weight1,a1]
+  revert s
+  decide +kernel
 
 def weightUnit1 (s : Fin 8) : Ratˣ :=
   Units.mk0 (weight1 s) (weight1_nonzero s)

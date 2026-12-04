@@ -32,8 +32,10 @@ theorem binary_solves (p : BinaryPoint) : (binary p).Solves := by
   · exact binary_slice_3_3 p b c
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 2000000 in
-noncomputable abbrev BinaryLocalRing (p : BinaryPoint) := PointLocalRing (binary p) (binary_solves p)
+set_option maxHeartbeats 10000000 in
+noncomputable abbrev BinaryLocalRing (p : BinaryPoint) : Type :=
+  @PointLocalRing (ZMod 2) Vertex Term47 inferInstance inferInstance inferInstance
+    (binary p) (binary_solves p)
 
 
 end Brent.Paper2

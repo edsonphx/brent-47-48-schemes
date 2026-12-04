@@ -11,9 +11,9 @@ variable {K : Type*} [Field K]
 
 def parityA (v : Moduli K) (g : Fin 2) : Matrix (Fin 8) (Fin 4) K :=
   if g=0 then parityA0 v else parityA1 v
-def parityB (v : Moduli K) (g : Fin 2) : M :=
+def parityB (v : Moduli K) (g : Fin 2) : M (K := K) :=
   if g=0 then parityB0 v else parityB1 v
-def parityC (v : Moduli K) (g : Fin 2) : M :=
+def parityC (v : Moduli K) (g : Fin 2) : M (K := K) :=
   if g=0 then parityC0 v else parityC1 v
 def parityFactor (v : Moduli K) (g : Fin 2) (s : Fin 8) (m : Fin 3) (i : Fin 8) : K :=
   if m=0 then
@@ -43,9 +43,9 @@ theorem sectionBase_reduced [CharZero K] (v : Moduli K) (u : UnitOpen v) :
   ext i
   fin_cases i
   · simp only [sectionBase,Matrix.cons_val_zero]
-    rw [h₁]
-    simp [n,d,e]
-    field_simp [u.a,u.b,u.r,u.d,u.e,d,e] <;> ring
+    rw [h₁, show (2*v.b-v.a)/(v.b*v.r^2) = -d v/(v.b*v.r^2) by unfold d; ring]
+    unfold n
+    field_simp [u.b,u.r,u.d,u.e] <;> ring
   · rfl
   · rfl
   · rfl
@@ -53,15 +53,101 @@ theorem sectionBase_reduced [CharZero K] (v : Moduli K) (u : UnitOpen v) :
 
 /-- Tensor entries of the two parity aggregates, before applying
 the original factor frames. -/
-def pencil (v : Moduli K) (g : Fin 2) (h : Fin 4) : M :=
+def pencil (v : Moduli K) (g : Fin 2) (h : Fin 4) : M (K := K) :=
   fun i j => ∑ s : Fin 8,parityA v g s h*parityB v g s i*parityC v g s j
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_0_0 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(0 : Fin 4).val/2) :
+    pencil v 0 0 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_0_1 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(1 : Fin 4).val/2) :
+    pencil v 0 1 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_0_2 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(2 : Fin 4).val/2) :
+    pencil v 0 2 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_0_3 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(3 : Fin 4).val/2) :
+    pencil v 0 3 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_1_0 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(0 : Fin 4).val/2) :
+    pencil v 1 0 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_1_1 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(1 : Fin 4).val/2) :
+    pencil v 1 1 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_1_2 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(2 : Fin 4).val/2) :
+    pencil v 1 2 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+private theorem pencil_support_1_3 [CharZero K] (v : Moduli K) (u : UnitOpen v)
+    (i j : Fin 8)
+    (hgrade : (i.val/4+j.val/4)%2≠(3 : Fin 4).val/2) :
+    pencil v 1 3 i j=0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
+      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
 
 theorem pencil_support [CharZero K] (v : Moduli K) (u : UnitOpen v)
     (g : Fin 2) (h : Fin 4) (i j : Fin 8)
     (hgrade : (i.val/4+j.val/4)%2≠h.val/2) :
     pencil v g h i j=0 := by
-  fin_cases g <;> fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    simp_all [pencil,parityA,parityB,parityC,parityA0,parityA1,
-      parityB0,parityB1,parityC0,parityC1,Fin.sum_univ_succ] <;> ring
+  fin_cases g <;> fin_cases h
+  · exact pencil_support_0_0 v u i j hgrade
+  · exact pencil_support_0_1 v u i j hgrade
+  · exact pencil_support_0_2 v u i j hgrade
+  · exact pencil_support_0_3 v u i j hgrade
+  · exact pencil_support_1_0 v u i j hgrade
+  · exact pencil_support_1_1 v u i j hgrade
+  · exact pencil_support_1_2 v u i j hgrade
+  · exact pencil_support_1_3 v u i j hgrade
 
 end Brent.Paper2.Nonlinear.OriginalFrames
