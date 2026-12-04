@@ -147,14 +147,23 @@ def product_stmt(t, b):
 
 
 def chunk_module(t, imports, what, chunks, rows, name, stmt):
-    # For the alternative minor, avoid kernel reduction through the outer
-    # 448-by-448 cache. The pointwise equality is proved before the closed
-    # entry checks, and the public statements remain exactly the same.
-    uncached = t.minor == "OddRuling.alternativeMinor" and name == "minor_rows"
-    tactic = "  rw [alternativeMinor_eq_uncached]\n  decide +kernel\n" if uncached else "  decide +kernel\n"
-    body = "\n".join(f"theorem {name}_{b} : {stmt(t, b)} := by\n{tactic}" for b in chunks)
-    if uncached:
-        body = "private theorem alternativeMinor_eq_uncached :\n    OddRuling.alternativeMinor =\n      (fun i j => if i.val < 447 then OddRuling.minor i j\n        else if j = 0 then 1 else 0) := by\n  unfold OddRuling.alternativeMinor\n  ext i j\n  simp [OddRuling.cache, Array.getD, Fin.isLt]\n\n" + body
+    # The alternative minor uses a separately kernel-certified small-matrix
+    # cache and enumerates only the eight rows belonging to each chunk.
+    if t.minor == "OddRuling.alternativeMinor" and name == "minor_rows":
+        imports = [MODULE + "OddRulingSampleCache" if i == t.source else i for i in imports]
+        body = "private def rowIndex (b : Nat) (hb : b < 56) (t : Fin 8) : Fin 448 :=\n  ⟨8*b+t.val, by omega⟩\n\nprivate theorem rowIndex_cover (b : Nat) (hb : b < 56)\n    (i : Fin 448) (hi : i.val / 8 = b) :\n    rowIndex b hb ⟨i.val % 8, by omega⟩ = i := by\n  apply Fin.ext\n  change 8*b+i.val%8=i.val\n  omega\n\n" + "\n".join(
+            f"""private theorem checked_rows_{b} : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex {b} (by decide) t) j =
+      minorTable (rowIndex {b} (by decide) t) j := by
+  decide +kernel
+
+theorem minor_rows_{b} : {stmt(t, b)} := by
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover {b} (by decide) i hi]
+  exact checked_rows_{b} _ _
+""" for b in chunks)
+    else:
+        body = "\n".join(f"theorem {name}_{b} : {stmt(t, b)} := by\n  decide +kernel\n" for b in chunks)
     imports = "\n".join(f"import {i}" for i in imports)
     return f"""{imports}
 

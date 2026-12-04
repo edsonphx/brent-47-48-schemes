@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.OddRulingAlternativeMinor
+import Brent.Paper2.Nonlinear.OddRulingSampleCache
 import Brent.Paper2.Nonlinear.OddRulingAlternativeWitnessData
 
 /-! Kernel check of rows 336 to 447: entries of `OddRuling.alternativeMinor` equal the packed table.
@@ -9,82 +9,168 @@ set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-private theorem alternativeMinor_eq_uncached :
-    OddRuling.alternativeMinor =
-      (fun i j => if i.val < 447 then OddRuling.minor i j
-        else if j = 0 then 1 else 0) := by
-  unfold OddRuling.alternativeMinor
-  ext i j
-  simp [OddRuling.cache, Array.getD, Fin.isLt]
+private def rowIndex (b : Nat) (hb : b < 56) (t : Fin 8) : Fin 448 :=
+  ⟨8*b+t.val, by omega⟩
+
+private theorem rowIndex_cover (b : Nat) (hb : b < 56)
+    (i : Fin 448) (hi : i.val / 8 = b) :
+    rowIndex b hb ⟨i.val % 8, by omega⟩ = i := by
+  apply Fin.ext
+  change 8*b+i.val%8=i.val
+  omega
+
+private theorem checked_rows_42 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 42 (by decide) t) j =
+      minorTable (rowIndex 42 (by decide) t) j := by
+  decide +kernel
 
 theorem minor_rows_42 : ∀ i : Fin 448, i.val / 8 = 42 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 42 (by decide) i hi]
+  exact checked_rows_42 _ _
+
+private theorem checked_rows_43 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 43 (by decide) t) j =
+      minorTable (rowIndex 43 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_43 : ∀ i : Fin 448, i.val / 8 = 43 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 43 (by decide) i hi]
+  exact checked_rows_43 _ _
+
+private theorem checked_rows_44 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 44 (by decide) t) j =
+      minorTable (rowIndex 44 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_44 : ∀ i : Fin 448, i.val / 8 = 44 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 44 (by decide) i hi]
+  exact checked_rows_44 _ _
+
+private theorem checked_rows_45 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 45 (by decide) t) j =
+      minorTable (rowIndex 45 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_45 : ∀ i : Fin 448, i.val / 8 = 45 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 45 (by decide) i hi]
+  exact checked_rows_45 _ _
+
+private theorem checked_rows_46 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 46 (by decide) t) j =
+      minorTable (rowIndex 46 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_46 : ∀ i : Fin 448, i.val / 8 = 46 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 46 (by decide) i hi]
+  exact checked_rows_46 _ _
+
+private theorem checked_rows_47 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 47 (by decide) t) j =
+      minorTable (rowIndex 47 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_47 : ∀ i : Fin 448, i.val / 8 = 47 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 47 (by decide) i hi]
+  exact checked_rows_47 _ _
+
+private theorem checked_rows_48 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 48 (by decide) t) j =
+      minorTable (rowIndex 48 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_48 : ∀ i : Fin 448, i.val / 8 = 48 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 48 (by decide) i hi]
+  exact checked_rows_48 _ _
+
+private theorem checked_rows_49 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 49 (by decide) t) j =
+      minorTable (rowIndex 49 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_49 : ∀ i : Fin 448, i.val / 8 = 49 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 49 (by decide) i hi]
+  exact checked_rows_49 _ _
+
+private theorem checked_rows_50 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 50 (by decide) t) j =
+      minorTable (rowIndex 50 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_50 : ∀ i : Fin 448, i.val / 8 = 50 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 50 (by decide) i hi]
+  exact checked_rows_50 _ _
+
+private theorem checked_rows_51 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 51 (by decide) t) j =
+      minorTable (rowIndex 51 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_51 : ∀ i : Fin 448, i.val / 8 = 51 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 51 (by decide) i hi]
+  exact checked_rows_51 _ _
+
+private theorem checked_rows_52 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 52 (by decide) t) j =
+      minorTable (rowIndex 52 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_52 : ∀ i : Fin 448, i.val / 8 = 52 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 52 (by decide) i hi]
+  exact checked_rows_52 _ _
+
+private theorem checked_rows_53 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 53 (by decide) t) j =
+      minorTable (rowIndex 53 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_53 : ∀ i : Fin 448, i.val / 8 = 53 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 53 (by decide) i hi]
+  exact checked_rows_53 _ _
+
+private theorem checked_rows_54 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 54 (by decide) t) j =
+      minorTable (rowIndex 54 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_54 : ∀ i : Fin 448, i.val / 8 = 54 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 54 (by decide) i hi]
+  exact checked_rows_54 _ _
+
+private theorem checked_rows_55 : ∀ t : Fin 8, ∀ j : Fin 448,
+    OddRuling.fastAlternativeMinor (rowIndex 55 (by decide) t) j =
+      minorTable (rowIndex 55 (by decide) t) j := by
   decide +kernel
 
 theorem minor_rows_55 : ∀ i : Fin 448, i.val / 8 = 55 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
-  rw [alternativeMinor_eq_uncached]
-  decide +kernel
+  intro i hi j
+  rw [OddRuling.alternativeMinor_eq_fast, ← rowIndex_cover 55 (by decide) i hi]
+  exact checked_rows_55 _ _
 
 end Brent.Paper2.Nonlinear.OddRuling.AlternativeWitness
