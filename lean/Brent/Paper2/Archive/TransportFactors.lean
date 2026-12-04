@@ -37,7 +37,7 @@ theorem tensor_initial (z : Factors K) (a : Slot → K)
       a (s,0,e.1)*a (s,1,e.2.1)*a (s,2,e.2.2) := by
   have h : ∀ s, constantCoeff (z s)=a s := by
     intro s
-    simpa [← PowerSeries.coeff_zero_eq_constantCoeff_apply] using hz s
+    simpa only [PowerSeries.coeff_zero_eq_constantCoeff_apply] using hz s
   rw [PowerSeries.coeff_zero_eq_constantCoeff_apply]
   simp [tensor,h]
 
@@ -105,8 +105,11 @@ theorem factor_tensor_derivative (d : Data) (f : Rat →+* K) (x : Base K)
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro j _
+  change (∑ s : Fin 16, velocity d f x (modeIdx e m j) *
+      term z s (replaceMode e m j)) =
+    velocity d f x (modeIdx e m j) *
+      (∑ s : Fin 16, term z s (replaceMode e m j))
   rw [Finset.mul_sum]
-  rfl
 
 theorem transport_tuple (d : Data) (f : Rat →+* K)
     (x : Base K) (cert : ∀ e, check (transportError d e)=true)
