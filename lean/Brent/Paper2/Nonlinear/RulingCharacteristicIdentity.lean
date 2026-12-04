@@ -75,7 +75,7 @@ theorem ruling_coordinates (b : GraphBase K) (hM : (rulingMatrix b).det ≠ 0) :
   have h : (rulingMatrix b).mulVec (ruling b (gauge b))=quarticRemainder b := by
     change (rulingMatrix b).mulVec
       ((inv (rulingMatrix b)).mulVec (quarticRemainder b))=_
-    rw [← Matrix.mulVec_mulVec, inv_right _ hM, Matrix.one_mulVec]
+    rw [Matrix.mulVec_mulVec, inv_right _ hM, Matrix.one_mulVec]
   constructor
   · simpa [rulingMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h 0
   · simpa [rulingMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two] using congrFun h 1

@@ -25,7 +25,9 @@ theorem Eraw_parity (b : Base F) (u : UnitOpen b)
     Eraw (parityInvolution b) (parityEvenIndex h) j =
       Eraw b (parityOddIndex h) j := by
   fin_cases h <;> fin_cases j <;>
-    norm_num [Eraw, parityEvenIndex, parityOddIndex,
+    norm_num [Eraw, parityEvenIndex, parityOddIndex, Matrix.of_apply,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, Matrix.head_cons, Matrix.head_fin_const,
       parityInvolution_f b u.z1, parityInvolution_G b u.z1,
       parityInvolution_W b u.z1, parityInvolution_L b u.z1,
       parityInvolution_z1 b u.z1, parityInvolution_z2 b u.z1,
@@ -51,7 +53,9 @@ theorem E_parity (b : Base F) (u : UnitOpen b) (h : Fin 2) (j : Fin 4) :
 theorem reflectScale_parity (b : Base F) (j : Fin 4) :
     reflectScale (parityInvolution b) j = columnSign j * reflectScale b j := by
   fin_cases j <;>
-    norm_num [reflectScale, parityInvolution, columnSign, k, neg_sq] <;> ring
+    simp [reflectScale, parityInvolution, columnSign, k, neg_sq,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+      Matrix.cons_val_three, neg_mul, mul_neg, div_neg] <;> ring
 
 private theorem reflection_ratio_parity (b : Base F) (u : UnitOpen b) :
     ((parityInvolution b).z + 2) / (parityInvolution b).z =
@@ -92,16 +96,24 @@ theorem Eprime_parity (b : Base F) (u : UnitOpen b) (h : Fin 2) (j : Fin 4) :
 /-- The large H0 and H1 coefficient polynomials need not be
 re-expanded: they depend only on A,T,s,r, and their prescribed odd
 signs account exactly for the sign of the source denominator. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 2000000 in
 theorem H_parity (b : Base F) (h : Fin 2) (i j : Fin 4) :
     H b (parityOddIndex h) i j =
       parityLeftSign i * H (parityInvolution b) (parityEvenIndex h) i j *
         parityRightSign j := by
   have h0 : H0 (parityInvolution b) = H0 (flipT b) := rfl
   have h1 : H1 (parityInvolution b) = H1 (flipT b) := rfl
-  fin_cases h <;> fin_cases i <;> fin_cases j <;>
-    norm_num [H, Hpoly, parityEvenIndex, parityOddIndex,
-      parityInvolution_sourceDen, h0, h1, oddSign, columnSign,
-      parityLeftSign, parityRightSign] <;> ring
+  have hs : ∀ i j : Fin 4,
+      (oddSign i j : F) * columnSign j = -(parityLeftSign i * parityRightSign j) := by
+    intro i j
+    fin_cases i <;> fin_cases j <;>
+      norm_num [oddSign, columnSign, parityLeftSign, parityRightSign]
+  fin_cases h <;>
+    simp only [parityEvenIndex, parityOddIndex, Matrix.cons_val_zero,
+      Matrix.cons_val_one, H, Hpoly, parityInvolution_sourceDen, h0, h1] <;>
+    norm_num only [Fin.isValue, Fin.reduceEq, if_true, if_false] <;>
+    rw [mul_assoc, hs] <;> simp only [div_neg, neg_div, neg_mul] <;> ring
 
 private theorem sub_diag_parity (A B : M4 (K := F)) (e f : Fin 4 → F)
     (hA : ∀ i j, A i j = parityLeftSign i * B i j * parityRightSign j)
@@ -109,7 +121,7 @@ private theorem sub_diag_parity (A B : M4 (K := F)) (e f : Fin 4 → F)
     (A-diag e) i j = parityLeftSign i * (B-diag f) i j * parityRightSign j := by
   by_cases hij : i=j
   · subst j
-    simp only [Matrix.sub_apply, diag, if_pos rfl, hA, he]
+    simp only [Matrix.sub_apply, diag, if_pos rfl, if_true, hA, he]
     rw [← parity_sign_product i]
     ring
   · simp only [Matrix.sub_apply, diag, if_neg hij, sub_zero, hA]
