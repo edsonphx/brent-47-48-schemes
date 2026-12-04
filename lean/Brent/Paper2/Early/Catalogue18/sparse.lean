@@ -8,10 +8,7 @@ import Brent.Paper2.Early.Catalogue18.sparse.Block5
 namespace Brent.Paper2.Early.Catalogue18.sparse
 open Brent.Paper2 Brent.Paper2.Early.Catalogue18
 
-theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale s m • (G m * cycRaw dps48Table s (m + 1))) i j =
-      (cycRaw table (perm s) m * G (m + 1)) i j := by
-  intro s
+private theorem cronosGaugeAll (s : Fin 48) : CronosGaugeZ s := by
   fin_cases s
   · exact cronosGauge0
   · exact cronosGauge1
@@ -61,6 +58,18 @@ theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
   · exact cronosGauge45
   · exact cronosGauge46
   · exact cronosGauge47
+
+theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
+    (scale s m • (G m * cycRaw dps48Table s (m + 1))) i j =
+      (cycRaw table (perm s) m * G (m + 1)) i j := by
+  intro s m i j
+  have h := CronosInteger.restore (cronosGZ m)
+    (CronosInteger.packedZ dps48PackedRows s (m + 1))
+    (CronosInteger.packedZ cronosPackedRows (perm s) m) (cronosGZ (m + 1))
+    cronosDenom (cronosMu s m) (scale s m) cronosDenom_nonzero
+    (cronosMu_bind s m) i j (cronosGaugeAll s m i j)
+  simp only [cronosGZ_matrix, CronosInteger.cast_packedZ] at h
+  simpa only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable] using h
 
 theorem raw : RawEquivalent (cycRaw dps48Table) (cycRaw table) 1 (4 / 16) :=
   rawEquivalent_of_gauge _ _ _ _ G Gi (fun m => Matrix.ext (right_entries m))

@@ -1,0 +1,109 @@
+{
+  "sourceRevision": "f009a490288aeb80891dae8eda79e19bc0cf09c2",
+  "verification": "Exact BigInt replay against original Lean tables and checked-in JSON maps; not a Lean kernel receipt.",
+  "blockSize": 8,
+  "entries": [
+    {
+      "entry": "accurate",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 16,
+      "parent": null,
+      "checks": 2304,
+      "maxScaledEntry": "32"
+    },
+    {
+      "entry": "accurate_262",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 8,
+      "parent": null,
+      "checks": 2304,
+      "maxScaledEntry": "16"
+    },
+    {
+      "entry": "accurate_262_16ALT_composed",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 8,
+      "parent": "accurate_262",
+      "checks": 2304,
+      "maxScaledEntry": "16"
+    },
+    {
+      "entry": "accurate_262_47ALT_composed",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 8,
+      "parent": "accurate_262",
+      "checks": 2304,
+      "maxScaledEntry": "16"
+    },
+    {
+      "entry": "accurate_ALT_composed",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 16,
+      "parent": "accurate",
+      "checks": 2304,
+      "maxScaledEntry": "32"
+    },
+    {
+      "entry": "canonical",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 4,
+      "parent": null,
+      "checks": 2304,
+      "maxScaledEntry": "8"
+    },
+    {
+      "entry": "canonical_ALT_composed",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 4,
+      "parent": "canonical",
+      "checks": 2304,
+      "maxScaledEntry": "8"
+    },
+    {
+      "entry": "rational",
+      "rotation": 0,
+      "denominator": "1",
+      "targetScale": 16,
+      "parent": null,
+      "checks": 2304,
+      "maxScaledEntry": "8"
+    },
+    {
+      "entry": "rational_ALT_composed",
+      "rotation": 0,
+      "denominator": "1",
+      "targetScale": 16,
+      "parent": "rational",
+      "checks": 2304,
+      "maxScaledEntry": "8"
+    },
+    {
+      "entry": "sparse",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 4,
+      "parent": null,
+      "checks": 2304,
+      "maxScaledEntry": "16"
+    },
+    {
+      "entry": "sparse_ALT_composed",
+      "rotation": 1,
+      "denominator": "4",
+      "targetScale": 4,
+      "parent": "sparse",
+      "checks": 2304,
+      "maxScaledEntry": "16"
+    }
+  ],
+  "scalarChecks": 25344,
+  "independentGaugeProofs": 240,
+  "aliases": 6
+}

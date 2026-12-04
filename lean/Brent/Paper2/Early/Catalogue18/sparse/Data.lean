@@ -1,3 +1,4 @@
+import Brent.Paper2.Early.Catalogue18.CronosInteger
 import Brent.Paper2.Early.Catalogue18.PackedTable
 import Brent.Paper2.Data
 
@@ -277,5 +278,78 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem cronos_table_binding : table = unpackTable cronosPackedRows := by
   decide +kernel
+
+def cronosGZ : Fin 3 → CronosInteger.ZM :=
+  ![!![0, 0, 0, 2; 2, -2, 0, 0; 1, -1, 1, 1; 0, 2, 0, 0],
+    !![1, 1, 0, 0; -1, 1, 1, 1; 0, -1, 0, 0; 0, 1, 0, 1],
+    !![1, 1, 0, 0; 0, 0, -1, -1; 1, 0, 1, 0; -1, -1, -1, 1]]
+
+def cronosMu : Fin 48 → Fin 3 → Int :=
+  ![![4, 4, 1],
+    ![4, -2, -2],
+    ![-4, -1, 4],
+    ![4, -2, -2],
+    ![4, -4, -1],
+    ![4, 4, 1],
+    ![4, -1, -4],
+    ![4, -4, -1],
+    ![2, -4, -2],
+    ![4, 1, 4],
+    ![-4, -4, 1],
+    ![-2, -4, 2],
+    ![-4, -1, 4],
+    ![-4, 2, -2],
+    ![-4, -1, 4],
+    ![-4, -4, 1],
+    ![-4, -2, 2],
+    ![4, 4, 1],
+    ![2, 4, 2],
+    ![-4, 4, -1],
+    ![4, 2, 2],
+    ![2, 4, 2],
+    ![4, 1, 4],
+    ![-4, -4, 1],
+    ![-2, -4, 2],
+    ![4, -4, -1],
+    ![4, -2, -2],
+    ![2, 4, 2],
+    ![4, -4, -1],
+    ![4, -2, -2],
+    ![4, -2, -2],
+    ![-2, -4, 2],
+    ![-4, -4, 1],
+    ![4, -2, -2],
+    ![2, 4, 2],
+    ![4, -4, -1],
+    ![4, -1, -4],
+    ![4, 1, 4],
+    ![4, -1, -4],
+    ![4, -2, -2],
+    ![4, 4, 1],
+    ![-4, 2, -2],
+    ![4, 1, 4],
+    ![4, 1, 4],
+    ![4, 4, 1],
+    ![-4, 4, -1],
+    ![4, -2, -2],
+    ![4, -1, -4]]
+
+def cronosDenom : Int := 4
+
+theorem cronosDenom_nonzero : (cronosDenom : ℚ) ≠ 0 := by decide +kernel
+
+theorem cronosGZ_bind : ∀ m : Fin 3, ∀ i j : Fin 4,
+    CronosInteger.castM (cronosGZ m) i j = G m i j := by decide +kernel
+
+theorem cronosGZ_matrix (m : Fin 3) : CronosInteger.castM (cronosGZ m) = G m :=
+  Matrix.ext (cronosGZ_bind m)
+
+theorem cronosMu_bind : ∀ s : Fin 48, ∀ m : Fin 3,
+    scale s m = (cronosMu s m : ℚ) / (cronosDenom : ℚ) := by decide +kernel
+
+def CronosGaugeZ (s : Fin 48) : Prop :=
+  ∀ m : Fin 3, ∀ i j : Fin 4,
+    cronosMu s m * (cronosGZ m * CronosInteger.packedZ dps48PackedRows s (m + 1)) i j =
+      cronosDenom * (CronosInteger.packedZ cronosPackedRows (perm s) m * cronosGZ (m + 1)) i j
 
 end Brent.Paper2.Early.Catalogue18.sparse

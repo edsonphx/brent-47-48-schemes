@@ -1,70 +1,53 @@
 import Brent.Paper2.Early.Catalogue18.sparse.Data
 
 namespace Brent.Paper2.Early.Catalogue18.sparse
-open Brent.Paper2 Brent.Paper2.Early.Catalogue18
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge40 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (40 : Fin 48) m • (G m * cycRaw dps48Table (40 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (40 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge40 : CronosGaugeZ 40 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge41 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (41 : Fin 48) m • (G m * cycRaw dps48Table (41 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (41 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge41 : CronosGaugeZ 41 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge42 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (42 : Fin 48) m • (G m * cycRaw dps48Table (42 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (42 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge42 : CronosGaugeZ 42 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge43 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (43 : Fin 48) m • (G m * cycRaw dps48Table (43 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (43 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge43 : CronosGaugeZ 43 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge44 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (44 : Fin 48) m • (G m * cycRaw dps48Table (44 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (44 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge44 : CronosGaugeZ 44 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge45 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (45 : Fin 48) m • (G m * cycRaw dps48Table (45 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (45 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge45 : CronosGaugeZ 45 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge46 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (46 : Fin 48) m • (G m * cycRaw dps48Table (46 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (46 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge46 : CronosGaugeZ 46 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-theorem cronosGauge47 : ∀ m : Fin 3, ∀ i j : Fin 4,
-    (scale (47 : Fin 48) m • (G m * cycRaw dps48Table (47 : Fin 48) (m + 1))) i j =
-      (cycRaw table (perm (47 : Fin 48)) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+theorem cronosGauge47 : CronosGaugeZ 47 := by
+  unfold CronosGaugeZ
   decide +kernel
 
 end Brent.Paper2.Early.Catalogue18.sparse

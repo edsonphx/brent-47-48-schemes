@@ -25,7 +25,12 @@ function parseEntry(name,main,data,maps,meta){
   require([0,1,2].includes(rotation)&&JSON.stringify(map.order)===JSON.stringify([rotation,(rotation+1)%3,(rotation+2)%3]),"invalid rotation: "+name);
   let prefix;
   if(data!==null){const p=data.indexOf("\ndef cronosPackedRows");require(p>=0,"unexpected split source: "+name);prefix=data.slice(0,p).trimEnd()+"\n\n";}
-  else{const p=main.indexOf("set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\ntheorem gauge_entries");require(p>=0,"unexpected unsplit source: "+name);prefix=main.slice(0,p).trimEnd()+"\n\n";}
+  else{const original=main.indexOf("set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\ntheorem gauge_entries");
+    const alias=main.indexOf("\ntheorem cronosTable_parent");
+    const p=original>=0?original:alias;require(p>=0,"unexpected unsplit source: "+name);prefix=main.slice(0,p).trimEnd()+"\n\n";}
+  // Normalize generated imports so repeated staging is byte-identical.
+  const parent=main.match(/^theorem cronosTable_parent : table = ([A-Za-z0-9_]+)\.table := by rfl$/m)?.[1];
+  prefix=prefix.split("\n").filter(line=>line!==`import ${MODULE}.CronosInteger` && (!parent || line!==`import ${MODULE}.${parent}`)).join("\n");
   const chunks=[...prefix.matchAll(/^private def tableChunk(\d+) : Array Int :=\s*#\[([^\]]+)\]/gm)];
   require(chunks.length===48&&chunks.every((m,i)=>Number(m[1])===i),"incomplete/reordered chunks: "+name);
   const rows=chunks.map(m=>intList(m[2]));
