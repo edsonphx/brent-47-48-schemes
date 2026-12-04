@@ -60,7 +60,11 @@ private theorem vertex_jet (i : Fin n) (h : Fin 3) :
     Units.map (germJet K n i).mapMatrix.toMonoidHom (vertexParameter dir h) =
       matrixJet (matrixDirection (dir i) h) := by
   apply Units.ext
-  ext a b
+  apply Matrix.ext
+  intro a b
+  rw [matrixJet_val]
+  change germJet K n i
+    (germMatrix K n (fun j => matrixDirection (dir j) h) a b) = _
   exact germJet_germMatrix K n _ i a b
 
 private theorem scale_jet (i : Fin n) (s : Fin r) (m : Fin 2) :
@@ -72,7 +76,10 @@ private theorem scale_jet (i : Fin n) (s : Fin r) (m : Fin 2) :
 private theorem matrixJet_zero :
     matrixJet (0 : Matrix Vertex Vertex K) = 1 := by
   apply Units.ext
-  ext a b <;> simp [matrixJet_val]
+  apply Matrix.ext
+  intro a b
+  rw [matrixJet_val]
+  by_cases hab : a = b <;> simp [Matrix.one_apply, hab] <;> rfl
 private theorem scalarJet_zero : Jets.scalarJet (0 : K) = 1 := by
   apply Units.ext
   rfl
@@ -82,7 +89,7 @@ theorem family_jet (i : Fin n) (x : Variable Vertex (Fin r)) :
   have hconst : (p.map (algebraMap K (Germ K n))).map (germJet K n i) =
       p.map (Jets.constant K) := by
     apply Decomposition.eq_of_components <;> funext s a <;>
-      simp [Decomposition.map,germJet_algebraMap_k,Jets.constant,TrivSqZeroExt.algebraMap_eq_inl]
+      simp [Decomposition.map,germJet_algebraMap_k,Jets.constant,TrivSqZeroExt.algebraMap_eq_inl] <;> rfl
   have hmap : (family p dir).map (germJet K n i) =
       ((p.map (Jets.constant K)).changeBasis
         (matrixJet (matrixDirection (dir i) 0))
@@ -92,8 +99,12 @@ theorem family_jet (i : Fin n) (x : Variable Vertex (Fin r)) :
         (fun s => Jets.scalarJet (scalarDirection (dir i) s 1)) := by
     rw [family,Decomposition.map_rescale,Decomposition.map_changeBasis,hconst]
     simp only [vertex_jet,scale_jet]
-  change (((family p dir).map (germJet K n i)).tangentPart).coordinates x = _
-  rw [hmap]
+  have hcoord :
+      (((family p dir).map (germJet K n i)).tangentPart).coordinates x =
+        (germJet K n i ((family p dir).coordinates x)).snd := by
+    obtain ⟨s,m,a⟩ := x
+    cases m <;> rfl
+  rw [← hcoord,hmap]
   by_cases hg : (dir i).val < 48
   · have hz (s : Fin r) (m : Fin 2) : scalarDirection (R := K) (dir i) s m = 0 := by
       unfold scalarDirection
@@ -107,7 +118,8 @@ theorem family_jet (i : Fin n) (x : Variable Vertex (Fin r)) :
   · simp only [matrixDirection,if_neg hg,matrixJet_zero,Decomposition.changeBasis_identity]
     obtain ⟨s,m,a,b⟩ := x
     cases m <;> simp [coefficient,hg,Decomposition.tangentPart,Decomposition.coordinates,
-      Decomposition.rescale,Decomposition.map,Jets.constant,Jets.scalarJet] <;> ring
+      Decomposition.rescale,Decomposition.map,Jets.constant,Jets.scalarJet,
+      DualNumber.snd_mul,TrivSqZeroExt.fst_mul] <;> ring
 
 theorem lower_of_directions (hp : p.Solves)
     (hind : LinearIndependent K (coefficient p ∘ dir)) :
