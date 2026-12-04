@@ -220,7 +220,14 @@ theorem left_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (Gi m * G m) i j = (1 : M
   decide +kernel
 theorem right_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (G m * Gi m) i j = (1 : M) i j := by
   decide +kernel
-theorem perm_injective : Function.Injective perm := by decide +kernel
+private def cataloguePermInv : Fin 48 → Fin 48 :=
+  ![0, 1, 2, 4, 5, 6, 7, 9, 10, 12, 13, 15, 17, 19, 20, 22, 23, 25, 26, 28, 29, 30, 32, 35, 36, 38, 40, 41, 42, 44, 45, 46, 3, 8, 11, 14, 16, 18, 21, 24, 27, 31, 33, 34, 37, 39, 43, 47]
+
+private theorem catalogue_perm_left_inverse : ∀ s : Fin 48, cataloguePermInv (perm s) = s := by
+  decide +kernel
+
+theorem perm_injective : Function.Injective perm :=
+  Function.LeftInverse.injective catalogue_perm_left_inverse
 theorem scale_product : ∀ s : Fin 48, scale s 0 * scale s 1 * scale s 2 = 16 / 16 := by decide +kernel
 
 def cronosPackedRows : Array Nat := #[

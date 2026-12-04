@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministically regenerate the isolated CRONOS sparse-certificate pilot.
+"""Compatibility command for the integrated CRONOS sparse integer certificate.
 
 No arithmetic witness is trusted: the generated Lean modules prove their own
 bounded equations through the kernel. This generator only emits proposition
@@ -16,6 +16,8 @@ import json
 from pathlib import Path
 import re
 import sys
+import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = ROOT / "lean/Brent/Paper2/Early/Catalogue18"
@@ -66,38 +68,22 @@ end Brent.Paper2.Early.Catalogue18.sparse
 
 
 def generate(block_size=DEFAULT_BLOCK_SIZE):
+    """Regenerate sparse assembly/blocks with the integrated integer generator."""
     if not 1 <= block_size <= TERMS:
         raise ValueError("block_size must lie in 1..48")
-    r = rotation()
-    if r != 1:
+    if rotation() != 1:
         raise ValueError("pilot sparse must retain the original rotation 1")
-    emitted = {}
-    modules = []
-    for start in range(0, TERMS, block_size):
-        block = start // block_size
-        module = f"Block{block}"
-        modules.append(module)
-        proofs = []
-        for s in range(start, min(start + block_size, TERMS)):
-            proofs.append(
-                "set_option maxHeartbeats 0 in\n"
-                "set_option maxRecDepth 1000000 in\n"
-                + bounded_signature(s, r) + " := by\n"
-                "  simp only [dps48Table_eq_unpackTable, "
-                "cronos_table_binding, cycRaw_unpackTable]\n"
-                "  decide +kernel\n")
-        emitted[CATALOGUE / PILOT / f"{module}.lean"] = (
-            f"import {NS}.Data\n\nnamespace {NS}\n"
-            "open Brent.Paper2 Brent.Paper2.Early.Catalogue18\n\n"
-            + "\n".join(proofs) + f"\nend {NS}\n")
-    imports = "".join(f"import {NS}.{m}\n" for m in modules)
-    assembly = "\n".join(f"  · exact cronosGauge{s}" for s in range(TERMS))
-    emitted[CATALOGUE / f"{PILOT}.lean"] = (
-        imports + f"\nnamespace {NS}\n"
-        "open Brent.Paper2 Brent.Paper2.Early.Catalogue18\n\n"
-        + gauge_signature(r) + " := by\n  intro s\n  fin_cases s\n"
-        + assembly + "\n" + ORIGINAL_TAIL)
-    return emitted
+    with tempfile.TemporaryDirectory() as work:
+        stage = Path(work) / "integer"
+        subprocess.run(
+            ["node", str(ROOT / "lean/ci/generate_catalogue18_integer.mjs"),
+             "--entry", PILOT, "--block-size", str(block_size), "--out", str(stage)],
+            cwd=ROOT, check=True, capture_output=True, text=True)
+        relative = CATALOGUE.relative_to(ROOT)
+        folder = stage / relative
+        paths = [folder / f"{PILOT}.lean", *sorted((folder / PILOT).glob("Block*.lean"))]
+        return {ROOT / path.relative_to(stage): path.read_text(encoding="utf-8")
+                for path in paths}
 
 
 def check(outputs):

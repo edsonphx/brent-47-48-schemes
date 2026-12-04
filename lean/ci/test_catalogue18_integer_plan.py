@@ -44,6 +44,8 @@ def original_core(name):
     start = source.index("private def tableChunk0")
     if source != main:
         stop = source.index("\ndef cronosPackedRows")
+    elif "\ntheorem cronosTable_parent" in source:
+        stop = source.index("\ntheorem cronosTable_parent")
     else:
         stop = source.index("set_option maxHeartbeats 0 in\n"
                             "set_option maxRecDepth 1000000 in\n"
@@ -179,6 +181,9 @@ class IntegerPlanTests(unittest.TestCase):
 
     def test_reproducible_stage_and_mutation_detection(self):
         stage_command(self.stage, "--all", "--check")
+        for generated in (self.stage / CAT).rglob("*.lean"):
+            relative = generated.relative_to(self.stage)
+            self.assertEqual((ROOT / relative).read_bytes(), generated.read_bytes(), str(relative))
         with tempfile.TemporaryDirectory() as work:
             p = Path(work) / "pilot"
             stage_command(p, "--entry", "sparse", "--block-size", "7")

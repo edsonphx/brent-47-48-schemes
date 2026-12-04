@@ -219,7 +219,12 @@ theorem left_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (Gi m * G m) i j = (1 : M
   decide +kernel
 theorem right_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (G m * Gi m) i j = (1 : M) i j := by
   decide +kernel
-theorem perm_injective : Function.Injective perm := by decide +kernel
+private theorem catalogue_perm_identity : ∀ s : Fin 48, perm s = s := by
+  decide +kernel
+
+theorem perm_injective : Function.Injective perm := by
+  intro a b h
+  simpa only [catalogue_perm_identity] using h
 theorem scale_product : ∀ s : Fin 48, scale s 0 * scale s 1 * scale s 2 = 4 / 16 := by decide +kernel
 
 
