@@ -9,60 +9,82 @@ set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
+private theorem alternativeMinor_eq_uncached :
+    OddRuling.alternativeMinor =
+      (fun i j => if i.val < 447 then OddRuling.minor i j
+        else if j = 0 then 1 else 0) := by
+  unfold OddRuling.alternativeMinor
+  ext i j
+  simp [OddRuling.cache, Array.getD, Fin.isLt]
+
 theorem minor_rows_42 : ∀ i : Fin 448, i.val / 8 = 42 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_43 : ∀ i : Fin 448, i.val / 8 = 43 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_44 : ∀ i : Fin 448, i.val / 8 = 44 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_45 : ∀ i : Fin 448, i.val / 8 = 45 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_46 : ∀ i : Fin 448, i.val / 8 = 46 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_47 : ∀ i : Fin 448, i.val / 8 = 47 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_48 : ∀ i : Fin 448, i.val / 8 = 48 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_49 : ∀ i : Fin 448, i.val / 8 = 49 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_50 : ∀ i : Fin 448, i.val / 8 = 50 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_51 : ∀ i : Fin 448, i.val / 8 = 51 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_52 : ∀ i : Fin 448, i.val / 8 = 52 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_53 : ∀ i : Fin 448, i.val / 8 = 53 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_54 : ∀ i : Fin 448, i.val / 8 = 54 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 theorem minor_rows_55 : ∀ i : Fin 448, i.val / 8 = 55 → ∀ j : Fin 448,
     OddRuling.alternativeMinor i j = minorTable i j := by
+  rw [alternativeMinor_eq_uncached]
   decide +kernel
 
 end Brent.Paper2.Nonlinear.OddRuling.AlternativeWitness

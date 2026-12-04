@@ -147,7 +147,14 @@ def product_stmt(t, b):
 
 
 def chunk_module(t, imports, what, chunks, rows, name, stmt):
-    body = "\n".join(f"theorem {name}_{b} : {stmt(t, b)} := by\n  decide +kernel\n" for b in chunks)
+    # For the alternative minor, avoid kernel reduction through the outer
+    # 448-by-448 cache. The pointwise equality is proved before the closed
+    # entry checks, and the public statements remain exactly the same.
+    uncached = t.minor == "OddRuling.alternativeMinor" and name == "minor_rows"
+    tactic = "  rw [alternativeMinor_eq_uncached]\n  decide +kernel\n" if uncached else "  decide +kernel\n"
+    body = "\n".join(f"theorem {name}_{b} : {stmt(t, b)} := by\n{tactic}" for b in chunks)
+    if uncached:
+        body = "private theorem alternativeMinor_eq_uncached :\n    OddRuling.alternativeMinor =\n      (fun i j => if i.val < 447 then OddRuling.minor i j\n        else if j = 0 then 1 else 0) := by\n  unfold OddRuling.alternativeMinor\n  ext i j\n  simp [OddRuling.cache, Array.getD, Fin.isLt]\n\n" + body
     imports = "\n".join(f"import {i}" for i in imports)
     return f"""{imports}
 
