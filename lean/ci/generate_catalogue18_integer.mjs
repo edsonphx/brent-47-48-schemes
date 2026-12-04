@@ -1,8 +1,7 @@
-// Deterministic CRONOS integer-certificate staging generator. No production CI changes.
+// Deterministic CRONOS integer-certificate generator using the shared ATLAS helper. No CI changes.
 const MODULE="Brent.Paper2.Early.Catalogue18";
 const DIR="lean/Brent/Paper2/Early/Catalogue18";
 const OWNED=["accurate","accurate_262","accurate_262_16ALT_composed","accurate_262_47ALT_composed","accurate_ALT_composed","canonical","canonical_ALT_composed","rational","rational_ALT_composed","sparse","sparse_ALT_composed"];
-const HELPER="import Brent.Paper2.Early.Catalogue18.PackedTable\n\n/-! Generic denominator clearing for generated CRONOS integer certificates.\nAll witness and arithmetic facts are hypotheses or kernel-checked lemmas. -/\nnamespace Brent.Paper2.Early.Catalogue18.CronosInteger\n\nabbrev ZM := Matrix (Fin 4) (Fin 4) Int\n\ndef castM (A : ZM) : M := fun i j => (A i j : ℚ)\n\ndef packedZ (rows : Array Nat) (s : Fin 48) (m : Fin 3) : ZM :=\n  fun i j =>\n    if m = 2 then packedEntry rows (48 * s.val + 32 + 4 * j.val + i.val)\n    else packedEntry rows (48 * s.val + 16 * m.val + 4 * i.val + j.val)\n\ntheorem cast_packedZ (rows : Array Nat) (s : Fin 48) (m : Fin 3) :\n    castM (packedZ rows s m) = packedCycRaw rows s m := by\n  ext i j\n  simp only [castM, packedZ, packedCycRaw]\n  split_ifs <;> rfl\n\ntheorem cast_mul_entry (A B : ZM) (i j : Fin 4) :\n    ((A * B) i j : ℚ) = (castM A * castM B) i j := by\n  simp only [Matrix.mul_apply, castM] <;> push_cast <;> rfl\n\ntheorem restore (G A B H : ZM) (d k : Int) (l : ℚ)\n    (hd : (d : ℚ) ≠ 0) (hl : l = (k : ℚ) / (d : ℚ)) (i j : Fin 4)\n    (h : k * (G * A) i j = d * (B * H) i j) :\n    (l • (castM G * castM A)) i j = (castM B * castM H) i j := by\n  have hc := congrArg (fun z : Int => (z : ℚ)) h\n  simp only [Int.cast_mul, cast_mul_entry] at hc\n  simp only [Matrix.smul_apply, smul_eq_mul]\n  rw [hl, div_mul_eq_mul_div]\n  exact (div_eq_iff hd).2 (hc.trans (mul_comm _ _))\n\nend Brent.Paper2.Early.Catalogue18.CronosInteger\n";
 function require(ok,msg){if(!ok)throw Error(msg);}
 
 function keyFor(name){return name.replace(/_ALT_composed$/,"-ALT-composed").replace(/_(16|47)ALT_composed$/,"-$1ALT-composed");}
@@ -25,7 +24,11 @@ function parseEntry(name,main,data,maps,meta){
   require([0,1,2].includes(rotation)&&JSON.stringify(map.order)===JSON.stringify([rotation,(rotation+1)%3,(rotation+2)%3]),"invalid rotation: "+name);
   let prefix;
   if(data!==null){const p=data.indexOf("\ndef cronosPackedRows");require(p>=0,"unexpected split source: "+name);prefix=data.slice(0,p).trimEnd()+"\n\n";}
-  else{const p=main.indexOf("set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\ntheorem gauge_entries");require(p>=0,"unexpected unsplit source: "+name);prefix=main.slice(0,p).trimEnd()+"\n\n";}
+  else{const p=main.indexOf("set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\ntheorem gauge_entries");const alias=main.indexOf("\ntheorem cronosTable_parent");const stop=p>=0?p:alias;require(stop>=0,"unexpected unsplit source: "+name);prefix=main.slice(0,stop).trimEnd()+"\n\n";}
+  // Normalize only catalogue imports; all original definitions remain intact.
+  const imports=prefix.split("\n").filter(line=>line.startsWith("import "+MODULE+"."));
+  require(imports.length>0,"missing catalogue import: "+name);
+  prefix="import "+MODULE+".Base\n"+prefix.split("\n").filter(line=>!line.startsWith("import "+MODULE+".")).join("\n");
   const chunks=[...prefix.matchAll(/^private def tableChunk(\d+) : Array Int :=\s*#\[([^\]]+)\]/gm)];
   require(chunks.length===48&&chunks.every((m,i)=>Number(m[1])===i),"incomplete/reordered chunks: "+name);
   const rows=chunks.map(m=>intList(m[2]));
@@ -73,11 +76,13 @@ function replay(a,e){
 
 function makeInteger(e,blockSize){
   const ns=`${MODULE}.${e.name}`,base=`${DIR}/${e.name}`,out={};
-  const p=e.prefix.replace(`import ${MODULE}.Base`,`import ${MODULE}.PackedTable`);
-  require(p.includes(`import ${MODULE}.PackedTable`),"missing packed-table import");
+  const p=e.prefix.replace(`import ${MODULE}.Base`,`import ${MODULE}.AtlasIntegerGauge`);
+  require(p.includes(`import ${MODULE}.AtlasIntegerGauge`),"missing shared helper import");
+  require(4n%e.den===0n,"shared factor-four helper cannot clear denominator: "+e.name);
   const packed=e.rows.map(row=>row.reduce((acc,x,i)=>acc+((x+128n)<<BigInt(8*i)),0n));
-  const muText="!["+e.mu.map(row=>"!["+row.join(", ")+"]").join(",\n    ")+"]";
-  out[`${base}/Data.lean`]=`import ${MODULE}.CronosInteger\n`+p+
+  const mu=e.mu.map(row=>row.map(x=>x*(4n/e.den)));
+  const muText="!["+mu.map(row=>"!["+row.join(", ")+"]").join(",\n    ")+"]";
+  out[`${base}/Data.lean`]=p+
 `def cronosPackedRows : Array Nat := #[
   ${packed.join(",\n  ")}
 ]
@@ -87,29 +92,37 @@ set_option maxRecDepth 1000000 in
 theorem cronos_table_binding : table = unpackTable cronosPackedRows := by
   decide +kernel
 
-def cronosGZ : Fin 3 → CronosInteger.ZM :=
+def cronosGZ : Fin 3 → AtlasIM :=
   ${e.gText}
 
 def cronosMu : Fin 48 → Fin 3 → Int :=
   ${muText}
 
-def cronosDenom : Int := ${e.den}
-
-theorem cronosDenom_nonzero : (cronosDenom : ℚ) ≠ 0 := by decide +kernel
-
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 theorem cronosGZ_bind : ∀ m : Fin 3, ∀ i j : Fin 4,
-    CronosInteger.castM (cronosGZ m) i j = G m i j := by decide +kernel
+    G m i j = (cronosGZ m i j : ℚ) := by
+  decide +kernel
 
-theorem cronosGZ_matrix (m : Fin 3) : CronosInteger.castM (cronosGZ m) = G m :=
-  Matrix.ext (cronosGZ_bind m)
-
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
 theorem cronosMu_bind : ∀ s : Fin 48, ∀ m : Fin 3,
-    scale s m = (cronosMu s m : ℚ) / (cronosDenom : ℚ) := by decide +kernel
+    scale s m = (cronosMu s m : ℚ) / 4 := by
+  decide +kernel
 
 def CronosGaugeZ (s : Fin 48) : Prop :=
   ∀ m : Fin 3, ∀ i j : Fin 4,
-    cronosMu s m * (cronosGZ m * CronosInteger.packedZ dps48PackedRows s (m + ${e.rotation})) i j =
-      cronosDenom * (CronosInteger.packedZ cronosPackedRows (perm s) m * cronosGZ (m + 1)) i j
+    cronosMu s m * (cronosGZ m * atlasPackedCycInt dps48PackedRows s (m + ${e.rotation})) i j =
+      4 * (atlasPackedCycInt cronosPackedRows (perm s) m * cronosGZ (m + 1)) i j
+
+/-- Algebraic transport only; integer evaluation belongs to the bounded blocks. -/
+theorem cronos_gauge_of_int (s : Fin 48) (m : Fin 3) (i j : Fin 4)
+    (hc : CronosGaugeZ s) :
+    (scale s m • (G m * cycRaw dps48Table s (m + ${e.rotation}))) i j =
+      (cycRaw table (perm s) m * G (m + 1)) i j := by
+  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+  exact atlasPackedGaugeSound dps48PackedRows cronosPackedRows s (perm s) m ${e.rotation}
+    G cronosGZ (scale s m) (cronosMu s m) cronosGZ_bind (cronosMu_bind s m) i j (hc m i j)
 
 end ${ns}
 `;
@@ -118,19 +131,15 @@ end ${ns}
     let block=`Block${Math.floor(start/blockSize)}`;
     imports.push(`import ${ns}.${block}`);
     let certs=[];
-    for(let s=start;s<Math.min(start+blockSize,48);s++){names.push(`cronosGauge${s}`);certs.push(`set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\ntheorem cronosGauge${s} : CronosGaugeZ ${s} := by\n  unfold CronosGaugeZ\n  decide +kernel\n`);}
-    out[`${base}/${block}.lean`]=`import ${ns}.Data\n\nnamespace ${ns}\n\n`+certs.join("\n")+`\nend ${ns}\n`;
+    for(let s=start;s<Math.min(start+blockSize,48);s++){
+      names.push(`cronosGauge${s}`);
+      const k=`(${s} : Fin 48)`;
+      const sig=e.sig.replace("theorem gauge_entries : ∀ s : Fin 48, ",`theorem cronosGauge${s} : `).replace(/\bs\b/g,k);
+      certs.push(`set_option maxHeartbeats 0 in\nset_option maxRecDepth 1000000 in\nprivate theorem cronosIntGauge${s} : CronosGaugeZ ${s} := by\n  unfold CronosGaugeZ\n  decide +kernel\n\n${sig} := by\n  intro m i j\n  exact cronos_gauge_of_int ${k} m i j cronosIntGauge${s}\n`);
+    }
+    out[`${base}/${block}.lean`]=`import ${ns}.Data\n\nnamespace ${ns}\nopen Brent.Paper2 ${MODULE}\n\n`+certs.join("\n")+`\nend ${ns}\n`;
   }
-  out[`${base}.lean`]=imports.join("\n")+`\n\nnamespace ${ns}\nopen Brent.Paper2 ${MODULE}\n\nprivate theorem cronosGaugeAll (s : Fin 48) : CronosGaugeZ s := by\n  fin_cases s\n`+names.map(n=>`  · exact ${n}`).join("\n")+`\n\n${e.sig} := by
-  intro s m i j
-  have h := CronosInteger.restore (cronosGZ m)
-    (CronosInteger.packedZ dps48PackedRows s (m + ${e.rotation}))
-    (CronosInteger.packedZ cronosPackedRows (perm s) m) (cronosGZ (m + 1))
-    cronosDenom (cronosMu s m) (scale s m) cronosDenom_nonzero
-    (cronosMu_bind s m) i j (cronosGaugeAll s m i j)
-  simp only [cronosGZ_matrix, CronosInteger.cast_packedZ] at h
-  simpa only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable] using h
-`+e.tail;
+  out[`${base}.lean`]=imports.join("\n")+`\n\nnamespace ${ns}\nopen Brent.Paper2 ${MODULE}\n\n${e.sig} := by\n  intro s\n  fin_cases s\n`+names.map(n=>`  · exact ${n}`).join("\n")+"\n"+e.tail;
   return out;
 }
 
@@ -154,14 +163,15 @@ ${e.sig} := by
 function makePlan(entries,a,blockSize,deduplicate=true){
   require(Number.isSafeInteger(blockSize)&&blockSize>=1&&blockSize<=48,"block size must be 1..48");
   require(entries.length>0&&new Set(entries.map(e=>e.name)).size===entries.length,"empty or duplicate entries");
-  const files={[`${DIR}/CronosInteger.lean`]:HELPER},parents=new Map(),results=[];
+  const files={},parents=new Map(),results=[];
   for(const e of entries){
-    const measured=replay(a,e);
+    require(4n%e.den===0n,"denominator incompatible with shared ATLAS helper");
+    const measured=replay(a,{...e,den:4n,mu:e.mu.map(row=>row.map(x=>x*(4n/e.den)))});
     const parent=deduplicate?parents.get(e.fingerprint):undefined;
     if(!parent)parents.set(e.fingerprint,e);
     const generated=parent?makeAlias(e,parent):makeInteger(e,blockSize);
     for(const [p,s] of Object.entries(generated)){require(!(p in files),"duplicate generated file: "+p);files[p]=s;}
-    results.push({entry:e.name,rotation:e.rotation,denominator:String(e.den),targetScale:e.target,parent:parent?.name??null,...measured});
+    results.push({entry:e.name,rotation:e.rotation,denominator:String(e.den),certificateDenominator:4,targetScale:e.target,parent:parent?.name??null,...measured});
   }
   return {files,report:{blockSize,entries:results,scalarChecks:results.reduce((n,e)=>n+e.checks,0),independentGaugeProofs:results.filter(x=>!x.parent).length*48,aliases:results.filter(x=>x.parent).length}};
 }

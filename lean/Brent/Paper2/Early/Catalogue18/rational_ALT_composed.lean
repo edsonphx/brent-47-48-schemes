@@ -1,3 +1,4 @@
+import Brent.Paper2.Early.Catalogue18.rational
 import Brent.Paper2.Early.Catalogue18.Base
 import Brent.Paper2.Data
 
@@ -222,11 +223,16 @@ theorem right_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (G m * Gi m) i j = (1 : 
 theorem perm_injective : Function.Injective perm := by decide +kernel
 theorem scale_product : ∀ s : Fin 48, scale s 0 * scale s 1 * scale s 2 = 16 / 16 := by decide +kernel
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
+theorem cronosTable_parent : table = rational.table := by rfl
+theorem cronosG_parent : G = rational.G := by rfl
+theorem cronosPerm_parent : perm = rational.perm := by rfl
+theorem cronosScale_parent : scale = rational.scale := by rfl
+
 theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
     (scale s m • (G m * cycRaw dps48Table s (m + 0))) i j =
-      (cycRaw table (perm s) m * G (m + 1)) i j := by decide +kernel
+      (cycRaw table (perm s) m * G (m + 1)) i j := by
+  simpa only [cronosTable_parent, cronosG_parent, cronosPerm_parent, cronosScale_parent]
+    using rational.gauge_entries
 
 theorem raw : RawEquivalent (cycRaw dps48Table) (cycRaw table) 0 (16 / 16) :=
   rawEquivalent_of_gauge _ _ _ _ G Gi (fun m => Matrix.ext (right_entries m))

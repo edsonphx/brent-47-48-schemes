@@ -1,4 +1,4 @@
-import Brent.Paper2.Early.Catalogue18.PackedTable
+import Brent.Paper2.Early.Catalogue18.AtlasIntegerGauge
 import Brent.Paper2.Data
 
 /-! Catalogue table `sparse` from scan-inputs.npz (int64, shape (48,3,16),
@@ -277,5 +277,86 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem cronos_table_binding : table = unpackTable cronosPackedRows := by
   decide +kernel
+
+def cronosGZ : Fin 3 → AtlasIM :=
+  ![!![0, 0, 0, 2; 2, -2, 0, 0; 1, -1, 1, 1; 0, 2, 0, 0],
+    !![1, 1, 0, 0; -1, 1, 1, 1; 0, -1, 0, 0; 0, 1, 0, 1],
+    !![1, 1, 0, 0; 0, 0, -1, -1; 1, 0, 1, 0; -1, -1, -1, 1]]
+
+def cronosMu : Fin 48 → Fin 3 → Int :=
+  ![![4, 4, 1],
+    ![4, -2, -2],
+    ![-4, -1, 4],
+    ![4, -2, -2],
+    ![4, -4, -1],
+    ![4, 4, 1],
+    ![4, -1, -4],
+    ![4, -4, -1],
+    ![2, -4, -2],
+    ![4, 1, 4],
+    ![-4, -4, 1],
+    ![-2, -4, 2],
+    ![-4, -1, 4],
+    ![-4, 2, -2],
+    ![-4, -1, 4],
+    ![-4, -4, 1],
+    ![-4, -2, 2],
+    ![4, 4, 1],
+    ![2, 4, 2],
+    ![-4, 4, -1],
+    ![4, 2, 2],
+    ![2, 4, 2],
+    ![4, 1, 4],
+    ![-4, -4, 1],
+    ![-2, -4, 2],
+    ![4, -4, -1],
+    ![4, -2, -2],
+    ![2, 4, 2],
+    ![4, -4, -1],
+    ![4, -2, -2],
+    ![4, -2, -2],
+    ![-2, -4, 2],
+    ![-4, -4, 1],
+    ![4, -2, -2],
+    ![2, 4, 2],
+    ![4, -4, -1],
+    ![4, -1, -4],
+    ![4, 1, 4],
+    ![4, -1, -4],
+    ![4, -2, -2],
+    ![4, 4, 1],
+    ![-4, 2, -2],
+    ![4, 1, 4],
+    ![4, 1, 4],
+    ![4, 4, 1],
+    ![-4, 4, -1],
+    ![4, -2, -2],
+    ![4, -1, -4]]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+theorem cronosGZ_bind : ∀ m : Fin 3, ∀ i j : Fin 4,
+    G m i j = (cronosGZ m i j : ℚ) := by
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+theorem cronosMu_bind : ∀ s : Fin 48, ∀ m : Fin 3,
+    scale s m = (cronosMu s m : ℚ) / 4 := by
+  decide +kernel
+
+def CronosGaugeZ (s : Fin 48) : Prop :=
+  ∀ m : Fin 3, ∀ i j : Fin 4,
+    cronosMu s m * (cronosGZ m * atlasPackedCycInt dps48PackedRows s (m + 1)) i j =
+      4 * (atlasPackedCycInt cronosPackedRows (perm s) m * cronosGZ (m + 1)) i j
+
+/-- Algebraic transport only; integer evaluation belongs to the bounded blocks. -/
+theorem cronos_gauge_of_int (s : Fin 48) (m : Fin 3) (i j : Fin 4)
+    (hc : CronosGaugeZ s) :
+    (scale s m • (G m * cycRaw dps48Table s (m + 1))) i j =
+      (cycRaw table (perm s) m * G (m + 1)) i j := by
+  simp only [dps48Table_eq_unpackTable, cronos_table_binding, cycRaw_unpackTable]
+  exact atlasPackedGaugeSound dps48PackedRows cronosPackedRows s (perm s) m 1
+    G cronosGZ (scale s m) (cronosMu s m) cronosGZ_bind (cronosMu_bind s m) i j (hc m i j)
 
 end Brent.Paper2.Early.Catalogue18.sparse
