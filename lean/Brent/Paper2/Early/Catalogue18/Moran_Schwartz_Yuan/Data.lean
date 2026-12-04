@@ -1,4 +1,4 @@
-import Brent.Paper2.Early.Catalogue18.PackedTable
+import Brent.Paper2.Early.Catalogue18.AtlasIntegerGauge
 import Brent.Paper2.Data
 
 /-! Catalogue table `Moran-Schwartz-Yuan` from scan-inputs.npz (int64, shape (48,3,16),
@@ -278,5 +278,85 @@ set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 theorem atlas_table_binding : table = unpackTable atlasPackedRows := by
   decide +kernel
+
+/-! The original rational definitions above remain authoritative. These
+integral witnesses are independently bound to them by closed kernel checks. -/
+def atlasGInt : Fin 3 → AtlasIM :=
+  ![!![-1, 0, 0, 0; 0, 0, 1, 0; 0, -1, 0, 0; 0, 0, 0, 1],
+    !![1, 2, 0, -1; 0, -1, -1, 0; 0, -1, 1, 0; 1, 0, 0, 1],
+    !![1, -1, 1, 0; 1, 1, -1, 0; -1, 1, 1, 0; 0, 0, 0, 2]]
+
+def atlasMu : Fin 48 → Fin 3 → Int :=
+  ![![4, 8, 4],
+    ![-8, 8, -2],
+    ![-16, 8, -1],
+    ![-8, 8, -2],
+    ![4, -8, -4],
+    ![4, -8, -4],
+    ![8, -16, -1],
+    ![4, -8, -4],
+    ![-4, 8, -4],
+    ![-16, 8, -1],
+    ![-4, 8, -4],
+    ![4, 4, 8],
+    ![-16, 8, -1],
+    ![-8, 8, -2],
+    ![8, 16, 1],
+    ![4, 8, 4],
+    ![-4, 16, -2],
+    ![-4, 8, -4],
+    ![-4, 4, -8],
+    ![-4, 8, -4],
+    ![-8, 8, -2],
+    ![4, -8, -4],
+    ![-16, -8, 1],
+    ![-4, 8, -4],
+    ![8, 4, 4],
+    ![4, -8, -4],
+    ![-8, -8, 2],
+    ![4, -4, -8],
+    ![-4, 8, -4],
+    ![-8, -8, 2],
+    ![-8, -8, 2],
+    ![-4, 8, -4],
+    ![-4, 8, -4],
+    ![4, -16, -2],
+    ![-8, -4, 4],
+    ![-4, -8, 4],
+    ![16, 8, 1],
+    ![8, -8, -2],
+    ![16, -8, -1],
+    ![-4, -8, 4],
+    ![4, 8, 4],
+    ![-8, 8, -2],
+    ![16, 8, 1],
+    ![8, 16, 1],
+    ![4, 8, 4],
+    ![-4, -8, 4],
+    ![-8, 8, -2],
+    ![8, 16, 1]]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+theorem atlas_g_binding : ∀ m : Fin 3, ∀ i j : Fin 4,
+    G m i j = (atlasGInt m i j : ℚ) := by
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+theorem atlas_scale_binding : ∀ s : Fin 48, ∀ m : Fin 3,
+    scale s m = (atlasMu s m : ℚ) / 4 := by
+  decide +kernel
+
+/-- All expensive arithmetic has already been checked in the integer
+certificate; this theorem only transports it to the authoritative tables. -/
+theorem atlas_gauge_of_int (s : Fin 48) (m : Fin 3) (i j : Fin 4)
+    (hc : atlasMu s m * (atlasGInt m * atlasPackedCycInt dps48PackedRows s (m + 0)) i j =
+      4 * (atlasPackedCycInt atlasPackedRows (perm s) m * atlasGInt (m + 1)) i j) :
+    (scale s m • (G m * cycRaw dps48Table s (m + 0))) i j =
+      (cycRaw table (perm s) m * G (m + 1)) i j := by
+  simp only [dps48Table_eq_unpackTable, atlas_table_binding, cycRaw_unpackTable]
+  exact atlasPackedGaugeSound dps48PackedRows atlasPackedRows s (perm s) m 0
+    G atlasGInt (scale s m) (atlasMu s m) atlas_g_binding (atlas_scale_binding s m) i j hc
 
 end Brent.Paper2.Early.Catalogue18.Moran_Schwartz_Yuan
