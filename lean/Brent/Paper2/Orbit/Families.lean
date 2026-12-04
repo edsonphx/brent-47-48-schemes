@@ -111,7 +111,8 @@ theorem family_jet (i : Fin n) (x : Variable Vertex (Fin r)) :
       split_ifs with h
       · omega
       · rfl
-    simp only [hz,scalarJet_zero,rescale_identity,tangent_changeBasis]
+    simp only [hz,scalarJet_zero,rescale_identity]
+    rw [Decomposition.tangent_changeBasis]
     obtain ⟨s,m,a,b⟩ := x
     simp only [matrixDirection,if_pos hg,coefficient]
     exact Decomposition.vertexVariation_unit p _ _ _ s m a b
@@ -119,7 +120,7 @@ theorem family_jet (i : Fin n) (x : Variable Vertex (Fin r)) :
     obtain ⟨s,m,a,b⟩ := x
     cases m <;> simp [coefficient,hg,Decomposition.tangentPart,Decomposition.coordinates,
       Decomposition.rescale,Decomposition.map,Jets.constant,Jets.scalarJet,
-      DualNumber.snd_mul,TrivSqZeroExt.fst_mul] <;> ring
+      TrivSqZeroExt.fst_mul] <;> ring
 
 theorem lower_of_directions (hp : p.Solves)
     (hind : LinearIndependent K (coefficient p ∘ dir)) :
