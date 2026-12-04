@@ -123,7 +123,7 @@ theorem parity_expansion (c : Fin 52 → K) (s r : K) :
   have h1 := minor_expansion_1 c s r
   have h2 := minor_expansion_2 c s r
   have h3 := minor_expansion_3 c s r
-  simp only [parityTrace,Matrix.trace,Fin.sum_univ_four]
+  simp only [parityTrace,Matrix.trace,Matrix.diag,Fin.sum_univ_four]
   simp only [SourceParityInterpolation.value,coefficient,mul_add,
     Finset.sum_add_distrib]
   linear_combination h0+h1+h2+h3

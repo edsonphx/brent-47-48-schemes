@@ -17,7 +17,7 @@ private theorem blockAt_mul_certified (A B : M8 (K:=K)) :
   rw [inv, cache_eq]
   apply Matrix.ext
   intro i j
-  simp only [blockAt, Matrix.submatrix, Fin.val_zero, Fin.val_one,
+  simp only [blockAt, Matrix.submatrix, Matrix.of_apply, Fin.val_zero, Fin.val_one,
     Nat.mul_zero, Nat.zero_add, Nat.mul_one]
 
 /-- The original intertwiner block forces the original donor

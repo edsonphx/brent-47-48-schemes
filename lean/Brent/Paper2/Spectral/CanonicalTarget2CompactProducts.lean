@@ -34,7 +34,7 @@ theorem determinant_factor (A T s r : K) :
   simp [D,gradeBlock,target,alternate,allSlices,colOrder,E,H,base,Hpoly,H0,H1,
     Nonlinear.PhysicalSource.flip,flipT,oddSign,columnSign,
     Nonlinear.SmallDet.det4,Nonlinear.SmallDet.det3,
-    Matrix.submatrix_apply,Matrix.sub_apply,
+    Matrix.submatrix_apply,Matrix.sub_apply,Fin.sum_univ_four,
     Fin.ofNat,Fin.succAbove,Fin.castSucc,Fin.succ] <;> ring
 
 theorem D_ne_zero (A T s r : K) (hu : unitOpen A T s r 2) : D A T s r ≠ 0 := by

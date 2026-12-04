@@ -86,7 +86,7 @@ theorem word1 (A T s r : K) :
     simp only [Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,Matrix.mul_apply,
       Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero] <;>
     simp [K0,K1,K2,D,denom,relation,Matrix.one_apply,Fin.ofNat] <;>
-    (generalize hk : A+T^2 = k; ring)
+    (generalize hk : A+T^2 = k; ring) <;> simp only [true_or]
 
 theorem word2 (A T s r : K) :
     denom A T s r 1 • polynomialExtra (numerator A T s r) 2 =
