@@ -1,4 +1,4 @@
-import Brent.Paper2.Early.Catalogue18.PackedTable
+import Brent.Paper2.Early.Catalogue18.BoreasInteger
 import Brent.Paper2.Data
 
 /-! Catalogue table `201` from scan-inputs.npz (int64, shape (48,3,16),
@@ -219,8 +219,83 @@ theorem left_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (Gi m * G m) i j = (1 : M
   decide +kernel
 theorem right_entries : ∀ m : Fin 3, ∀ i j : Fin 4, (G m * Gi m) i j = (1 : M) i j := by
   decide +kernel
-theorem perm_injective : Function.Injective perm := by decide +kernel
-theorem scale_product : ∀ s : Fin 48, scale s 0 * scale s 1 * scale s 2 = 4 / 16 := by decide +kernel
+private theorem perm_id : ∀ s : Fin 48, perm s = s := by decide +kernel
+
+theorem perm_injective : Function.Injective perm := by
+  intro a b h
+  simpa only [perm_id] using h
+
+private def GZ : Fin 3 → Boreas.ZM :=
+  ![!![-1, -1, 1, -1; -1, -1, -1, 1; 0, 0, 0, 2; 0, 2, 0, 0],
+    !![1, 0, 0, -1; 1, -1, -1, -1; 0, -1, -1, -1; 1, 1, 0, 0],
+    !![0, 1, 0, -1; 0, 0, -1, -1; -1, 0, -1, 0; 1, 1, 0, 0]]
+
+private def kZ : Fin 48 → Fin 3 → Int :=
+  ![![4, -4, -1],
+    ![4, 2, 2],
+    ![-4, 1, -4],
+    ![4, -2, -2],
+    ![-4, 4, -1],
+    ![4, 4, 1],
+    ![4, -1, -4],
+    ![-4, -4, 1],
+    ![-2, -4, 2],
+    ![4, -1, -4],
+    ![4, -4, -1],
+    ![2, -4, -2],
+    ![-4, 1, -4],
+    ![4, 2, 2],
+    ![-4, 1, -4],
+    ![-4, -4, 1],
+    ![4, 2, 2],
+    ![4, 4, 1],
+    ![2, -4, -2],
+    ![4, 4, 1],
+    ![4, 2, 2],
+    ![2, 4, 2],
+    ![4, 1, 4],
+    ![-4, -4, 1],
+    ![2, -4, -2],
+    ![-4, -4, 1],
+    ![-4, 2, -2],
+    ![2, 4, 2],
+    ![4, -4, -1],
+    ![-4, 2, -2],
+    ![-4, 2, -2],
+    ![2, -4, -2],
+    ![4, -4, -1],
+    ![-4, 2, -2],
+    ![2, -4, -2],
+    ![-4, -4, 1],
+    ![4, 1, 4],
+    ![4, -1, -4],
+    ![4, 1, 4],
+    ![-4, 2, -2],
+    ![-4, -4, 1],
+    ![4, 2, 2],
+    ![4, 1, 4],
+    ![4, -1, -4],
+    ![4, 4, 1],
+    ![-4, -4, 1],
+    ![4, 2, 2],
+    ![4, 1, 4]]
+
+private theorem GZ_bind : ∀ m : Fin 3, ∀ i j : Fin 4,
+    Boreas.castM (GZ m) i j = G m i j := by decide +kernel
+
+private theorem GZ_matrix (m : Fin 3) : Boreas.castM (GZ m) = G m :=
+  Matrix.ext (GZ_bind m)
+
+private theorem kZ_bind : ∀ s : Fin 48, ∀ m : Fin 3,
+    scale s m = (kZ s m : ℚ) / 4 := by decide +kernel
+
+private theorem kZ_product : ∀ s : Fin 48,
+    kZ s 0 * kZ s 1 * kZ s 2 = 16 := by decide +kernel
+
+theorem scale_product : ∀ s : Fin 48, scale s 0 * scale s 1 * scale s 2 = 4 / 16 := by
+  intro s
+  simp only [kZ_bind]
+  exact Boreas.restoreScale _ _ _ (kZ_product s)
 
 private def packedRows : Array Nat := #[
   19624347847135942617042257319761021153585553594167906690452980446766932414261459954590036173481580456090858032234624,
@@ -275,17 +350,363 @@ private def packedRows : Array Nat := #[
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
-private theorem table_eq_unpackTable :
-    table = unpackTable packedRows := by
+private theorem table_eq_unpackTable : table = unpackTable packedRows := by
+  decide +kernel
+
+private def GaugeZ (s : Fin 48) : Prop :=
+  ∀ m : Fin 3, ∀ i j : Fin 4,
+    kZ s m * (GZ m * Boreas.packedZ dps48PackedRows s (m + 1)) i j =
+      4 * (Boreas.packedZ packedRows s m * GZ (m + 1)) i j
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_0 : GaugeZ 0 := by
+  unfold GaugeZ
   decide +kernel
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
+private theorem gaugeZ_1 : GaugeZ 1 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_2 : GaugeZ 2 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_3 : GaugeZ 3 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_4 : GaugeZ 4 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_5 : GaugeZ 5 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_6 : GaugeZ 6 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_7 : GaugeZ 7 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_8 : GaugeZ 8 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_9 : GaugeZ 9 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_10 : GaugeZ 10 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_11 : GaugeZ 11 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_12 : GaugeZ 12 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_13 : GaugeZ 13 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_14 : GaugeZ 14 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_15 : GaugeZ 15 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_16 : GaugeZ 16 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_17 : GaugeZ 17 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_18 : GaugeZ 18 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_19 : GaugeZ 19 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_20 : GaugeZ 20 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_21 : GaugeZ 21 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_22 : GaugeZ 22 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_23 : GaugeZ 23 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_24 : GaugeZ 24 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_25 : GaugeZ 25 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_26 : GaugeZ 26 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_27 : GaugeZ 27 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_28 : GaugeZ 28 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_29 : GaugeZ 29 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_30 : GaugeZ 30 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_31 : GaugeZ 31 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_32 : GaugeZ 32 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_33 : GaugeZ 33 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_34 : GaugeZ 34 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_35 : GaugeZ 35 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_36 : GaugeZ 36 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_37 : GaugeZ 37 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_38 : GaugeZ 38 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_39 : GaugeZ 39 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_40 : GaugeZ 40 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_41 : GaugeZ 41 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_42 : GaugeZ 42 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_43 : GaugeZ 43 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_44 : GaugeZ 44 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_45 : GaugeZ 45 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_46 : GaugeZ 46 := by
+  unfold GaugeZ
+  decide +kernel
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000 in
+private theorem gaugeZ_47 : GaugeZ 47 := by
+  unfold GaugeZ
+  decide +kernel
+
+private theorem gaugeZ_all (s : Fin 48) : GaugeZ s := by
+  fin_cases s
+  · exact gaugeZ_0
+  · exact gaugeZ_1
+  · exact gaugeZ_2
+  · exact gaugeZ_3
+  · exact gaugeZ_4
+  · exact gaugeZ_5
+  · exact gaugeZ_6
+  · exact gaugeZ_7
+  · exact gaugeZ_8
+  · exact gaugeZ_9
+  · exact gaugeZ_10
+  · exact gaugeZ_11
+  · exact gaugeZ_12
+  · exact gaugeZ_13
+  · exact gaugeZ_14
+  · exact gaugeZ_15
+  · exact gaugeZ_16
+  · exact gaugeZ_17
+  · exact gaugeZ_18
+  · exact gaugeZ_19
+  · exact gaugeZ_20
+  · exact gaugeZ_21
+  · exact gaugeZ_22
+  · exact gaugeZ_23
+  · exact gaugeZ_24
+  · exact gaugeZ_25
+  · exact gaugeZ_26
+  · exact gaugeZ_27
+  · exact gaugeZ_28
+  · exact gaugeZ_29
+  · exact gaugeZ_30
+  · exact gaugeZ_31
+  · exact gaugeZ_32
+  · exact gaugeZ_33
+  · exact gaugeZ_34
+  · exact gaugeZ_35
+  · exact gaugeZ_36
+  · exact gaugeZ_37
+  · exact gaugeZ_38
+  · exact gaugeZ_39
+  · exact gaugeZ_40
+  · exact gaugeZ_41
+  · exact gaugeZ_42
+  · exact gaugeZ_43
+  · exact gaugeZ_44
+  · exact gaugeZ_45
+  · exact gaugeZ_46
+  · exact gaugeZ_47
+
 theorem gauge_entries : ∀ s : Fin 48, ∀ m : Fin 3, ∀ i j : Fin 4,
     (scale s m • (G m * cycRaw dps48Table s (m + 1))) i j =
       (cycRaw table (perm s) m * G (m + 1)) i j := by
-  simp only [dps48Table_eq_unpackTable, table_eq_unpackTable, cycRaw_unpackTable]
-  decide +kernel
+  intro s m i j
+  have h := Boreas.restore (GZ m) (Boreas.packedZ dps48PackedRows s (m + 1))
+    (Boreas.packedZ packedRows s m) (GZ (m + 1)) (kZ s m) (scale s m)
+    (kZ_bind s m) i j (gaugeZ_all s m i j)
+  simp only [GZ_matrix, Boreas.cast_packedZ] at h
+  simpa only [perm_id, dps48Table_eq_unpackTable, table_eq_unpackTable,
+    cycRaw_unpackTable] using h
 
 theorem raw : RawEquivalent (cycRaw dps48Table) (cycRaw table) 1 (4 / 16) :=
   rawEquivalent_of_gauge _ _ _ _ G Gi (fun m => Matrix.ext (right_entries m))
