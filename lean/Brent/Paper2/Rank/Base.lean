@@ -1,9 +1,13 @@
-import Brent.Paper2.PackedTrace
+import Brent.Paper2.Rank.Witnesses.AT47
+import Brent.Paper2.Rank.Witnesses.KM47
+import Brent.Paper2.Rank.Witnesses.C3
+import Brent.Paper2.Rank.Witnesses.C4
+import Brent.Paper2.Rank.Witnesses.C5
+import Brent.Paper2.Rank.Witnesses.Gamma47B
+import Brent.Paper2.Rank.Witnesses.DPS48
 
-/-! Actual rank goals. The reductions are deliberately ordinary decide,
-not native_decide. The first compilation pass may need smaller chunks or
-explicit packed witnesses instead of recomputing the trace generator.
-No claim of a successful Lean run is made in this writing branch. -/
+/-! Actual rank goals, with explicit packed elimination witnesses. Every
+row identity, pivot, coverage and ordering check remains kernel checked. -/
 namespace Brent.Paper2
 open Brent.PackedRank
 
@@ -16,10 +20,15 @@ def binaryOriginal (p : BinaryPoint) (i : Fin 2256) : SparseRow.Row :=
 def dpsOriginal (i : Fin 2304) : SparseRow.Row :=
   sparseJacobianColumn dps48Int ((variableNumber 48).symm i)
 
-def binaryTrace (p : BinaryPoint) : Trace 2256 4096 2117 :=
-  build 2 (binaryOriginal p)
+def binaryTrace : BinaryPoint → Trace 2256 4096 2117
+  | .at47 => RankWitness.at47
+  | .km47 => RankWitness.km47
+  | .c3 => RankWitness.c3
+  | .c4 => RankWitness.c4
+  | .c5 => RankWitness.c5
+  | .gamma47B => RankWitness.gamma47B
 
-def dpsTrace : Trace 2304 4096 2153 := build 3 dpsOriginal
+def dpsTrace : Trace 2304 4096 2153 := RankWitness.dps48
 
 
 end Brent.Paper2
