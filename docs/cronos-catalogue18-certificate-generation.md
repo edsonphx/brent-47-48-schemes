@@ -91,3 +91,71 @@ The reusable production integer-certificate generator, final performance
 benchmarks, and rollout to the other ten non-heavy catalogues are not
 finished. Do not merge or expand the change until kernel verification and
 resource benchmarks are available.
+
+## Integer staging and exact variant reuse (2026-12-04)
+
+The separate stage-only generator `lean/ci/generate_catalogue18_integer.mjs`
+now reads the original Lean source and exact JSON maps, validates cyclic
+rotation, all 48 source chunks and their append order, permutation, integral
+vertex matrices, all scale fractions and their products, and derives the
+least common denominator. It independently replays all gauge equations in
+BigInt arithmetic. All eleven CRONOS entries passed (25,344 / 25,344).
+Nine require denominator 4; the two rational presentations require only 1.
+The archived NPZ entries also agree exactly with the original Lean literals
+(27,648 integers including DPS48).
+
+Five distinct source/witness groups were found. Reuse is conditional on
+exact original-definition and gauge-type equality, not the filename.
+Generated variant modules keep the original table, G, permutation, scale
+and inverse proof definitions, and prove four equalities to the parent
+using kernel reflexivity before reusing its gauge theorem. This reduces
+528 independent summand proofs to 240 (13,824 redundant scalar gauge
+reductions avoided in the plan). It does not remove any original theorem.
+
+Generate and check a sparse-only staging tree without modifying tracked
+Lean sources:
+
+```sh
+node lean/ci/generate_catalogue18_integer.mjs --entry sparse --out /tmp/cronos-int-sparse
+node lean/ci/generate_catalogue18_integer.mjs --entry sparse --out /tmp/cronos-int-sparse --check
+python3 -m unittest lean/ci/test_catalogue18_integer_plan.py -v
+```
+
+For design inspection only, generate all eleven entries:
+
+```sh
+node lean/ci/generate_catalogue18_integer.mjs --all --out /tmp/cronos-int-all
+```
+
+The latter yields 47 Lean files: a generic restoration helper, five
+data/assembly pairs, 30 block modules and six variant modules. The output
+manifest records exact replay counts, rotation, denominator, scale, and
+parent identity. The optional `--no-deduplicate` flag generates all eleven
+independently for controlled benchmarking. Block size is explicit and
+uniform by default, not a hardcoded scheduling classification.
+
+For the **integer sparse pilot only**, the supervisor may apply the staged
+`lean/` overlay to a disposable clean checkout of this PR, then build the
+same sparse target as the rational pilot. Use the same already-compiled
+dependencies and measure the actual per-module process peaks. The
+original monolithic base, current rational block pilot, and staged integer
+block pilot are three distinct experimental configurations. Do not overlay
+the eleven-entry plan before the sparse pilot is verified and measured.
+
+The staging generator's pure generation/replay functions were executed
+against the real repository Lean/JSON inputs, producing identical results
+on repeated execution and rejecting a mutated entry. NPZ agreement was
+independently checked against the actual archived files. The new Node CLI
+and Python regression suite must still be run in a normal repository
+checkout; this environment has no GitHub shell access or Lean/Lake.
+The generated Lean restoration helper, binding proofs, and variant reuse
+proofs are **uncompiled**. Do not interpret the arithmetic replay or
+source assertions as kernel certificates.
+
+Related work: BOREAS PR #219 supplies a factor-four integer restoration
+lemma and per-summand checks; ATLAS PR #220 supplies separately compiled
+blocks and T204 variant reuse. CRONOS adds a data-driven common denominator
+and generic generation with source-equality-gated deduplication. The
+generic helper is a staging prototype, not a second required production
+helper; consolidation should adopt one verified shared helper after
+compilation.
