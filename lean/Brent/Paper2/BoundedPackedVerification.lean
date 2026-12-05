@@ -172,4 +172,31 @@ def prefix (raw : RawTrace) (k : Nat) : RawTrace where
     | none => none
     | some i => if i < k then some i else none
 
+/-- Separate the sorted owner list and coverage construction from row lookup.
+The old trace constructor is definitionally the same computation. -/
+def rawPairs (w : Nat) (raw : RawTrace) : Array (Nat × Nat) :=
+  ((List.range w).reverse.filterMap fun j =>
+    (raw.owners.getD j none).map fun i => (i,j)).toArray
+
+def rawCover (n r : Nat) [NeZero r] (pairs : Array (Nat × Nat)) :
+    Array (Option (Fin r)) := Id.run do
+  let mut cover : Array (Option (Fin r)) := Array.replicate n none
+  for j in List.range r do
+    cover := cover.set! (pairs.getD j (0,0)).1 (some (Fin.ofNat r j))
+  return cover
+
+def assemble {n w r : Nat} [NeZero n] [NeZero w] [NeZero r]
+    (raw : RawTrace) (pairs : Array (Nat × Nat))
+    (coverage : Array (Option (Fin r))) : Trace n w r where
+  reduced i := raw.rows.getD i.val zero
+  operations i := (raw.ops.getD i.val []).map fun (j,c) => (Fin.ofNat n j,c)
+  select i := Fin.ofNat n (pairs.getD i.val (0,0)).1
+  pivot i := Fin.ofNat w (pairs.getD i.val (0,0)).2
+  cover i := coverage.getD i.val none
+
+theorem traceOfRaw_eq_assemble {n w r : Nat} [NeZero n] [NeZero w] [NeZero r]
+    (raw : RawTrace) : (traceOfRaw raw : Trace n w r) =
+      assemble raw (rawPairs w raw) (rawCover n r (rawPairs w raw)) := by
+  rfl
+
 end Brent.PackedRank.Bounded
