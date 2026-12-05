@@ -74,8 +74,7 @@ def finiteMap (n : Nat) : S (σ:=σ) (A:=A) →+* P ⧸ polynomialIdeal J n wher
       rw [map_add,show s+t-(inclusion (trunc n s)+inclusion (trunc n t)) =
         (s-inclusion (trunc n s))+(t-inclusion (trunc n t)) by ring]
       exact Ideal.add_mem _ (trunc_close n s) (trunc_close n t)
-    rw [agrees J n _ _ hp,map_add]
-    rfl
+    rw [agrees J n _ _ hp,map_add] <;> rfl
   map_mul' s t := by
     have hp : s*t-inclusion (trunc n s*trunc n t) ∈ W^n := by
       rw [map_mul,show s*t-inclusion (trunc n s)*inclusion (trunc n t) =
@@ -83,8 +82,7 @@ def finiteMap (n : Nat) : S (σ:=σ) (A:=A) →+* P ⧸ polynomialIdeal J n wher
       exact Ideal.add_mem _
         (Ideal.mul_mem_right _ _ (trunc_close n s))
         (Ideal.mul_mem_left _ _ (trunc_close n t))
-    rw [agrees J n _ _ hp,map_mul]
-    rfl
+    rw [agrees J n _ _ hp,map_mul] <;> rfl
 
 theorem finiteMap_poly (n : Nat) (p : P (σ:=σ) (A:=A)) :
     finiteMap J n (inclusion p) = Ideal.Quotient.mk _ p :=
@@ -155,7 +153,7 @@ without assuming that the coefficient ring is already complete. -/
 theorem rectangular_cofinal {R : Type*} [CommRing R] (I J : Ideal R) (n : Nat) :
     (I ⊔ J)^(n+n) ≤ I^n ⊔ J^n ∧ I^n ⊔ J^n ≤ (I ⊔ J)^n := by
   refine ⟨Ideal.sup_pow_add_le_pow_sup_pow,?_⟩
-  exact sup_le (Ideal.pow_le_pow_left le_sup_left n)
-    (Ideal.pow_le_pow_left le_sup_right n)
+  exact sup_le (Ideal.pow_right_mono le_sup_left n)
+    (Ideal.pow_right_mono le_sup_right n)
 
 end Brent.Formal
