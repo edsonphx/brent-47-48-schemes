@@ -121,12 +121,12 @@ variable (g : EquationSymmetry R α ι)
 theorem ideal_map :
     (brentIdeal R α ι).map (renameEquiv R g.vars).toRingEquiv.toRingHom =
       brentIdeal R α ι := by
-  rw [brentIdeal, Ideal.map_span]
+  simp only [brentIdeal, Ideal.map_span]
   congr 1
   ext z
   constructor
   · rintro ⟨_, ⟨e,rfl⟩, rfl⟩
-    exact ⟨g.eqs e, g.preserves e⟩
+    exact ⟨g.eqs e, (g.preserves e).symm⟩
   · rintro ⟨e,rfl⟩
     refine ⟨equation R α ι (g.eqs.symm e).1
       (g.eqs.symm e).2.1 (g.eqs.symm e).2.2, ⟨g.eqs.symm e,rfl⟩, ?_⟩
@@ -164,9 +164,11 @@ theorem evaluation_comp (d : Decomposition R α ι) (hd : d.Solves) :
     (pointEvaluation d hd).comp g.coordinateEquiv.toRingHom =
       pointEvaluation (g.pullPoint d) (g.pullPoint_solves d hd) := by
   apply Ideal.Quotient.ringHom_ext
-  ext x
-  change eval d.coordinates (rename g.vars x) = eval (g.pullPoint d).coordinates x
-  rw [eval_rename, g.pullPoint_coordinates]
+  apply MvPolynomial.ringHom_ext
+  · intro c
+    simp [RingHom.comp_apply, coordinateEquiv_mk, pointEvaluation]
+  · intro x
+    simp [RingHom.comp_apply, coordinateEquiv_mk, pointEvaluation, pullPoint_coordinates]
 
 end EquationSymmetry
 
@@ -178,6 +180,8 @@ noncomputable def markedLocalEquiv
     (e : A ≃+* B) (ra : A →+* k) (rb : B →+* k)
     (h : rb.comp e.toRingHom = ra) :
     Localization.AtPrime (RingHom.ker ra) ≃+* Localization.AtPrime (RingHom.ker rb) := by
+  letI : (RingHom.ker ra).IsPrime := RingHom.ker_isPrime _
+  letI : (RingHom.ker rb).IsPrime := RingHom.ker_isPrime _
   apply IsLocalization.ringEquivOfRingEquiv _ _ e
   ext y
   constructor

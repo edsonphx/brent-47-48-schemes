@@ -77,3 +77,65 @@ From lean/ using the existing pinned toolchain and dependencies:
     lake env lean Brent/Paper2/Atlas/GammaEquivalence.lean
 
 These are explicit validation instructions, not evidence that any of these commands ran.
+
+## Second ATLAS checkpoint — integral obstruction and actual tangent equality
+
+All additions below are source-level candidates. The local execution environment was
+checked again: no Lean, Lake or Elan; git transport from the container has no DNS.
+The GitHub connector is the repository transport. No proof below has a kernel receipt.
+
+| Obligation | Declaration | Dependencies | Status |
+|---|---|---|---|
+| Integral universal point | Brent.Atlas.universal, universal_solves, evaluate, universal_map_evaluate | CoordinateRing, actual brentIdeal generators | Candidate |
+| Actual integral local ring and residue map | Brent.Paper2.Atlas.integralMark, IntegralBinaryLocalRing, integralResidue, integralResidue_ker, universalIntegral_residue | universal point, Localization.AtPrime, original binary table | Candidate |
+| Weighted integral relation | Brent.Paper2.Atlas.integral_witness, two_mem_ideal_sq, two_mem_residue_sq | binary_cokernel_functional, residual_twice, exact entry_line, jacobianColumn_cast | Candidate; arbitrary residue extensions, no restriction on ramification |
+| First cotangent obstruction in the actual ring | integral_two_mem_maximal_sq | actual residue map and weighted cubic expansion | Candidate; proves 2 in m², NOT 2=0 |
+| Equality of binary tangent and orbit spaces | orbitDifferential_range, coefficient_mem_tangent, binaryOver_tangent_eq_orbit, binaryOver_tangent_lifts | coefficient_differential, rank 2117, orbit rank 139, base change of minors | Candidate |
+| Exact differential kernel dimension (binary) | binaryOver_orbit_kernel_dimension | rank-nullity on the full 142-dimensional parameter space | Candidate; dimension three for all six binary points and any residue extension |
+| First candidate corrections | EquationSymmetry.ideal_map, evaluation_comp, markedLocalEquiv | orientation of image/range witness; explicit polynomial hom extensionality; prime instances | Source review only |
+
+The stronger weighted identity is useful beyond a cotangent bound. For a genuine
+solution d over a ring R with residue map rho to a characteristic-two field,
+let I be an ideal inside ker rho and suppose d is congruent to the integer
+binary representative modulo I. Write delta for the perturbation. The integer
+weights w(e) satisfy
+
+    sum_e w(e) J_int(e,x) = 2 k(x),
+    c = sum_e w(e) F_int(e)/2,   c mod 2 = 1.
+
+The exact expansion of all equations gives
+
+    2 (c + sum_x k(x) delta(x)) = -sum_e w(e) (Q_e(delta)+C_e(delta)).
+
+The parenthesized coefficient is a unit when every residue-nonzero element
+is a unit. Hence 2 belongs to I². This is independent of the characteristic
+of R and permits any field extension of F2. It proves 2 in the square
+of the maximal ideal of the actual integral ordered Brent scheme. It does
+not itself prove 2=0 or exclude ramification index >=2.
+
+The tangent equality also gives a concrete alternate closure route:
+start with the universal solution modulo m. At step n, suppose the solution
+is normalized to the integer binary point modulo m^n. Then 2 lies in
+m^(2n) by the weighted identity. In particular it lies in m^(n+1),
+so the next coefficient is a homogeneous tangent vector in
+m^n/m^(n+1), a vector space over the residue field. Apply the actual
+orbit tangent surjection to each coordinate of this vector space, lift
+the resulting near-identity vertex matrices and term units, and remove
+the perturbation by their inverse action. Repeat. Krull intersection
+then gives 2=0 in the Noetherian local ring. For a DVR the argument
+works with any residue extension and does not require a bound on
+ramification. The square-zero module action and the normalization induction
+are not yet implemented; do not report this outline as a Lean proof.
+
+The manuscript's original regularity route still requires identification
+of A/(2) with the special-fiber local ring and lifting a maximal-ideal
+generator family across the quotient. A proof that a regular local ring
+is a domain (or the alternate normalization induction above) must be
+established rather than assumed. No arbitrary-ramification theorem is
+claimed by this checkpoint.
+
+Additional independent validation targets (after checking first checkpoint):
+    lake env lean Brent/Atlas/Universal.lean
+    lake env lean Brent/Paper2/Atlas/IntegralObstruction.lean
+    lake env lean Brent/Paper2/Atlas/IntegralLocalRing.lean
+    lake env lean Brent/Paper2/Atlas/OrbitTangent.lean
