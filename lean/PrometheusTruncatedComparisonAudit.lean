@@ -1,3 +1,4 @@
+import Brent.Formal.MixedAdicCoefficientComparison
 import Brent.Formal.MixedAdicCompleteness
 import Brent.Formal.PolynomialCoefficientComparison
 import Brent.Formal.CofinalCompletion
@@ -37,3 +38,8 @@ import Brent.Formal.FiniteLocalizationComparison
 #print axioms Brent.Formal.MixedAdicCompleteness.complete_of_coefficient
 #print axioms Brent.Formal.MixedAdicCompleteness.padic_complete
 #print axioms Brent.Formal.MixedAdicCompleteness.padicCompletionEquiv
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.map_kernel
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.reduce_kernel
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.local_maximal
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.compareLevel_compatible
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.completionEquiv
