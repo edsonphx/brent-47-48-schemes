@@ -1,4 +1,5 @@
 import Brent.Paper2.Rank.InverseCertificates.C5.Witness
+import Brent.Paper2.Rank.InverseCertificates.C5.Check00
 
 namespace Brent.Paper2.Rank.InverseCertificates.C5
 open Brent.PackedRank Brent.PackedRank.RightInverse
@@ -46,66 +47,52 @@ private theorem check7 : ∀ i : Fin 8,
       (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (56+i.val)).val)) = true := by
   decide +kernel
 
-private theorem check8 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (64+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check9 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (72+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check10 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (80+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check11 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (88+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check12 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (96+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check13 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (104+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check14 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (112+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check15 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c5) witness
-      (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (120+i.val)).val)) = true := by
+-- Only 69 new rows occur in this last block. Reuse the first
+-- block's proof for the 59 indices wrapped by Fin.ofNat.
+private theorem checkTail : ∀ i : Fin 5,
+    checkRow 2 (binaryOriginal .c5) witness (Fin.ofNat 2117 (2112+i.val)) = true := by
   decide +kernel
 
 theorem checkedBlock16 : ∀ j : Fin 128,
     checkRow 2 (binaryOriginal .c5) witness (Fin.ofNat 2117 (2048+j.val)) = true := by
-  apply RightInverse.all_of_blocks8 _ 16 (by decide)
-  intro k
-  fin_cases k
-  · exact check0
-  · exact check1
-  · exact check2
-  · exact check3
-  · exact check4
-  · exact check5
-  · exact check6
-  · exact check7
-  · exact check8
-  · exact check9
-  · exact check10
-  · exact check11
-  · exact check12
-  · exact check13
-  · exact check14
-  · exact check15
+  intro j
+  have hjlt := j.isLt
+  by_cases hj : j.val < 64
+  · let b : Fin 8 := ⟨j.val / 8, by omega⟩
+    let r : Fin 8 := ⟨j.val % 8, Nat.mod_lt _ (by decide)⟩
+    have hc : ∀ (b : Fin 8) (r : Fin 8),
+        checkRow 2 (binaryOriginal .c5) witness
+          (Fin.ofNat 2117 (2048+(Fin.ofNat 128 (8*b.val+r.val)).val)) = true := by
+      intro b r
+      fin_cases b
+      · exact check0 r
+      · exact check1 r
+      · exact check2 r
+      · exact check3 r
+      · exact check4 r
+      · exact check5 r
+      · exact check6 r
+      · exact check7 r
+    have he : Fin.ofNat 2117 (2048+(Fin.ofNat 128 (8*b.val+r.val)).val)) =
+        Fin.ofNat 2117 (2048+j.val) := by
+      apply Fin.ext
+      change (2048 + (8*(j.val/8)+j.val%8)%128)%2117 =
+        (2048+j.val)%2117
+      have hsum : 8*(j.val/8)+j.val%8 = j.val := by omega
+      rw [hsum, Nat.mod_eq_of_lt hjlt]
+    exact he ▸ hc b r
+  · by_cases htail : j.val < 69
+    · let r : Fin 5 := ⟨j.val-64, by omega⟩
+      have he : Fin.ofNat 2117 (2112+r.val) = Fin.ofNat 2117 (2048+j.val) := by
+        apply Fin.ext
+        change (2112+(j.val-64))%2117 = (2048+j.val)%2117
+        omega
+      exact he ▸ checkTail r
+    · let r : Fin 128 := ⟨j.val-69, by omega⟩
+      have he : Fin.ofNat 2117 (2048+j.val) = Fin.ofNat 2117 (0+r.val) := by
+        apply Fin.ext
+        change (2048+j.val)%2117 = (0+(j.val-69))%2117
+        omega
+      exact he.symm ▸ checkedBlock0 r
 
 end Brent.Paper2.Rank.InverseCertificates.C5
