@@ -256,3 +256,31 @@ item 49's other literal pivots, the independent item 46, the remaining
 catalogue and restricted-geometry items, or gates 54–56. No existing
 production module, release reference, or cache artifact was changed
 by this checkpoint.
+
+
+## Successor checkpoint — original audit item 29
+
+`Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_models`
+is a candidate statement for the original marked integral and special
+fibre local-ring completions at an arbitrary odd prime p. The hypotheses
+are that p is prime, p is not 2, and a selected 2153-square minor of the
+actual scaled integer Jacobian has determinant not divisible by p
+(with injective column selection). The proof retains the translation of
+the original polynomial relation ideal, its reduction mark, the
+localization, exact finite-power quotient comparisons, and compatibility
+of their transition maps.
+
+The two targets are Z_p[[X_1,...,X_151]] and
+F_p[[X_1,...,X_151]], respectively. The former uses the full mixed
+maximal-adic topology. The uncompleted local integers are not identified
+with Z_p. The theorem `exists_fixed_admissibility_minor` supplies a
+nonzero determinant from the known unit-minor witness at 3; the same
+witness works at every odd prime not dividing it. No assertion is made
+about primes for which that chosen minor vanishes modulo p (a different
+minor could be invertible).
+
+The new module is isolated from the prior production import graph.
+`PublicationClosureAudit.lean` now imports it and prints its axioms.
+These are source candidates only; neither elaboration nor kernel
+acceptance has been obtained in this session. No cache artifact, Lake
+configuration, production release, or Cloud job was modified.
