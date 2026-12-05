@@ -47,3 +47,39 @@ The twelve external archives must be supplied byte-for-byte and checked with sha
 The baseline BrentAxiomAudit uses Lean.CollectAxioms across imported Brent declarations (including private helpers), with propext, Classical.choice, Quot.sound only. This does not establish coverage of omitted modules or successful execution. Require a complete module inventory, explicit principal and integral audits, coverage for ATLAS and HELIOS new declarations, and exact commit/pinned toolchain/dependency receipts. Record actual exit and RSS separately. Do not merge other agents' branches. No release acceptance until all obligations pass.
 
 ATLAS owns binary and symmetry items; HELIOS owns rational families and secondary theorem items. Their declarations and provenance must be appended to this matrix with literal/consequence distinction and kernel evidence. No coordination receipt has been obtained yet.
+
+
+## Checkpoint 02 — coefficient maps, field geometry and finite comparison
+
+New source candidates, all pending explicit kernel acceptance:
+* `IntegralPrimeModels.toRat_injective`, `normalized_map_rat`, `actual_local_models`, `actual_rational_model`, `actual_special_model`: explicit localization embedding and original marked point.
+* `IntegralPrimeModels.odd_prime_models`, `three_padic_model`: actual scaled integer Jacobian minor, unit normalization, local integers and coefficient maps to the residue field and p-adic integers. The odd-prime result requires p prime, p != 2, and an actual nondivisible selected 2153-square determinant.
+* `FieldModelGeometry.actual_special_dimension_and_regular`: the actual F3 polynomial local ring, not merely a centered quotient, using the already existing Jacobian rank.
+* `Brent.Formal.TruncatedPolynomialComparison.finiteEquiv`, `compatible` and `rectangular_cofinal`: exact polynomial/series comparison at each finite degree, with arbitrary polynomial relation ideals and cofinal coefficient/variable filtrations.
+
+### Exact arithmetic replay of stored witnesses
+
+The source tables were fetched at the PR head and independently decoded and evaluated using integer modular elimination. Results:
+| Source blob (Git SHA-1) | Order | det mod 3943 | transpose | duplicate row | left inverse |
+|---|---:|---:|---:|---:|---|
+| 711f75bc0fcc4867c5aa5c9887c1a72d37d84809 (ActualAnchorRank84Witness) | 84 | 1785 | 1785 | 0 | pass |
+| ce3caeaf0d384aeb0675158fcae5dc5eb7107a34 (ActualAnchorPhysicalMinorPackedRows) | 172 | 2776 | 2776 | 0 | pass |
+
+The modular products were exact: all integer intermediates were below 2^53. The replay program `lean/ci/replay_publication_minors.mjs` records SHA-256 of its inputs when run in a checkout. This is independent arithmetic on the stored Lean tables, NOT independent regeneration from the archive, NOT a proof of the literal determinant values in Lean, and NOT a fresh archive hash receipt. The existing kernel bindings must still be accepted. Items 39 and 49 have this additional evidence.
+
+### Completion comparison: precise remaining steps
+
+For the actual local integer ring A=Z_(p), set B=A[X_1,...,X_2304]/(centered Brent equations), and m=(p,X)B. Localize B at m. The following sequence proves the desired completion identification mathematically; only the finite polynomial/series comparison and rectangular cofinality are new Lean source candidates so far.
+
+1. Powers of m and the images of (p^n,(X)^n) are cofinal. In a quotient by either family with n>0 the maximal ideal is nilpotent and the residue is F_p. Every element outside m is already invertible in these quotients. Hence localization does not change them.
+2. Modulo p^n the canonical localization of Z at p has the same residue ring as Z_p, namely Z/p^n. This is an isomorphism of coefficient rings, not of Z_(p) with Z_p.
+3. Transport the actual centered polynomial equations modulo p^n and apply the finite polynomial-series equivalence. The all-orders formal coordinate change and its inverse, including all residual zero equations, commute with this reduction. They preserve the variable ideal and its powers because both substitutions are centered.
+4. Consequently each rectangular quotient is naturally isomorphic to (Z/p^n)[[x_1,...,x_151]]/(x)^n; the maps are compatible with changing n. The limit of this system is Z_p[[x_1,...,x_151]]: every monomial coefficient is a compatible sequence of residues in Z/p^n for n larger than its degree. Ring operations are compatible coefficientwise because each convolution coefficient is a finite sum.
+5. For the special fibre and the rational point, the analogous argument uses just the variable powers, giving the complete power-series rings over F3 and Q.
+6. Formalize the finite-level localization, coefficient quotient comparison, and the inverse-limit identifications in Lean; then transfer regularity, dimension and associated graded statements. No claim of actual mixed-characteristic completion or graded/Hilbert kernel acceptance is made yet.
+
+### Trust gates
+
+DPS48ReleaseAudit now explicitly prints axioms of the new public declarations. BrentAxiomAudit directly imports the new modules and fails if any required principal module is missing from its environment inventory; its original three-axiom whitelist is unchanged. This is source-level audit wiring, not an audit receipt. The previous development-candidate and manuscript checks passed for the first PR revision, but were not a kernel receipt for these new changes. The local Lean toolchain remains unavailable. No workflow was manually dispatched and no paid Cloud build requested.
+
+The older conditional comments in Main.lean describe an intermediate composition, not the final public theorem in DPS48Closure. Do not edit that widely imported Lean file just to refresh a comment: that would invalidate dependency cache unnecessarily. The current audit document supersedes that historical status text for the principal release. No other branch was merged.
