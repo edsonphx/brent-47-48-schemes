@@ -2500,5 +2500,14 @@
     "audits": [
       "TessarLoopFrameAudit"
     ]
+  },
+  {
+    "name": "tessar-valuation-frames",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.FixedWords"
+    ],
+    "audits": [
+      "TessarValuationFrameAudit"
+    ]
   }
 ]
