@@ -91,3 +91,7 @@ The older conditional comments in Main.lean describe an intermediate composition
 ## Successor checkpoint: compatible marked quotients
 
 `localizedMap_compatible` and `quotientEquiv_compatible` establish source candidates for naturality under each inclusion of finite quotient ideals. The proof compares the actual ring homomorphisms on the unlocalized ring and invokes the localization universal property. This supplies the transition-map compatibility required for the inverse-limit argument; constructing the limit and the coefficient-wise p-adic identification still requires Lean work. No kernel receipt is claimed.
+
+## Successor checkpoint: prime-power coefficient completion
+
+Added `Brent.Formal.PrimePowerCoefficientComparison`: exact kernels and surjectivity of reduction from the local integers and p-adic integers at every p^n; an isomorphism of their finite coefficient quotients compatible with all transition maps; and a candidate ring equivalence between the maximal-adic completion of the local integers and PadicInt p, using the two actual inverse-limit universal properties. These are separate from the mixed (p,X)-adic polynomial/series comparison, which still needs the joint filtration and marked equation quotient transport. Kernel verification is pending.

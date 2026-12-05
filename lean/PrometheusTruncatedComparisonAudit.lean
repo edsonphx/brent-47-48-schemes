@@ -1,3 +1,4 @@
+import Brent.Formal.PrimePowerCoefficientComparison
 import Brent.Formal.TruncatedPolynomialComparison
 import Brent.Formal.FiniteLocalizationComparison
 
@@ -11,3 +12,9 @@ import Brent.Formal.FiniteLocalizationComparison
 #print axioms Brent.Formal.FiniteLocalizationComparison.quotientEquiv
 #print axioms Brent.Formal.FiniteLocalizationComparison.localizedMap_compatible
 #print axioms Brent.Formal.FiniteLocalizationComparison.quotientEquiv_compatible
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.int_kernel
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.localReduction_kernel
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.padicReduction_kernel
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.coefficientEquiv
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.coefficientEquiv_compatible
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.completionEquiv
