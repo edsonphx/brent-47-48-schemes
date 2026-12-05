@@ -1,6 +1,7 @@
 import Brent.Paper2.Jetrix.ArchiveData
 import Brent.Paper2.Jetrix.TightPacking
 import Brent.Paper2.Jetrix.ConvolutionCache
+import Brent.Paper2.Jetrix.ArchiveChunkReplay
 
 /-! FINITRIX: concrete, independently checkable archive consumer.
 The original integer rows are used at every degree. No regenerated tensor
@@ -128,7 +129,7 @@ theorem tightRowsCheck_sound (a : Array (Array Int))
       dif_neg hk, abs_zero] using tightBound_nonneg d
 
 def checkNode (j : NodeIndex) : Bool :=
-  let a := nodeFactorRows archivedRows (replayPlan j)
+  let a := archiveReplayRows archivedRows (replayPlan j)
   let p := tightPackedFactorRows (nodeFactorAt a)
   tightRowsCheck a && positivePackedCheck (packedFactorAt p)
 
@@ -136,12 +137,13 @@ theorem checkNode_sound (j : NodeIndex) (h : checkNode j = true) :
     NodeBound (factorValue archivedRows (integerNode j)) ∧
     (∀ d : Degree, 0 < d.val →
       packedTensor (factorValue archivedRows (integerNode j)) d.val = 0) := by
-  let a := nodeFactorRows archivedRows (replayPlan j)
+  let a := archiveReplayRows archivedRows (replayPlan j)
   let p := tightPackedFactorRows (nodeFactorAt a)
   have hparts : tightRowsCheck a = true ∧ positivePackedCheck (packedFactorAt p) = true :=
     Bool.and_eq_true_iff.mp h
   have ha : nodeFactorAt a = factorValue archivedRows (integerNode j) :=
-    nodeFactorAt_eq archivedRows (integerNode j) (replayPlan j) (replayPlan_valid j)
+    (archiveReplayRows_eq archivedRows (replayPlan j) archivedRows_higher).trans
+      (nodeFactorAt_eq archivedRows (integerNode j) (replayPlan j) (replayPlan_valid j))
   have hb : TightNodeBound (nodeFactorAt a) := tightRowsCheck_sound a hparts.1
   constructor
   · exact ha ▸ hb.toOriginal

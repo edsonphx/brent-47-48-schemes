@@ -1,0 +1,151 @@
+import Brent.Paper2.Jetrix.ArchiveData
+import Brent.Paper2.Jetrix.HomogeneousResidual
+
+/-! Chunk-local replay of the original signed coefficient archive.
+The specification still uses archiveCoeff. The evaluator visits an
+active archive word once per 384-coordinate chunk and decodes its
+digits in low-to-high order. There is no replacement coefficient data,
+external arithmetic oracle, or assumed layout. -/
+namespace Brent.Paper2.Jetrix
+open Brent
+open scoped BigOperators
+
+/-- Successive low digits of exactly the original zigzag representation. -/
+def decodeChunkList (width : Nat) : Nat → Nat → List Int
+  | 0, _ => []
+  | n+1, w =>
+    decodeSigned (w % (2^width)) :: decodeChunkList width n (w >>> width)
+
+/-- Each streamed digit is the original arbitrary-index digit. -/
+theorem decodeChunkList_get (width n w k : Nat) (hk : k < n) :
+    (decodeChunkList width n w)[k]? =
+      some (decodeSigned ((w >>> (width*k)) % (2^width))) := by
+  induction n generalizing w k with
+  | zero => omega
+  | succ n ih =>
+    cases k with
+    | zero => simp [decodeChunkList]
+    | succ k =>
+      simp only [decodeChunkList, List.getElem?_cons_succ]
+      rw [ih (w >>> width) k (by omega), Nat.mul_succ,
+        Nat.add_comm (width*k) width, Nat.shiftRight_add]
+
+def decodeChunk (width word : Nat) : Array Int :=
+  (decodeChunkList width 384 word).toArray
+
+theorem decodeChunk_getD (width word : Nat) (k : Fin 384) :
+    (decodeChunk width word).getD k.val 0 =
+      decodeSigned ((word >>> (width*k.val)) % (2^width)) := by
+  simp only [decodeChunk, Array.getD_eq_getD_getElem?, List.getElem?_toArray,
+    decodeChunkList_get width 384 word k.val k.isLt, Option.getD_some]
+
+/-- A zero-weight row need not be decoded. The equality proof below
+covers arbitrary plans, including ones that retain zero-weight rows. -/
+def archiveChunkRows (w : NodePlan) (d : Degree) (ch : Fin 6) :
+    Array (Array Int) :=
+  Array.ofFn (fun i : Fin (words d.val).length =>
+    if w.weightAt d i = 0 then #[] else
+      decodeChunk (storageWidth d.val) (archiveWord d.val i.val ch.val))
+
+theorem archiveChunkRows_getD (w : NodePlan) (d : Degree) (ch : Fin 6)
+    (i : Fin (words d.val).length) :
+    (archiveChunkRows w d ch).getD i.val #[] =
+      if w.weightAt d i = 0 then #[] else
+        decodeChunk (storageWidth d.val) (archiveWord d.val i.val ch.val) := by
+  simp only [archiveChunkRows, Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
+    dif_pos i.isLt, Option.getD_some]
+
+/-- Materialize only one degree/chunk at a time. The original row and
+weight are shared across all 384 coordinates of this chunk. -/
+def archiveChunkFactorRow (w : NodePlan) (d : Degree) (ch : Fin 6) :
+    Array Int :=
+  let active := w.active d
+  let weights := Array.ofFn (w.weightAt d)
+  let rows := archiveChunkRows w d ch
+  Array.ofFn (fun k : Fin 384 =>
+    ∑ i ∈ active, (rows.getD i.val #[]).getD k.val 0 * weights.getD i.val 0)
+
+theorem archiveChunkFactorRow_getD (w : NodePlan) (d : Degree)
+    (ch : Fin 6) (k : Fin 384) :
+    (archiveChunkFactorRow w d ch).getD k.val 0 =
+      ∑ i ∈ w.active d,
+        archiveCoeff d.val i.val (384*ch.val+k.val) * w.weightAt d i := by
+  have he : (archiveChunkFactorRow w d ch).getD k.val 0 =
+      ∑ i ∈ w.active d,
+        ((archiveChunkRows w d ch).getD i.val #[]).getD k.val 0 *
+          w.weightAt d i := by
+    simp only [archiveChunkFactorRow, Array.getD_eq_getD_getElem?,
+      Array.getElem?_ofFn, dif_pos k.isLt, Option.getD_some]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [dif_pos i.isLt, Option.getD_some]
+  rw [he]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [archiveChunkRows_getD]
+  by_cases hz : w.weightAt d i = 0
+  · simp [hz]
+  · rw [if_neg hz, decodeChunk_getD]
+    have hk := k.isLt
+    have hdiv : (384*ch.val+k.val)/384 = ch.val := by omega
+    have hmod : (384*ch.val+k.val)%384 = k.val := by omega
+    simp only [archiveCoeff, archiveDigit, hdiv, hmod]
+
+/-- Reassemble the original 2304-coordinate factor row, with no
+change of summand, mode, matrix entry, or monomial order. -/
+def archiveDegreeRow (w : NodePlan) (d : Degree) : Array Int :=
+  let chunks := Array.ofFn (archiveChunkFactorRow w d)
+  Array.ofFn (fun j : Fin 2304 =>
+    (chunks.getD (j.val/384) #[]).getD (j.val%384) 0)
+
+theorem archiveDegreeRow_getD (c : JetRows) (w : NodePlan) (d : Degree)
+    (x : V) (hc : ∀ i x,
+      c d i x = archiveCoeff d.val i.val (variableNumber 48 x).val) :
+    (archiveDegreeRow w d).getD (variableNumber 48 x).val 0 =
+      factorValueWithPlan c w d x := by
+  let j := variableNumber 48 x
+  have hjlt : j.val < 2304 := j.isLt
+  let ch : Fin 6 := ⟨j.val/384, by omega⟩
+  let k : Fin 384 := ⟨j.val%384, Nat.mod_lt _ (by decide)⟩
+  have hj : 384*ch.val+k.val = j.val := by
+    change 384*(j.val/384)+j.val%384 = j.val
+    omega
+  change (archiveDegreeRow w d).getD j.val 0 = _
+  have hget : (archiveDegreeRow w d).getD j.val 0 =
+      (archiveChunkFactorRow w d ch).getD k.val 0 := by
+    have hch : j.val/384 < 6 := ch.isLt
+    simp only [archiveDegreeRow, Array.getD_eq_getD_getElem?,
+      Array.getElem?_ofFn, dif_pos j.isLt, dif_pos hch, Option.getD_some]
+  rw [hget, archiveChunkFactorRow_getD, hj]
+  unfold factorValueWithPlan
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [hc i x]
+
+/-- Degree zero and one retain their original small-table accessors;
+only higher degrees use the streamed archive representation. -/
+def archiveReplayRows (c : JetRows) (w : NodePlan) : Array (Array Int) :=
+  Array.ofFn (fun d : Degree =>
+    if 2 ≤ d.val then archiveDegreeRow w d else factorRowWithPlan c w d)
+
+theorem archiveReplayRows_eq (c : JetRows) (w : NodePlan)
+    (hc : ∀ (d : Degree) (i : Fin (words d.val).length) (x : V),
+      2 ≤ d.val →
+      c d i x = archiveCoeff d.val i.val (variableNumber 48 x).val) :
+    nodeFactorAt (archiveReplayRows c w) = nodeFactorAt (nodeFactorRows c w) := by
+  funext d x
+  simp only [nodeFactorAt, archiveReplayRows, nodeFactorRows,
+    Array.getD_eq_getD_getElem?, Array.getElem?_ofFn, dif_pos d.isLt,
+    Option.getD_some]
+  by_cases hd : 2 ≤ d.val
+  · rw [if_pos hd]
+    have h := (archiveDegreeRow_getD c w d x (fun i y => hc d i y hd)).trans
+      (factorRowWithPlan_getD c w d x).symm
+    simpa only [Array.getD_eq_getD_getElem?] using h
+  · rw [if_neg hd]
+
+end Brent.Paper2.Jetrix
+
+#print axioms Brent.Paper2.Jetrix.decodeChunkList_get
+#print axioms Brent.Paper2.Jetrix.archiveChunkFactorRow_getD
+#print axioms Brent.Paper2.Jetrix.archiveReplayRows_eq
