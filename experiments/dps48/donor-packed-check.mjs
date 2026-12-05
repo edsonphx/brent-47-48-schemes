@@ -1,5 +1,5 @@
 // Independent exact experiment, NOT a Lean kernel receipt.
-// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored|--matrix-only] [--cap=160] [--no-offset]
+// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored|--matrix-only] [--cap=160] [--no-offset] [--full-box]
 // Extracts audited source formulas; rejects unsupported syntax and structural drift.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -90,7 +90,7 @@ function build(src,factored=true,compact=factored){
   return {nodes:nodes.filter(n=>reached.has(n.id)),outs,internProducts,internHits};
 }
 function exactPoint(model,coords){const values=new Map();for(const n of model.nodes){const a=values.get(n.a?.id),b=values.get(n.b?.id);values.set(n.id,n.typ==="c"?n.a:n.typ==="v"?coords[n.a]:n.typ==="+"?a+b:n.typ==="-"?a-b:a*b)}return model.outs.filter(o=>values.get(o.n.id)!==0n).length}
-function evaluate(model,cap=128,useOffsets=true){
+function evaluate(model,cap=160,useOffsets=true,useWidths=true,forcedOrder=null){
   const start=Date.now(),{nodes,outs}=model,deg=[0,1,2,3].map(i=>Math.max(...outs.map(o=>o.n.deg[i]))),sp=new Map(),L=new Map(),M=new Map(),C=new Map();
   const abs=x=>x<0n?-x:x;
   const min=(a,b)=>a<b?a:b;
@@ -162,9 +162,48 @@ function evaluate(model,cap=128,useOffsets=true){
   const bits=Math.max(1,bound.toString(2).length);
   const frontier=new Set(),vis=new Set();function visit(n){if(vis.has(n.id))return;vis.add(n.id);if(sp.has(n.id)){frontier.add(n.id);return}visit(n.a);visit(n.b)}outs.forEach(o=>visit(o.n));
   const active=nodes.filter(n=>vis.has(n.id)),perm=a=>a.length===0?[[]]:a.flatMap((x,i)=>perm(a.filter((_,j)=>i!==j)).map(p=>[x,...p]));
-  function strideFor(order){const st=[0,0,0,0];let k=1;for(const i of order){st[i]=k;k*=deg[i]+1}return st}
-  function score(st){const span=n=>1+n.deg.reduce((s,d,i)=>s+d*st[i],0);return active.filter(n=>!frontier.has(n.id)&&n.typ==="*").reduce((s,n)=>s+span(n.a)*span(n.b),0)}
-  const order=cap===0?[0,1,2,3]:perm([0,1,2,3]).sort((a,b)=>score(strideFor(a))-score(strideFor(b)))[0],strides=strideFor(order);
+  // Bound each expression's support by an exponent box. Translating
+  // an output's support by its lower corner preserves exponent
+  // differences. Mixed-radix strides based on maximum output widths
+  // are injective on every individual output, even if they are not
+  // injective on the entire union of output boxes.
+  // Intermediate collisions are harmless: evaluation remains a ring
+  // homomorphism, and only the final support needs injectivity.
+  const boxes=new Map();
+  for(const n of nodes){
+    const p=sp.get(n.id);let lo,hi;
+    if(p){
+      lo=[Infinity,Infinity,Infinity,Infinity];hi=[0,0,0,0];
+      for(const k of p.keys()){
+        for(let i=0;i<4;i++){
+          const e=Math.floor(k/32**i)%32;
+          if(e<lo[i])lo[i]=e;
+          if(e>hi[i])hi[i]=e;
+        }
+      }
+      if(!p.size)lo=[0,0,0,0];
+    }else{
+      const a=boxes.get(n.a.id),b=boxes.get(n.b.id);
+      lo=a.lo.map((v,i)=>n.typ==="*"?v+b.lo[i]:Math.min(v,b.lo[i]));
+      hi=a.hi.map((v,i)=>n.typ==="*"?v+b.hi[i]:Math.max(v,b.hi[i]));
+    }
+    boxes.set(n.id,{lo,hi});
+  }
+  const widths=useWidths?[0,1,2,3].map(i=>Math.max(...outs.map(o=>{const b=boxes.get(o.n.id);return b.hi[i]-b.lo[i]}))):deg.slice();
+  function strideFor(order){const st=[0,0,0,0];let k=1;for(const i of order){st[i]=k;k*=widths[i]+1}return st}
+  function score(st){const span=n=>{const b=boxes.get(n.id);return 1+b.hi.reduce((s,d,i)=>s+(useWidths?d-b.lo[i]:n.deg[i])*st[i],0)};return active.filter(n=>!frontier.has(n.id)&&n.typ==="*").reduce((s,n)=>s+span(n.a)*span(n.b),0)}
+  // Empirically faster order for this particular donor certificate.
+  // This is a performance choice only, not an assumption in the proof.
+  const order=forcedOrder??(cap===0?[0,1,2,3]:perm([0,1,2,3]).sort((a,b)=>score(strideFor(a))-score(strideFor(b)))[0]),strides=strideFor(order);
+  if(order.length!==4||new Set(order).size!==4||order.some(i=>!Number.isInteger(i)||i<0||i>3))throw Error("invalid variable order");
+  // Check a sufficient injectivity inequality for each output box.
+  for(const o of outs){
+    const box=boxes.get(o.n.id);let lowerSpan=0;
+    for(const i of order){
+      if(strides[i]<=lowerSpan)throw Error("non-injective output encoding");
+      lowerSpan+=(box.hi[i]-box.lo[i])*strides[i];
+    }
+  }
   const references=new Map();for(const n of active)if(!frontier.has(n.id))for(const a of [n.a,n.b])references.set(a.id,(references.get(a.id)||0)+1);for(const o of outs)references.set(o.n.id,(references.get(o.n.id)||0)+1);
   const setupMs=Date.now()-start,t=Date.now(),values=new Map();
   // Store the exact integer as mantissa * B^offset. This extracts only
@@ -199,21 +238,23 @@ function evaluate(model,cap=128,useOffsets=true){
     }
   }
   const failed=outs.filter(o=>values.get(o.n.id)!==0n).map(o=>[o.entry,o.s,o.r]),support=[...new Set(outs.map(o=>`${o.s},${o.r}`))].sort();
-  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,internProducts:model.internProducts,internHits:model.internHits,smallProducts,packedMultiplications:mult,unitProducts,shifts,useOffsets,setupMs,evaluationMs:Date.now()-t,failed};
+  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,widths,useWidths,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),outputSpanBits:bits*widths.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,internProducts:model.internProducts,internHits:model.internHits,smallProducts,packedMultiplications:mult,unitProducts,shifts,useOffsets,setupMs,evaluationMs:Date.now()-t,failed};
 }
 const root=fileURLToPath(new URL("../../",import.meta.url));
 const src=Object.fromEntries(names.map(f=>[f,readFileSync(resolve(root,"lean/Brent/Paper2/Nonlinear/"+f+".lean"),"utf8")]));
 const baseline=process.argv.includes("--baseline");
 const factored=!baseline&&!process.argv.includes("--unfactored");
 const capArg=process.argv.find(s=>s.startsWith("--cap="));
-const cap=baseline?0:capArg?Number(capArg.slice(6)):128;
+const cap=baseline?0:capArg?Number(capArg.slice(6)):(process.argv.includes("--full-box")?128:160);
 if(!Number.isSafeInteger(cap)||cap<0||cap>2048||(!baseline&&cap===0))throw Error("invalid cap");
 const compact=factored&&!process.argv.includes("--matrix-only");
 const model=build(src,factored,compact);
 const negative={...src,SourceGraphScalars:src.SourceGraphScalars.replace("-4*b.A*b.T*b.z","-3*b.A*b.T*b.z")};
 if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative,factored,compact),[2n,3n,5n,7n])===0)throw Error("negative control failed");
 const useOffsets=!baseline&&!process.argv.includes("--no-offset");
-const result=evaluate(model,cap,useOffsets);
-const negResult=evaluate(build(negative,factored,compact),cap,useOffsets);
+const useWidths=!baseline&&!process.argv.includes("--full-box");
+const order=compact&&useWidths?[2,3,1,0]:null;
+const result=evaluate(model,cap,useOffsets,useWidths,order);
+const negResult=evaluate(build(negative,factored,compact),cap,useOffsets,useWidths,order);
 console.log(JSON.stringify({...result,factored,compact,negativeControlFailures:negResult.failed.length},null,2));
 if(result.failed.length||result.checks!==164||result.supportSize!==17||!negResult.failed.length||(!baseline&&cap>=128&&BigInt(result.bound)>=50000000n)||(factored&&cap>=128&&result.packedMultiplications>=2000)||(compact&&result.dagNodes>=3000))process.exitCode=1;
