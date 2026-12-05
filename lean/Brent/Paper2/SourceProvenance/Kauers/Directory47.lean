@@ -7,7 +7,7 @@ import Brent.Paper2.SourceProvenance.Kauers.Directory47_3
 Kauers /47/ audit. Each table is separately bound to a concrete
 symmetry word. The original HTTP directory snapshot and x47 collection
 are not asserted by this theorem. -/
-namespace Brent.Paper2.Originix.Kauers
+namespace Brent.Paper2.SourceProvenance.Kauers
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
 open Brent.Paper2.SymmetryClassification.Catalogue
 
@@ -92,4 +92,4 @@ theorem directory47_counts :
     (Finset.univ.filter (fun i : Directory47Index =>
       directory47Representative i = .c3)).card = 1 := by decide +kernel
 
-end Brent.Paper2.Originix.Kauers
+end Brent.Paper2.SourceProvenance.Kauers

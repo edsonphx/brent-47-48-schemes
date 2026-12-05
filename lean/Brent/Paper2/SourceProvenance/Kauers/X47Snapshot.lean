@@ -7,7 +7,7 @@ so the generic coverage proof never enumerates 99,101 injectivity checks.
 The external exact replay binds these definitions to the source bytes. -/
 namespace Brent.Paper2.CatalogueExtension
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
-open Brent.Paper2.SymmetryClassification.Catalogue Brent.Paper2.Originix.Kauers
+open Brent.Paper2.SymmetryClassification.Catalogue Brent.Paper2.SourceProvenance.Kauers
 
 def x47SnapshotDigit (i : Fin 99101) (s : Term47) : Term47 :=
   let block := x47SnapshotBlocks.getD (i.val / 1024) #[]

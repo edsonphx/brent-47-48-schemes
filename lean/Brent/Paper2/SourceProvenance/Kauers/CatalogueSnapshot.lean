@@ -7,7 +7,7 @@ below certify the exact four canonical tensors and their symmetry words.
 No assertion about TLS authentication or a successful kernel run. -/
 namespace Brent.Paper2.CatalogueExtension
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
-open Brent.Paper2.SymmetryClassification.Catalogue Brent.Paper2.Originix.Kauers
+open Brent.Paper2.SymmetryClassification.Catalogue Brent.Paper2.SourceProvenance.Kauers
 set_option Elab.async false
 
 namespace Canonical0

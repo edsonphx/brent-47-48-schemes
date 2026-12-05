@@ -1,6 +1,6 @@
 import Brent.Paper2.SourceProvenance.Kauers.Core
 
-namespace Brent.Paper2.Originix.Kauers
+namespace Brent.Paper2.SourceProvenance.Kauers
 open Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
 open Brent.Paper2.SymmetryClassification.Catalogue
 
@@ -194,4 +194,4 @@ theorem integral_geometry :
 
 end K18
 
-end Brent.Paper2.Originix.Kauers
+end Brent.Paper2.SourceProvenance.Kauers

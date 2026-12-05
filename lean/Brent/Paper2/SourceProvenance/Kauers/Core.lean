@@ -3,7 +3,7 @@ import Brent.Paper2.SymmetryClassification.Catalogue.IntegralTransport
 /-! Source-independent transport for an explicit rank-47 catalogue
 certificate. The finite checks are separate from this proof: no rank
 fingerprint, assumed tensor identity or external oracle is used. -/
-namespace Brent.Paper2.Originix.Kauers
+namespace Brent.Paper2.SourceProvenance.Kauers
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
 open Brent.Paper2.SymmetryClassification.Catalogue
 
@@ -103,4 +103,4 @@ theorem source_integral_geometry {d : BinaryTable} {p : BinaryPoint}
     matched_integer_dimension p d h.symm (source_solves h),
     matched_integer_regular p d h.symm (source_solves h)⟩
 
-end Brent.Paper2.Originix.Kauers
+end Brent.Paper2.SourceProvenance.Kauers
