@@ -1,5 +1,7 @@
 import Brent.Paper2.Nonlinear.DonorPackedFlat
 import Brent.Paper2.Nonlinear.DonorPackedTight
+import Brent.Paper2.Nonlinear.DonorPackedLive
+import Brent.Paper2.Nonlinear.DonorPackedCanonical
 
 /-! Global two-pass replay. First intern all physical roots under the
 coefficient-bound algebra. Then choose one common radix, replay all
@@ -159,7 +161,7 @@ theorem checkList_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
       exact checkAt_sound x bits t hh.1
     · exact ih hh.2 u hmem
 
-def checkForest (ts : List Tree) : Bool :=
+def checkForestRetained (ts : List Tree) : Bool :=
   let g := topology ts
   let ss := g.1.map (DonorPackedFlat.read summaries g.2)
   let bits := commonBits ss
@@ -167,13 +169,57 @@ def checkForest (ts : List Tree) : Bool :=
   let vs := g.1.map (DonorPackedFlat.read (DonorPackedFlat.packing bits) p)
   checkList bits ss vs
 
-theorem checkForest_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
-    (ts : List Tree) (h : checkForest ts = true) :
+theorem checkForestRetained_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
+    (ts : List Tree) (h : checkForestRetained ts = true) :
     ∀ t ∈ ts, DonorPackedTree.evaluate x t = 0 := by
   change checkList (commonBits (summaryForest ts).1) (summaryForest ts).1
     (sharedPacked (commonBits (summaryForest ts).1) ts) = true at h
   rw [summaryForest_sound, sharedPacked_sound] at h
   exact checkList_sound x _ ts h
+
+/-- Replay the original topology, retaining only values with remaining
+consumers. Missing references are rejected, never interpreted as zero. -/
+def checkForestLive (ts : List Tree) : Bool :=
+  let g := topology ts
+  let ss := g.1.map (DonorPackedFlat.read summaries g.2)
+  let bits := commonBits ss
+  match DonorPackedLive.replay (DonorPackedFlat.packing bits) g.1 g.2 with
+  | none => false
+  | some vs => checkList bits ss vs
+
+theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
+    (ts : List Tree) (h : checkForestLive ts = true) :
+    ∀ t ∈ ts, DonorPackedTree.evaluate x t = 0 := by
+  let g := topology ts
+  let ss := (summaryForest ts).1
+  let bits := commonBits ss
+  change (match DonorPackedLive.replay (DonorPackedFlat.packing bits) g.1 g.2 with
+    | none => false
+    | some vs => checkList bits ss vs) = true at h
+  cases he : DonorPackedLive.replay (DonorPackedFlat.packing bits) g.1 g.2 with
+  | none => simp [he] at h
+  | some vs =>
+    have hp := DonorPackedLive.replay_sound (DonorPackedFlat.packing bits) g.1 g.2 vs he
+    have hv : vs = ts.map (DonorPackedTree.packedBits bits) :=
+      hp.trans (sharedPacked_sound bits ts)
+    have hh : checkList bits (ts.map ofTree) (ts.map (DonorPackedTree.packedBits bits)) = true := by
+      simpa only [he,hv,ss,summaryForest_sound] using h
+    exact checkList_sound x bits ts hh
+
+def canonicalRoots (ts : List Tree) : List Tree :=
+  ts.map (fun t => (DonorPackedCanonical.normalize t).2)
+
+def checkForest (ts : List Tree) : Bool :=
+  checkForestLive (canonicalRoots ts)
+
+theorem checkForest_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
+    (ts : List Tree) (h : checkForest ts = true) :
+    ∀ t ∈ ts, DonorPackedTree.evaluate x t = 0 := by
+  intro t ht
+  have hm : (DonorPackedCanonical.normalize t).2 ∈ canonicalRoots ts :=
+    List.mem_map.mpr ⟨t,ht,rfl⟩
+  have hz := checkForestLive_sound x (canonicalRoots ts) h _ hm
+  exact (DonorPackedCanonical.normalize_sound x t).symm.trans hz
 
 structure Statistics where
   roots : Nat
@@ -186,7 +232,7 @@ structure Statistics where
 /-- Diagnostic counts, not proof assumptions. Every multiplication is
 counted once in the packed graph, even if it has many consumers. -/
 def statistics (ts : List Tree) : Statistics :=
-  let g := topology ts
+  let g := topology (canonicalRoots ts)
   let bits := commonBits (g.1.map (DonorPackedFlat.read summaries g.2))
   ⟨ts.length, g.2.size, g.2.size, bits,
     g.2.foldl (fun n c => match c.key with | .mul _ _ => n+1 | _ => n) 0⟩
