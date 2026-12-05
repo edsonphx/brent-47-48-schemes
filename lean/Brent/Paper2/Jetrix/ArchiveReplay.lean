@@ -39,10 +39,38 @@ theorem archived_coordinate_order :
 /-- Evaluate the ten node coordinates once and traverse the exact
 monomial list once per degree. The arrays have no externally supplied
 weights and no independently chosen monomial ordering. -/
+/-- A zero coordinate annihilates the entire monomial. Stop before
+recursing into the remaining factors; do not change the word order. -/
+def sparseWordValue (z : Transverse → Int) : List Transverse → Int
+  | [] => 1
+  | i :: w =>
+    let a := z i
+    if a = 0 then 0 else a * sparseWordValue z w
+
+theorem sparseWordValue_eq (z : Transverse → Int) (w : List Transverse) :
+    sparseWordValue z w = wordValue z w := by
+  induction w with
+  | nil => rfl
+  | cons i w ih =>
+    by_cases h : z i = 0
+    · simp [sparseWordValue, wordValue, h]
+    · simp [sparseWordValue, wordValue, h, ih]
+
+/-- Select the simplex word once, not once for each of its ten
+coordinate counts. The exact integer node remains the specification. -/
+def replayCoordinates (j : NodeIndex) : Array Int :=
+  let w := nodeWord j
+  Array.ofFn (fun i : Transverse => (w.count i : Int))
+
+theorem replayCoordinates_getD (j : NodeIndex) (i : Transverse) :
+    (replayCoordinates j).getD i.val 0 = integerNode j i := by
+  simp only [replayCoordinates, Array.getD_eq_getD_getElem?,
+    Array.getElem?_ofFn, dif_pos i.isLt, Option.getD_some, integerNode, node]
+
 def replayWeights (j : NodeIndex) : Array (Array Int) :=
-  let z := Array.ofFn (integerNode j)
+  let z := replayCoordinates j
   Array.ofFn (fun d : Degree =>
-    (words d.val).toArray.map (wordValue (fun i => z.getD i.val 0)))
+    (words d.val).toArray.map (sparseWordValue (fun i => z.getD i.val 0)))
 
 def replayWeight (w : Array (Array Int)) (d : Degree)
     (i : Fin (words d.val).length) : Int :=
@@ -52,11 +80,10 @@ theorem replayWeight_eq (j : NodeIndex) (d : Degree)
     (i : Fin (words d.val).length) :
     replayWeight (replayWeights j) d i = wordValue (integerNode j) (wordAt d i) := by
   have hz : (fun k : Transverse =>
-      (Array.ofFn (integerNode j)).getD k.val 0) = integerNode j := by
-    funext k
-    simp only [Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
-      dif_pos k.isLt, Option.getD_some]
-  simp [replayWeight, replayWeights, wordAt, List.get_eq_getElem, d.isLt, i.isLt, hz]
+      (replayCoordinates j).getD k.val 0) = integerNode j :=
+    funext (replayCoordinates_getD j)
+  simp [replayWeight, replayWeights, wordAt, List.get_eq_getElem,
+    d.isLt, i.isLt, hz, sparseWordValue_eq]
 
 def replayPlan (j : NodeIndex) : NodePlan :=
   let w := replayWeights j
@@ -166,6 +193,8 @@ def archiveBlockCheck (d b n : Nat) : Bool :=
 end Brent.Paper2.Jetrix
 
 #print axioms Brent.Paper2.Jetrix.archived_coordinate_order
+#print axioms Brent.Paper2.Jetrix.sparseWordValue_eq
+#print axioms Brent.Paper2.Jetrix.replayCoordinates_getD
 #print axioms Brent.Paper2.Jetrix.replayPlan_valid
 #print axioms Brent.Paper2.Jetrix.tightRowsCheck_sound
 #print axioms Brent.Paper2.Jetrix.checkNode_sound
