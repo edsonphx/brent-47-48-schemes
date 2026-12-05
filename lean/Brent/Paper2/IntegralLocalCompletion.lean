@@ -57,29 +57,52 @@ theorem evalAtZero_X (x : IntegralVariables) :
     evalAtZero (MvPolynomial.X x) = 0 := by
   simp [evalAtZero]
 
+theorem sub_const_mem_variables (p : IntegralPolynomial) :
+    p - MvPolynomial.C (MvPolynomial.coeff 0 p) ∈
+      MvPolynomial.idealOfVars IntegralVariables Integral.R0 := by
+  classical
+  rw [MvPolynomial.idealOfVars, Set.range_eq_image,
+    MvPolynomial.mem_ideal_span_X_image]
+  intro d hd
+  by_contra h
+  have hd0 : d = 0 := by
+    apply Finsupp.ext
+    intro i
+    by_contra hi
+    exact h ⟨i, Finset.mem_univ i, hi⟩
+  subst d
+  have hc : (p - MvPolynomial.C (MvPolynomial.coeff 0 p)).coeff 0 = 0 := by
+    simp
+  exact (MvPolynomial.mem_support_iff.mp hd) hc
+
 theorem evalAtZero_eq_coeff_zero (p : IntegralPolynomial) :
     evalAtZero p = MvPolynomial.coeff 0 p := by
-  classical
-  rw [p.as_sum]
-  simp [evalAtZero, MvPolynomial.eval₂_monomial]
+  have hV : MvPolynomial.idealOfVars IntegralVariables Integral.R0 ≤
+      RingHom.ker evalAtZero := by
+    rw [MvPolynomial.idealOfVars, Ideal.span_le]
+    rintro _ ⟨i, rfl⟩
+    simp [evalAtZero]
+  have hrest : evalAtZero
+      (p - MvPolynomial.C (MvPolynomial.coeff 0 p)) = 0 :=
+    hV (sub_const_mem_variables p)
+  calc
+    evalAtZero p =
+        evalAtZero (MvPolynomial.C (MvPolynomial.coeff 0 p) +
+          (p - MvPolynomial.C (MvPolynomial.coeff 0 p))) := by
+            congr 1
+            ring
+    _ = evalAtZero (MvPolynomial.C (MvPolynomial.coeff 0 p)) +
+        evalAtZero (p - MvPolynomial.C (MvPolynomial.coeff 0 p)) := map_add _ _ _
+    _ = MvPolynomial.coeff 0 p := by simp [hrest]
 
 theorem evalAtZero_ker :
     RingHom.ker evalAtZero = MvPolynomial.idealOfVars IntegralVariables Integral.R0 := by
   apply le_antisymm
   · intro p hp
-    rw [MvPolynomial.idealOfVars, Set.range_eq_image,
-      MvPolynomial.mem_ideal_span_X_image]
-    intro d hd
-    by_contra h
-    have hd0 : d = 0 := by
-      apply Finsupp.ext
-      intro i
-      by_contra hi
-      exact h ⟨i, Finset.mem_univ i, hi⟩
-    subst d
     have hc : MvPolynomial.coeff 0 p = 0 := by
       simpa [evalAtZero_eq_coeff_zero] using hp
-    exact (MvPolynomial.mem_support_iff.mp hd) hc
+    have hv := sub_const_mem_variables p
+    simpa [hc] using hv
   · rw [MvPolynomial.idealOfVars, Ideal.span_le]
     rintro _ ⟨i, rfl⟩
     simp [evalAtZero]
