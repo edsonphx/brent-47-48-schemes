@@ -111,17 +111,14 @@ theorem fold_unpack (bits : Nat) (t : Tree) :
   | add a b ha hb =>
     change unpack ((2:ℤ)^bits) (add bits
       (DonorPackedFlat.fold (packing bits) a) (DonorPackedFlat.fold (packing bits) b)) = _
-    rw [unpack_add,ha,hb]
-    rfl
+    rw [unpack_add,ha,hb] <;> rfl
   | sub a b ha hb =>
     change unpack ((2:ℤ)^bits) (sub bits
       (DonorPackedFlat.fold (packing bits) a) (DonorPackedFlat.fold (packing bits) b)) = _
-    rw [unpack_sub,ha,hb]
-    rfl
+    rw [unpack_sub,ha,hb] <;> rfl
   | mul a b ha hb =>
     change unpack ((2:ℤ)^bits) (mul
       (DonorPackedFlat.fold (packing bits) a) (DonorPackedFlat.fold (packing bits) b)) = _
-    rw [unpack_mul,ha,hb]
-    rfl
+    rw [unpack_mul,ha,hb] <;> rfl
 
 end Brent.Paper2.Nonlinear.DonorPackedFast
