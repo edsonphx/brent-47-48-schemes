@@ -116,8 +116,10 @@ theorem markIdeal_eq :
   · apply sup_le
     · rw [MvPolynomial.idealOfVars, Ideal.span_le]
       rintro _ ⟨i, rfl⟩
+      change markPolynomial (MvPolynomial.X i) = 0
       simp [markPolynomial, evalAtZero]
     · rw [Ideal.span_singleton_le_iff_mem]
+      change markPolynomial (MvPolynomial.C (3 : Integral.R0)) = 0
       simp [markPolynomial, evalAtZero, Integral.rho3_intCast]
 
 theorem markIdeal_isMaximal : markIdeal.IsMaximal :=
