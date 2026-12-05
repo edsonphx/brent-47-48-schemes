@@ -17,7 +17,11 @@ private theorem formal_eq_denote (p : S) :
     formal p = DonorSparseInteger.denote (MvPolynomial.X : Fin 6 → P) p := by
   have h : MvPolynomial.eval₂Hom (Int.castRingHom P)
       (MvPolynomial.X : Fin 6 → P) = RingHom.id P := by
-    ext <;> simp
+    apply MvPolynomial.ringHom_ext
+    · intro r
+      rw [MvPolynomial.hom_C, MvPolynomial.hom_C]
+    · intro i
+      simp
   simpa only [h, RingHom.id_apply] using
     eval_formal (MvPolynomial.X : Fin 6 → P) p
 
@@ -44,7 +48,7 @@ private theorem formal_rawMul (p q : S) :
 def projectExp (e : Exponent) : Exponent :=
   ⟨0, 0, e.c, e.d, 0, 0⟩
 
-def projectIndex (d : E) : E :=
+noncomputable def projectIndex (d : E) : E :=
   exponent ⟨0, 0, d 2, d 3, 0, 0⟩
 
 def projectTerm (t : Term) : Term :=
