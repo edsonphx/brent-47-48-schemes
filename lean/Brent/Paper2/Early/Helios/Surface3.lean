@@ -55,6 +55,30 @@ theorem fixed_w (a : Entry) (s : Terms) (hs : s ∉ support) :
     fin_cases i <;> fin_cases j <;> decide +kernel
   simpa only [hs, if_false] using hh s
 
+theorem zero_u (a : Entry) (s : Terms) :
+    zeroAnchorCheck Lwh.family Chart3.family Lwh.family.u Chart3.family.u s a = true := by
+  have hh : ∀ s : Terms,
+      zeroAnchorCheck Lwh.family Chart3.family Lwh.family.u Chart3.family.u s a = true := by
+    rcases a with ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;> decide +kernel
+  exact hh s
+
+theorem zero_v (a : Entry) (s : Terms) :
+    zeroAnchorCheck Lwh.family Chart3.family Lwh.family.v Chart3.family.v s a = true := by
+  have hh : ∀ s : Terms,
+      zeroAnchorCheck Lwh.family Chart3.family Lwh.family.v Chart3.family.v s a = true := by
+    rcases a with ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;> decide +kernel
+  exact hh s
+
+theorem zero_w (a : Entry) (s : Terms) :
+    zeroAnchorCheck Lwh.family Chart3.family Lwh.family.w Chart3.family.w s a = true := by
+  have hh : ∀ s : Terms,
+      zeroAnchorCheck Lwh.family Chart3.family Lwh.family.w Chart3.family.w s a = true := by
+    rcases a with ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;> decide +kernel
+  exact hh s
+
 section
 variable {K : Type*} [Field K] [CharZero K]
 
@@ -62,6 +86,53 @@ def surface (t h : K) : Dec K :=
   patch support (point Lwh.family t)
     (scalePair (fun s => (correction s).at t) (fun s => (correction s).inv.at t)
       (applyMaps (maps t) (point Chart3.family h)))
+
+/-- The normalized transported base agrees with D(t) on every selected factor. -/
+theorem normalized_base (t : K) (ht : t ≠ 0) :
+    patch support (point Lwh.family t)
+      (scalePair (fun s => (correction s).at t) (fun s => (correction s).inv.at t)
+        (applyMaps (maps t) (point Lwh.family (2 : K)))) =
+      point Lwh.family t := by
+  have hd : eval t Lwh.family.den ≠ 0 := by simp [Lwh.family, eval, ht]
+  have hd2 : eval (2 : K) Lwh.family.den ≠ 0 := by norm_num [Lwh.family, eval]
+  have hu : eval t uMap.den ≠ 0 := by simp [uMap, eval]
+  have hv : eval t vMap.den ≠ 0 := by simp [vMap, eval, ht]
+  have hw : eval t wMap.den ≠ 0 := by simp [wMap, eval, ht]
+  apply patch_eq_base
+  · intro s a hs
+    have eu := anchorFactor t Lwh.family uMap Lwh.family.u [1] [1] s a
+      hd hd2 hu (by simp [eval]) (anchor_u a s hs)
+    simpa only [eval, Int.cast_one, mul_zero, add_zero, div_one, one_mul,
+      scalePair, applyMaps, maps, point] using eu
+  · intro s a hs
+    exact anchorFactor t Lwh.family vMap Lwh.family.v
+      (correction s).num (correction s).den s a hd hd2 hv
+      ((correction s).den_ne t ht) (anchor_v a s hs)
+  · intro s a hs
+    exact anchorFactor t Lwh.family wMap Lwh.family.w
+      (correction s).inv.num (correction s).inv.den s a hd hd2 hw
+      ((correction s).inv.den_ne t ht) (anchor_w a s hs)
+
+/-- The original stored chart at h=0 is D(2), factor by factor. -/
+theorem chart_zero : point Chart3.family (0 : K) = point Lwh.family (2 : K) := by
+  have hd2 : eval (2 : K) Lwh.family.den ≠ 0 := by norm_num [Lwh.family, eval]
+  have hc : eval (0 : K) Chart3.family.den ≠ 0 := by norm_num [Chart3.family, eval]
+  apply point_eq
+  · intro s a
+    exact zeroAnchorFactor Lwh.family Chart3.family Lwh.family.u Chart3.family.u
+      s a hd2 hc (zero_u a s)
+  · intro s a
+    exact zeroAnchorFactor Lwh.family Chart3.family Lwh.family.v Chart3.family.v
+      s a hd2 hc (zero_v a s)
+  · intro s a
+    exact zeroAnchorFactor Lwh.family Chart3.family Lwh.family.w Chart3.family.w
+      s a hd2 hc (zero_w a s)
+
+theorem surface_zero (t : K) (ht : t ≠ 0) :
+    surface t 0 = point Lwh.family t := by
+  unfold surface
+  rw [chart_zero]
+  exact normalized_base t ht
 
 /-- The actual two-parameter rational surface, on its denominator open. -/
 theorem solves (t h : K) (ht : t ≠ 0) (hh : eval h Chart3.family.den ≠ 0) :
