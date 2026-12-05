@@ -8,7 +8,7 @@ import Brent.FamilyTangents
 import Brent.Census.Minors
 import Brent.Paper2.Residual.ModularMinor
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Eval.Defs
 
 /-! Item 24: the twelve ordered off-diagonal restrictions of the four
 stored curves at D(2). All indexing is in the original ordered factors
