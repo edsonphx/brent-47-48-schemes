@@ -284,3 +284,51 @@ The new module is isolated from the prior production import graph.
 These are source candidates only; neither elaboration nor kernel
 acceptance has been obtained in this session. No cache artifact, Lake
 configuration, production release, or Cloud job was modified.
+
+
+## Successor checkpoint — original audit items 31, 33, 34
+
+The original manuscript Appendix F specifies 96 incidence scalar
+products, the 499 source and 1805 projected normal ranks, and 512
+sixth-line transport identities. Review found that their arithmetic
+certificates already exist in `Ambient/Lines.lean`,
+`Ambient/NormalAnnihilation.lean` and `Transport/TensorCertified.lean`.
+They must not be recomputed just to create publication-facing theorem names.
+
+The new isolated module
+`Brent.Paper2.Archive.Ambient.PublicationIncidenceRankTransport`
+adds the following explicit bindings:
+
+* **31:** The 32 incidence pairs at each of the three vertices are
+  distinct and are the complement of the 32 pairs read from the exterior
+  term constructor (taking the third-mode transpose into account).
+  `incidence_rational` interprets their numerator identities as rational
+  vector/covector scalar products. A source-level comparison of all three
+  pair lists found 32 distinct exterior pairs and no intersections with
+  the corresponding incidence lists at each vertex.
+* **33:** `projected_normal_rank_1805` identifies the manuscript's full
+  tensor-space projection with the efficient stored normal matrix and
+  reuses its existing exact characteristic-zero rank proof. The lower
+  bound transfers the integral modular witness; the upper bound follows
+  from source rank 499 and exact rational matrix annihilation.
+  `actual_normal_minor` binds the selected minor to the derivatives of
+  the actual formal normal equations.
+* **34:** `equationIndex` enumerates the full 8-by-8-by-8 tensor with
+  a two-sided inverse. `original_data_binding` reuses the certified
+  embedded text reader; `target_is_pivot_subtensor` binds its target to
+  the pivot subtensor of the ambient residual. `scaledT_eq` retains the
+  original scaling polynomial, and `F4_all_512` states the rational
+  transport identity for every index and every field interpretation
+  with the appropriate nonzero denominators. The marked common
+  denominator is -8.
+
+No new large numerical certificate is introduced. The source-level
+index checks in the new module are small; the remaining proofs reuse
+existing theorem declarations. The full independent authentication of
+the external line-incidence files, group labels, triangular substitutions
+and scan input (item 43/53 provenance) is not supplied by this checkpoint;
+the original raw files were not located in the reviewed tree. The
+comparison is with the stored line formulas and outer constructor.
+The new declarations have not been elaborated or kernel-accepted in
+this session. Focused axiom entrypoints are in PublicationClosureAudit.
+No cache, production imports, release or Cloud job was changed.
