@@ -2690,4 +2690,7 @@
       "VeridonPublicationAudit"
     ]
   }
+,
+  {"name":"donor-packed-foundations","targets":["Brent.Paper2.Nonlinear.DonorPackedFrame","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedFoundationAudit"]},
+  {"name":"donor-packed-original-residue","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventPacked"],"audits":["DonorPackedResidualAudit"]}
 ]
