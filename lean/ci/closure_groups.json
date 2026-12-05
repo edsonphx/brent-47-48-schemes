@@ -2697,4 +2697,12 @@
   {"name":"donor-packed-global-foundations","targets":["Brent.Paper2.Nonlinear.DonorPackedBatch","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedGlobalFoundationAudit"]},
   {"name":"donor-packed-global-original-residue","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventPackedGlobal"],"audits":["DonorPackedGlobalResidualAudit"]},
   {"name":"donor-packed-global-performance","targets":["Brent.Paper2.Nonlinear.DonorPackedTactic","Brent.Paper2.Nonlinear.DonorEvenResolventFactoring"],"audits":["DonorPackedPerformanceAudit"]}
+,
+  {"name":"publication-remaining-geometry-and-integral","targets":["Brent.Paper2.Geometry.PublicationExactDimensions","Brent.Paper2.FieldLocalCompletion","Brent.Paper2.PublicationSmoothness","Brent.Paper2.PublicationHilbert","Brent.Paper2.PublicationFiniteJets","Brent.Paper2.PublicationAssociatedGraded","Brent.Paper2.PublicationIntegralGraded","Brent.Paper2.Residual.PublicationPhysicalDeterminant","Brent.Paper2.OddPrimeLocalCompletion","Brent.Paper2.Archive.Ambient.PublicationIncidenceRankTransport","Brent.Paper2.Residual.PublicationRelativeHull"],"audits":["PublicationClosureAudit"]},
+  {"name":"generix-publication","targets":["Brent.Paper2.Generix.Publication"],"audits":["GenerixPublicationAudit"]},
+  {"name":"dimetrix-restricted-geometry","targets":["Brent.Paper2.Dimetrix.ExactRestricted","Brent.Paper2.Dimetrix.OrbitNormalization"],"audits":["DimetrixPublicationAudit"]},
+  {"name":"orbitrix-restricted-orbits","targets":["Brent.Paper2.Orbitrix.Publication"],"audits":["OrbitrixPublicationAudit"]},
+  {"name":"caldrix-external-support-and-transverse-rank","targets":["Brent.Paper2.Caldrix.External.Certificate","Brent.Paper2.Caldrix.External.QuartetCover","Brent.Paper2.Caldrix.Transverse.KnownSpace"],"audits":["CaldrixExternalWitnessAudit"]},
+  {"name":"caldrix-superposition","targets":["Brent.Paper2.Caldrix.Superposition"],"audits":["CaldrixSuperpositionAudit"]},
+  {"name":"jetrix-linear-witness","targets":["Brent.Paper2.Jetrix.LinearData"],"audits":["JetrixLinearWitnessAudit"]}
 ]
