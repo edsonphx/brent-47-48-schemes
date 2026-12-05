@@ -1,5 +1,6 @@
 import Brent.Formal.FiniteLocalizationComparison
 import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.RingTheory.Ideal.Int
 import Mathlib.RingTheory.AdicCompletion.Algebra
 
 /-! Exact comparison of the local integer and p-adic coefficient rings
@@ -21,11 +22,9 @@ theorem int_kernel (n : Nat) :
   change (z : ZMod (p^n)) = 0 ↔ z ∈ Ideal.span {(p : Int)^n}
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd,Ideal.mem_span_singleton,Nat.cast_pow]
 
-instance prime_maximal : (P p).IsMaximal := by
-  have h := int_kernel p 1
-  simp only [pow_one] at h
-  rw [← h]
-  exact RingHom.ker_isMaximal_of_surjective _ ZMod.intCast_surjective
+-- Use Mathlib's existing prime-integer ideal instance directly.
+local instance prime_maximal : (P p).IsMaximal :=
+  Int.ideal_span_isMaximal_of_prime p
 
 abbrev L := Localization.AtPrime (P p)
 abbrev mL := maximalIdeal (L p)
@@ -56,11 +55,13 @@ def localReduction (n : Nat) : L p →+* ZMod (p^n) :=
 
 theorem localReduction_surjective (n : Nat) :
     Function.Surjective (localReduction p n) :=
-  FiniteLocalizationComparison.localizedMap_surjective _ _ _
+  FiniteLocalizationComparison.localizedMap_surjective (P p).primeCompl
+    (Int.castRingHom (ZMod (p^n))) (denominator_unit p n)
     ZMod.intCast_surjective
 
 theorem localReduction_kernel (n : Nat) :
     RingHom.ker (localReduction p n) = (mL p)^n := by
+  change RingHom.ker (localReduction p n) = (maximalIdeal (L p))^n
   rw [localReduction,FiniteLocalizationComparison.localizedMap_kernel,
     int_kernel,Ideal.map_pow,Localization.AtPrime.map_eq_maximalIdeal]
 
@@ -98,6 +99,8 @@ abbrev mP := maximalIdeal (PadicInt p)
 
 theorem padicReduction_kernel (n : Nat) :
     RingHom.ker (PadicInt.toZModPow n : PadicInt p →+* ZMod (p^n)) = (mP p)^n := by
+  change RingHom.ker (PadicInt.toZModPow n : PadicInt p →+* ZMod (p^n)) =
+    (maximalIdeal (PadicInt p))^n
   rw [PadicInt.ker_toZModPow,PadicInt.maximalIdeal_eq_span_p,Ideal.span_singleton_pow]
 
 theorem padicReduction_surjective (n : Nat) :
@@ -157,12 +160,10 @@ private theorem eval_transition {R : Type*} [CommRing R] (I : Ideal R)
     {m n : Nat} (h : m ≤ n) (x : AdicCompletion I R) :
     Ideal.Quotient.factorPow I h (AdicCompletion.evalₐ I n x) =
       AdicCompletion.evalₐ I m x := by
-  rw [← AdicCompletion.factor_eval_eq_evalₐ I x (n:=n) (by simp),
-    ← AdicCompletion.factor_eval_eq_evalₐ I x (n:=m) (by simp)]
-  rw [← AdicCompletion.transitionMap_comp_eval_apply I R h x]
-  obtain ⟨a,ha⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.eval I R n x)
-  rw [← ha]
-  rfl
+  obtain ⟨a,rfl⟩ := AdicCompletion.mk_surjective I R x
+  rw [AdicCompletion.evalₐ_mk,AdicCompletion.evalₐ_mk]
+  change Ideal.Quotient.mk (I^m) (a.val n) = Ideal.Quotient.mk (I^m) (a.val m)
+  exact AdicCompletion.Ideal.mk_eq_mk I h a
 
 abbrev LocalCompletion := AdicCompletion (mL p) (L p)
 
