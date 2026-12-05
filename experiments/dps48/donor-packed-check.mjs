@@ -1,0 +1,97 @@
+// Independent exact experiment, NOT a Lean kernel receipt.
+// Run: node experiments/dps48/donor-packed-check.mjs [--baseline]
+// Extracts audited source formulas; rejects unsupported syntax and structural drift.
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+const names=["DonorResolventSourcePolynomial","ReducedEvenPencil","DonorPencilPolynomialData","PencilCoefficientData","EtaPolynomialFactorization","SourceGraphScalars","PhysicalSource","DonorDivisionResidueQuotient","DonorEvenResolventData"];
+function build(src){
+  const nodes=[],intern=new Map();
+  function N(key,typ,a,b,deg,L){if(intern.has(key))return intern.get(key);const n={id:nodes.length,typ,a,b,deg,L};nodes.push(n);intern.set(key,n);return n}
+  function c(x){x=BigInt(x);return N("c"+x,"c",x,null,[0,0,0,0],x<0n?-x:x)}
+  const Z=c(0),O=c(1);
+  function v(i){return N("v"+i,"v",i,null,[0,1,2,3].map(j=>+(i===j)),1n)}
+  function op(k,a,b){if(k==="+"){if(a===Z)return b;if(b===Z)return a}if(k==="-"){if(b===Z)return a;if(a===b)return Z}if(k==="*"){if(a===Z||b===Z)return Z;if(a===O)return b;if(b===O)return a}if(a.typ==="c"&&b.typ==="c")return c(k==="+"?a.a+b.a:k==="-"?a.a-b.a:a.a*b.a);if(k!=="-"&&a.id>b.id)[a,b]=[b,a];return N(k+a.id+","+b.id,k,a,b,a.deg.map((x,i)=>k==="*"?x+b.deg[i]:Math.max(x,b.deg[i])),k==="*"?a.L*b.L:a.L+b.L)}
+  const P=a=>a===Z?new Map():new Map([[0,a]]),term=(s,r,a)=>new Map([[s*32+r,a]]);
+  function comb(a,b,k){const out=new Map(a);for(const[i,x]of b){const q=op(k,out.get(i)||Z,x);if(q===Z)out.delete(i);else out.set(i,q)}return out}
+  const add=(a,b)=>comb(a,b,"+"),sub=(a,b)=>comb(a,b,"-"),neg=a=>sub(new Map(),a);
+  function mul(a,b){const out=new Map();for(const[i,x]of a)for(const[j,y]of b){if(i%32+j%32>=32)throw Error("frame key overflow");const q=op("+",out.get(i+j)||Z,op("*",x,y));if(q===Z)out.delete(i+j);else out.set(i+j,q)}return out}
+  function pow(a,n){let o=P(O);for(let i=0;i<n;i++)o=mul(o,a);return o}
+  const env={A:P(v(0)),T:P(v(1)),z:P(v(2)),w:P(v(3)),s:term(1,0,O),r:term(0,1,O)};
+  function parse(str,e=env){str=str.replace(/(?:PhysicalSource\.)?([A-Za-z]\w*)\s+[pb]\b/g,"$1").replace(/\b[pb]\.([ATzwsr])\b/g,"$1");if(/[^\w\s()+*^-]/.test(str))throw Error("unsupported scalar syntax: "+str);const toks=str.match(/\d+|[A-Za-z_]\w*|[()+*^-]/g)||[];let i=0;const prec={"+":10,"-":10,"*":20,"^":30};function exp(min=0){const t=toks[i++];let a;if(t==="-")a=neg(exp(25));else if(t==="("){a=exp();if(toks[i++]!==")")throw Error("paren "+str)}else if(/^\d+$/.test(t||""))a=P(c(t));else {a=e[t];if(!a)throw Error("unknown "+t+" in "+str)}while((prec[toks[i]]||-1)>=min){const k=toks[i++];if(k==="^"){const n=Number(toks[i++]);if(!Number.isSafeInteger(n)||n<0)throw Error("power");a=pow(a,n)}else{const b=exp(prec[k]+1);a=k==="+"?add(a,b):k==="-"?sub(a,b):mul(a,b)}}return a}const a=exp();if(i!==toks.length)throw Error("trailing "+toks.slice(i)+" "+str);return a}
+  function body(f,name){const s=src[f],m=s.match(new RegExp("^def "+name+"\\b[^\\n]* :=[ \\t]*","m"));if(!m)throw Error("def "+name);const tail=s.slice(m.index+m[0].length);const end=tail.search(/\n(?:def |theorem |private |end |namespace |set_option |\/--|\/-!)/);return (end<0?tail:tail.slice(0,end)).trim()}
+  function checkBody(f,name,expected){const compact=s=>s.replace(/\s/g,"");if(compact(body(f,name))!==compact(expected))throw Error("formula drift in "+f+"."+name+": "+body(f,name))}
+  checkBody("DonorResolventSourcePolynomial","productQuotient","c 0*d 1+c 1*d 0+ x • (c 0*d 2+c 1*d 1+c 2*d 0)+ x^2 • (c 1*d 2+c 2*d 1)");
+  checkBody("DonorResolventSourcePolynomial","quotient","productQuotient (jCoefficient p) (lCoefficient p d) p.r");
+  checkBody("DonorResolventSourcePolynomial","lCoefficient","if d=0 then l0Coefficient p n else l1Coefficient p n");
+  checkBody("PencilCoefficientData","smallH","if h=0 then smallH0 b else if h=1 then smallH1 b else fun i j => (if j=2 then 1 else -1) * (if h=2 then smallH0 (flipT b) else smallH1 (flipT b)) i j");
+  checkBody("DonorPencilPolynomialData","P","fun i j => rowWeight b i*smallH b h i j-(if i=j then graphPoly b h i else 0)");
+  checkBody("DonorEvenResolventData","residue","(p.A*p.w*cgDen p) • (quotient p 0*DonorPolynomial.P p 0)-(p.A*p.w*cgNum p) • (quotient p 0*DonorPolynomial.P p 1)-(p.A*(p.w+p.z)*cgDen p) • (quotient p 1*DonorPolynomial.P p 1)-reducedScale p • (etaDen p • DonorPolynomial.P p 1)");
+  function lets(b,e){const out={...e},head=b.split(/!!\[|!\[/)[0],rx=/let\s+(\w+)\s*:=\s*([^]*?)(?=;\s*let\s+|\n\s*let\s+|\n\s*if\s+|$)/g;for(const m of head.matchAll(rx)){const str=m[2].trim().replace(/;$/,"");if(/^[pb]\.\w+$/.test(str))continue;out[m[1]]=parse(str,out)}return out}
+  function matrices(b,e){const ex=lets(b,e);return [...b.matchAll(/!!\[([^]*?)\]/g)].map(m=>{const a=m[1].split(";").map(r=>r.split(",").map(x=>parse(x,ex)));if(a.length!==4||a.some(r=>r.length!==4))throw Error("matrix shape");return a})}
+  function vectors(b,e){const ex=lets(b,e);return [...b.matchAll(/!\[([^]*?)\]/g)].map(m=>m[1].split(",").map(x=>parse(x,ex)))}
+  for(const n of ["k","G0","G","f","W","L"])env[n]=parse(body("PhysicalSource",n));
+  for(const n of ["j5","j6","j12","j13","commonQuadratic","denominatorPiece10","denominatorPiece16","denominatorPiece17","denominatorPiece18"])env[n]=parse(body("EtaPolynomialFactorization",n));
+  const J=matrices(body("DonorResolventSourcePolynomial","jCoefficient"),env),L0=matrices(body("DonorResolventSourcePolynomial","l0Coefficient"),env),L1=matrices(body("DonorResolventSourcePolynomial","l1Coefficient"),env);
+  if([J,L0,L1].some(x=>x.length!==3))throw Error("coefficient count");
+  const H0=matrices(body("ReducedEvenPencil","smallH0"),env)[0],H1=matrices(body("ReducedEvenPencil","smallH1"),env)[0],weights=vectors(body("DonorPencilPolynomialData","rowWeight"),env)[0],diag=vectors(body("DonorPencilPolynomialData","graphPoly"),env);
+  const P0=H0.map((row,i)=>row.map((x,j)=>sub(mul(weights[i],x),i===j?diag[0][i]:new Map()))),P1=H1.map((row,i)=>row.map((x,j)=>sub(mul(weights[i],x),i===j?diag[1][i]:new Map())));
+  const ma=(a,b)=>a.map((row,i)=>row.map((x,j)=>add(x,b[i][j]))),ms=(a,b)=>a.map((row,i)=>row.map((x,j)=>sub(x,b[i][j]))),sm=(c,a)=>a.map(row=>row.map(x=>mul(c,x))),mm=(a,b)=>a.map(row=>row.map((_,j)=>row.reduce((acc,x,k)=>add(acc,mul(x,b[k][j])),new Map())));
+  function Q(L){return ma(ma(mm(J[0],L[1]),mm(J[1],L[0])),ma(sm(env.r,ma(ma(mm(J[0],L[2]),mm(J[1],L[1])),mm(J[2],L[0]))),sm(pow(env.r,2),ma(mm(J[1],L[2]),mm(J[2],L[1])))))}
+  const Q0=Q(L0),Q1=Q(L1);
+  for(const n of ["cgNum","cgDen"])env[n]=parse(body("SourceGraphScalars",n));
+  env.reducedScale=parse(body("DonorDivisionResidueQuotient","reducedScale"));
+  const eta=src.DonorEvenResolventData.match(/theorem etaDen_source[^]*?etaDen \(sourceAt p s r\)=([^]*?) :=/);
+  if(!eta)throw Error("eta binding missing");env.eta=parse(eta[1]);
+  const R=ms(ms(ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),sm(parse("A*w*cgNum"),mm(Q0,P1))),sm(parse("A*(w+z)*cgDen"),mm(Q1,P1))),sm(parse("reducedScale*eta"),P1));
+  const outs=R.flat().flatMap((m,i)=>[...m].map(([k,n])=>({entry:i,s:Math.floor(k/32),r:k%32,n})));
+  const reached=new Set();function visit(n){if(reached.has(n.id))return;reached.add(n.id);if(n.typ!=="c"&&n.typ!=="v"){visit(n.a);visit(n.b)}}outs.forEach(o=>visit(o.n));
+  return {nodes:nodes.filter(n=>reached.has(n.id)),outs};
+}
+function exactPoint(model,coords){const values=new Map();for(const n of model.nodes){const a=values.get(n.a?.id),b=values.get(n.b?.id);values.set(n.id,n.typ==="c"?n.a:n.typ==="v"?coords[n.a]:n.typ==="+"?a+b:n.typ==="-"?a-b:a*b)}return model.outs.filter(o=>values.get(o.n.id)!==0n).length}
+function evaluate(model,cap=128){
+  const start=Date.now(),{nodes,outs}=model,deg=[0,1,2,3].map(i=>Math.max(...outs.map(o=>o.n.deg[i]))),sp=new Map(),L=new Map();
+  const abs=x=>x<0n?-x:x;
+  function insert(m,k,v){const q=(m.get(k)||0n)+v;if(q===0n)m.delete(k);else m.set(k,q)}
+  let smallProducts=0;
+  for(const n of nodes){
+    let p=null,l=n.L;
+    if(n.typ==="c")p=n.a===0n?new Map():new Map([[0,n.a]]);
+    else if(n.typ==="v")p=new Map([[32**n.a,1n]]);
+    else{
+      const a=sp.get(n.a.id),b=sp.get(n.b.id);
+      l=n.typ==="*"?L.get(n.a.id)*L.get(n.b.id):L.get(n.a.id)+L.get(n.b.id);
+      if(cap>0&&a&&b&&n.deg.every(x=>x<32)){
+        if(n.typ==="*"&&a.size*b.size<=cap*16){p=new Map();for(const[i,x]of a)for(const[j,y]of b){insert(p,i+j,x*y);smallProducts++}}
+        else if(n.typ!=="*"&&a.size+b.size<=cap*2){p=new Map(a);for(const[i,x]of b)insert(p,i,n.typ==="+"?x:-x)}
+        if(p&&p.size>cap)p=null;
+      }
+    }
+    if(p){sp.set(n.id,p);l=[...p.values()].reduce((s,x)=>s+abs(x),0n)}
+    L.set(n.id,l);
+  }
+  const bound=outs.reduce((a,o)=>a>L.get(o.n.id)?a:L.get(o.n.id),0n),bits=bound.toString(2).length;
+  const frontier=new Set(),vis=new Set();function visit(n){if(vis.has(n.id))return;vis.add(n.id);if(sp.has(n.id)){frontier.add(n.id);return}visit(n.a);visit(n.b)}outs.forEach(o=>visit(o.n));
+  const active=nodes.filter(n=>vis.has(n.id)),perm=a=>a.length===0?[[]]:a.flatMap((x,i)=>perm(a.filter((_,j)=>i!==j)).map(p=>[x,...p]));
+  function strideFor(order){const st=[0,0,0,0];let k=1;for(const i of order){st[i]=k;k*=deg[i]+1}return st}
+  function score(st){const span=n=>1+n.deg.reduce((s,d,i)=>s+d*st[i],0);return active.filter(n=>!frontier.has(n.id)&&n.typ==="*").reduce((s,n)=>s+span(n.a)*span(n.b),0)}
+  const order=cap===0?[0,1,2,3]:perm([0,1,2,3]).sort((a,b)=>score(strideFor(a))-score(strideFor(b)))[0],strides=strideFor(order);
+  const references=new Map();for(const n of active)if(!frontier.has(n.id))for(const a of [n.a,n.b])references.set(a.id,(references.get(a.id)||0)+1);for(const o of outs)references.set(o.n.id,(references.get(o.n.id)||0)+1);
+  const setupMs=Date.now()-start,t=Date.now(),values=new Map();
+  function pack(p){const terms=[...p].map(([k,c])=>[strides.reduce((s,st,i)=>s+(Math.floor(k/32**i)%32)*st,0),c]).sort((a,b)=>b[0]-a[0]);let val=0n,last=terms[0]?.[0]||0;for(const [i,c]of terms){val=(val<<BigInt((last-i)*bits))+c;last=i}return val<<BigInt(last*bits)}
+  let mult=0;
+  for(const n of active){
+    if(frontier.has(n.id))values.set(n.id,pack(sp.get(n.id)));
+    else{const a=values.get(n.a.id),b=values.get(n.b.id);values.set(n.id,n.typ==="+"?a+b:n.typ==="-"?a-b:a*b);if(n.typ==="*")mult++;for(const x of [n.a,n.b]){const left=references.get(x.id)-1;references.set(x.id,left);if(left===0)values.delete(x.id)}}
+  }
+  const failed=outs.filter(o=>values.get(o.n.id)!==0n).map(o=>[o.entry,o.s,o.r]),support=[...new Set(outs.map(o=>`${o.s},${o.r}`))].sort();
+  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,smallProducts,packedMultiplications:mult,setupMs,evaluationMs:Date.now()-t,failed};
+}
+const root=fileURLToPath(new URL("../../",import.meta.url));
+const src=Object.fromEntries(names.map(f=>[f,readFileSync(resolve(root,"lean/Brent/Paper2/Nonlinear/"+f+".lean"),"utf8")]));
+const model=build(src);
+const negative={...src,SourceGraphScalars:src.SourceGraphScalars.replace("-4*b.A*b.T*b.z","-3*b.A*b.T*b.z")};
+if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative),[2n,3n,5n,7n])===0)throw Error("negative control failed");
+const result=evaluate(model,process.argv.includes("--baseline")?0:128);
+console.log(JSON.stringify(result,null,2));
+if(result.failed.length||result.checks!==164||result.supportSize!==17)process.exitCode=1;
