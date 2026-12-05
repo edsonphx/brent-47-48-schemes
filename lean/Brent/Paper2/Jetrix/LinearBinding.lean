@@ -58,10 +58,8 @@ theorem dual_transverse (j : Fin 10) :
   fin_cases j <;> decide +kernel
 
 theorem orbit_mod_independent : LinearIndependent F orbitMod := by
-  have h := Orbit.DPS48.rank_mod3
-  rw [Matrix.rank_eq_finrank_span_row] at h
   apply linearIndependent_of_finrank_span_eq_card
-  simpa [Orbit.DPS48.M,Matrix.row,orbitMod] using h
+  simpa only [orbitMod,Fintype.card_fin] using Orbit.DPS48.rank_mod3
 
 /-- Independence of the union, not merely independence of the ten
 rows amongst themselves. -/
