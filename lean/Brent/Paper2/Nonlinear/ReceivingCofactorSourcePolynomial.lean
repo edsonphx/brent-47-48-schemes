@@ -167,7 +167,7 @@ theorem evaluation_sourceAdjugate (b : Base K) (s r : Bivariate (K := K))
     simp [sourceAdjugate,EvenPencilFrame.rightEntries,frame,
       SourceAlternating.tiny,SourceAlternating.entries,sourceBase,
       PfaffianAdjugate.adj,PfaffianAdjugate.star,SkewProduct.skew,
-      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,k] <;> ring
+      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,map_ofNat,map_one,map_zero,k] <;> ring
 
 private theorem evaluation_rightSource (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 x y : K) :
@@ -185,7 +185,7 @@ theorem evaluation_leftMatrix (b : Base K) (s r : Bivariate (K := K))
         (sourceBase b (evaluation s0 r0 s) (evaluation s0 r0 r)) x y := by
   rw [leftMatrix,Matrix.map_sub,Matrix.map_mul,Matrix.map_mul,
     evaluation_constantMatrix,evaluation_tiny,evaluation_alternating,
-    evaluation_constantMatrix] <;> first | rfl | (intros; simp)
+    evaluation_constantMatrix] <;> first | rfl | (intro a₁ a₂; exact map_sub (evaluation s0 r0) a₁ a₂)
 
 theorem evaluation_rightMatrix (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 x y : K) :
@@ -194,7 +194,7 @@ theorem evaluation_rightMatrix (b : Base K) (s r : Bivariate (K := K))
         (sourceBase b (evaluation s0 r0 s) (evaluation s0 r0 r)) x y := by
   rw [rightMatrix,Matrix.map_sub,Matrix.map_mul,Matrix.map_mul,
     evaluation_constantMatrix,evaluation_rightSource,
-    evaluation_constantMatrix,evaluation_sourceAdjugate] <;> first | rfl | (intros; simp)
+    evaluation_constantMatrix,evaluation_sourceAdjugate] <;> first | rfl | (intro a₁ a₂; exact map_sub (evaluation s0 r0) a₁ a₂)
 
 private theorem evaluation_trace (s r : K) (M : MatrixPolynomial (K := K)) :
     evaluation s r (Matrix.trace M)=Matrix.trace (M.map (evaluation s r)) := by
