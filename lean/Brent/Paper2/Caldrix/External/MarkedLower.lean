@@ -8,6 +8,7 @@ import Brent.Paper2.Caldrix.External.Ambient.Two.Checks
 integer-scaled LWH marks. All rank and nullspace premises are filled
 by the bounded certificate modules. -/
 namespace Brent.Paper2.Caldrix.External
+open Brent.PackedRank
 set_option Elab.async false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -18,9 +19,22 @@ theorem nonzero_gauge :
     ∀ z, gaugeFactor QuarterKernel.source QuarterBasis.gauge z ≠ 0 := by
   decide +kernel
 
+/-- The mask is checked against the actual coordinate gauge, not trusted. -/
+private def gaugeMask : Nat := 0x200002000000010001000002000001000001000001000000010001000000010001000001000008000000020001000000010001000000100002000000100002000000200002000000020001000000010001000001000004000000020001000000010001000000010002000002000008000000020001000000010004000000020002000002000001000000010001000000010001000000100008000000010001000002000004000000100001000000010002000000100001000000020001000000010001000000020001000001000004000000010004000000010002000000200001000000020001000000010004000000010001000000200008000000200001000000010001000002000004000000020004000000020001000001000001
+
+private theorem gaugeMask_binding :
+    ∀ z : ScalingIndex, gaugeMask.testBit (gaugeCoord QuarterBasis.gauge z).val = true := by
+  decide +kernel
+
+private theorem gaugeMask_zero :
+    ∀ i : Fin 55, supportMask (QuarterBasis.vector i) &&& gaugeMask = 0 := by
+  decide +kernel
+
 theorem zero_gauge :
     ∀ i z, basisVector QuarterBasis.vector (gaugeCoord QuarterBasis.gauge z) = 0 := by
-  decide +kernel
+  intro i z
+  exact value_zero_on_mask (QuarterBasis.vector i) gaugeMask
+    (gaugeCoord QuarterBasis.gauge z).val (gaugeMask_zero i) (gaugeMask_binding z)
 
 theorem kernel_span :
     Submodule.span F3 (Set.range
@@ -56,9 +70,22 @@ theorem nonzero_gauge :
     ∀ z, gaugeFactor TwoKernel.source TwoBasis.gauge z ≠ 0 := by
   decide +kernel
 
+/-- The mask is checked against the actual coordinate gauge, not trusted. -/
+private def gaugeMask : Nat := 0x200002000000010001000001000001000001000001000000010001000000010001000001000008000000020001000000010001000000100002000000100002000000100002000000020001000000010001000001000004000000020001000000010001000000010002000002000008000000020001000000010004000000020002000001000001000000010001000000010001000000100008000000010001000002000004000000100001000000010002000000100001000000020001000000010001000000020001000001000004000000010004000000010002000000200001000000010001000000010004000000010001000000200008000000200001000000010001000002000004000000020004000000020001000001000001
+
+private theorem gaugeMask_binding :
+    ∀ z : ScalingIndex, gaugeMask.testBit (gaugeCoord TwoBasis.gauge z).val = true := by
+  decide +kernel
+
+private theorem gaugeMask_zero :
+    ∀ i : Fin 55, supportMask (TwoBasis.vector i) &&& gaugeMask = 0 := by
+  decide +kernel
+
 theorem zero_gauge :
     ∀ i z, basisVector TwoBasis.vector (gaugeCoord TwoBasis.gauge z) = 0 := by
-  decide +kernel
+  intro i z
+  exact value_zero_on_mask (TwoBasis.vector i) gaugeMask
+    (gaugeCoord TwoBasis.gauge z).val (gaugeMask_zero i) (gaugeMask_binding z)
 
 theorem kernel_span :
     Submodule.span F3 (Set.range
