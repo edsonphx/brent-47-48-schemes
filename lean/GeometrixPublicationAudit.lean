@@ -1,3 +1,4 @@
+import Brent.Paper2.Caldrix.External.SourceBinding
 import Brent.Paper2.Caldrix.External.OpenKnownRank
 import Brent.Paper2.Caldrix.External.ModularMinimum
 
@@ -17,3 +18,5 @@ These commands are entrypoints, not preexisting kernel receipts. -/
 #print axioms Brent.Paper2.Caldrix.External.curveKnown_eq_selected
 #print axioms Brent.Paper2.Caldrix.External.marked_actual_known_rank
 #print axioms Brent.Paper2.Caldrix.External.marked_open_rank_and_minimum
+
+#print axioms Brent.Paper2.Caldrix.External.SourceBinding.publication_external_coefficients
