@@ -102,8 +102,7 @@ theorem tightPackedTensor_eq (v : Degree → V → Int) (d : Nat) :
     packCube tightRadix (fun a b c =>
       tensorValue v d (axisEntry a,axisEntry b,axisEntry c)) =
     packedTensorWithFactors (tightPackFactor v) d := by
-  simp only [tensorValue, packCube_sum, packedTensorWithFactors,
-    degreeTriples, Finset.sum_filter]
+  simp only [tensorValue, packCube_sum, packedTensorWithFactors_eq_sum]
   apply Finset.sum_congr rfl
   intro s _
   apply Finset.sum_congr rfl
