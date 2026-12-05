@@ -80,12 +80,11 @@ def centeredTransition
         (Ideal.Quotient.mk (idealAt qB))) →+*
       (AhatAt qD ⧸ (mX (Variable Vertex Term48) D^m).map
         (Ideal.Quotient.mk (idealAt qD))) :=
-  (Ideal.quotQuotEquivQuotSup (idealAt qB)
-    (mX (Variable Vertex Term48) B^n)).toRingHom.comp
+  (Ideal.quotQuotEquivQuotSup (idealAt qD)
+      (mX (Variable Vertex Term48) D^m)).symm.toRingHom.comp
     ((relationTransition u (idealAt qB) (idealAt qD) h hL).comp
-      (RingHom.id _))
-  |> fun g => (Ideal.quotQuotEquivQuotSup (idealAt qD)
-      (mX (Variable Vertex Term48) D^m)).symm.toRingHom.comp g
+      (Ideal.quotQuotEquivQuotSup (idealAt qB)
+        (mX (Variable Vertex Term48) B^n)).toRingHom)
 
 def rectangleTransition
     (q : Decomposition A Vertex Term48) (c : A)
@@ -102,13 +101,15 @@ theorem centeredFiniteComparison_compatible
     (hf : Function.Surjective f) (hg : Function.Surjective g)
     (hu : u.comp f = g)
     (q : Decomposition A Vertex Term48)
-    (qB : Decomposition B Vertex Term48) (qD : Decomposition D Vertex Term48)
     (c : A) {m n : Nat} (h : m ≤ n)
     (hc_n : RingHom.ker f = Ideal.span {c^n})
-    (hc_m : RingHom.ker g = Ideal.span {c^m})
-    (hB : qB = q.map f) (hD : qD = q.map g) :
-    (centeredTransition u qB qD h (by
-        rw [hB, hD, idealAt_map])) .comp
+    (hc_m : RingHom.ker g = Ideal.span {c^m}) :
+    (centeredTransition u (q.map f) (q.map g) h (by
+        rw [idealAt_map]
+        have hq : (q.map f).map u = q.map g := by
+          apply Decomposition.eq_of_components <;>
+            funext s a <;> simp [Decomposition.map, Function.comp_def, hu]
+        rw [hq])) .comp
         (centeredFiniteComparison f hf q c n hc_n).toRingHom =
       (centeredFiniteComparison g hg q c m hc_m).toRingHom.comp
         (rectangleTransition q c h) := by
@@ -118,7 +119,7 @@ theorem centeredFiniteComparison_compatible
   obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective a
   simp [centeredTransition, rectangleTransition,
     centeredFiniteComparison, finiteEquivRelations_mk,
-    relationTransition_mk, reduceRelations, hB, hD, hu]
+    relationTransition_mk, reduceRelations, hu]
 
 /-- Every prime-power reduction of the actual local-integer
 DPS48 chart has the exact centered finite quotient comparison. The
