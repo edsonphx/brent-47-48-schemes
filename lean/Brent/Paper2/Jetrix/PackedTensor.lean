@@ -178,16 +178,60 @@ def packFactor (v : Degree → V → Int) (d : Degree) (s : Term48) (m : Mode) :
     | .v => radix^16
     | .w => radix) 16 (fun a => v d (s,m,axisEntry a))
 
-def packedTensor (v : Degree → V → Int) (d : Nat) : Int :=
+/-- The original dense packed contraction is kept as its specification. -/
+def packedTensorDense (v : Degree → V → Int) (d : Nat) : Int :=
   ∑ s : Term48, ∑ p : Powers, if weight p = d then
     packFactor v p.1 s .u * packFactor v p.2.1 s .v * packFactor v p.2.2 s .w
     else 0
+
+/-- Enumerate the requested homogeneous component once, not all 343
+triples separately for each summand. -/
+def degreeTriples (d : Nat) : Finset Powers :=
+  Finset.univ.filter (fun p => weight p = d)
+
+/-- A reusable table of exact signed packed factors. Construct a node-local
+table before checking all homogeneous degrees. Each factor contains only
+16 original coordinates. -/
+abbrev PackedFactors := Degree → Term48 → Mode → Int
+
+def packFactors (v : Degree → V → Int) : PackedFactors := packFactor v
+
+def PackedFactors.Valid (t : PackedFactors) (v : Degree → V → Int) : Prop :=
+  ∀ d s m, t d s m = packFactor v d s m
+
+theorem packFactors_valid (v : Degree → V → Int) : (packFactors v).Valid v :=
+  fun _ _ _ => rfl
+
+def packedTensorWithFactors (t : PackedFactors) (d : Nat) : Int :=
+  ∑ s : Term48, ∑ p ∈ degreeTriples d,
+    t p.1 s .u * t p.2.1 s .v * t p.2.2 s .w
+
+theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
+    (t : PackedFactors) (ht : t.Valid v) (d : Nat) :
+    packedTensorWithFactors t d = packedTensorDense v d := by
+  unfold packedTensorWithFactors packedTensorDense
+  apply Finset.sum_congr rfl
+  intro s _
+  simp only [degreeTriples,Finset.sum_filter,ht]
+
+def packedTensor (v : Degree → V → Int) (d : Nat) : Int :=
+  packedTensorWithFactors (packFactors v) d
+
+theorem packedTensor_eq_dense (v : Degree → V → Int) (d : Nat) :
+    packedTensor v d = packedTensorDense v d :=
+  packedTensorWithFactors_eq_dense v (packFactors v) (packFactors_valid v) d
+
+theorem packedTensorWithFactors_eq (v : Degree → V → Int)
+    (t : PackedFactors) (ht : t.Valid v) (d : Nat) :
+    packedTensorWithFactors t d = packedTensor v d :=
+  (packedTensorWithFactors_eq_dense v t ht d).trans (packedTensor_eq_dense v d).symm
 
 theorem packedTensor_eq (v : Degree → V → Int) (d : Nat) :
     packCube radix (fun a b c =>
       tensorValue v d (axisEntry a,axisEntry b,axisEntry c)) =
       packedTensor v d := by
-  simp only [tensorValue,packCube_sum,packedTensor]
+  rw [packedTensor_eq_dense]
+  simp only [tensorValue,packCube_sum,packedTensorDense]
   apply Finset.sum_congr rfl
   intro s _
   apply Finset.sum_congr rfl
@@ -221,6 +265,7 @@ theorem residual_zero_of_packed_nodes (c : JetRows) (d : Nat) (hd : d ≤ 6)
 
 end Brent.Paper2.Jetrix
 
+#print axioms Brent.Paper2.Jetrix.packedTensorWithFactors_eq_dense
 #print axioms Brent.Paper2.Jetrix.signedPack_zero
 #print axioms Brent.Paper2.Jetrix.packCube_zero
 #print axioms Brent.Paper2.Jetrix.residual_zero_of_packed_nodes
