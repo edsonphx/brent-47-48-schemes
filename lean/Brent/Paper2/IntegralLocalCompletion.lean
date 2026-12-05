@@ -15,6 +15,15 @@ open Brent.Formal.MixedAdicCompleteness
 open Brent.Formal.MixedAdicCoefficientComparison
 open MvPowerSeries
 
+local instance fact_three_prime : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+
+local instance zmodPrimePowerNontrivial (p n : Nat) [Fact p.Prime] :
+    Nontrivial (ZMod (p^(n+1))) := by
+  have hp : 1 < p := (Fact.out : Nat.Prime p).one_lt
+  have hpow : 1 < p^(n+1) := by positivity
+  letI : NeZero (p^(n+1)) := ⟨by omega⟩
+  infer_instance
+
 noncomputable section
 
 variable {A B : Type} [CommRing A] [Nontrivial A]
@@ -198,11 +207,6 @@ theorem actual_three_centered_finite_compatible
       (MixedAdicCoefficientComparison.local_kernel_span 3 (m+1))).toRingHom.comp
       (rectangleTransition Integral.dpsR0 (3 : Integral.R0)
         (Nat.add_le_add_right h 1)) := by
-  letI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
-  have hn : 1 < 3^(n+1) := by positivity
-  have hm : 1 < 3^(m+1) := by positivity
-  letI : NeZero (3^(n+1)) := ⟨by omega⟩
-  letI : NeZero (3^(m+1)) := ⟨by omega⟩
   have hu :
       (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
         (ZMod (3^(m+1)))).comp
