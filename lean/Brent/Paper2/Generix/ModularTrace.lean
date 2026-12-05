@@ -38,8 +38,11 @@ def traceOfArrays (n : Nat) [NeZero n]
     let a := ops.getD i.val (0,0)
     unpackOperations n a.1 a.2
 
+def reducedNat {n : Nat} (t : MinorTrace n) (i j : Fin n) : Nat :=
+  if j < i then 0 else digit7 (t.rows i) (j.val-i.val)
+
 def reduced {n : Nat} (t : MinorTrace n) (i j : Fin n) : F :=
-  if j < i then 0 else (digit7 (t.rows i) (j.val-i.val) : F)
+  (reducedNat t i j : F)
 
 def fieldSteps {n : Nat} (t : MinorTrace n) (i : Fin n) :
     List (Fin n × F) :=
@@ -48,12 +51,32 @@ def fieldSteps {n : Nat} (t : MinorTrace n) (i : Fin n) :
 def replayEntry {n : Nat} (t : MinorTrace n) (i j : Fin n) : F :=
   ((fieldSteps t i).map fun (k,c) => c * reduced t k j).sum
 
+/-- All products and sums in the replay check are natural-number
+operations. Reduction modulo 101 occurs once per residual coordinate.
+The soundness lemma casts the exact natural sum into the finite field. -/
+def replayNatural {n : Nat} (t : MinorTrace n) (i j : Fin n) : Nat :=
+  ((t.operations i).map fun (k,c) => c * reducedNat t k j).sum
+
+theorem replayEntry_eq_natCast {n : Nat} (t : MinorTrace n) (i j : Fin n) :
+    replayEntry t i j = (replayNatural t i j : F) := by
+  unfold replayEntry fieldSteps replayNatural reduced
+  rw [Nat.cast_list_sum]
+  simp only [List.map_map,Function.comp_def,Nat.cast_mul]
+
 def rowCheck {n : Nat} (M : Matrix (Fin n) (Fin n) F)
     (t : MinorTrace n) (i : Fin n) : Prop :=
   (t.operations i).all (fun a => decide (a.1 < i)) = true ∧
-  (∀ j : Fin n, reduced t i j = M i j - replayEntry t i j) ∧
+  (∀ j : Fin n, (reducedNat t i j + replayNatural t i j) % 101 = (M i j).val) ∧
   reduced t i i ≠ 0 ∧
   (∀ j : Fin n, j < i → reduced t i j = 0)
+
+theorem rowCheck_identity {n : Nat} (M : Matrix (Fin n) (Fin n) F)
+    (t : MinorTrace n) (i : Fin n) (h : rowCheck M t i) (j : Fin n) :
+    reduced t i j = M i j - replayEntry t i j := by
+  have he := congrArg (fun a : Nat => (a : F)) (h.2.1 j)
+  rw [ZMod.natCast_mod,Nat.cast_add,← replayEntry_eq_natCast,ZMod.natCast_zmod_val] at he
+  change reduced t i j + replayEntry t i j = M i j at he
+  exact eq_sub_of_add_eq he
 
 instance {n : Nat} (M : Matrix (Fin n) (Fin n) F)
     (t : MinorTrace n) (i : Fin n) : Decidable (rowCheck M t i) := by
@@ -71,7 +94,7 @@ theorem trace_row_rank {n : Nat} (M : Matrix (Fin n) (Fin n) F)
   · intro i
     funext j
     simpa only [Matrix.row, Pi.sub_apply, Pi.list_sum_apply, List.map_map,
-      Function.comp_def, Pi.smul_apply, smul_eq_mul, replayEntry] using (h i).2.1 j
+      Function.comp_def, Pi.smul_apply, smul_eq_mul, replayEntry] using rowCheck_identity M t i (h i) j
   · intro i
     exact (h i).2.2.1
   · intro i j hj
@@ -79,23 +102,14 @@ theorem trace_row_rank {n : Nat} (M : Matrix (Fin n) (Fin n) F)
   · intro i
     exact Or.inr ⟨i,rfl⟩
 
-/-- A square matrix of full rank has nonzero determinant. The proof uses
-the existing general minors theorem and explicit selection matrices,
-rather than a new rank characterization. -/
+/-- A square matrix of full rank has nonzero determinant. -/
 theorem det_ne_zero_of_full_rank {n : Nat}
     (M : Matrix (Fin n) (Fin n) F) (h : M.rank = n) : M.det ≠ 0 := by
-  obtain ⟨f,g,hfg⟩ := Census.Minors.exists_minor_ne_zero M (n:=n) h.ge
-  let L : Matrix (Fin n) (Fin n) F := (1 : Matrix (Fin n) (Fin n) F).submatrix f id
-  let R : Matrix (Fin n) (Fin n) F := (1 : Matrix (Fin n) (Fin n) F).submatrix id g
-  have hL : L * M = M.submatrix f id := by
-    ext i j
-    simp [L, Matrix.mul_apply, Matrix.one_apply, Matrix.submatrix_apply]
-  have hR : (M.submatrix f id) * R = M.submatrix f g := by
-    ext i j
-    simp [R, Matrix.mul_apply, Matrix.one_apply, Matrix.submatrix_apply]
-  intro hz
-  apply hfg
-  rw [← hR, ← hL, Matrix.det_mul, Matrix.det_mul, hz, mul_zero, zero_mul]
+  have hli : LinearIndependent F M.row := by
+    apply linearIndependent_iff_card_eq_finrank_span.mpr
+    rw [← Matrix.rank_eq_finrank_span_row,h,Fintype.card_fin]
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
+    (Matrix.linearIndependent_rows_iff_isUnit.mp hli)).ne_zero
 
 theorem det_ne_zero_of_trace {n : Nat} (M : Matrix (Fin n) (Fin n) F)
     (t : MinorTrace n) (h : ∀ i, rowCheck M t i) : M.det ≠ 0 :=
