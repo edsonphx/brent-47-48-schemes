@@ -38,8 +38,12 @@ theorem extend_inverse (S : Finset Term) (l : S → Rˣ) (s : Term) :
 
 theorem act_inverse (S : Finset Term) (g : Scale S R) (d : Table R) :
     act S (inverse S g) (act S g d) = d := by
+  have hl : extend S (fun t => (g.1 t)⁻¹) =
+      fun s => (extend S g.1 s)⁻¹ := funext (extend_inverse S g.1)
+  have hm : extend S (fun t => (g.2 t)⁻¹) =
+      fun s => (extend S g.2 s)⁻¹ := funext (extend_inverse S g.2)
   unfold act inverse
-  simp only [extend_inverse]
+  rw [hl,hm]
   exact Brent.Atlas.undo_rescale _ _ _
 
 theorem inverse_inverse (S : Finset Term) (g : Scale S R) :
@@ -171,21 +175,19 @@ theorem act_injective_of_pivots (d : Table R) (hd : UnitPivots p d)
     {g h : Scale S R} (he : act S g d = act S h d) : g = h := by
   apply Prod.ext
   · funext s
-    apply Units.ext
     have e := congrArg (fun D : Table R => D.u s.val (p.u s)) he
     rw [act_u,act_u] at e
     obtain ⟨u,hu⟩ := (hd s).1
     rw [← hu] at e
-    have e' := congrArg (fun x : R => x * (↑u⁻¹ : R)) e
-    simpa [mul_assoc,← Units.val_mul] using e'
+    have e' : g.1 s * u = h.1 s * u := Units.ext e
+    exact mul_right_cancel e'
   · funext s
-    apply Units.ext
     have e := congrArg (fun D : Table R => D.v s.val (p.v s)) he
     rw [act_v,act_v] at e
     obtain ⟨u,hu⟩ := (hd s).2
     rw [← hu] at e
-    have e' := congrArg (fun x : R => x * (↑u⁻¹ : R)) e
-    simpa [mul_assoc,← Units.val_mul] using e'
+    have e' : g.2 s * u = h.2 s * u := Units.ext e
+    exact mul_right_cancel e'
 
 end
 end Brent.Paper2.Orbitrix
