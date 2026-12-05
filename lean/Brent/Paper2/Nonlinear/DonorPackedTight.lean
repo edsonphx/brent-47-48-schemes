@@ -358,8 +358,7 @@ theorem coeff_le_boundAt {p : Frame S} {b : Frame Bounds}
     · rw [if_pos hk]
       exact huv.2.2.2 d
     · rw [if_neg hk,coeff_zero_of_wrong_slice u huv.2.1 d
-        (fun h => hk (huv.1.symm.trans h)),abs_zero]
-      <;> exact le_rfl
+        (fun h => hk (huv.1.symm.trans h)),abs_zero] <;> exact le_rfl
 
 def peakOn (p : Frame Bounds) : Frame Bounds → ℤ
   | [] => 0
