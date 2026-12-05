@@ -42,11 +42,10 @@ theorem localizedMap_kernel :
     exact hr
 
 variable (P : Ideal R) [P.IsMaximal] (J : Ideal R)
-variable {n : Nat} (hpow : P^n ≤ J)
 
 /-- Every denominator outside P is already a unit in this finite quotient.
 The proof uses maximal ideals, not a choice of a finite inverse series. -/
-theorem quotient_unit (s : P.primeCompl) :
+theorem quotient_unit {n : Nat} (hpow : P^n ≤ J) (s : P.primeCompl) :
     IsUnit (Ideal.Quotient.mk J (s : R)) := by
   classical
   by_contra h
@@ -71,7 +70,7 @@ theorem quotient_unit (s : P.primeCompl) :
 
 /-- The exact quotient of the marked localization agrees with the
 unlocalized finite quotient, without hypotheses on the coefficient field. -/
-def quotientEquiv :
+def quotientEquiv {n : Nat} (hpow : P^n ≤ J) :
     (Localization.AtPrime P ⧸ J.map (algebraMap R (Localization.AtPrime P))) ≃+*
       (R ⧸ J) := by
   let f := localizedMap P.primeCompl (Ideal.Quotient.mk J) (quotient_unit P J hpow)
@@ -88,7 +87,9 @@ def quotientEquiv :
         (quotient_unit P J hpow) Ideal.Quotient.mk_surjective))
 
 
-/-- Naturality at the unlocalized elements. -/
+variable {n : Nat} (hpow : P^n ≤ J)
+
+/-- Naturality at localized elements. -/
 @[simp] theorem quotientEquiv_mk (x : Localization.AtPrime P) :
     quotientEquiv P J hpow (Ideal.Quotient.mk _ x) =
       localizedMap P.primeCompl (Ideal.Quotient.mk J) (quotient_unit P J hpow) x := by

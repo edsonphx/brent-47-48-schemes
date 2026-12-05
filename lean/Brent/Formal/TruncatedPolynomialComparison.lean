@@ -21,7 +21,9 @@ def V : Ideal (P (σ:=σ) (A:=A)) := MvPolynomial.idealOfVars σ A
 abbrev W : Ideal (S (σ:=σ) (A:=A)) := mX σ A
 
 theorem map_variables : (V (σ:=σ) (A:=A)).map inclusion = W := by
-  rw [V,mX,Ideal.map_span,← Set.range_comp]
+  change (Ideal.span (Set.range (MvPolynomial.X : σ → MvPolynomial σ A))).map inclusion =
+    Ideal.span (Set.range (MvPowerSeries.X : σ → MvPowerSeries σ A))
+  rw [Ideal.map_span,← Set.range_comp]
   congr 1
   ext x
   simp [inclusion,Function.comp_def]
@@ -59,7 +61,7 @@ theorem agrees (n : Nat) (s : S (σ:=σ) (A:=A)) (p : P (σ:=σ) (A:=A))
     change inclusion (trunc n s-p) ∈ W^n
     rw [map_sub]
     exact he
-  exact le_sup_right hpol
+  exact (show V^n ≤ polynomialIdeal J n from le_sup_right) hpol
 
 /-- Polynomial truncation is a ring homomorphism modulo the variables
 to order n and the original polynomial relations. -/
@@ -104,7 +106,7 @@ theorem kernel (n : Nat) : RingHom.ker (finiteMap J n) = seriesIdeal J n := by
     have hm := Ideal.mem_map_of_mem inclusion ht
     rw [map_ideal J n] at hm
     have hlow : s-inclusion (trunc n s) ∈ seriesIdeal J n :=
-      le_sup_right (trunc_close n s)
+      (show W^n ≤ seriesIdeal J n from le_sup_right) (trunc_close n s)
     rw [show s=(s-inclusion (trunc n s))+inclusion (trunc n s) by ring]
     exact Ideal.add_mem _ hlow hm
   · unfold seriesIdeal
@@ -113,7 +115,7 @@ theorem kernel (n : Nat) : RingHom.ker (finiteMap J n) = seriesIdeal J n := by
       intro p hp
       change finiteMap J n (inclusion p) = 0
       rw [finiteMap_poly]
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr (le_sup_left hp)
+      exact Ideal.Quotient.eq_zero_iff_mem.mpr ((show J ≤ polynomialIdeal J n from le_sup_left) hp)
     · intro s hs
       change finiteValue J n s = 0
       rw [agrees J n s 0 (by simpa using hs),map_zero]
