@@ -1,5 +1,5 @@
 // Independent exact experiment, NOT a Lean kernel receipt.
-// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored|--matrix-only] [--cap=256]
+// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored|--matrix-only] [--cap=160] [--no-offset]
 // Extracts audited source formulas; rejects unsupported syntax and structural drift.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -90,7 +90,7 @@ function build(src,factored=true,compact=factored){
   return {nodes:nodes.filter(n=>reached.has(n.id)),outs,internProducts,internHits};
 }
 function exactPoint(model,coords){const values=new Map();for(const n of model.nodes){const a=values.get(n.a?.id),b=values.get(n.b?.id);values.set(n.id,n.typ==="c"?n.a:n.typ==="v"?coords[n.a]:n.typ==="+"?a+b:n.typ==="-"?a-b:a*b)}return model.outs.filter(o=>values.get(o.n.id)!==0n).length}
-function evaluate(model,cap=128){
+function evaluate(model,cap=128,useOffsets=true){
   const start=Date.now(),{nodes,outs}=model,deg=[0,1,2,3].map(i=>Math.max(...outs.map(o=>o.n.deg[i]))),sp=new Map(),L=new Map(),M=new Map(),C=new Map();
   const abs=x=>x<0n?-x:x;
   const min=(a,b)=>a<b?a:b;
@@ -167,14 +167,39 @@ function evaluate(model,cap=128){
   const order=cap===0?[0,1,2,3]:perm([0,1,2,3]).sort((a,b)=>score(strideFor(a))-score(strideFor(b)))[0],strides=strideFor(order);
   const references=new Map();for(const n of active)if(!frontier.has(n.id))for(const a of [n.a,n.b])references.set(a.id,(references.get(a.id)||0)+1);for(const o of outs)references.set(o.n.id,(references.get(o.n.id)||0)+1);
   const setupMs=Date.now()-start,t=Date.now(),values=new Map();
-  function pack(p){const terms=[...p].map(([k,c])=>[strides.reduce((s,st,i)=>s+(Math.floor(k/32**i)%32)*st,0),c]).sort((a,b)=>b[0]-a[0]);let val=0n,last=terms[0]?.[0]||0;for(const [i,c]of terms){val=(val<<BigInt((last-i)*bits))+c;last=i}return val<<BigInt(last*bits)}
-  let mult=0;
+  // Store the exact integer as mantissa * B^offset. This extracts only
+  // powers of the radix, never divides by a physical graph parameter.
+  // --no-offset retains the previous representation for A/B comparison.
+  const offset=new Map();let shifts=0;
+  function pack(p){
+    const terms=[...p].map(([k,c])=>[strides.reduce((s,st,i)=>s+(Math.floor(k/32**i)%32)*st,0),c]).sort((a,b)=>b[0]-a[0]);
+    let val=0n,last=terms[0]?.[0]||0;
+    for(const [i,c]of terms){val=(val<<BigInt((last-i)*bits))+c;last=i}
+    return useOffsets?[val,last]:[val<<BigInt(last*bits),0];
+  }
+  let mult=0,unitProducts=0;
   for(const n of active){
-    if(frontier.has(n.id))values.set(n.id,pack(sp.get(n.id)));
-    else{const a=values.get(n.a.id),b=values.get(n.b.id);values.set(n.id,n.typ==="+"?a+b:n.typ==="-"?a-b:a*b);if(n.typ==="*")mult++;for(const x of [n.a,n.b]){const left=references.get(x.id)-1;references.set(x.id,left);if(left===0)values.delete(x.id)}}
+    if(frontier.has(n.id)){const [a,s]=pack(sp.get(n.id));values.set(n.id,a);offset.set(n.id,s)}
+    else{
+      let a=values.get(n.a.id),b=values.get(n.b.id),sa=offset.get(n.a.id),sb=offset.get(n.b.id),v,s;
+      if(n.typ==="*"){
+        s=sa+sb;mult++;
+        if(a===0n||b===0n){v=0n;unitProducts++}
+        else if(a===1n){v=b;unitProducts++}else if(b===1n){v=a;unitProducts++}
+        else if(a===-1n){v=-b;unitProducts++}else if(b===-1n){v=-a;unitProducts++}
+        else v=a*b;
+      }else{
+        s=Math.min(sa,sb);
+        if(sa!==s){a<<=BigInt((sa-s)*bits);shifts++}
+        if(sb!==s){b<<=BigInt((sb-s)*bits);shifts++}
+        v=n.typ==="+"?a+b:a-b;
+      }
+      values.set(n.id,v);offset.set(n.id,v===0n?0:s);
+      for(const x of [n.a,n.b]){const left=references.get(x.id)-1;references.set(x.id,left);if(left===0){values.delete(x.id);offset.delete(x.id)}}
+    }
   }
   const failed=outs.filter(o=>values.get(o.n.id)!==0n).map(o=>[o.entry,o.s,o.r]),support=[...new Set(outs.map(o=>`${o.s},${o.r}`))].sort();
-  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,internProducts:model.internProducts,internHits:model.internHits,smallProducts,packedMultiplications:mult,setupMs,evaluationMs:Date.now()-t,failed};
+  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,internProducts:model.internProducts,internHits:model.internHits,smallProducts,packedMultiplications:mult,unitProducts,shifts,useOffsets,setupMs,evaluationMs:Date.now()-t,failed};
 }
 const root=fileURLToPath(new URL("../../",import.meta.url));
 const src=Object.fromEntries(names.map(f=>[f,readFileSync(resolve(root,"lean/Brent/Paper2/Nonlinear/"+f+".lean"),"utf8")]));
@@ -187,7 +212,8 @@ const compact=factored&&!process.argv.includes("--matrix-only");
 const model=build(src,factored,compact);
 const negative={...src,SourceGraphScalars:src.SourceGraphScalars.replace("-4*b.A*b.T*b.z","-3*b.A*b.T*b.z")};
 if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative,factored,compact),[2n,3n,5n,7n])===0)throw Error("negative control failed");
-const result=evaluate(model,cap);
-const negResult=evaluate(build(negative,factored,compact),cap);
+const useOffsets=!baseline&&!process.argv.includes("--no-offset");
+const result=evaluate(model,cap,useOffsets);
+const negResult=evaluate(build(negative,factored,compact),cap,useOffsets);
 console.log(JSON.stringify({...result,factored,compact,negativeControlFailures:negResult.failed.length},null,2));
 if(result.failed.length||result.checks!==164||result.supportSize!==17||!negResult.failed.length||(!baseline&&cap>=128&&BigInt(result.bound)>=50000000n)||(factored&&cap>=128&&result.packedMultiplications>=2000)||(compact&&result.dagNodes>=3000))process.exitCode=1;
