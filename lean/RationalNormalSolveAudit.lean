@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.PublicationNormalRegeneration
 import Brent.Paper2.Residual.RationalNormalSolve
 
 #print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_normalCols
@@ -10,3 +11,6 @@ import Brent.Paper2.Residual.RationalNormalSolve
 #print axioms Brent.Paper2.Residual.RationalAnchor.normal_jacobian_zero_of_certificate
 #print axioms Brent.Paper2.Residual.RationalAnchor.normal_residuals_zero_of_certificate
 #print axioms Brent.Paper2.Residual.RationalAnchor.normal_total_zero_of_certificate
+
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_unique_normalized
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalized_solution_regenerates

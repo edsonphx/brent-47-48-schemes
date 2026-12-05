@@ -82,3 +82,29 @@ performed. The arithmetic receipts do not certify Lean elaboration,
 kernel acceptance, transitive axioms or the final paper-to-theorem
 inventory. Final gates 54–56 remain separate. Do not mark the full 43/53
 scope closed solely because these identified numerical sub-obligations pass.
+
+## Lean-native residual source and regeneration coverage
+
+The original full H column table already in ActualAnchorResidualColumnData
+is now connected to the original column formula for every one of the
+48,384 entries (nine groups, seven bounded twelve-column blocks per
+group). Each block uses the previously bound reference matrices rather
+than rerunning Gaussian elimination. The existing column audit now
+includes the entire matrix equality. PublicationResidualRegeneration
+transfers all 48,384 Q entries through the exact Schur formula and the
+nine archived spectral inverses, identifies the 84-square stored minor
+and inverse, transports the rational H and Q coefficients with their
+required denominator conditions, and reuses the existing rank theorem.
+This is an implementation of the mathematical regeneration and literal
+H binding, not a new independent comparison to every external Q byte.
+PublicationNormalRegeneration closes uniqueness for the original normal
+system (144 equations, 64 coordinates, four fixed free values) using
+the existing certified inverse and exact residual proof. The normalization
+uses the same rational free values as the active Lean model, not a claim
+of equality with a different archived rational lift. Existing closure
+groups and axiom audit entrypoints are extended in place. No new runner,
+certificate execution, Lean build, CI dispatch or cache mutation.
+
+The whole-manuscript inventory and independent source provenance still
+require reconciliation; this checkpoint does not certify all of items
+43 and 53 or the final kernel gates.
