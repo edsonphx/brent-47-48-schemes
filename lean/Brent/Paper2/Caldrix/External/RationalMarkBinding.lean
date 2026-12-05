@@ -254,7 +254,7 @@ theorem ratChart_tangent (i : Fin 2) (c : Fin 4) :
         apply point_eq <;> intro s a <;>
           exact Dimetrix.Saturation.germJet_fst Rat _ _
       _ = ratMark i := hres
-  have hq : q.Solves := hsol.solves_map f
+  have hq : q.Solves := Decomposition.solves_map f hsol
   have hder : q.tangentPart.coordinates =
       (Transverse.chartVelocity c t).coordinates := by
     funext x
