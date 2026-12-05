@@ -220,3 +220,39 @@ satisfy the existing release whitelist. A failure or missing receipt is
 a blocker, not evidence of proof. No old production imports, release
 reference, Lake configuration, or cache artifacts were changed by this
 checkpoint; no Cloud job was canceled or manually launched.
+
+
+## Successor checkpoint — original audit numbering: 8, 27, 49
+
+The numbering here follows the original 56-item audit supplied by the
+publication coordinator, not the earlier local completion subinventory.
+
+- **8:** `PublicationFiniteJets.rational_sixth_jet` and
+  `special_sixth_jet` compare the actual original local rings modulo
+  their seventh maximal-ideal powers with the 151-variable truncated
+  polynomial rings. This is an all-orders completion consequence, not
+  the independent archived finite certificate requested in item 46.
+- **27:** `PublicationAssociatedGraded.rationalAssociatedGraded` and
+  `specialAssociatedGraded` give candidate ring isomorphisms with
+  151-variable polynomial rings; `PublicationIntegralGraded.originalAssociatedGraded`
+  gives the corresponding integral mixed graded ring over F3 with
+  152 variables. The source defines the associated graded ring as
+  the canonical Rees quotient R[It]/I R[It]. The leading-form map
+  must be multiplicative, surjective, and have exactly the extended
+  ideal as its kernel. The homogeneous representative theorems retain
+  the grading. The integral proof uses the uniformizer as the additional
+  direction and checks multiplication by exact series monomial lifts.
+- **49:** `Residual.ActualAnchor.physical_minor_det_2776` states the
+  literal determinant of the original 172-square physical minor.
+  A generated sparse permuted LU certificate is checked in Lean against
+  the unchanged physical witness. Independent arithmetic confirmed
+  all 29,584 factor entries and determinant 2776 modulo 3943; this
+  arithmetic run is not a kernel receipt.
+
+The focused audit now imports these modules and prints their transitive
+axioms. Source candidates have not been elaborated or kernel-accepted
+in this session. In particular no completed status is asserted for
+item 49's other literal pivots, the independent item 46, the remaining
+catalogue and restricted-geometry items, or gates 54–56. No existing
+production module, release reference, or cache artifact was changed
+by this checkpoint.
