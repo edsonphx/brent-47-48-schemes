@@ -11,12 +11,12 @@ from fractions import Fraction
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
-from verify_inverse_weights import BUNDLE,ARCHIVE,MEMBER,PREFIX,check,sha,Z,integer,rat,ONE,A,Packing,dims,bound,deg,recover,equal
+from verify_inverse_weights import BUNDLE,ARCHIVE,MEMBER,PREFIX,check,sha,Z,integer,rat,ONE,A,Packing,dims,bound,deg,recover,equal,expression_degrees
 ZERO=(0,)*6;O={ZERO:1};AV={(0,0,1,0,0,0):1};TV={(0,0,0,1,0,0):1};G0=(0,0,0,0)
 def height(p):return max(map(abs,p.values()),default=0)
 def degrees(p):return tuple(max((e[i]for e in p),default=0)for i in range(6))
-def edims(expr):return tuple(max((sum(degrees(p)[i]for p in fs)for _,fs in expr),default=0)for i in range(6))
-def enorm(expr):return sum(math.prod(sum(map(abs,p.values()))for p in fs)for _,fs in expr)
+def edims(expr):return expression_degrees(expr,6,degrees)
+def enorm(expr):return bound(expr)
 def embed(p):return {(0,0,*e):c for e,c in p.items()}
 def addpoly(a,b,sg=1):
     for k,c in b.items():
@@ -34,9 +34,10 @@ class Packed:
     def eval(self,expr):
         r=Z()
         for sg,fs in expr:
+            check(sg in (-1,1),'invalid expression sign')
             if any(not p for p in fs):continue
-            v=self.enc(O)
-            for p in fs:v=v*self.enc(p)
+            v=self.enc(fs[0]) if fs else self.enc(O)
+            for p in fs[1:]:v=v*self.enc(p)
             r=r+v if sg==1 else r-v
         return r
     def decode(self,v,cap):
@@ -92,7 +93,7 @@ def verify_source(B,cn,cd,D,graph,source,normdata,square):
             check(not expand(lhs+[(-s,fs)for s,fs in rhs]),f'original source gauge {h},{i},{j}')
     n,d=map(embed,rat(graph['cg']));check(not expand([(1,[cn,d]),(-1,[cd,n])]),'cg normalization')
     sq={}
-    for (s,r),p in zip(square['mons'],square['coeffs']):
+    for (s,r),p in zip(square['mons'],square['coeffs'],strict=True):
         for e,c in p:
             check(len(e)in (4,5)and all(x==0 for x in e[4:]),'square exponent');k=(s,r,*e[:4]);check(k not in sq,'duplicate D term');sq[k]=Fraction(c)*Fraction(normdata['D_scale'])
     check(sq==D,'square-root normalization');print('PASS original 64 source matrix entries, c_g and D',flush=True)
@@ -111,12 +112,16 @@ def divide_e(p):
 
 def verify(bundle,mode='cofactors',m=0,hstart=0,hstop=4):
     with bundle.open('rb')as f:check(hashlib.file_digest(f,'sha256').hexdigest()==BUNDLE,'bundle hash')
-    with ZipFile(bundle)as z:raw=z.read(MEMBER)
+    with ZipFile(bundle)as z:
+        check(z.namelist().count(MEMBER)==1,'missing or duplicate archive member')
+        raw=z.read(MEMBER)
     check(sha(raw)==ARCHIVE,'archive hash')
     with ZipFile(BytesIO(raw))as z:
         hashes={}
         def read(n):
-            b=z.read(PREFIX+n);hashes[n]=sha(b);return b
+            path=PREFIX+n
+            check(z.namelist().count(path)==1,'missing or duplicate '+n)
+            b=z.read(path);hashes[n]=sha(b);return b
         def get(n):return json.loads(read(n))
         p=parse(read('upstream/adj_input.txt'));o=parse(read('upstream/odd_input.txt'));j=parse(read('upstream/adj_quotient.txt'));check(len(p)==19 and len(o)==32 and len(j)==32,'source shape');check(all(e[6]<=1 for a in p[:16]for e in a),'pencil degree')
         B=[[[slice_m(p[4*i+j],h)if h<2 else no_m(o[16*(h-2)+4*i+j])for j in range(4)]for i in range(4)]for h in range(4)];cn,cd,D=map(no_m,p[16:]);J=[[[no_m(j[2*(4*i+k)+m])for k in range(4)]for i in range(4)]for m in range(2)];results=[]

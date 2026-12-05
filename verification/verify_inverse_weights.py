@@ -52,8 +52,28 @@ def integer(raw):
     p=poly(raw);check(all(c.denominator==1 for c in p.values()),'noninteger');return {e:int(c) for e,c in p.items()}
 def deg(p):return tuple(max((e[i] for e in p),default=0) for i in range(4))
 def norm(p):return sum(map(abs,p.values()))
-def dims(expr):return tuple(max((sum(deg(p)[i] for p in fs) for _,fs in expr),default=0) for i in range(4))
-def bound(expr):return sum(math.prod(norm(p) for p in fs) for _,fs in expr)
+def expression_degrees(expr,arity,degree):
+    """Cache exact componentwise degrees for repeated immutable factors."""
+    high=[0]*arity
+    cache={}
+    for _,fs in expr:
+        total=[0]*arity
+        for p in fs:
+            k=id(p)
+            if k not in cache:cache[k]=(p,degree(p))
+            for i,d in enumerate(cache[k][1]):total[i]+=d
+        high=[max(a,b) for a,b in zip(high,total,strict=True)]
+    return tuple(high)
+def dims(expr):return expression_degrees(expr,4,deg)
+def bound(expr):
+    # Every occurrence still contributes to the product; only its L1
+    # norm is memoized. Retain the object to prevent identity reuse.
+    cache={}
+    def mass(p):
+        k=id(p)
+        if k not in cache:cache[k]=(p,norm(p))
+        return cache[k][1]
+    return sum(math.prod(mass(p) for p in fs) for _,fs in expr)
 class Packing:
     def __init__(self,d,b):
         self.d=tuple(x+1 for x in d);self.s=tuple(math.prod(self.d[:i]) for i in range(4));self.count=math.prod(self.d);self.w=max(1,((2*b).bit_length()+7)//8);self.B=1<<(8*self.w);self.cache={}
@@ -66,8 +86,10 @@ class Packing:
     def eval(self,expr):
         r=Z()
         for sg,fs in expr:
-            v=self.enc(ONE)
-            for p in fs:v=v*self.enc(p)
+            check(sg in (-1,1),'invalid expression sign')
+            if any(not p for p in fs):continue
+            v=self.enc(fs[0]) if fs else self.enc(ONE)
+            for p in fs[1:]:v=v*self.enc(p)
             r=r+v if sg==1 else r-v
         return r
     def decode(self,v,cap):

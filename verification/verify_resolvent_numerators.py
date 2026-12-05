@@ -27,20 +27,24 @@ def recover_group(ctx,num,encoded_den,cap,height):
 def verify(bundle,start=0,stop=64):
     check(0<=start<stop<=64,'entry range')
     with bundle.open('rb') as f:check(hashlib.file_digest(f,'sha256').hexdigest()==BUNDLE,'bundle hash')
-    with ZipFile(bundle) as z:raw=z.read(MEMBER)
+    with ZipFile(bundle) as z:
+        check(z.namelist().count(MEMBER)==1,'missing or duplicate archive member')
+        raw=z.read(MEMBER)
     check(sha(raw)==ARCHIVE,'archive hash')
     with ZipFile(BytesIO(raw)) as z:
         hashes={}
         def read(n):
-            b=z.read(PREFIX+n);hashes[n]=sha(b);return b
+            path=PREFIX+n
+            check(z.namelist().count(path)==1,'missing or duplicate '+n)
+            b=z.read(path);hashes[n]=sha(b);return b
         scaled=json.loads(read('scaled-weights.json'));df=json.loads(read('den-factors.json'));a,b=map(integer,scaled['numerators']);chi=integer(scaled['chi']);factors=[(integer(p),n) for p,n in df['factors']];unit={(0,0,0,0):int(df['unit'])};sn,sd=map(integer,scaled['factor']);check(sn==ONE,'factor numerator')
         factor_expression=[(1,[unit]+[p for p,n in factors for _ in range(n)])];expr=factor_expression+[(-1,[sd])];check(not Packing(dims(expr),bound(expr)).eval(expr),'full denominator factorization')
         results=[]
         for i in range(start,stop):
             t=time.monotonic();z0=grouped(read(f'Z/{i}.txt'));z1=grouped(read(f'Z/{i+64}.txt'));old=grouped(read(f'Wr/{i}.txt'));cancel=list(map(int,read(f'Wr/{i}.log').split()));check(len(cancel)==len(factors) and all(0<=c<=n for c,(_,n) in zip(cancel,factors)),'cancellation vector');den=[(1,[p for (p,n),c in zip(factors,cancel) for _ in range(c)])];den[0][1].append(ONE)
-            extra=[chi] if i<32 else [];slots=sorted(set(z0)|set(z1)|set(old));jobs=[];shape=list(dims(den));maxbound=1
+            extra=[chi] if i<32 else [];slots=sorted(set(z0)|set(z1)|set(old));jobs=[];dd=dims(den);den_bound=bound(den);shape=list(dd);maxbound=1
             for sr in slots:
-                p=old.get(sr,{});cap=deg(p);height=max(map(abs,p.values()),default=0);num=[(-1,[a,z0.get(sr,{})]+extra),(-1,[b,z1.get(sr,{})]+extra)];nd=dims(num);dd=dims(den);shape=[max(s,x,y+c) for s,x,y,c in zip(shape,nd,dd,cap)];maxbound=max(maxbound,bound(num)+bound(den)*math.prod(c+1 for c in cap)*height);jobs.append((sr,p,num,cap,height))
+                p=old.get(sr,{});cap=deg(p);height=max(map(abs,p.values()),default=0);num=[(-1,[a,z0.get(sr,{})]+extra),(-1,[b,z1.get(sr,{})]+extra)];nd=dims(num);shape=[max(s,x,y+c) for s,x,y,c in zip(shape,nd,dd,cap,strict=True)];maxbound=max(maxbound,bound(num)+den_bound*math.prod(c+1 for c in cap)*height);jobs.append((sr,p,num,cap,height))
             # Cache only shared graph factors, not the full per-slot input
             # polynomials. Reusing the exact denominator avoids repeated work.
             ctx=Packing(tuple(shape),maxbound);ed=ctx.eval(den);check(ed,'zero cancellation factor');base_cache=dict(ctx.cache);base_cache.update({id(p):(p,ctx.enc(p)) for p in [a,b,chi,ONE]});count=0

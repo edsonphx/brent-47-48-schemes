@@ -164,6 +164,52 @@ def checkListRadix (B : ℤ) : List Summary → List Packed → Bool
   | s::ss, v::vs => checkAtRadix B s v && checkListRadix B ss vs
   | _, _ => false
 
+/-! The root checks require only the already-computed scalar bound,
+content and box. Keep those values rather than walking each root's
+coefficient profile a second time after choosing the common radix. -/
+structure RootCheck where
+  bound : ℤ
+  content : ℤ
+  box : Box
+
+def Summary.prepare (s : Summary) : RootCheck :=
+  ⟨s.bound,s.positiveContent,s.box⟩
+
+def RootCheck.bits (r : RootCheck) : Nat :=
+  max 1 ((r.bound.natAbs / r.content.natAbs).log2 + 1)
+
+def commonPreparedBits : List RootCheck → Nat
+  | [] => 1
+  | r::rs => max r.bits (commonPreparedBits rs)
+
+theorem commonPreparedBits_eq (ss : List Summary) :
+    commonPreparedBits (ss.map Summary.prepare) = commonBits ss := by
+  induction ss with
+  | nil => rfl
+  | cons s ss ih =>
+    simp only [List.map_cons,commonPreparedBits,commonBits,ih,
+      RootCheck.bits,Summary.prepare,Summary.bits]
+
+def RootCheck.checkAt (r : RootCheck) (B : ℤ) (v : Packed) : Bool :=
+  decide (1 < B ∧ 0 < r.content ∧ r.bound < r.content * B ∧
+    WidthOK r.box.lo r.box.hi) && decide (v.value = 0)
+
+def checkPreparedList (B : ℤ) : List RootCheck → List Packed → Bool
+  | [], [] => true
+  | r::rs, v::vs => r.checkAt B v && checkPreparedList B rs vs
+  | _, _ => false
+
+theorem checkPreparedList_eq (B : ℤ) (ss : List Summary) (vs : List Packed) :
+    checkPreparedList B (ss.map Summary.prepare) vs = checkListRadix B ss vs := by
+  induction ss generalizing vs with
+  | nil => cases vs <;> rfl
+  | cons s ss ih =>
+    cases vs with
+    | nil => rfl
+    | cons v vs =>
+      simp only [List.map_cons,checkPreparedList,checkListRadix,ih,
+        RootCheck.checkAt,Summary.prepare,checkAtRadix]
+
 theorem checkListRadix_eq (bits : Nat) (ss : List Summary) (vs : List Packed) :
     checkListRadix ((2 : ℤ)^bits) ss vs = checkList bits ss vs := by
   induction ss generalizing vs with
@@ -230,22 +276,24 @@ consumers. Missing references are rejected, never interpreted as zero. -/
 def checkForestLive (ts : List Tree) : Bool :=
   let g := topology ts
   let ss := g.1.map (DonorPackedFlat.read summaries g.2)
-  let bits := commonBits ss
+  let rs := ss.map Summary.prepare
+  let bits := commonPreparedBits rs
   match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
     (DonorPackedFlat.eraseValues g.2) with
   | none => false
-  | some vs => checkListRadix ((2 : ℤ)^bits) ss vs
+  | some vs => checkPreparedList ((2 : ℤ)^bits) rs vs
 
 theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     (ts : List Tree) (h : checkForestLive ts = true) :
     ∀ t ∈ ts, DonorPackedTree.evaluate x t = 0 := by
   let g := topology ts
   let ss := (summaryForest ts).1
-  let bits := commonBits ss
+  let rs := ss.map Summary.prepare
+  let bits := commonPreparedBits rs
   change (match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
     (DonorPackedFlat.eraseValues g.2) with
     | none => false
-    | some vs => checkListRadix ((2 : ℤ)^bits) ss vs) = true at h
+    | some vs => checkPreparedList ((2 : ℤ)^bits) rs vs) = true at h
   cases he : DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
     (DonorPackedFlat.eraseValues g.2) with
   | none => simp [he] at h
@@ -257,7 +305,11 @@ theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
       hp.trans (DonorPackedIndex.replayRoots_sound (DonorPackedFast.packing bits) summaries ts)
     have hh : checkList bits (ts.map ofTree)
         (ts.map (DonorPackedFlat.fold (DonorPackedFast.packing bits))) = true := by
-      simpa only [he,hv,ss,summaryForest_sound,checkListRadix_eq] using h
+      have hc : checkPreparedList ((2 : ℤ)^bits) rs vs = true := by
+        simpa only [he] using h
+      have hd : checkList bits ss vs = true := by
+        simpa only [rs,checkPreparedList_eq,checkListRadix_eq] using hc
+      simpa only [hv,ss,summaryForest_sound] using hd
     exact checkListFast_sound x bits ts hh
 
 def canonicalRoots (ts : List Tree) : List Tree :=

@@ -34,12 +34,16 @@ def add_poly(a,b):
 
 def verify(bundle):
     with bundle.open('rb') as f:check(hashlib.file_digest(f,'sha256').hexdigest()==BUNDLE,'bundle hash')
-    with ZipFile(bundle) as z:raw=z.read(MEMBER)
+    with ZipFile(bundle) as z:
+        check(z.namelist().count(MEMBER)==1,'missing or duplicate archive member')
+        raw=z.read(MEMBER)
     check(sha(raw)==ARCHIVE,'archive hash')
     with ZipFile(BytesIO(raw)) as z:
         hashes={}
         def read(n):
-            b=z.read(PREFIX+n);hashes[n]=sha(b);return b
+            path=PREFIX+n
+            check(z.namelist().count(path)==1,'missing or duplicate '+n)
+            b=z.read(path);hashes[n]=sha(b);return b
         def get(n):return json.loads(read(n))
         G=get('upstream/inputs/graph193.json');N=get('upstream/normalization.json');SRC=get('upstream/inputs/source160.json');trace=get('trace-constants.json');df=get('den-factors.json');check(SRC['variables']==['A','T','s','r'],'source variables')
         vraw=G['Ve'][0][1]+[G['Ve'][1]];vscale=math.lcm(*(Fraction(c).denominator for p in vraw for _,c in p));ve0,ve1,ved=[integer([[e,str(Fraction(c)*vscale)] for e,c in p]) for p in vraw];ves=[ve0,ve1]
@@ -66,7 +70,7 @@ def verify(bundle):
                     if h==1:gamma_num.append((1,fs))
         old,dd=map(integer,trace['delta']);dn=regen([(s,fs+[dd])for s,fs in delta_num],[(1,delta_den)],old);check(dn,'zero delta');print('PASS regenerated delta',len(dn),flush=True)
         old,gd=map(integer,trace['gamma']);gn=regen([(s,fs+[dd,gd])for s,fs in gamma_num],[(1,delta_den+[A,dn])],old);print('PASS regenerated gamma',len(gn),flush=True)
-        td=integer(trace['trace_den']);oldweights=list(map(integer,trace['trace_weights']));weights=[]
+        td=integer(trace['trace_den']);oldweights=list(map(integer,trace['trace_weights']));check(len(oldweights)==9,'trace weight inventory');weights=[]
         for h in range(2):
             for j in range(4):
                 cn,cd=cols[j];en,ed=E[j];num=[(1,[ves[h],cd,ed,dd,td])];den=[(1,[ved,chi,*GH,cn,en,dn])];weights.append(regen(num,den,oldweights[4*h+j]));print('PASS trace weight',4*h+j,len(weights[-1]),flush=True)
@@ -78,7 +82,7 @@ def verify(bundle):
         text=read('trace-input.txt').splitlines();check(int(text[-1])==len(inds),'trace input count');actual=[graph_only(p)for p in parse_polys(b'\n'.join(text[:-1]))];check(actual==[wd,td,*weights],'trace-input mismatch')
         raw=read('Wnorm.txt').splitlines();i=0;norms={}
         while i<len(raw):
-            k=int(raw[i]);n=int(raw[i+1]);check(k not in norms and k in inds and i+2+n<=len(raw),'Wnorm record');old=graph_only(grouped(b'\n'.join(raw[i+1:i+2+n])));norms[k]=make_poly([(1,[ONE,*[p for (p,_),x,m in zip(factors,cancels[k],minimum)for _ in range(x-m)]])],old);i+=2+n
+            check(i+1<len(raw),'truncated Wnorm header');k=int(raw[i]);n=int(raw[i+1]);check(n>=0 and k not in norms and k in inds and i+2+n<=len(raw),'Wnorm record');old=graph_only(grouped(b'\n'.join(raw[i+1:i+2+n])));norms[k]=make_poly([(1,[ONE,*[p for (p,_),x,m in zip(factors,cancels[k],minimum)for _ in range(x-m)]])],old);i+=2+n
         check(set(norms)==set(inds),'Wnorm coverage');print('PASS all W renormalization factors',flush=True)
         # D is the original zero-m-degree coefficient of the physical source
         # adjugate input (the previous 18 polynomials are not discarded by a
