@@ -44,6 +44,7 @@ private theorem leading_of_close
 variable (f : A →+* MvPowerSeries σ k)
 variable (hres : ∀ a : A, constantCoeff (f a) = 0 ↔ a ∈ maximalIdeal A)
 
+include hres in
 private theorem map_maximal :
     (maximalIdeal A).map f ≤ mX σ k := by
   rw [Ideal.map_le_iff_le_comap]
@@ -52,6 +53,7 @@ private theorem map_maximal :
   have h := lowZero_one_of_constantCoeff ((hres a).mpr ha)
   simpa only [pow_one] using mem_pow_of_lowZero 1 (f a) h
 
+include hres in
 private theorem maps_square {a : A} (ha : a ∈ (maximalIdeal A)^2) :
     LowZero 2 (f a) := by
   apply lowZero_of_mem_pow
@@ -62,11 +64,13 @@ private theorem maps_square {a : A} (ha : a ∈ (maximalIdeal A)^2) :
 
 variable (y : σ → A) (hb : IdLinear (fun i => f (y i)))
 
+include hres hb in
 private theorem y_mem (i : σ) : y i ∈ maximalIdeal A := by
   apply (hres _).mp
   have h := hb i 0 (by simp)
   simpa [map_sub,sub_eq_zero,coeff_zero_eq_constantCoeff_apply] using h
 
+include hb in
 private theorem firstCoeff (a : A) (i j : σ) :
     coeff (single j 1) (f a * f (y i)) =
       if j=i then constantCoeff (f a) else 0 := by
@@ -76,6 +80,7 @@ private theorem firstCoeff (a : A) (i j : σ) :
 
 /-- A full first jet with no more maximal-ideal generators than parameters
 forces the selected lifts to generate the actual maximal ideal. -/
+include hres hb in
 theorem generators_of_full_jet
     (hdim : Module.finrank (ResidueField A) (CotangentSpace A) ≤ Fintype.card σ) :
     maximalIdeal A = Ideal.span (Set.range y) := by
@@ -119,6 +124,7 @@ theorem generators_of_full_jet
   exact he.symm
 
 /-- The normalized parameter map has zero kernel in every degree. -/
+include hres hb in
 theorem injective_of_generators
     (hgen : maximalIdeal A = Ideal.span (Set.range y)) : Function.Injective f := by
   classical
@@ -186,6 +192,7 @@ theorem injective_of_generators
   rw [Ideal.iInf_pow_eq_bot_of_isLocalRing m (maximalIdeal.isMaximal A).ne_top] at hi
   exact Ideal.mem_bot.mp hi
 
+include hres hb in
 theorem injective_of_full_jet
     (hdim : Module.finrank (ResidueField A) (CotangentSpace A) ≤ Fintype.card σ) :
     Function.Injective f :=

@@ -13,20 +13,19 @@ variable (p : BinaryPoint) (rho : R →+* K) (f : ZMod 2 →+* K)
 variable (d : Decomposition R Vertex Term47) (hd : d.Solves)
 variable (hm : d.map rho = binaryOver f p)
 
-include hm in
+include hd hm in
 private theorem evaluation_residue :
     rho.comp (evaluate (Int.castRingHom R) d hd) = f.comp (integralMark p) := by
   apply Brent.Atlas.hom_ext
   · intro c
-    simp only [RingHom.comp_apply,integralMark,evaluate_C,map_intCast]
-    rfl
+    simp only [RingHom.comp_apply,integralMark,evaluate_C,map_intCast] <;> rfl
   · intro x
     simp only [RingHom.comp_apply,integralMark,evaluate_X]
     have h := congrArg (fun a : Decomposition K Vertex Term47 => a.coordinates x) hm
     rcases x with ⟨s,m,a⟩
     cases m <;> exact h
 
-include hm in
+include hd hm in
 private theorem denominator_lifts
     (hunit : ∀ a : R, rho a ≠ 0 → IsUnit a)
     (s : (RingHom.ker (integralMark p)).primeCompl) :
@@ -40,7 +39,7 @@ private theorem denominator_lifts
 
 /-- Every local lift has characteristic two. In particular, a
 mixed-characteristic DVR, ramified or unramified, is impossible. -/
-include hm in
+include hd hm in
 theorem lift_two_eq_zero
     (hunit : ∀ a : R, rho a ≠ 0 → IsUnit a) : (2 : R) = 0 := by
   let g : IntegralBinaryLocalRing p →+* R :=
@@ -49,7 +48,7 @@ theorem lift_two_eq_zero
   have h := congrArg g (integral_two_eq_zero p)
   simpa only [map_ofNat,map_zero] using h
 
-include hm in
+include hd hm in
 theorem no_mixed_characteristic_lift [CharZero R]
     (hunit : ∀ a : R, rho a ≠ 0 → IsUnit a) : False :=
   (by norm_num : (2 : R) ≠ 0) (lift_two_eq_zero p rho f d hd hm hunit)

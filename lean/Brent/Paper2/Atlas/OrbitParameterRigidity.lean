@@ -18,6 +18,7 @@ private theorem denominator_unit (s : (MvPolynomial.idealOfVars (Fin n) k).prime
     IsUnit (MvPolynomial.coeToMvPowerSeries.ringHom
       (s : MvPolynomial (Fin n) k)) := by
   rw [MvPowerSeries.isUnit_iff_constantCoeff]
+  apply isUnit_iff_ne_zero.mpr
   intro h
   apply s.2
   exact (Brent.mem_idealOfVars_iff k n _).mpr h
@@ -35,8 +36,7 @@ theorem germSeries_residue :
   apply IsLocalization.ringHom_ext (MvPolynomial.idealOfVars (Fin n) k).primeCompl
   apply RingHom.ext
   intro q
-  simp only [RingHom.comp_apply,germSeries_algebraMap,residue_algebraMap]
-  rfl
+  simp only [RingHom.comp_apply,germSeries_algebraMap,residue_algebraMap] <;> rfl
 
 theorem germSeries_residue_apply (a : Germ k n) :
     MvPowerSeries.constantCoeff (germSeries k n a) = residue k n a :=
