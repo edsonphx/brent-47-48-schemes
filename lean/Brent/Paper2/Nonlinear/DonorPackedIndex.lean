@@ -69,13 +69,14 @@ theorem intern_sound (alg : DonorPackedFlat.Algebra α) (s : State α) (n : Node
   unfold intern
   split
   · rename_i i hi
-    have hk := scan_sound s.graph n _ i hi
+    have hk := scan_sound s.graph n (s.buckets.getD (bucket n) []) i
+      (show scan s.graph n (s.buckets.getD (bucket n) []) = some i from hi)
     cases he : s.graph[i]? with
     | none => simp [keyAt,he] at hk
     | some e =>
       have hkey : e.key=n := by simpa [keyAt,he] using hk
       have hv := (hs i e he).2
-      have hlt := (Array.getElem?_eq_some_iff.mp he).1
+      obtain ⟨hlt, _⟩ := Array.getElem?_eq_some_iff.mp he
       refine ⟨DonorPackedFlat.extends_refl _,hs,hlt,?_⟩
       simpa only [read,he,Option.map_some,Option.getD_some,hv,hkey]
   · refine ⟨DonorPackedFlat.extends_push _ _,DonorPackedFlat.valid_push alg _ hs n hn,
