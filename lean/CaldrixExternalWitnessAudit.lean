@@ -1,3 +1,4 @@
+import Brent.Paper2.Caldrix.External.ModularMinimum
 import Brent.Paper2.Caldrix.External.RationalMinimum
 import Brent.Paper2.Caldrix.External.QuartetCover
 import Brent.Paper2.Caldrix.Transverse.KnownSpace
@@ -30,3 +31,5 @@ attainment and rational-open-locus statement remain separate obligations. -/
 #print axioms Brent.Paper2.Caldrix.External.rational_minimum_external_support
 #print axioms Brent.Paper2.Caldrix.External.QuarterLower.lower_bound
 #print axioms Brent.Paper2.Caldrix.External.TwoLower.lower_bound
+
+#print axioms Brent.Paper2.Caldrix.External.modular_minimum_external_support
