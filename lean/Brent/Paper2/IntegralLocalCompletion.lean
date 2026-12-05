@@ -274,6 +274,33 @@ theorem centeredResidue_surjective : Function.Surjective centeredResidue := by
   refine ⟨Ideal.Quotient.mk _ (MvPowerSeries.C a), ?_⟩
   simp [centeredResidue, seriesResidue, ha]
 
+/-- Once the finite centered comparison is known to commute with
+the truncation maps, localization and the polynomial/formal comparison
+give the completion of the actual marked polynomial local ring. -/
+theorem actualMarkedLocalCompletion_of_compatibility
+    (hcompat :
+      CofinalFiltration.Compatible coordinateFiltration
+        (CofinalFiltration.powers
+          (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0)))
+        centeredFormalFiniteEquiv) :
+    Nonempty
+      (AdicCompletion (IsLocalRing.maximalIdeal IntegralMarkedLocalRing)
+        IntegralMarkedLocalRing ≃+*
+        MvPowerSeries (Fin 151) (PadicInt 3)) := by
+  let e (n : Nat) := (localFiniteEquiv n).trans (centeredFormalFiniteEquiv n)
+  have he :
+      CofinalFiltration.Compatible integralLocalFiltration
+        (CofinalFiltration.powers
+          (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))) e :=
+    CofinalFiltration.Compatible.trans integralLocalFiltration coordinateFiltration
+      (CofinalFiltration.powers
+        (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0)))
+      localFiniteEquiv centeredFormalFiniteEquiv localFiniteEquiv_compatible hcompat
+  let eComp := CofinalFiltration.completionEquiv integralLocalFiltration
+    (CofinalFiltration.powers
+      (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))) e he
+  exact ⟨eComp.trans (Classical.choice centeredFormalMaximalCompletion)⟩
+
 /-- The completion of the actual centered formal quotient at its mixed
 maximal ideal is the 151-variable p-adic series ring. This uses the
 unconditional integral chart, then the genuine mixed-adic completion
