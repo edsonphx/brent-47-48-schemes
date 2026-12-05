@@ -39,7 +39,10 @@ theorem restrict_entry {R : Type*} [CommRing R] (c : Fin 4)
     (restrict c p).entry a b d = partialTensor (support c) p a b d := by
   classical
   unfold Decomposition.entry partialTensor restrict term
-  rw [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter, ← active_image c]
+  have hfilter : Finset.univ.filter (fun s : Terms => s ∈ support c) = support c := by
+    ext s
+    simp
+  rw [← Finset.sum_filter, hfilter, ← active_image c]
   rw [Finset.sum_image (fun i _ j _ hij => active_injective c hij)]
 
 abbrev RestrictedVariable := Variable (Fin 4) (Fin 12)
@@ -161,14 +164,28 @@ theorem surface_fixed (c : Fin 4) (t h : K) (s : Terms)
     (surface c t h).u s a = (point Lwh.family t).u s a ∧
     (surface c t h).v s a = (point Lwh.family t).v s a ∧
     (surface c t h).w s a = (point Lwh.family t).w s a := by
-  fin_cases c <;>
-    simp only [support, Matrix.cons_val_zero, Matrix.cons_val_succ] at hs ⊢ <;>
-    simp [surface,Surface1.surface,Surface2.surface,
-      Surface3.surface,Surface4.surface,patch,hs]
+  fin_cases c
+  · change s ∉ Surface1.support at hs
+    change (Surface1.surface t h).u s a = _ ∧
+      (Surface1.surface t h).v s a = _ ∧ (Surface1.surface t h).w s a = _
+    simp [Surface1.surface, patch, hs]
+  · change s ∉ Surface2.support at hs
+    change (Surface2.surface t h).u s a = _ ∧
+      (Surface2.surface t h).v s a = _ ∧ (Surface2.surface t h).w s a = _
+    simp [Surface2.surface, patch, hs]
+  · change s ∉ Surface3.support at hs
+    change (Surface3.surface t h).u s a = _ ∧
+      (Surface3.surface t h).v s a = _ ∧ (Surface3.surface t h).w s a = _
+    simp [Surface3.surface, patch, hs]
+  · change s ∉ Surface4.support at hs
+    change (Surface4.surface t h).u s a = _ ∧
+      (Surface4.surface t h).v s a = _ ∧ (Surface4.surface t h).w s a = _
+    simp [Surface4.surface, patch, hs]
 
 theorem marked_solves (i : Fin 2) : (marked (K:=K) i).Solves := by
+  unfold marked
   apply Lwh.solves
-  fin_cases i <;> norm_num [marked,specialParameter,Lwh.family,eval]
+  fin_cases i <;> norm_num [specialParameter,Lwh.family,eval]
 
 /-- The fixed-t chart is an exact family in the actual restricted fibre.
 This asserts the tensor identity, not a dimension estimate. -/
@@ -192,3 +209,7 @@ theorem restricted_surface_tensor (i : Fin 2) (c : Fin 4) (h : K)
 
 end Original
 end Brent.Paper2.Dimetrix
+
+#print axioms Brent.Paper2.Dimetrix.active_image
+#print axioms Brent.Paper2.Dimetrix.evaluateRestricted_X
+#print axioms Brent.Paper2.Dimetrix.restricted_surface_tensor
