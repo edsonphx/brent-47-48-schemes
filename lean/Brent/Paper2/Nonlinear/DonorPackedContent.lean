@@ -46,7 +46,7 @@ theorem content_dvd (t : Tree) (u : DonorSparseInteger.Term)
     · exact dvd_trans (Int.gcd_dvd_left _ _) (ha u h)
     · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp h
       change (Int.gcd (content a) (content b) : ℤ) ∣ -v.coeff
-      exact dvd_neg.mpr (dvd_trans (Int.gcd_dvd_right _ _) (hb v hv))
+      exact Int.dvd_neg.mpr (dvd_trans (Int.gcd_dvd_right _ _) (hb v hv))
   | mul a b ha hb =>
     obtain ⟨v, hv, hu⟩ := List.mem_flatMap.mp h
     obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hu
@@ -168,7 +168,7 @@ theorem zero_of_packed_content (p : P) (B g : ℤ) (hB : 1 < B) (hg : 0 < g)
     simpa only [map_sum, monomial_eval_key] using hz
 
 def bits (t : Tree) : Nat :=
-  max 1 ((DonorPackedSlice.bound t).natAbs / (positiveContent t).natAbs).log2.succ
+  max 1 (((DonorPackedSlice.bound t).natAbs / (positiveContent t).natAbs).log2 + 1)
 
 def radix (t : Tree) : ℤ := 2 ^ bits t
 
