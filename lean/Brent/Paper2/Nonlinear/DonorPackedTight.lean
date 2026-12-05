@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorPackedSlice
+import Mathlib.Data.List.Forall2
 
 /-! Exact per-(z,w) L1/L-infinity envelopes for the remaining physical
 variables. The executable computation propagates only two integers
@@ -50,11 +51,11 @@ def negSlot (a : Slot S) : Slot S := ⟨a.key,DonorSparseInteger.neg a.val⟩
 def leafExact (p : S) : Frame S :=
   addFrame (· ++ ·) (p.map (fun t => ⟨termKey t,[t]⟩)) []
 
-def exact : Tree → Frame S
+def exactFrame : Tree → Frame S
   | .leaf p => leafExact p
-  | .add a b => addFrame (· ++ ·) (exact a) (exact b)
-  | .sub a b => addFrame (· ++ ·) (exact a) ((exact b).map negSlot)
-  | .mul a b => mulFrame (· ++ ·) DonorSparseInteger.rawMul (exact a) (exact b)
+  | .add a b => addFrame (· ++ ·) (exactFrame a) (exactFrame b)
+  | .sub a b => addFrame (· ++ ·) (exactFrame a) ((exactFrame b).map negSlot)
+  | .mul a b => mulFrame (· ++ ·) DonorSparseInteger.rawMul (exactFrame a) (exactFrame b)
 
 structure Bounds where
   mass : ℤ
@@ -251,7 +252,7 @@ private theorem leaf_related_aux (p : Frame S)
     exact .cons ⟨rfl,hp a (by simp),le_rfl,DonorPackedSlice.coeff_le_peak a.val⟩
       (ih (fun t ht => hp t (by simp [ht])))
 
-theorem profile_related (t : Tree) : List.Forall₂ Related (exact t) (profile t) := by
+theorem profile_related (t : Tree) : List.Forall₂ Related (exactFrame t) (profile t) := by
   induction t with
   | leaf p => exact leaf_related_aux (leafExact p) (leafExact_pure p)
   | add a b ha hb => exact related_add ha hb
@@ -319,14 +320,14 @@ theorem denote_leaf (p : S) : denote (leafExact p) = formal p := by
     rw [denote_insert,ih,formal_cons]
     simp
 
-theorem exact_sound (t : Tree) : denote (exact t) = formal (DonorPackedTree.raw t) := by
+theorem exact_sound (t : Tree) : denote (exactFrame t) = formal (DonorPackedTree.raw t) := by
   induction t with
   | leaf p => exact denote_leaf p
-  | add a b ha hb => simp only [exact,DonorPackedTree.raw,denote_add,formal_append,ha,hb]
+  | add a b ha hb => simp only [exactFrame,DonorPackedTree.raw,denote_add,formal_append,ha,hb]
   | sub a b ha hb =>
-    simp only [exact,DonorPackedTree.raw,denote_add,denote_neg,formal_append,formal_neg,ha,hb]
+    simp only [exactFrame,DonorPackedTree.raw,denote_add,denote_neg,formal_append,formal_neg,ha,hb]
   | mul a b ha hb =>
-    simp only [exact,DonorPackedTree.raw,denote_mul,formal_rawMul,ha,hb]
+    simp only [exactFrame,DonorPackedTree.raw,denote_mul,formal_rawMul,ha,hb]
 
 def indexKey (d : E) : Key := (d 2,d 3)
 
@@ -358,6 +359,7 @@ theorem coeff_le_boundAt {p : Frame S} {b : Frame Bounds}
       exact huv.2.2.2 d
     · rw [if_neg hk,coeff_zero_of_wrong_slice u huv.2.1 d
         (fun h => hk (huv.1.symm.trans h)),abs_zero]
+      <;> exact le_rfl
 
 def peakOn (p : Frame Bounds) : Frame Bounds → ℤ
   | [] => 0
