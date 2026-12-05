@@ -1453,7 +1453,7 @@ theorem eval_mem {K : Type*} [Field K] (S : Subring K) (t : K) (ht : t ∈ S)
     (p : Coeffs) : eval t p ∈ S := by
   induction p with
   | nil => exact S.zero_mem
-  | cons a p ih => exact S.add_mem (S.intCast_mem a) (S.mul_mem ht ih)
+  | cons a p ih => exact S.add_mem (intCast_mem S a) (S.mul_mem ht ih)
 
 theorem pivot_inv_mem {K : Type*} [Field K] (S : Subring K) (F : Frame) (t : K)
     (ht : t ≠ 0) (h2 : (2 : K) ≠ 0) (hti : t⁻¹ ∈ S) (h2i : (2 : K)⁻¹ ∈ S) :
@@ -1463,7 +1463,7 @@ theorem pivot_inv_mem {K : Type*} [Field K] (S : Subring K) (F : Frame) (t : K)
       (if F.negative then (-1 : K) else 1) * ((2 : K)⁻¹)^F.powerTwo * (t⁻¹)^F.powerT := by
     rw [pivot, eval_monomial]
     unfold signedPower
-    split_ifs <;> simp [Int.cast_neg, Int.cast_pow, mul_inv_rev₀, inv_pow] <;> ring
+    split_ifs <;> simp [Int.cast_neg, Int.cast_pow, mul_inv_rev, inv_pow] <;> ring
   rw [e]
   apply S.mul_mem (S.mul_mem _ (S.pow_mem h2i _)) (S.pow_mem hti _)
   split_ifs <;> simp
