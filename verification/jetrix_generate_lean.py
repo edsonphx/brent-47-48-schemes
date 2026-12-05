@@ -12,6 +12,8 @@ rows of regenerate_dps48_jets.py.
 """
 import argparse
 import hashlib
+import os
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -113,14 +115,36 @@ end Brent.Paper2.Jetrix
 
 
 def write_or_check(path, content, check):
+    # Byte-exact comparison: newline conversion must not hide a changed
+    # generated source file. Never truncate an existing matching block.
+    expected = content.encode("utf-8")
     if check:
-        if path.read_text() != content:
+        if not path.is_file():
+            raise ValueError(f"missing generated source: {path}")
+        if path.read_bytes() != expected:
             raise ValueError(f"generated source differs: {path}")
-    else:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if path.exists() and path.read_text() != content:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        if path.read_bytes() != expected:
             raise ValueError(f"refusing to replace different generated source: {path}")
-        path.write_text(content)
+        return
+
+    # Publish a complete new block atomically, without overwriting a
+    # different block installed concurrently by another generator.
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out:
+            tmp = Path(out.name)
+            out.write(expected)
+        try:
+            os.link(tmp, path)
+        except FileExistsError:
+            if path.read_bytes() != expected:
+                raise ValueError(f"concurrent generated source differs: {path}")
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def main():
@@ -148,8 +172,14 @@ def main():
     for d, array in arrays.items():
         if array.shape != (COUNTS[d], 2304):
             raise ValueError(f"wrong shape at degree {d}: {array.shape}")
-        if int(np.abs(array.astype(np.int64)).max()) != HEIGHTS[d]:
+        if array.dtype.kind not in ("i", "u"):
+            raise ValueError(f"noninteger coefficient dtype at degree {d}: {array.dtype}")
+        # Convert the extrema individually, avoiding signed int64 abs overflow.
+        height = max(abs(int(array.min())), abs(int(array.max())))
+        if height != HEIGHTS[d]:
             raise ValueError(f"unexpected coefficient height at degree {d}")
+    # Validate all input arrays before writing even the first source block.
+    for d, array in arrays.items():
         for b in range((len(array)+ROWS-1)//ROWS):
             write_or_check(args.output_dir/"Data"/(block_name(d,b)+".lean"),
                            block_source(d,b,array), args.check)
