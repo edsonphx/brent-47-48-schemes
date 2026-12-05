@@ -2473,5 +2473,92 @@
     "audits": [
       "HeliosSurface4Audit"
     ]
+  },
+  {
+    "name": "tessar-lwh-invariants",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.LwhWitnesses"
+    ],
+    "audits": [
+      "TessarLwhWitnessAudit"
+    ]
+  },
+  {
+    "name": "tessar-chart-involution",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.ChartInvolution"
+    ],
+    "audits": [
+      "TessarChartInvolutionAudit"
+    ]
+  },
+  {
+    "name": "tessar-loop-frames",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.LoopFrames"
+    ],
+    "audits": [
+      "TessarLoopFrameAudit"
+    ]
+  },
+  {
+    "name": "tessar-valuation-frames",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.FixedWords"
+    ],
+    "audits": [
+      "TessarValuationFrameAudit"
+    ]
+  },
+  {
+    "name": "tessar-agarwal-binding",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.Agarwal"
+    ],
+    "audits": [
+      "TessarAgarwalAudit"
+    ]
+  },
+  {
+    "name": "tessar-endpoint-determinants",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.EndpointDeterminants"
+    ],
+    "audits": [
+      "TessarEndpointDeterminantsAudit"
+    ]
+  },
+  {
+    "name": "tessar-primitive-charts",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.PrimitiveChart1",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart2",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart3",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart4"
+    ],
+    "audits": [
+      "TessarPrimitiveChartAudit"
+    ]
+  },
+  {
+    "name": "tessar-cross-transport",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.CrossTransport1",
+      "Brent.Paper2.Early.Tessar.CrossTransport2",
+      "Brent.Paper2.Early.Tessar.CrossTransport3",
+      "Brent.Paper2.Early.Tessar.CrossTransport4"
+    ],
+    "audits": [
+      "TessarCrossTransportAudit"
+    ]
+  },
+  {
+    "name": "tessar-boundary-closure",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.BoundaryClosure"
+    ],
+    "audits": [
+      "TessarBoundaryClosureAudit"
+    ]
   }
 ]
