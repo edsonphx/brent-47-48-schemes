@@ -2,6 +2,7 @@ import Brent.Paper2.Generix.GenericRank
 import Brent.Paper2.Dimetrix.RestrictedGerm
 import Brent.Paper2.GermFamily
 import Brent.RankCertificate
+import Brent.Deformations
 
 /-! The 24 independent rescalings are an algebraic family over the
 localization of the polynomial ring in 24 variables at its origin.
@@ -50,10 +51,10 @@ theorem scaleFamily_tensor (p : Decomposition k (Fin 4) (Fin 12))
   let l := unitAt k (scaleIndex (s,0))
   let m := unitAt k (scaleIndex (s,1))
   let q := p.map (algebraMap k (Germ k 24))
-  change (l.val*q.u s a)*(m.val*q.v s b)*(↑l⁻¹*↑m⁻¹*q.w s c) =
+  change (l.val*q.u s a)*(m.val*q.v s b)*(↑(l⁻¹)*↑(m⁻¹)*q.w s c) =
     q.u s a*q.v s b*q.w s c
   calc
-    _ = (l.val*↑l⁻¹)*(m.val*↑m⁻¹)*(q.u s a*q.v s b*q.w s c) := by ring
+    _ = (l.val*↑(l⁻¹))*(m.val*↑(m⁻¹))*(q.u s a*q.v s b*q.w s c) := by ring
     _ = _ := by simp
 
 theorem scaleFamily_map_residue (p : Decomposition k (Fin 4) (Fin 12)) :
