@@ -16,7 +16,7 @@ not claim enumeration of the external Kauers rank-47 catalogues.
 The source rational factors retain their separate denominators; the
 manuscript's cyclic tables use the same integral coefficients with the
 entire tensor scale absorbed into the final factor. -/
-namespace Brent.Paper2.Originix
+namespace Brent.Paper2.SourceProvenance
 open Brent.Paper2.Early.Catalogue18
 
 inductive SMSPresentation
@@ -110,23 +110,23 @@ theorem coordinateIndex_lt (s : Fin 48) (m : Fin 3) (k : Fin 16) :
   omega
 
 def sourceNumerator : SMSPresentation → Fin 48 → Fin 3 → Fin 16 → Int
-  | .T201_balanced => fun s m k => packedEntry Brent.Paper2.Originix.T201_balanced.sourceRows (coordinateIndex s m k)
-  | .T201 => fun s m k => packedEntry Brent.Paper2.Originix.T201.sourceRows (coordinateIndex s m k)
-  | .T202 => fun s m k => packedEntry Brent.Paper2.Originix.T202.sourceRows (coordinateIndex s m k)
-  | .T204 => fun s m k => packedEntry Brent.Paper2.Originix.T204.sourceRows (coordinateIndex s m k)
-  | .accurate_262 => fun s m k => packedEntry Brent.Paper2.Originix.accurate_262.sourceRows (coordinateIndex s m k)
-  | .accurate => fun s m k => packedEntry Brent.Paper2.Originix.accurate.sourceRows (coordinateIndex s m k)
-  | .canonical => fun s m k => packedEntry Brent.Paper2.Originix.canonical.sourceRows (coordinateIndex s m k)
-  | .rational => fun s m k => packedEntry Brent.Paper2.Originix.rational.sourceRows (coordinateIndex s m k)
-  | .sparse => fun s m k => packedEntry Brent.Paper2.Originix.sparse.sourceRows (coordinateIndex s m k)
-  | .T204_16ALT_composed => Brent.Paper2.Originix.T204_16ALT_composed.sourceNumerator
-  | .T204_24ALT_composed => Brent.Paper2.Originix.T204_24ALT_composed.sourceNumerator
-  | .accurate_ALT_composed => Brent.Paper2.Originix.accurate_ALT_composed.sourceNumerator
-  | .accurate_262_16ALT_composed => Brent.Paper2.Originix.accurate_262_16ALT_composed.sourceNumerator
-  | .accurate_262_47ALT_composed => Brent.Paper2.Originix.accurate_262_47ALT_composed.sourceNumerator
-  | .canonical_ALT_composed => Brent.Paper2.Originix.canonical_ALT_composed.sourceNumerator
-  | .rational_ALT_composed => Brent.Paper2.Originix.rational_ALT_composed.sourceNumerator
-  | .sparse_ALT_composed => Brent.Paper2.Originix.sparse_ALT_composed.sourceNumerator
+  | .T201_balanced => fun s m k => packedEntry Brent.Paper2.SourceProvenance.T201_balanced.sourceRows (coordinateIndex s m k)
+  | .T201 => fun s m k => packedEntry Brent.Paper2.SourceProvenance.T201.sourceRows (coordinateIndex s m k)
+  | .T202 => fun s m k => packedEntry Brent.Paper2.SourceProvenance.T202.sourceRows (coordinateIndex s m k)
+  | .T204 => fun s m k => packedEntry Brent.Paper2.SourceProvenance.T204.sourceRows (coordinateIndex s m k)
+  | .accurate_262 => fun s m k => packedEntry Brent.Paper2.SourceProvenance.accurate_262.sourceRows (coordinateIndex s m k)
+  | .accurate => fun s m k => packedEntry Brent.Paper2.SourceProvenance.accurate.sourceRows (coordinateIndex s m k)
+  | .canonical => fun s m k => packedEntry Brent.Paper2.SourceProvenance.canonical.sourceRows (coordinateIndex s m k)
+  | .rational => fun s m k => packedEntry Brent.Paper2.SourceProvenance.rational.sourceRows (coordinateIndex s m k)
+  | .sparse => fun s m k => packedEntry Brent.Paper2.SourceProvenance.sparse.sourceRows (coordinateIndex s m k)
+  | .T204_16ALT_composed => Brent.Paper2.SourceProvenance.T204_16ALT_composed.sourceNumerator
+  | .T204_24ALT_composed => Brent.Paper2.SourceProvenance.T204_24ALT_composed.sourceNumerator
+  | .accurate_ALT_composed => Brent.Paper2.SourceProvenance.accurate_ALT_composed.sourceNumerator
+  | .accurate_262_16ALT_composed => Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.sourceNumerator
+  | .accurate_262_47ALT_composed => Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.sourceNumerator
+  | .canonical_ALT_composed => Brent.Paper2.SourceProvenance.canonical_ALT_composed.sourceNumerator
+  | .rational_ALT_composed => Brent.Paper2.SourceProvenance.rational_ALT_composed.sourceNumerator
+  | .sparse_ALT_composed => Brent.Paper2.SourceProvenance.sparse_ALT_composed.sourceNumerator
 
 def factorDenominator : SMSPresentation → Fin 3 → Int
   | .T201_balanced => ![2, 2, 1]
@@ -138,14 +138,14 @@ def factorDenominator : SMSPresentation → Fin 3 → Int
   | .canonical => ![2, 2, 1]
   | .rational => ![2, 1, 8]
   | .sparse => ![2, 2, 1]
-  | .T204_16ALT_composed => Brent.Paper2.Originix.T204_16ALT_composed.factorDenominator
-  | .T204_24ALT_composed => Brent.Paper2.Originix.T204_24ALT_composed.factorDenominator
-  | .accurate_ALT_composed => Brent.Paper2.Originix.accurate_ALT_composed.factorDenominator
-  | .accurate_262_16ALT_composed => Brent.Paper2.Originix.accurate_262_16ALT_composed.factorDenominator
-  | .accurate_262_47ALT_composed => Brent.Paper2.Originix.accurate_262_47ALT_composed.factorDenominator
-  | .canonical_ALT_composed => Brent.Paper2.Originix.canonical_ALT_composed.factorDenominator
-  | .rational_ALT_composed => Brent.Paper2.Originix.rational_ALT_composed.factorDenominator
-  | .sparse_ALT_composed => Brent.Paper2.Originix.sparse_ALT_composed.factorDenominator
+  | .T204_16ALT_composed => Brent.Paper2.SourceProvenance.T204_16ALT_composed.factorDenominator
+  | .T204_24ALT_composed => Brent.Paper2.SourceProvenance.T204_24ALT_composed.factorDenominator
+  | .accurate_ALT_composed => Brent.Paper2.SourceProvenance.accurate_ALT_composed.factorDenominator
+  | .accurate_262_16ALT_composed => Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.factorDenominator
+  | .accurate_262_47ALT_composed => Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.factorDenominator
+  | .canonical_ALT_composed => Brent.Paper2.SourceProvenance.canonical_ALT_composed.factorDenominator
+  | .rational_ALT_composed => Brent.Paper2.SourceProvenance.rational_ALT_composed.factorDenominator
+  | .sparse_ALT_composed => Brent.Paper2.SourceProvenance.sparse_ALT_composed.factorDenominator
 
 def sourceDenominator : SMSPresentation → Fin 3 → Int
   | .T201_balanced => ![2, 2, 1]
@@ -157,14 +157,14 @@ def sourceDenominator : SMSPresentation → Fin 3 → Int
   | .canonical => ![2, 2, 1]
   | .rational => ![2, 1, 8]
   | .sparse => ![2, 2, 1]
-  | .T204_16ALT_composed => Brent.Paper2.Originix.T204_16ALT_composed.sourceDenominator
-  | .T204_24ALT_composed => Brent.Paper2.Originix.T204_24ALT_composed.sourceDenominator
-  | .accurate_ALT_composed => Brent.Paper2.Originix.accurate_ALT_composed.sourceDenominator
-  | .accurate_262_16ALT_composed => Brent.Paper2.Originix.accurate_262_16ALT_composed.sourceDenominator
-  | .accurate_262_47ALT_composed => Brent.Paper2.Originix.accurate_262_47ALT_composed.sourceDenominator
-  | .canonical_ALT_composed => Brent.Paper2.Originix.canonical_ALT_composed.sourceDenominator
-  | .rational_ALT_composed => Brent.Paper2.Originix.rational_ALT_composed.sourceDenominator
-  | .sparse_ALT_composed => Brent.Paper2.Originix.sparse_ALT_composed.sourceDenominator
+  | .T204_16ALT_composed => Brent.Paper2.SourceProvenance.T204_16ALT_composed.sourceDenominator
+  | .T204_24ALT_composed => Brent.Paper2.SourceProvenance.T204_24ALT_composed.sourceDenominator
+  | .accurate_ALT_composed => Brent.Paper2.SourceProvenance.accurate_ALT_composed.sourceDenominator
+  | .accurate_262_16ALT_composed => Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.sourceDenominator
+  | .accurate_262_47ALT_composed => Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.sourceDenominator
+  | .canonical_ALT_composed => Brent.Paper2.SourceProvenance.canonical_ALT_composed.sourceDenominator
+  | .rational_ALT_composed => Brent.Paper2.SourceProvenance.rational_ALT_composed.sourceDenominator
+  | .sparse_ALT_composed => Brent.Paper2.SourceProvenance.sparse_ALT_composed.sourceDenominator
 
 theorem factorDenominator_pos (p : SMSPresentation) (m : Fin 3) :
     0 < factorDenominator p m := by
@@ -196,31 +196,31 @@ theorem all_integer_bindings (p : SMSPresentation)
     factorDenominator p m * sourceNumerator p s m k =
       sourceDenominator p m * (rawTable p).getD (coordinateIndex s m k) 0 := by
   cases p
-  · exact direct_cross _ _ Brent.Paper2.Originix.T201_balanced.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.T201.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.T202.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.T204.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.accurate_262.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.accurate.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.canonical.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.rational.table_binding _ s m k
-  · exact direct_cross _ _ Brent.Paper2.Originix.sparse.table_binding _ s m k
-  · exact composed_cross _ _ Brent.Paper2.Originix.T204_16ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.T204_16ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.T204_24ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.T204_24ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.accurate_ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.accurate_ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.accurate_262_16ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.accurate_262_16ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.accurate_262_47ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.accurate_262_47ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.canonical_ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.canonical_ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.rational_ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.rational_ALT_composed.composition_binding s m k)
-  · exact composed_cross _ _ Brent.Paper2.Originix.sparse_ALT_composed.destination_binding _ _ _ s m k
-      (Brent.Paper2.Originix.sparse_ALT_composed.composition_binding s m k)
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.T201_balanced.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.T201.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.T202.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.T204.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.accurate_262.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.accurate.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.canonical.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.rational.table_binding _ s m k
+  · exact direct_cross _ _ Brent.Paper2.SourceProvenance.sparse.table_binding _ s m k
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.T204_16ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.T204_16ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.T204_24ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.T204_24ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.accurate_ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.accurate_ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.canonical_ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.canonical_ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.rational_ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.rational_ALT_composed.composition_binding s m k)
+  · exact composed_cross _ _ Brent.Paper2.SourceProvenance.sparse_ALT_composed.destination_binding _ _ _ s m k
+      (Brent.Paper2.SourceProvenance.sparse_ALT_composed.composition_binding s m k)
 
 def sourceRational (p : SMSPresentation) (s : Fin 48) (m : Fin 3) (k : Fin 16) : Rat :=
   (sourceNumerator p s m k : Rat) / (sourceDenominator p m : Rat)
@@ -263,4 +263,4 @@ theorem manuscript_class (p : SMSPresentation) :
     Brent.Paper2.SymmetryClassification.classCode (toPresentation p) = 0 := by
   cases p <;> rfl
 
-end Brent.Paper2.Originix
+end Brent.Paper2.SourceProvenance

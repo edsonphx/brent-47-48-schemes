@@ -6,7 +6,7 @@ member agent_5_cycle_001_ambient_germ_equivalence/cycle120/full_lift_inputs/scan
 SHA-256 830f6d9b4306522263b8ad4d7dfefec5ff6cddc3720e79162f06709c889c88de.
 This proves archive-to-Lean correspondence; fresh retrieval from the external
 Moran or Agarwal publisher is a separate provenance question. -/
-namespace Brent.Paper2.Originix.Archived
+namespace Brent.Paper2.SourceProvenance.Archived
 namespace MoranSchwartzYuan
 
 /-! NPZ member Moran-Schwartz-Yuan; SHA-256 of ordered signed little-endian int64 entries:
@@ -202,4 +202,4 @@ theorem table_binding : Brent.Paper2.SymmetryClassification.AgarwalReplacement.t
 
 end AgarwalReplacement
 
-end Brent.Paper2.Originix.Archived
+end Brent.Paper2.SourceProvenance.Archived

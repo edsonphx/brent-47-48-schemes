@@ -3,7 +3,7 @@ import Brent.Paper2.Early.Catalogue18.canonical_ALT_composed
 
 /-! Exact upstream ALT / CoB source matrices with independent source
 hashes. Integer cross-products preserve all rational coefficients. -/
-namespace Brent.Paper2.Originix
+namespace Brent.Paper2.SourceProvenance
 open Brent.Paper2.Early.Catalogue18
 
 namespace accurate_262_47ALT_composed
@@ -563,4 +563,4 @@ theorem destination_binding : Brent.Paper2.Early.Catalogue18.canonical_ALT_compo
 
 end canonical_ALT_composed
 
-end Brent.Paper2.Originix
+end Brent.Paper2.SourceProvenance

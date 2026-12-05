@@ -9,7 +9,7 @@ NPY SHA-256 fdee742ba934b1cb9b2666821c12f50f569ded3a5aeaad937720abb40fea8ddb.
 The snapshot contains a signed int64 array of shape (3,48,3,16).
 At t=1 each Laurent monomial evaluates to 1; evaluate the three stored
 slices by summation without any assumptions about a rank witness. -/
-namespace Brent.Paper2.Originix.Archived.LwhOne
+namespace Brent.Paper2.SourceProvenance.Archived.LwhOne
 open Brent.Paper2.Early.Catalogue18 Brent.Paper2.SymmetryClassification
 
 def slice0 : Array Nat := #[
@@ -248,4 +248,4 @@ theorem coefficient_binding (s : Fin 48) (k : Fin 48) :
   rw [he,hk]
   exact evaluation_binding s k
 
-end Brent.Paper2.Originix.Archived.LwhOne
+end Brent.Paper2.SourceProvenance.Archived.LwhOne

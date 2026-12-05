@@ -6,7 +6,7 @@ import Brent.Paper2.Early.Catalogue18.accurate.Data
 row is regenerated from the pinned upstream SMS files with the recorded
 factor denominators; P is read by columns. No gauge or rank calculation
 is repeated. The source-to-packed-table equalities are Lean-native. -/
-namespace Brent.Paper2.Originix
+namespace Brent.Paper2.SourceProvenance
 open Brent.Paper2.Early.Catalogue18
 
 namespace T204
@@ -222,4 +222,4 @@ theorem table_binding : sourceTable = Brent.Paper2.Early.Catalogue18.accurate.ta
 
 end accurate
 
-end Brent.Paper2.Originix
+end Brent.Paper2.SourceProvenance

@@ -7,7 +7,7 @@ rows below were obtained from the three pinned upstream files, not copied
 from Lean. Each coefficient is scaled by its recorded factor denominator;
 P is read by columns (direct output order). The external hashes authenticate
 the transcription, while the equalities below are checked entirely in Lean. -/
-namespace Brent.Paper2.Originix
+namespace Brent.Paper2.SourceProvenance
 open Brent.Paper2.Early.Catalogue18
 
 namespace T201
@@ -223,4 +223,4 @@ theorem table_binding : sourceTable = Brent.Paper2.Early.Catalogue18.T201_balanc
 
 end T201_balanced
 
-end Brent.Paper2.Originix
+end Brent.Paper2.SourceProvenance

@@ -4,7 +4,7 @@ import Brent.Paper2.SourceProvenance.CatalogueBindings
 to the original DPS48 integral point, not merely to a catalogue orbit
 representative. The source factors' denominator products also agree
 with the normalization used by the manuscript. -/
-namespace Brent.Paper2.Originix
+namespace Brent.Paper2.SourceProvenance
 open Brent.Paper2.Early.Catalogue18
 
 theorem original_dps48_packed_binding :
@@ -25,4 +25,4 @@ theorem factor_scale_product (p : SMSPresentation) :
       factorDenominator p 2 : Int) : Rat) = tensorScale p := by
   cases p <;> decide
 
-end Brent.Paper2.Originix
+end Brent.Paper2.SourceProvenance

@@ -5,7 +5,7 @@ import Brent.Paper2.Early.Catalogue18.T204_24ALT_composed
 integer numerators with its own positive common denominator. The Lean
 checks cross-multiply over Z, preserving all rational coefficients.
 The output uses CoB_P * ALT_P and is read by columns. -/
-namespace Brent.Paper2.Originix
+namespace Brent.Paper2.SourceProvenance
 open Brent.Paper2.Early.Catalogue18
 
 namespace T204_16ALT_composed
@@ -496,4 +496,4 @@ theorem destination_binding : Brent.Paper2.Early.Catalogue18.T204_24ALT_composed
 
 end T204_24ALT_composed
 
-end Brent.Paper2.Originix
+end Brent.Paper2.SourceProvenance
