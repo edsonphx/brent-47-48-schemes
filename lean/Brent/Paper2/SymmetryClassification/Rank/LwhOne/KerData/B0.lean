@@ -1,6 +1,6 @@
 import Brent.Paper2.Rank.WitnessData
 
-namespace Brent.Paper2.Vectrix.Rank.LwhOne.KerData.B0
+namespace Brent.Paper2.SymmetryClassification.Rank.LwhOne.KerData.B0
 open Brent.PackedRank
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -313,4 +313,4 @@ def ops : Array (Nat × Nat) := #[
   (35, 827947918607780522633202844122168726075601737380673119065454360161404999732712654041735298102240384614619300327903376688124808232938291467168997388)
 ]
 
-end Brent.Paper2.Vectrix.Rank.LwhOne.KerData.B0
+end Brent.Paper2.SymmetryClassification.Rank.LwhOne.KerData.B0

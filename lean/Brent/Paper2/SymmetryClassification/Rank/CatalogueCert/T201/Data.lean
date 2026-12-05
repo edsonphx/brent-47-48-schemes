@@ -1,7 +1,7 @@
-import Brent.Paper2.Vectrix.Rank.CatalogueBase
+import Brent.Paper2.SymmetryClassification.Rank.CatalogueBase
 import Brent.Paper2.Early.Catalogue18.T201
 
-namespace Brent.Paper2.Vectrix.Rank.CatalogueCert.T201
+namespace Brent.Paper2.SymmetryClassification.Rank.CatalogueCert.T201
 open Brent.PackedRank Brent.Paper2.RankWitness Brent.Paper2.Orbit Brent.Paper2.Atlas
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -365,4 +365,4 @@ def trace : Trace 141 2304 141 where
   pivot i := pivots.getD i.val 0
   cover i := coverage.getD i.val none
 
-end Brent.Paper2.Vectrix.Rank.CatalogueCert.T201
+end Brent.Paper2.SymmetryClassification.Rank.CatalogueCert.T201

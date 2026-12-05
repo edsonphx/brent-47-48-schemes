@@ -1,15 +1,15 @@
-import Brent.Paper2.Vectrix.Rank.CatalogueBase
-import Brent.Paper2.Early.Catalogue18.canonical
+import Brent.Paper2.SymmetryClassification.Rank.CatalogueBase
+import Brent.Paper2.Early.Catalogue18.T204
 
-namespace Brent.Paper2.Vectrix.Rank.CatalogueCert.canonical
+namespace Brent.Paper2.SymmetryClassification.Rank.CatalogueCert.T204
 open Brent.PackedRank Brent.Paper2.RankWitness Brent.Paper2.Orbit Brent.Paper2.Atlas
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-def point : PInt := packedPoint8 Brent.Paper2.Early.Catalogue18.canonical.cronosPackedRows
-theorem point_binding : point = ofTable Brent.Paper2.Early.Catalogue18.canonical.table := by
-  rw [point,packedPoint8_binding,← Brent.Paper2.Early.Catalogue18.canonical.cronos_table_binding]
+def point : PInt := packedPoint8 Brent.Paper2.Early.Catalogue18.T204.atlasPackedRows
+theorem point_binding : point = ofTable Brent.Paper2.Early.Catalogue18.T204.table := by
+  rw [point,packedPoint8_binding,← Brent.Paper2.Early.Catalogue18.T204.atlas_table_binding]
 
 def G : Fin 3 → FieldAction.Mat (ZMod 3) := ![!![0, 0, 0, 2; 0, 1, 0, 0; 1, 1, 1, 2; 1, 1, 2, 1], !![0, 1, 1, 0; 0, 2, 2, 2; 2, 0, 1, 1; 2, 0, 0, 1], !![1, 1, 0, 0; 0, 2, 0, 1; 0, 0, 2, 2; 1, 0, 1, 0]]
 def Gi : Fin 3 → FieldAction.Mat (ZMod 3) := ![!![0, 2, 2, 2; 0, 1, 0, 0; 2, 0, 2, 1; 2, 0, 0, 0], !![2, 2, 0, 2; 1, 0, 2, 1; 0, 0, 1, 2; 2, 2, 0, 0], !![2, 2, 2, 2; 2, 1, 1, 1; 1, 1, 1, 2; 2, 2, 1, 1]]
@@ -64,7 +64,7 @@ def lambda : Term48 → Fin 3 → ZMod 3 := ![
   ![2, 2, 1]
 ]
 def perm : Term48 → Term48 := ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47]
-theorem perm_binding : perm = Brent.Paper2.Early.Catalogue18.canonical.perm := by rfl
+theorem perm_binding : perm = Brent.Paper2.Early.Catalogue18.T204.perm := by rfl
 def dir : Fin 141 → Generator 48 := ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141]
 
 def reduced : Array Row := #[
@@ -365,4 +365,4 @@ def trace : Trace 141 2304 141 where
   pivot i := pivots.getD i.val 0
   cover i := coverage.getD i.val none
 
-end Brent.Paper2.Vectrix.Rank.CatalogueCert.canonical
+end Brent.Paper2.SymmetryClassification.Rank.CatalogueCert.T204
