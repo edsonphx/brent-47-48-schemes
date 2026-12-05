@@ -30,10 +30,14 @@ CODE_INPUTS = (
     "dps48_local.py",
     "regenerate_dps48_jets.py",
     "audit.py",
+    "boundary.py",
+    "equivalence.py",
+    "scan.py",
     "reference/verify_certificate.py",
 )
 DATA_INPUTS = (
     "inputs.npz",
+    "inputs.json",
     "rational-DPS48.npz",
     "dps48-jets-Q.npz",
     "lwh-laurent.npy",
@@ -49,6 +53,35 @@ JET_COUNTS = [10, 55, 220, 715, 2002, 5005]
 JET_KEYS = ("cubic", "quartic", "quintic", "sextic")
 EXPECTED_SUPERPOSITION_COUNTS = [4096, 4096, 3992, 4096, 3960, 3360]
 
+# Git blob SHA-1 pins for every dependency except this driver itself. The
+# driver is pinned by source_revision and its own SHA-256 in the receipt.
+# This closes transitive imports (boundary/equivalence/scan) and the
+# inputs.json dependency used by audit.py.
+EXPECTED_GIT_BLOBS = {
+    "families.py": "7c5434da67c0d5a1b30a4b453a107f2fc00124fd",
+    "dps48_support.py": "60a2c551c62038ab1fee841f3156bc05fff10067",
+    "dps48_superposition.py": "eb0d42ace3667455c74cf207b954053bbf675bb3",
+    "dps48_local.py": "8579088f430860673e59a3e26de79610ec980c8c",
+    "regenerate_dps48_jets.py": "00888840192a69736fa0e3a0233a1a3896f214d8",
+    "audit.py": "f6acf1584a358c07956dd74b7b8030ddbc1a1d0a",
+    "boundary.py": "f24537cab58e75d04e5e22a165fcdef7ee450732",
+    "equivalence.py": "7c0848f224aa23499cd554e6203bb570d87790d6",
+    "scan.py": "b47b502feccabdc4097c34557adfeb3dba026cb4",
+    "reference/verify_certificate.py": "72ec4f70efbba8efb65823ae0fe009847d8fe4ab",
+    "inputs.npz": "b00224274744026baf7c77c0269a24f91e623108",
+    "inputs.json": "8630b65d67d3810f95e4636c545aa31a9753da78",
+    "rational-DPS48.npz": "4da1db440451524e82192d77f0eaf3348f9c8ec4",
+    "dps48-jets-Q.npz": "c34765cbf8e266d30bd6c290db640836831e4dec",
+    "lwh-laurent.npy": "d8684b12334e95bba5ff2958c3bd6223e7ade258",
+    "rational12.json": "ef917ac53b7467e4c215a70b36a6904bb8ca4579",
+    "rational-chart2.json": "5161a7142aaa535e2ffbbda27ec59bffc16601b8",
+    "rational-chart3.json": "0637d5c94fd2abe3a43e221d234012fb3b18ae33",
+    "rational-chart4.json": "3f59da5a47be7a3c743e4e81f220f0801f895ed8",
+    "dps48-external-Q.json": "8eed5389d1b444dfcf056663260374146beb02b4",
+    "dps48-external-quarter-Q.json": "3fb8d2fd7d2bb7a928ef834f52d77377c53946a2",
+    "dps48-external-curve-Q.json": "369900b9f6fb1a47892e5a563f595eeb119628ef",
+}
+
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -61,6 +94,32 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: source.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+def git_blob_sha1(path: Path) -> str:
+    """Return the canonical Git blob object ID without invoking Git."""
+    size = path.stat().st_size
+    digest = hashlib.sha1()
+    digest.update(f"blob {size}\0".encode("ascii"))
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_source_pins() -> dict[str, str]:
+    required = set(CODE_INPUTS) | set(DATA_INPUTS)
+    required.discard("orvex_audit.py")
+    require(set(EXPECTED_GIT_BLOBS) == required,
+            "the pinned Git-blob manifest does not cover the declared inputs")
+    actual = {}
+    for name, expected in sorted(EXPECTED_GIT_BLOBS.items()):
+        path = ROOT / name
+        require(path.is_file(), f"missing pinned input: {name}")
+        digest = git_blob_sha1(path)
+        require(digest == expected,
+                f"Git-blob mismatch for {name}: expected {expected}, got {digest}")
+        actual[name] = digest
+    return actual
 
 
 def parse_json_lines(output: str) -> list[dict[str, Any]]:
@@ -242,7 +301,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path,
                         help="optional path for the JSON receipt; stdout is always written")
+    parser.add_argument("--pins-only", action="store_true",
+                        help="verify pinned code/data blobs without running numerical checks")
     args = parser.parse_args()
+
+    source_revision = git_revision()
+    require(source_revision is not None,
+            "run the audit from a Git checkout so the source revision is recorded")
+    source_git_blob_sha1 = verify_source_pins()
+    if args.pins_only:
+        pin_receipt = {
+            "schema": "orvex-dps48-source-pins/v1",
+            "source_revision": source_revision,
+            "driver_sha256": sha256_file(ROOT / "orvex_audit.py"),
+            "source_git_blob_sha1": source_git_blob_sha1,
+            "numerical_checks_run": [],
+            "numerical_checks_not_run": [name for name, _ in CHECKS],
+        }
+        sys.stdout.write(json.dumps(pin_receipt, indent=2, sort_keys=True) + "\n")
+        return
 
     env = os.environ.copy()
     env["OPENBLAS_NUM_THREADS"] = "1"
@@ -255,7 +332,8 @@ def main() -> None:
 
     receipt = {
         "schema": "orvex-dps48-audit-receipt/v1",
-        "source_revision": git_revision(),
+        "source_revision": source_revision,
+        "source_git_blob_sha1": source_git_blob_sha1,
         "code_sha256": {
             name: sha256_file(ROOT / name) for name in CODE_INPUTS
         },
