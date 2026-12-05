@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorEvenResolventFactoring
-import Brent.Paper2.Nonlinear.DonorPackedTactic
+import Brent.Paper2.Nonlinear.DonorPackedBatchTactic
 import Brent.Paper2.Nonlinear.DonorPackedInventory
 
 /-! Controlled Lean A/B elaboration benchmark. Same pinned toolchain,
