@@ -198,6 +198,21 @@ theorem moving_reference_mark (g : Fin 9) (hg : moving g=true) (k : Fin 4) :
       RationalAnchor.regularReceiver g k :=
   ActualGroupReferences.movingR_mark P P_binding source source_binding g hg k
 
+/-- The alternate groups divide exactly the first four columns,
+with the regular reference remaining in the same completed ring. -/
+theorem alternate_reference_binding (g : Fin 9)
+    (hg : RationalAnchor.mode g=1 ∨ RationalAnchor.mode g=2) (k : Fin 4) :
+    RelativeAlternateReferences.regular P P_binding source source_binding g hg k *
+      Matrix.diagonal RelativeReferenceLift.columnScale =
+      RelativeAlternateReferences.raw g k *
+        RelativeAlternateReferences.columnFrame source :=
+  RelativeAlternateReferences.regular_binding P P_binding source source_binding g hg k
+
+theorem reference_mark (g : Fin 9) (k : Fin 4) :
+    (ActualGroupReferences.R P P_binding source source_binding g k).map constantCoeff =
+      RationalAnchor.regularReceiver g k :=
+  ActualGroupReferences.R_mark P P_binding source source_binding g k
+
 theorem spectral_pivots_units (g : Fin 9) :
     IsUnit (RationalAnchor.pivot (group g)).det :=
   (RationalAnchor.pivot_nonzero g).isUnit
@@ -284,6 +299,23 @@ theorem shared_error_zero : error=0 ∧ RelativeDivisor.residual=0 := by
     RelativeDivisor.residual error (fun g => PhysicalGroupPullback.f (physicalData g))
     H L (fun _ => spectralRows) ActualRelativeClosure.stackRows
     error_binding exact_error_expansion hL hu
+
+
+/-- The packed elimination closes the entire physical tensor,
+including the structural-zero coordinates omitted by packing. -/
+theorem full_tensor_closure (k : RationalAnchor.I) :
+    RelativeActualTensor.pair 0 k+RelativeActualTensor.pair 1 k=
+      RelativeActualTensor.target k :=
+  RelativeActualTensor.total_of_residual_zero shared_error_zero.2 k
+
+theorem group_scales (g : Fin 9) :
+    MixedStack.scaleFor parameter moving g =
+      if g=1 ∨ g=2 then 1 else parameter := by
+  have h : ∀ j : Fin 9, moving j=true ↔ j=1 ∨ j=2 := by decide
+  by_cases hg : moving g=true
+  · simp [MixedStack.scaleFor,hg,(h g).mp hg]
+  · have hn : ¬ (g=1 ∨ g=2) := fun h' => hg ((h g).mpr h')
+    simp [MixedStack.scaleFor,hg,hn]
 
 end
 end Brent.Paper2.Residual.PublicationRelativeGroups
