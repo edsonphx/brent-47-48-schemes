@@ -26,7 +26,8 @@ theorem maximalGenerators_le_of_small_kernel
   let I : Ideal A := Ideal.span (a '' s)
   have hmap : I.map f = maximalIdeal B := by
     have hc : (f : A → B) ∘ a = id := funext ha
-    rw [I, Ideal.map_span, Set.image_image, hc, Set.image_id]
+    change (Ideal.span (a '' s)).map f = maximalIdeal B
+    rw [Ideal.map_span, Set.image_image, hc, Set.image_id]
     exact hs
   have hI : I ≤ maximalIdeal A := by
     rw [← maximalIdeal_comap f]
