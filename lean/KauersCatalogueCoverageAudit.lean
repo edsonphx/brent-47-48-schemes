@@ -1,4 +1,4 @@
-import Brent.Paper2.SourceProvenance.Kauers.CatalogueCoverage
+import Brent.Paper2.SourceProvenance.Kauers.CatalogueSnapshot
 
 /-! Source audit only; a successful kernel run is still required. -/
 #print axioms Brent.Paper2.CatalogueExtension.reordered_equivalent
@@ -19,3 +19,11 @@ import Brent.Paper2.SourceProvenance.Kauers.CatalogueCoverage
 #print axioms Brent.Paper2.Originix.Kauers.directory47_integral_geometry
 #print axioms Brent.Paper2.Originix.Kauers.directory47_binary_geometry
 #print axioms Brent.Paper2.Originix.Kauers.directory47_no_lift
+
+#print axioms Brent.Paper2.CatalogueExtension.x47_canonical_equivalence
+#print axioms Brent.Paper2.CatalogueExtension.x47_canonical_classes
+#print axioms Brent.Paper2.CatalogueExtension.x47NormalizedCoverage
+#print axioms Brent.Paper2.CatalogueExtension.x47OrderedCoverage
+#print axioms Brent.Paper2.CatalogueExtension.x47_normalized_extension
+#print axioms Brent.Paper2.CatalogueExtension.x47_ordered_extension
+#print axioms Brent.Paper2.CatalogueExtension.original47Coverage

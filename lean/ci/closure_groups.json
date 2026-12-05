@@ -2929,7 +2929,8 @@
   {
     "name": "kauers-catalogue-coverage",
     "targets": [
-      "Brent.Paper2.SourceProvenance.Kauers.CatalogueCoverage"
+      "Brent.Paper2.SourceProvenance.Kauers.CatalogueCoverage",
+      "Brent.Paper2.SourceProvenance.Kauers.CatalogueSnapshot"
     ],
     "audits": [
       "KauersCatalogueCoverageAudit"

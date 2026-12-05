@@ -74,3 +74,21 @@ The exact amended arithmetic functions passed a synthetic 99,101-file
 test over four recovered distinct tables (4,657,747 exact term bindings),
 including a wrong-multiplicity control. This is not an authenticated x47
 scan or a wall-clock/RSS benchmark. No Lean build or CI dispatch.
+
+## Complete downloaded snapshot (2026-12-05)
+
+The received ZIP contains all 19 and all 99,101 expression files listed
+by 273 captured directory listings, with no missing or extra expressions.
+ZIP CRC verification succeeded. Exact term multiset census yields four
+x47 tables, with 52,319 KM47, 1,768 AT47, 26,413 AT47 and 18,601 KM47
+presentations, respectively. The 19 original 47/ file hashes match the
+historically recorded SHA-256 values, and the canonical mask digests match
+all recovered Lean tables. The concrete canonical certificates and
+normalized finite inventory are in CatalogueSnapshot.lean. The original
+47/ term orders are encoded as compositions of swaps. The separate
+original-order payload for x47 uses the same swap decoder, and its
+archive provenance is checked externally. The source hashes and exact
+four witnesses are recorded in verification/kauers-catalogue-snapshot-receipt.json.
+The received archive used disabled TLS certificate validation; directory
+listing consistency is not independent server authentication. No Lean
+kernel run or manual CI dispatch is claimed.
