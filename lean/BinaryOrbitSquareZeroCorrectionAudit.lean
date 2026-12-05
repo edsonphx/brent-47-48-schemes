@@ -1,5 +1,5 @@
-import Brent.Paper2.Ferrox.SquareZeroCorrection
+import Brent.Paper2.BinaryOrbit.SquareZeroCorrection
 
-#print axioms Brent.Paper2.Ferrox.entry_square_zero
-#print axioms Brent.Paper2.Ferrox.selected_correction_linear
-#print axioms Brent.Paper2.Ferrox.square_zero_correct_selected
+#print axioms Brent.Paper2.BinaryOrbit.entry_square_zero
+#print axioms Brent.Paper2.BinaryOrbit.selected_correction_linear
+#print axioms Brent.Paper2.BinaryOrbit.square_zero_correct_selected

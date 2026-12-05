@@ -2475,87 +2475,87 @@
     ]
   },
   {
-    "name": "tessar-lwh-invariants",
+    "name": "family-degeneration-lwh-invariants",
     "targets": [
-      "Brent.Paper2.Early.Tessar.LwhWitnesses"
+      "Brent.Paper2.Early.FamilyDegeneration.LwhWitnesses"
     ],
     "audits": [
       "FamilyDegenerationLwhWitnessAudit"
     ]
   },
   {
-    "name": "tessar-chart-involution",
+    "name": "family-degeneration-chart-involution",
     "targets": [
-      "Brent.Paper2.Early.Tessar.ChartInvolution"
+      "Brent.Paper2.Early.FamilyDegeneration.ChartInvolution"
     ],
     "audits": [
       "FamilyDegenerationChartInvolutionAudit"
     ]
   },
   {
-    "name": "tessar-loop-frames",
+    "name": "family-degeneration-loop-frames",
     "targets": [
-      "Brent.Paper2.Early.Tessar.LoopFrames"
+      "Brent.Paper2.Early.FamilyDegeneration.LoopFrames"
     ],
     "audits": [
       "FamilyDegenerationLoopFrameAudit"
     ]
   },
   {
-    "name": "tessar-valuation-frames",
+    "name": "family-degeneration-valuation-frames",
     "targets": [
-      "Brent.Paper2.Early.Tessar.FixedWords"
+      "Brent.Paper2.Early.FamilyDegeneration.FixedWords"
     ],
     "audits": [
       "FamilyDegenerationValuationFrameAudit"
     ]
   },
   {
-    "name": "tessar-agarwal-binding",
+    "name": "family-degeneration-agarwal-binding",
     "targets": [
-      "Brent.Paper2.Early.Tessar.Agarwal"
+      "Brent.Paper2.Early.FamilyDegeneration.Agarwal"
     ],
     "audits": [
       "FamilyDegenerationAgarwalAudit"
     ]
   },
   {
-    "name": "tessar-endpoint-determinants",
+    "name": "family-degeneration-endpoint-determinants",
     "targets": [
-      "Brent.Paper2.Early.Tessar.EndpointDeterminants"
+      "Brent.Paper2.Early.FamilyDegeneration.EndpointDeterminants"
     ],
     "audits": [
       "FamilyDegenerationEndpointDeterminantsAudit"
     ]
   },
   {
-    "name": "tessar-primitive-charts",
+    "name": "family-degeneration-primitive-charts",
     "targets": [
-      "Brent.Paper2.Early.Tessar.PrimitiveChart1",
-      "Brent.Paper2.Early.Tessar.PrimitiveChart2",
-      "Brent.Paper2.Early.Tessar.PrimitiveChart3",
-      "Brent.Paper2.Early.Tessar.PrimitiveChart4"
+      "Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart1",
+      "Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart2",
+      "Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart3",
+      "Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart4"
     ],
     "audits": [
       "FamilyDegenerationPrimitiveChartAudit"
     ]
   },
   {
-    "name": "tessar-cross-transport",
+    "name": "family-degeneration-cross-transport",
     "targets": [
-      "Brent.Paper2.Early.Tessar.CrossTransport1",
-      "Brent.Paper2.Early.Tessar.CrossTransport2",
-      "Brent.Paper2.Early.Tessar.CrossTransport3",
-      "Brent.Paper2.Early.Tessar.CrossTransport4"
+      "Brent.Paper2.Early.FamilyDegeneration.CrossTransport1",
+      "Brent.Paper2.Early.FamilyDegeneration.CrossTransport2",
+      "Brent.Paper2.Early.FamilyDegeneration.CrossTransport3",
+      "Brent.Paper2.Early.FamilyDegeneration.CrossTransport4"
     ],
     "audits": [
       "FamilyDegenerationCrossTransportAudit"
     ]
   },
   {
-    "name": "tessar-boundary-closure",
+    "name": "family-degeneration-boundary-closure",
     "targets": [
-      "Brent.Paper2.Early.Tessar.BoundaryClosure"
+      "Brent.Paper2.Early.FamilyDegeneration.BoundaryClosure"
     ],
     "audits": [
       "FamilyDegenerationBoundaryClosureAudit"
@@ -2609,10 +2609,10 @@
     ]
   },
   {
-    "name": "ferrox-central-kernel-and-literal-witnesses",
+    "name": "binary-orbit-central-kernel-and-literal-witnesses",
     "targets": [
-      "Brent.Paper2.Ferrox.CentralKernel",
-      "Brent.Paper2.Ferrox.LiteralWitness"
+      "Brent.Paper2.BinaryOrbit.CentralKernel",
+      "Brent.Paper2.BinaryOrbit.LiteralWitness"
     ],
     "audits": [
       "BinaryOrbitCentralKernelAudit",
@@ -2620,11 +2620,11 @@
     ]
   },
   {
-    "name": "ferrox-local-geometry-and-smoothness",
+    "name": "binary-orbit-local-geometry-and-smoothness",
     "targets": [
-      "Brent.Paper2.Ferrox.LocalGeometry",
-      "Brent.Paper2.Ferrox.IntegralConsequences",
-      "Brent.Paper2.Ferrox.FormalSmoothness"
+      "Brent.Paper2.BinaryOrbit.LocalGeometry",
+      "Brent.Paper2.BinaryOrbit.IntegralConsequences",
+      "Brent.Paper2.BinaryOrbit.FormalSmoothness"
     ],
     "audits": [
       "BinaryOrbitLocalGeometryAudit",
@@ -2634,9 +2634,9 @@
     ]
   },
   {
-    "name": "ferrox-connected-orbit-openness",
+    "name": "binary-orbit-connected-orbit-openness",
     "targets": [
-      "Brent.Paper2.Ferrox.ConnectedOrbitClosure"
+      "Brent.Paper2.BinaryOrbit.ConnectedOrbitClosure"
     ],
     "audits": [
       "BinaryOrbitFiniteTypeImageAudit",
@@ -2645,9 +2645,9 @@
     ]
   },
   {
-    "name": "ferrox-actual-symmetry-classification",
+    "name": "binary-orbit-actual-symmetry-classification",
     "targets": [
-      "Brent.Paper2.Ferrox.ActualSymmetryClassification"
+      "Brent.Paper2.BinaryOrbit.ActualSymmetryClassification"
     ],
     "audits": [
       "BinaryOrbitRankFingerprintAudit",

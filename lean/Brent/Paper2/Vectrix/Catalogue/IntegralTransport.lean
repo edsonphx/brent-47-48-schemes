@@ -1,5 +1,5 @@
 import Brent.Paper2.Vectrix.Catalogue.LiftTransport
-import Brent.Paper2.Ferrox.IntegralConsequences
+import Brent.Paper2.BinaryOrbit.IntegralConsequences
 import Brent.Paper2.Atlas.SpecialFiberReduction
 
 /-! Actual Z-coordinate quotient localized at an arbitrary matched binary
@@ -7,7 +7,7 @@ mark. The global special-fiber quotient theorem is independent of the
 choice of mark; its localization is proved here for every actual table.
 This avoids substituting a reduced or formal model for the integral ring. -/
 namespace Brent.Paper2.Vectrix.Catalogue
-open Brent.Atlas Brent.Paper2.Atlas Brent.Paper2.Ferrox MvPolynomial IsLocalRing
+open Brent.Atlas Brent.Paper2.Atlas Brent.Paper2.BinaryOrbit MvPolynomial IsLocalRing
 
 noncomputable section
 
@@ -221,14 +221,14 @@ theorem matched_integer_local_iso (p : BinaryPoint) (q : BinaryTable)
   obtain ⟨e⟩ : Nonempty (FibreLocal q hq ≃+* BinaryLocalRing p) :=
     matched_binary_local_iso (RingHom.id (ZMod 2)) p q h hq
   exact ⟨(matched_integer_to_fibre p q h hq).trans
-    (e.trans (Brent.Paper2.Ferrox.integralLocalEquiv p).symm)⟩
+    (e.trans (Brent.Paper2.BinaryOrbit.integralLocalEquiv p).symm)⟩
 
 theorem matched_integer_dimension (p : BinaryPoint) (q : BinaryTable)
     (h : ActualEquivalence (binary p) q) (hq : q.Solves) :
     ringKrullDim (IntegerLocal q hq) = 139 := by
   obtain ⟨e⟩ := matched_integer_local_iso p q h hq
   rw [ringKrullDim_eq_of_ringEquiv e]
-  exact Brent.Paper2.Ferrox.integralLocal_dimension p
+  exact Brent.Paper2.BinaryOrbit.integralLocal_dimension p
 
 theorem matched_integer_regular (p : BinaryPoint) (q : BinaryTable)
     (h : ActualEquivalence (binary p) q) (hq : q.Solves) :

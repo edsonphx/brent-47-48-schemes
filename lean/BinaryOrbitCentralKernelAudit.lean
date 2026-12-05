@@ -1,6 +1,6 @@
-import Brent.Paper2.Ferrox.CentralKernel
+import Brent.Paper2.BinaryOrbit.CentralKernel
 
-#print axioms Brent.Paper2.Ferrox.centralBasis_zero
-#print axioms Brent.Paper2.Ferrox.centralBasis_pivot
-#print axioms Brent.Paper2.Ferrox.centralBasis_independent
-#print axioms Brent.Paper2.Ferrox.binary_central_kernel
+#print axioms Brent.Paper2.BinaryOrbit.centralBasis_zero
+#print axioms Brent.Paper2.BinaryOrbit.centralBasis_pivot
+#print axioms Brent.Paper2.BinaryOrbit.centralBasis_independent
+#print axioms Brent.Paper2.BinaryOrbit.binary_central_kernel

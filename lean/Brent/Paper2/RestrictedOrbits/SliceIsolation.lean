@@ -1,7 +1,7 @@
 import Brent.Paper2.RestrictedOrbits.ScalingAction
 
 /-! From the actual normalized cotangent bound to a scheme-theoretic
-isolated rational point. FERROX supplies uniform denominator clearing.
+isolated rational point. BINARY_ORBIT supplies uniform denominator clearing.
 The assertion below applies to all commutative coefficient rings, so it
 also rules out nilpotent or infinitesimal normalized deformations. -/
 namespace Brent.Paper2.RestrictedOrbits
@@ -39,7 +39,7 @@ theorem exists_isolating_denominator (h : SliceCotangentZero p hq) :
       (SliceLocal p hq) P a).mpr ha
     rw [slice_maximalIdeal_eq_bot p hq h] at hm
     exact Ideal.mem_bot.mp hm
-  obtain ⟨t,ht⟩ := Brent.Paper2.Ferrox.annihilate_ideal_of_local_zero
+  obtain ⟨t,ht⟩ := Brent.Paper2.BinaryOrbit.annihilate_ideal_of_local_zero
     P P hzero
   refine ⟨t.val,?_,ht⟩
   exact t.property

@@ -1,25 +1,25 @@
-# FERROX — complete detached candidate chain
+# BINARY_ORBIT — complete detached candidate chain
 
 Original base: ef87f28ed67c57fe95963bf2e674ba0c54dfc39f.
 No branch creation, shared ref update, release change, infrastructure
-change, production import graph change, or CI dispatch by FERROX.
+change, production import graph change, or CI dispatch by BINARY_ORBIT.
 
 ## Staged proof cones
 
 | Commit | Scope | Standalone axiom audit |
 |---|---|---|
-| 2ca54d8 | Literal Appendix cokernel supports | FerroxLiteralWitnessAudit |
-| 93f437f | Field-extension rank fingerprints | FerroxRankFingerprintAudit |
-| 3d07a89 | Explicit central differential kernel | FerroxCentralKernelAudit |
-| 145ff84 | Actual local domain and integral reduction, arbitrary residue fields | FerroxLocalGeometryAudit |
-| 7ed3d6d | Selected equations in actual ambient localization | FerroxSelectedEquationsAudit |
-| d309821 | Square-zero correction | FerroxSquareZeroCorrectionAudit |
+| 2ca54d8 | Literal Appendix cokernel supports | BinaryOrbitLiteralWitnessAudit |
+| 93f437f | Field-extension rank fingerprints | BinaryOrbitRankFingerprintAudit |
+| 3d07a89 | Explicit central differential kernel | BinaryOrbitCentralKernelAudit |
+| 145ff84 | Actual local domain and integral reduction, arbitrary residue fields | BinaryOrbitLocalGeometryAudit |
+| 7ed3d6d | Selected equations in actual ambient localization | BinaryOrbitSelectedEquationsAudit |
+| d309821 | Square-zero correction | BinaryOrbitSquareZeroCorrectionAudit |
 | fdd1bff | Initial handoff | — |
-| b808218 | Full algebra-hom lifting and smoothness at the actual mark | FerroxFormalSmoothnessAudit |
-| fe96036 | Constructible image, uniform denominator clearing, closed-point lifting | FerroxFiniteTypeImageAudit |
-| 0d70087 | Actual finite-type orbit chart and local openness | FerroxOrbitOpennessAudit |
-| c4b2b33 | Connected action composition and openness at all orbit points | FerroxConnectedOrbitClosureAudit |
-| a04f3c6 | Actual symmetry invariance and literal Gamma-C5 action | FerroxActualSymmetryAudit |
+| b808218 | Full algebra-hom lifting and smoothness at the actual mark | BinaryOrbitFormalSmoothnessAudit |
+| fe96036 | Constructible image, uniform denominator clearing, closed-point lifting | BinaryOrbitFiniteTypeImageAudit |
+| 0d70087 | Actual finite-type orbit chart and local openness | BinaryOrbitOrbitOpennessAudit |
+| c4b2b33 | Connected action composition and openness at all orbit points | BinaryOrbitConnectedOrbitClosureAudit |
+| a04f3c6 | Actual symmetry invariance and literal Gamma-C5 action | BinaryOrbitActualSymmetryAudit |
 
 ## Mathematical route
 
@@ -71,6 +71,6 @@ authorize marking any assigned audit obligation as closed.
 
 BOSS controls integration. As of inspection of shared head
 0d773b1e9766e1da2b11d3a2f1eeaa501a197b03, comparison against the original
-base found no overlapping changed filenames with the additive FERROX
+base found no overlapping changed filenames with the additive BINARY_ORBIT
 chain. Recheck on the live head before integration. Never reset or
 force-update the shared ref to the detached chain.

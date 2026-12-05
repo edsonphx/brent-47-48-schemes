@@ -1,7 +1,7 @@
-import Brent.Paper2.Early.Tessar.LwhWitnesses
+import Brent.Paper2.Early.FamilyDegeneration.LwhWitnesses
 
-#print axioms Brent.Paper2.Early.Tessar.Lwh.modeWedge_nonzero
-#print axioms Brent.Paper2.Early.Tessar.Lwh.trace_identity
-#print axioms Brent.Paper2.Early.Tessar.Lwh.traceWeight_values
-#print axioms Brent.Paper2.Early.Tessar.Lwh.fixed_trace_zero
-#print axioms Brent.Paper2.Early.Tessar.Lwh.fixed_trace_infinity
+#print axioms Brent.Paper2.Early.FamilyDegeneration.Lwh.modeWedge_nonzero
+#print axioms Brent.Paper2.Early.FamilyDegeneration.Lwh.trace_identity
+#print axioms Brent.Paper2.Early.FamilyDegeneration.Lwh.traceWeight_values
+#print axioms Brent.Paper2.Early.FamilyDegeneration.Lwh.fixed_trace_zero
+#print axioms Brent.Paper2.Early.FamilyDegeneration.Lwh.fixed_trace_infinity

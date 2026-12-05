@@ -1,7 +1,7 @@
 import Brent.Paper2.SourceProvenance.Kauers.Core
 
 namespace Brent.Paper2.Originix.Kauers
-open Brent.Paper2.Atlas Brent.Paper2.Ferrox
+open Brent.Paper2.Atlas Brent.Paper2.BinaryOrbit
 open Brent.Paper2.Vectrix.Catalogue
 
 set_option Elab.async false

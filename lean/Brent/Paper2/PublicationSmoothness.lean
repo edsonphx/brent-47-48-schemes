@@ -1,5 +1,5 @@
 import Brent.Paper2.FieldModelGeometry
-import Brent.Paper2.Ferrox.IndependentRelations
+import Brent.Paper2.BinaryOrbit.IndependentRelations
 import Brent.Atlas.ParameterRigidity
 import Mathlib.RingTheory.Smooth.Basic
 import Mathlib.RingTheory.Smooth.Locus
@@ -19,7 +19,7 @@ selected-equation infrastructure. -/
 
 namespace Brent.Paper2.PublicationSmoothness
 open IsLocalRing MvPolynomial
-open Brent.Paper2.Ferrox (spanFinrank_le_of_independent_relations)
+open Brent.Paper2.BinaryOrbit (spanFinrank_le_of_independent_relations)
 open scoped BigOperators
 
 noncomputable section

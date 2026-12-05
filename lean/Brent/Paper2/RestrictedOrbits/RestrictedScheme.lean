@@ -1,6 +1,6 @@
 import Brent.Atlas.Universal
 import Brent.EmbeddingDimension
-import Brent.Paper2.Ferrox.FiniteTypeImage
+import Brent.Paper2.BinaryOrbit.FiniteTypeImage
 
 /-! Actual ordered restricted Brent schemes, not reduced solution sets.
 The fixed coordinates are equations X_x - q_x in the original polynomial

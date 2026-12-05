@@ -1,4 +1,4 @@
-# TESSAR detached candidate — LWH exact invariants
+# FAMILY_DEGENERATION detached candidate — LWH exact invariants
 
 Parent: ef87f28ed67c57fe95963bf2e674ba0c54dfc39f. This commit is intentionally unreferenced by any new branch; BOSS may cherry-pick after coordination. No shared branch ref is updated. No Lean toolchain was available to this author; source candidates require actual kernel and axiom receipts.
 
@@ -13,7 +13,7 @@ The exact first-chart involution is bound to all 2,304 original factor coordinat
 
 ## Third detached commit — actual loop frame inverse witnesses
 
-Generated all fifteen left-inverse certificates by fraction-free polynomial elimination, using the actual cyclic loop numerator data. Each certificate has the form B(t) A(t)=c t^k I, c a signed power of 2. All 3,840 entries were independently checked by BigInt polynomial convolution. No determinant or interpolating oracle remains in these checks. The additional proof sources bind all 147 loop/product words to the stored family and derive actual matrix-unit linear combinations with coefficients in every subring containing t, its inverse and 1/2. Surface labels are the manuscript fixed-term frames. Still required: prove fixed-term support membership against actual surface definitions, transfer integrality under gauges to the inverse-image lattices, homothety over the DVR, parameter arc existence, and the h-boundary/cross-span components. Kernel status remains pending for all new TESSAR sources.
+Generated all fifteen left-inverse certificates by fraction-free polynomial elimination, using the actual cyclic loop numerator data. Each certificate has the form B(t) A(t)=c t^k I, c a signed power of 2. All 3,840 entries were independently checked by BigInt polynomial convolution. No determinant or interpolating oracle remains in these checks. The additional proof sources bind all 147 loop/product words to the stored family and derive actual matrix-unit linear combinations with coefficients in every subring containing t, its inverse and 1/2. Surface labels are the manuscript fixed-term frames. Still required: prove fixed-term support membership against actual surface definitions, transfer integrality under gauges to the inverse-image lattices, homothety over the DVR, parameter arc existence, and the h-boundary/cross-span components. Kernel status remains pending for all new FAMILY_DEGENERATION sources.
 
 ## Fourth detached commit — valuation frames
 
@@ -44,7 +44,7 @@ The subsequent candidate modules remove the former geometric proof interfaces:
 - `ParameterField` lifts the actual parameter functions, inverses and group units through the field homomorphism constructed from a closure point.
 - `BoundaryClosure` states the connected and finite-discrete affine-closure exclusions for the actual family and all four actual surfaces.
 
-The final theorem candidates have no additional valuation-arc existence, integrality, collision, or denominator-limit hypotheses beyond the genuine parameter domains and membership in the affine polynomial closure. The new focused targets `tessar-cross-transport` and `tessar-boundary-closure` are registered in the detached closure matrix.
+The final theorem candidates have no additional valuation-arc existence, integrality, collision, or denominator-limit hypotheses beyond the genuine parameter domains and membership in the affine polynomial closure. The new focused targets `family-degeneration-cross-transport` and `family-degeneration-boundary-closure` are registered in the detached closure matrix.
 
-**Verification status:** these are uncompiled proof-source candidates, not kernel receipts. The environment has no Lean/Lake installation. No CI job was awaited or dispatched, and no branch ref was moved. The original Agarwal Zenodo ZIP could not be independently obtained: DNS/network access and the web record lookup failed. Archived-array equality and exact rational rescalings were independently verified, but external-source authentication is explicitly outstanding. All earlier kernel receipts belong to the inherited HELIOS sources, not the TESSAR continuation. BOSS should integrate the detached chain in a coordinated batch and resolve closure_groups.json against the then-current shared head.
+**Verification status:** these are uncompiled proof-source candidates, not kernel receipts. The environment has no Lean/Lake installation. No CI job was awaited or dispatched, and no branch ref was moved. The original Agarwal Zenodo ZIP could not be independently obtained: DNS/network access and the web record lookup failed. Archived-array equality and exact rational rescalings were independently verified, but external-source authentication is explicitly outstanding. All earlier kernel receipts belong to the inherited HELIOS sources, not the FAMILY_DEGENERATION continuation. BOSS should integrate the detached chain in a coordinated batch and resolve closure_groups.json against the then-current shared head.
 
