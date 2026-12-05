@@ -10,6 +10,10 @@ open DonorDivisionResidueQuotient
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
 
 set_option Elab.async false
+-- Diagnostic output must bypass Lean's per-command stderr capture.
+set_option stderrAsMessages false
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_BEGIN sample_zero_zero")
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -29,6 +33,10 @@ theorem sample_zero_zero (p : Base K) :
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
     donor_sparse_ring [p.A,p.T,p.z,p.w]
 
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_END sample_zero_zero")
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_BEGIN sample_zero_one")
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem sample_zero_one (p : Base K) :
@@ -46,6 +54,10 @@ theorem sample_zero_one (p : Base K) :
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
     donor_sparse_ring [p.A,p.T,p.z,p.w]
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_END sample_zero_one")
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_BEGIN sample_zero_neg_one")
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -65,6 +77,10 @@ theorem sample_zero_neg_one (p : Base K) :
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
     donor_sparse_ring [p.A,p.T,p.z,p.w]
 
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_END sample_zero_neg_one")
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_BEGIN sample_zero_two")
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem sample_zero_two (p : Base K) :
@@ -83,6 +99,10 @@ theorem sample_zero_two (p : Base K) :
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
     donor_sparse_ring [p.A,p.T,p.z,p.w]
 
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_END sample_zero_two")
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_BEGIN sample_zero_neg_two")
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem sample_zero_neg_two (p : Base K) :
@@ -100,5 +120,7 @@ theorem sample_zero_neg_two (p : Base K) :
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
     donor_sparse_ring [p.A,p.T,p.z,p.w]
+
+run_cmd Lean.Elab.Command.liftIO (IO.eprintln "BRENT_DECL_END sample_zero_neg_two")
 
 end Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent
