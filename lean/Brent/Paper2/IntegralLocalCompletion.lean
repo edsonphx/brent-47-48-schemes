@@ -193,7 +193,7 @@ theorem actual_three_centered_finite_compatible
         (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
           (ZMod (3^(m+1))))
         (PrimePowerCoefficientComparison.localReduction_compatible 3
-          (Nat.add_le_add_right h 1)) Integral.dpsR0).le .comp
+          (Nat.add_le_add_right h 1)) Integral.dpsR0))).comp
       (centeredFiniteComparison
         (PrimePowerCoefficientComparison.localReduction 3 (n+1))
         (PrimePowerCoefficientComparison.localReduction_surjective 3 (n+1))
