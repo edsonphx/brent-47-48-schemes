@@ -2,7 +2,8 @@
 """List the memory-heavy modules a target needs, dependencies first.
 
 Static estimate only (no Lean): a module is heavy when it has at least
-`--min` kernel decisions (`decide +kernel`) or `maxHeartbeats 0` blocks.
+`--min` kernel decisions (`decide +kernel`) or `maxHeartbeats 0` blocks,
+contains a large source payload, or belongs to a known expensive family.
 Used by `ci/staged_build.sh` to build heavy modules one at a time.
 
     python3 ci/heavy_modules.py Brent.Paper2.DPS48Closure [--min 8]
@@ -24,6 +25,8 @@ def main():
     ap.add_argument("targets", nargs="+")
     ap.add_argument("--min", type=int, default=8)
     ap.add_argument("--scores", action="store_true")
+    ap.add_argument("--large-bytes", type=int, default=512 * 1024,
+                    help="source size threshold for conservative staging")
     a = ap.parse_args()
     files = modules()
     missing = sorted(set(a.targets) - files.keys())
@@ -53,7 +56,11 @@ def main():
     for m in order:
         text = files[m].read_text()
         score = text.count("decide +kernel") + text.count("maxHeartbeats 0")
-        if score >= a.min:
+        large = files[m].stat().st_size >= a.large_bytes
+        expensive = (m.startswith("Brent.Paper2.JetCertificate.ReplayChecks.")
+                     or m.startswith("Brent.Paper2.Nonlinear.DonorEvenResolventSamples")
+                     or m.startswith("Brent.Paper2.Orbit.Checks."))
+        if score >= a.min or large or expensive:
             print(f"{score} {m}" if a.scores else m)
 
 

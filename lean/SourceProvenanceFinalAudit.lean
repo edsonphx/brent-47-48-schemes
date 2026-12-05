@@ -1,5 +1,3 @@
-import SourceProvenanceCatalogueAudit
-import SourceProvenanceKauers47Audit
 import Brent.Paper2.SourceProvenance.AllPresentations
 
 /-! ORIGINIX source-only integration entrypoint. Running Lean is explicitly

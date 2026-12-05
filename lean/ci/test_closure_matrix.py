@@ -40,6 +40,15 @@ class ClosureSelectionTests(unittest.TestCase):
         self.assertEqual(len(selected), 1)
         self.assertIn("+Brent.Extra", selected[0]["targets"])
 
+    def test_header_comments_and_multiline_imports(self):
+        self.project.source("LeftAudit").write_text(
+            "/- import Brent.Right -/\npublic import\n Brent.Extra\n")
+        self.project.imports.cache_clear()
+        selected = self.selected(["lean/Brent/Extra.lean"])
+        self.assertEqual([g["name"] for g in selected], ["left"])
+        self.assertIn("+Brent.Extra", selected[0]["targets"])
+        self.assertNotIn("+Brent.Right", selected[0]["targets"])
+
     def test_unrelated_changes_select_nothing(self):
         self.assertEqual(self.selected(["README.md"]), [])
 

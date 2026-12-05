@@ -1,10 +1,8 @@
 name: Lean closure foundations
 on:
-  push:
-    branches: ['lean/to-compile']
-    paths:
-      - '.github/workflows/lean-closure-foundations.yml'
-      - 'lean/**'
+  # Publication compilation is coordinated on the persistent Cloud cache.
+  # Keep this diagnostic workflow available explicitly; a merge must not
+  # launch a second cold compilation of every closure cone.
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +27,7 @@ jobs:
           fetch-depth: 0
       - name: Check exact audit selection and dependency coverage
         run: |
+          python3 lean/ci/test_active_lean_targets.py
           python3 lean/ci/test_check_axioms.py
           python3 lean/ci/test_closure_matrix.py
           python3 lean/ci/test_closure_baseline.py
