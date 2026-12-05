@@ -1,5 +1,5 @@
 import Brent.Paper2.Geometry.ActualJacobianRank
-import Brent.Paper2.BinaryLift
+import Brent.Paper2.Orbit.DPS48InverseRank
 
 #print axioms Brent.Paper2.ActualJacobianKernel.orbit_evaluated_zero
 #print axioms Brent.Paper2.ActualJacobianKernel.dense_evaluated_zero
@@ -16,6 +16,3 @@ import Brent.Paper2.BinaryLift
 -- right-inverse identities; audit the shared theorem and public conclusions.
 #print axioms Brent.PackedRank.RightInverse.rank_lower
 #print axioms Brent.Paper2.dps48_scaled_jacobian_rank_mod3
-#print axioms Brent.Paper2.binary_jacobian_rank
-#print axioms Brent.Paper2.Orbit.orbit_rank
-#print axioms Brent.Paper2.residual_not_in_image
