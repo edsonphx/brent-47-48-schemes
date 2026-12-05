@@ -1,0 +1,13 @@
+import Brent.Paper2.IntegralLocalCompletion
+#print axioms Brent.Formal.CofinalFiltration.completionEquivOfRingEquiv
+#print axioms Brent.Formal.TruncatedPolynomialComparison.finiteEquivOf_compatible
+#print axioms Brent.Formal.TruncatedPolynomialComparison.finiteEquivOf_symm_compatible
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.finiteEquivRelations_compatible
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalToCentered_markIdeal
+#print axioms Brent.Paper2.IntegralLocalCompletion.centeredFormalFiniteEquiv
+#print axioms Brent.Paper2.IntegralLocalCompletion.centeredFormalFiniteEquiv_compatible
+#print axioms Brent.Paper2.IntegralLocalCompletion.actualMarkedLocalCompletion
+#print axioms Brent.Paper2.IntegralLocalCompletion.actual_three_centered_finite_compatible
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalToCentered_residue
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalToCenteredLocal
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalMarkedLocalCompletion

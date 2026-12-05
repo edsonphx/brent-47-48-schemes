@@ -33,6 +33,24 @@
     ]
   },
   {
+    "name": "prometheus-truncated-comparison",
+    "targets": [
+      "Brent.Formal.TruncatedPolynomialComparison"
+    ],
+    "audits": [
+      "PrometheusTruncatedComparisonAudit"
+    ]
+  },
+  {
+    "name": "prometheus-integral-models",
+    "targets": [
+      "Brent.Paper2.FieldModelGeometry"
+    ],
+    "audits": [
+      "PrometheusIntegralModelsAudit"
+    ]
+  },
+  {
     "name": "physical-source-naturality",
     "targets": [
       "Brent.Paper2.Nonlinear.MarkedDescentNaturality"
@@ -2383,5 +2401,322 @@
       "BrentAxiomAudit"
     ],
     "audits": []
+  },
+  {
+    "name": "atlas-ordered-symmetry",
+    "targets": [
+      "Brent.Atlas.ConnectedSymmetry"
+    ],
+    "audits": [
+      "AtlasOrderedSymmetryAudit"
+    ]
+  },
+  {
+    "name": "atlas-binary-tangent",
+    "targets": [
+      "Brent.Paper2.Atlas.OrbitTangent"
+    ],
+    "audits": [
+      "AtlasBinaryTangentAudit"
+    ]
+  },
+  {
+    "name": "atlas-integral-obstruction",
+    "targets": [
+      "Brent.Paper2.Atlas.IntegralLocalRing"
+    ],
+    "audits": [
+      "AtlasIntegralObstructionAudit"
+    ]
+  },
+  {
+    "name": "atlas-gamma-equivalence",
+    "targets": [
+      "Brent.Paper2.Atlas.GammaEquivalence"
+    ],
+    "audits": [
+      "AtlasGammaEquivalenceAudit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-1",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface1"
+    ],
+    "audits": [
+      "HeliosSurface1Audit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-2",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface2"
+    ],
+    "audits": [
+      "HeliosSurface2Audit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-3",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface3"
+    ],
+    "audits": [
+      "HeliosSurface3Audit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-4",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface4"
+    ],
+    "audits": [
+      "HeliosSurface4Audit"
+    ]
+  },
+  {
+    "name": "tessar-lwh-invariants",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.LwhWitnesses"
+    ],
+    "audits": [
+      "TessarLwhWitnessAudit"
+    ]
+  },
+  {
+    "name": "tessar-chart-involution",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.ChartInvolution"
+    ],
+    "audits": [
+      "TessarChartInvolutionAudit"
+    ]
+  },
+  {
+    "name": "tessar-loop-frames",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.LoopFrames"
+    ],
+    "audits": [
+      "TessarLoopFrameAudit"
+    ]
+  },
+  {
+    "name": "tessar-valuation-frames",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.FixedWords"
+    ],
+    "audits": [
+      "TessarValuationFrameAudit"
+    ]
+  },
+  {
+    "name": "tessar-agarwal-binding",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.Agarwal"
+    ],
+    "audits": [
+      "TessarAgarwalAudit"
+    ]
+  },
+  {
+    "name": "tessar-endpoint-determinants",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.EndpointDeterminants"
+    ],
+    "audits": [
+      "TessarEndpointDeterminantsAudit"
+    ]
+  },
+  {
+    "name": "tessar-primitive-charts",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.PrimitiveChart1",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart2",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart3",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart4"
+    ],
+    "audits": [
+      "TessarPrimitiveChartAudit"
+    ]
+  },
+  {
+    "name": "tessar-cross-transport",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.CrossTransport1",
+      "Brent.Paper2.Early.Tessar.CrossTransport2",
+      "Brent.Paper2.Early.Tessar.CrossTransport3",
+      "Brent.Paper2.Early.Tessar.CrossTransport4"
+    ],
+    "audits": [
+      "TessarCrossTransportAudit"
+    ]
+  },
+  {
+    "name": "tessar-boundary-closure",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.BoundaryClosure"
+    ],
+    "audits": [
+      "TessarBoundaryClosureAudit"
+    ]
+  },
+  {
+    "name": "vectrix-symmetry-and-original",
+    "targets": [
+      "Brent.Paper2.Vectrix.OriginalCertificate",
+      "Brent.Paper2.Vectrix.ScalarKernel"
+    ],
+    "audits": [
+      "VectrixTransportAudit"
+    ]
+  },
+  {
+    "name": "vectrix-rational-classification",
+    "targets": [
+      "Brent.Paper2.Vectrix.Classification"
+    ],
+    "audits": [
+      "VectrixClassificationAudit"
+    ]
+  },
+  {
+    "name": "vectrix-first-chart",
+    "targets": [
+      "Brent.Paper2.Vectrix.Chart.All"
+    ],
+    "audits": [
+      "VectrixChartAudit"
+    ]
+  },
+  {
+    "name": "vectrix-exhaustive-ranks",
+    "targets": [
+      "Brent.Paper2.Vectrix.Rank.AllPresentations"
+    ],
+    "audits": [
+      "VectrixSingletonRankAudit",
+      "VectrixCatalogueRankAudit"
+    ]
+  },
+  {
+    "name": "vectrix-binary-catalogue-transport",
+    "targets": [
+      "Brent.Paper2.Vectrix.Catalogue.IntegralTransport"
+    ],
+    "audits": [
+      "VectrixCatalogueLiftAudit"
+    ]
+  },
+  {
+    "name": "ferrox-central-kernel-and-literal-witnesses",
+    "targets": [
+      "Brent.Paper2.Ferrox.CentralKernel",
+      "Brent.Paper2.Ferrox.LiteralWitness"
+    ],
+    "audits": [
+      "FerroxCentralKernelAudit",
+      "FerroxLiteralWitnessAudit"
+    ]
+  },
+  {
+    "name": "ferrox-local-geometry-and-smoothness",
+    "targets": [
+      "Brent.Paper2.Ferrox.LocalGeometry",
+      "Brent.Paper2.Ferrox.IntegralConsequences",
+      "Brent.Paper2.Ferrox.FormalSmoothness"
+    ],
+    "audits": [
+      "FerroxLocalGeometryAudit",
+      "FerroxSelectedEquationsAudit",
+      "FerroxSquareZeroCorrectionAudit",
+      "FerroxFormalSmoothnessAudit"
+    ]
+  },
+  {
+    "name": "ferrox-connected-orbit-openness",
+    "targets": [
+      "Brent.Paper2.Ferrox.ConnectedOrbitClosure"
+    ],
+    "audits": [
+      "FerroxFiniteTypeImageAudit",
+      "FerroxOrbitOpennessAudit",
+      "FerroxConnectedOrbitClosureAudit"
+    ]
+  },
+  {
+    "name": "ferrox-actual-symmetry-classification",
+    "targets": [
+      "Brent.Paper2.Ferrox.ActualSymmetryClassification"
+    ],
+    "audits": [
+      "FerroxRankFingerprintAudit",
+      "FerroxActualSymmetryAudit"
+    ]
+  },
+  {
+    "name": "vectrix-binary-source-provenance",
+    "targets": [
+      "Brent.Paper2.Vectrix.TomarAppendix.AT47",
+      "Brent.Paper2.Vectrix.TomarAppendix.KM47",
+      "Brent.Paper2.Vectrix.TomarAppendix.C3",
+      "Brent.Paper2.Vectrix.TomarAppendix.C4",
+      "Brent.Paper2.Vectrix.TomarAppendix.C5",
+      "Brent.Paper2.Vectrix.Gamma47BSource"
+    ],
+    "audits": [
+      "VectrixBinaryProvenanceAudit",
+      "VectrixAT47SourceAudit",
+      "VectrixKM47SourceAudit",
+      "VectrixGamma47BSourceAudit"
+    ]
+  },
+  {
+    "name": "kernix-actual-integral-completion",
+    "targets": [
+      "Brent.Paper2.IntegralLocalCompletion"
+    ],
+    "audits": [
+      "KernixIntegralCompletionAudit"
+    ]
+  },
+  {
+    "name": "veridon-publication",
+    "targets": [
+      "VeridonPublicationAudit",
+      "Brent.Paper2.Residual.ActualAnchorResidualDeterminant"
+    ],
+    "audits": [
+      "VeridonPublicationAudit"
+    ]
   }
+,
+  {"name":"donor-packed-foundations","targets":["Brent.Paper2.Nonlinear.DonorPackedFrame","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedFoundationAudit"]},
+  {"name":"donor-packed-original-residue","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventPacked"],"audits":["DonorPackedResidualAudit"]}
+,
+  {"name":"donor-packed-global-foundations","targets":["Brent.Paper2.Nonlinear.DonorPackedBatch","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedGlobalFoundationAudit"]},
+  {"name":"donor-packed-global-original-residue","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventPackedGlobal"],"audits":["DonorPackedGlobalResidualAudit"]},
+  {"name":"donor-packed-global-performance","targets":["Brent.Paper2.Nonlinear.DonorPackedTactic","Brent.Paper2.Nonlinear.DonorEvenResolventFactoring"],"audits":["DonorPackedPerformanceAudit"]}
+,
+  {"name":"publication-remaining-geometry-and-integral","targets":["Brent.Paper2.Geometry.PublicationExactDimensions","Brent.Paper2.FieldLocalCompletion","Brent.Paper2.PublicationSmoothness","Brent.Paper2.PublicationHilbert","Brent.Paper2.PublicationFiniteJets","Brent.Paper2.PublicationAssociatedGraded","Brent.Paper2.PublicationIntegralGraded","Brent.Paper2.Residual.PublicationPhysicalDeterminant","Brent.Paper2.OddPrimeLocalCompletion","Brent.Paper2.Archive.Ambient.PublicationIncidenceRankTransport","Brent.Paper2.Residual.PublicationRelativeHull"],"audits":["PublicationClosureAudit"]},
+  {"name":"generix-publication","targets":["Brent.Paper2.Generix.Publication"],"audits":["GenerixPublicationAudit"]},
+  {"name":"dimetrix-restricted-geometry","targets":["Brent.Paper2.Dimetrix.ExactRestricted","Brent.Paper2.Dimetrix.OrbitNormalization"],"audits":["DimetrixPublicationAudit"]},
+  {"name":"orbitrix-restricted-orbits","targets":["Brent.Paper2.Orbitrix.Publication"],"audits":["OrbitrixPublicationAudit"]},
+  {"name":"caldrix-external-support-and-transverse-rank","targets":["Brent.Paper2.Caldrix.External.Certificate","Brent.Paper2.Caldrix.External.QuartetCover","Brent.Paper2.Caldrix.Transverse.KnownSpace"],"audits":["CaldrixExternalWitnessAudit"]},
+  {"name":"caldrix-superposition","targets":["Brent.Paper2.Caldrix.Superposition"],"audits":["CaldrixSuperpositionAudit"]},
+  {"name":"jetrix-linear-witness","targets":["Brent.Paper2.Jetrix.LinearData"],"audits":["JetrixLinearWitnessAudit"]}
+,
+  {"name":"boss-originix-direct-a","targets":["Brent.Paper2.Originix.DirectCatalogueA"],"audits":["BossOriginixDirectAAudit"]},
+  {"name":"boss-originix-direct-b","targets":["Brent.Paper2.Originix.DirectCatalogueB"],"audits":["BossOriginixDirectBAudit"]},
+  {"name":"boss-originix-direct-c","targets":["Brent.Paper2.Originix.DirectCatalogueC"],"audits":["BossOriginixDirectCAudit"]},
+  {"name":"boss-originix-composed-a","targets":["Brent.Paper2.Originix.ComposedCatalogueA"],"audits":["BossOriginixComposedAAudit"]},
+  {"name":"boss-dimetrix-saturation","targets":["Brent.Paper2.Dimetrix.Saturation.Publication"],"audits":["BossDimetrixSaturationAudit"]},
+  {"name":"boss-geometrix-regularity","targets":["Brent.Paper2.Caldrix.External.OpenRegular"],"audits":["BossGeometrixRegularityAudit"]},
+  {"name":"spectrix-publication","targets":["Brent.Paper2.Spectrix.OrderedRecovery"],"audits":["SpectrixPublicationAudit"]}
+,
+  {"name":"donor-packed-local-performance","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventFactoring","Brent.Paper2.Nonlinear.DonorPackedTactic","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedLocalPerformanceAudit"]},
+  {"name":"geometrix-publication","targets":["Brent.Paper2.Caldrix.External.OpenKnownRank","Brent.Paper2.Caldrix.External.ModularMinimum"],"audits":["GeometrixPublicationAudit"]},
+  {"name":"finitrix-sixth-order-certificate","targets":["Brent.Paper2.Jetrix.ArchivePublication"],"audits":["JetrixFiniteCertificateAudit"]},
+  {"name":"originix-catalogue-publication","targets":["Brent.Paper2.Originix.OriginalDPS48"],"audits":["OriginixCatalogueAudit"]},
+  {"name":"spectrix-full-field","targets":["Brent.Paper2.Spectrix.CubicIdealIdentity","Brent.Paper2.Spectrix.ProjectorTermBinding"],"audits":["SpectrixFullFieldAudit"]}
 ]
