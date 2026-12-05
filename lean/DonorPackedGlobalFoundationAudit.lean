@@ -97,6 +97,25 @@ theorem fast_signed_unit :
     p.value = -7 ∧ p.offset = 105 := by
   decide +kernel
 
+/-- The source graph shares a whole repeated expression before any
+coefficient-frame arithmetic is performed. -/
+def sourceToy : Brent.Paper2.Archive.SparseExpression.Expression 6 :=
+  .multiply (.add (.atom 0) (.atom 4)) (.add (.atom 1) (.atom 5))
+
+theorem source_shared_topology :
+    (DonorPackedSourceDag.topology [sourceToy,sourceToy]).2.size = 7 := by
+  decide +kernel
+
+theorem source_shared_replay :
+    (DonorPackedSourceDag.compile [sourceToy,sourceToy]).isSome = true := by
+  decide +kernel
+
+theorem source_complete_frame :
+    DonorPackedBatch.check
+      [⟨[(0,0)],sourceToy,sourceToy⟩,
+       ⟨[(0,0),(0,1),(1,0),(1,1)],sourceToy,sourceToy⟩] = true := by
+  decide +kernel
+
 end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 
 #print axioms Brent.Paper2.Nonlinear.DonorPackedFlat.intern_sound
@@ -128,3 +147,11 @@ end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.invalid_reference_schedule_rejected
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.fast_zero_offset
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.fast_signed_unit
+
+#print axioms Brent.Paper2.Nonlinear.DonorPackedFlat.replayGraph_eraseValues
+#print axioms Brent.Paper2.Nonlinear.DonorPackedSourceDag.compile_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedSourceDag.compileOne_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedBatch.prepare_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_shared_topology
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_shared_replay
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_complete_frame
