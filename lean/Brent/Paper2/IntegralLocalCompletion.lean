@@ -165,12 +165,13 @@ theorem markIdeal_isMaximal : markIdeal.IsMaximal :=
 theorem markIdeal_map_inclusion :
     markIdeal.map polyToSeries =
       IsLocalRing.maximalIdeal IntegralSeries := by
-  rw [markIdeal_eq, Ideal.map_sup,
-    polynomialVariables_map,
+  rw [markIdeal_eq, Ideal.map_sup, polynomialVariables_map,
     Ideal.map_span, Set.image_singleton]
-  simp [polyToSeries]
-  exact MixedAdicCompleteness.maximalIdeal_eq (σ:=IntegralVariables)
-    (3 : Integral.R0) (MixedAdicCoefficientComparison.local_maximal 3)
+  simp only [polyToSeries]
+  rw [← MixedAdicCompleteness.maximalIdeal_eq (σ:=IntegralVariables)
+    (3 : Integral.R0) (MixedAdicCoefficientComparison.local_maximal 3)]
+  simp [MixedAdicCompleteness.mixedIdeal,
+    MixedAdicCompleteness.coefficientIdeal, sup_comm]
 
 /-- The polynomial coordinate change used in the marked chart. -/
 def centeredPolynomialEval (q : Decomposition Integral.R0 Vertex Term48) :
