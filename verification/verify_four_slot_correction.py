@@ -105,7 +105,7 @@ def verify(bundle,h):
         for (s,r),p in yn.items():
             for a1,b1,sg,c in [(1,2,1,T),(1,1,1,T),(0,2,-1,A),(0,1,-1,A)]:proof.setdefault((s+a1,r+b1),[]).append((sg,[p,c]))
         for k in set(proof)|set(GP):equal(proof.get(k,[]),[(-1,[A,T,GP.get(k,{})])])
-        for k,(n,d) in zip(SLOTS,old[4:]):new.append((regen([(1,[yn[k],d])],[(1,[yd])],n),d))
+        for k,(n,d)in zip(SLOTS,old[4:]):new.append((regen([(1,[yn[k],d])],[(1,[yd])],n),d))
         print('PASS all eight Y coefficients and exact triangular equations for row',h,flush=True)
         return {'scope':'independent selected correction regeneration: original graph/source weights, full forcing polynomials and all eight Y rational numerators; eta multiplication separate','row':h,'bundle_sha256':BUNDLE,'upstream_archive_sha256':ARCHIVE,'member_sha256':hashes,'graph_coefficient_checks':graph_checks,'forcing':counts,'Y_numerator_monomials':[len(n)for n,d in new],'exact_triangular_equations':2,'mismatches':0,'lean_kernel_receipt':False}
 if __name__=='__main__':
