@@ -265,8 +265,8 @@ theorem series_maximal_eq_variables (σ : Type) [Fintype σ] [DecidableEq σ] :
     (by rw [IsLocalRing.maximalIdeal_eq_bot]; simp)]
   simp [MixedAdicCompleteness.mixedIdeal,MixedAdicCompleteness.coefficientIdeal]
 
-local instance quotientNontrivial : Nontrivial (AhatAt q) :=
-  FieldModelGeometry.quotient_nontrivial q hq
+section FormalComparison
+variable [Nontrivial (AhatAt q)]
 
 theorem formalMark_eq_map :
     maximalIdeal (AhatAt q) =
@@ -378,9 +378,12 @@ def seriesCompletionEquiv (n : Nat) :
       (AdicCompletion (maximalIdeal (MvPowerSeries (Fin n) k))
         (MvPowerSeries (Fin n) k))) (AdicCompletion.of_bijective _ _)).symm
 
+end FormalComparison
+
 theorem pointCompletion_model (n : Nat)
     (he : Nonempty (AhatAt q ≃+* MvPowerSeries (Fin n) k)) :
     Nonempty (PointCompletion q hq ≃+* MvPowerSeries (Fin n) k) := by
+  letI : Nontrivial (AhatAt q) := FieldModelGeometry.quotient_nontrivial q hq
   obtain ⟨e⟩ := he
   letI : IsLocalHom e.toRingHom := IsLocalHom.of_surjective _ e.surjective
   have hm := IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
