@@ -44,6 +44,32 @@ theorem rational_annihilation : sourceQ*normalQ=0 := by
   rw [← sourceQ_eq,← normalQ_eq,← Matrix.map_mul,exact_annihilation,
     Matrix.map_zero _ (map_zero _)]
 
+/-- Recover the exact modular rank from the same exact integer annihilation
+and the two independently checked lower ranks. -/
+theorem normal_mod3 :
+    Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range
+      (fun i : Fin 2304 => Brent.SparseRow.decode (K:=ZMod 3)
+        (fun k : Fin 4096 => k.val) (normalRow i))))=1805 := by
+  let A := sourceZ.map (Int.castRingHom (ZMod 3))
+  let B := normalZ.map (Int.castRingHom (ZMod 3))
+  have hAB : A*B=0 := by
+    have h := congrArg (fun M : Matrix (Fin 499) (Fin 4096) Int =>
+      M.map (Int.castRingHom (ZMod 3))) exact_annihilation
+    simpa only [A,B,Matrix.map_mul,Matrix.map_zero] using h
+  have hA : A.rank=499 := by
+    rw [Matrix.rank_eq_finrank_span_row]
+    exact source_mod3
+  have he : (fun i : Fin 2304 => Brent.SparseRow.decode (K:=ZMod 3)
+      (fun k : Fin 4096 => k.val) (normalRow i)) = B.row := by
+    funext i k
+    rw [Brent.SparseRow.decode,normal_row_entry]
+    rfl
+  have hu := Matrix.rank_add_rank_le_card_of_mul_eq_zero hAB
+  rw [hA,Fintype.card_fin] at hu
+  have hl := normal_mod3_ge
+  rw [he,← Matrix.rank_eq_finrank_span_row] at hl ⊢
+  omega
+
 theorem projected_rank : normalQ.rank=1805 := by
   have h := Matrix.rank_add_rank_le_card_of_mul_eq_zero rational_annihilation
   rw [source_rank,Fintype.card_fin] at h

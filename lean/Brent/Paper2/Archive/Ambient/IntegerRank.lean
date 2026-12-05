@@ -59,7 +59,7 @@ theorem normal_row_entry (i : Fin 2304) (k : Fin 4096) :
   simp [normalInt,Fin.val_inj]
 
 theorem normal_rank_ge : 1805≤normalQ.rank := by
-  have h : (normalZ.map (Int.castRingHom (ZMod 3))).rank=1805 := by
+  have h : 1805 ≤ (normalZ.map (Int.castRingHom (ZMod 3))).rank := by
     rw [Matrix.rank_eq_finrank_span_row]
     have he : (fun i : Fin 2304 => Brent.SparseRow.decode (K:=ZMod 3)
       (fun k : Fin 4096 => k.val) (normalRow i)) =
@@ -68,8 +68,8 @@ theorem normal_rank_ge : 1805≤normalQ.rank := by
       rw [Brent.SparseRow.decode,normal_row_entry]
       rfl
     rw [← he]
-    exact normal_mod3
+    exact normal_mod3_ge
   rw [← normalQ_eq]
-  exact rank_rat_ge_of_rank3 normalZ (by rw [h])
+  exact rank_rat_ge_of_rank3 normalZ h
 
 end Brent.Paper2.Archive.AmbientChart.Differential

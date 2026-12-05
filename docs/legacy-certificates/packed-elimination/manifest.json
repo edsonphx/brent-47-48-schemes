@@ -11,6 +11,14 @@
       "replacement": true
     },
     {
+      "source": "lean/Brent/Paper2/Archive/Ambient/ProjectedRank.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Archive/Ambient/ProjectedRank.lean.txt",
+      "blob": "d45f97a90dfdbaacf8e38c242058aa7a5e918987",
+      "bytes": 1450,
+      "replacement": true,
+      "source_commit": "443b86e4ac256a406924f26a770d43e9b5c1b24a"
+    },
+    {
       "source": "lean/Brent/Paper2/BinaryLift/AT47/Cover.lean",
       "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/AT47/Cover.lean.txt",
       "blob": "d38ba171728cf656590d6dad5f9011d98b332712",
