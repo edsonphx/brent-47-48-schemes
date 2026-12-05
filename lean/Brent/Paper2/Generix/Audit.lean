@@ -27,6 +27,10 @@ not a kernel receipt. No CI or Lake configuration is changed. -/
 #print axioms Brent.Paper2.Generix.exceptional_finite
 #print axioms Brent.Paper2.Generix.scaleFamily_tensor
 #print axioms Brent.Paper2.Generix.scaling_independent
+#print axioms Brent.Paper2.Generix.derivative_binding
+#print axioms Brent.Paper2.Generix.scalingDirection_kernel
+#print axioms Brent.Paper2.Generix.scalingDirections_independent
+#print axioms Brent.Paper2.Generix.scaling_rank_upper
 #print axioms Brent.Paper2.Generix.scalePull_pivot
 #print axioms Brent.Paper2.Generix.scaling_dimension_lower
 #print axioms Brent.Paper2.Generix.exact_of_rank_and_pivots
