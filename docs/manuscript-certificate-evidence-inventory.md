@@ -65,3 +65,16 @@ The complete twenty-stage manifest is accounted for: direct, relative-source, re
 The new source extension independently derives the graph frame derivative from the original graph fractions, checks its complete relation to the source total, and compares it to the archived and Lean values. It reconstructs the intrinsic 256-by-176 physical Jacobian from the source cyclic bases and compares all 29,584 entries of the selected physical minor and its inverse to the active Lean encodings; it checks the literal residues 2776, 2831 and 1785. This avoids mistaking the alternative donor B/C/A chart Jacobian for the intrinsic physical Jacobian. The existing Lean entrypoints already bind the physical derivative to its witnesses and transfer those witnesses to characteristic zero. No new Lean source, workflow, runner, or compilation target is introduced.
 
 **Disposition:** every explicitly enumerated manuscript certificate family has an identified source-level proof/audit route and a reproduction route. The review finds no additional specific Lean declaration required for items 43/53 under the manuscript's stated arithmetic scope. The source-level coverage map does not claim every auxiliary archive coefficient has been compared individually with a Lean literal, or that every archived choice has been independently rediscovered. The new checker code is unexecuted; final arithmetic comparison, elaboration, exact-head kernel/axiom acceptance and the formal release audit remain pending. This is a coverage review, not an execution receipt.
+
+## Audit scheduling reconciliation
+
+The existing final manuscript inventory lists 45 distinct Lean audit
+entrypoints. Five previously omitted entrypoints have now been wired into
+existing closure groups: SourceProvenanceFinalAudit,
+AmbientArchiveProvenanceAudit, PublicationProvenanceAudit,
+UpstreamCoefficientAudit and WeightedSourcePublicationAudit. All 45
+entrypoints now occur in closure_groups.json. The three missing source
+cones and the weighted source module are likewise explicitly scheduled.
+This is a static registry-completeness check, not kernel acceptance or
+an assertion that arbitrary extra historical witness choices have been
+independently rediscovered. No new runner or workflow is introduced.

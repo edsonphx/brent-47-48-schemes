@@ -183,12 +183,16 @@
     "targets": [
       "Brent.Paper2.Archive.Ambient.Embedding",
       "Brent.Paper2.Archive.Ambient.Lines",
-      "Brent.Paper2.Archive.Ambient.Outer"
+      "Brent.Paper2.Archive.Ambient.Outer",
+      "Brent.Paper2.Archive.Ambient.RecoveredInventory",
+      "Brent.Paper2.Archive.Transport.PublishedSource"
     ],
     "audits": [
       "ArchiveAmbientCertificatesAudit",
       "ArchiveOuterCertificatesAudit",
-      "StructuralMergeSortAudit"
+      "StructuralMergeSortAudit",
+      "AmbientArchiveProvenanceAudit",
+      "PublicationProvenanceAudit"
     ]
   },
   {
@@ -1286,11 +1290,14 @@
     "name": "first-jet-trace-normalization",
     "targets": [
       "Brent.Paper2.Nonlinear.FirstJetTraceEta",
-      "Brent.Paper2.Nonlinear.FirstJetTraceNormalization"
+      "Brent.Paper2.Nonlinear.FirstJetTraceNormalization",
+      "Brent.Paper2.Nonlinear.WeightedSourcePublication"
     ],
     "audits": [
       "FirstJetTraceEtaAudit",
-      "FirstJetTraceNormalizationAudit"
+      "FirstJetTraceNormalizationAudit",
+      "WeightedSourcePublicationAudit",
+      "UpstreamCoefficientAudit"
     ]
   },
   {
@@ -2923,10 +2930,12 @@
   {
     "name": "originix-catalogue-publication",
     "targets": [
-      "Brent.Paper2.SourceProvenance.OriginalDPS48"
+      "Brent.Paper2.SourceProvenance.OriginalDPS48",
+      "Brent.Paper2.SourceProvenance.AllPresentations"
     ],
     "audits": [
-      "SourceProvenanceCatalogueAudit"
+      "SourceProvenanceCatalogueAudit",
+      "SourceProvenanceFinalAudit"
     ]
   },
   {
