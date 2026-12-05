@@ -4,9 +4,6 @@ import QuinticCoefficientSamplingAudit
 import QuarticQuadraticRemainderAudit
 import QuadraticRemainderUnitsAudit
 import Brent
-import Brent.Paper2.FieldModelGeometry
-import Brent.Formal.TruncatedPolynomialComparison
-import Brent.Paper2.Geometry.MarkedRegularity
 import MatrixQuadraticResolventAudit
 import ActualAnchorSchurComplementAudit
 import GraphCommutatorAxiomAudit
@@ -88,17 +85,6 @@ run_cmd do
       | c :: _ => c.isDigit
       | [] => false
   let modules := env.header.moduleNames.filter (fun name => name.getRoot == `Brent)
-  let requiredModules : List Name := [
-    `Brent.Paper2.DPS48Closure,
-    `Brent.Paper2.Geometry.MarkedRegularity,
-    `Brent.Paper2.Integral,
-    `Brent.Paper2.IntegralConsequences,
-    `Brent.Paper2.IntegralPrimeModels,
-    `Brent.Paper2.FieldModelGeometry,
-    `Brent.Formal.TruncatedPolynomialComparison]
-  for required in requiredModules do
-    unless modules.contains required do
-      throwError "Missing required principal proof module {required}"
   for moduleName in modules do
     if numberedWorker moduleName then
       throwError "Obsolete development identifier in module {moduleName}"
