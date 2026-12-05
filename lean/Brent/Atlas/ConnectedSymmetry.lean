@@ -18,25 +18,25 @@ variable {R α ι : Type*} [CommRing R] [Fintype α] [DecidableEq α]
 theorem undo_basis (d : Decomposition R α ι) (P Q T : (Matrix α α R)ˣ) :
     (d.changeBasis P Q T).changeBasis P⁻¹ Q⁻¹ T⁻¹ = d := by
   apply decomposition_ext <;> funext s a
-  · change (P.inv.transpose*(P.val.transpose*(fun i j => d.u s (i,j))*
+  · change (P.inv.transpose*(P.val.transpose*((fun i j => d.u s (i,j)) : Matrix α α R)*
       Q.inv.transpose)*Q.val.transpose) a.1 a.2 = d.u s a
-    rw [show P.inv.transpose*(P.val.transpose*(fun i j => d.u s (i,j))*
+    rw [show P.inv.transpose*(P.val.transpose*((fun i j => d.u s (i,j)) : Matrix α α R)*
         Q.inv.transpose)*Q.val.transpose =
-        (P.inv.transpose*P.val.transpose)*(fun i j => d.u s (i,j))*
+        (P.inv.transpose*P.val.transpose)*((fun i j => d.u s (i,j)) : Matrix α α R)*
           (Q.inv.transpose*Q.val.transpose) by noncomm_ring,
       ← Matrix.transpose_mul, ← Matrix.transpose_mul]
     simp
-  · change (Q.inv.transpose*(Q.val.transpose*(fun i j => d.v s (i,j))*
+  · change (Q.inv.transpose*(Q.val.transpose*((fun i j => d.v s (i,j)) : Matrix α α R)*
       T.inv.transpose)*T.val.transpose) a.1 a.2 = d.v s a
-    rw [show Q.inv.transpose*(Q.val.transpose*(fun i j => d.v s (i,j))*
+    rw [show Q.inv.transpose*(Q.val.transpose*((fun i j => d.v s (i,j)) : Matrix α α R)*
         T.inv.transpose)*T.val.transpose =
-        (Q.inv.transpose*Q.val.transpose)*(fun i j => d.v s (i,j))*
+        (Q.inv.transpose*Q.val.transpose)*((fun i j => d.v s (i,j)) : Matrix α α R)*
           (T.inv.transpose*T.val.transpose) by noncomm_ring,
       ← Matrix.transpose_mul, ← Matrix.transpose_mul]
     simp
-  · change (P.val*(P.inv*(fun i j => d.w s (i,j))*T.val)*T.inv) a.1 a.2 = d.w s a
-    rw [show P.val*(P.inv*(fun i j => d.w s (i,j))*T.val)*T.inv =
-      (P.val*P.inv)*(fun i j => d.w s (i,j))*(T.val*T.inv) by noncomm_ring]
+  · change (P.val*(P.inv*((fun i j => d.w s (i,j)) : Matrix α α R)*T.val)*T.inv) a.1 a.2 = d.w s a
+    rw [show P.val*(P.inv*((fun i j => d.w s (i,j)) : Matrix α α R)*T.val)*T.inv =
+      (P.val*P.inv)*((fun i j => d.w s (i,j)) : Matrix α α R)*(T.val*T.inv) by noncomm_ring]
     simp
 
 theorem undo_rescale (d : Decomposition R α ι) (a b : ι → Rˣ) :
@@ -110,8 +110,17 @@ theorem unact_solves {d : Decomposition S α ι} (hd : d.Solves) :
 
 theorem map_act {B : Type*} [CommRing B] (h : S →+* B) (d : Decomposition S α ι) :
     (g.act f d).map h = g.act (h.comp f) (d.map h) := by
-  simp only [act, Decomposition.map_rescale, Decomposition.map_changeBasis, Units.map_map]
-  rfl
+  have hm (U : (Matrix α α R)ˣ) :
+      Units.map h.mapMatrix.toMonoidHom (Units.map f.mapMatrix.toMonoidHom U) =
+        Units.map (h.comp f).mapMatrix.toMonoidHom U := by
+    apply Units.ext
+    rfl
+  have hs (u : Rˣ) :
+      Units.map h.toMonoidHom (Units.map f.toMonoidHom u) =
+        Units.map (h.comp f).toMonoidHom u := by
+    apply Units.ext
+    rfl
+  simp only [act, Decomposition.map_rescale, Decomposition.map_changeBasis, hm, hs]
 
 theorem map_unact {B : Type*} [CommRing B] (h : S →+* B) (d : Decomposition S α ι) :
     (g.unact f d).map h = g.unact (h.comp f) (d.map h) := by
@@ -130,12 +139,20 @@ noncomputable def backward : CoordinateRing R α ι →+* CoordinateRing R α ι
   evaluate constants (g.unact constants universal) (g.unact_solves constants universal_solves)
 
 private theorem forward_constants : g.forward.comp constants = constants := by
-  ext a
-  exact evaluate_C _ _ _ a
+  apply RingHom.ext
+  intro a
+  change evaluate constants (g.act constants universal)
+    (g.act_solves constants universal_solves) (Ideal.Quotient.mk _ (C a)) = constants a
+  exact evaluate_C constants (g.act constants universal)
+    (g.act_solves constants universal_solves) a
 
 private theorem backward_constants : g.backward.comp constants = constants := by
-  ext a
-  exact evaluate_C _ _ _ a
+  apply RingHom.ext
+  intro a
+  change evaluate constants (g.unact constants universal)
+    (g.unact_solves constants universal_solves) (Ideal.Quotient.mk _ (C a)) = constants a
+  exact evaluate_C constants (g.unact constants universal)
+    (g.unact_solves constants universal_solves) a
 
 private theorem forward_universal :
     (universal (R:=R) (α:=α) (ι:=ι)).map g.forward =
@@ -158,6 +175,8 @@ private theorem comp_forward_backward :
     rw [g.forward_constants, g.forward_universal, g.unact_act] at h
     have h' := congrArg (fun d : Decomposition (CoordinateRing R α ι) α ι =>
       d.coordinates x) h
+    change ((g.unact constants universal).map g.forward).coordinates x =
+      (universal (R:=R) (α:=α) (ι:=ι)).coordinates x at h'
     rw [universal_coordinates] at h'
     rcases x with ⟨s,m,a⟩
     cases m <;>
@@ -175,6 +194,8 @@ private theorem comp_backward_forward :
     rw [g.backward_constants, g.backward_universal, g.act_unact] at h
     have h' := congrArg (fun d : Decomposition (CoordinateRing R α ι) α ι =>
       d.coordinates x) h
+    change ((g.act constants universal).map g.backward).coordinates x =
+      (universal (R:=R) (α:=α) (ι:=ι)).coordinates x at h'
     rw [universal_coordinates] at h'
     rcases x with ⟨s,m,a⟩
     cases m <;>
