@@ -158,6 +158,69 @@ theorem localPoint_three_eq :
     rfl
   rw [hu]
 
+/-- The actual prime-three centered quotient comparisons commute
+with every reduction ZMod(3^(n+1)) → ZMod(3^(m+1)). This is the
+finite inverse-system compatibility needed before taking the mixed
+maximal-adic completion. -/
+theorem actual_three_centered_finite_compatible
+    {m n : Nat} (h : m ≤ n) :
+    (centeredTransition
+      (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
+        (ZMod (3^(m+1))))
+      (Integral.dpsR0.map
+        (PrimePowerCoefficientComparison.localReduction 3 (n+1)))
+      (Integral.dpsR0.map
+        (PrimePowerCoefficientComparison.localReduction 3 (m+1)))
+      (Nat.add_le_add_right h 1) (by
+        rw [idealAt_map]
+        have hq :
+            (Integral.dpsR0.map
+              (PrimePowerCoefficientComparison.localReduction 3 (n+1))).map
+                (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
+                  (ZMod (3^(m+1)))) =
+              Integral.dpsR0.map
+                (PrimePowerCoefficientComparison.localReduction 3 (m+1)) := by
+          apply Decomposition.eq_of_components <;>
+            funext s a <;>
+            simp [Decomposition.map, Function.comp_def,
+              PrimePowerCoefficientComparison.localReduction_compatible,
+              Nat.add_le_add_right]
+        rw [hq]) .comp
+      (centeredFiniteComparison
+        (PrimePowerCoefficientComparison.localReduction 3 (n+1))
+        (PrimePowerCoefficientComparison.localReduction_surjective 3 (n+1))
+        Integral.dpsR0 (3 : Integral.R0) (n+1)
+        (MixedAdicCoefficientComparison.local_kernel_span 3 (n+1))).toRingHom =
+    (centeredFiniteComparison
+      (PrimePowerCoefficientComparison.localReduction 3 (m+1))
+      (PrimePowerCoefficientComparison.localReduction_surjective 3 (m+1))
+      Integral.dpsR0 (3 : Integral.R0) (m+1)
+      (MixedAdicCoefficientComparison.local_kernel_span 3 (m+1))).toRingHom.comp
+      (rectangleTransition Integral.dpsR0 (3 : Integral.R0)
+        (Nat.add_le_add_right h 1)) := by
+  letI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+  have hn : 1 < 3^(n+1) := by positivity
+  have hm : 1 < 3^(m+1) := by positivity
+  letI : NeZero (3^(n+1)) := ⟨by omega⟩
+  letI : NeZero (3^(m+1)) := ⟨by omega⟩
+  have hu :
+      (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
+        (ZMod (3^(m+1)))).comp
+        (PrimePowerCoefficientComparison.localReduction 3 (n+1)) =
+      PrimePowerCoefficientComparison.localReduction 3 (m+1) := by
+    exact PrimePowerCoefficientComparison.localReduction_compatible 3
+      (Nat.add_le_add_right h 1)
+  exact centeredFiniteComparison_compatible
+    (PrimePowerCoefficientComparison.localReduction 3 (n+1))
+    (PrimePowerCoefficientComparison.localReduction 3 (m+1))
+    (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
+      (ZMod (3^(m+1))))
+    (PrimePowerCoefficientComparison.localReduction_surjective 3 (n+1))
+    (PrimePowerCoefficientComparison.localReduction_surjective 3 (m+1))
+    hu Integral.dpsR0 (3 : Integral.R0) (Nat.add_le_add_right h 1)
+    (MixedAdicCoefficientComparison.local_kernel_span 3 (n+1))
+    (MixedAdicCoefficientComparison.local_kernel_span 3 (m+1))
+
 /-- The concrete prime-three instance, with the original marked
 integral DPS48 solution and no auxiliary unit-minor assumption. -/
 theorem actual_three_centered_finite (n : Nat) :
