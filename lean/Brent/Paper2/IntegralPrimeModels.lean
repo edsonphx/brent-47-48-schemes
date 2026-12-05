@@ -1,4 +1,5 @@
 import Brent.Paper2.IntegralConsequences
+import Brent.Formal.MixedAdicCoefficientComparison
 import Mathlib.NumberTheory.Padics.RingHoms
 
 /-! The actual coefficient maps for the integral chart. The unit-minor
@@ -279,6 +280,28 @@ theorem three_padic_model :
       MvPowerSeries (Fin 151) (PadicInt 3)) := by
   obtain ⟨eqn,col,_,hc,hu⟩ := exists_integral_minor
   exact (odd_prime_models 3 (by decide) col eqn hc hu).2.2
+
+
+/-! The coefficient-ring completion of the 151-variable integral formal
+chart is genuinely mixed-adic. This is deliberately stated for the formal
+chart ring: it does not identify it with the completion of the original
+localized polynomial Brent ring. -/
+
+/-- The actual maximal-adic completion of the 151-variable formal chart
+over the localization at (3) is the 151-variable series ring over Z_3. -/
+theorem three_formal_chart_completion :
+    AdicCompletion (maximalIdeal (MvPowerSeries (Fin 151) R0))
+      (MvPowerSeries (Fin 151) R0) ≃+*
+        MvPowerSeries (Fin 151) (PadicInt 3) :=
+  Brent.Formal.MixedAdicCoefficientComparison.completionEquiv
+    (σ:=Fin 151) 3
+
+/-- The integral coefficient ring remains localized at (3); the target
+uses the completed coefficient ring, not an identification of the two. -/
+theorem three_formal_chart_completion_of_centered_model :
+    Nonempty (AhatAt ((localPoint 3 (by decide)).map (toPadic 3)) ≃+*
+      MvPowerSeries (Fin 151) (PadicInt 3)) :=
+  three_padic_model
 
 end OddPrime
 end
