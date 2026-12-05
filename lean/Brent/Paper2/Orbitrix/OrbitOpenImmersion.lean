@@ -37,6 +37,7 @@ end Auxiliary
 
 section OrbitMorphism
 
+include p in
 def torusTable : Table (TorusRing K S) :=
   act S (torusScale K S) (q.map (torusConstants K S))
 
