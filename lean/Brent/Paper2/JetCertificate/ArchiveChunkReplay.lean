@@ -68,13 +68,33 @@ theorem decodeTrimmedChunkList_getD (width n w k : Nat) (hk : k < n) :
         rw [ih (w >>> width) k (by omega), Nat.mul_succ,
           Nat.add_comm (width*k) width, Nat.shiftRight_add]
 
+/-- Carry the digit modulus unchanged through the streamed decoder.
+This avoids recomputing the same power at each recursive digit. -/
+def decodeTrimmedChunkListWithBase (width base : Nat) : Nat → Nat → List Int
+  | 0, _ => []
+  | n+1, w =>
+    if w = 0 then [] else
+      decodeSigned (w % base) ::
+        decodeTrimmedChunkListWithBase width base n (w >>> width)
+
+theorem decodeTrimmedChunkListWithBase_eq (width n w : Nat) :
+    decodeTrimmedChunkListWithBase width (2^width) n w =
+      decodeTrimmedChunkList width n w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    by_cases h : w = 0 <;>
+      simp [decodeTrimmedChunkListWithBase, decodeTrimmedChunkList, h, ih]
+
 def decodeNonzeroChunk (width word : Nat) : Array Int :=
-  (decodeTrimmedChunkList width 384 word).toArray
+  let base := 2^width
+  (decodeTrimmedChunkListWithBase width base 384 word).toArray
 
 theorem decodeNonzeroChunk_getD (width word : Nat) (k : Fin 384) :
     (decodeNonzeroChunk width word).getD k.val 0 =
       decodeSigned ((word >>> (width*k.val)) % (2^width)) := by
-  simp only [decodeNonzeroChunk, Array.getD_eq_getD_getElem?, List.getElem?_toArray]
+  simp only [decodeNonzeroChunk, decodeTrimmedChunkListWithBase_eq,
+    Array.getD_eq_getD_getElem?, List.getElem?_toArray]
   exact decodeTrimmedChunkList_getD width 384 word k.val k.isLt
 
 /-- A zero-weight row need not be decoded. The equality proof below
@@ -233,6 +253,7 @@ end Brent.Paper2.JetCertificate
 
 #print axioms Brent.Paper2.JetCertificate.decodeChunkList_get
 #print axioms Brent.Paper2.JetCertificate.decodeTrimmedChunkList_getD
+#print axioms Brent.Paper2.JetCertificate.decodeTrimmedChunkListWithBase_eq
 #print axioms Brent.Paper2.JetCertificate.decodeNonzeroChunk_getD
 #print axioms Brent.Paper2.JetCertificate.archiveChunkFactorRow_getD
 #print axioms Brent.Paper2.JetCertificate.archiveChunkRowsCached_eq

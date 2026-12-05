@@ -186,9 +186,10 @@ theorem checkNode_sound (j : NodeIndex) (h : checkNode j = true) :
 384-coordinate chunk. This is separate from tensor identity checking. -/
 def archiveBlockCheck (d b n : Nat) : Bool :=
   let a := archiveBlock d b
+  let bound := 2^(384 * storageWidth d)
   decide (a.size = n) &&
     a.all (fun row => decide (row.size = 6) &&
-      row.all (fun w => decide (w < 2^(384 * storageWidth d))))
+      row.all (fun w => decide (w < bound)))
 
 end Brent.Paper2.JetCertificate
 

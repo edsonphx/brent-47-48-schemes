@@ -10,18 +10,28 @@ namespace Brent.Paper2.JetCertificate
 open Brent
 open scoped BigOperators
 
+/-- Skip multiplication when either packed factor is literally zero.
+The exact integer product remains the specification. -/
+def sparsePackedMul (a b : Int) : Int :=
+  if a = 0 then 0 else if b = 0 then 0 else a * b
+
+theorem sparsePackedMul_eq (a b : Int) : sparsePackedMul a b = a * b := by
+  by_cases ha : a = 0
+  · simp [sparsePackedMul, ha]
+  · by_cases hb : b = 0 <;> simp [sparsePackedMul, ha, hb]
+
 /-- Cache seven homogeneous V-W coefficients for every summand. -/
 def packedVWRows (p : PackedFactors) : Array (Array Int) :=
   let pairs := Array.ofFn (fun k : Degree => degreePairs k.val 0)
   Array.ofFn (fun k : Degree => Array.ofFn (fun s : Term48 =>
-    ∑ b ∈ pairs.getD k.val ∅, p b.1 s .v * p b.2 s .w))
+    ∑ b ∈ pairs.getD k.val ∅, sparsePackedMul (p b.1 s .v) (p b.2 s .w)))
 
 theorem packedVWRows_getD (p : PackedFactors) (k : Degree) (s : Term48) :
     ((packedVWRows p).getD k.val #[]).getD s.val 0 =
       packedPairSum p k.val s 0 := by
   simp only [packedVWRows, Array.getD_eq_getD_getElem?,
     Array.getElem?_ofFn, dif_pos k.isLt, dif_pos s.isLt, Option.getD_some,
-    packedPairSum]
+    packedPairSum, sparsePackedMul_eq]
 
 /-- The degree constraint depends only on d-i, not on d and i separately. -/
 theorem degreePairs_sub (d i : Degree) (h : i.val ≤ d.val) :
@@ -56,7 +66,7 @@ def packedTensorWithVW (p : PackedFactors) (a : Array (Array Int))
     (d : Degree) : Int :=
   ∑ s : Term48, ∑ i : Degree,
     let vw := cachedVW a d i s
-    if vw = 0 then 0 else p i s .u * vw
+    if vw = 0 then 0 else sparsePackedMul (p i s .u) vw
 
 theorem packedTensorWithVW_eq (p : PackedFactors) (d : Degree) :
     packedTensorWithVW p (packedVWRows p) d =
@@ -68,7 +78,7 @@ theorem packedTensorWithVW_eq (p : PackedFactors) (d : Degree) :
   intro i _
   rw [cachedVW_eq]
   simp only [packedPairSum,Array.getD_eq_getD_getElem?,
-    Array.getElem?_ofFn,dif_pos i.isLt,Option.getD_some]
+    Array.getElem?_ofFn,dif_pos i.isLt,Option.getD_some,sparsePackedMul_eq]
 
 /-- The complete node-local cache is materialized once and reused by
 the six positive-degree tests. No evaluation at degree zero is required. -/
@@ -94,5 +104,6 @@ theorem positiveConvolutionCheck_sound (p : PackedFactors)
 
 end Brent.Paper2.JetCertificate
 
+#print axioms Brent.Paper2.JetCertificate.sparsePackedMul_eq
 #print axioms Brent.Paper2.JetCertificate.packedTensorWithVW_eq
 #print axioms Brent.Paper2.JetCertificate.positiveConvolutionCheck_sound

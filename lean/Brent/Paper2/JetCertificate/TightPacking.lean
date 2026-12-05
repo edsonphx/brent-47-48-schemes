@@ -86,14 +86,18 @@ def tightPackFactor (v : Degree → V → Int) (d : Degree)
 
 def tightPackedFactorRows (v : Degree → V → Int) :
     Array (Array (Int × Int × Int)) :=
+  -- The two wide radices are fixed across all 336 degree/summand cells.
+  let bu := tightRadix^256
+  let bv := tightRadix^16
   Array.ofFn (fun d : Degree => Array.ofFn (fun s : Term48 =>
-    (tightPackFactor v d s .u, tightPackFactor v d s .v,
-      tightPackFactor v d s .w)))
+    (signedPack bu 16 (fun a => v d (s,.u,axisEntry a)),
+      signedPack bv 16 (fun a => v d (s,.v,axisEntry a)),
+      signedPack tightRadix 16 (fun a => v d (s,.w,axisEntry a)))))
 
 theorem tightPackedFactorAt_eq (v : Degree → V → Int) :
     packedFactorAt (tightPackedFactorRows v) = tightPackFactor v := by
   funext d s m
-  cases m <;> simp only [packedFactorAt, tightPackedFactorRows,
+  cases m <;> simp only [packedFactorAt, tightPackedFactorRows, tightPackFactor,
     Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
     dif_pos d.isLt, dif_pos s.isLt, Option.getD_some]
 
