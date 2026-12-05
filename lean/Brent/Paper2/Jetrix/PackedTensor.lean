@@ -226,7 +226,8 @@ theorem packedFactorAt_valid (v : Degree → V → Int) :
     dif_pos d.isLt, dif_pos s.isLt, Option.getD_some]
 
 def packedTensorWithFactors (t : PackedFactors) (d : Nat) : Int :=
-  ∑ s : Term48, ∑ p ∈ degreeTriples d,
+  let triples := degreeTriples d
+  ∑ s : Term48, ∑ p ∈ triples,
     t p.1 s .u * t p.2.1 s .v * t p.2.2 s .w
 
 theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
@@ -302,8 +303,27 @@ theorem residual_zero_of_packed_nodes (c : JetRows) (d : Nat) (hd : d ≤ 6)
   intro j
   exact tensorValue_zero_of_packed _ _ (hb j) (hz j) e
 
+/-- Direct entry point for the independent higher-order archive checker.
+Both the digit bound and packed equalities are checked against the
+same node-local caches. Plan validity prevents omission or alteration of
+any coefficient. The original exact residual is the conclusion. -/
+theorem residual_zero_of_cached_nodes (c : JetRows) (d : Degree)
+    (w : NodeIndex → NodePlan)
+    (hw : ∀ j, (w j).Valid (integerNode j))
+    (hb : ∀ j, NodeBound (nodeFactorAt (nodeFactorRows c (w j))))
+    (hz : ∀ j, (nodePackedTensors c (w j)).getD d.val 0 = 0) :
+    ∀ e : E, residual c d.val e = 0 := by
+  apply residual_zero_of_packed_nodes c d.val (Nat.le_of_lt_succ d.isLt)
+  · intro j
+    rw [← nodeFactorAt_eq c (integerNode j) (w j) (hw j)]
+    exact hb j
+  · intro j
+    rw [← nodePackedTensors_getD c (integerNode j) (w j) (hw j) d]
+    exact hz j
+
 end Brent.Paper2.Jetrix
 
+#print axioms Brent.Paper2.Jetrix.residual_zero_of_cached_nodes
 #print axioms Brent.Paper2.Jetrix.packedTensorWithFactors_eq_dense
 #print axioms Brent.Paper2.Jetrix.signedPack_zero
 #print axioms Brent.Paper2.Jetrix.packCube_zero
