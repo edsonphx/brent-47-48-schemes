@@ -1,4 +1,5 @@
 import Brent.Paper2.Rank.InverseCertificates.DPS48.Witness
+import Brent.Paper2.Rank.InverseCertificates.DPS48.Check00
 
 namespace Brent.Paper2.Rank.InverseCertificates.DPS48
 open Brent.PackedRank Brent.PackedRank.RightInverse
@@ -71,41 +72,53 @@ private theorem check12 : ∀ i : Fin 8,
       (Fin.ofNat 2153 (2048+(Fin.ofNat 128 (96+i.val)).val)) = true := by
   decide +kernel
 
-private theorem check13 : ∀ i : Fin 8,
-    checkRow 3 dpsOriginal witness
-      (Fin.ofNat 2153 (2048+(Fin.ofNat 128 (104+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check14 : ∀ i : Fin 8,
-    checkRow 3 dpsOriginal witness
-      (Fin.ofNat 2153 (2048+(Fin.ofNat 128 (112+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check15 : ∀ i : Fin 8,
-    checkRow 3 dpsOriginal witness
-      (Fin.ofNat 2153 (2048+(Fin.ofNat 128 (120+i.val)).val)) = true := by
+-- The final block has only 105 new rows. Its padded suffix
+-- is discharged by already checked rows, not by repeated kernel decisions.
+private theorem checkLast :
+    checkRow 3 dpsOriginal witness (Fin.ofNat 2153 2152) = true := by
   decide +kernel
 
 theorem checkedBlock16 : ∀ j : Fin 128,
     checkRow 3 dpsOriginal witness (Fin.ofNat 2153 (2048+j.val)) = true := by
-  apply RightInverse.all_of_blocks8 _ 16 (by decide)
-  intro k
-  fin_cases k
-  · exact check0
-  · exact check1
-  · exact check2
-  · exact check3
-  · exact check4
-  · exact check5
-  · exact check6
-  · exact check7
-  · exact check8
-  · exact check9
-  · exact check10
-  · exact check11
-  · exact check12
-  · exact check13
-  · exact check14
-  · exact check15
+  intro j
+  have hjlt := j.isLt
+  by_cases hj : j.val < 104
+  · let b : Fin 13 := ⟨j.val / 8, by omega⟩
+    let r : Fin 8 := ⟨j.val % 8, Nat.mod_lt _ (by decide)⟩
+    have hc : ∀ (b : Fin 13) (r : Fin 8),
+        checkRow 3 dpsOriginal witness
+          (Fin.ofNat 2153 (2048+(Fin.ofNat 128 (8*b.val+r.val)).val)) = true := by
+      intro b r
+      fin_cases b
+      · exact check0 r
+      · exact check1 r
+      · exact check2 r
+      · exact check3 r
+      · exact check4 r
+      · exact check5 r
+      · exact check6 r
+      · exact check7 r
+      · exact check8 r
+      · exact check9 r
+      · exact check10 r
+      · exact check11 r
+      · exact check12 r
+    have he : Fin.ofNat 2153 (2048+(Fin.ofNat 128 (8*b.val+r.val)).val)) =
+        Fin.ofNat 2153 (2048+j.val) := by
+      apply Fin.ext
+      change (2048 + (8*(j.val/8)+j.val%8)%128)%2153 =
+        (2048+j.val)%2153
+      have hsum : 8*(j.val/8)+j.val%8 = j.val := by omega
+      rw [hsum, Nat.mod_eq_of_lt hjlt]
+    exact he ▸ hc b r
+  · by_cases heq : j.val = 104
+    · rw [heq]
+      exact checkLast
+    · let r : Fin 128 := ⟨j.val-105, by omega⟩
+      have he : Fin.ofNat 2153 (2048+j.val) = Fin.ofNat 2153 (0+r.val) := by
+        apply Fin.ext
+        change (2048+j.val)%2153 = (0+(j.val-105))%2153
+        omega
+      exact he.symm ▸ checkedBlock0 r
 
 end Brent.Paper2.Rank.InverseCertificates.DPS48

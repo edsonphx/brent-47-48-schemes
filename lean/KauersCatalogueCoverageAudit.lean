@@ -42,3 +42,9 @@ import Brent.Paper2.SourceProvenance.Kauers.X47Snapshot
 #print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_extension
 #print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_no_lift
 #print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_integral_geometry
+
+-- Strict source access: successful decoding excludes defaulted digits.
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotDigit?_sound
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotRecordValid_sound
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotPermutation?_sound
+#print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_checked_extension
