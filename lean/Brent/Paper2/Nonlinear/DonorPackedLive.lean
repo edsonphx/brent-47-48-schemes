@@ -99,7 +99,10 @@ theorem push_agrees (alg : Algebra α) (v : Values α) (g : Graph α)
   by_cases hi : i = v.size
   · have he : a=z := by
       simpa [lookup,Array.getElem?_push,hi] using hz
-    simp [read,Array.getElem?_push,hi,hv.1,← ha,he]
+    have hgi : i = g.size := hi.trans hv.1
+    rw [read,Array.getElem?_push,if_pos hgi]
+    simp only [Option.map_some,Option.getD_some]
+    exact ha.symm.trans he
   · have hz' : lookup v i = some z := by
       simpa only [lookup,Array.getElem?_push,if_neg hi] using hz
     have hgi : i≠g.size := by simpa only [hv.1] using hi
