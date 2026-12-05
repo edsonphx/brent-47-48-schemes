@@ -1,5 +1,5 @@
 import Brent.Paper2.Jetrix.LinearData
-import Mathlib
+import Mathlib.Tactic.FinCases
 
 /-! Lightweight independent check of the stored ten transverse rows and
 their sparse mod-3 dual. It proves the literal pairing, not the higher
