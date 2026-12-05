@@ -1,0 +1,34 @@
+{
+  "scope": "Fresh original triangular line-coordinate reconstruction and full generic incidence/group/label correspondence with pinned Lean literals; excludes downstream embedding and weight reconstruction.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "script_sha256": "704fc2c6b3cc09bf8b1ffb2e43cfb9f05261bcc081bc3f180ef80051fb09d74c",
+  "archive_sha256": {
+    "characteristic-zero/archives/DPS48_ambient_marked_reduction.zip": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50",
+    "DPS48_ambient_marked_reduction/inputs/ambient-source.zip": "a59da6cf61e5e4d5d9feda5395cf30d18a4ae88848fb6fb291299251351915e8"
+  },
+  "member_sha256": {
+    "full-constraints.json": "2bb539729c71ec8c538014a1b6921d91db5872116e496b68bb34bb4efe36a01a",
+    "line-incidence-0.json": "ff7dd53a0043d8248ac198b3833c9c7e2ef04a713d0e51daefba5a68a64c174f",
+    "line-incidence-0.json.gz": "330074bc0e2d1e1528436c24342f6344861d11c6b3737e0ee5ac8d41a51133db",
+    "line-incidence-1.json": "9a6aae5db16b824cd90bf8d6185c389aa68633c1377b8afa47dc96e3d2c91964",
+    "line-incidence-1.json.gz": "d2f03bfe966888de9414c1779de12f392977623e9d60e15126092ba1a8945e4e",
+    "line-incidence-2.json": "da66939eabc25976e67b83e73e17d113229ad29e04f4d5844ea2e8fb3ba4e7ec",
+    "line-incidence-2.json.gz": "795ededcb3d1de6b28c21d87121ce583bdb542ebcea348a3cdd1890d04441310"
+  },
+  "lean_blobs": {
+    "Lines.lean": "d500a92978266c63e906f27927b8eaf6efc1f900",
+    "Outer.lean": "c63d80c8a25a68df67b5e7a444f61f8c5ec081e7"
+  },
+  "lean_sha256": {
+    "Lines.lean": "ce416ed53c57e8750b4f858eb7c4ec4f5c9c55e45f17c1d1a34a99f47eb1d748",
+    "Outer.lean": "0da58c0ce537f2fdb7289edf4af7744dfb14b3e942c792e25196522402ce20fe"
+  },
+  "line_coordinates": 192,
+  "triangular_substitutions": 45,
+  "shared_groups": 48,
+  "incidence_pairs": 96,
+  "exterior_labels": 192,
+  "mismatches": 0,
+  "lean_kernel_receipt": false,
+  "log_sha256": "b4a1fa0d8463d1080309a8c0a863800039f132349697b56e76b24441af1100a4"
+}
