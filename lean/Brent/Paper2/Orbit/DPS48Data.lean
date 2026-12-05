@@ -1,4 +1,5 @@
 import Brent.Paper2.Orbit.DPS48Original
+import Brent.Paper2.PackedTrace
 import Brent.Paper2.Orbit.Families
 import Brent.Paper2.RationalUpper
 

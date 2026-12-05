@@ -21,17 +21,8 @@ theorem dps48_scaled_jacobian_rank_mod3 :
     have h := congrArg (fun M : Matrix E48 (Fin 151) Int =>
       M.map (Int.castRingHom (ZMod 3))) ActualJacobianKernel.kernel_product
     simpa only [Matrix.map_mul, Matrix.map_zero] using h
-  have hsub : LinearMap.range B.mulVecLin ≤ LinearMap.ker A.mulVecLin := by
-    intro y hy
-    obtain ⟨v, rfl⟩ := LinearMap.mem_range.mp hy
-    apply LinearMap.mem_ker.mpr
-    change A.mulVec (B.mulVec v) = 0
-    rw [Matrix.mulVec_mulVec,hAB,Matrix.zero_mulVec]
-  have hle : B.rank ≤ Module.finrank (ZMod 3) (LinearMap.ker A.mulVecLin) :=
-    Submodule.finrank_mono hsub
-  have hd : A.rank + Module.finrank (ZMod 3) (LinearMap.ker A.mulVecLin) = 2304 := by
-    have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-    simpa only [Matrix.rank,Module.finrank_pi,variable_count_48] using h
+  have hd := Matrix.rank_add_rank_le_card_of_mul_eq_zero hAB
+  rw [hB, variable_count_48] at hd
   have hspan : A.rank = Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range
       (fun x : Variable Vertex Term48 => fun e : EquationIndex Vertex =>
         (dps48Int.map (Int.castRingHom (ZMod 3))).jacobianColumn x e.1 e.2.1 e.2.2))) := by
@@ -41,7 +32,6 @@ theorem dps48_scaled_jacobian_rank_mod3 :
       funext x e
       exact (jacobianColumn_cast dps48Int x e).symm
     rw [he]
-  rw [hB] at hle
   rw [hspan] at hd
   have hl := dps48_scaled_jacobian_rank_mod3_lower
   omega

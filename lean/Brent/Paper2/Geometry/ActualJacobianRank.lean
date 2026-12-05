@@ -39,21 +39,8 @@ theorem scaled_rank_le : (JInt.map (Int.castRingHom Rat)).rank≤2153 := by
     change (KInt.transpose.map (Int.castRingHom Rat)).rank=151
     rw [← Matrix.transpose_map,Matrix.rank_transpose,rank_rat]
   have hAB : A*B=0 := rational_product
-  -- The image of the 151 independent integral directions lies in
-  -- the actual rational Jacobian kernel. Use rank-nullity directly.
-  have hsub : LinearMap.range B.mulVecLin ≤ LinearMap.ker A.mulVecLin := by
-    intro y hy
-    obtain ⟨v, rfl⟩ := LinearMap.mem_range.mp hy
-    apply LinearMap.mem_ker.mpr
-    change A.mulVec (B.mulVec v)=0
-    rw [Matrix.mulVec_mulVec,hAB,Matrix.zero_mulVec]
-  have hle : B.rank ≤ Module.finrank Rat (LinearMap.ker A.mulVecLin) :=
-    Submodule.finrank_mono hsub
-  have hdim : A.rank+Module.finrank Rat (LinearMap.ker A.mulVecLin)=2304 := by
-    have h := LinearMap.finrank_range_add_finrank_ker A.mulVecLin
-    have hc : Fintype.card V48=2304 := by decide +kernel
-    simpa only [Matrix.rank,Module.finrank_pi,hc] using h
-  rw [hB] at hle
+  have hdim := Matrix.rank_add_rank_le_card_of_mul_eq_zero hAB
+  rw [hB, variable_count_48] at hdim
   change A.rank≤2153
   omega
 

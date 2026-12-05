@@ -1,4 +1,6 @@
 import Brent.Paper2.Geometry.ActualJacobianRank
+-- This optional audit also checks the retained legacy trace bindings.
+import Brent.Paper2.Geometry.ActualJacobianRank.TraceBinding
 
 #print axioms Brent.Paper2.ActualJacobianKernel.orbit_evaluated_zero
 #print axioms Brent.Paper2.ActualJacobianKernel.dense_evaluated_zero

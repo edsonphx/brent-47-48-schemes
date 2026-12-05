@@ -1,6 +1,7 @@
 import Brent.Paper2.PackedField
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Algebra.Field.ZMod
 
 /-! Sparse rectangular right-inverse certificates over F2 and F3.
 
@@ -140,7 +141,7 @@ theorem rank_lower {n w r p : Nat} [Fact p.Prime] {κ : Type*}
     simpa [A,B,M,Matrix.mul_apply,Matrix.one_apply,Fin.val_inj] using hv
   have hsmall : r ≤ A.rank := by
     have hm := Matrix.rank_mul_le_left A B
-    rw [hAB,Matrix.rank_of_isUnit _ isUnit_one,Fintype.card_fin] at hm
+    rw [hAB,Matrix.rank_one,Fintype.card_fin] at hm
     exact hm
   have hlarge := hsmall.trans (Matrix.rank_submatrix_le t.select coord.symm M)
   rw [Matrix.rank_eq_finrank_span_row] at hlarge
