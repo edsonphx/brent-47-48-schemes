@@ -32,8 +32,40 @@ theorem original_correct (M : Minor) (i j : Fin 147) :
 def goodRow (M : Minor) (i : Fin 147) : Bool :=
   decide (∀ j : Fin 147, ((M i j).den : ZMod 3) ≠ 0)
 
+/-- Reuse the same exact rational row for reduction and the denominator
+test. The local array contains only 147 values; it is never an archived
+or independently supplied matrix. checkStep accesses only original i. -/
 def rowCheck (M : Minor) (t : Trace 147 147 147) (i : Fin 147) : Bool :=
-  checkStep 3 (original M) t i && goodRow M i
+  let a := Array.ofFn (M i)
+  let N : Minor := fun _ j => a.getD j.val 0
+  checkStep 3 (original N) t i && goodRow N i
+
+/-- Preserve the literal old check as the specification. In particular
+the modular denominator conditions are not inferred from elimination. -/
+theorem rowCheck_eq (M : Minor) (t : Trace 147 147 147) (i : Fin 147) :
+    rowCheck M t i = (checkStep 3 (original M) t i && goodRow M i) := by
+  let a := Array.ofFn (M i)
+  let N : Minor := fun _ j => a.getD j.val 0
+  have hrow : N i = M i := by
+    funext j
+    simp only [N, a, Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
+      dif_pos j.isLt, Option.getD_some]
+  have horiginal : original N i = original M i := by
+    unfold original
+    rw [hrow]
+  have hgood : goodRow N i = goodRow M i := by
+    unfold goodRow
+    rw [hrow]
+  change (checkStep 3 (original N) t i && goodRow N i) = _
+  rw [hgood]
+  unfold checkStep
+  rw [horiginal]
+
+theorem rowCheck_parts (M : Minor) (t : Trace 147 147 147) (i : Fin 147)
+    (h : rowCheck M t i = true) :
+    checkStep 3 (original M) t i = true ∧ goodRow M i = true := by
+  rw [rowCheck_eq] at h
+  exact Bool.and_eq_true.mp h
 
 theorem modular_rank (M : Minor) (t : Trace 147 147 147)
     (hs : ∀ i, rowCheck M t i = true)
@@ -42,7 +74,7 @@ theorem modular_rank (M : Minor) (t : Trace 147 147 147)
     (ho : ∀ i, checkOrder t i = true) :
     (M.map (red (p:=3))).rank = 147 := by
   have hstep : ∀ i, checkStep 3 (original M) t i = true :=
-    fun i => (Bool.and_eq_true.mp (hs i)).1
+    fun i => (rowCheck_parts M t i (hs i)).1
   have h := rank_of_checks (p:=3) (by decide) (Equiv.refl (Fin 147))
     (original M) t hstep hp hc (order_of_checks t ho)
   have he : (fun i : Fin 147 =>
@@ -61,7 +93,7 @@ theorem rational_det (M : Minor) (t : Trace 147 147 147)
     (ho : ∀ i, checkOrder t i = true) : M.det ≠ 0 := by
   have hg : ∀ i j, good (p:=3) (M i j) := by
     intro i j
-    have h : goodRow M i = true := (Bool.and_eq_true.mp (hs i)).2
+    have h : goodRow M i = true := (rowCheck_parts M t i (hs i)).2
     change decide (∀ j : Fin 147, ((M i j).den : ZMod 3) ≠ 0) = true at h
     exact (of_decide_eq_true h) j
   let N := M.map (red (p:=3))
@@ -130,3 +162,6 @@ theorem outside_first146 (t : Rat) (dir : Fin 141 → Orbit.Generator 48)
   omega
 
 end Brent.Paper2.Caldrix.Transverse
+
+#print axioms Brent.Paper2.Caldrix.Transverse.rowCheck_eq
+#print axioms Brent.Paper2.Caldrix.Transverse.rowCheck_parts
