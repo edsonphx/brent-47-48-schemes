@@ -479,7 +479,7 @@ theorem localFiniteEquiv_compatible :
         Ideal.Quotient.mk _
           (Ideal.Quotient.mk _ (polyToSeries p)) := by
   simp [centeredFormalFiniteEquiv, centeredK,
-    TruncatedPolynomialComparison.finiteEquivOf]
+    TruncatedPolynomialComparison.finiteEquivOf_symm_mk]
 
 theorem centeredFormalFiniteEquiv_compatible :
     CofinalFiltration.Compatible coordinateFiltration
