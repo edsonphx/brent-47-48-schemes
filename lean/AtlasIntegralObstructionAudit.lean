@@ -1,3 +1,4 @@
+import Brent.Paper2.Atlas.RamifiedObstruction
 import Brent.Atlas.ParameterRigidity
 import Brent.Paper2.Atlas.IntegralLocalRing
 import Brent.Paper2.Atlas.IntegralRegularityBridge
@@ -22,3 +23,7 @@ import Brent.Paper2.Atlas.SpecialFiberReduction
 #print axioms Brent.Atlas.ParameterRigidity.generators_of_full_jet
 #print axioms Brent.Atlas.ParameterRigidity.injective_of_generators
 #print axioms Brent.Atlas.ParameterRigidity.injective_of_full_jet
+#print axioms Brent.Paper2.Atlas.exists_normalized_lifts
+#print axioms Brent.Paper2.Atlas.integral_two_eq_zero
+#print axioms Brent.Paper2.Atlas.lift_two_eq_zero
+#print axioms Brent.Paper2.Atlas.no_mixed_characteristic_lift
