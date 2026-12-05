@@ -31,15 +31,31 @@ theorem adjugate_pencil_binding (b : Base K) (x : K) :
     (receiver b 0) (receiver b 1) (omegaEntries b) x).trans
       (PfaffianCongruenceWords.pull_left
         (receiver b 0+x • receiver b 1) (omegaEntries b)).symm
-  simpa only [PfaffianPencilCoefficients.leftZero,
-    PfaffianPencilCoefficients.leftLinear,
-    PfaffianPencilCoefficients.leftQuadratic,
-    PfaffianPencilCoefficients.leftCubic,
-    PfaffianPencilCoefficients.gramZero,
-    PfaffianPencilCoefficients.gramLinear,
-    PfaffianPencilCoefficients.gramQuadratic,
-    ← omega_skew, adjugate0, adjugate1, adjugate2, adjugate3,
-    gram0, gram1, gram2, row, add_comm, add_left_comm, add_assoc] using h
+  rw [← omega_skew] at h
+  change receiver b 0 * adj (gram0 b) +
+    x • (receiver b 0 * adj (gram1 b) + receiver b 1 * adj (gram0 b)) +
+    x^2 • (receiver b 0 * adj (gram2 b) + receiver b 1 * adj (gram1 b)) +
+    x^3 • (receiver b 1 * adj (gram2 b)) = _ at h
+  rw [adjugate0,adjugate1,adjugate2,adjugate3]
+  rw [add_comm (receiver b 1 * adj (gram0 b)) (receiver b 0 * adj (gram1 b)),
+      add_comm (receiver b 1 * adj (gram1 b)) (receiver b 0 * adj (gram2 b))]
+  exact h
+
+/-- Reduce the closed six-entry vector lookup once, at arbitrary matrices. -/
+private theorem pf_entries (M : M4 (K := K)) :
+    SourceTangentAtZero.pf M =
+      M 0 1 * M 2 3 - M 0 2 * M 1 3 + M 0 3 * M 1 2 := by
+  rfl
+
+/-- Abstract quartic expansion: no physical receiver or Gram entries
+are unfolded by the scalar ring normalization. -/
+private theorem pf_pencil (M N P : M4 (K := K)) (x : K) :
+    SourceTangentAtZero.pf (M + x • N + x^2 • P) =
+      SourceTangentAtZero.pf M + x * mixed M N +
+        x^2 * (SourceTangentAtZero.pf N + mixed M P) +
+        x^3 * mixed N P + x^4 * SourceTangentAtZero.pf P := by
+  simp only [pf_entries, mixed, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  ring
 
 theorem adjugate_pencil_product (b : Base K) (x : K) :
     (adjugate0 b+x • adjugate1 b+x^2 • adjugate2 b+x^3 • adjugate3 b)*
@@ -60,12 +76,7 @@ theorem adjugate_pencil_product (b : Base K) (x : K) :
       Matrix.transpose_smul, Matrix.add_mul, Matrix.mul_add,
       Matrix.smul_mul, Matrix.mul_smul, smul_add, smul_smul]
     module
-  rw [he, hr, reference_product, hg]
-  congr 1
-  simp only [SourceTangentAtZero.pf, mixed, pfaffianCoefficient,
-    SkewProduct.pf, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.isValue]
-  ring
+  rw [he, hr, reference_product, hg, pf_pencil] <;> rfl
 
 private theorem product_residual (b : Base K) (x : K) (i j : Fin 4) :
     x*((adjugate0 b*row b 1+adjugate1 b*row b 0-
@@ -127,6 +138,7 @@ theorem adjugate2_row1_polynomial (b : Base K) (X : M4 (K := K))
         pfaffianCoefficient b 4 • X := by
   have he : adjugate3 b*row b 0=pfaffianCoefficient b 4 • X := by
     rw [hX, ← mul_assoc, adjugate3_row1, Matrix.smul_mul, one_mul]
+    rfl
   have h := adjugate_row_coefficient_three b
   rw [he] at h
   exact eq_sub_of_add_eq h

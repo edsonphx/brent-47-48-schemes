@@ -123,7 +123,7 @@ private theorem evaluation_leftFrame (b : Base K) (s r : Bivariate (K := K))
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [EvenPencilFrame.leftFrame,frame,evenPencilFrame,sourceBase,
-      Matrix.map_apply,map_add,map_sub,map_mul,map_neg]
+      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,map_ofNat,map_one,map_zero]
 
 private theorem evaluation_transfer (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 : K) :
@@ -133,7 +133,7 @@ private theorem evaluation_transfer (b : Base K) (s r : Bivariate (K := K))
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [EvenPencilFrame.transfer,frame,evenPencilFrame,sourceBase,
-      Matrix.map_apply,map_mul]
+      Matrix.map_apply,map_mul,map_ofNat,map_one,map_zero]
 
 theorem evaluation_alternating (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 : K) :
@@ -142,7 +142,7 @@ theorem evaluation_alternating (b : Base K) (s r : Bivariate (K := K))
         (sourceBase b (evaluation s0 r0 s) (evaluation s0 r0 r)) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [alternating,SourceAlternating.rr,sourceBase,SkewProduct.skew,
+    simp [alternating,SourceAlternating.rr,sourceBase,SkewProduct.skew,PhysicalSource.G,PhysicalSource.G0,k,
       Matrix.map_apply,map_add,map_sub,map_mul,map_neg] <;> ring
 
 theorem evaluation_tiny (b : Base K) (s r : Bivariate (K := K))
@@ -154,7 +154,7 @@ theorem evaluation_tiny (b : Base K) (s r : Bivariate (K := K))
   fin_cases i <;> fin_cases j <;>
     simp [sourceTiny,EvenPencilFrame.rightEntries,frame,
       SourceAlternating.tiny,sourceBase,SkewProduct.skew,
-      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,k] <;> ring
+      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,map_ofNat,map_one,map_zero,k] <;> ring
 
 theorem evaluation_sourceAdjugate (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 : K) :
@@ -167,7 +167,7 @@ theorem evaluation_sourceAdjugate (b : Base K) (s r : Bivariate (K := K))
     simp [sourceAdjugate,EvenPencilFrame.rightEntries,frame,
       SourceAlternating.tiny,SourceAlternating.entries,sourceBase,
       PfaffianAdjugate.adj,PfaffianAdjugate.star,SkewProduct.skew,
-      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,k] <;> ring
+      Matrix.map_apply,map_add,map_sub,map_mul,map_neg,map_ofNat,map_one,map_zero,k] <;> ring
 
 private theorem evaluation_rightSource (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 x y : K) :
@@ -185,7 +185,7 @@ theorem evaluation_leftMatrix (b : Base K) (s r : Bivariate (K := K))
         (sourceBase b (evaluation s0 r0 s) (evaluation s0 r0 r)) x y := by
   rw [leftMatrix,Matrix.map_sub,Matrix.map_mul,Matrix.map_mul,
     evaluation_constantMatrix,evaluation_tiny,evaluation_alternating,
-    evaluation_constantMatrix] <;> rfl
+    evaluation_constantMatrix] <;> first | rfl | (intro a₁ a₂; exact map_sub (evaluation s0 r0) a₁ a₂)
 
 theorem evaluation_rightMatrix (b : Base K) (s r : Bivariate (K := K))
     (s0 r0 x y : K) :
@@ -194,11 +194,11 @@ theorem evaluation_rightMatrix (b : Base K) (s r : Bivariate (K := K))
         (sourceBase b (evaluation s0 r0 s) (evaluation s0 r0 r)) x y := by
   rw [rightMatrix,Matrix.map_sub,Matrix.map_mul,Matrix.map_mul,
     evaluation_constantMatrix,evaluation_rightSource,
-    evaluation_constantMatrix,evaluation_sourceAdjugate] <;> rfl
+    evaluation_constantMatrix,evaluation_sourceAdjugate] <;> first | rfl | (intro a₁ a₂; exact map_sub (evaluation s0 r0) a₁ a₂)
 
 private theorem evaluation_trace (s r : K) (M : MatrixPolynomial (K := K)) :
     evaluation s r (Matrix.trace M)=Matrix.trace (M.map (evaluation s r)) := by
-  simp only [Matrix.trace,map_sum,Matrix.map_apply]
+  simp only [Matrix.trace,Matrix.diag,map_sum,Matrix.map_apply]
 
 private theorem evaluation_transpose (s r : K) (M : MatrixPolynomial (K := K)) :
     M.transpose.map (evaluation s r)=(M.map (evaluation s r)).transpose := rfl

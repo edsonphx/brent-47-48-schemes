@@ -43,7 +43,8 @@ theorem remainder_split (p : Base K) (h : Fin 2) (i j : Fin 4) :
     remainder p h i j=
       2*p.z*(p.z+1)^2*wordRemainder p h i j+
         (p.z+2)*etaLinearForm p*betaRemainder p h i j := by
-  simp only [remainder,evenCore,oddCore,betaRemainder,wordRemainder,
+  have hz : (flip p).z = p.z := rfl
+  simp only [remainder,evenCore,oddCore,betaRemainder,wordRemainder,hz,
     Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,smul_eq_mul,etaLinear_flip]
   ring
 
