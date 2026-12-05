@@ -182,7 +182,7 @@ theorem localReduce_kernel_extended (p : BinaryPoint) :
     have hr : algebraMap BinaryCoordinateRing (BinaryLocalRing p) (reduceCoordinate a) = 0 := by
       simpa only [RingHom.comp_apply, mul_zero] using h
     obtain ⟨t,ht⟩ := (IsLocalization.map_eq_zero_iff (binaryPrime p).primeCompl
-      (reduceCoordinate a)).mp hr
+      (BinaryLocalRing p) (reduceCoordinate a)).mp hr
     obtain ⟨b,hb⟩ := reduceCoordinate_surjective (t : BinaryCoordinateRing)
     rw [IsLocalization.mk'_mem_map_algebraMap_iff]
     refine ⟨b,lift_preimage_denominator p t b hb,?_⟩
