@@ -254,8 +254,7 @@ theorem packedTail_eq (B : Int) (p : PInt) (v : Array Int) :
       (fun a b c => du a*q b*w c + u a*dv b*w c + u a*q b*dw c) := by
     funext a b c
     ring
-  rw [he,packCube_add,packCube_add,packCube_product,packCube_product,packCube_product]
-  rfl
+  rw [he,packCube_add,packCube_add,packCube_product,packCube_product,packCube_product] <;> rfl
 
 /-- A checked bound and a single exact signed-radix equality imply
 the original integer Jacobian product identity, for every coordinate. -/
