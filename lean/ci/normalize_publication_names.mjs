@@ -26,9 +26,12 @@ const mapping={
   "Geometrix": "MarkedGeometry",
   "Kernix": "IntegralCompletion",
   "Veridon": "PublicationTrust",
-  "Orvex": "IndependentReplay"
+  "Orvex": "IndependentReplay",
+  "Cronos": "IntegerGaugeCertificate"
 };
 const fixed={
+  "AtlasIntegerGauge": "DenominatorClearedGauge",
+  "CronosInteger": "CatalogueIntegerArithmetic",
   "BossDimetrixSaturationAudit": "RestrictedSaturationAudit",
   "BossGeometrixRegularityAudit": "MarkedGeometryRegularityAudit",
   "BossOriginixComposedAAudit": "ComposedSourceProvenanceAAudit",
@@ -48,11 +51,11 @@ const snake=s=>kebab(s).replaceAll("-","_");
 function rename(s){
  for(const [a,b] of Object.entries(fixed))s=s.replaceAll(a,b);
  for(const [a,b] of Object.entries(mapping)){
-  s=s.replace(new RegExp(a+"(?![a-z])","g"),(m,off,src)=>src.slice(off,off+17)==="AtlasIntegerGauge"?m:b);
+  s=s.replace(new RegExp(a+"(?![a-z])","g"),b);
   s=s.replace(new RegExp("(?<![A-Za-z0-9])"+a.toUpperCase()+"(?![A-Za-z0-9])","g"),snake(b).toUpperCase());
   s=s.replace(new RegExp("(?<![A-Za-z0-9])"+a.toLowerCase()+"(?![a-z0-9])","g"),(m,off,src)=>src[off+m.length]==="-"||src[off-1]==="-"?kebab(b):src[off+m.length]==="_"||src[off-1]==="_"?snake(b):/^[A-Z]/.test(src.slice(off+m.length))?b[0].toLowerCase()+b.slice(1):snake(b));
  }
- return s;
+ return s.replace(/(?<![A-Za-z0-9])agent-(\d+)(?=[-./]|$)/gi,"source-batch-$1");
 }
 function rewrite(s,p){
  // Historical JSON receipts retain the original revision and blob paths.
@@ -90,8 +93,8 @@ function makePlan(files,tracked){
   if(q!==p)moves++;
   if(q!==p||t!==s)out.set(p,{path:q,content:t});
  }
- const legacy=Object.keys(mapping).join("|"),remaining=new RegExp(legacy,"i");
- for(const [p,q] of dest)if(files.has(p)&&remaining.test(q.replaceAll("AtlasIntegerGauge","")))throw Error("Temporary filename remains: "+q);
+ const legacy=Object.keys(mapping).join("|")+"|agent-\\d+",remaining=new RegExp(legacy,"i");
+ for(const [p,q] of dest)if(remaining.test(q))throw Error("Temporary filename remains: "+q);
  return {out,dest,summary:{selected_files:files.size,renamed_files:moves,changed_files:out.size,checked_axiom_queries:queries,active_modules:modules.size}};
 }
 function selfTest(){
@@ -103,6 +106,7 @@ function selfTest(){
  ["docs/caldrix-open-locus.md","See Brent.Paper2.Jetrix.Example and https://github.com/example/repo/blob/1234567/lean/Brent/Paper2/Jetrix/Example.lean.\n"]
  ]);
  const p=makePlan(input,[...input.keys()]);
+ if(rename("lean/Brent/Paper2/Early/Catalogue18/AtlasIntegerGauge.lean")!=="lean/Brent/Paper2/Early/Catalogue18/DenominatorClearedGauge.lean"||rename("lean/consolidation/agent-01.json")!=="lean/consolidation/source-batch-01.json"||rename("verification/finitrix_independent_regeneration.cjs")!=="verification/finite_jet_independent_regeneration.cjs"||rename("CronosInteger")!=="CatalogueIntegerArithmetic")throw Error("Legacy naming regression failed");
  if(p.summary.renamed_files!==3||!p.out.get("lean/ExampleAudit.lean").content.includes("Brent.Paper2.JetCertificate.Example")||p.out.get("verification/originix-receipt.json").content!==input.get("verification/originix-receipt.json")||!p.out.get("docs/caldrix-open-locus.md").content.includes("blob/1234567/lean/Brent/Paper2/Jetrix/Example.lean"))throw Error("Migration self-test failed");
 }
 selfTest();
@@ -112,11 +116,11 @@ if(args.some(x=>x!=="--apply"))throw Error("Usage: node lean/ci/normalize_public
 const git=(...args)=>execFileSync("git",args,{encoding:"utf8",maxBuffer:32*1024*1024});
 process.chdir(git("rev-parse","--show-toplevel").trim());
 if(git("status","--porcelain","--untracked-files=no").trim())throw Error("Require a clean tracked checkout");
-const base="62065d53d123d6bea1d389a2ffc6d66b82860d57";
 const scriptPath="lean/ci/normalize_publication_names.mjs";
 const tracked=git("ls-files","-z").split("\0").filter(Boolean);
-const changed=new Set(git("diff","--name-only","--diff-filter=ACMRT","-z",base,"HEAD").split("\0").filter(Boolean));
-const selected=tracked.filter(p=>p!==scriptPath&&changed.has(p)&&/\.(lean|md|json|py|mjs|js|sh|toml|ya?ml|tex|txt)$/i.test(p));
+// Scan every tracked source and configuration: some legacy names predate
+// this publication PR, and unchanged files may import moved modules.
+const selected=tracked.filter(p=>p!==scriptPath&&(/\.(lean|md|json|py|mjs|cjs|js|sh|toml|ya?ml|tex|txt|rst|cfg|ini)$/i.test(p)||/(^|\/)(Makefile|Dockerfile|\.gitignore|\.gitattributes)$/.test(p)));
 const files=new Map(selected.map(p=>[p,readFileSync(p,"utf8")]));
 const p=makePlan(files,tracked);
 
@@ -150,7 +154,7 @@ function preflightPins(plan,files,tracked){
  }
  const stale=[];
  for(const p of tracked){
-  if(p===scriptPath||!/\.(py|mjs|js|sh)$/.test(p))continue;
+  if(p===scriptPath||!/\.(py|mjs|cjs|js|sh)$/.test(p))continue;
   const next=plan.out.get(p);
   const source=next?.content??readFileSync(p,"utf8");
   const refs=new Set(source.match(/\b[0-9a-f]{40}\b/g)??[]);
@@ -187,6 +191,7 @@ for(const [old,next] of p.out)if(next.path!==old&&existsSync(next.path)&&!files.
 const receipt={source_commit:head,scope:"Source-only path and identifier normalization; historical receipt bytes preserved. No theorem acceptance claimed.",...p.summary, candidate_stale_source_pins:stalePins};
 console.log(JSON.stringify(receipt,null,2));
 if(!args.includes("--apply")){console.log("Dry run only. Use --apply to modify the clean checkout.");process.exit(0)}
+if(stalePins.length)throw Error("Live verifier source pins need explicit reconciliation before migration; inspect the dry-run output.");
 if(git("rev-parse","HEAD").trim()!==head||git("status","--porcelain","--untracked-files=no").trim())throw Error("Checkout changed after planning");
 const receiptPath="docs/publication-naming-receipt.json";
 if(existsSync(receiptPath))throw Error("Receipt already exists; inspect before replacing");
