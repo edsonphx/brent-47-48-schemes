@@ -332,3 +332,36 @@ comparison is with the stored line formulas and outer constructor.
 The new declarations have not been elaborated or kernel-accepted in
 this session. Focused axiom entrypoints are in PublicationClosureAudit.
 No cache, production imports, release or Cloud job was changed.
+
+
+## Successor checkpoint — original audit items 48–52
+
+At source level the existing physical closure already constructs the
+compatible divisor, regular reference matrices, graph charts, exact
+physical block equations and residual stack. New publication modules
+strengthen the interfaces instead of replacing the prior certificates.
+
+| Item | Publication-facing declaration / scope |
+|---|---|
+| 48 | `PublicationRelativeHull.solution_kernel`, `originalRelativeEquiv`, `original_relative_regular`, `original_relative_dimension`, `divisor_kernel`, `exact_divisibility`: exact completed quotient by the 172 original selected equations, ten-dimensional regular hull, normalized nonzerodivisor and shared 84 divided errors with zero marked value. This does not separately identify an uncompleted algebraic local ring. |
+| 49 | `PublicationRelativePivots.physical_pivot`, `vertical_pivot`, `schur_derivative`: good-denominator reduction of the actual rational determinant/derivative to 2776, 2206 and 2831. The vertical proof requires only the first pivot and lower two-by-two block; it does not assert binding of the two unused lower z entries. The order-five determinant derivative has residue 2332, not 2831, because of the additional unit Schur pivot determinant. |
+| 50 | `PublicationRelativeGroups.reference_units`, `reference_mark`, `moving_reference_divided`, `moving_reference_mark`, `alternate_reference_binding`: original regular R/S/Y references and exact divided rows/columns, with their existing rational anchor bindings. |
+| 51 | `ActualPhysicalClosure.charts_bound`, `PublicationRelativeGroups.chart_data`, `relative_ideal_membership`, `spectral_pivots_units`: the actual graph charts retain the original physical group data; all 64 equations belong to the selected 46 ideal in each group. Existing Riccati identities are included in the axiom inventory. |
+| 52 | `PublicationRelativeGroups.exact_error_expansion`, `H_mark`, `group_scales`, `actual_stack_unit`, `shared_error_zero`, `full_tensor_closure`: the actual f_j=s_j H_j e, with the same e in all nine groups, scale 1 in the two moving groups and h in the other seven; the common stack uses the actual marked H/L and concludes all physical tensor coordinates. |
+
+The strengthened chart construction retains equality of its data with
+the actual physical groups; the old Nonempty interface did not state
+that equality. The divided error is chosen from the divisor factorization
+before using the rank-84 elimination, not set to zero using the desired
+conclusion. Determinant transport is performed on the admissible
+rational-denominator subring. The 2776 result relies on the existing
+candidate sparse LU certificate. Independent provenance against the raw
+external arithmetic archive remains a separate item 43/53 obligation.
+No claim of exact rational equality to the archive's different choice
+of normal representative is made.
+
+**Status:** candidate source and traceability improvement only.
+No Lean executable is available in this environment, so no new
+elaboration or kernel receipt exists for these declarations.
+The focused publication axiom entrypoint includes them. No old
+production module, cache, release reference, or Cloud job was changed.
