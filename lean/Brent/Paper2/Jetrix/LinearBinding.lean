@@ -1,61 +1,49 @@
-import Brent.Paper2.Jetrix.LinearData
-import Brent.Paper2.Orbit.DPS48Lower
-import Brent.Paper2.Geometry.ActualJacobianRank.VectorDefinitions
-import Brent.Paper2.Residual.ModularMinor
+import Brent.Paper2.Jetrix.LinearChecks.Row0
+import Brent.Paper2.Jetrix.LinearChecks.Row1
+import Brent.Paper2.Jetrix.LinearChecks.Row2
+import Brent.Paper2.Jetrix.LinearChecks.Row3
+import Brent.Paper2.Jetrix.LinearChecks.Row4
+import Brent.Paper2.Jetrix.LinearChecks.Row5
+import Brent.Paper2.Jetrix.LinearChecks.Row6
+import Brent.Paper2.Jetrix.LinearChecks.Row7
+import Brent.Paper2.Jetrix.LinearChecks.Row8
+import Brent.Paper2.Jetrix.LinearChecks.Row9
 
-/-! Item 46: the ten rows selected by the independent archive verifier,
-not the unrelated transverse directions of the all-orders construction.
-The sparse modular duals certify independence modulo the actual 141
-orbit rows. A nonzero minor transfers this independence to characteristic
-zero; the first-order tensor identities themselves are checked over Z. -/
 namespace Brent.Paper2.Jetrix
 open Brent
 open scoped BigOperators
-
-abbrev V := Variable Vertex Term48
-abbrev E := EquationIndex Vertex
-abbrev F := ZMod 3
-abbrev RowId := Fin 141 ⊕ Fin 10
-
-def linearInt (i : Fin 10) (x : V) : Int :=
-  (linearRows i).getD (variableNumber 48 x).val 0
-
-def combinedInt : Matrix RowId V Int :=
-  fun i x => Sum.elim (fun j => Orbit.DPS48.rowInt j x)
-    (fun j => linearInt j x) i
-
-def orbitMod (i : Fin 141) : V → F :=
-  fun x => (Orbit.DPS48.rowInt i x : F)
-
-def transverseMod (i : Fin 10) : V → F :=
-  fun x => (linearInt i x : F)
-
-/-- The candidate dual is evaluated on original ordered coordinates;
-the support and integer weights are untrusted certificate data. -/
-def dualPair (j : Fin 10) (v : V → F) : F :=
-  ∑ k : Fin (dualRows j).size,
-    (((dualRows j)[k.val]'k.isLt).2 : F) *
-      v ((variableNumber 48).symm ((dualRows j)[k.val]'k.isLt).1)
-
-def dual (j : Fin 10) : (V → F) →ₗ[F] F where
-  toFun := dualPair j
-  map_add' x y := by
-    simp [dualPair,Pi.add_apply,mul_add,Finset.sum_add_distrib]
-  map_smul' c x := by
-    simp [dualPair,Pi.smul_apply,smul_eq_mul,Finset.mul_sum,mul_left_comm]
-
 set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 /-- Every dual annihilates each selected genuine orbit row. -/
 theorem dual_orbit (j : Fin 10) : ∀ i : Fin 141, dual j (orbitMod i) = 0 := by
-  fin_cases j <;> decide +kernel
+  fin_cases j
+  · exact dual_orbit_0
+  · exact dual_orbit_1
+  · exact dual_orbit_2
+  · exact dual_orbit_3
+  · exact dual_orbit_4
+  · exact dual_orbit_5
+  · exact dual_orbit_6
+  · exact dual_orbit_7
+  · exact dual_orbit_8
+  · exact dual_orbit_9
 
 /-- The sparse dual matrix on the ten independent archived rows is I. -/
 theorem dual_transverse (j : Fin 10) :
     ∀ i : Fin 10, dual j (transverseMod i) = if j = i then 1 else 0 := by
-  fin_cases j <;> decide +kernel
+  fin_cases j
+  · exact dual_transverse_0
+  · exact dual_transverse_1
+  · exact dual_transverse_2
+  · exact dual_transverse_3
+  · exact dual_transverse_4
+  · exact dual_transverse_5
+  · exact dual_transverse_6
+  · exact dual_transverse_7
+  · exact dual_transverse_8
+  · exact dual_transverse_9
 
 theorem orbit_mod_independent : LinearIndependent F orbitMod := by
   apply linearIndependent_of_finrank_span_eq_card
@@ -117,172 +105,6 @@ theorem combined_rat_independent :
   apply linearIndependent_of_finrank_span_eq_card
   rw [← Matrix.rank_eq_finrank_span_row,combined_rank_rat]
   simp [RowId]
-
-/-- Exact first residual using the original integral representative,
-including the target scaling 16 in its constant coefficient. -/
-def linearResidual (i : Fin 10) (e : E) : Int :=
-  ActualJacobianKernel.evaluatedDense (linearRows i) e
-
-private theorem linear_0_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 0 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_0_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 0 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_0_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 0 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_0_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 0 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_1_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 1 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_1_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 1 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_1_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 1 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_1_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 1 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_2_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 2 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_2_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 2 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_2_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 2 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_2_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 2 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_3_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 3 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_3_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 3 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_3_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 3 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_3_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 3 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_4_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 4 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_4_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 4 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_4_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 4 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_4_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 4 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_5_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 5 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_5_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 5 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_5_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 5 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_5_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 5 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_6_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 6 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_6_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 6 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_6_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 6 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_6_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 6 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_7_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 7 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_7_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 7 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_7_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 7 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_7_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 7 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_8_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 8 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_8_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 8 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_8_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 8 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_8_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 8 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_9_0 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 9 (((0 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_9_1 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 9 (((1 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_9_2 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 9 (((2 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
-private theorem linear_9_3 : ∀ a₂ : Vertex, ∀ b c : MatEntry,
-    linearResidual 9 (((3 : Vertex),a₂),b,c) = 0 := by
-  decide +kernel
-
 
 theorem linearResidual_zero (i : Fin 10) (e : E) : linearResidual i e = 0 := by
   obtain ⟨⟨a₁,a₂⟩,b,c⟩ := e
