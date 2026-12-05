@@ -187,7 +187,10 @@ theorem component_gen (n : Nat) (e : Exponents (Option σ) n) (a : A) :
     rw [liftMonomial,MvPowerSeries.coeff_monomial] at h
     by_cases he : e.1=d
     · have hpd : physical d=physical e.1 := congrArg physical he.symm
-      rw [if_pos hpd,← he,exponent_uniformizer n e] at h
+      have hpow : n-(physical d).degree=e.1 none := by
+        rw [hpd]
+        exact exponent_uniformizer n e
+      rw [if_pos hpd,hpow] at h
       have hv := mul_left_cancel₀ (pow_ne_zero _ hc) h
       rw [if_pos he,← hv]
     · have hp : physical d≠physical e.1 := by
