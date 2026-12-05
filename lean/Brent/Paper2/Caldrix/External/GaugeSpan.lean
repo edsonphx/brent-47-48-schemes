@@ -35,12 +35,15 @@ def scalingVector (p : IntPoint) (g : Gauge) (z : ScalingIndex)
 theorem scaling_pivot (p : IntPoint) (g : Gauge)
     (hg : ∀ z, gaugeFactor p g z ≠ 0) (z z' : ScalingIndex) :
     scalingVector p g z (gaugeCoord g z') = if z = z' then 1 else 0 := by
+  have hu (s : Fin 48) : (p.u s (finProdFinEquiv.symm (g s 0)) : F3) ≠ 0 := by
+    simpa [gaugeFactor] using hg (s,0)
+  have hv (s : Fin 48) : (p.v s (finProdFinEquiv.symm (g s 1)) : F3) ≠ 0 := by
+    simpa [gaugeFactor] using hg (s,1)
   rcases z with ⟨s,m⟩
   rcases z' with ⟨t,n⟩
   fin_cases m <;> fin_cases n <;>
     by_cases h : s=t <;>
-    simp [scalingVector,rawScaling,gaugeCoord,gaugeFactor,h,eq_comm,
-      hg,div_self]
+    simp [scalingVector,rawScaling,gaugeCoord,gaugeFactor,h,eq_comm,hu,hv]
 
 theorem scaling_mem_kernel (p : IntPoint) (g : Gauge) (z : ScalingIndex) :
     scalingVector p g z ∈ LinearMap.ker
@@ -79,7 +82,8 @@ theorem full_independent (p : IntPoint) (g : Gauge) (B : Basis55)
     simp only [Fintype.sum_sum_type,Pi.add_apply,Finset.sum_apply,
       Pi.smul_apply,smul_eq_mul,fullVector,scaling_pivot p g hg,
       hb,mul_zero,Finset.sum_const_zero,add_zero,Pi.zero_apply,
-      mul_ite,mul_one,Finset.sum_ite_eq',Finset.sum_ite_eq] at he
+      mul_ite,mul_one,Finset.sum_ite_eq',Finset.sum_ite_eq,
+      Finset.mem_univ,if_true] at he
     exact he
   have hzero : (∑ j : Fin 55, c (Sum.inr j) • basisVector B j) = 0 := by
     simpa [Fintype.sum_sum_type,fullVector,hscale] using hc
@@ -102,11 +106,13 @@ theorem full_span (p : IntPoint) (g : Gauge) (B : Basis55)
     cases i with
     | inl z => exact scaling_mem_kernel p g z
     | inr j => exact hK j
-  · rw [finrank_span_eq_card (full_independent p g B hg hb hB),
-      Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin,
-      Fintype.card_fin]
-    have h := ((ambientJacobian p).map (Int.castRingHom F3)).mulVecLin.finrank_range_add_finrank_ker
-    rw [← Matrix.rank,Module.finrank_fintype_fun_eq_card,Fintype.card_fin] at h
+  · rw [finrank_span_eq_card (full_independent p g B hg hb hB)]
+    simp only [Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+    have h : ((ambientJacobian p).map (Int.castRingHom F3)).rank +
+        Module.finrank F3 (LinearMap.ker
+          ((ambientJacobian p).map (Int.castRingHom F3)).mulVecLin) = 2304 := by
+      simpa only [Matrix.rank,Module.finrank_fintype_fun_eq_card,Fintype.card_fin] using
+        ((ambientJacobian p).map (Int.castRingHom F3)).mulVecLin.finrank_range_add_finrank_ker
     omega
 
 end Brent.Paper2.Caldrix.External
