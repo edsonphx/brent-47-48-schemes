@@ -78,3 +78,25 @@ cones and the weighted source module are likewise explicitly scheduled.
 This is a static registry-completeness check, not kernel acceptance or
 an assertion that arbitrary extra historical witness choices have been
 independently rediscovered. No new runner or workflow is introduced.
+
+## Literal original residual stack — Lean-only closure candidate
+
+The two recovered original residual archives contain byte-identical
+rank_stack.npz members (SHA-256 8714d0fece423e4742095a1d015f8917c97e3287e6d84ded91529aaa62a9b97f).
+The actual 84 selected rows of the original matrix and the existing
+Lean Rank84Witness literal table agree in all 7,056 entries, and the
+selected row order is identical. The remaining 78 nonzero rows have
+been transcribed into ArchivedResidualData.lean; the other 414 rows are
+zero. Reassembly of the entire decimal-residue array gives the exact
+original compact-JSON SHA-256 83eddff0a4f4c90579fff959c70bf4af27477fe7f7cf7f1787689200710762a0.
+ArchivedResidualBinding.originalQ_binding states the literal equality
+of all 48,384 original entries to the current actual Q. The proof
+reuses the selected minor identity and proves the zero pivot rows
+algebraically. The 78 remaining rows are checked in nine bounded
+Lean-only modules from the source-bound sparse Jacobian, H and spectral
+inverse, without a second rank search or inverse computation. The same
+entrypoint derives full regeneration, rational reduction and rank 84.
+No new runner, Python, arithmetic verifier, CI or compilation is added.
+The serialization comparison is not a kernel receipt. All mathematical
+proofs are source candidates pending elaboration; exact equality of a
+historical differently normalized rational lift is not asserted.

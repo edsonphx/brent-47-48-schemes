@@ -548,7 +548,19 @@
       "Brent.Paper2.Residual.ColumnCertificates.Group7",
       "Brent.Paper2.Residual.ColumnCertificates.Group8",
       "Brent.Paper2.Residual.ActualAnchorResidualColumnCoverage",
-      "Brent.Paper2.Residual.PublicationResidualRegeneration"
+      "Brent.Paper2.Residual.PublicationResidualRegeneration",
+      "Brent.Paper2.Residual.ArchivedResidualData",
+      "Brent.Paper2.Residual.ArchivedResidualModel",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group0",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group1",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group2",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group3",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group4",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group5",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group6",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group7",
+      "Brent.Paper2.Residual.ArchivedResidualRows.Group8",
+      "Brent.Paper2.Residual.ArchivedResidualBinding"
     ],
     "audits": [
       "ActualAnchorResidualReferencesAudit",
