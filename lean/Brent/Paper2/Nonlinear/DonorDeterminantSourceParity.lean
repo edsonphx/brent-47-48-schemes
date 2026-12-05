@@ -53,7 +53,7 @@ theorem linear_square_zero (p : Base K) (t : K) :
 private theorem cube_square_zero_factor (p : Base K) (t : K) (w d : Fin 4 → K) :
     DonorDeterminantQuotientData.sourceCoefficients p.A p.T t w d 8 =
       2*ShiftedEvenPencilDeterminant.constantCoefficient p 1 t w d -
-        4*((p.A-t^2)*(p.A*p.T-p.T^2)+t*(2*p.A*p.T*(p.T+1)))*DonorReferenceDeterminant.linearCoefficient p w d := by
+        4*((p.A-t^2)*(-p.T^2-p.T)+t*(p.A^2+p.A*p.T^2+2*p.A*p.T+p.A-p.T^2))*DonorReferenceDeterminant.linearCoefficient p w d := by
   simp [DonorDeterminantQuotientData.sourceCoefficients,
     DonorDeterminantQuotientData.contraction,DonorDeterminantQuotientData.weights,
     DonorDeterminantSourceData.coefficients,
@@ -72,7 +72,7 @@ theorem cube_square_zero (p : Base K) (t : K) :
 private theorem square_cube_zero_factor (p : Base K) (t : K) (w d : Fin 4 → K) :
     DonorDeterminantQuotientData.sourceCoefficients p.A p.T t w d 9 =
       2*ShiftedEvenPencilDeterminant.constantCoefficient p 1 t w d -
-        4*((p.A-t^2)*(-p.T^2-p.T)+t*(p.A^2+p.A*p.T^2+2*p.A*p.T+p.A-p.T^2))*DonorReferenceDeterminant.linearCoefficient p w d := by
+        4*((p.A-t^2)*(p.A*p.T-p.T^2)+t*(2*p.A*p.T*(p.T+1)))*DonorReferenceDeterminant.linearCoefficient p w d := by
   simp [DonorDeterminantQuotientData.sourceCoefficients,
     DonorDeterminantQuotientData.contraction,DonorDeterminantQuotientData.weights,
     DonorDeterminantSourceData.coefficients,
