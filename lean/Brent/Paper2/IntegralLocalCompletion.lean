@@ -84,7 +84,7 @@ theorem evalAtZero_eq_coeff_zero (p : IntegralPolynomial) :
     simp [evalAtZero]
   have hrest : evalAtZero
       (p - MvPolynomial.C (MvPolynomial.coeff 0 p)) = 0 :=
-    hV (sub_const_mem_variables p)
+    RingHom.mem_ker.mp (hV (sub_const_mem_variables p))
   calc
     evalAtZero p =
         evalAtZero (MvPolynomial.C (MvPolynomial.coeff 0 p) +
@@ -100,11 +100,12 @@ theorem evalAtZero_ker :
   apply le_antisymm
   · intro p hp
     have hc : MvPolynomial.coeff 0 p = 0 := by
-      simpa [evalAtZero_eq_coeff_zero] using hp
+      simpa [evalAtZero_eq_coeff_zero] using (RingHom.mem_ker.mp hp)
     have hv := sub_const_mem_variables p
     simpa [hc] using hv
   · rw [MvPolynomial.idealOfVars, Ideal.span_le]
     rintro _ ⟨i, rfl⟩
+    apply RingHom.mem_ker.mpr
     simp [evalAtZero]
 
 theorem rho3_surjective : Function.Surjective Integral.rho3 := by
