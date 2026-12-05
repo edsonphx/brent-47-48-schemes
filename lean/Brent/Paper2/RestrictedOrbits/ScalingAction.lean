@@ -1,5 +1,5 @@
 import Brent.Paper2.RestrictedOrbits.RestrictedScheme
-import Brent.Atlas.ConnectedSymmetry
+import Brent.BinaryScheme.ConnectedSymmetry
 
 /-! The actual restricted product-one scaling action. All definitions
 and inverse statements are valid over arbitrary commutative rings.
@@ -44,7 +44,7 @@ theorem act_inverse (S : Finset Term) (g : Scale S R) (d : Table R) :
       fun s => (extend S g.2 s)⁻¹ := funext (extend_inverse S g.2)
   unfold act inverse
   rw [hl,hm]
-  exact Brent.Atlas.undo_rescale _ _ _
+  exact Brent.BinaryScheme.undo_rescale _ _ _
 
 theorem inverse_inverse (S : Finset Term) (g : Scale S R) :
     inverse S (inverse S g) = g := by

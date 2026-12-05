@@ -6,7 +6,7 @@ import Mathlib.Tactic
 /-! The explicit Gamma47-B -> C5 certificate from verification/gamma-equivalence.json.
 All matrices are in cyclic coordinates, so mode 2 is the transpose
 of the direct output factor. Each check is at most one summand. -/
-namespace Brent.Paper2.Atlas
+namespace Brent.Paper2.BinaryScheme
 abbrev M2 := Matrix Vertex Vertex (ZMod 2)
 
 def cyclicFactor (p : BinaryPoint) (s : Term47) (m : Fin 3) : M2 :=
@@ -434,4 +434,4 @@ theorem gamma_equivalent_c5 :
     gammaG m * cyclicFactor .gamma47B s (m+2) * gammaGi (m+1)
   rw [gamma_cross, Matrix.mul_assoc, gamma_right, Matrix.mul_one]
 
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

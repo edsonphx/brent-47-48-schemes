@@ -5,7 +5,7 @@ import Brent.Paper2.BinaryOrbit.RankFingerprint.C4
 import Brent.Paper2.BinaryOrbit.RankFingerprint.C5
 import Brent.Paper2.BinaryOrbit.RankFingerprint.Gamma47B
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas
+open Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 theorem cardTable_checked (p : BinaryPoint) (s : Term47) (m : Fin 3) :

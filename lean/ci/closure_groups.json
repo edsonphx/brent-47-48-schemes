@@ -2403,36 +2403,36 @@
     "audits": []
   },
   {
-    "name": "atlas-ordered-symmetry",
+    "name": "binary-scheme-ordered-symmetry",
     "targets": [
-      "Brent.Atlas.ConnectedSymmetry"
+      "Brent.BinaryScheme.ConnectedSymmetry"
     ],
     "audits": [
       "BinarySchemeOrderedSymmetryAudit"
     ]
   },
   {
-    "name": "atlas-binary-tangent",
+    "name": "binary-scheme-binary-tangent",
     "targets": [
-      "Brent.Paper2.Atlas.OrbitTangent"
+      "Brent.Paper2.BinaryScheme.OrbitTangent"
     ],
     "audits": [
       "BinaryTangentAudit"
     ]
   },
   {
-    "name": "atlas-integral-obstruction",
+    "name": "binary-scheme-integral-obstruction",
     "targets": [
-      "Brent.Paper2.Atlas.IntegralLocalRing"
+      "Brent.Paper2.BinaryScheme.IntegralLocalRing"
     ],
     "audits": [
       "BinarySchemeIntegralObstructionAudit"
     ]
   },
   {
-    "name": "atlas-gamma-equivalence",
+    "name": "binary-scheme-gamma-equivalence",
     "targets": [
-      "Brent.Paper2.Atlas.GammaEquivalence"
+      "Brent.Paper2.BinaryScheme.GammaEquivalence"
     ],
     "audits": [
       "BinarySchemeGammaEquivalenceAudit"

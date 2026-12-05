@@ -50,7 +50,7 @@ relabeling preserve the rank fingerprints; the printed Gamma
 certificate is converted to the repository's actual action convention.
 The explicit scalar differential kernel and literal mod-4 functional
 are staged separately. Integral consequences depend on the inherited
-Atlas special-fiber and all-order rigidity proofs.
+BinaryScheme special-fiber and all-order rigidity proofs.
 
 ## Verification status — do not mark closed
 

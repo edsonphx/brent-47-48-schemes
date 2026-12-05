@@ -9,7 +9,7 @@ coordinates. The third cyclic factor is the transpose of the direct output.
 The certificate has destination term sigma(s), so the pullback uses sigma^-1.
 No equality of orbit fingerprints is used. -/
 namespace Brent.Paper2.Vectrix
-open Brent.Atlas Brent.Paper2.Early.Catalogue18
+open Brent.BinaryScheme Brent.Paper2.Early.Catalogue18
 open scoped BigOperators
 
 abbrev D := Decomposition Rat Vertex Term48
@@ -28,7 +28,7 @@ theorem cyc_fromCyc (X : Term48 → Fin 3 → M) : cyc (fromCyc X) = X := by
   fin_cases m <;> rfl
 
 theorem fromCyc_cyc (d : D) : fromCyc (cyc d) = d := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   all_goals rcases a with ⟨i,j⟩; rfl
 
 theorem cyc_injective : Function.Injective cyc :=
@@ -107,10 +107,10 @@ theorem connected_cyc (G : Fin 3 → Mˣ) (l : Term48 → Fin 3 → Rat)
 
 noncomputable def rotate (r : Fin 3) (d : D) : D :=
   if r = 0 then d else if r = 1 then
-    (Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint d
+    (Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint d
   else
-    (Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint
-      ((Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint d)
+    (Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint
+      ((Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint d)
 
 theorem rotate_cyc (r : Fin 3) (d : D) (s : Term48) (m : Fin 3) :
     cyc (rotate r d) s m = cyc d s (m+r) := by
@@ -120,35 +120,35 @@ theorem rotate_solves (r : Fin 3) (d : D) (hd : d.Solves) :
     (rotate r d).Solves := by
   fin_cases r
   · exact hd
-  · exact (Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd
-  · exact (Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint_solves _
-      ((Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd)
+  · exact (Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd
+  · exact (Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint_solves _
+      ((Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd)
 
 noncomputable def rotateLocalEquiv (r : Fin 3) (d : D) (hd : d.Solves) :
     PointLocalRing (rotate r d) (rotate_solves r d hd) ≃+* PointLocalRing d hd := by
   fin_cases r
   · exact RingEquiv.refl _
-  · exact (Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pointLocalEquiv d hd
-  · let g := Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)
+  · exact (Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pointLocalEquiv d hd
+  · let g := Brent.BinaryScheme.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)
     exact (g.pointLocalEquiv (g.pullPoint d) (g.pullPoint_solves d hd)).trans
       (g.pointLocalEquiv d hd)
 
 noncomputable def permute (σ : Equiv.Perm Term48) (d : D) : D :=
-  (Brent.Atlas.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pullPoint d
+  (Brent.BinaryScheme.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pullPoint d
 
 theorem permute_cyc (σ : Equiv.Perm Term48) (d : D) (s : Term48) (m : Fin 3) :
     cyc (permute σ d) (σ s) m = cyc d s m := by
   fin_cases m <;> ext i j <;>
-    simp [permute, cyc, EquationSymmetry.pullPoint, Brent.Atlas.termPermutation,
-      Brent.Atlas.termVars, Decomposition.coordinates]
+    simp [permute, cyc, EquationSymmetry.pullPoint, Brent.BinaryScheme.termPermutation,
+      Brent.BinaryScheme.termVars, Decomposition.coordinates]
 
 theorem permute_solves (σ : Equiv.Perm Term48) (d : D) (hd : d.Solves) :
     (permute σ d).Solves :=
-  (Brent.Atlas.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pullPoint_solves d hd
+  (Brent.BinaryScheme.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pullPoint_solves d hd
 
 noncomputable def permuteLocalEquiv (σ : Equiv.Perm Term48) (d : D) (hd : d.Solves) :
     PointLocalRing (permute σ d) (permute_solves σ d hd) ≃+* PointLocalRing d hd :=
-  (Brent.Atlas.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pointLocalEquiv d hd
+  (Brent.BinaryScheme.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pointLocalEquiv d hd
 
 /-- The witnesses in RawEquivalent give an actual local-ring isomorphism
 and certify the destination tensor identity, not just orbit membership. -/
@@ -182,7 +182,7 @@ def normalized (table : Array Int) (scale : Rat) : D :=
   fromCyc (ratCyc (cycRaw table) scale)
 
 theorem normalized_dps48 : normalized dps48Table 16 = dps48 Rat := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   all_goals
     rcases a with ⟨i,j⟩
     simp [normalized, fromCyc, ratCyc, cycRaw, dps48, dps48Int,

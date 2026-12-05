@@ -4,7 +4,7 @@ import Brent.Paper2.BinaryOrbit.LiteralWitness.C3
 import Brent.Paper2.BinaryOrbit.LiteralWitness.C4
 import Brent.Paper2.BinaryOrbit.LiteralWitness.C5
 import Brent.Paper2.BinaryOrbit.LiteralWitness.Gamma47B
-import Brent.Paper2.Atlas.BinaryGeometry
+import Brent.Paper2.BinaryScheme.BinaryGeometry
 
 namespace Brent.Paper2.BinaryOrbit
 open scoped BigOperators

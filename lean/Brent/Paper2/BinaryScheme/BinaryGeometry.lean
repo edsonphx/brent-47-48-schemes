@@ -1,9 +1,9 @@
 import Brent.Paper2.Orbit
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
-/-! ATLAS: lift the already checked rank and orbit machinery to any field
+/-! BINARY_SCHEME: lift the already checked rank and orbit machinery to any field
 extension of F2. No new large elimination trace is needed. -/
-namespace Brent.Paper2.Atlas
+namespace Brent.Paper2.BinaryScheme
 
 open Brent.Paper2.Orbit
 open scoped BigOperators
@@ -127,4 +127,4 @@ theorem binary_cokernel_functional (p : BinaryPoint) :
       ell (obstruction p) = 1 :=
   (obstruction_iff_functional p).mp (residual_not_in_image p)
 
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

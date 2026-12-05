@@ -1,4 +1,4 @@
-# ATLAS — Binary and symmetry formalization audit
+# BINARY_SCHEME — Binary and symmetry formalization audit
 Base: 62065d53d123d6bea1d389a2ffc6d66b82860d57. New Lean files are **source-level candidates, NOT kernel verified**.
 No local Lean/Lake toolchain was available; no paid compilation was requested. No production imports,
 release branches, CI or cache settings are changed. Review and compile these modules independently
@@ -8,10 +8,10 @@ assertion that the exact original numbering has been independently recovered.
 
 | Assigned audit item(s) | Exact declarations / evidence | Dependencies | Status |
 |---|---|---|---|
-| 1, 2 (binary dimension and regularity) | Brent.Paper2.Atlas.binary_regular, binaryOver_jacobian_rank, binaryOver_orbit_rank, binaryOver_dimension, binaryOver_regular | Orbit.orbit_rank, Orbit.binary_localDimension_ge_139, binary_jacobian_rank, pointLocalRing_regular, Census.Minors | Source candidates; extension to any field map from F2; smoothness as a scheme morphism and local openness still open |
+| 1, 2 (binary dimension and regularity) | Brent.Paper2.BinaryScheme.binary_regular, binaryOver_jacobian_rank, binaryOver_orbit_rank, binaryOver_dimension, binaryOver_regular | Orbit.orbit_rank, Orbit.binary_localDimension_ge_139, binary_jacobian_rank, pointLocalRing_regular, Census.Minors | Source candidates; extension to any field map from F2; smoothness as a scheme morphism and local openness still open |
 | 17, 18, 19 (integral/ramified argument) | binary_cokernel_functional, obstruction_iff_functional; existing no_prescribed_mod4_lift | BinaryLift.residual_not_in_image; dual separation | Cokernel equivalence candidate; actual integral cotangent rank, special-fiber local-ring identification, regularity, 2=0, and arbitrary DVR consequence remain open. No extrapolation from mod 4 alone. |
 | 44, binary 45 | binary_cokernel_functional; gamma_equivalent_c5; verification/binary_scheme_binary_binding.py | original NPZ, Hensel supports, Gamma certificate | Exact external replay; Lean functional equivalence and Gamma factor check candidates; rank-multiset invariant and pairwise inequivalence over algebraic closure still require kernel proof |
-| 3, 4 | Brent.Atlas.rotation, reversal, termPermutation, EquationSymmetry.ideal_map, coordinateEquiv, evaluation_comp, markedLocalEquiv, pointLocalEquiv, schemeIso | actual equation, brentIdeal, MvPolynomial.renameEquiv, quotientEquiv, Localization.AtPrime, Spec | Source candidates for discrete symmetries over any coefficient ring; connected action and integral basis-change lifting still open |
+| 3, 4 | Brent.BinaryScheme.rotation, reversal, termPermutation, EquationSymmetry.ideal_map, coordinateEquiv, evaluation_comp, markedLocalEquiv, pointLocalEquiv, schemeIso | actual equation, brentIdeal, MvPolynomial.renameEquiv, quotientEquiv, Localization.AtPrime, Spec | Source candidates for discrete symmetries over any coefficient ring; connected action and integral basis-change lifting still open |
 | 13, 14, 15, 16 (assigned portions) | existing Orbit.coefficient_differential, Orbit.DPS48.independent, Early.Catalogue18.equivalent_accurate | Orbit/Deformations, Catalogue18 | Exact scalar-kernel dimension and upper rank bound not yet formalized here; accurate-presentation local-ring/regularity/rank transfer and exhaustive Kauers extension remain open |
 | 43 (binary) | verification/binary_scheme_binary_binding.py; original table blob IDs below | exact NPZ input, factorIndex, actual tables and JSON witnesses | Independent in-session exact replay passed all 13,536 entries, six tensor identities, six rank pairs, six Appendix witnesses, rank fingerprints, and all 2,256 Gamma factor comparisons; Python reproduction script added but not itself executed in this environment |
 
@@ -71,14 +71,14 @@ representative examples is not an exhaustive census.
 From the repository root:
     python3 verification/binary_scheme_binary_binding.py
 From lean/ using the existing pinned toolchain and dependencies:
-    lake env lean Brent/Atlas/Symmetry.lean
-    lake env lean Brent/Atlas/SchemeSymmetry.lean
-    lake env lean Brent/Paper2/Atlas/BinaryGeometry.lean
-    lake env lean Brent/Paper2/Atlas/GammaEquivalence.lean
+    lake env lean Brent/BinaryScheme/Symmetry.lean
+    lake env lean Brent/BinaryScheme/SchemeSymmetry.lean
+    lake env lean Brent/Paper2/BinaryScheme/BinaryGeometry.lean
+    lake env lean Brent/Paper2/BinaryScheme/GammaEquivalence.lean
 
 These are explicit validation instructions, not evidence that any of these commands ran.
 
-## Second ATLAS checkpoint — integral obstruction and actual tangent equality
+## Second BINARY_SCHEME checkpoint — integral obstruction and actual tangent equality
 
 All additions below are source-level candidates. The local execution environment was
 checked again: no Lean, Lake or Elan; git transport from the container has no DNS.
@@ -86,9 +86,9 @@ The GitHub connector is the repository transport. No proof below has a kernel re
 
 | Obligation | Declaration | Dependencies | Status |
 |---|---|---|---|
-| Integral universal point | Brent.Atlas.universal, universal_solves, evaluate, universal_map_evaluate | CoordinateRing, actual brentIdeal generators | Candidate |
-| Actual integral local ring and residue map | Brent.Paper2.Atlas.integralMark, IntegralBinaryLocalRing, integralResidue, integralResidue_ker, universalIntegral_residue | universal point, Localization.AtPrime, original binary table | Candidate |
-| Weighted integral relation | Brent.Paper2.Atlas.integral_witness, two_mem_ideal_sq, two_mem_residue_sq | binary_cokernel_functional, residual_twice, exact entry_line, jacobianColumn_cast | Candidate; arbitrary residue extensions, no restriction on ramification |
+| Integral universal point | Brent.BinaryScheme.universal, universal_solves, evaluate, universal_map_evaluate | CoordinateRing, actual brentIdeal generators | Candidate |
+| Actual integral local ring and residue map | Brent.Paper2.BinaryScheme.integralMark, IntegralBinaryLocalRing, integralResidue, integralResidue_ker, universalIntegral_residue | universal point, Localization.AtPrime, original binary table | Candidate |
+| Weighted integral relation | Brent.Paper2.BinaryScheme.integral_witness, two_mem_ideal_sq, two_mem_residue_sq | binary_cokernel_functional, residual_twice, exact entry_line, jacobianColumn_cast | Candidate; arbitrary residue extensions, no restriction on ramification |
 | First cotangent obstruction in the actual ring | integral_two_mem_maximal_sq | actual residue map and weighted cubic expansion | Candidate; proves 2 in m², NOT 2=0 |
 | Equality of binary tangent and orbit spaces | orbitDifferential_range, coefficient_mem_tangent, binaryOver_tangent_eq_orbit, binaryOver_tangent_lifts | coefficient_differential, rank 2117, orbit rank 139, base change of minors | Candidate |
 | Exact differential kernel dimension (binary) | binaryOver_orbit_kernel_dimension | rank-nullity on the full 142-dimensional parameter space | Candidate; dimension three for all six binary points and any residue extension |
@@ -135,14 +135,14 @@ established rather than assumed. No arbitrary-ramification theorem is
 claimed by this checkpoint.
 
 Additional independent validation targets (after checking first checkpoint):
-    lake env lean Brent/Atlas/Universal.lean
-    lake env lean Brent/Paper2/Atlas/IntegralObstruction.lean
-    lake env lean Brent/Paper2/Atlas/IntegralLocalRing.lean
-    lake env lean Brent/Paper2/Atlas/OrbitTangent.lean
+    lake env lean Brent/BinaryScheme/Universal.lean
+    lake env lean Brent/Paper2/BinaryScheme/IntegralObstruction.lean
+    lake env lean Brent/Paper2/BinaryScheme/IntegralLocalRing.lean
+    lake env lean Brent/Paper2/BinaryScheme/OrbitTangent.lean
 
 ### Connected-action quotient automorphism candidate
 
-Brent.Atlas.ConnectedAction.act, unact, map_act, map_unact, coordinateEquiv,
+Brent.BinaryScheme.ConnectedAction.act, unact, map_act, map_unact, coordinateEquiv,
 evaluate_comp and localEquiv extend the earlier finite symmetry interface
 to fixed invertible vertex matrices and term rescalings over arbitrary
 coefficient rings. The proof applies the action to the universal ordered
@@ -154,11 +154,11 @@ matrix units to Z_(2) has not been formalized. All declarations are
 source-level candidates pending Lean acceptance.
 
 Additional target:
-    lake env lean Brent/Atlas/ConnectedSymmetry.lean
+    lake env lean Brent/BinaryScheme/ConnectedSymmetry.lean
 
 ## Successor checkpoint: small-kernel regularity bridge
 
-Added `Brent.Atlas.maximalGenerators_le_of_small_kernel` and `regular_of_small_kernel`: lift a minimal spanning set from a surjective quotient, use the containment of the kernel in the maximal square, then apply Nakayama and dimension monotonicity. `integral_regular_of_specialization` applies this to the actual binary marked ring once a surjective reduction to `BinaryLocalRing p` with kernel `(2)` is constructed. The weighted obstruction already supplies the maximal-square condition. The reduction identification and `2 = 0` are still open; no kernel acceptance is claimed. Focused candidate cones now audit symmetry, tangent, integral obstruction and Gamma equivalence independently.
+Added `Brent.BinaryScheme.maximalGenerators_le_of_small_kernel` and `regular_of_small_kernel`: lift a minimal spanning set from a surjective quotient, use the containment of the kernel in the maximal square, then apply Nakayama and dimension monotonicity. `integral_regular_of_specialization` applies this to the actual binary marked ring once a surjective reduction to `BinaryLocalRing p` with kernel `(2)` is constructed. The weighted obstruction already supplies the maximal-square condition. The reduction identification and `2 = 0` are still open; no kernel acceptance is claimed. Focused candidate cones now audit symmetry, tangent, integral obstruction and Gamma equivalence independently.
 
 ## Successor checkpoint: actual reduction modulo two
 
@@ -166,7 +166,7 @@ Added source candidates for the explicit coordinate-ring quotient by (2), its in
 
 ## Successor checkpoint: all-order parameter rigidity
 
-`Brent.Atlas.ParameterRigidity` provides source candidates for an alternative to the regular-local-domain theorem: a map of a Noetherian local ring to a power-series ring with a full normalized first jet and the matching cotangent upper bound is injective. The argument first lifts residue coefficients to show that the parameter lifts form a cotangent basis, applies Nakayama, and uses same-degree monomial coefficients and Krull intersection to kill the entire kernel. It does not assume a coefficient field in the integral ring. The remaining application must construct the map from the actual integral marked ring via the binary orbit germ and provide its normalized parameter lifts. No kernel acceptance is claimed.
+`Brent.BinaryScheme.ParameterRigidity` provides source candidates for an alternative to the regular-local-domain theorem: a map of a Noetherian local ring to a power-series ring with a full normalized first jet and the matching cotangent upper bound is injective. The argument first lifts residue coefficients to show that the parameter lifts form a cotangent basis, applies Nakayama, and uses same-degree monomial coefficients and Krull intersection to kill the entire kernel. It does not assume a coefficient field in the integral ring. The remaining application must construct the map from the actual integral marked ring via the binary orbit germ and provide its normalized parameter lifts. No kernel acceptance is claimed.
 
 ## Successor checkpoint: unrestricted binary lift obstruction
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ATLAS independent binary input and certificate replay (not Lean verification)."""
+"""BINARY_SCHEME independent binary input and certificate replay (not Lean verification)."""
 from collections import Counter
 from pathlib import Path
 import hashlib

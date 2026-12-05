@@ -1,11 +1,11 @@
-import Brent.Paper2.Atlas.OrbitParameterRigidity
+import Brent.Paper2.BinaryScheme.OrbitParameterRigidity
 
 /-! Any actual lift to a local coefficient ring with an arbitrary
 characteristic-two residue extension induces a map from the marked
 integral local ring. Its characteristic-two identity excludes every
 characteristic-zero target, without a ramification-index hypothesis. -/
-namespace Brent.Paper2.Atlas
-open Brent.Atlas MvPolynomial
+namespace Brent.Paper2.BinaryScheme
+open Brent.BinaryScheme MvPolynomial
 
 noncomputable section
 variable {R K : Type*} [CommRing R] [Field K]
@@ -16,7 +16,7 @@ variable (hm : d.map rho = binaryOver f p)
 include hd hm in
 private theorem evaluation_residue :
     rho.comp (evaluate (Int.castRingHom R) d hd) = f.comp (integralMark p) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro c
     simp only [RingHom.comp_apply,integralMark,evaluate_C,map_intCast] <;> rfl
   · intro x
@@ -54,4 +54,4 @@ theorem no_mixed_characteristic_lift [CharZero R]
   (by norm_num : (2 : R) ≠ 0) (lift_two_eq_zero p rho f d hd hm hunit)
 
 end
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

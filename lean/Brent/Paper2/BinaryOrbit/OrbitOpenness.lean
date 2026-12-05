@@ -1,6 +1,6 @@
 import Brent.Paper2.BinaryOrbit.LocalGeometry
 import Brent.Paper2.BinaryOrbit.FiniteTypeImage
-import Brent.Atlas.ConnectedSymmetry
+import Brent.BinaryScheme.ConnectedSymmetry
 import Mathlib.RingTheory.FinitePresentation
 
 /-! A genuine finite-type symmetry chart: the subalgebra of the
@@ -9,7 +9,7 @@ entries, and all scalar units and their inverses. Every K-point of this
 chart acts by actual connected symmetries; there is no formal-point
 surrogate. Full first-jet rigidity supplies dominance at the mark. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas Brent.Paper2.Orbit Brent.Paper2.GermFamily
+open Brent.Paper2.BinaryScheme Brent.Paper2.Orbit Brent.Paper2.GermFamily
 open Brent.Formal IsLocalRing MvPolynomial
 open scoped BigOperators
 noncomputable section
@@ -133,31 +133,31 @@ theorem chartFamily_map : (chartFamily dir q).map (chartInclusion dir).toRingHom
   simp only [chartVertex_map,chartScale_map,family]
   have he : (q.map (algebraMap K (OrbitChart (K:=K) dir))).map
       (chartInclusion dir).toRingHom = q.map (algebraMap K (Germ K n)) := by
-    apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+    apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
       exact (chartInclusion dir).commutes _
   rw [he]
 
 def chartMap : CoordinateRing K Vertex Term47 →ₐ[K] OrbitChart (K:=K) dir :=
-  { Brent.Atlas.evaluate (algebraMap K (OrbitChart (K:=K) dir))
+  { Brent.BinaryScheme.evaluate (algebraMap K (OrbitChart (K:=K) dir))
       (chartFamily dir q) (chartFamily_solves dir q hq) with
     commutes' := fun c => by
-      change Brent.Atlas.evaluate _ _ _ (Ideal.Quotient.mk _ (C c)) = _
-      rw [Brent.Atlas.evaluate_C] }
+      change Brent.BinaryScheme.evaluate _ _ _ (Ideal.Quotient.mk _ (C c)) = _
+      rw [Brent.BinaryScheme.evaluate_C] }
 
 theorem chartMap_to_germ :
     (chartInclusion (K:=K) dir).toRingHom.comp (chartMap dir q hq).toRingHom =
       pullQuot (family q dir) (family_solves q dir hq) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro c
     change (chartInclusion dir) (chartMap dir q hq (Ideal.Quotient.mk _ (C c))) = _
     rw [show chartMap dir q hq (Ideal.Quotient.mk _ (C c)) =
-        algebraMap K (OrbitChart (K:=K) dir) c from Brent.Atlas.evaluate_C _ _ _ _,
+        algebraMap K (OrbitChart (K:=K) dir) c from Brent.BinaryScheme.evaluate_C _ _ _ _,
       (chartInclusion dir).commutes]
     simp [pullQuot,pullPoly]
   · intro x
     change (chartInclusion dir) (chartMap dir q hq (Ideal.Quotient.mk _ (X x))) = _
     rw [show chartMap dir q hq (Ideal.Quotient.mk _ (X x)) =
-        (chartFamily dir q).coordinates x from Brent.Atlas.evaluate_X _ _ _ _]
+        (chartFamily dir q).coordinates x from Brent.BinaryScheme.evaluate_X _ _ _ _]
     have h := congrArg (fun d : Decomposition (Germ K n) Vertex Term47 =>
       d.coordinates x) (chartFamily_map dir q)
     have h' : (chartInclusion dir) ((chartFamily dir q).coordinates x) =
@@ -168,7 +168,7 @@ theorem chartMap_to_germ :
     simp [pullQuot,pullPoly]
 
 def chartAction (z : OrbitChart (K:=K) dir →ₐ[K] K) :
-    Brent.Atlas.ConnectedAction K Vertex Term47 where
+    Brent.BinaryScheme.ConnectedAction K Vertex Term47 where
   P := Units.map z.toRingHom.mapMatrix.toMonoidHom (chartVertex dir 0)
   Q := Units.map z.toRingHom.mapMatrix.toMonoidHom (chartVertex dir 1)
   T := Units.map z.toRingHom.mapMatrix.toMonoidHom (chartVertex dir 2)
@@ -180,10 +180,10 @@ theorem chartFamily_at_point (z : OrbitChart (K:=K) dir →ₐ[K] K) :
       (chartAction dir z).act (RingHom.id K) q := by
   rw [chartFamily,Decomposition.map_rescale,Decomposition.map_changeBasis]
   have he : (q.map (algebraMap K (OrbitChart (K:=K) dir))).map z.toRingHom = q := by
-    apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+    apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
       simp [Decomposition.map]
   rw [he]
-  simp [chartAction,Brent.Atlas.ConnectedAction.act]
+  simp [chartAction,Brent.BinaryScheme.ConnectedAction.act]
 
 end Chart
 
@@ -198,8 +198,8 @@ def pointEvalAlg (q : Decomposition K Vertex Term47) (hq : q.Solves) :
       simp [pointEvaluation] }
 
 theorem pointEval_eq_actual (q : Decomposition K Vertex Term47) (hq : q.Solves) :
-    (pointEvalAlg q hq).toRingHom = Brent.Atlas.evaluate (RingHom.id K) q hq := by
-  apply Brent.Atlas.hom_ext
+    (pointEvalAlg q hq).toRingHom = Brent.BinaryScheme.evaluate (RingHom.id K) q hq := by
+  apply Brent.BinaryScheme.hom_ext
   · intro c
     change pointEvaluation q hq (Ideal.Quotient.mk _ (C c)) = _
     simp [pointEvaluation]
@@ -218,7 +218,7 @@ theorem pointEval_injective_on_tables {q d : Decomposition K Vertex Term47}
     (he : pointEvalAlg q hq = pointEvalAlg d hd) : q = d := by
   have hx (x : Variable Vertex Term47) : q.coordinates x = d.coordinates x := by
     rw [← pointEval_X q hq,← pointEval_X d hd,he]
-  exact Brent.Atlas.decomposition_ext
+  exact Brent.BinaryScheme.decomposition_ext
     (funext fun s => funext fun a => hx (s,.u,a))
     (funext fun s => funext fun a => hx (s,.v,a))
     (funext fun s => funext fun a => hx (s,.w,a))
@@ -234,17 +234,17 @@ theorem chartMap_at_point {n : Nat} (dir : Fin n → Generator 47)
   have he : (z.comp (chartMap dir q hq)).toRingHom =
       (pointEvalAlg ((chartAction dir z).act (RingHom.id K) q)
         ((chartAction dir z).act_solves (RingHom.id K) hq)).toRingHom := by
-    apply Brent.Atlas.hom_ext
+    apply Brent.BinaryScheme.hom_ext
     · intro c
       change z (chartMap dir q hq (Ideal.Quotient.mk _ (C c))) = _
       rw [show chartMap dir q hq (Ideal.Quotient.mk _ (C c)) =
-        algebraMap K (OrbitChart (K:=K) dir) c from Brent.Atlas.evaluate_C _ _ _ _,
+        algebraMap K (OrbitChart (K:=K) dir) c from Brent.BinaryScheme.evaluate_C _ _ _ _,
         z.commutes]
       simp [pointEvalAlg,pointEvaluation]
     · intro x
       change z (chartMap dir q hq (Ideal.Quotient.mk _ (X x))) = _
       rw [show chartMap dir q hq (Ideal.Quotient.mk _ (X x)) =
-        (chartFamily dir q).coordinates x from Brent.Atlas.evaluate_X _ _ _ _,
+        (chartFamily dir q).coordinates x from Brent.BinaryScheme.evaluate_X _ _ _ _,
         pointEval_X]
       have h := congrArg (fun d : Decomposition K Vertex Term47 => d.coordinates x)
         (chartFamily_at_point dir q z)
@@ -289,7 +289,7 @@ theorem binary_family_pull_injective (dir : Fin 139 → Generator 47)
     change LowZero 2 (germSeries K 139 (g (y i)-param K 139 i)) at h
     rw [map_sub,germSeries_param] at h
     exact h
-  have hinj := Brent.Atlas.ParameterRigidity.injective_of_full_jet F hres y hjet
+  have hinj := Brent.BinaryScheme.ParameterRigidity.injective_of_full_jet F hres y hjet
     (binary_cotangent_bound f p)
   intro a b hab
   apply hinj
@@ -353,7 +353,7 @@ end Dominance
 section Openness
 variable {K : Type} [Field K] [IsAlgClosed K]
 
-private theorem translate_evaluation (g : Brent.Atlas.ConnectedAction K Vertex Term47)
+private theorem translate_evaluation (g : Brent.BinaryScheme.ConnectedAction K Vertex Term47)
     (q : Decomposition K Vertex Term47) (hq : q.Solves)
     (a : CoordinateRing K Vertex Term47) :
     pointEvalAlg q hq (g.coordinateEquiv a) =
@@ -372,11 +372,11 @@ generated by the connected action. The first action is fixed,
 independent of the other point. -/
 theorem binary_orbit_locally_open (f : ZMod 2 →+* K) (p : BinaryPoint) :
     ∃ (t : CoordinateRing K Vertex Term47)
-      (g0 : Brent.Atlas.ConnectedAction K Vertex Term47),
+      (g0 : Brent.BinaryScheme.ConnectedAction K Vertex Term47),
       pointEvalAlg (binaryOver f p) (binaryOver_solves f p) t ≠ 0 ∧
       ∀ (d : Decomposition K Vertex Term47) (hd : d.Solves),
         pointEvalAlg d hd t ≠ 0 →
-        ∃ g : Brent.Atlas.ConnectedAction K Vertex Term47,
+        ∃ g : Brent.BinaryScheme.ConnectedAction K Vertex Term47,
           d = g0.unact (RingHom.id K) (g.act (RingHom.id K) (binaryOver f p)) := by
   classical
   let q := binaryOver f p

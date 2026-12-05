@@ -1,4 +1,4 @@
-import Brent.Atlas.ConnectedSymmetry
+import Brent.BinaryScheme.ConnectedSymmetry
 import Brent.Paper2.DPS48Coordinates
 import Mathlib.Tactic.NoncommRing
 
@@ -6,7 +6,7 @@ import Mathlib.Tactic.NoncommRing
 parameters are units; the product-one condition therefore also makes
 sense over dual numbers and over F3. The output transpose is explicit. -/
 namespace Brent.Paper2.Vectrix.FieldAction
-open Brent.Atlas
+open Brent.BinaryScheme
 open scoped BigOperators
 
 abbrev Dec (R : Type*) := Decomposition R Vertex Term48
@@ -29,7 +29,7 @@ theorem cyc_uncyc (X : Cyc R) : cyc (uncyc X) = X := by
   fin_cases m <;> rfl
 
 theorem uncyc_cyc (d : Dec R) : uncyc (cyc d) = d := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   all_goals rcases a with ⟨i,j⟩; rfl
 
 theorem cyc_injective : Function.Injective (cyc (R:=R)) :=
@@ -108,10 +108,10 @@ theorem connected_cyc (G : Fin 3 → (Mat R)ˣ) (l : Term48 → Fin 3 → Rˣ)
 
 noncomputable def rotate (r : Fin 3) (d : Dec R) : Dec R :=
   if r=0 then d else if r=1 then
-    (Brent.Atlas.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint d
+    (Brent.BinaryScheme.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint d
   else
-    (Brent.Atlas.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint
-      ((Brent.Atlas.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint d)
+    (Brent.BinaryScheme.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint
+      ((Brent.BinaryScheme.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint d)
 
 theorem rotate_cyc (r : Fin 3) (d : Dec R) (s : Term48) (m : Fin 3) :
     cyc (rotate r d) s m = cyc d s (m+r) := by
@@ -121,9 +121,9 @@ theorem rotate_solves (r : Fin 3) (d : Dec R) (hd : d.Solves) :
     (rotate r d).Solves := by
   fin_cases r
   · exact hd
-  · exact (Brent.Atlas.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd
-  · exact (Brent.Atlas.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint_solves _
-      ((Brent.Atlas.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd)
+  · exact (Brent.BinaryScheme.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd
+  · exact (Brent.BinaryScheme.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint_solves _
+      ((Brent.BinaryScheme.rotation (R:=R) (α:=Vertex) (ι:=Term48)).pullPoint_solves d hd)
 
 theorem rotate_inverse (r : Fin 3) (d : Dec R) : rotate (-r) (rotate r d) = d := by
   apply cyc_injective
@@ -140,7 +140,7 @@ theorem rotate_solves_iff (r : Fin 3) (d : Dec R) :
   · exact rotate_solves r d
 
 noncomputable def permute (σ : Equiv.Perm Term48) (d : Dec R) : Dec R :=
-  (Brent.Atlas.termPermutation (R:=R) (α:=Vertex) σ.symm).pullPoint d
+  (Brent.BinaryScheme.termPermutation (R:=R) (α:=Vertex) σ.symm).pullPoint d
 
 theorem permute_cyc (σ : Equiv.Perm Term48) (d : Dec R) (s : Term48) (m : Fin 3) :
     cyc (permute σ d) s m = cyc d (σ.symm s) m := by
@@ -157,10 +157,10 @@ theorem permute_solves_iff (σ : Equiv.Perm Term48) (d : Dec R) :
     (permute σ d).Solves ↔ d.Solves := by
   constructor
   · intro h
-    have h' := (Brent.Atlas.termPermutation (R:=R) (α:=Vertex) σ).pullPoint_solves _ h
+    have h' := (Brent.BinaryScheme.termPermutation (R:=R) (α:=Vertex) σ).pullPoint_solves _ h
     change (permute σ.symm (permute σ d)).Solves at h'
     rwa [permute_inverse] at h'
-  · exact (Brent.Atlas.termPermutation (R:=R) (α:=Vertex) σ.symm).pullPoint_solves d
+  · exact (Brent.BinaryScheme.termPermutation (R:=R) (α:=Vertex) σ.symm).pullPoint_solves d
 
 /-- Actual factor transformation, with source-indexed scalars and the
 same destination-index convention as the manuscript. -/

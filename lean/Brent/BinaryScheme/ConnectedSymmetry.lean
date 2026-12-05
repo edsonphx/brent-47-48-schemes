@@ -1,6 +1,6 @@
-import Brent.Atlas.Universal
-import Brent.Atlas.Symmetry
-import Brent.Atlas.SchemeSymmetry
+import Brent.BinaryScheme.Universal
+import Brent.BinaryScheme.Symmetry
+import Brent.BinaryScheme.SchemeSymmetry
 import Mathlib.Tactic.NoncommRing
 
 /-! Fixed connected-action elements give actual automorphisms of the
@@ -8,7 +8,7 @@ ordered equation scheme over arbitrary commutative coefficient rings.
 The construction uses the universal point, so it retains nilpotents
 and transports the actual local rings rather than only field-valued
 points. No archive-specific formal coordinates are used. -/
-namespace Brent.Atlas
+namespace Brent.BinaryScheme
 open MvPolynomial
 
 section InverseAction
@@ -166,7 +166,7 @@ private theorem backward_universal :
 
 private theorem comp_forward_backward :
     g.forward.comp g.backward = RingHom.id (CoordinateRing R α ι) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro a
     simp only [RingHom.comp_apply, backward, evaluate_C, RingHom.id_apply]
     exact DFunLike.congr_fun g.forward_constants a
@@ -185,7 +185,7 @@ private theorem comp_forward_backward :
 
 private theorem comp_backward_forward :
     g.backward.comp g.forward = RingHom.id (CoordinateRing R α ι) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro a
     simp only [RingHom.comp_apply, forward, evaluate_C, RingHom.id_apply]
     exact DFunLike.congr_fun g.backward_constants a
@@ -212,7 +212,7 @@ noncomputable def coordinateEquiv : CoordinateRing R α ι ≃+* CoordinateRing 
 theorem evaluate_comp {S : Type*} [CommRing S] (f : R →+* S) (d : Decomposition S α ι) (hd : d.Solves) :
     (evaluate f d hd).comp g.coordinateEquiv.toRingHom =
       evaluate f (g.act f d) (g.act_solves f hd) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro a
     change evaluate f d hd (g.forward (Ideal.Quotient.mk _ (C a))) = _
     rw [forward, evaluate_C, evaluate_C]
@@ -238,4 +238,4 @@ noncomputable def localEquiv {k : Type*} [Field k] (f : R →+* k)
   markedLocalEquiv g.coordinateEquiv _ _ (g.evaluate_comp f d hd)
 
 end ConnectedAction
-end Brent.Atlas
+end Brent.BinaryScheme

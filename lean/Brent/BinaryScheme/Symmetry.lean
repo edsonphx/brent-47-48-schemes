@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 commutative coefficient rings. The third factor is in direct-output
 coordinates. In particular, these are equation-ideal automorphisms,
 not just permutations of field-valued solutions. -/
-namespace Brent.Atlas
+namespace Brent.BinaryScheme
 open scoped BigOperators
 open MvPolynomial
 
@@ -233,4 +233,4 @@ noncomputable def EquationSymmetry.pointLocalEquiv
     (pointEvaluation (g.pullPoint d) (g.pullPoint_solves d hd))
     (pointEvaluation d hd) (g.evaluation_comp d hd)
 
-end Brent.Atlas
+end Brent.BinaryScheme

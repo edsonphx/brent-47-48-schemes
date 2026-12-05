@@ -2,7 +2,7 @@ import Brent.Paper2.Vectrix.Rank.AgarwalReplacement.ExactRank
 import Brent.Paper2.Vectrix.Rank.Orbit
 
 namespace Brent.Paper2.Vectrix.Rank.AgarwalReplacement
-open Brent.Paper2.Orbit Brent.Paper2.Atlas
+open Brent.Paper2.Orbit Brent.Paper2.BinaryScheme
 
 theorem orbit_rank_rat :
     Module.finrank Rat (Submodule.span Rat

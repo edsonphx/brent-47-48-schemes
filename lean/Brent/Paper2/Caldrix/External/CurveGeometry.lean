@@ -49,7 +49,7 @@ theorem curveScale_pivot (i : Fin 2) (t : Rat) (hg : ∀ z, curveGaugeValue i t 
 theorem curveScale_mem (i : Fin 2) (t : Rat) (hd : eval t Lwh.family.den ≠ 0) (z : ScalingIndex) :
     curveScale i t z ∈ curveKernel t := by
   have h := curveNumbered_tangent t _
-    (Atlas.coefficient_mem_tangent (curvePoint t) (Lwh.solves t hd)
+    (BinaryScheme.coefficient_mem_tangent (curvePoint t) (Lwh.solves t hd)
       (Vectrix.termIndex z.1 z.2))
   change curveRawScale i t z ∈ curveKernel t at h
   have he : curveScale i t z = (curveGaugeValue i t z)⁻¹ • curveRawScale i t z := by

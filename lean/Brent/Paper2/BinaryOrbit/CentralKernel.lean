@@ -1,4 +1,4 @@
-import Brent.Paper2.Atlas.OrbitTangent
+import Brent.Paper2.BinaryScheme.OrbitTangent
 import Mathlib.Tactic
 
 /-! Identify the entire three-dimensional differential kernel, not just
@@ -6,7 +6,7 @@ its dimension. The three central vertex scalars have compensating term
 rescalings. All cancellation lemmas hold for every table over every field,
 with the actual numbered Generator 47 conventions. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas Brent.Paper2.Orbit
+open Brent.Paper2.BinaryScheme Brent.Paper2.Orbit
 open scoped BigOperators
 
 section Indices

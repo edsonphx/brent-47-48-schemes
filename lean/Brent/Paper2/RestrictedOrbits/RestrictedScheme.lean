@@ -1,4 +1,4 @@
-import Brent.Atlas.Universal
+import Brent.BinaryScheme.Universal
 import Brent.EmbeddingDimension
 import Brent.Paper2.BinaryOrbit.FiniteTypeImage
 
@@ -78,7 +78,7 @@ def evaluate (f : K →+* R) (q : Table K) (F : Set Var) (d : Table R)
       · apply Ideal.span_le.mpr
         rintro _ ⟨⟨a,b,c⟩,rfl⟩
         change eval₂Hom f d.coordinates (equation K Vertex Term a b c) = 0
-        rw [Brent.Atlas.eval₂_equation,hd a b c,sub_self]
+        rw [Brent.BinaryScheme.eval₂_equation,hd a b c,sub_self]
       · apply Ideal.span_le.mpr
         rintro _ ⟨⟨x,hx⟩,rfl⟩
         change eval₂Hom f d.coordinates (X x - C (q.coordinates x)) = 0
@@ -104,7 +104,7 @@ theorem coordinates_map {A B : Type*} [CommRing A] [CommRing B]
 theorem universal_map_evaluate (f : K →+* R) (q : Table K) (F : Set Var)
     (d : Table R) (hd : d.Solves) (hf : Fixes f q F d) :
     (universal q F).map (evaluate f q F d hd hf) = d := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · exact evaluate_X f q F d hd hf (s,.u,a)
   · exact evaluate_X f q F d hd hf (s,.v,a)
   · exact evaluate_X f q F d hd hf (s,.w,a)

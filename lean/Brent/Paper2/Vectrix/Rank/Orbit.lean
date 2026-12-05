@@ -6,7 +6,7 @@ orbit directions. This gives the orbit lower bound without another
 elimination trace. The universal three scalar kernel vectors give the
 opposite bound. Normalization is an invertible output-coordinate scaling. -/
 namespace Brent.Paper2.Vectrix.Rank
-open Brent.Paper2.Orbit Brent.Paper2.Atlas
+open Brent.Paper2.Orbit Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 theorem full_kernel_rank_rat (p : PInt) (dir : Fin 141 → Generator 48)

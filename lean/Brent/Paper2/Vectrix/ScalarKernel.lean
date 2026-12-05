@@ -1,11 +1,11 @@
-import Brent.Paper2.Atlas.OrbitTangent
+import Brent.Paper2.BinaryScheme.OrbitTangent
 import Brent.Paper2.Orbit.DPS48Lower
 
 /-! The three scalar gauge vectors are actual elements of the kernel of
 the numbered 144-column differential, for every 48-term decomposition.
 The rank lower bound uses the existing 141 independent DPS48 directions. -/
 namespace Brent.Paper2.Vectrix
-open Brent.Paper2.Orbit Brent.Paper2.Atlas
+open Brent.Paper2.Orbit Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 variable {K : Type*} [Field K]

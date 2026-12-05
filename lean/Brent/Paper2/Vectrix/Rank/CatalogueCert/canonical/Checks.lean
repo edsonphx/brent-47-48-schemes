@@ -1,7 +1,7 @@
 import Brent.Paper2.Vectrix.Rank.CatalogueCert.canonical.Data
 
 namespace Brent.Paper2.Vectrix.Rank.CatalogueCert.canonical
-open Brent.PackedRank Brent.Paper2.RankWitness Brent.Paper2.Orbit Brent.Paper2.Atlas
+open Brent.PackedRank Brent.Paper2.RankWitness Brent.Paper2.Orbit Brent.Paper2.BinaryScheme
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option Elab.async false

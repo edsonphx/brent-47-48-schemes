@@ -199,7 +199,7 @@ theorem ratScale_pivot (i : Fin 2) (z z' : ScalingIndex) :
 theorem ratScale_mem (i : Fin 2) (z : ScalingIndex) :
     ratScale i z ∈ ratKernel i := by
   have h := numbered_tangent i _
-    (Atlas.coefficient_mem_tangent (ratMark i) (ratMark_solves i)
+    (BinaryScheme.coefficient_mem_tangent (ratMark i) (ratMark_solves i)
       (Vectrix.termIndex z.1 z.2))
   change ratRawScale i z ∈ ratKernel i at h
   have he : ratScale i z = (ratGaugeValue i z)⁻¹ • ratRawScale i z := by

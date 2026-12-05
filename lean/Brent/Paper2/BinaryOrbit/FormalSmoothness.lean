@@ -9,7 +9,7 @@ equation comparison and proves the square-zero algebra-hom lifting property,
 including the localization denominators and arbitrary coefficient rings.
 It does not merely identify a formal power-series model. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas MvPolynomial
+open Brent.Paper2.BinaryScheme MvPolynomial
 open scoped BigOperators
 noncomputable section
 

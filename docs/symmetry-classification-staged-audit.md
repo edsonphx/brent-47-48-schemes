@@ -9,7 +9,7 @@ No new kernel run was available or requested for this checkpoint; every Lean dec
 
 | Assigned obligation | Source candidate or exact replay | Remaining |
 |---|---|---|
-| 3, 4, 26 | Atlas.Symmetry and Atlas.ConnectedSymmetry; Vectrix/SchemeTransport; Vectrix/CatalogueTransport: rawEquivalent_marked, catalogue_marked, accurate_marked | Kernel acceptance; connected ambient ideal lift if separately required by the original item |
+| 3, 4, 26 | BinaryScheme.Symmetry and BinaryScheme.ConnectedSymmetry; Vectrix/SchemeTransport; Vectrix/CatalogueTransport: rawEquivalent_marked, catalogue_marked, accurate_marked | Kernel acceptance; connected ambient ideal lift if separately required by the original item |
 | 4, 43 rational original data | Vectrix/OriginalCertificate: G_binding, perm_binding, scale_binding, original_factor_equalities, original_marked_local_equivalence; six original SMS SHA-256s and 4,608 literal coefficients replayed | Kernel acceptance and independent replay of staged Python reproduction script |
 | 10 | Vectrix/TraceInvariant, TraceCertificate, Trace/*, Classification: four_class_classification, class_sizes | Kernel acceptance; direct binding of other three stored inputs to published family/chart at stated parameters |
 | 14, rational 15, 16 | Vectrix/ScalarKernel: gaugeVec_mem_ker, gaugeVec_independent, orbit_rank_le_141, dps48_orbit_rank, dps48_orbit_kernel_dimension | Kernel acceptance; actual derivative/rank transport or independent packed rank witnesses for all other marks |

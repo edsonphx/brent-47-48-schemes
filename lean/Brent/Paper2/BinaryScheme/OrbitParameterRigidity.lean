@@ -1,10 +1,10 @@
-import Brent.Atlas.ParameterRigidity
-import Brent.Paper2.Atlas.SpecialFiberReduction
+import Brent.BinaryScheme.ParameterRigidity
+import Brent.Paper2.BinaryScheme.SpecialFiberReduction
 
 /-! Apply all-order parameter rigidity to the original marked integral
 binary scheme, using the very same orbit germ and independent directions
 as the binary local-dimension certificate. -/
-namespace Brent.Paper2.Atlas
+namespace Brent.Paper2.BinaryScheme
 open IsLocalRing Brent.Formal
 open Brent.Paper2.Orbit Brent.Paper2.GermFamily
 open scoped BigOperators
@@ -192,12 +192,12 @@ theorem integral_two_eq_zero (p : BinaryPoint) : (2 : IntegralBinaryLocalRing p)
     rw [show RingHom.ker r = Ideal.span {(2 : A)} from localReduce_kernel p,
       Ideal.span_singleton_le_iff_mem]
     exact integral_two_mem_maximal_sq p
-  have hA := Brent.Atlas.maximalGenerators_le_of_small_kernel r
+  have hA := Brent.BinaryScheme.maximalGenerators_le_of_small_kernel r
     (localReduce_surjective p) hk
   have hdim : Module.finrank (ResidueField A) (CotangentSpace A) ≤ Fintype.card (Fin 139) := by
     rw [← spanFinrank_maximalIdeal_eq_finrank_cotangentSpace A,Fintype.card_fin]
     exact hA.trans hB
-  have hf := Brent.Atlas.ParameterRigidity.injective_of_full_jet f hres y hjet hdim
+  have hf := Brent.BinaryScheme.ParameterRigidity.injective_of_full_jet f hres y hjet hdim
   apply hf
   rw [map_ofNat,map_zero]
   have h2 : (2 : k) = 0 := by decide
@@ -205,4 +205,4 @@ theorem integral_two_eq_zero (p : BinaryPoint) : (2 : IntegralBinaryLocalRing p)
     (MvPowerSeries.C : k →+* MvPowerSeries (Fin 139) k) h2
 
 end
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

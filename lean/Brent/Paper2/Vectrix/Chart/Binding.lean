@@ -13,7 +13,7 @@ open scoped BigOperators
 theorem packed_normalized (rows : Array Nat) (c : Rat) :
     Rank.normalPoint Rat (Rank.packedPoint rows) c = normalized (unpack32 rows) c := by
   rw [Rank.packedPoint_binding]
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   all_goals
     rcases a with ⟨i,j⟩
     simp [Rank.normalPoint,normalized,fromCyc,ratCyc,cycRaw,ofTable,

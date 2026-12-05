@@ -4,7 +4,7 @@ import Brent.Paper2.Vectrix.Catalogue.IntegralTransport
 certificate. The finite checks are separate from this proof: no rank
 fingerprint, assumed tensor identity or external oracle is used. -/
 namespace Brent.Paper2.Originix.Kauers
-open Brent.Atlas Brent.Paper2.Atlas Brent.Paper2.BinaryOrbit
+open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
 open Brent.Paper2.Vectrix.Catalogue
 
 def maskMatrix (n : Nat) : M2 :=

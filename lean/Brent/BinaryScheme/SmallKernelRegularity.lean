@@ -7,7 +7,7 @@ the maximal ideal preserves the minimal number of maximal-ideal generators.
 The proof lifts a minimum generating set and uses Nakayama. No assertion
 about regular local domains or the identification of a particular special
 fiber is used. -/
-namespace Brent.Atlas
+namespace Brent.BinaryScheme
 open IsLocalRing
 
 theorem maximalGenerators_le_of_small_kernel
@@ -65,4 +65,4 @@ theorem regular_of_small_kernel
     _ = ringKrullDim B := IsRegularLocalRing.spanFinrank_maximalIdeal
     _ ≤ ringKrullDim A := ringKrullDim_le_of_surjective f hf
 
-end Brent.Atlas
+end Brent.BinaryScheme

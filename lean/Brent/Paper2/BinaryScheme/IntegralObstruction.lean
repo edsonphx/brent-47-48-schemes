@@ -1,5 +1,5 @@
-import Brent.Paper2.Atlas.BinaryGeometry
-import Brent.Atlas.Universal
+import Brent.Paper2.BinaryScheme.BinaryGeometry
+import Brent.BinaryScheme.Universal
 import Mathlib.Tactic.LinearCombination
 
 /-! The Appendix obstruction in arbitrary coefficient rings, including
@@ -10,7 +10,7 @@ If an exact solution agrees with the integer representative modulo an
 ideal I inside the residue ideal, then 2 belongs to I^2. In particular
 2 belongs to the square of the maximal ideal of the actual integral
 marked local ring. This alone is not the arbitrary-ramification theorem. -/
-namespace Brent.Paper2.Atlas
+namespace Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 abbrev V47 := Variable Vertex Term47
@@ -217,4 +217,4 @@ theorem two_mem_residue_sq
   cases m <;> simpa [Decomposition.coordinates, Decomposition.map, binaryOver, binary] using h
 
 end Residue
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

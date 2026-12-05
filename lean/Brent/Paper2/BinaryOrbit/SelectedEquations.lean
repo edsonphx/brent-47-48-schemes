@@ -9,7 +9,7 @@ localization, before taking its quotient. The comparison to the ordered
 Brent local ring is surjective. Full first-jet rigidity upgrades the
 embedding-dimension bound to an isomorphism. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas IsLocalRing MvPolynomial
+open Brent.Paper2.BinaryScheme IsLocalRing MvPolynomial
 open scoped BigOperators
 
 noncomputable section

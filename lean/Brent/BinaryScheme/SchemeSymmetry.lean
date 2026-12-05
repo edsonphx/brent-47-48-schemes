@@ -1,8 +1,8 @@
-import Brent.Atlas.Symmetry
+import Brent.BinaryScheme.Symmetry
 import Mathlib.AlgebraicGeometry.Scheme
 
 /-! Scheme-level realization of the coordinate quotient automorphisms. -/
-namespace Brent.Atlas
+namespace Brent.BinaryScheme
 open AlgebraicGeometry CategoryTheory
 
 variable {R α ι : Type*} [CommRing R] [DecidableEq α] [Fintype ι]
@@ -31,4 +31,4 @@ noncomputable def EquationSymmetry.schemeIso (g : EquationSymmetry R α ι) :
       exact g.coordinateEquiv.symm_apply_apply x
     rw [h, Spec.map_id]
 
-end Brent.Atlas
+end Brent.BinaryScheme

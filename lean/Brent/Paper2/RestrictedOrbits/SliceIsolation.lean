@@ -88,7 +88,7 @@ theorem isolated_table_eq (t : Slice p)
   have he := isolated_eval_eq p hq t ht f
     (evaluate f q (sliceFixed p) d hd hf)
     (fun c => evaluate_C _ _ _ _ _ _ c) hz
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · have h := DFunLike.congr_fun he (Ideal.Quotient.mk _ (X (s,.u,a)))
     simpa [mark,Decomposition.map,Decomposition.coordinates] using h
   · have h := DFunLike.congr_fun he (Ideal.Quotient.mk _ (X (s,.v,a)))

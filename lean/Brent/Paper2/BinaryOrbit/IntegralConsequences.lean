@@ -1,10 +1,10 @@
-import Brent.Paper2.Atlas.RamifiedObstruction
+import Brent.Paper2.BinaryScheme.RamifiedObstruction
 
 /-! Actual integral reduction is an isomorphism once the all-order
 characteristic-two identity has been proved. State the lift obstruction
 for arbitrary local rings with the canonical residue map, not just DVRs. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas IsLocalRing
+open Brent.Paper2.BinaryScheme IsLocalRing
 
 noncomputable section
 

@@ -1,13 +1,13 @@
 import Brent.Paper2.Vectrix.Catalogue.LiftTransport
 import Brent.Paper2.BinaryOrbit.IntegralConsequences
-import Brent.Paper2.Atlas.SpecialFiberReduction
+import Brent.Paper2.BinaryScheme.SpecialFiberReduction
 
 /-! Actual Z-coordinate quotient localized at an arbitrary matched binary
 mark. The global special-fiber quotient theorem is independent of the
 choice of mark; its localization is proved here for every actual table.
 This avoids substituting a reduced or formal model for the integral ring. -/
 namespace Brent.Paper2.Vectrix.Catalogue
-open Brent.Atlas Brent.Paper2.Atlas Brent.Paper2.BinaryOrbit MvPolynomial IsLocalRing
+open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit MvPolynomial IsLocalRing
 
 noncomputable section
 
@@ -81,7 +81,7 @@ theorem matched_integer_two_eq_zero (p : BinaryPoint) (q : BinaryTable)
 
 theorem evaluation_reduce_at_table (q : BinaryTable) (hq : q.Solves) :
     (pointEvaluation q hq).comp reduceCoordinate = integerMark q hq := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro z
     rw [RingHom.comp_apply,reduceCoordinate_C,map_intCast,integerMark,evaluate_C]
     rfl
@@ -182,7 +182,7 @@ variable {K : Type*} [Field K] (f : ZMod 2 →+* K)
 
 private theorem field_mark_eq (q : BinaryTable) (hq : q.Solves) :
     mark (RingHom.id K) f q hq = pointEvaluation (q.map f) (Decomposition.solves_map f hq) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro a
     simp [mark,pointEvaluation]
   · intro x
@@ -209,7 +209,7 @@ theorem matched_binary_regular (p : BinaryPoint) (q : BinaryTable)
   obtain ⟨e⟩ := matched_binary_local_iso f p q h hq
   letI : IsRegularLocalRing (PointLocalRing (binaryOver f p) (binaryOver_solves f p)) :=
     binaryOver_regular f p
-  apply Brent.Atlas.regular_of_small_kernel e.toRingHom e.surjective
+  apply Brent.BinaryScheme.regular_of_small_kernel e.toRingHom e.surjective
   rw [(RingHom.injective_iff_ker_eq_bot e.toRingHom).mp e.injective]
   exact bot_le
 
@@ -235,7 +235,7 @@ theorem matched_integer_regular (p : BinaryPoint) (q : BinaryTable)
     IsRegularLocalRing (IntegerLocal q hq) := by
   obtain ⟨e⟩ := matched_integer_local_iso p q h hq
   letI : IsRegularLocalRing (IntegralBinaryLocalRing p) := integral_binary_regular p
-  apply Brent.Atlas.regular_of_small_kernel e.toRingHom e.surjective
+  apply Brent.BinaryScheme.regular_of_small_kernel e.toRingHom e.surjective
   rw [(RingHom.injective_iff_ker_eq_bot e.toRingHom).mp e.injective]
   exact bot_le
 

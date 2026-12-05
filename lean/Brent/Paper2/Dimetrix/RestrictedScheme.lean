@@ -1,4 +1,4 @@
-import Brent.Atlas.Universal
+import Brent.BinaryScheme.Universal
 import Brent.EmbeddingDimension
 import Brent.Paper2.Early.Helios.Surface1
 import Brent.Paper2.Early.Helios.Surface2

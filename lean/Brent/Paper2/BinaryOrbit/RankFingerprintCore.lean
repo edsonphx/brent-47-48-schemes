@@ -1,5 +1,5 @@
-import Brent.Paper2.Atlas.BinaryGeometry
-import Brent.Paper2.Atlas.GammaEquivalence
+import Brent.Paper2.BinaryScheme.BinaryGeometry
+import Brent.Paper2.BinaryScheme.GammaEquivalence
 import Mathlib.FieldTheory.Finiteness
 import Mathlib.Tactic
 
@@ -7,7 +7,7 @@ import Mathlib.Tactic
 The equivalence relation permits even independent units on each factor,
 so includes the actual connected and discrete Brent symmetries. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas
+open Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 abbrev FactorMatrix (K : Type*) := Matrix Vertex Vertex K

@@ -6,7 +6,7 @@ not axioms. This reduces geometry to one symmetry certificate per
 canonical table, avoiding duplicate expensive local-ring proofs. -/
 namespace Brent.Paper2.CatalogueExtension
 
-open Brent.Atlas Brent.Paper2.Atlas Brent.Paper2.BinaryOrbit
+open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
 open Brent.Paper2.Vectrix.Catalogue Brent.Paper2.Originix.Kauers
 
 theorem reordered_equivalent (d e : BinaryTable) (p : Equiv.Perm Term47)

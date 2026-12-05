@@ -18,7 +18,7 @@ variable {A B R : Type*} [CommRing A] [CommRing B] [CommRing R]
 
 theorem table_map_comp (f : A →+* B) (g : B →+* R) (d : Table A) :
     (d.map f).map g = d.map (g.comp f) := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a <;> rfl
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;> rfl
 
 theorem unit_finset_prod {ι : Type*} (s : Finset ι) (f : ι → R)
     (h : ∀ i ∈ s, IsUnit (f i)) : IsUnit (∏ i ∈ s, f i) := by
@@ -183,7 +183,7 @@ theorem open_normalized_eq :
       change openBase p t (normalizeHom p (Ideal.Quotient.mk _ (C c))) = _
       rw [normalizeHom_C]; rfl)
     (away_unit (normalizeHom p t))
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · exact DFunLike.congr_fun he (Ideal.Quotient.mk _ (X (s,.u,a)))
   · exact DFunLike.congr_fun he (Ideal.Quotient.mk _ (X (s,.v,a)))
   · exact DFunLike.congr_fun he (Ideal.Quotient.mk _ (X (s,.w,a)))

@@ -5,7 +5,7 @@ import Brent.Paper2.BinaryOrbit.RankFingerprint
 actions, and bind the literal Gamma certificate to the same actions.
 No equality of numerical invariants is used as a proof of equivalence. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas Brent.Atlas
+open Brent.Paper2.BinaryScheme Brent.BinaryScheme
 noncomputable section
 
 section ActualMoves
@@ -131,7 +131,7 @@ theorem binary_actual_inequivalent (f : ZMod 2 →+* K) (p q : BinaryPoint)
 
 theorem cyclicOf_injective : Function.Injective (@cyclicOf K) := by
   intro d e h
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · exact congrFun (congrFun (congrFun (congrFun h s) 0) a.1) a.2
   · exact congrFun (congrFun (congrFun (congrFun h s) 1) a.1) a.2
   · exact congrFun (congrFun (congrFun (congrFun h s) 2) a.2) a.1

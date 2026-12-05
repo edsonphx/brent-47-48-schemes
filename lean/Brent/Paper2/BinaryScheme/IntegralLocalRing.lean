@@ -1,12 +1,12 @@
-import Brent.Paper2.Atlas.IntegralObstruction
+import Brent.Paper2.BinaryScheme.IntegralObstruction
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 
 /-! The actual integral ordered equation scheme at a binary residue mark.
 Localizing Z at (2) first is unnecessary: at the marked prime all odd
 integers are already units. The residue map below is not a chosen
 external local-ring model. -/
-namespace Brent.Paper2.Atlas
-open Brent.Atlas
+namespace Brent.Paper2.BinaryScheme
+open Brent.BinaryScheme
 open MvPolynomial IsLocalRing
 
 abbrev IntCoordinateRing := CoordinateRing Int Vertex Term47
@@ -76,4 +76,4 @@ theorem integral_two_mem_maximal_sq (p : BinaryPoint) :
     (integralResidue_unit p) (universalIntegral p) (universalIntegral_solves p)
     (universalIntegral_residue p)
 
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

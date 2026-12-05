@@ -17,7 +17,7 @@ import Brent.Paper2.Vectrix.Rank.AgarwalReplacement.OrbitRank
 classification domain. Alias branches use existing literal table equalities.
 The three singleton classes use their independent exact integer kernels. -/
 namespace Brent.Paper2.Vectrix
-open Brent.Paper2.Early.Catalogue18 Brent.Paper2.Orbit Brent.Paper2.Atlas
+open Brent.Paper2.Early.Catalogue18 Brent.Paper2.Orbit Brent.Paper2.BinaryScheme
 
 def presentationRaw : Presentation → Array Int
   | .T201_balanced => Brent.Paper2.Early.Catalogue18.T201_balanced.table

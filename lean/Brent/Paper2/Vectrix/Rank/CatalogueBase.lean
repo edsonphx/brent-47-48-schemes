@@ -70,12 +70,12 @@ theorem equivalent_rank (p q : Dec K) (hp : p.Solves)
 end Brent.Paper2.Vectrix.FieldAction
 
 namespace Brent.Paper2.Vectrix.Rank
-open Brent.Paper2.Early.Catalogue18 Brent.Paper2.Orbit Brent.Paper2.Atlas
+open Brent.Paper2.Early.Catalogue18 Brent.Paper2.Orbit Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 theorem normalPoint_eq_normalized (table : Array Int) (c : Rat) :
     normalPoint Rat (ofTable table) c = normalized table c := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   all_goals
     rcases a with ⟨i,j⟩
     simp [normalPoint,normalized,fromCyc,ratCyc,cycRaw,ofTable,factorIndex,
@@ -131,7 +131,7 @@ def packedPoint8 (rows : Array Nat) : PInt where
 
 theorem packedPoint8_binding (rows : Array Nat) :
     packedPoint8 rows = ofTable (unpackTable rows) := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   all_goals
     rcases a with ⟨i,j⟩
     simp only [packedPoint8,ofTable]

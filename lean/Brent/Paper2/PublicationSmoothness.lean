@@ -1,6 +1,6 @@
 import Brent.Paper2.FieldModelGeometry
 import Brent.Paper2.BinaryOrbit.IndependentRelations
-import Brent.Atlas.ParameterRigidity
+import Brent.BinaryScheme.ParameterRigidity
 import Mathlib.RingTheory.Smooth.Basic
 import Mathlib.RingTheory.Smooth.Locus
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
@@ -586,7 +586,7 @@ theorem surjection_injective_of_full_jet
       change g (r (y i)) = g (z i)
       rw [hy i]
     rwa [he]
-  have hinj := Brent.Atlas.ParameterRigidity.injective_of_full_jet f hres' y hjet hdim
+  have hinj := Brent.BinaryScheme.ParameterRigidity.injective_of_full_jet f hres' y hjet hdim
   intro a b hab
   apply hinj
   change g (r a) = g (r b)

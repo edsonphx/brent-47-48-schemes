@@ -38,7 +38,7 @@ theorem active_mem (c : Fin 4) (s : Fin 12) : active c s ∈ support c := by
 
 theorem restrict_patch {R : Type*} (c : Fin 4) (p q : Dec R) :
     restrict c (patch (support c) p q) = restrict c q := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
     simp [restrict,patch,active_mem]
 
 theorem restrict_surface_active {K : Type*} [Field K] [CharZero K]
@@ -162,7 +162,7 @@ theorem specialParameter_map {K L : Type*} [Field K] [Field L]
 theorem restrictedPoint_map {K L : Type*} [Field K] [Field L]
     [CharZero K] [CharZero L] (f : K →+* L) (i : Fin 2) (c : Fin 4) :
     (restrictedPoint (K:=K) i c).map f = restrictedPoint (K:=L) i c := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
     simp [restrictedPoint,marked,restrict,point,Decomposition.map,eval_hom,specialParameter_map]
 
 section Germ
@@ -253,7 +253,7 @@ theorem family25_tensor (i : Fin 2) (c : Fin 4) (a b d : Entry) :
 theorem family25_residue (i : Fin 2) (c : Fin 4) :
     (family25 K i c).map (residue K 25) = restrictedPoint (K:=K) i c := by
   rw [family25,Decomposition.map_rescale,curveGerm_residue]
-  apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
     simp [Decomposition.rescale,scaleGerm_residue]
 
 theorem family25_base (i : Fin 2) (c : Fin 4) (x : RestrictedVariable) :

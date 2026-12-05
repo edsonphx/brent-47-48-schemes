@@ -1,7 +1,7 @@
 import Brent.Paper2.BinaryOrbit.FastRankFingerprint
 
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas
+open Brent.Paper2.BinaryScheme
 set_option maxRecDepth 10000
 set_option maxHeartbeats 0
 set_option Elab.async false

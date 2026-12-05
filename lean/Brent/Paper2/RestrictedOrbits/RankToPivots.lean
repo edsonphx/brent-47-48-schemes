@@ -1,6 +1,6 @@
 import Brent.Paper2.RestrictedOrbits.OrbitOpenImmersion
 import Brent.Paper2.Dimetrix.EmbeddingDimension
-import Brent.Atlas.ParameterRigidity
+import Brent.BinaryScheme.ParameterRigidity
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
 /-! The rank-552 bound on the actual 576-coordinate partial tensor
@@ -80,7 +80,7 @@ theorem formalScaling_tensor (r : SmallTable K) (a c e : Entry) :
 theorem formalScaling_residue (r : SmallTable K) :
     (formalScaling r).map MvPowerSeries.constantCoeff = r := by
   rw [formalScaling,Decomposition.map_rescale]
-  apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
     simp [Decomposition.rescale,Decomposition.map,formalUnit_residue]
 
 theorem formalScaling_pivot (i : Param) :
@@ -200,7 +200,7 @@ rank bound is supplied by the original partial tensor quotient. -/
 theorem maximalIdeal_eq_pivot_span
     (hr : 552 ≤ (Dimetrix.restrictedJacobian r).rank) :
     maximalIdeal (Dimetrix.RestrictedLocalRing r) = Ideal.span (Set.range (pivotLift b)) := by
-  apply Brent.Atlas.ParameterRigidity.generators_of_full_jet
+  apply Brent.BinaryScheme.ParameterRigidity.generators_of_full_jet
     (formalScalingPull r) (formalScalingPull_residue r) (pivotLift b)
   · intro i
     rw [pivotLift_pull,sub_self]

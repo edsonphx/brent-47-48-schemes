@@ -1,4 +1,4 @@
-import Brent.Paper2.Atlas.OrbitParameterRigidity
+import Brent.Paper2.BinaryScheme.OrbitParameterRigidity
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import Mathlib.Algebra.Ring.Hom.InjSurj
 
@@ -8,7 +8,7 @@ and a useful comparison lemma for a selected independent equation system.
 No coefficient field in the source of the comparison is required. -/
 namespace Brent.Paper2.BinaryOrbit
 open IsLocalRing Brent.Formal
-open Brent.Paper2.Atlas Brent.Paper2.Orbit Brent.Paper2.GermFamily
+open Brent.Paper2.BinaryScheme Brent.Paper2.Orbit Brent.Paper2.GermFamily
 open scoped BigOperators
 
 noncomputable section
@@ -36,7 +36,7 @@ theorem surjection_injective_of_full_jet
       change g (r (y i)) = g (z i)
       rw [hy i]
     rwa [he]
-  have hinj := Brent.Atlas.ParameterRigidity.injective_of_full_jet f hres' y hjet hdim
+  have hinj := Brent.BinaryScheme.ParameterRigidity.injective_of_full_jet f hres' y hjet hdim
   intro a b hab
   apply hinj
   change g (r a) = g (r b)
@@ -96,7 +96,7 @@ theorem binary_orbit_series_injective {K : Type} [Field K]
     (f : ZMod 2 →+* K) (p : BinaryPoint) :
     ∃ g : BinaryLocalOver f p →+* MvPowerSeries (Fin 139) K, Function.Injective g := by
   obtain ⟨g,hres,y,hy⟩ := binary_full_jet f p
-  exact ⟨g,Brent.Atlas.ParameterRigidity.injective_of_full_jet g hres y hy
+  exact ⟨g,Brent.BinaryScheme.ParameterRigidity.injective_of_full_jet g hres y hy
     (binary_cotangent_bound f p)⟩
 
 theorem binary_local_domain {K : Type} [Field K] (f : ZMod 2 →+* K) (p : BinaryPoint) :

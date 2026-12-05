@@ -5,7 +5,7 @@ import Brent.FamilyTangents
 /-! The universal ordered Brent point and its functorial evaluation over
 arbitrary coefficient rings. This is the same equation quotient as
 Brent.CoordinateRing, not a reduced solution variety. -/
-namespace Brent.Atlas
+namespace Brent.BinaryScheme
 open MvPolynomial
 open scoped BigOperators
 
@@ -94,4 +94,4 @@ theorem hom_ext (f g : CoordinateRing R α ι →+* S)
   · exact hx
 
 end Universal
-end Brent.Atlas
+end Brent.BinaryScheme

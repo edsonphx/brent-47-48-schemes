@@ -136,7 +136,7 @@ theorem pivotMark_constants :
   exact evaluate_C _ _ _ _ _ _ c
 
 theorem pivotMark_table : (pivotTable p).map (pivotMark p hq) = q := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · change pivotMark p hq (pivotBase p (Ideal.Quotient.mk _ (X (s,.u,a)))) = q.u s a
     rw [pivotMark_base]
     exact evaluate_X _ _ _ _ _ _ _
@@ -153,7 +153,7 @@ theorem normalize_already_fixed {R : Type*} [CommRing R]
     (hp : UnitPivots p d) : normalize p f d hp = d := by
   let g : Scale S R := (fun _ => 1,fun _ => 1)
   have he : act S g d = d := by
-    apply Brent.Atlas.decomposition_ext <;> funext s a <;>
+    apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;>
       by_cases hs : s ∈ S <;>
       simp [act,g,extend,hs,Decomposition.rescale]
   let hu := act_unitPivots p g d hp

@@ -1,5 +1,5 @@
 import Brent.Paper2.BinaryOrbit.ActualSymmetryClassification
-import Brent.Paper2.Atlas.RamifiedObstruction
+import Brent.Paper2.BinaryScheme.RamifiedObstruction
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! The catalogue transport theorem for actual explicit binary symmetry
@@ -7,7 +7,7 @@ witnesses. The coefficient-ring construction works before taking any
 reduced structure, and a lift of a vertex matrix need not be unimodular
 over Z: invertibility in the local coefficient ring suffices. -/
 namespace Brent.Paper2.Vectrix.Catalogue
-open Brent.Atlas Brent.Paper2.Atlas Brent.Paper2.BinaryOrbit MvPolynomial
+open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit MvPolynomial
 
 noncomputable section
 abbrev BinaryTable := Decomposition (ZMod 2) Vertex Term47
@@ -137,7 +137,7 @@ private theorem discrete_mark_comp
     (hv : G.vars = g.vars) (d : BinaryTable) (hd : d.Solves) :
     (mark rho f d hd).comp G.coordinateEquiv.toRingHom =
       mark rho f (g.pullPoint d) (g.pullPoint_solves d hd) := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro c
     change mark rho f d hd (G.coordinateEquiv (Ideal.Quotient.mk _ (C c))) = _
     rw [G.coordinateEquiv_mk,rename_C]
@@ -222,7 +222,7 @@ theorem matched_lift_two_eq_zero (p : BinaryPoint) (q : BinaryTable)
   obtain ⟨E,hE⟩ := actualEquivalence_mark_comp rho f hunit h (binary_solves p) hq
   let v : CR R →+* R := evaluate (RingHom.id R) D hD
   have hv : rho.comp v = mark rho f q hq := by
-    apply Brent.Atlas.hom_ext
+    apply Brent.BinaryScheme.hom_ext
     · intro c
       simp [v,mark,RingHom.comp_apply]
     · intro x

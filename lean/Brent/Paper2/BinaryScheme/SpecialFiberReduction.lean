@@ -1,4 +1,4 @@
-import Brent.Paper2.Atlas.IntegralRegularityBridge
+import Brent.Paper2.BinaryScheme.IntegralRegularityBridge
 import Mathlib.RingTheory.Localization.Ideal
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
@@ -6,8 +6,8 @@ import Mathlib.RingTheory.Ideal.Quotient.Operations
 including the localization at each binary mark. The inverse on the
 coordinate quotient is constructed from the universal point, so no
 reducedness or injectivity of localization is presumed. -/
-namespace Brent.Paper2.Atlas
-open Brent.Atlas MvPolynomial IsLocalRing
+namespace Brent.Paper2.BinaryScheme
+open Brent.BinaryScheme MvPolynomial IsLocalRing
 
 noncomputable section
 abbrev BinaryCoordinateRing := CoordinateRing (ZMod 2) Vertex Term47
@@ -77,7 +77,7 @@ private theorem mk_binary_int (z : Int) :
 
 theorem fiberBack_comp_reduce :
     fiberBack.comp reduceCoordinate = Ideal.Quotient.mk twoIdeal := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro z
     rw [RingHom.comp_apply, reduceCoordinate_C, map_intCast, mk_int, map_intCast]
   · intro x
@@ -85,7 +85,7 @@ theorem fiberBack_comp_reduce :
 
 theorem reducedQuotientMap_comp_back :
     reducedQuotientMap.comp fiberBack = RingHom.id BinaryCoordinateRing := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro b
     obtain ⟨z,rfl⟩ := ZMod.intCast_surjective b
     rw [RingHom.comp_apply, fiberBack_C, map_intCast, RingHom.id_apply, mk_binary_int]
@@ -116,7 +116,7 @@ abbrev integralPrime (p : BinaryPoint) := RingHom.ker (integralMark p)
 
 theorem evaluation_reduce (p : BinaryPoint) :
     (pointEvaluation (binary p) (binary_solves p)).comp reduceCoordinate = integralMark p := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro z
     rw [RingHom.comp_apply, reduceCoordinate_C, map_intCast, integralMark, evaluate_C]
     rfl
@@ -212,4 +212,4 @@ theorem integral_binary_regular (p : BinaryPoint) :
     (localReduce_kernel p)
 
 end
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

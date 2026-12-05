@@ -6,7 +6,7 @@ Only two fixed 16-element vector coding facts need finite verification;
 the arbitrary-matrix correctness theorem is algebraic. -/
 namespace Brent.Paper2.BinaryOrbit
 
-open Brent.Paper2.Atlas
+open Brent.Paper2.BinaryScheme
 open scoped BigOperators
 
 def vectorCode (v : Vertex → ZMod 2) : Nat :=

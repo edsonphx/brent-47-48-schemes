@@ -1,8 +1,8 @@
 import Brent.Paper2.Vectrix.OriginalCertificate
 import Brent.Paper2.Vectrix.ScalarKernel
 
-#print axioms Brent.Atlas.ConnectedAction.schemeIso
-#print axioms Brent.Atlas.ConnectedAction.pointLocalEquiv
+#print axioms Brent.BinaryScheme.ConnectedAction.schemeIso
+#print axioms Brent.BinaryScheme.ConnectedAction.pointLocalEquiv
 #print axioms Brent.Paper2.Vectrix.rawEquivalent_marked
 #print axioms Brent.Paper2.Vectrix.catalogue_marked
 #print axioms Brent.Paper2.Vectrix.accurate_marked

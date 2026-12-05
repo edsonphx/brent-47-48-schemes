@@ -1,11 +1,11 @@
-import Brent.Paper2.Atlas.BinaryGeometry
+import Brent.Paper2.BinaryScheme.BinaryGeometry
 import Brent.Paper2.Orbit.CoefficientKernel
 
 /-! The numbered orbit generators span the *entire* binary tangent
 kernel, and the differential of the 142-dimensional connected group
 parameter space has nullity three. The same declarations apply over
 every field extension, without new numerical elimination. -/
-namespace Brent.Paper2.Atlas
+namespace Brent.Paper2.BinaryScheme
 open Brent.Paper2.Orbit
 open scoped BigOperators
 
@@ -87,4 +87,4 @@ theorem binaryOver_tangent_lifts (p : BinaryPoint) (v : Variable Vertex Term47 ‚
   rw [‚Üê binaryOver_tangent_eq_orbit f p] at hm
   exact hm
 
-end Brent.Paper2.Atlas
+end Brent.Paper2.BinaryScheme

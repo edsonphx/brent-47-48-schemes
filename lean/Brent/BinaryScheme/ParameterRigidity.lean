@@ -8,7 +8,7 @@ of a Noetherian marked local ring. This is an alternative to importing
 a regular-local-domain theorem, which is not available in the pinned
 regular-local-ring module. The proof uses actual monomials, Nakayama
 and Krull intersection. No coefficient field in A is assumed. -/
-namespace Brent.Atlas.ParameterRigidity
+namespace Brent.BinaryScheme.ParameterRigidity
 open IsLocalRing MvPowerSeries Finsupp Brent.Formal
 open scoped BigOperators
 
@@ -217,4 +217,4 @@ theorem injective_of_full_jet
   injective_of_generators f hres y hb (generators_of_full_jet f hres y hb hdim)
 
 end
-end Brent.Atlas.ParameterRigidity
+end Brent.BinaryScheme.ParameterRigidity

@@ -1,9 +1,9 @@
-import Brent.Atlas.ConnectedSymmetry
+import Brent.BinaryScheme.ConnectedSymmetry
 
 /-! VECTRIX: actual coordinate and marked-local-ring transport.
 This module deliberately does not alter the shared import graph.
 All declarations are source candidates until kernel checked. -/
-namespace Brent.Atlas
+namespace Brent.BinaryScheme
 open AlgebraicGeometry CategoryTheory MvPolynomial
 
 section Generic
@@ -49,7 +49,7 @@ variable {k α ι : Type*} [Field k] [Fintype α] [DecidableEq α] [Fintype ι]
 is precisely the original quotient evaluation. -/
 theorem evaluate_id_eq_pointEvaluation (d : Decomposition k α ι) (hd : d.Solves) :
     evaluate (RingHom.id k) d hd = pointEvaluation d hd := by
-  apply Brent.Atlas.hom_ext
+  apply Brent.BinaryScheme.hom_ext
   · intro a
     rw [evaluate_C]
     simp [pointEvaluation]
@@ -73,4 +73,4 @@ noncomputable def ConnectedAction.pointLocalEquiv
   markedLocalEquiv g.coordinateEquiv _ _ (g.pointEvaluation_comp d hd)
 
 end Connected
-end Brent.Atlas
+end Brent.BinaryScheme

@@ -5,7 +5,7 @@ import Brent.Paper2.Caldrix.Transverse.TwoChecks
 differential. This does not identify the four chart velocities with
 the full restricted core kernel; that is a separate audit obligation. -/
 namespace Brent.Paper2.Caldrix.Transverse
-open Brent Brent.Paper2.Early.Helios Brent.Paper2.Atlas
+open Brent Brent.Paper2.Early.Helios Brent.Paper2.BinaryScheme
 
 noncomputable section
 

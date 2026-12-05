@@ -8,7 +8,7 @@ uses the repository's contragredient convention for U,V and W.
 It also transports a basic open at a representative to every point
 of its actual connected orbit. -/
 namespace Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Atlas
+open Brent.Paper2.BinaryScheme
 noncomputable section
 
 section Composition
@@ -19,7 +19,7 @@ theorem basis_comp (d : Decomposition R Vertex Term47)
     (P Q T P' Q' T' : (M (R:=R))ˣ) :
     (d.changeBasis P Q T).changeBasis P' Q' T' =
       d.changeBasis (P*P') (Q*Q') (T*T') := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · change (P'.val.transpose * (P.val.transpose *
       (fun i j => d.u s (i,j)) * Q.inv.transpose) * Q'.inv.transpose) a.1 a.2 =
         ((P.val*P'.val).transpose * (fun i j => d.u s (i,j)) *
@@ -43,7 +43,7 @@ theorem rescale_comp (d : Decomposition R Vertex Term47)
     (l m l' m' : Term47 → Rˣ) :
     (d.rescale l m).rescale l' m' =
       d.rescale (fun s => l s * l' s) (fun s => m s * m' s) := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · change (l' s).val*((l s).val*d.u s a) = ((l s).val*(l' s).val)*d.u s a
     ring
   · change (m' s).val*((m s).val*d.v s a) = ((m s).val*(m' s).val)*d.v s a
@@ -56,7 +56,7 @@ theorem rescale_basis_comm (d : Decomposition R Vertex Term47)
     (l m : Term47 → Rˣ) (P Q T : (M (R:=R))ˣ) :
     (d.rescale l m).changeBasis P Q T =
       (d.changeBasis P Q T).rescale l m := by
-  apply Brent.Atlas.decomposition_ext <;> funext s a
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a
   · change (P.val.transpose * ((l s).val •
       (fun i j => d.u s (i,j) : Matrix Vertex Vertex R)) * Q.inv.transpose) a.1 a.2 =
         (l s).val*(P.val.transpose * (fun i j => d.u s (i,j)) * Q.inv.transpose) a.1 a.2
@@ -73,7 +73,7 @@ theorem rescale_basis_comm (d : Decomposition R Vertex Term47)
     rw [Matrix.mul_smul,Matrix.smul_mul]
     rfl
 
-abbrev Action := Brent.Atlas.ConnectedAction R Vertex Term47
+abbrev Action := Brent.BinaryScheme.ConnectedAction R Vertex Term47
 
 private theorem matrix_units_id (u : (Matrix Vertex Vertex R)ˣ) :
     Units.map (RingHom.id R).mapMatrix.toMonoidHom u = u := by
@@ -89,13 +89,13 @@ private theorem scalar_units_id (u : Rˣ) :
 theorem act_id (g : Action (R:=R)) (d : Decomposition R Vertex Term47) :
     g.act (RingHom.id R) d =
       (d.changeBasis g.P g.Q g.T).rescale g.l g.m := by
-  simp only [Brent.Atlas.ConnectedAction.act,matrix_units_id,scalar_units_id]
+  simp only [Brent.BinaryScheme.ConnectedAction.act,matrix_units_id,scalar_units_id]
 
 theorem unact_id (g : Action (R:=R)) (d : Decomposition R Vertex Term47) :
     g.unact (RingHom.id R) d =
       (d.rescale (fun s => (g.l s)⁻¹) (fun s => (g.m s)⁻¹)).changeBasis
         g.P⁻¹ g.Q⁻¹ g.T⁻¹ := by
-  simp only [Brent.Atlas.ConnectedAction.unact,matrix_units_id,scalar_units_id]
+  simp only [Brent.BinaryScheme.ConnectedAction.unact,matrix_units_id,scalar_units_id]
 
 def composeAction (g h : Action (R:=R)) : Action (R:=R) :=
   ⟨g.P*h.P,g.Q*h.Q,g.T*h.T,fun s => g.l s*h.l s,fun s => g.m s*h.m s⟩
@@ -119,7 +119,7 @@ theorem identityAction_act (d : Decomposition R Vertex Term47) :
   rw [act_id]
   change (d.changeBasis 1 1 1).rescale (fun _ => 1) (fun _ => 1) = d
   rw [Decomposition.changeBasis_identity]
-  apply Brent.Atlas.decomposition_ext <;> funext s a <;> simp [Decomposition.rescale]
+  apply Brent.BinaryScheme.decomposition_ext <;> funext s a <;> simp [Decomposition.rescale]
 
 /-- The orbit of a single genuine connected-action element, with no
 tangent or formal-parameter relaxation. -/
