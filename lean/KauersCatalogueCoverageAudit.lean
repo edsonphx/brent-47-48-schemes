@@ -1,4 +1,4 @@
-import Brent.Paper2.SourceProvenance.Kauers.CatalogueSnapshot
+import Brent.Paper2.SourceProvenance.Kauers.X47Snapshot
 
 /-! Source audit only; a successful kernel run is still required. -/
 #print axioms Brent.Paper2.CatalogueExtension.reordered_equivalent
@@ -37,3 +37,8 @@ import Brent.Paper2.SourceProvenance.Kauers.CatalogueSnapshot
 #print axioms Brent.Paper2.CatalogueExtension.original47_source_no_lift
 #print axioms Brent.Paper2.CatalogueExtension.x47_ordered_no_lift
 #print axioms Brent.Paper2.CatalogueExtension.x47_normalized_no_lift
+
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotCoverage
+#print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_extension
+#print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_no_lift
+#print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_integral_geometry
