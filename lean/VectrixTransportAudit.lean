@@ -1,4 +1,4 @@
-import Brent.Paper2.Vectrix.CatalogueTransport
+import Brent.Paper2.Vectrix.OriginalCertificate
 import Brent.Paper2.Vectrix.ScalarKernel
 
 #print axioms Brent.Atlas.ConnectedAction.schemeIso
@@ -10,3 +10,6 @@ import Brent.Paper2.Vectrix.ScalarKernel
 #print axioms Brent.Paper2.Vectrix.gaugeVec_independent
 #print axioms Brent.Paper2.Vectrix.dps48_orbit_rank
 #print axioms Brent.Paper2.Vectrix.dps48_orbit_kernel_dimension
+
+#print axioms Brent.Paper2.Vectrix.OriginalCertificate.original_factor_equalities
+#print axioms Brent.Paper2.Vectrix.OriginalCertificate.original_marked_local_equivalence

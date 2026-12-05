@@ -45,7 +45,9 @@ theorem normalized_pairTrace (table : Array Int) (c : Rat)
   rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,Matrix.trace_smul]
   change (c⁻¹*c⁻¹) * pairTrace (cycRaw table) s t m = _
   rw [pairTrace_cast]
-  simp [div_eq_mul_inv,pow_two,mul_comm,mul_inv_rev₀]
+  by_cases hc : c = 0
+  · simp [hc]
+  · field_simp [hc] <;> ring
 
 theorem normalized_absTrace (table : Array Int) (c : Int)
     (s t : Fin 48) (m : Fin 3) :
@@ -61,10 +63,10 @@ theorem hasB_of_integer (table : Array Int) (c bound : Int) (hc : 0 < c)
   constructor
   · obtain ⟨s,t,m,hst,he⟩ := hex
     refine ⟨s,t,m,hst,?_⟩
-    rw [normalized_absTrace,he]
+    rw [normalized_absTrace table c hc s t m,he]
   · intro z hz
     obtain ⟨s,t,m,hst,rfl⟩ := hz
-    rw [normalized_absTrace]
+    rw [normalized_absTrace table c hc s t m]
     apply div_le_div_of_nonneg_right _ (sq_nonneg _)
     exact_mod_cast hle s t m hst
 

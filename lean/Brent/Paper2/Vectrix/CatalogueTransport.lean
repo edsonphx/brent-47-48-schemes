@@ -62,8 +62,7 @@ private theorem third_scale (l : Term48 → Fin 3 → Rat)
   rw [Fin.prod_univ_three] at h
   have h0 := scalar_nonzero l hl s 0
   have h1 := scalar_nonzero l hl s 1
-  field_simp [h0,h1]
-  nlinarith [h]
+  field_simp [h0,h1] <;> nlinarith [h]
 
 private theorem id_matrix_unit (P : Mˣ) :
     Units.map (RingHom.id Rat).mapMatrix.toMonoidHom P = P := by
@@ -86,13 +85,11 @@ theorem connected_cyc (G : Fin 3 → Mˣ) (l : Term48 → Fin 3 → Rat)
   · ext i j
     change l s 0 * (((G 0 : M).transpose).transpose *
       (fun i j => d.u s (i,j)) * ((↑(G 1)⁻¹ : M).transpose).transpose) i j = _
-    rw [Matrix.transpose_transpose, Matrix.transpose_transpose]
-    rfl
+    rw [Matrix.transpose_transpose, Matrix.transpose_transpose] <;> rfl
   · ext i j
     change l s 1 * (((G 1 : M).transpose).transpose *
       (fun i j => d.v s (i,j)) * ((↑(G 2)⁻¹ : M).transpose).transpose) i j = _
-    rw [Matrix.transpose_transpose, Matrix.transpose_transpose]
-    rfl
+    rw [Matrix.transpose_transpose, Matrix.transpose_transpose] <;> rfl
   · have hthird := third_scale l hl s
     have hmat :
         ((G 2 : M) * cyc d s 2 * ↑(G 0)⁻¹) =
