@@ -34,17 +34,57 @@ theorem entry_patch (S : Finset Terms) (P Q : Dec K) (a b c : Entry) :
   intro s hs
   by_cases h : s ∈ S <;> simp [patch, term, h] <;> ring
 
-theorem patch_eq (S : Finset Terms) (P Q : Dec K)
-    (hu : ∀ s a, s ∉ S → Q.u s a = P.u s a)
-    (hv : ∀ s a, s ∉ S → Q.v s a = P.v s a)
-    (hw : ∀ s a, s ∉ S → Q.w s a = P.w s a) : patch S P Q = Q := by
+theorem point_eq (P Q : Dec K)
+    (hu : ∀ s a, P.u s a = Q.u s a)
+    (hv : ∀ s a, P.v s a = Q.v s a)
+    (hw : ∀ s a, P.w s a = Q.w s a) : P = Q := by
   cases P with
   | mk pu pv pw =>
     cases Q with
     | mk qu qv qw =>
-      unfold patch
-      congr 1 <;> funext s a <;> by_cases hs : s ∈ S <;>
-        simp_all [patch]
+      have eu : pu = qu := funext (fun s => funext (hu s))
+      have ev : pv = qv := funext (fun s => funext (hv s))
+      have ew : pw = qw := funext (fun s => funext (hw s))
+      cases eu
+      cases ev
+      cases ew
+      rfl
+
+theorem patch_eq (S : Finset Terms) (P Q : Dec K)
+    (hu : ∀ s a, s ∉ S → Q.u s a = P.u s a)
+    (hv : ∀ s a, s ∉ S → Q.v s a = P.v s a)
+    (hw : ∀ s a, s ∉ S → Q.w s a = P.w s a) : patch S P Q = Q := by
+  apply point_eq
+  · intro s a
+    by_cases hs : s ∈ S
+    · simp [patch, hs]
+    · simp [patch, hs, hu s a hs]
+  · intro s a
+    by_cases hs : s ∈ S
+    · simp [patch, hs]
+    · simp [patch, hs, hv s a hs]
+  · intro s a
+    by_cases hs : s ∈ S
+    · simp [patch, hs]
+    · simp [patch, hs, hw s a hs]
+
+theorem patch_eq_base (S : Finset Terms) (P Q : Dec K)
+    (hu : ∀ s a, s ∈ S → Q.u s a = P.u s a)
+    (hv : ∀ s a, s ∈ S → Q.v s a = P.v s a)
+    (hw : ∀ s a, s ∈ S → Q.w s a = P.w s a) : patch S P Q = P := by
+  apply point_eq
+  · intro s a
+    by_cases hs : s ∈ S
+    · simp [patch, hs, hu s a hs]
+    · simp [patch, hs]
+  · intro s a
+    by_cases hs : s ∈ S
+    · simp [patch, hs, hv s a hs]
+    · simp [patch, hs]
+  · intro s a
+    by_cases hs : s ∈ S
+    · simp [patch, hs, hw s a hs]
+    · simp [patch, hs]
 
 theorem partial_eq_of_exact (S : Finset Terms) (P Q : Dec K)
     (hp : P.Solves) (hq : Q.Solves) (hf : patch S P Q = Q) :

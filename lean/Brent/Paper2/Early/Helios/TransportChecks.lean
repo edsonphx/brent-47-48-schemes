@@ -88,6 +88,24 @@ theorem fixedFactor {K : Type*} [Field K] (h : K) (D C : Family)
   field_simp [hd, hc]
   linear_combination hz
 
+/-- Integer equality of the actual chart factors at h=0 and D(2). -/
+def zeroAnchorCheck (D C : Family) (F G : Entry → Terms → Coeffs)
+    (s : Terms) (a : Entry) : Bool :=
+  decide (eval (0 : ℤ) (G a s) * eval (2 : ℤ) D.den =
+    eval (2 : ℤ) (F a s) * eval (0 : ℤ) C.den)
+
+theorem zeroAnchorFactor {K : Type*} [Field K] (D C : Family)
+    (F G : Entry → Terms → Coeffs) (s : Terms) (a : Entry)
+    (hd : eval (2 : K) D.den ≠ 0) (hc : eval (0 : K) C.den ≠ 0)
+    (hf : zeroAnchorCheck D C F G s a = true) :
+    eval (0 : K) (G a s) / eval (0 : K) C.den =
+      eval (2 : K) (F a s) / eval (2 : K) D.den := by
+  have hz : eval (0 : ℤ) (G a s) * eval (2 : ℤ) D.den =
+      eval (2 : ℤ) (F a s) * eval (0 : ℤ) C.den := of_decide_eq_true hf
+  have hk := congrArg (fun z : ℤ => (z : K)) hz
+  simp only [Int.cast_mul, eval_intCast, Int.cast_ofNat, Int.cast_zero] at hk
+  exact (div_eq_div_iff hc hd).2 hk
+
 inductive Weight where
   | one | tOverTwo | twoOverT
   deriving DecidableEq
