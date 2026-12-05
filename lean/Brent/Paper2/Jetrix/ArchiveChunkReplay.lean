@@ -39,19 +39,33 @@ theorem decodeChunk_getD (width word : Nat) (k : Fin 384) :
   simp only [decodeChunk, Array.getD_eq_getD_getElem?, List.getElem?_toArray,
     decodeChunkList_get width 384 word k.val k.isLt, Option.getD_some]
 
+/-- All-zero packed words represent exactly 384 zero coordinates.
+Keep an empty array rather than constructing 384 zero list cells
+and their array; the existing accessor's zero fallback is exact. -/
+def decodeNonzeroChunk (width word : Nat) : Array Int :=
+  if word = 0 then #[] else decodeChunk width word
+
+theorem decodeNonzeroChunk_getD (width word : Nat) (k : Fin 384) :
+    (decodeNonzeroChunk width word).getD k.val 0 =
+      decodeSigned ((word >>> (width*k.val)) % (2^width)) := by
+  by_cases h : word = 0
+  · subst word
+    simp [decodeNonzeroChunk, decodeSigned]
+  · rw [decodeNonzeroChunk, if_neg h, decodeChunk_getD]
+
 /-- A zero-weight row need not be decoded. The equality proof below
 covers arbitrary plans, including ones that retain zero-weight rows. -/
 def archiveChunkRows (w : NodePlan) (d : Degree) (ch : Fin 6) :
     Array (Array Int) :=
   Array.ofFn (fun i : Fin (words d.val).length =>
     if w.weightAt d i = 0 then #[] else
-      decodeChunk (storageWidth d.val) (archiveWord d.val i.val ch.val))
+      decodeNonzeroChunk (storageWidth d.val) (archiveWord d.val i.val ch.val))
 
 theorem archiveChunkRows_getD (w : NodePlan) (d : Degree) (ch : Fin 6)
     (i : Fin (words d.val).length) :
     (archiveChunkRows w d ch).getD i.val #[] =
       if w.weightAt d i = 0 then #[] else
-        decodeChunk (storageWidth d.val) (archiveWord d.val i.val ch.val) := by
+        decodeNonzeroChunk (storageWidth d.val) (archiveWord d.val i.val ch.val) := by
   simp only [archiveChunkRows, Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
     dif_pos i.isLt, Option.getD_some]
 
@@ -85,7 +99,7 @@ theorem archiveChunkFactorRow_getD (w : NodePlan) (d : Degree)
   rw [archiveChunkRows_getD]
   by_cases hz : w.weightAt d i = 0
   · simp [hz]
-  · rw [if_neg hz, decodeChunk_getD]
+  · rw [if_neg hz, decodeNonzeroChunk_getD]
     have hk := k.isLt
     have hdiv : (384*ch.val+k.val)/384 = ch.val := by omega
     have hmod : (384*ch.val+k.val)%384 = k.val := by omega
@@ -147,5 +161,6 @@ theorem archiveReplayRows_eq (c : JetRows) (w : NodePlan)
 end Brent.Paper2.Jetrix
 
 #print axioms Brent.Paper2.Jetrix.decodeChunkList_get
+#print axioms Brent.Paper2.Jetrix.decodeNonzeroChunk_getD
 #print axioms Brent.Paper2.Jetrix.archiveChunkFactorRow_getD
 #print axioms Brent.Paper2.Jetrix.archiveReplayRows_eq
