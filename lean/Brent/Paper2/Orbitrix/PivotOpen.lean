@@ -156,17 +156,19 @@ theorem normalize_already_fixed {R : Type*} [CommRing R]
     apply Brent.Atlas.decomposition_ext <;> funext s a <;>
       by_cases hs : s ∈ S <;>
       simp [act,g,extend,hs,Decomposition.rescale]
-  have h := normalize_of_normalized p f g d hf (he.symm ▸ hp)
-  rw [he] at h
-  exact h
+  let hu := act_unitPivots p g d hp
+  have h := normalize_of_normalized p f g d hf hu
+  exact (normalize_congr p rfl he hu hp).symm.trans h
 
 theorem normalizedTable_mark : (normalizedTable p).map (pivotMark p hq) = q := by
   have he := normalize_map p (pivotConstants p) (pivotMark p hq)
     (pivotTable p) (pivotTable_fixes p) (pivotTable_unitPivots p)
   change (normalizedTable p).map (pivotMark p hq) = _ at he
-  rw [pivotMark_constants,pivotMark_table] at he
-  rw [he]
-  exact normalize_already_fixed p (RingHom.id K) q (fun _ _ => rfl) _
+  let hu : UnitPivots p q := fun s =>
+    ⟨isUnit_iff_ne_zero.mpr (p.u_ne s),isUnit_iff_ne_zero.mpr (p.v_ne s)⟩
+  exact he.trans ((normalize_congr p (pivotMark_constants p hq)
+    (pivotMark_table p hq) _ hu).trans
+    (normalize_already_fixed p (RingHom.id K) q (fun _ _ => rfl) hu))
 
 theorem normalizeHom_mark :
     (pivotMark p hq).comp (normalizeHom p) = mark q (sliceFixed p) hq := by
