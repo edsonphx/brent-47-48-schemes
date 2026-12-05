@@ -60,7 +60,7 @@ def centeredFiniteComparison
     (c : A) (n : Nat)
     (hc : RingHom.ker f = Ideal.span {c^n})
     (s : MvPowerSeries (Variable Vertex Term48) A) :
-    centeredFiniteComparison f hf q hq c n hc
+    centeredFiniteComparison f hf q c n hc
       (Ideal.Quotient.mk _
         (Ideal.Quotient.mk (idealAt q) s)) =
       Ideal.Quotient.mk _
@@ -96,6 +96,15 @@ theorem oddPrime_centered_finite (p : Nat) [Fact p.Prime]
     (p : IntegralPrimeModels.LocalIntegers p) (n+1)
     (MixedAdicCoefficientComparison.local_kernel_span p (n+1))
 
+theorem localPoint_three_eq :
+    IntegralPrimeModels.localPoint 3 (by decide) = Integral.dpsR0 := by
+  unfold IntegralPrimeModels.localPoint Integral.dpsR0
+  have hu : (IntegralPrimeModels.sixteen_unit 3 (by decide)).unit =
+      Integral.unit16.unit := by
+    apply Units.ext
+    rfl
+  rw [hu]
+
 /-- The concrete prime-three instance, with the original marked
 integral DPS48 solution and no auxiliary unit-minor assumption. -/
 theorem actual_three_centered_finite (n : Nat) :
@@ -109,9 +118,8 @@ theorem actual_three_centered_finite (n : Nat) :
             (idealAt (Integral.dpsR0.map
               (PrimePowerCoefficientComparison.localReduction 3 (n+1))))) := by
   letI : Fact (Nat.Prime 3) := ⟨by norm_num⟩
-  simpa only [IntegralPrimeModels.localPoint, IntegralPrimeModels.sixteen_unit,
-    Integral.dpsR0, Integral.unit16] using
-    oddPrime_centered_finite 3 (by decide) n
+  rw [← localPoint_three_eq]
+  exact oddPrime_centered_finite 3 (by decide) n
 
 end
 end Brent.Paper2.IntegralLocalCompletion
