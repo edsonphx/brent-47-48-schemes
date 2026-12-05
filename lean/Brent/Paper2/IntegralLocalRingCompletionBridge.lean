@@ -34,6 +34,80 @@ abbrev P := IntegralPolynomial
 abbrev S := IntegralSeries
 abbrev E : Ideal P := centeredPolynomialIdeal Integral.dpsR0
 
+local instance markIdeal_isMaximal_inst : markIdeal.IsMaximal :=
+  markIdeal_isMaximal
+
+/-- Translation by the stored integral point, with inverse translation. -/
+def centeredPolynomialEvalInv (q : Decomposition Integral.R0 Vertex Term48) :
+    P →+* P :=
+  MvPolynomial.eval₂Hom (MvPolynomial.C : Integral.R0 →+* P)
+    (fun x => MvPolynomial.X x - MvPolynomial.C (q.coordinates x))
+
+theorem centeredPolynomialEval_left_inv
+    (q : Decomposition Integral.R0 Vertex Term48) :
+    (centeredPolynomialEvalInv q).comp (centeredPolynomialEval q) =
+      RingHom.id P := by
+  apply MvPolynomial.ringHom_ext
+  · intro a
+    simp [centeredPolynomialEvalInv, centeredPolynomialEval]
+  · intro x
+    simp [centeredPolynomialEvalInv, centeredPolynomialEval]
+
+theorem centeredPolynomialEval_right_inv
+    (q : Decomposition Integral.R0 Vertex Term48) :
+    (centeredPolynomialEval q).comp (centeredPolynomialEvalInv q) =
+      RingHom.id P := by
+  apply MvPolynomial.ringHom_ext
+  · intro a
+    simp [centeredPolynomialEvalInv, centeredPolynomialEval]
+  · intro x
+    simp [centeredPolynomialEvalInv, centeredPolynomialEval]
+
+/-- The centered polynomial substitution is an actual polynomial-ring
+automorphism, not just a formal-series coordinate change. -/
+noncomputable def centeredPolynomialEquiv
+    (q : Decomposition Integral.R0 Vertex Term48) : P ≃+* P :=
+  RingEquiv.ofBijective (centeredPolynomialEval q) (by
+    constructor
+    · intro a b hab
+      have ha := congrArg (fun f : P →+* P => f a)
+        (centeredPolynomialEval_left_inv q)
+      have hb := congrArg (fun f : P →+* P => f b)
+        (centeredPolynomialEval_left_inv q)
+      simp only [RingHom.comp_apply, RingHom.id_apply] at ha hb
+      calc
+        a = centeredPolynomialEvalInv q (centeredPolynomialEval q a) := ha.symm
+        _ = centeredPolynomialEvalInv q (centeredPolynomialEval q b) :=
+          congrArg (centeredPolynomialEvalInv q) hab
+        _ = b := hb
+    · intro p
+      refine ⟨centeredPolynomialEvalInv q p, ?_⟩
+      have hp := congrArg (fun f : P →+* P => f p)
+        (centeredPolynomialEval_right_inv q)
+      simpa only [RingHom.comp_apply, RingHom.id_apply] using hp)
+
+/-- The original marked point ideal before translating the polynomial
+coordinates. -/
+def originalMarkIdeal (q : Decomposition Integral.R0 Vertex Term48) : Ideal P :=
+  RingHom.ker (markPolynomial.comp (centeredPolynomialEval q))
+
+theorem originalMarkIdeal_eq_comap
+    (q : Decomposition Integral.R0 Vertex Term48) :
+    originalMarkIdeal q = Ideal.comap (centeredPolynomialEval q) markIdeal := by
+  rfl
+
+theorem centeredPolynomialIdeal_eq_map_brentIdeal :
+    E = (Brent.brentIdeal Integral.R0 Vertex Term48).map
+      (centeredPolynomialEval Integral.dpsR0) := by
+  rw [E, centeredPolynomialIdeal, Brent.brentIdeal, Ideal.map_span, ← Set.range_comp]
+  rfl
+
+theorem centeredPolynomialEquiv_map_originalMarkIdeal :
+    (originalMarkIdeal Integral.dpsR0).map
+      (centeredPolynomialEquiv Integral.dpsR0).toRingHom = markIdeal := by
+  rw [originalMarkIdeal_eq_comap]
+  exact Ideal.map_comap_of_surjective _ (centeredPolynomialEquiv Integral.dpsR0).surjective
+
 /-- The ambient polynomial local ring at the translated DPS48 mark. -/
 abbrev AmbientLocal := Localization.AtPrime markIdeal
 
