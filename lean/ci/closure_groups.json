@@ -2401,5 +2401,77 @@
       "BrentAxiomAudit"
     ],
     "audits": []
+  },
+  {
+    "name": "atlas-ordered-symmetry",
+    "targets": [
+      "Brent.Atlas.ConnectedSymmetry"
+    ],
+    "audits": [
+      "AtlasOrderedSymmetryAudit"
+    ]
+  },
+  {
+    "name": "atlas-binary-tangent",
+    "targets": [
+      "Brent.Paper2.Atlas.OrbitTangent"
+    ],
+    "audits": [
+      "AtlasBinaryTangentAudit"
+    ]
+  },
+  {
+    "name": "atlas-integral-obstruction",
+    "targets": [
+      "Brent.Paper2.Atlas.IntegralLocalRing"
+    ],
+    "audits": [
+      "AtlasIntegralObstructionAudit"
+    ]
+  },
+  {
+    "name": "atlas-gamma-equivalence",
+    "targets": [
+      "Brent.Paper2.Atlas.GammaEquivalence"
+    ],
+    "audits": [
+      "AtlasGammaEquivalenceAudit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-1",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface1"
+    ],
+    "audits": [
+      "HeliosSurface1Audit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-2",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface2"
+    ],
+    "audits": [
+      "HeliosSurface2Audit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-3",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface3"
+    ],
+    "audits": [
+      "HeliosSurface3Audit"
+    ]
+  },
+  {
+    "name": "helios-rational-surface-4",
+    "targets": [
+      "Brent.Paper2.Early.Helios.Surface4"
+    ],
+    "audits": [
+      "HeliosSurface4Audit"
+    ]
   }
 ]
