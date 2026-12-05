@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.DonorPackedTree
+import Brent.Paper2.Nonlinear.DonorPackedDag
 
 /-! Exact bivariate source-coordinate compilation. Only the physical
 coefficients are sent to the packed integer verifier. The two frame
@@ -202,7 +202,7 @@ theorem evaluate_compile {R : Type*} [CommRing R] (x : Fin 6 → R)
 
 def checkFrame : Frame → Bool
   | [] => true
-  | t::ts => DonorPackedTree.check t.coeff && checkFrame ts
+  | t::ts => DonorPackedContent.check t.coeff && checkFrame ts
 
 theorem evaluate_zero_of_checkFrame {R : Type*} [CommRing R]
     (x : Fin 6 → R) (p : Frame) (h : checkFrame p=true) :
@@ -210,10 +210,10 @@ theorem evaluate_zero_of_checkFrame {R : Type*} [CommRing R]
   induction p with
   | nil => rfl
   | cons t p ih =>
-    have hh : DonorPackedTree.check t.coeff=true ∧ checkFrame p=true := by
+    have hh : DonorPackedContent.check t.coeff=true ∧ checkFrame p=true := by
       simpa [checkFrame,Bool.and_eq_true] using h
     rw [evaluate_cons,ih hh.2]
-    simp [evaluateTerm,DonorPackedTree.evaluate_zero_of_check x t.coeff hh.1]
+    simp [evaluateTerm,DonorPackedContent.evaluate_zero_of_check x t.coeff hh.1]
 
 def check (a b : Expression 6) : Bool :=
   checkFrame (compile (.subtract a b))
@@ -261,7 +261,7 @@ def checkSlots : List (Nat × Nat) → Frame → Bool
   | [],p => checkFrame p
   | (s,r)::ss,p =>
     let (c,rest) := extract s r p
-    DonorPackedTree.check c && checkSlots ss rest
+    DonorPackedContent.check c && checkSlots ss rest
 
 theorem evaluate_zero_of_checkSlots {R : Type*} [CommRing R]
     (x : Fin 6 → R) (ss : List (Nat × Nat)) (p : Frame)
@@ -270,21 +270,85 @@ theorem evaluate_zero_of_checkSlots {R : Type*} [CommRing R]
   | nil => exact evaluate_zero_of_checkFrame x p h
   | cons sr ss ih =>
     rcases sr with ⟨s,r⟩
-    have hh : DonorPackedTree.check (extract s r p).1=true ∧
+    have hh : DonorPackedContent.check (extract s r p).1=true ∧
         checkSlots ss (extract s r p).2=true := by
       simpa only [checkSlots,Bool.and_eq_true] using h
     rw [evaluate_extract x s r p,
-      DonorPackedTree.evaluate_zero_of_check x _ hh.1,ih _ hh.2]
+      DonorPackedContent.evaluate_zero_of_check x _ hh.1,ih _ hh.2]
     simp
 
+/-- Thread the bounded physical-circuit cache through every named
+coefficient and the complement. Cache hits never alter the source frame. -/
+def checkFrameMemo : Frame → DonorPackedDag.Cache → Bool × DonorPackedDag.Cache
+  | [], c => (true, c)
+  | t :: ts, c =>
+    let a := DonorPackedDag.checkCached t.coeff c
+    if a.1 then checkFrameMemo ts a.2 else (false, a.2)
+
+theorem checkFrameMemo_sound (p : Frame) (c : DonorPackedDag.Cache)
+    (hc : DonorPackedDag.Valid c) :
+    (checkFrameMemo p c).1 = checkFrame p ∧
+      DonorPackedDag.Valid (checkFrameMemo p c).2 := by
+  induction p generalizing c with
+  | nil => exact ⟨rfl, hc⟩
+  | cons t p ih =>
+    have ha := DonorPackedDag.checkCached_sound t.coeff c hc
+    have hb := ih (DonorPackedDag.checkCached t.coeff c).2 ha.2
+    simp only [checkFrameMemo, checkFrame]
+    split
+    · rename_i h
+      have ht : DonorPackedContent.check t.coeff = true := ha.1.symm.trans h
+      simpa only [ht, Bool.true_and] using hb
+    · rename_i h
+      have ht : DonorPackedContent.check t.coeff = false := by
+        cases he : DonorPackedContent.check t.coeff
+        · rfl
+        · exact False.elim (h (ha.1.trans he))
+      exact ⟨by simp [ht], ha.2⟩
+
+def checkSlotsMemo : List (Nat × Nat) → Frame → DonorPackedDag.Cache →
+    Bool × DonorPackedDag.Cache
+  | [], p, c => checkFrameMemo p c
+  | (s,r) :: ss, p, c =>
+    let (t,rest) := extract s r p
+    let a := DonorPackedDag.checkCached t c
+    if a.1 then checkSlotsMemo ss rest a.2 else (false, a.2)
+
+theorem checkSlotsMemo_sound (ss : List (Nat × Nat)) (p : Frame)
+    (c : DonorPackedDag.Cache) (hc : DonorPackedDag.Valid c) :
+    (checkSlotsMemo ss p c).1 = checkSlots ss p ∧
+      DonorPackedDag.Valid (checkSlotsMemo ss p c).2 := by
+  induction ss generalizing p c with
+  | nil => exact checkFrameMemo_sound p c hc
+  | cons sr ss ih =>
+    rcases sr with ⟨s,r⟩
+    have ha := DonorPackedDag.checkCached_sound (extract s r p).1 c hc
+    have hb := ih (extract s r p).2
+      (DonorPackedDag.checkCached (extract s r p).1 c).2 ha.2
+    simp only [checkSlotsMemo, checkSlots]
+    split
+    · rename_i h
+      have ht : DonorPackedContent.check (extract s r p).1 = true :=
+        ha.1.symm.trans h
+      simpa only [ht, Bool.true_and] using hb
+    · rename_i h
+      have ht : DonorPackedContent.check (extract s r p).1 = false := by
+        cases he : DonorPackedContent.check (extract s r p).1
+        · rfl
+        · exact False.elim (h (ha.1.trans he))
+      exact ⟨by simp [ht], ha.2⟩
+
 def checkWithSlots (ss : List (Nat × Nat)) (a b : Expression 6) : Bool :=
-  checkSlots ss (compile (.subtract a b))
+  (checkSlotsMemo ss (compile (.subtract a b)) []).1
 
 theorem equal_of_checkWithSlots {R : Type*} [CommRing R] (x : Fin 6 → R)
     (ss : List (Nat × Nat)) (a b : Expression 6)
     (h : checkWithSlots ss a b=true) :
     SparseExpression.evaluate x a=SparseExpression.evaluate x b := by
-  have hz := evaluate_zero_of_checkSlots x ss (compile (.subtract a b)) h
+  have hm := (checkSlotsMemo_sound ss (compile (.subtract a b)) []
+    DonorPackedDag.empty_valid).1
+  have hh : checkSlots ss (compile (.subtract a b)) = true := hm.symm.trans h
+  have hz := evaluate_zero_of_checkSlots x ss (compile (.subtract a b)) hh
   rw [evaluate_compile] at hz
   exact sub_eq_zero.mp hz
 
