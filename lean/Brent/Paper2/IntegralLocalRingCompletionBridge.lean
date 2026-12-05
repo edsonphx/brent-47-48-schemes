@@ -108,6 +108,73 @@ theorem centeredPolynomialEquiv_map_originalMarkIdeal :
   rw [originalMarkIdeal_eq_comap]
   exact Ideal.map_comap_of_surjective _ (centeredPolynomialEquiv Integral.dpsR0).surjective
 
+/-- The original ordered Brent coordinate ring, before translating the
+stored integral point to the origin. -/
+abbrev OriginalCoordinateRing :=
+  Brent.CoordinateRing Integral.R0 Vertex Term48
+
+/-- The quotient of the centered polynomial chart by the actual centered
+Brent equations. -/
+abbrev CenteredCoordinateRing := P ⧸ E
+
+def centeredPolynomialMap : P →+* CenteredCoordinateRing :=
+  (Ideal.Quotient.mk E).comp
+    (centeredPolynomialEquiv Integral.dpsR0).toRingHom
+
+theorem centeredPolynomialMap_kernel :
+    RingHom.ker centeredPolynomialMap =
+      Brent.brentIdeal Integral.R0 Vertex Term48 := by
+  rw [centeredPolynomialMap, ← RingHom.comap_ker, Ideal.mk_ker,
+    ← centeredPolynomialIdeal_eq_map_brentIdeal]
+  exact Ideal.comap_map_of_surjective' _
+    (centeredPolynomialEquiv Integral.dpsR0).surjective
+
+theorem centeredPolynomialMap_surjective :
+    Function.Surjective centeredPolynomialMap :=
+  Ideal.Quotient.mk_surjective.comp
+    (centeredPolynomialEquiv Integral.dpsR0).surjective
+
+/-- Translation identifies the original Brent coordinate ring with the
+centered polynomial quotient, retaining every original equation. -/
+noncomputable def centeredCoordinateEquiv :
+    OriginalCoordinateRing ≃+* CenteredCoordinateRing :=
+  (Ideal.quotEquivOfEq (centeredPolynomialMap_kernel).symm).trans
+    (RingHom.quotientKerEquivOfSurjective
+      (f:=centeredPolynomialMap) centeredPolynomialMap_surjective)
+
+@[simp] theorem centeredCoordinateEquiv_mk (p : P) :
+    centeredCoordinateEquiv (Ideal.Quotient.mk
+      (Brent.brentIdeal Integral.R0 Vertex Term48) p) =
+        Ideal.Quotient.mk E (centeredPolynomialEquiv Integral.dpsR0 p) := by
+  simp [centeredCoordinateEquiv, centeredPolynomialMap,
+    centeredPolynomialEquiv, centeredPolynomialEval]
+
+/-- Evaluation at the original DPS48 point followed by reduction modulo
+three, expressed before translating the polynomial variables. -/
+def originalPointMap : OriginalCoordinateRing →+* ZMod 3 :=
+  Ideal.Quotient.lift (Brent.brentIdeal Integral.R0 Vertex Term48)
+    (markPolynomial.comp (centeredPolynomialEval Integral.dpsR0))
+    (by
+      rw [← Ideal.map_le_iff_le_comap,
+        centeredPolynomialIdeal_eq_map_brentIdeal]
+      exact centeredPolynomialIdeal_le_markIdeal Integral.dpsR0_solves)
+
+theorem originalPointMap_surjective :
+    Function.Surjective originalPointMap := by
+  intro z
+  obtain ⟨p, hp⟩ := markPolynomial_surjective z
+  obtain ⟨q, hq⟩ := (centeredPolynomialEquiv Integral.dpsR0).surjective p
+  refine ⟨Ideal.Quotient.mk _ q, ?_⟩
+  change markPolynomial (centeredPolynomialEval Integral.dpsR0 q) = z
+  rw [← hq]
+  exact hp
+
+def originalPointIdeal : Ideal OriginalCoordinateRing :=
+  RingHom.ker originalPointMap
+
+theorem originalPointIdeal_isMaximal : originalPointIdeal.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective originalPointMap originalPointMap_surjective
+
 /-- The ambient polynomial local ring at the translated DPS48 mark. -/
 abbrev AmbientLocal := Localization.AtPrime markIdeal
 
