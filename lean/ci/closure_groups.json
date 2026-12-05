@@ -2527,5 +2527,17 @@
     "audits": [
       "TessarEndpointDeterminantsAudit"
     ]
+  },
+  {
+    "name": "tessar-primitive-charts",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.PrimitiveChart1",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart2",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart3",
+      "Brent.Paper2.Early.Tessar.PrimitiveChart4"
+    ],
+    "audits": [
+      "TessarPrimitiveChartAudit"
+    ]
   }
 ]
