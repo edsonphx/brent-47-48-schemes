@@ -961,7 +961,7 @@ theorem modeWedge_nonzero {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
   unfold modePoint at hz
   apply hn
   field_simp [hd] at hz
-  exact hz
+  simpa only [mul_zero] using hz
 
 def traceWeight : Fin 48 → ℤ := ![1,1,1,2,1,1,1,1,2,1,1,2,1,1,2,1,2,1,2,1,1,2,1,1,2,1,1,2,1,1,1,2,1,2,2,1,1,2,1,2,1,1,1,2,1,1,1,2]
 
