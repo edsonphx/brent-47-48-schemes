@@ -159,3 +159,7 @@ Additional target:
 ## Successor checkpoint: small-kernel regularity bridge
 
 Added `Brent.Atlas.maximalGenerators_le_of_small_kernel` and `regular_of_small_kernel`: lift a minimal spanning set from a surjective quotient, use the containment of the kernel in the maximal square, then apply Nakayama and dimension monotonicity. `integral_regular_of_specialization` applies this to the actual binary marked ring once a surjective reduction to `BinaryLocalRing p` with kernel `(2)` is constructed. The weighted obstruction already supplies the maximal-square condition. The reduction identification and `2 = 0` are still open; no kernel acceptance is claimed. Focused candidate cones now audit symmetry, tangent, integral obstruction and Gamma equivalence independently.
+
+## Successor checkpoint: actual reduction modulo two
+
+Added source candidates for the explicit coordinate-ring quotient by (2), its inverse from the universal point, the induced marked localization map and its exact kernel (2). The kernel proof clears an additional denominator when necessary; it does not assume localization injectivity. The new `actual_special_fiber` and `integral_binary_regular` connect this reduction to the previous small-kernel regularity bridge. Kernel acceptance and the subsequent argument establishing `2 = 0` (and unrestricted ramification obstruction) remain outstanding.

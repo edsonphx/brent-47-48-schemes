@@ -1,5 +1,6 @@
 import Brent.Paper2.Atlas.IntegralLocalRing
 import Brent.Paper2.Atlas.IntegralRegularityBridge
+import Brent.Paper2.Atlas.SpecialFiberReduction
 
 #print axioms Brent.Paper2.Atlas.integral_witness
 #print axioms Brent.Paper2.Atlas.two_mem_ideal_sq
@@ -10,3 +11,10 @@ import Brent.Paper2.Atlas.IntegralRegularityBridge
 #print axioms Brent.Atlas.maximalGenerators_le_of_small_kernel
 #print axioms Brent.Atlas.regular_of_small_kernel
 #print axioms Brent.Paper2.Atlas.integral_regular_of_specialization
+#print axioms Brent.Paper2.Atlas.reduceCoordinate_surjective
+#print axioms Brent.Paper2.Atlas.reduceCoordinate_kernel
+#print axioms Brent.Paper2.Atlas.reduction_mark
+#print axioms Brent.Paper2.Atlas.localReduce_surjective
+#print axioms Brent.Paper2.Atlas.localReduce_kernel
+#print axioms Brent.Paper2.Atlas.actual_special_fiber
+#print axioms Brent.Paper2.Atlas.integral_binary_regular
