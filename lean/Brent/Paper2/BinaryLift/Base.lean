@@ -1,4 +1,5 @@
 import Brent.Paper2.Rank.Base
+import Brent.Paper2.BinaryLift.Witness
 import Brent.Paper2.TensorSlices.Binary
 
 /-! The characteristic-two obstruction is attached to the original binary
@@ -52,7 +53,28 @@ def augmentedOriginal (p : BinaryPoint) (i : Fin 2257) : SparseRow.Row :=
   if h : i.val < 2256 then binaryOriginal p ⟨i.val,h⟩ else residualRow p
 
 def augmentedTrace (p : BinaryPoint) : Trace 2257 4096 2118 :=
-  build 2 (augmentedOriginal p)
+  BinaryLiftWitness.extendTrace (binaryTrace p) (BinaryLiftWitness.delta p)
+
+private theorem augmentedOriginal_old (p : BinaryPoint) (i : Fin 2256) :
+    augmentedOriginal p i.castSucc = binaryOriginal p i := by
+  change (if h : i.val < 2256 then binaryOriginal p ⟨i.val,h⟩ else residualRow p) = _
+  rw [dif_pos i.isLt]
+
+theorem augmentedStep_old (p : BinaryPoint) (i : Fin 2256) :
+    checkStep 2 (augmentedOriginal p) (augmentedTrace p) i.castSucc =
+      checkStep 2 (binaryOriginal p) (binaryTrace p) i := by
+  simp only [checkStep,augmentedOriginal_old,augmentedTrace,
+    BinaryLiftWitness.reduced_old,BinaryLiftWitness.operations_old,
+    BinaryLiftWitness.earlier_old,BinaryLiftWitness.replay_old]
+
+theorem augmentedSteps_of_last (p : BinaryPoint)
+    (h : ∀ i : Fin 2256, checkStep 2 (binaryOriginal p) (binaryTrace p) i = true)
+    (hl : checkStep 2 (augmentedOriginal p) (augmentedTrace p) (Fin.last 2256) = true) :
+    ∀ i : Fin 2257, checkStep 2 (augmentedOriginal p) (augmentedTrace p) i = true := by
+  intro i
+  refine Fin.lastCases hl (fun j => ?_) i
+  rw [augmentedStep_old]
+  exact h j
 
 
 end Brent.Paper2
