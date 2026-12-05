@@ -29,6 +29,56 @@ theorem archivedRows_higher (d : Degree) (i : Fin (words d.val).length)
     archivedRows d i x = archiveCoeff d.val i.val (variableNumber 48 x).val := by
   simp [archivedRows, show d.val ≠ 0 by omega, show d.val ≠ 1 by omega]
 
+/-- The higher archive is already stored in numbered coordinates. Cache
+each row of six packed words once when its node weight is nonzero,
+then decode directly from the original numbered index. The cache has
+at most one row reference per monomial, not a dense decoded matrix. -/
+def archivedFactorRow (w : NodePlan) (d : Degree) : Array Int :=
+  if d.val < 2 then factorRowWithPlan archivedRows w d
+  else
+    let active := w.active d
+    let weights := Array.ofFn (fun i : Fin (words d.val).length => w.weightAt d i)
+    let rows := Array.ofFn (fun i : Fin (words d.val).length =>
+      if weights.getD i.val 0 = 0 then #[] else
+        (archiveBlock d.val (i.val/128)).getD (i.val%128) #[])
+    let width := storageWidth d.val
+    let radix := 2^width
+    Array.ofFn (fun j : Fin 2304 =>
+      let chunk := j.val/384
+      let shift := width * (j.val%384)
+      ∑ i ∈ active,
+        decodeSigned ((((rows.getD i.val #[]).getD chunk 0) >>> shift) % radix) *
+          weights.getD i.val 0)
+
+/-- Exact equality for arbitrary plans, including zero-weight active
+entries. Nothing about a node or archive is assumed by the cache. -/
+theorem archivedFactorRow_eq (w : NodePlan) (d : Degree) :
+    archivedFactorRow w d = factorRowWithPlan archivedRows w d := by
+  by_cases hd : d.val < 2
+  · simp only [archivedFactorRow, if_pos hd]
+  · rw [archivedFactorRow, if_neg hd, factorRowWithPlan]
+    apply congrArg (fun f : Fin 2304 → Int => Array.ofFn f)
+    funext j
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [archivedRows_higher d i _ (by omega), Equiv.apply_symm_apply]
+    simp only [Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
+      dif_pos i.isLt, Option.getD_some]
+    by_cases hz : w.weightAt d i = 0
+    · simp only [hz, mul_zero]
+    · simp only [if_neg hz, archiveCoeff, archiveDigit, archiveWord,
+        Array.getD_eq_getD_getElem?]
+
+def archivedFactorRows (w : NodePlan) : Array (Array Int) :=
+  Array.ofFn (archivedFactorRow w)
+
+theorem archivedFactorRows_eq (w : NodePlan) :
+    archivedFactorRows w = nodeFactorRows archivedRows w := by
+  unfold archivedFactorRows nodeFactorRows
+  apply congrArg (fun f : Degree → Array Int => Array.ofFn f)
+  funext d
+  exact archivedFactorRow_eq w d
+
 /-- Array order agrees with the original summand/mode/row-major storage. -/
 theorem archived_coordinate_order :
     ∀ (s : Term48) (m : Mode) (a : MatEntry),
@@ -164,6 +214,8 @@ def archiveBlockCheck (d b n : Nat) : Bool :=
 
 end Brent.Paper2.Jetrix
 
+#print axioms Brent.Paper2.Jetrix.archivedFactorRow_eq
+#print axioms Brent.Paper2.Jetrix.archivedFactorRows_eq
 #print axioms Brent.Paper2.Jetrix.archived_coordinate_order
 #print axioms Brent.Paper2.Jetrix.replayPlan_valid
 #print axioms Brent.Paper2.Jetrix.tightRowsCheck_sound
