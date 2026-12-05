@@ -1,4 +1,4 @@
-import Brent.Paper2.Generix.ScalingFamily
+import Brent.Paper2.Generix.ScalingDirections
 
 /-! Item 24, publication interface: the dimension is the Krull dimension
 of DIMETRIX's original fixed-partial-tensor local ring, not the rank of
@@ -33,11 +33,8 @@ theorem exact_of_rank_and_pivots (p : Decomposition K (Fin 4) (Fin 12))
     IsRegularLocalRing (Dimetrix.RestrictedLocalRing p) := by
   have hl := scaling_dimension_lower p uPick vPick hu hv
   have hb := local_dimension_bound p
-  have hcast : ((24 : Nat) : WithBot ℕ∞) ≤
-      ((576 - (Dimetrix.restrictedJacobian p).rank : Nat) : WithBot ℕ∞) := hl.trans hb
-  have hnat : 24 ≤ 576 - (Dimetrix.restrictedJacobian p).rank :=
-    ENat.coe_le_coe.mp (WithBot.coe_le_coe.mp hcast)
-  have he : (Dimetrix.restrictedJacobian p).rank = 552 := by omega
+  have he : (Dimetrix.restrictedJacobian p).rank = 552 :=
+    le_antisymm (scaling_rank_upper p uPick vPick hu hv) hr
   refine ⟨he,le_antisymm ?_ hl,?_⟩
   · rw [he] at hb
     exact hb
