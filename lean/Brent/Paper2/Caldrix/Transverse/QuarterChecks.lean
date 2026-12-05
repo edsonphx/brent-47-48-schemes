@@ -63,8 +63,23 @@ private theorem block_16 : ∀ j : Fin 8,
 private theorem block_17 : ∀ j : Fin 8,
     rowCheck M trace (Fin.ofNat 147 (136+j.val)) = true := by decide +kernel
 
-private theorem block_18 : ∀ j : Fin 8,
+/-- Only three new rows remain. Reuse the first block for the five
+wrapped indices instead of repeating their elimination replay. -/
+private theorem block_18_tail : ∀ j : Fin 3,
     rowCheck M trace (Fin.ofNat 147 (144+j.val)) = true := by decide +kernel
+
+private theorem block_18 : ∀ j : Fin 8,
+    rowCheck M trace (Fin.ofNat 147 (144+j.val)) = true := by
+  intro j
+  fin_cases j
+  · exact block_18_tail 0
+  · exact block_18_tail 1
+  · exact block_18_tail 2
+  · exact block_0 0
+  · exact block_0 1
+  · exact block_0 2
+  · exact block_0 3
+  · exact block_0 4
 
 theorem row_checks : ∀ i, rowCheck M trace i = true := by
   apply all_of_blocks8 _ 19 (by decide)
