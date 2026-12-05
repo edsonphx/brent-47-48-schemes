@@ -259,17 +259,12 @@ def sampleJacEntry (i j : Fin 4) (x : Fin 576) (e : Fin 4096) : F :=
 
 theorem sampleJacEntry_binding (i j : Fin 4) (x : Fin 576) (e : Fin 4096) :
     sampleJacEntry i j x e = jac (sample i j) x e := by
-  let v := (variableNumber 12).symm x
-  let abc := equationNumber.symm e
-  change (let (s,m,a) := v; let (b,c,d) := abc
-    match m with
-    | .u => if a=b then (sample i j).v s c * (sample i j).w s d else 0
-    | .v => if a=c then (sample i j).u s b * (sample i j).w s d else 0
-    | .w => if a=d then (sample i j).u s b * (sample i j).v s c else 0) =
-    (sample i j).jacobianColumn v abc.1 abc.2.1 abc.2.2
+  unfold sampleJacEntry jac
+  generalize (variableNumber 12).symm x = v
+  generalize equationNumber.symm e = abc
   rcases v with ⟨s,m,a⟩
   rcases abc with ⟨b,c,d⟩
-  rw [Decomposition.jacobianColumn_eq]
+  exact (Decomposition.jacobianColumn_eq (sample i j) s m a b c d).symm
 
 def sampleMinor (i j : Fin 4) (cols : Fin 552 → Fin 576)
     (eqs : Fin 552 → Fin 4096) : Matrix (Fin 552) (Fin 552) F :=
