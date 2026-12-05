@@ -96,7 +96,7 @@ theorem part_one : part 0 (1 : MvPowerSeries σ k)=1 := by
   · subst d
     simp
   · by_cases hdeg : d.degree=0
-    · exact False.elim (hd (Finsupp.degree_eq_zero_iff.mp hdeg))
+    · exact False.elim (hd ((Finsupp.degree_eq_zero_iff d).mp hdeg))
     · simp [hd,hdeg]
 
 theorem part_mul (m n : Nat) (f g : MvPowerSeries σ k)
@@ -116,9 +116,9 @@ theorem part_mul (m n : Nat) (f g : MvPowerSeries σ k)
     · have h2 : a.2.degree=n := by omega
       rw [if_pos h1,if_pos h2]
     · by_cases hlt : a.1.degree<m
-      · rw [lowZero_of_mem_pow m hf _ hlt,if_neg h1,zero_mul,zero_mul]
+      · simp [lowZero_of_mem_pow m hf _ hlt,h1]
       · have hlt' : a.2.degree<n := by omega
-        rw [lowZero_of_mem_pow n hg _ hlt',if_neg h1,zero_mul,mul_zero]
+        simp [lowZero_of_mem_pow n hg _ hlt',h1]
   · rw [if_neg hd]
     symm
     apply Finset.sum_eq_zero
@@ -177,7 +177,7 @@ def component (n : Nat) : ↥(I^n) →+ MvPolynomial σ k where
   map_zero' := by simp
   map_add' a b := by
     change part n (f (a.1+b.1))=_
-    rw [map_add,map_add]
+    simp only [map_add]
     rfl
 
 /-- A filtered dense map with exact inverse images of each power
