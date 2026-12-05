@@ -30,6 +30,20 @@ abbrev IntegralVariables := Variable Vertex Term48
 abbrev IntegralPolynomial := MvPolynomial IntegralVariables Integral.R0
 abbrev IntegralSeries := MvPowerSeries IntegralVariables Integral.R0
 
+abbrev polyToSeries : IntegralPolynomial →+* IntegralSeries :=
+  MvPolynomial.coeToMvPowerSeries.ringHom
+
+theorem polynomialVariables_map :
+    (MvPolynomial.idealOfVars IntegralVariables Integral.R0).map polyToSeries =
+      MixedAdicCompleteness.mX IntegralVariables Integral.R0 := by
+  rw [MvPolynomial.idealOfVars, MixedAdicCompleteness.mX,
+    Ideal.map_span, ← Set.range_comp]
+  have h : polyToSeries ∘ (MvPolynomial.X : IntegralVariables → IntegralPolynomial) =
+      MvPowerSeries.X := by
+    funext x
+    rfl
+  rw [h]
+
 /-- Evaluation of a centered polynomial at the marked point, i.e.
 at zero in the translated coordinates. -/
 def evalAtZero : IntegralPolynomial →+* Integral.R0 :=
@@ -126,13 +140,12 @@ theorem markIdeal_isMaximal : markIdeal.IsMaximal :=
   RingHom.ker_isMaximal_of_surjective markPolynomial markPolynomial_surjective
 
 theorem markIdeal_map_inclusion :
-    markIdeal.map (TruncatedPolynomialComparison.inclusion
-      (σ:=IntegralVariables) (A:=Integral.R0)) =
+    markIdeal.map polyToSeries =
       IsLocalRing.maximalIdeal IntegralSeries := by
   rw [markIdeal_eq, Ideal.map_sup,
-    TruncatedPolynomialComparison.map_variables,
-    Ideal.map_span, Set.image_singleton,
-    TruncatedPolynomialComparison.inclusion_C]
+    polynomialVariables_map,
+    Ideal.map_span, Set.image_singleton]
+  simp [polyToSeries]
   exact MixedAdicCompleteness.maximalIdeal_eq (σ:=IntegralVariables)
     (3 : Integral.R0) (MixedAdicCoefficientComparison.local_maximal 3)
 
@@ -158,17 +171,15 @@ def centeredPolynomialIdeal (q : Decomposition Integral.R0 Vertex Term48) :
 
 theorem centeredPolynomialEval_coe
     (q : Decomposition Integral.R0 Vertex Term48) (p : IntegralPolynomial) :
-    TruncatedPolynomialComparison.inclusion
-      (σ:=IntegralVariables) (A:=Integral.R0) (centeredPolynomialEval q p) =
+    polyToSeries (centeredPolynomialEval q p) =
         centeredSeriesEval q p := by
   have h :
-      (TruncatedPolynomialComparison.inclusion
-        (σ:=IntegralVariables) (A:=Integral.R0)).comp (centeredPolynomialEval q) =
+      polyToSeries.comp (centeredPolynomialEval q) =
           centeredSeriesEval q := by
     apply MvPolynomial.ringHom_ext
     · intro a
       simp [centeredPolynomialEval, centeredSeriesEval,
-        TruncatedPolynomialComparison.inclusion]
+        polyToSeries]
     · intro x
       simp [centeredPolynomialEval, centeredSeriesEval,
         TruncatedPolynomialComparison.inclusion]
@@ -176,17 +187,14 @@ theorem centeredPolynomialEval_coe
 
 theorem centeredPolynomialEquation_coe
     (q : Decomposition Integral.R0 Vertex Term48) (e : E48) :
-    TruncatedPolynomialComparison.inclusion
-      (σ:=IntegralVariables) (A:=Integral.R0) (centeredPolynomialEquation q e) =
+    polyToSeries (centeredPolynomialEquation q e) =
         eqAt q e := by
   simp [centeredPolynomialEquation, centeredPolynomialEval,
     centeredSeriesEval, eqAt]
 
 theorem centeredPolynomialIdeal_map
     (q : Decomposition Integral.R0 Vertex Term48) :
-    (centeredPolynomialIdeal q).map
-      (TruncatedPolynomialComparison.inclusion
-        (σ:=IntegralVariables) (A:=Integral.R0)) = idealAt q := by
+    (centeredPolynomialIdeal q).map polyToSeries = idealAt q := by
   rw [centeredPolynomialIdeal, idealAt, Ideal.map_span, ← Set.range_comp]
   congr 1
   funext e
