@@ -294,6 +294,15 @@ theorem replayGraph_keys (alg : Algebra α) (g : Graph β) :
   apply Array.toList_inj.mp
   simpa [replayGraph] using fold_keys alg g.toList (#[] : Graph α)
 
+/-- The second pass needs only topology, not the potentially large
+slice summaries. Drop metadata before evaluating packed integers. -/
+def eraseValues (g : Graph β) : Graph Unit :=
+  g.map (fun c => ⟨c.key,()⟩)
+
+theorem replayGraph_eraseValues (alg : Algebra α) (g : Graph β) :
+    replayGraph alg (eraseValues g) = replayGraph alg g := by
+  simp only [replayGraph,eraseValues,Array.toList_map,List.foldl_map,Function.comp_def]
+
 theorem replayGraph_size (alg : Algebra α) (g : Graph β) :
     (replayGraph alg g).size = g.size := by
   simpa only [Array.size_map] using congrArg Array.size (replayGraph_keys alg g)
