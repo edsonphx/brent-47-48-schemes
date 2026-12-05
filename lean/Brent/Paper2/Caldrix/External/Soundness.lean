@@ -15,11 +15,11 @@ def rawPoint {K : Type*} [CommRing K] (t : K) :
   w s a := eval t (Lwh.family.w a s)
 
 def differentialResidual (a b c : Entry) : Coeffs :=
-  Helios.add
-    (Helios.contract 48 (fun s => coeff s 0 a) (Lwh.family.v b) (Lwh.family.w c))
-    (Helios.add
-      (Helios.contract 48 (Lwh.family.u a) (fun s => coeff s 1 b) (Lwh.family.w c))
-      (Helios.contract 48 (Lwh.family.u a) (Lwh.family.v b) (fun s => coeff s 2 c)))
+  Brent.Paper2.Early.Helios.add
+    (Brent.Paper2.Early.Helios.contract 48 (fun s => coeff s 0 a) (Lwh.family.v b) (Lwh.family.w c))
+    (Brent.Paper2.Early.Helios.add
+      (Brent.Paper2.Early.Helios.contract 48 (Lwh.family.u a) (fun s => coeff s 1 b) (Lwh.family.w c))
+      (Brent.Paper2.Early.Helios.contract 48 (Lwh.family.u a) (Lwh.family.v b) (fun s => coeff s 2 c)))
 
 def differentialCheck (a b c : Entry) : Bool :=
   zeroCoeffs (differentialResidual a b c)
@@ -29,7 +29,7 @@ theorem differentialResidual_eval {K : Type*} [CommRing K] (t : K)
     eval t (differentialResidual a b c) =
       (rawPoint t).jacobianEntry (variation t) a b c := by
   simp only [differentialResidual, eval_add, eval_contract, Decomposition.jacobianEntry,
-    rawPoint, variation, Finset.sum_add_distrib]
+    rawPoint, variation, Finset.sum_add_distrib, add_assoc]
 
 theorem raw_tangent_of_checks {K : Type*} [CommRing K] (t : K)
     (hc : ∀ a b c, differentialCheck a b c = true) (a b c : Entry) :
