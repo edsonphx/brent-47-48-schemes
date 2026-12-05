@@ -342,8 +342,27 @@ theorem residual_zero_of_cached_nodes (c : JetRows) (d : Degree)
     rw [← nodePackedTensors_getD c (integerNode j) (w j) (hw j) d]
     exact hz j
 
+/-- The positive-degree checks establish the actual seventh-power
+congruence. Degree zero is the original constant tensor, not a zero
+residual, so the certificate consumer must never require its packed
+contraction to vanish. -/
+theorem totalTensor_mod_seventh_of_cached_nodes (c : JetRows)
+    (w : NodeIndex → NodePlan)
+    (hw : ∀ j, (w j).Valid (integerNode j))
+    (hb : ∀ j, NodeBound (nodeFactorAt (nodeFactorRows c (w j))))
+    (hz : ∀ (d : Degree), 0 < d.val → ∀ j : NodeIndex,
+      (nodePackedTensors c (w j)).getD d.val 0 = 0)
+    (e : E) :
+    totalTensor c e - residual c 0 e ∈ MvPolynomial.idealOfVars Transverse Int ^ 7 := by
+  apply totalTensor_mod_seventh c e
+  intro d hd h6
+  let k : Degree := ⟨d, Nat.lt_succ_of_le h6⟩
+  have hk : 0 < k.val := hd
+  exact residual_zero_of_cached_nodes c k w hw hb (hz k hk) e
+
 end Brent.Paper2.Jetrix
 
+#print axioms Brent.Paper2.Jetrix.totalTensor_mod_seventh_of_cached_nodes
 #print axioms Brent.Paper2.Jetrix.residual_zero_of_cached_nodes
 #print axioms Brent.Paper2.Jetrix.packedTensorWithFactors_eq_dense
 #print axioms Brent.Paper2.Jetrix.signedPack_zero
