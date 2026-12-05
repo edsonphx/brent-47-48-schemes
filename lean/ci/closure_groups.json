@@ -2509,5 +2509,14 @@
     "audits": [
       "TessarValuationFrameAudit"
     ]
+  },
+  {
+    "name": "tessar-agarwal-binding",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.Agarwal"
+    ],
+    "audits": [
+      "TessarAgarwalAudit"
+    ]
   }
 ]
