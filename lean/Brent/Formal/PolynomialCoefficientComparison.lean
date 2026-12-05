@@ -72,7 +72,8 @@ def finiteEquiv (hf : Function.Surjective f) :
 
 @[simp] theorem finiteEquiv_mk (hf : Function.Surjective f) (q : MvPolynomial σ A) :
     finiteEquiv f L hf (Ideal.Quotient.mk _ q) = Ideal.Quotient.mk _ (Pmap f q) := by
-  simp [finiteEquiv,reduce]
+  simp only [finiteEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
+    RingHom.quotientKerEquivOfSurjective_apply_mk]
 
 /-- On original polynomials the comparison is the actual coefficient
 map, even when equations and variable powers are present. -/
@@ -92,9 +93,12 @@ theorem finiteEquiv_compatible (hf : Function.Surjective f)
   apply RingHom.ext
   intro z
   obtain ⟨q,rfl⟩ := Ideal.Quotient.mk_surjective z
-  change Ideal.Quotient.factor _ (finiteEquiv f L hf (Ideal.Quotient.mk _ q)) =
-    finiteEquiv f T hf (Ideal.Quotient.factor _ (Ideal.Quotient.mk _ q))
-  rw [finiteEquiv_mk,Ideal.Quotient.factor_mk,Ideal.Quotient.factor_mk,finiteEquiv_mk]
+  change Ideal.Quotient.factor (Ideal.map_mono (f:=Pmap f) h)
+      (finiteEquiv f L hf (Ideal.Quotient.mk (extendedIdeal f L) q)) =
+    finiteEquiv f T hf
+      (Ideal.Quotient.factor (extendedIdeal_mono f L h)
+        (Ideal.Quotient.mk (extendedIdeal f L) q))
+  simp only [finiteEquiv_mk, Ideal.Quotient.factor_mk]
 
 /-- A coefficient map into a common finite quotient gives a direct
 comparison of the two polynomial quotient rings. The equality of
