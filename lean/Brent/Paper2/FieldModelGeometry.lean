@@ -32,7 +32,8 @@ def constants : k →+* Q q := (Ideal.Quotient.mk (idealAt q)).comp C
 theorem residue_constants (c : k) : residue q hq (constants q c) = c := by
   simp [residue, constants]
 
-instance : Nontrivial (Q q) := Function.Surjective.nontrivial
+include hq in
+theorem quotient_nontrivial : Nontrivial (Q q) := Function.Surjective.nontrivial
   (f := residue q hq) (fun c => ⟨constants q c,residue_constants q hq c⟩)
 
 theorem unit_of_residue (a : Q q) (ha : residue q hq a ≠ 0) : IsUnit a := by
@@ -103,6 +104,9 @@ instance : IsLocalHom (pull q hq) := by
     IsLocalHom.of_surjective _ (residue_pull_surjective q hq)
   exact isLocalHom_of_comp (pull q hq) (residue q hq)
 
+section LocalComparison
+variable [Nontrivial (Q q)]
+
 theorem maximal_le_variables :
     maximalIdeal (Q q) ≤
       Ideal.span (Set.range (fun x : V48 => Ideal.Quotient.mk (idealAt q) (X x))) := by
@@ -121,7 +125,7 @@ theorem maximal_extension :
     (maximalIdeal (L q hq)).map (pull q hq) = maximalIdeal (Q q) := by
   apply le_antisymm
   · exact IsLocalRing.map_maximalIdeal_le (pull q hq)
-  · refine maximal_le_variables q hq |>.trans ?_
+  · refine (maximal_le_variables q).trans ?_
     apply Ideal.span_le.mpr
     rintro _ ⟨x,rfl⟩
     rw [← pull_centered q hq]
@@ -129,6 +133,7 @@ theorem maximal_extension :
 
 theorem dimension_le : ringKrullDim (Q q) ≤ ringKrullDim (L q hq) :=
   Geometry.MarkedDimensionComparison.dim_le (pull q hq) (maximal_extension q hq)
+end LocalComparison
 
 /-- A 151-variable centered chart and the actual Jacobian rank give
 regularity of the polynomial local ring in any field. -/
@@ -137,6 +142,7 @@ theorem dimension_and_regular
     (hr : Module.finrank k (Submodule.span k (Set.range
       (fun x : V48 => fun e : E48 => q.jacobianColumn x e.1 e.2.1 e.2.2))) = 2153) :
     ringKrullDim (L q hq) = 151 ∧ IsRegularLocalRing (L q hq) := by
+  letI : Nontrivial (Q q) := quotient_nontrivial q hq
   obtain ⟨e⟩ := he
   have hd : ringKrullDim (Q q) = 151 := by
     rw [e.ringKrullDim,ringKrullDim_mvPowerSeries,Fintype.card_fin]
