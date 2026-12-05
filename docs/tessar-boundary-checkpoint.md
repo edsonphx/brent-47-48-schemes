@@ -30,3 +30,21 @@ The square-free coefficient of the determinant of a four-label pencil is reduced
 ## Seventh detached commit — primitive chart and h-boundary certificates
 
 All four actual chart tables have been normalized on the 16-term core by the primitive polynomial gcd of every factor. The primitive vector degrees are at most two. Exact polynomial division gives q_s * g_{s,0}g_{s,1}g_{s,2}=d^3, with each tensor equal to P_0⊗P_1⊗P_2 / q_s. Every finite projective factor has an explicit two-coordinate Bezout certificate with nonzero integer constant. For every pair of core terms and every pair of modes, a selected one- or two-wedge certificate equals a nonzero integer times a power of the chart bad polynomial. All 1,440 certificates were independently checked by exact BigInt convolution. Only two use two wedge coordinates. The bad polynomial divides a witnessed q_s with nonzero scalar, so a zero of the bad polynomial forces a term pole. Reciprocal homogenization gives the exact cleared relation at infinity. Charts 2 and 4 have total factor degree equal to q degree for every term and explicit leading collision witnesses. Charts 1 and 3 have a witnessed term with positive pole order. These are candidate Lean sources; actual residue specialization, transport and cross-span binding, and closure-to-valuation-arc existence remain open. No CI was awaited or dispatched.
+
+## Final detached continuation
+
+The previously unconfirmed cross-transport commit was reconstructed and persisted as `5f6fabd201890cd46f2b0f7b7929e91684553b1d`. Twelve actual Laurent transport matrices have two-sided inverse certificates, with 6,144 coefficient identities. Each of the 128 chart/outsider pairs has two distinct-mode annihilator witnesses (256 exact identities), and the 48 omitted-core factors have explicit projective pullback certificates.
+
+The subsequent candidate modules remove the former geometric proof interfaces:
+- `ClosureValuation` constructs a valuation specialization from a polynomial-closure point using a prime of the pointwise parameter-function ring and Mathlib's `Ideal.image_subset_nonunits_valuationSubring`. No curve-selection or discreteness premise is postulated.
+- `Residue` and `ChartResidue` prove the finite denominator and reciprocal parameter residue arguments using actual primitive-coordinate and weight identities.
+- `ProjectiveBoundary` treats fixed-fixed, core-core, and moving-outsider pairs using the real cross-span certificates.
+- `GaugeArc` absorbs the scalar homotheties into product-one scalars and proves the LWH valuation-arc statement.
+- `SurfaceArc` derives chart tensor integrality by undoing the actual normalized gauges and two-sided Laurent transport, and applies the primitive limits and cross-span proofs.
+- `ParameterField` lifts the actual parameter functions, inverses and group units through the field homomorphism constructed from a closure point.
+- `BoundaryClosure` states the connected and finite-discrete affine-closure exclusions for the actual family and all four actual surfaces.
+
+The final theorem candidates have no additional valuation-arc existence, integrality, collision, or denominator-limit hypotheses beyond the genuine parameter domains and membership in the affine polynomial closure. The new focused targets `tessar-cross-transport` and `tessar-boundary-closure` are registered in the detached closure matrix.
+
+**Verification status:** these are uncompiled proof-source candidates, not kernel receipts. The environment has no Lean/Lake installation. No CI job was awaited or dispatched, and no branch ref was moved. The original Agarwal Zenodo ZIP could not be independently obtained: DNS/network access and the web record lookup failed. Archived-array equality and exact rational rescalings were independently verified, but external-source authentication is explicitly outstanding. All earlier kernel receipts belong to the inherited HELIOS sources, not the TESSAR continuation. BOSS should integrate the detached chain in a coordinated batch and resolve closure_groups.json against the then-current shared head.
+

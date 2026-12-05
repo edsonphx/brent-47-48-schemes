@@ -89,13 +89,16 @@ theorem checked_product (D : InverseData) (C : InverseCertified D) (t : K) (left
     (if left then matEval t D.inverse * matEval t (mapNum D) else
       matEval t (mapNum D) * matEval t D.inverse) =
       eval t (pivot D) • (1 : M16 K) := by
-  have h : ∀ i j : Fin 16, eval t ((if left then polyMul D.inverse (mapNum D) else polyMul (mapNum D) D.inverse) i j) = eval t (if i = j then pivot D else []) := fun i j => equal_sound t _ _ (C.inverseChecks left i j)
-  change ∀ i j, eval t ((if left then polyMul D.inverse (mapNum D) else
-    polyMul (mapNum D) D.inverse) i j) =
-    eval t (if i = j then pivot D else []) at h
-  cases left <;> ext i j <;> have e := h i j <;>
+  have e : matEval t (if left then polyMul D.inverse (mapNum D) else
+      polyMul (mapNum D) D.inverse) = eval t (pivot D) • (1 : M16 K) := by
+    ext i j
+    have h := equal_sound t _ _ (C.inverseChecks left i j)
+    change eval t ((if left then polyMul D.inverse (mapNum D) else
+      polyMul (mapNum D) D.inverse) i j) =
+      eval t (if i = j then pivot D else []) at h
     by_cases he : i = j <;>
-    simpa [he,Matrix.smul_apply,Matrix.one_apply,eval,← matEval_mul,matEval] using e
+      simpa [matEval,Matrix.smul_apply,Matrix.one_apply,he,eval] using h
+  cases left <;> simpa [matEval_mul] using e
 
 theorem backward_forward (D : InverseData) (C : InverseCertified D) (t : K) (ht : t ≠ 0) :
     backward D t * forward D t = 1 := by

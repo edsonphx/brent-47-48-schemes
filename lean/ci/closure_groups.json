@@ -2539,5 +2539,26 @@
     "audits": [
       "TessarPrimitiveChartAudit"
     ]
+  },
+  {
+    "name": "tessar-cross-transport",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.CrossTransport1",
+      "Brent.Paper2.Early.Tessar.CrossTransport2",
+      "Brent.Paper2.Early.Tessar.CrossTransport3",
+      "Brent.Paper2.Early.Tessar.CrossTransport4"
+    ],
+    "audits": [
+      "TessarCrossTransportAudit"
+    ]
+  },
+  {
+    "name": "tessar-boundary-closure",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.BoundaryClosure"
+    ],
+    "audits": [
+      "TessarBoundaryClosureAudit"
+    ]
   }
 ]

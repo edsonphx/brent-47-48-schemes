@@ -114,44 +114,40 @@ theorem moving_flat (c : Fin 4) (t h : F) (s : Fin 16)
       correctionAt c t (core s) m •
         (forward ((data c).maps m) t *ᵥ coord (data c).chart h s m) := by
   funext a
-  have e (j : Fin 16) : PrimitiveChart.entry j = Frames.entry j := entry_eq j
+  have e0 : (fun j => (point (data c).chart.family h).u (core s) (Frames.entry j)) =
+      coord (data c).chart h s 0 := by
+    funext j
+    simp [coord,point,factor,entry_eq]
+  have e1 : (fun j => (point (data c).chart.family h).v (core s) (Frames.entry j)) =
+      coord (data c).chart h s 1 := by
+    funext j
+    simp [coord,point,factor,entry_eq]
+  have e2 : (fun j => (point (data c).chart.family h).w (core s) (Frames.entry j)) =
+      coord (data c).chart h s 2 := by
+    funext j
+    simp [coord,point,factor,entry_eq]
   fin_cases m
-  · simp only [flat, table, surface, FixedWords.cyclicOfDec, patch, hs, if_true,
-      scalePair, applyMaps, transport, correctionAt, Pi.smul_apply, smul_eq_mul,
-      show (0 : Fin 3) ≠ 2 by decide, if_false]
-    change (∑ b : Entry, ((data c).maps 0).map.at t (Frames.entry a) b *
-        (point (data c).chart.family h).u (core s) b) =
-      (1:F) * (forward ((data c).maps 0) t *ᵥ coord (data c).chart h s 0) a
-    -- patch is on the moving support; unfold only the selected coordinate.
-    simp only [one_mul]
-    rw [sum_map]
-    congr 1
-    funext j
-    simp [coord,point,factor,e]
-  · simp only [flat, table, surface, FixedWords.cyclicOfDec, patch, hs, if_true,
-      scalePair, applyMaps, transport, correctionAt, Pi.smul_apply, smul_eq_mul,
-      show (1 : Fin 3) ≠ 2 by decide, show (1 : Fin 3) ≠ 0 by decide, if_false]
-    change (correction c (core s)).at t *
-      (∑ b : Entry, ((data c).maps 1).map.at t (Frames.entry a) b *
-        (point (data c).chart.family h).v (core s) b) =
-      (correction c (core s)).at t *
-        (forward ((data c).maps 1) t *ᵥ coord (data c).chart h s 1) a
-    rw [sum_map]
-    congr 2
-    funext j
-    simp [coord,point,factor,e]
-  · simp only [flat, table, surface, FixedWords.cyclicOfDec, patch, hs, if_true,
-      scalePair, applyMaps, transport, correctionAt, Pi.smul_apply, smul_eq_mul,
-      show (2 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 1 by decide, if_false]
-    change (correction c (core s)).inv.at t *
-      (∑ b : Entry, ((data c).maps 2).map.at t (Frames.entry a) b *
-        (point (data c).chart.family h).w (core s) b) =
-      (correction c (core s)).inv.at t *
-        (forward ((data c).maps 2) t *ᵥ coord (data c).chart h s 2) a
-    rw [sum_map]
-    congr 2
-    funext j
-    simp [coord,point,factor,e]
+  · have h0 : flat 0 (table c t h (core s) 0) a =
+        ∑ b : Entry, ((data c).maps 0).map.at t (Frames.entry a) b *
+          (point (data c).chart.family h).u (core s) b := by
+      simp [flat,table,surface,FixedWords.cyclicOfDec,patch,hs,scalePair,applyMaps,transport]
+    rw [h0,sum_map,e0]
+    change _ = (1:F) * _
+    rw [one_mul]
+  · have h1 : flat 1 (table c t h (core s) 1) a =
+        (correction c (core s)).at t *
+        (∑ b : Entry, ((data c).maps 1).map.at t (Frames.entry a) b *
+          (point (data c).chart.family h).v (core s) b) := by
+      simp [flat,table,surface,FixedWords.cyclicOfDec,patch,hs,scalePair,applyMaps,transport]
+    rw [h1,sum_map,e1]
+    rfl
+  · have h2 : flat 2 (table c t h (core s) 2) a =
+        (correction c (core s)).inv.at t *
+        (∑ b : Entry, ((data c).maps 2).map.at t (Frames.entry a) b *
+          (point (data c).chart.family h).w (core s) b) := by
+      simp [flat,table,surface,FixedWords.cyclicOfDec,patch,hs,scalePair,applyMaps,transport]
+    rw [h2,sum_map,e2]
+    rfl
 
 end Field
 
