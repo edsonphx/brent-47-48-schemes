@@ -8,6 +8,8 @@ checks concern only small index sets, not the large tensor/rank data.
 This module neither assumes the modular rank is the rational rank
 nor replaces the rational differential equation by a marked sample. -/
 
+noncomputable section
+
 namespace Brent.Paper2.Archive.AmbientChart.Publication
 open SparseRat TransportCheck Differential
 open scoped AmbientChart BigOperators
@@ -267,3 +269,5 @@ theorem F4_all_512
 
 end Field
 end Brent.Paper2.Archive.ActualTransport.Publication
+
+end
