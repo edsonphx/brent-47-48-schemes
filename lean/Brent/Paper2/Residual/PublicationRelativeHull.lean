@@ -77,10 +77,10 @@ theorem selectedIdeal_map :
     (Closure.equationsIdeal pivotCoordinate).map changeCoordinates.toRingHom =
       selectedIdeal := by
   rw [Ambient.SliceIdeal.map_equations]
-  unfold selectedIdeal
-  congr 1
-  funext i
-  exact change_pivot i
+  have he : changeCoordinates.toRingHom ∘ pivotCoordinate = selectedEquation :=
+    funext change_pivot
+  rw [he]
+  rfl
 
 theorem solution_kernel :
     RingHom.ker RelativeTarget.solution=selectedIdeal := by
@@ -149,8 +149,8 @@ theorem divisor_kernel : RingHom.ker divisor=Ideal.span {parameter} := by
     rw [he]
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
   · apply Ideal.span_le.mpr
-    rintro _ hp
-    have he : _ = parameter := Set.mem_singleton_iff.mp hp
+    rintro f hf
+    have he : f = parameter := Set.mem_singleton_iff.mp hf
     rw [he]
     exact RelativeReferenceLift.divisor_parameter
 
@@ -211,8 +211,16 @@ def verticalReplayF : Matrix (Fin 3) (Fin 3) F :=
 theorem verticalReplay_det :
     verticalReplay.det=RelativeSourceJets.physicalJac.det := by
   rw [RelativeVerticalFirstRow.reduced_det,Matrix.det_fin_three]
-  simp [verticalReplay,RelativeVerticalRank.actual_lower_binding]
-  ring
+  have h00 := RelativeVerticalRank.actual_lower_binding 0 0
+  have h01 := RelativeVerticalRank.actual_lower_binding 0 1
+  have h10 := RelativeVerticalRank.actual_lower_binding 1 0
+  have h11 := RelativeVerticalRank.actual_lower_binding 1 1
+  change RelativeSourceJets.physicalJac 1 1=RelativeEvenDerivative.lowerReplay 0 0 at h00
+  change RelativeSourceJets.physicalJac 1 2=RelativeEvenDerivative.lowerReplay 0 1 at h01
+  change RelativeSourceJets.physicalJac 2 1=RelativeEvenDerivative.lowerReplay 1 0 at h10
+  change RelativeSourceJets.physicalJac 2 2=RelativeEvenDerivative.lowerReplay 1 1 at h11
+  rw [h00,h01,h10,h11]
+  simp [verticalReplay]
 
 theorem verticalReplay_binding : ∀ i j,
     good (p:=3943) (verticalReplay i j) ∧
