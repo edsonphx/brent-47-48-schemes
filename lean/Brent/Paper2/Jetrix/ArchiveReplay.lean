@@ -1,5 +1,5 @@
 import Brent.Paper2.Jetrix.ArchiveData
-import Brent.Paper2.Jetrix.PackedTensor
+import Brent.Paper2.Jetrix.TightPacking
 
 /-! FINITRIX: concrete, independently checkable archive consumer.
 The original integer rows are used at every degree. No regenerated tensor
@@ -106,29 +106,57 @@ theorem positivePackedCheck_sound (p : PackedFactors)
   simp only [Array.getElem_ofFn, id_eq, if_neg (Nat.ne_of_gt hd)] at he
   exact of_decide_eq_true he
 
+/-- Check the tighter bound on each degree, using the same factor table
+as the exact packed arithmetic. Missing entries have the specification's
+zero fallback, which also satisfies the bound. -/
+def tightRowsCheck (a : Array (Array Int)) : Bool :=
+  (Array.ofFn (fun d : Degree =>
+    (a.getD d.val #[]).all (fun v => decide (|v| ≤ tightBound d)))).all id
+
+theorem tightRowsCheck_sound (a : Array (Array Int))
+    (h : tightRowsCheck a = true) : TightNodeBound (nodeFactorAt a) := by
+  intro d x
+  unfold tightRowsCheck at h
+  have hd : d.val < (Array.ofFn (fun k : Degree =>
+      (a.getD k.val #[]).all (fun v => decide (|v| ≤ tightBound k)))).size := by
+    simpa using d.isLt
+  have hr := Array.all_eq_true.mp h d.val hd
+  simp only [Array.getElem_ofFn, id_eq] at hr
+  let row := a.getD d.val #[]
+  let k := (variableNumber 48 x).val
+  change |row.getD k 0| ≤ tightBound d
+  by_cases hk : k < row.size
+  · have hv : |row[k]'hk| ≤ tightBound d :=
+      of_decide_eq_true (Array.all_eq_true.mp hr k hk)
+    simpa only [Array.getD_eq_getD_getElem?, Array.getD_getElem?,
+      dif_pos hk] using hv
+  · simpa only [Array.getD_eq_getD_getElem?, Array.getD_getElem?,
+      dif_neg hk, abs_zero] using tightBound_nonneg d
+
 def checkNode (j : NodeIndex) : Bool :=
   let a := nodeFactorRows archivedRows (replayPlan j)
-  let p := packedFactorRows (nodeFactorAt a)
-  rowsCheck a && positivePackedCheck (packedFactorAt p)
+  let p := tightPackedFactorRows (nodeFactorAt a)
+  tightRowsCheck a && positivePackedCheck (packedFactorAt p)
 
 theorem checkNode_sound (j : NodeIndex) (h : checkNode j = true) :
     NodeBound (factorValue archivedRows (integerNode j)) ∧
     (∀ d : Degree, 0 < d.val →
       packedTensor (factorValue archivedRows (integerNode j)) d.val = 0) := by
   let a := nodeFactorRows archivedRows (replayPlan j)
-  let p := packedFactorRows (nodeFactorAt a)
-  have hparts : rowsCheck a = true ∧ positivePackedCheck (packedFactorAt p) = true :=
+  let p := tightPackedFactorRows (nodeFactorAt a)
+  have hparts : tightRowsCheck a = true ∧ positivePackedCheck (packedFactorAt p) = true :=
     Bool.and_eq_true_iff.mp h
   have ha : nodeFactorAt a = factorValue archivedRows (integerNode j) :=
     nodeFactorAt_eq archivedRows (integerNode j) (replayPlan j) (replayPlan_valid j)
+  have hb : TightNodeBound (nodeFactorAt a) := tightRowsCheck_sound a hparts.1
   constructor
-  · exact ha ▸ rowsCheck_sound a hparts.1
+  · exact ha ▸ hb.toOriginal
   · intro d hd
     have hp := positivePackedCheck_sound (packedFactorAt p) hparts.2 d hd
-    have hv : (packedFactorAt p).Valid (nodeFactorAt a) :=
-      packedFactorAt_valid (nodeFactorAt a)
-    rw [packedTensorWithFactors_eq (nodeFactorAt a) (packedFactorAt p) hv d.val, ha] at hp
-    exact hp
+    have hp' : packedFactorAt p = tightPackFactor (nodeFactorAt a) :=
+      tightPackedFactorAt_eq _
+    rw [hp'] at hp
+    exact ha ▸ tightPacked_implies_original (nodeFactorAt a) d hb hp
 
 /-- Layout validation also rejects a high digit outside the declared
 384-coordinate chunk. This is separate from tensor identity checking. -/
@@ -142,4 +170,5 @@ end Brent.Paper2.Jetrix
 
 #print axioms Brent.Paper2.Jetrix.archived_coordinate_order
 #print axioms Brent.Paper2.Jetrix.replayPlan_valid
+#print axioms Brent.Paper2.Jetrix.tightRowsCheck_sound
 #print axioms Brent.Paper2.Jetrix.checkNode_sound

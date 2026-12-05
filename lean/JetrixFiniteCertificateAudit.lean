@@ -10,6 +10,10 @@ kernel receipts; execute on the frozen publication revision only. -/
 #print axioms Brent.Paper2.Jetrix.words_count
 #print axioms Brent.Paper2.Jetrix.node_complete
 #print axioms Brent.Paper2.Jetrix.replayPlan_valid
+#print axioms Brent.Paper2.Jetrix.degreeEnvelope_lt
+#print axioms Brent.Paper2.Jetrix.tightRowsCheck_sound
+#print axioms Brent.Paper2.Jetrix.tensorValue_tight_bound
+#print axioms Brent.Paper2.Jetrix.tightPacked_implies_original
 #print axioms Brent.Paper2.Jetrix.checkNode_sound
 #print axioms Brent.Paper2.Jetrix.allNodesChecked
 #print axioms Brent.Paper2.Jetrix.combined_rank_mod3
