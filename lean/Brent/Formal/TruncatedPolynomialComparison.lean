@@ -144,6 +144,65 @@ theorem compatible {m n : Nat} (h : m ≤ n) :
   symm
   exact agrees J m s _ (Ideal.pow_le_pow_right h (trunc_close n s))
 
+@[simp] theorem finiteEquiv_mk (n : Nat) (s : S (σ:=σ) (A:=A)) :
+    finiteEquiv J n (Ideal.Quotient.mk (seriesIdeal J n) s) =
+      Ideal.Quotient.mk (polynomialIdeal J n) (trunc n s) := by
+  simp [finiteEquiv, finiteMap, finiteValue]
+
+/-- Polynomial and series quotient comparisons remain compatible when
+the relation ideal varies antitonically with the truncation level. -/
+def polynomialIdealOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
+    Ideal (P (σ:=σ) (A:=A)) :=
+  K n ⊔ V^n
+
+def seriesIdealOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
+    Ideal (S (σ:=σ) (A:=A)) :=
+  (K n).map inclusion ⊔ W^n
+
+theorem polynomialIdealOf_le (K : Nat → Ideal (P (σ:=σ) (A:=A)))
+    (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
+    polynomialIdealOf K n ≤ polynomialIdealOf K m :=
+  sup_le (hK h) (Ideal.pow_le_pow_right h)
+
+theorem seriesIdealOf_le (K : Nat → Ideal (P (σ:=σ) (A:=A)))
+    (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
+    seriesIdealOf K n ≤ seriesIdealOf K m :=
+  sup_le (Ideal.map_mono (hK h)) (Ideal.pow_le_pow_right h)
+
+def finiteEquivOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
+    (S (σ:=σ) (A:=A) ⧸ seriesIdealOf K n) ≃+*
+      (P (σ:=σ) (A:=A) ⧸ polynomialIdealOf K n) :=
+  finiteEquiv (K n) n
+
+theorem finiteEquivOf_compatible (K : Nat → Ideal (P (σ:=σ) (A:=A)))
+    (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
+    (Ideal.Quotient.factor (seriesIdealOf_le K hK h)).comp
+        (finiteEquivOf K n).toRingHom =
+      (finiteEquivOf K m).toRingHom.comp
+        (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)) := by
+  apply RingHom.ext
+  intro z
+  obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective z
+  change Ideal.Quotient.factor (seriesIdealOf_le K hK h)
+      (finiteEquiv (K n) n (Ideal.Quotient.mk _ s)) =
+    finiteEquiv (K m) m
+      (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)
+        (Ideal.Quotient.mk _ s))
+  rw [finiteEquiv_mk, Ideal.Quotient.factor_mk,
+    Ideal.Quotient.factor_mk, finiteEquiv_mk]
+  apply Ideal.Quotient.eq.mpr
+  have hclose : inclusion (trunc n s) - inclusion (trunc m s) ∈ W^m := by
+    rw [show inclusion (trunc n s) - inclusion (trunc m s) =
+      (s - inclusion (trunc m s)) - (s - inclusion (trunc n s)) by ring]
+    exact Ideal.sub_mem _ (trunc_close m s)
+      (Ideal.pow_le_pow_right h (trunc_close n s))
+  have hpol : trunc n s - trunc m s ∈ V^m := by
+    apply mem_pow_idealOfVars_of_coe
+    change inclusion (trunc n s - trunc m s) ∈ W^m
+    rw [map_sub]
+    exact hclose
+  exact le_sup_right hpol
+
 end
 end Brent.Formal.TruncatedPolynomialComparison
 
