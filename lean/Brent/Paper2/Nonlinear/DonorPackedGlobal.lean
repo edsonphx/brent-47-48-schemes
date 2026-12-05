@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorPackedFlat
+import Brent.Paper2.Nonlinear.DonorPackedIndex
 import Brent.Paper2.Nonlinear.DonorPackedTight
 import Brent.Paper2.Nonlinear.DonorPackedLive
 import Brent.Paper2.Nonlinear.DonorPackedCanonical
@@ -61,7 +62,7 @@ theorem fold_summaries (t : Tree) :
     simp only [DonorPackedFlat.fold, ha, hb] <;> rfl
 
 def topology (ts : List Tree) : List Nat × DonorPackedFlat.Graph Summary :=
-  DonorPackedFlat.compileRoots summaries ts #[]
+  DonorPackedIndex.build summaries ts
 
 def summaryForest (ts : List Tree) : List Summary × DonorPackedFlat.Graph Summary :=
   let g := topology ts
@@ -72,7 +73,7 @@ theorem summaryForest_sound (ts : List Tree) :
   change (DonorPackedFlat.compileRoots summaries ts #[]).1.map
     (DonorPackedFlat.read summaries (DonorPackedFlat.compileRoots summaries ts #[]).2)
       = _
-  rw [(DonorPackedFlat.compileRoots_sound _ _ _ (DonorPackedFlat.empty_valid _)).1]
+  rw [DonorPackedIndex.build_sound]
   induction ts with
   | nil => rfl
   | cons t ts ih => simp only [List.map_cons, fold_summaries, ih]
@@ -86,7 +87,7 @@ theorem sharedPacked_sound (bits : Nat) (ts : List Tree) :
     sharedPacked bits ts = ts.map (DonorPackedTree.packedBits bits) := by
   unfold sharedPacked topology
   dsimp only
-  rw [DonorPackedFlat.replayRoots_sound]
+  rw [DonorPackedIndex.replayRoots_sound]
   induction ts with
   | nil => rfl
   | cons t ts ih => simp only [List.map_cons, DonorPackedFlat.fold_packing, ih]
@@ -223,7 +224,8 @@ theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
   let g := topology ts
   let ss := (summaryForest ts).1
   let bits := commonBits ss
-  change (match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1 g.2 with
+  change (match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
+    (DonorPackedFlat.eraseValues g.2) with
     | none => false
     | some vs => checkList bits ss vs) = true at h
   cases he : DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
@@ -234,7 +236,7 @@ theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
       (DonorPackedFlat.eraseValues g.2) vs he
     rw [DonorPackedFlat.replayGraph_eraseValues] at hp
     have hv : vs = ts.map (DonorPackedFlat.fold (DonorPackedFast.packing bits)) :=
-      hp.trans (DonorPackedFlat.replayRoots_sound (DonorPackedFast.packing bits) summaries ts)
+      hp.trans (DonorPackedIndex.replayRoots_sound (DonorPackedFast.packing bits) summaries ts)
     have hh : checkList bits (ts.map ofTree)
         (ts.map (DonorPackedFlat.fold (DonorPackedFast.packing bits))) = true := by
       simpa only [he,hv,ss,summaryForest_sound] using h
