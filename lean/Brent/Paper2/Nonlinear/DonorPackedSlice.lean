@@ -195,14 +195,68 @@ theorem coeff_le_peak (p : S) (d : E) :
     rw [hz, abs_zero]
     exact peakOn_nonneg p p
 
+private theorem formal_neg (p : S) :
+    formal (DonorSparseInteger.neg p) = -formal p := by
+  simp only [formal_eq_denote, DonorSparseInteger.denote_neg]
+
+/-- One factor's L1 bound times the other factor's uniform coefficient
+bound controls every coefficient of their product. This argument is
+about the original polynomial, not a sampled numerical value. -/
+private theorem coeff_product_bound (p : S) (q : P) (d : E) (M : ℤ)
+    (hM : 0 ≤ M) (hq : ∀ e : E, |q.coeff e| ≤ M) :
+    |(formal p * q).coeff d| ≤ l1 p * M := by
+  classical
+  induction p with
+  | nil => simp [l1]
+  | cons t p ih =>
+    rw [formal_cons, add_mul, MvPolynomial.coeff_add]
+    have ht : |(formalTerm t * q).coeff d| ≤ |t.coeff| * M := by
+      rw [formalTerm, MvPolynomial.coeff_monomial_mul']
+      split
+      · rw [abs_mul]
+        exact mul_le_mul_of_nonneg_left (hq _) (abs_nonneg _)
+      · rw [abs_zero]
+        exact mul_nonneg (abs_nonneg _) hM
+    change |(formalTerm t * q).coeff d + (formal p * q).coeff d| ≤
+      (|t.coeff| + l1 p) * M
+    rw [add_mul]
+    exact (abs_add_le _ _).trans (add_le_add ht ih)
+
+def uniformPeak : Tree → ℤ
+  | .leaf p => peak p
+  | .add a b | .sub a b => uniformPeak a + uniformPeak b
+  | .mul a b => min (DonorPackedTree.mass a * uniformPeak b)
+      (uniformPeak a * DonorPackedTree.mass b)
+
+theorem uniformPeak_sound (t : Tree) (d : E) :
+    |(formal (DonorPackedTree.raw t)).coeff d| ≤ uniformPeak t := by
+  induction t generalizing d with
+  | leaf p => exact coeff_le_peak p d
+  | add a b ha hb =>
+    rw [DonorPackedTree.raw, formal_append, MvPolynomial.coeff_add, uniformPeak]
+    exact (abs_add_le _ _).trans (add_le_add (ha d) (hb d))
+  | sub a b ha hb =>
+    rw [DonorPackedTree.raw, formal_append, formal_neg,
+      MvPolynomial.coeff_add, MvPolynomial.coeff_neg, uniformPeak]
+    exact (abs_add_le _ _).trans (add_le_add (ha d) (by simpa only [abs_neg] using hb d))
+  | mul a b ha hb =>
+    rw [DonorPackedTree.raw, formal_rawMul, uniformPeak]
+    apply le_min
+    · rw [DonorPackedTree.mass_eq]
+      exact coeff_product_bound _ _ d _ ((abs_nonneg _).trans (hb 0)) hb
+    · rw [mul_comm (formal (DonorPackedTree.raw a)), mul_comm (uniformPeak a),
+        DonorPackedTree.mass_eq]
+      exact coeff_product_bound _ _ d _ ((abs_nonneg _).trans (ha 0)) ha
+
+/-- Combine the L1/L-infinity convolution bound with the independent
+(z,w)-slice mass bound. Taking the minimum preserves soundness. -/
 def bound (t : Tree) : ℤ :=
-  min (DonorPackedTree.mass t) (peak (profile t))
+  min (uniformPeak t) (peak (profile t))
 
 theorem bound_sound (t : Tree) (d : E) :
     |(formal (DonorPackedTree.raw t)).coeff d| ≤ bound t := by
   apply le_min
-  · rw [DonorPackedTree.mass_eq]
-    exact coeff_abs_le_l1 _ _
+  · exact uniformPeak_sound t d
   · have h := coeff_abs_le_slice (DonorPackedTree.raw t) d
     rw [← profile_sound t] at h
     exact h.trans ((le_abs_self _).trans (coeff_le_peak _ _))
