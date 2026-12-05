@@ -1,5 +1,6 @@
 import Brent.Paper2.Spectral.Marked.Bind01
 import Brent.Paper2.PackedTrace
+import Brent.Paper2.CoreData.RankAuditWitness
 
 /-! Fixed-target differential of the unanchored 16-term, 8×8×8
 ordered core. The legacy table is reconstructed from the repaired
@@ -64,7 +65,7 @@ theorem original_entry (f : Fin 16 → Mode → Fin 8 → Int)
   simp only [Fin.val_inj]
   simp
 
-def rawTrace : Trace 384 512 350 := build 3 (original raw)
-def candidateTrace : Trace 384 512 348 := build 3 (original candidate)
+def rawTrace : Trace 384 512 350 := RankAuditWitness.raw
+def candidateTrace : Trace 384 512 348 := RankAuditWitness.candidate
 
 end Brent.Paper2.ActualCore.RankAudit
