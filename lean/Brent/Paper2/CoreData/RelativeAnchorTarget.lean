@@ -24,10 +24,10 @@ def values : Fin 59 → Rat :=
     -2681451/45568,77634375/32444416,-8044353/45568,57,48735/8,855/2,-49/4]
 
 set_option maxRecDepth 10000 in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 0 in
 theorem dictionary_binding (i : Fin 59) :
     MvPolynomial.eval base (poly i)=values i := by
-  fin_cases i <;> norm_num [base,poly,values]
+  fin_cases i <;> decide +kernel
 
 def factor (x : Core.FactorSlot) : Rat :=
   values (pair x).1 / values (pair x).2

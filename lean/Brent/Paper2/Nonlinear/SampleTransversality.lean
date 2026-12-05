@@ -19,7 +19,7 @@ def replaceColumn (a b : M4 R) (k : Fin 4) : M4 R :=
 def direction (a b : M4 R) : R :=
   ∑ k : Fin 4, SmallDet.det4 (replaceColumn a b k)
 
-def affine (a b : M4 R) : M4 R[X] :=
+noncomputable def affine (a b : M4 R) : M4 R[X] :=
   fun i j => C (a i j)+X*C (b i j)
 
 set_option maxRecDepth 100000 in
@@ -49,21 +49,31 @@ def dd (o : Fin 2) (c d : F) : F :=
 def boundaryJac (o : Fin 2) (c d : F) : F :=
   dc o c d*OddJet.em o-dd o c d*OddJet.el o
 
-theorem graph_roots_simple : ∀ o : Fin 2, 2*ell o+cg≠0 := by decide
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem graph_roots_simple : ∀ o : Fin 2, 2*ell o+cg≠0 := by
+  intro o
+  fin_cases o <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem points_simple : ∀ o : Fin 2, ∀ i : Fin 20,
-    dd o (points o i).1 (points o i).2≠0 := by decide +kernel
+    dd o (points o i).1 (points o i).2≠0 := by
+  intro o i
+  fin_cases o <;> fin_cases i <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem boundary_transverse : ∀ o i : Fin 2,
-    boundaryJac o (OddJet.boundaryPoints o i).1 (OddJet.boundaryPoints o i).2≠0 := by decide +kernel
+    boundaryJac o (OddJet.boundaryPoints o i).1 (OddJet.boundaryPoints o i).2≠0 := by
+  intro o i
+  fin_cases o <;> fin_cases i <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
-theorem diagonal_simple : ∀ o : Fin 2, dd o (ell o/A) (mu o/A)≠0 := by decide +kernel
+theorem diagonal_simple : ∀ o : Fin 2, dd o (ell o/A) (mu o/A)≠0 := by
+  intro o
+  fin_cases o <;> decide +kernel
 
 end Cross
 
@@ -82,17 +92,21 @@ def dd (c d : F) : F :=
   direction (block (pencil c d) 0) (block rightRef.u 0)-
   direction (block (pencil c d) 1) (block rightRef.u 1)
 
-def boundaryJac (c d : F) : F := dc c d*em-dd c d*el
+def boundaryJac (c d : F) : F := dc c d*OddRuling.em-dd c d*OddRuling.el
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem points_simple : ∀ i : Fin 12,
-    dd (points i).1 (points i).2≠0 := by decide +kernel
+    dd (points i).1 (points i).2≠0 := by
+  intro i
+  fin_cases i <;> decide +kernel
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 theorem boundary_transverse : ∀ i : Fin 2,
-    boundaryJac (boundaryPoints i).1 (boundaryPoints i).2≠0 := by decide +kernel
+    boundaryJac (boundaryPoints i).1 (boundaryPoints i).2≠0 := by
+  intro i
+  fin_cases i <;> decide +kernel
 
 end Odd
 end Brent.Paper2.Nonlinear.SampleTransversality

@@ -98,10 +98,10 @@ theorem tensor_reconstruction (T : I → J → K → R)
         _ = ((d : R)^2 * (↑d⁻¹ : R)^2) * T i j k := by ring
         _ = _ := by rw [hd',one_mul]
 
-/-- The 32 actual ordered core anchor values are nonzero. This is a
-closed rational table check in the corrected five-base section. -/
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
+/-- The 32 actual ordered core anchor values are nonzero. This is a
+closed rational table check in the corrected five-base section. -/
 theorem actual_anchor_nonzero :
     ∀ s : Fin 16, ∀ j : Fin 2,
       ActualCore.markFactor (ActualCore.anchor (s,j)) ≠ 0 := by

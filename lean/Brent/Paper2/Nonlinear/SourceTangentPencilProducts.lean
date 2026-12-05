@@ -31,15 +31,14 @@ theorem adjugate_pencil_binding (b : Base K) (x : K) :
     (receiver b 0) (receiver b 1) (omegaEntries b) x).trans
       (PfaffianCongruenceWords.pull_left
         (receiver b 0+x • receiver b 1) (omegaEntries b)).symm
-  simpa only [PfaffianPencilCoefficients.leftZero,
-    PfaffianPencilCoefficients.leftLinear,
-    PfaffianPencilCoefficients.leftQuadratic,
-    PfaffianPencilCoefficients.leftCubic,
-    PfaffianPencilCoefficients.gramZero,
-    PfaffianPencilCoefficients.gramLinear,
-    PfaffianPencilCoefficients.gramQuadratic,
-    ← omega_skew, adjugate0, adjugate1, adjugate2, adjugate3,
-    gram0, gram1, gram2, row, add_comm, add_left_comm, add_assoc] using h
+  rw [← omega_skew] at h
+  change receiver b 0 * adj (gram0 b) +
+    x • (receiver b 0 * adj (gram1 b) + receiver b 1 * adj (gram0 b)) +
+    x^2 • (receiver b 0 * adj (gram2 b) + receiver b 1 * adj (gram1 b)) +
+    x^3 • (receiver b 1 * adj (gram2 b)) = _ at h
+  simpa only [adjugate0,adjugate1,adjugate2,adjugate3,
+    add_comm (receiver b 0 * adj (gram1 b)),
+    add_comm (receiver b 0 * adj (gram2 b))] using h
 
 theorem adjugate_pencil_product (b : Base K) (x : K) :
     (adjugate0 b+x • adjugate1 b+x^2 • adjugate2 b+x^3 • adjugate3 b)*
@@ -65,7 +64,8 @@ theorem adjugate_pencil_product (b : Base K) (x : K) :
   simp only [SourceTangentAtZero.pf, mixed, pfaffianCoefficient,
     SkewProduct.pf, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
     Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.isValue]
-  ring
+  change _ = _
+  simp [Matrix.cons_val_zero, Matrix.cons_val_succ] <;> ring
 
 private theorem product_residual (b : Base K) (x : K) (i j : Fin 4) :
     x*((adjugate0 b*row b 1+adjugate1 b*row b 0-
@@ -127,6 +127,7 @@ theorem adjugate2_row1_polynomial (b : Base K) (X : M4 (K := K))
         pfaffianCoefficient b 4 • X := by
   have he : adjugate3 b*row b 0=pfaffianCoefficient b 4 • X := by
     rw [hX, ← mul_assoc, adjugate3_row1, Matrix.smul_mul, one_mul]
+    rfl
   have h := adjugate_row_coefficient_three b
   rw [he] at h
   exact eq_sub_of_add_eq h
