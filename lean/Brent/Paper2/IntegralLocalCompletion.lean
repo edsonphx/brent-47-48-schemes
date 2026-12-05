@@ -167,7 +167,7 @@ theorem markIdeal_map_inclusion :
       IsLocalRing.maximalIdeal IntegralSeries := by
   rw [markIdeal_eq, Ideal.map_sup, polynomialVariables_map,
     Ideal.map_span, Set.image_singleton]
-  simp only [polyToSeries]
+  simp [polyToSeries]
   rw [← MixedAdicCompleteness.maximalIdeal_eq (σ:=IntegralVariables)
     (3 : Integral.R0) (MixedAdicCoefficientComparison.local_maximal 3)]
   simp [MixedAdicCompleteness.mixedIdeal,
