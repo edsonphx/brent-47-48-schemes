@@ -195,7 +195,8 @@ theorem sparsePairing_smul (l : List (Fin 2304 × F3)) (a : F3) (v : Ambient) :
 def modDual (i : Fin 2) : Ambient →ₗ[F3] F3 where
   toFun := sparsePairing (dualEntries i)
   map_add' := sparsePairing_add (dualEntries i)
-  map_smul' a v := sparsePairing_smul (dualEntries i) a v
+  map_smul' a v := by
+    simpa only [RingHom.id_apply,smul_eq_mul] using sparsePairing_smul (dualEntries i) a v
 
 def orbitPairCheck (i : Fin 2) (g : Orbit.Generator 48) : Bool :=
   decide (sparsePairing (dualEntries i) (modOrbitVector i g) = 0)

@@ -169,8 +169,8 @@ theorem support_lower_of_stationary_span
       F ∈ quartets i → stationaryK F v → v ∈ W)
     (v : Numbered K) (hv : v ∈ J) (hn : v ∉ W) :
     16 ≤ (numberedSupportK v).card := by
-  apply support_lower_bound numberedSupportK (fun v => v ∈ W) (fun v => v ∈ J)
-    numberedSupportK_subset _ v hv hn
+  refine support_lower_bound numberedSupportK (fun v => v ∈ W) (fun v => v ∈ J)
+    numberedSupportK_subset ?_ v hv hn
   intro w hw i F hF hstat
   exact h w hw i F hF (support_stationaryK w F hstat)
 

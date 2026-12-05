@@ -147,7 +147,7 @@ theorem curveScale_le_orbit (i : Fin 2) (t : Rat) : scaleSpan (curveScale i t) �
 theorem curveChart_le_core (i : Fin 2) (t : Rat) (ht : t ≠ 0) : chartSpan (curveChart i t) ≤ curveCore i t := by
   apply Submodule.span_le.mpr
   rintro _ ⟨j,rfl⟩
-  exact ⟨curveChart_tangent i j,curveChart_stationary i j⟩
+  exact ⟨curveChart_tangent i t ht j,curveChart_stationary i t j⟩
 
 /-- Every finite-dimensional premise is stated at the actual curve parameter. -/
 structure CurveConditions (i : Fin 2) (t : Rat) : Prop where
@@ -176,7 +176,7 @@ theorem curveStationary_known (i : Fin 2) (t : Rat) (hC : CurveConditions i t) (
     v ∈ curveKnown i t := by
   have h := curveStationary_span i t hC k F hF v hv hs
   exact le_sup_left (show v ∈ curveOrbit i t ⊔ curveCore i t from
-    (sup_le_sup (curveScale_le_orbit i) (curveChart_le_core i)) h)
+    (sup_le_sup (curveScale_le_orbit i t) (curveChart_le_core i t hC.parameter_ne)) h)
 
 theorem curveSupport_lower (i : Fin 2) (t : Rat) (hC : CurveConditions i t) (v : Numbered Rat)
     (hv : v ∈ curveKernel t) (hn : v ∉ curveKnown i t) :
@@ -230,8 +230,8 @@ theorem curveChart_le_selected (i : Fin 2) (t : Rat) : chartSpan (curveChart i t
     show 142+c.val ≠ 141 by omega,show 142+c.val < 146 by omega]
 
 theorem curveCore_le_selected (i : Fin 2) (t : Rat) (hC : CurveConditions i t) : curveCore i t ≤ curveSelectedKnown i t :=
-  (curveCore_le_scale_chart i).trans
-    (sup_le ((curveScale_le_orbit i).trans (curveOrbit_le_selected i)) (curveChart_le_selected i))
+  (curveCore_le_scale_chart i t hC).trans
+    (sup_le ((curveScale_le_orbit i t).trans (curveOrbit_le_selected i t hC)) (curveChart_le_selected i t))
 
 theorem curveVelocityNumbered_le_selected (i : Fin 2) (t : Rat) :
     Submodule.span Rat ({curveVelocityNumbered i t} : Set (Numbered Rat)) ≤ curveSelectedKnown i t := by
@@ -248,14 +248,14 @@ theorem curveVelocityNumbered_le_selected (i : Fin 2) (t : Rat) :
   simp [Transverse.first146,Transverse.rows]
 
 theorem curveKnown_le_selected (i : Fin 2) (t : Rat) (hC : CurveConditions i t) : curveKnown i t ≤ curveSelectedKnown i t :=
-  sup_le (sup_le (curveOrbit_le_selected i) (curveCore_le_selected i)) (curveVelocityNumbered_le_selected i)
+  sup_le (sup_le (curveOrbit_le_selected i t hC) (curveCore_le_selected i t hC)) (curveVelocityNumbered_le_selected i t)
 
 def curveWitness (i : Fin 2) (t : Rat) : Numbered Rat :=
   numberRat (variation t).coordinates
 
 theorem curveWitness_outside (i : Fin 2) (t : Rat) (hC : CurveConditions i t) : curveWitness i t ∉ curveKnown i t := by
   intro h
-  have hs := curveKnown_le_selected i h
+  have hs := curveKnown_le_selected i t hC h
   change unnumberRat (curveWitness i t) ∈ Submodule.span Rat
     (Set.range (Transverse.first146 t chosenOrbit)) at hs
   rw [curveWitness,unnumber_number_rat] at hs

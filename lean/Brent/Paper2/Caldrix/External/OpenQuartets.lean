@@ -98,6 +98,18 @@ theorem rawConstrained_right (t : Rat) (g : Gauge) (F : Finset Terms)
     simp [rawConstrained,Matrix.mulVecLin_apply,Matrix.mulVec,dotProduct,h,
       ite_mul,Finset.sum_ite_eq',Finset.sum_ite_eq]
 
+/-- Denominator clearing works for every direction, not only the affine witness. -/
+theorem raw_direction_scale (t : Rat) (hd : eval t Lwh.family.den ≠ 0)
+    (v : Dec Rat) (a b c : Entry) :
+    (rawPoint t).jacobianEntry v a b c =
+      (eval t Lwh.family.den)^2 * (point Lwh.family t).jacobianEntry v a b c := by
+  unfold Decomposition.jacobianEntry
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro s _
+  simp only [rawPoint,point]
+  field_simp [hd] <;> ring
+
 theorem rawKernel_actual (t : Rat) (hd : eval t Lwh.family.den ≠ 0)
     (v : Numbered Rat) :
     v ∈ LinearMap.ker (rawJacobian t).mulVecLin ↔ v ∈ curveKernel t := by
@@ -106,7 +118,7 @@ theorem rawKernel_actual (t : Rat) (hd : eval t Lwh.family.den ≠ 0)
   · intro h
     funext e
     have he := congrFun h (equationNumber e)
-    rw [rawJacobian_action,raw_tangent_scale t hd,Pi.zero_apply] at he
+    rw [rawJacobian_action,raw_direction_scale t hd,Pi.zero_apply] at he
     have hz := (mul_eq_zero.mp he).resolve_left (pow_ne_zero 2 hd)
     rw [Decomposition.jacobianEntry_eq_sum,unpackRat_coordinates] at hz
     change (∑ x, (point Lwh.family t).jacobianColumn x e.1 e.2.1 e.2.2 *
@@ -115,7 +127,7 @@ theorem rawKernel_actual (t : Rat) (hd : eval t Lwh.family.den ≠ 0)
   · intro h
     funext k
     obtain ⟨e,rfl⟩ := equationNumber.surjective k
-    rw [rawJacobian_action,raw_tangent_scale t hd,Pi.zero_apply]
+    rw [rawJacobian_action,raw_direction_scale t hd,Pi.zero_apply]
     have he := congrFun h e
     change (∑ x, (point Lwh.family t).jacobianColumn x e.1 e.2.1 e.2.2 *
       unnumberRat v x) = 0 at he
