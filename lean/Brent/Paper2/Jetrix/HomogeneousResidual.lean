@@ -52,13 +52,74 @@ theorem homogeneousFactor_hom (c : JetRows) (d : Degree) (x : V) :
     length_of_mem_words (List.get_mem _ _)
   simpa only [h] using (wordPoly_hom (wordAt d i)).C_mul (c d i x)
 
+/-- A node-local evaluation plan. The same support and integer weights
+can be reused across all 2304 coordinates without decoding coefficients
+whose monomials vanish at this node. -/
+structure NodePlan where
+  active : (d : Degree) → Finset (Fin (words d.val).length)
+  weightAt : (d : Degree) → Fin (words d.val).length → Int
+
+/-- An externally supplied plan is untrusted: every retained weight must
+be exact, and every omitted monomial must evaluate to zero. -/
+def NodePlan.Valid (w : NodePlan) (z : Transverse → Int) : Prop :=
+  ∀ d i, (if i ∈ w.active d then w.weightAt d i else 0) =
+    wordValue z (wordAt d i)
+
+/-- Default exact sparse plan, without any new certificate data. -/
+def nodePlan (z : Transverse → Int) : NodePlan where
+  active d := Finset.univ.filter (fun i => wordValue z (wordAt d i) ≠ 0)
+  weightAt d i := wordValue z (wordAt d i)
+
+theorem nodePlan_valid (z : Transverse → Int) : (nodePlan z).Valid z := by
+  intro d i
+  by_cases h : wordValue z (wordAt d i) = 0 <;> simp [nodePlan,h]
+
+def factorValueWithPlan (c : JetRows) (w : NodePlan)
+    (d : Degree) (x : V) : Int :=
+  ∑ i ∈ w.active d, c d i x * w.weightAt d i
+
+/-- Exact agreement with the original dense sum, including arbitrary
+signed coefficients and arbitrary integer evaluation nodes. -/
+theorem factorValueWithPlan_eq_dense (c : JetRows) (z : Transverse → Int)
+    (w : NodePlan) (hw : w.Valid z) (d : Degree) (x : V) :
+    factorValueWithPlan c w d x =
+      ∑ i : Fin (words d.val).length, c d i x * wordValue z (wordAt d i) := by
+  unfold factorValueWithPlan
+  calc
+    (∑ i ∈ w.active d, c d i x * w.weightAt d i) =
+        ∑ i ∈ w.active d, c d i x * wordValue z (wordAt d i) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      have h := hw d i
+      rw [if_pos hi] at h
+      rw [h]
+    _ = ∑ i : Fin (words d.val).length, c d i x * wordValue z (wordAt d i) := by
+      apply Finset.sum_subset (Finset.subset_univ _)
+      intro i _ hi
+      have h := hw d i
+      rw [if_neg hi] at h
+      rw [← h,mul_zero]
+
 def factorValue (c : JetRows) (z : Transverse → Int) (d : Degree) (x : V) : Int :=
-  ∑ i : Fin (words d.val).length, c d i x * wordValue z (wordAt d i)
+  factorValueWithPlan c (nodePlan z) d x
+
+theorem factorValue_eq_dense (c : JetRows) (z : Transverse → Int)
+    (d : Degree) (x : V) :
+    factorValue c z d x =
+      ∑ i : Fin (words d.val).length, c d i x * wordValue z (wordAt d i) :=
+  factorValueWithPlan_eq_dense c z (nodePlan z) (nodePlan_valid z) d x
+
+theorem factorValueWithPlan_eq (c : JetRows) (z : Transverse → Int)
+    (w : NodePlan) (hw : w.Valid z) (d : Degree) (x : V) :
+    factorValueWithPlan c w d x = factorValue c z d x :=
+  (factorValueWithPlan_eq_dense c z w hw d x).trans
+    (factorValue_eq_dense c z d x).symm
 
 theorem eval_homogeneousFactor (c : JetRows) (z : Transverse → Int)
     (d : Degree) (x : V) :
     eval z (homogeneousFactor c d x) = factorValue c z d x := by
-  simp only [homogeneousFactor,factorValue,map_sum,map_mul,eval_C,eval_wordPoly]
+  rw [factorValue_eq_dense]
+  simp only [homogeneousFactor,map_sum,map_mul,eval_C,eval_wordPoly]
 
 def weight (p : Powers) : Nat := p.1.val + p.2.1.val + p.2.2.val
 
@@ -172,6 +233,7 @@ def HasOriginalLinear (c : JetRows) : Prop :=
 
 end Brent.Paper2.Jetrix
 
+#print axioms Brent.Paper2.Jetrix.factorValueWithPlan_eq_dense
 #print axioms Brent.Paper2.Jetrix.residual_zero_of_nodes
 #print axioms Brent.Paper2.Jetrix.coeff_totalTensor
 #print axioms Brent.Paper2.Jetrix.totalTensor_mod_seventh
