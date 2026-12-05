@@ -79,3 +79,35 @@ source160.json, graph162.json, weighted-skew189.json and any other
 source-dependent coefficients not covered by the four-slot checker.
 The full catalogue scope of item 3 is separate. The final exact-head
 kernel, transitive axiom and manuscript audit gates remain pending.
+
+## Executed independent affine external-tangent regeneration
+
+The determined coefficients of the original affine external tangent
+have now been reconstructed, rather than merely checked or copied.
+The input is the original Laurent array (Git blob
+`d8684b12334e95bba5ff2958c3bd6223e7ade258`) and the prescribed
+32-term support (16 core and 16 external terms). The coefficientwise
+Brent differential gives 24,576 equations in 3,072 unknowns, with
+262,016 nonzero matrix entries. Deterministic row reduction over F3
+selects 2,990 pivot columns and 82 free coordinates. The 82 free
+coordinates are fixed to their original normalization values (12
+nonzero seeds and 70 zeros); these are disclosed in the receipt.
+Five exact linear lifting steps modulo 3, 9, 27, 81, and 243 recover
+all pivot coefficients. Centering the lift gives the original integer
+vector. All 24,576 integer equations are checked without overflow
+(the maximum row L1 norm is 5,696 and the maximum coefficient is 80).
+The target file is loaded only after reconstruction. The regenerated
+file agrees byte-for-byte with the original 7,207-byte JSON, including
+all 4,608 scalar coordinates and the zero complement.
+
+Reproducer: `python verification/regenerate_external_tangent.py`.
+The committed script was executed with byte-identical pinned input
+blobs in a local scratch directory (21.482 seconds in that run).
+See `verification/external-tangent-regeneration-receipt.json` for exact
+script, source, target and pivot-order digests and the normalization.
+
+This closes the determined-coordinate regeneration gap for this one
+external tangent, not an independent derivation of its chosen support
+or gauge seeds, nor exhaustive item 53 across all historical tables.
+The mathematical tangent claim still uses its existing Lean-native
+certificate, and kernel acceptance remains pending.
