@@ -27,7 +27,7 @@ theorem at_unique {x : K} {a b : k R} (ha : At R x a) (hb : At R x b) : a = b :=
   obtain ⟨u,hu,hur⟩ := ha
   obtain ⟨v,hv,hvr⟩ := hb
   have he : u = v := Subtype.ext (hu.trans hv.symm)
-  exact hur.symm.trans (he ▸ hvr)
+  exact hur.symm.trans (he.symm ▸ hvr)
 
 theorem at_zero : At R 0 0 := ⟨0,rfl,map_zero _⟩
 theorem at_one : At R 1 1 := ⟨1,rfl,map_one _⟩

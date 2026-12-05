@@ -1,6 +1,7 @@
 import Brent.Paper2.Early.Tessar.ChartResidue
 import Brent.Paper2.Early.Tessar.CrossTransport
 import Brent.Paper2.Early.Tessar.LwhWitnesses
+import Brent.Paper2.Early.Tessar.LoopData
 
 /-! Projective separation of all 48 residual summands. The two-mode
 criterion is exactly vanishing of all two-by-two coordinate wedges;
@@ -65,7 +66,7 @@ theorem wedge_rel {x y : V16 F} (hx : x ≠ 0) (hy : y ≠ 0)
   funext j
   simp only [Pi.smul_apply,smul_eq_mul]
   field_simp [hi]
-  linear_combination -(h i j)
+  linear_combination h i j
 
 theorem rel_map (M : M16 F) {x y : V16 F} (h : Rel x y) :
     Rel (M *ᵥ x) (M *ᵥ y) := by
@@ -270,7 +271,7 @@ theorem good_surface (D : CrossData) (C : CrossCertified D)
     intro e
     by_cases hsc : s ∈ coreSet
     · obtain ⟨j,_,hj⟩ := Finset.mem_image.mp hsc
-      have hij : i ≠ j := by intro h; exact hs (h ▸ hj)
+      have hij : i ≠ j := by intro h; exact hs (h.symm ▸ hj)
       subst s
       apply core_separate V hPair i j hij m n hmn
       constructor
