@@ -6,6 +6,7 @@ import Brent.Paper2.PublicationFiniteJets
 import Brent.Paper2.PublicationAssociatedGraded
 import Brent.Paper2.PublicationIntegralGraded
 import Brent.Paper2.Residual.PublicationPhysicalDeterminant
+import Brent.Paper2.OddPrimeLocalCompletion
 
 /-! Focused publication-gap audit. A successful build of this file at
 the frozen release revision, followed by an axiom whitelist check, is
@@ -41,3 +42,10 @@ required; the presence of these commands in source is not a receipt. -/
 #print axioms Brent.Paper2.PublicationIntegralGraded.originalAssociatedGraded
 #print axioms Brent.Paper2.PublicationIntegralGraded.original_graded
 #print axioms Brent.Paper2.Residual.ActualAnchor.physical_minor_det_2776
+
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.originalCoordinateMarkHom_eq
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_completion
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_special_completion
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_models
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.exists_fixed_admissibility_minor
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.padic_maximal_eq_mixed
