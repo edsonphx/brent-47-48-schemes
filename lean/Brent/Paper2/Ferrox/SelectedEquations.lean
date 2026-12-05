@@ -39,7 +39,7 @@ private theorem ambient_units (q : Decomposition K Vertex Term47) (hq : q.Solves
 def ambientToPoint (q : Decomposition K Vertex Term47) (hq : q.Solves) :
     AmbientLocal q →+* PointLocalRing q hq :=
   IsLocalization.lift (M := (ambientMark q).primeCompl)
-    (ambient_units q hq)
+    (g := (toPointLocalRing q hq).toRingHom) (ambient_units q hq)
 
 theorem ambientToPoint_algebraMap (q : Decomposition K Vertex Term47) (hq : q.Solves)
     (g : Poly47 (K:=K)) :
@@ -149,7 +149,7 @@ theorem selected_maximalIdeal (q : Decomposition K Vertex Term47) (hq : q.Solves
 not the rank of all equations in the full quotient. -/
 theorem selected_spanFinrank_le (q : Decomposition K Vertex Term47) (hq : q.Solves)
     {n : Nat} (eqn : Fin n → Eq47)
-    (hli : LinearIndependent K (fun i x : _ => q.jacobianColumn x
+    (hli : LinearIndependent K (fun (i : Fin n) (x : Variable Vertex Term47) => q.jacobianColumn x
       (eqn i).1 (eqn i).2.1 (eqn i).2.2)) :
     (maximalIdeal (SelectedLocal q hq eqn)).spanFinrank ≤ 2256-n := by
   classical

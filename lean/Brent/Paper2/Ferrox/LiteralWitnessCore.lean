@@ -50,7 +50,7 @@ private theorem weight_single (p : BinaryPoint) (j : Nat) (v : Int) :
     · simp
   · have hzero (i : Fin 4096) :
         literalWeight p i.val * (if j = i.val then (v : ZMod 2) else 0) = 0 := by
-      have hne : j ≠ i.val := fun h => hj (h ▸ i.isLt)
+      have hne : j ≠ i.val := fun h => hj (by rw [h]; exact i.isLt)
       simp [hne]
     rw [Finset.sum_eq_zero (fun i _ => hzero i)]
     simp [literalWeight,hj]
@@ -90,7 +90,6 @@ theorem literalFunctional_residual (p : BinaryPoint) :
     literalWeight p i.val * (halfResidual p (equationNumber.symm i) : ZMod 2)
   change (∑ i, u i) = _
   rw [← (finProdFinEquiv : Fin 64 × Fin 64 ≃ Fin 4096).sum_comp u,
-    Fintype.sum_prod_type]
-  rfl
+    Fintype.sum_prod_type] <;> rfl
 
 end Brent.Paper2.Ferrox
