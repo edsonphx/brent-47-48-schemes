@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorEvenResolventData
-import Brent.Paper2.Archive.SparseExpressionTactic
+import Brent.Paper2.Archive.DonorSparseIntegerTactic
 
 /-! Exact exchange of the original even donor words.
 The resolvent quotient also satisfies the exchange when the removed source
@@ -8,6 +8,8 @@ namespace Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent
 open PhysicalSource DonorDivisionWords
 open DonorResolventSourcePolynomial DonorResolventSourceDegree
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
+
+set_option Elab.async false
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -21,7 +23,7 @@ theorem word_exchange (p : Base K) :
       DonorPolynomial.graphPoly,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.s,p.r,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.s,p.r,p.z,p.w]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -38,7 +40,7 @@ theorem quotient_exchange_at_zero (p : Base K) :
       DonorPolynomial.graphPoly,sourceAt,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.s,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.s,p.z,p.w]
 
 theorem quotient_exchange (p : Base K) :
     (p.w+p.z) • (quotient p 1*DonorPolynomial.P p 0)=

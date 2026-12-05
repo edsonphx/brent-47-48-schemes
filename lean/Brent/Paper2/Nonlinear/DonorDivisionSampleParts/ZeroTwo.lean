@@ -1,3 +1,4 @@
+import Brent.Paper2.Archive.DonorSparseIntegerTactic
 import Brent.Paper2.Nonlinear.DonorDivisionSampleParts.ZeroNegativeOne
 
 /-! Bounded exact donor-division certificate. The predecessor import
@@ -35,7 +36,7 @@ private theorem sample_zero_two_row_0_0 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_0_1 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 0 1 j=0 := by
@@ -59,7 +60,7 @@ private theorem sample_zero_two_row_0_1 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_0_2 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 0 2 j=0 := by
@@ -83,7 +84,7 @@ private theorem sample_zero_two_row_0_2 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_0_3 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 0 3 j=0 := by
@@ -107,7 +108,7 @@ private theorem sample_zero_two_row_0_3 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_1_0 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 1 0 j=0 := by
@@ -131,7 +132,7 @@ private theorem sample_zero_two_row_1_0 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_1_1 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 1 1 j=0 := by
@@ -155,7 +156,7 @@ private theorem sample_zero_two_row_1_1 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_1_2 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 1 2 j=0 := by
@@ -179,7 +180,7 @@ private theorem sample_zero_two_row_1_2 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 private theorem sample_zero_two_row_1_3 (p : Base K) (j : Fin 4) :
     residueQuotient (sourceAt p 0 2) 1 3 j=0 := by
@@ -203,7 +204,7 @@ private theorem sample_zero_two_row_1_3 (p : Base K) (j : Fin 4) :
       DonorPolynomial.graphPoly,sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.smul_apply,Matrix.one_apply,
       Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 theorem sample_zero_two (p : Base K) (h : Fin 2) :
     residueQuotient (sourceAt p 0 2) h=0 := by
