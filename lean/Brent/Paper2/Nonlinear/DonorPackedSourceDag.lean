@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.DonorPackedFrame
 import Brent.Paper2.Nonlinear.DonorPackedLive
+import Brent.Paper2.Nonlinear.DonorPackedIndex
 
 /-! Source-expression DAG compilation. Intern the actual reified
 arithmetic before constructing coefficient frames. The topology has
@@ -126,7 +127,7 @@ def unitAlgebra : DonorPackedFlat.Algebra Unit :=
 
 def topology (es : List (Expression 6)) :
     List Nat × DonorPackedFlat.Graph Unit :=
-  DonorPackedFlat.compileRoots unitAlgebra (es.map sourceTree) #[]
+  DonorPackedIndex.build unitAlgebra (es.map sourceTree)
 
 def compile (es : List (Expression 6)) : Option (List Frame) :=
   let g := topology es
@@ -136,7 +137,7 @@ theorem compile_sound (es : List (Expression 6)) (ps : List Frame)
     (h : compile es = some ps) : ps = es.map compileOne := by
   have hp := DonorPackedLive.replay_sound sourceAlgebra (topology es).1
     (topology es).2 ps h
-  have hf := DonorPackedFlat.replayRoots_sound sourceAlgebra unitAlgebra
+  have hf := DonorPackedIndex.replayRoots_sound sourceAlgebra unitAlgebra
     (es.map sourceTree)
   change (topology es).1.map
     (DonorPackedFlat.read sourceAlgebra
