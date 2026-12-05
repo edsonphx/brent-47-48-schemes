@@ -287,6 +287,11 @@ def source_check(physical, source, graph, odd, weighted):
 RESIDUAL = "a10b2249409ca41237fc181078aafb46620928aee2d4492ec8c391a27da202f9"
 ANCHOR = "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764"
 RESIDUAL_PINS = {
+    "ActualAnchorCyclicData": "409556b31bec650ef2c456ad3e4b06f23ab9e82e",
+    "ActualAnchorJacobianData": "2ff2d085c399913bb5d2b4baf59bb75bb9d4b456",
+    "ActualAnchorPhysicalMinorPackedRows": "ce3caeaf0d384aeb0675158fcae5dc5eb7107a34",
+    "ActualAnchorSchurData": "04852644db088a407047f47f54b4fa470a80cffc",
+    "ActualAnchorSchurComplement": "f871919dff114ac631c0d0df3382a63e5ec75e88",
     "ActualAnchorInputData": "1937d87a00a75b245b2d8e6e9ea797ff5dce2e00",
     "ActualAnchorCoefficient": "be95fde909a85d33af521d0eac6c7116b74cab35",
     "ActualAnchorRank84Witness": "711f75bc0fcc4867c5aa5c9887c1a72d37d84809",
@@ -365,6 +370,7 @@ def residual_source_check(root, residual, anchor):
         reflected = json.loads(common("reflection.json"))
         raw_normal = get(a, "spectral/normal_solution.txt")
         frame = json.loads(get(a, "spectral/frame_replay_receipt.json"))["Wprime"]
+        frame_graph = json.loads(get(a, pre + "generic/graph.json"))
         boundary = get(a, pre+"boundary.py").decode()
 
     def qarr(x):
@@ -523,7 +529,61 @@ def residual_source_check(root, residual, anchor):
         m = re.search(r"(?m)^def "+re.escape(name)+r"\b[^\n]*:=\s*!!\[(.*?)\]",src,re.S)
         require(m is not None,"missing rational matrix: "+name)
         return qarr([[x.strip() for x in row.split(",")] for row in m.group(1).split(";")])
-    Fprime = qarr(frame)
+    # Regenerate the moving frame from the graph and the exact total.
+    # The stored frame is only a comparison target.
+    import math
+    import sympy as sp
+    from itertools import combinations
+    A,Tpar,z,y = sp.symbols("A T z y")
+    symbols = (A,Tpar,z,y)
+    point = (F(3),F(5),F(-6),F(-5,2))
+    subs = dict(zip(symbols,point,strict=True))
+    q=(A+Tpar)**2
+    K=(A+1)*(A+Tpar*Tpar)
+    f=((Tpar+1)*z+2*Tpar)*((Tpar+1)*z+2)
+    g1=q*q*z*f-4*Tpar*K*q*z*y*(z+2)
+    g0=4*Tpar*K*q*z*y*(z+2)-16*A*Tpar*Tpar*K*y*y*(z+2)
+    c=-g0/g1
+    cz,cy=(F(str(sp.diff(c,x).subs(subs))) for x in (z,y))
+    require(cz and cy and -cz/cy==F(3995,10563),"original graph direction")
+    dy=-cz/cy
+    def dual(poly,k):
+        value=sum(F(v)*math.prod(x**e for x,e in zip(point,exps,strict=True))
+                  for exps,v in poly)
+        derivative=sum(F(v)*exps[k]*math.prod(
+            x**(e-int(i==k)) for i,(x,e) in enumerate(zip(point,exps,strict=True)))
+            for exps,v in poly if exps[k])
+        return value,derivative
+    def graph_derivative(i,h,k):
+        n,d=frame_graph["entries"][4*i+h]
+        nv,nd=dual(n,k)
+        dv,dd=dual(d,k)
+        require(dv != 0,"graph denominator at frame mark")
+        return nv/dv,(nd*dv-nv*dd)/(dv*dv)
+    require(len(frame_graph["entries"])==16,"graph frame inventory")
+    EE=np.zeros((4,8,8),dtype=object)
+    dE=EE.copy()
+    for i,h in product(range(4),repeat=2):
+        v,dz=graph_derivative(i,h,2)
+        v2,ddy=graph_derivative(i,h,3)
+        require(v==v2,"graph derivative point disagreement")
+        dv=dz+dy*ddy
+        if h>=2 and i>=2:
+            v,dv=-v,-dv
+        for g in range(2):
+            EE[h,4*g+i,4*(g^(h//2))+i]=v
+            dE[h,4*g+i,4*(g^(h//2))+i]=dv
+    Fprime=np.zeros((4,8),dtype=object)
+    for e in (0,1):
+        O=T.sum(0)[4+2*e:6+2*e].reshape(2,64)
+        d=dE[2*e:2*e+2].reshape(2,64)
+        columns=next(([i,j] for i,j in combinations(range(64),2)
+                      if O[0,i]*O[1,j]-O[1,i]*O[0,j]),None)
+        require(columns is not None,"graph plane rank")
+        coeffs=d[:,columns]@qinv(O[:,columns])
+        eq(coeffs@O,d,"full graph derivative")
+        Fprime[2*e:2*e+2,4+2*e:6+2*e]=-coeffs
+    eq(Fprime,qarr(frame),"regenerated original frame derivative")
     require(Fprime.shape==(4,8),"moving frame shape")
     eq(Fprime,rational_matrix(N,"frameDerivative"),"Lean exact frame derivative")
     vel = np.stack([normal[0,:4],normal[0,:4]+np.tensordot(Fprime,T[0],axes=1)])
@@ -557,6 +617,7 @@ def residual_source_check(root, residual, anchor):
     E = np.zeros((4,8),dtype=object)
     E[:2,4:6] = boundary_block("ve")
     E[2:,6:8] = boundary_block("vo")@np.asarray([[1,-3],[0,1]],dtype=object)
+    eq(EE,np.tensordot(E,T.sum(0),axes=1),"original graph frame identity")
     I = np.eye(8,dtype=np.int64)
     Wh = (I[:4]+mod(E))%p
     Wh[0] = (Wh[0]+Wh[1])%p
@@ -567,6 +628,81 @@ def residual_source_check(root, residual, anchor):
         w[1,2*k+1]=w[2,4+2*k]=w[3,5+2*k]=1
         W.append(w)
     eq(W,array_literal(L,"packedW"),"all nine original Lean frame residues")
+
+
+    # Reconstruct the intrinsic 176-column physical Jacobian from the
+    # independently recovered cyclic bases, not the differently
+    # parameterized B/C/A Jacobian stored in donor-anchor-3943-2.npz.
+    # The first 172 columns are the actual Lean selected minor.
+    def detmod(A):
+        A=A.copy()%p
+        determinant=1
+        for j in range(len(A)):
+            nz=np.flatnonzero(A[j:,j])
+            if not len(nz):
+                return 0
+            i=j+int(nz[0])
+            if i!=j:
+                A[[i,j]]=A[[j,i]]
+                determinant=-determinant
+            v=int(A[j,j])
+            determinant=determinant*v%p
+            A[j]=A[j]*pow(v,-1,p)%p
+            A[j+1:]=(A[j+1:]-A[j+1:,j,None]*A[j])%p
+        return determinant%p
+    coefficient_literals=re.findall(r"!!\[([^\]]+)\]",lean["ActualAnchorCyclicData"])
+    require(len(coefficient_literals)==2,"cyclic coefficient literal inventory")
+    for g in range(2):
+        stored=np.array([[int(x.strip()) for x in row.split(",")]
+                         for row in coefficient_literals[g].split(";")],dtype=np.int64)
+        eq(mod(coef[g]),stored,"Lean cyclic coefficient binding")
+    physical_cols=[]
+    for g in range(2):
+        B=mod(bases[g])
+        G=mod(gen[g])
+        cs=mod(coef[g])
+        for j in range(88):
+            dT=np.zeros((8,8,8),dtype=np.int64)
+            if j<64:
+                dR=np.zeros((8,8),dtype=np.int64)
+                dG=dR.copy()
+                (dR if j<32 else dG)[idx[j//32][j%32]]=1
+                dB=[dR]
+                for k in range(1,8):
+                    dB.append((mm(dG,B[k-1])+mm(G,dB[-1]))%p)
+                for k in range(8):
+                    dT[k]=sum((cs[k,l]*dB[2*l+parity(k)] for l in range(4)),
+                              np.zeros((8,8),dtype=np.int64))%p
+            else:
+                k=retained[(j-64)//4]
+                dT[k]=B[2*((j-64)%4)+parity(k)]
+            physical_cols.append(np.concatenate([pack(dT[k],parity(k)) for k in range(8)]))
+    physical_J=np.asarray(physical_cols).T
+    require(physical_J.shape==(256,176),"physical Jacobian inventory")
+    physical_minor=physical_J[keep,:172]
+    packed=lean["ActualAnchorPhysicalMinorPackedRows"]
+    def unpack_rows(name,width):
+        rows=array_literal(packed,name)
+        require(len(rows)==width and all(0<=x<1<<(12*width) for x in rows),
+                "physical packed rows "+name)
+        return np.array([[(x>>(12*j))&4095 for j in range(width)] for x in rows],
+                        dtype=np.int64)
+    eq(physical_minor,unpack_rows("minorRows",172),"all original physical minor entries")
+    eq(minv(physical_minor),unpack_rows("inverseRows",172),"regenerated physical inverse")
+    require(detmod(physical_minor)==2776,"literal physical pivot determinant")
+    flat=TM[0].reshape(8,64)
+    rows=array_literal(lean["ActualAnchorSchurData"],"schurRows")
+    cols=array_literal(lean["ActualAnchorSchurData"],"schurCols")
+    P=flat[np.ix_(rows,cols)]
+    require(detmod(P)==1629,"literal Schur pivot")
+    Pi=minv(P)
+    dflat=np.zeros((8,8,8),dtype=np.int64)
+    dflat[:4]=VM[0]
+    dflat=dflat.reshape(8,64)
+    schur=(dflat-mm(mm(dflat[:,cols],Pi),flat[rows])
+           -mm(mm(flat[:,cols],Pi),dflat[rows])
+           +mm(mm(mm(mm(flat[:,cols],Pi),dflat[np.ix_(rows,cols)]),Pi),flat[rows]))%p
+    require(int(schur[0,2])==2831,"literal intrinsic normal derivative")
 
     # Rebuild the nine complete 64 x 84 Schur residual coefficient maps
     # directly from the authenticated rational source and solved normal.
@@ -664,6 +800,7 @@ def residual_source_check(root, residual, anchor):
     eq(rows,array_literal(L,"minorRows"),"original residual row order")
     require(len(rows)==len(set(rows))==84 and all(0<=i<576 for i in rows),"minor rows")
     Rminor = QL[rows]
+    require(detmod(Rminor)==1785,"literal residual determinant")
     eq(Rminor,Q[rows],"original residual minor vs Lean pivot convention")
     eq(Rminor,[array_literal(wit,"residualRowsRow"+str(i)) for i in range(84)],
        "original 84-square residual minor vs Lean literals")
@@ -676,6 +813,9 @@ def residual_source_check(root, residual, anchor):
             "normal_exact_equations":144,"original_anchor_coordinates":1024,
             "moving_velocity_coordinates":512,"frame_coefficients":9*4*8,
             "selected_coordinates":172,"omitted_coordinates":84,
+            "cyclic_coefficients":64,"physical_jacobian_coefficients":45056,
+            "physical_minor_coefficients":29584,"physical_inverse_coefficients":29584,
+            "physical_minor_mod3943":2776,"intrinsic_schur_derivative_mod3943":2831,
             "H_coefficients":48384,"Q_coefficients":48384,
             "spectral_pivots":9,"residual_minor_coordinates":7056,
             "residual_inverse_coordinates":7056,
