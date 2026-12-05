@@ -472,6 +472,25 @@ theorem localFiniteEquiv_compatible :
       (coordinateMarkIdeal^m) (by exact le_rfl)
       (Ideal.pow_le_pow_right h)) z
 
+@[simp] theorem centeredFormalFiniteEquiv_mk (n : Nat)
+    (p : IntegralPolynomial) :
+    centeredFormalFiniteEquiv n
+      (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ p)) =
+        Ideal.Quotient.mk _
+          (Ideal.Quotient.mk _ (polyToSeries p)) := by
+  simp [centeredFormalFiniteEquiv, centeredK,
+    TruncatedPolynomialComparison.finiteEquivOf]
+
+theorem centeredFormalFiniteEquiv_compatible :
+    CofinalFiltration.Compatible coordinateFiltration
+      (CofinalFiltration.powers
+        (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0)))
+      centeredFormalFiniteEquiv := by
+  intro m n h z
+  obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective z
+  obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective a
+  simp [centeredFormalFiniteEquiv_mk]
+
 /-- Once the finite centered comparison is known to commute with
 the truncation maps, localization and the polynomial/formal comparison
 give the completion of the actual marked polynomial local ring. -/
