@@ -1,3 +1,4 @@
+import Brent.Paper2.PackedBinaryRightInverse
 import Brent.Paper2.Rank.InverseCertificates.AT47.Witness
 
 namespace Brent.Paper2.Rank.InverseCertificates.AT47
@@ -9,81 +10,129 @@ set_option Elab.async false
 private theorem check0 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (0+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check1 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (8+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check2 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (16+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check3 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (24+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check4 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (32+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check5 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (40+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check6 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (48+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check7 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (56+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check8 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (64+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check9 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (72+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check10 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (80+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check11 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (88+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check12 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (96+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check13 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (104+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check14 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (112+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 private theorem check15 : ∀ i : Fin 8,
     checkRow 2 (binaryOriginal .at47) witness
       (Fin.ofNat 2117 (896+(Fin.ofNat 128 (120+i.val)).val)) = true := by
+  intro i
+  apply checkRow_of_binary
+  revert i
   decide +kernel
 
 theorem checkedBlock7 : ∀ j : Fin 128,
