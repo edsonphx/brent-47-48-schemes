@@ -32,7 +32,7 @@ theorem entry_patch (S : Finset Terms) (P Q : Dec K) (a b c : Entry) :
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro s hs
-  by_cases h : s ∈ S <;> simp [patch, term, h]
+  by_cases h : s ∈ S <;> simp [patch, term, h] <;> ring
 
 theorem patch_eq (S : Finset Terms) (P Q : Dec K)
     (hu : ∀ s a, s ∉ S → Q.u s a = P.u s a)
@@ -42,6 +42,7 @@ theorem patch_eq (S : Finset Terms) (P Q : Dec K)
   | mk pu pv pw =>
     cases Q with
     | mk qu qv qw =>
+      unfold patch
       congr 1 <;> funext s a <;> by_cases hs : s ∈ S <;>
         simp_all [patch]
 
@@ -51,7 +52,7 @@ theorem partial_eq_of_exact (S : Finset Terms) (P Q : Dec K)
   intro a b c
   have e := entry_patch S P Q a b c
   rw [hf, hp a b c, hq a b c] at e
-  linear_combination -e
+  linear_combination e
 
 structure LinearMaps (K : Type*) where
   u : Entry → Entry → K
