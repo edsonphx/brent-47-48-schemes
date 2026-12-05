@@ -518,6 +518,15 @@ theorem actualMarkedLocalCompletion_of_compatibility
       (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))) e he
   exact ⟨eComp.trans (Classical.choice centeredFormalMaximalCompletion)⟩
 
+/-- The actual marked integral Brent local ring has completed
+local ring Z₃[[X₁,…,X₁₅₁]]. -/
+theorem actualMarkedLocalCompletion :
+    Nonempty
+      (AdicCompletion (IsLocalRing.maximalIdeal IntegralMarkedLocalRing)
+        IntegralMarkedLocalRing ≃+*
+        MvPowerSeries (Fin 151) (PadicInt 3)) :=
+  actualMarkedLocalCompletion_of_compatibility centeredFormalFiniteEquiv_compatible
+
 variable {A B : Type} [CommRing A] [Nontrivial A]
   [CommRing B] [Nontrivial B]
 variable (f : A →+* B)
