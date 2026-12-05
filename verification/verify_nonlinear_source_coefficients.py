@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Independent exact source-coefficient audit, not a Lean proof oracle.
 
-Run from a checkout with the two original ZIP archives. No archived program
-is executed. Every comparison is over QQ or ZZ, with no sampling. Structural
+Run from a checkout with the two original ZIP archives, optionally the original
+relative-anchor and residual ZIPs. No archived program is executed. Polynomial
+identities are over QQ or ZZ; the published rank witness is over F_3943. Structural
 Lean glue is pinned to the reviewed Git blobs; a changed blob is a hard error.
 Requires sympy.
 """
@@ -277,13 +278,423 @@ def source_check(physical, source, graph, odd, weighted):
             "odd_graph_fractions":16,"graph_coordinate_fractions":16,
             "weighted_cg_fraction":True}
 
+
+# The residual archive uses the same physical anchor as the actual-anchor
+# archive. Authenticate both, then independently solve the original normal
+# and reconstruct the full nine-group coefficient matrix. No archived
+# executable, stored solution (apart from four free coordinates), or Lean
+# witness table is used to solve the system.
+RESIDUAL = "a10b2249409ca41237fc181078aafb46620928aee2d4492ec8c391a27da202f9"
+ANCHOR = "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764"
+RESIDUAL_PINS = {
+    "ActualAnchorInputData": "1937d87a00a75b245b2d8e6e9ea797ff5dce2e00",
+    "ActualAnchorCoefficient": "be95fde909a85d33af521d0eac6c7116b74cab35",
+    "ActualAnchorRank84Witness": "711f75bc0fcc4867c5aa5c9887c1a72d37d84809",
+    "ActualAnchorResidualColumnData": "82621aac140e4e273b38d880487099d80e79d00d",
+    "RationalNormalData": "af88302ceee563508155cbc168ca80efd236b658",
+    "RationalNormal": "c9ce9599502bda74edfa5766d269feb90daff4fd",
+    "RationalAnchorGroupData": "06dc3579672820eebd45e5963dde57edab3a6e63",
+    "ActualAnchorRank84": "e83d5c7257619e150a4b38cd57bab007db9ebd7f",
+    "RationalAnchorPowerReduction": "72068ac243e3c573154227e84ec3950494250951",
+    "RationalAnchorGroupReduction": "104e11f0249afc09695aef8daa0c482ce420acda"
+}
+
+def residual_lean(root):
+    out = {}
+    for name, expected in RESIDUAL_PINS.items():
+        data = (root / "lean/Brent/Paper2/Residual" / (name + ".lean")).read_bytes()
+        require(blob(data) == expected, "reviewed residual source changed: " + name)
+        out[name] = data.decode()
+    return out
+
+def array_literal(src, name):
+    # Read exactly one complete bracketed Lean literal, including nested
+    # arrays. Never silently ignore subsequent entries or interpret code.
+    pattern = r"(?m)^(?:private )?def " + re.escape(name) + r"\s*:[^\n]*?:=\s*[#!]?\["
+    matches = list(re.finditer(pattern, src))
+    require(len(matches) == 1, "missing/duplicate array: " + name)
+    start = matches[0].end() - 1
+    depth = 0
+    for end in range(start, len(src)):
+        c = src[end]
+        if c == "[":
+            depth += 1
+        elif c == "]":
+            depth -= 1
+            if depth == 0:
+                data = src[start:end+1].replace("#[", "[").replace("![", "[")
+                require(re.fullmatch(r"[\[\],\s\d-]+", data), "nonliteral array: " + name)
+                return ast.literal_eval(data)
+    raise ValueError("unterminated array: " + name)
+
+def residual_source_check(root, residual, anchor):
+    import io
+    import numpy as np
+    import sys
+    from fractions import Fraction as F
+    from itertools import product
+    from sympy import Matrix
+
+    # The authenticated original contains exact large rational numerators.
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    require(sha(residual.read_bytes()) == RESIDUAL, "residual archive SHA256")
+    require(sha(anchor.read_bytes()) == ANCHOR, "actual-anchor archive SHA256")
+    lean = residual_lean(root)
+    L = lean["ActualAnchorInputData"]
+    N = lean["RationalNormal"]
+    ND = lean["RationalNormalData"]
+    p = 3943
+    checked_members = {}
+    with ZipFile(residual) as z, ZipFile(anchor) as a:
+        def get(archive, path):
+            require(archive.namelist().count(path) == 1, "missing/duplicate " + path)
+            b = archive.read(path)
+            checked_members[path] = sha(b)
+            return b
+        pre = "spectral/reference_groups/"
+        def common(path):
+            b = get(a, pre + path)
+            require(b == get(z, "DPS48_residual_closure_audit/" + pre + path),
+                    "relative/residual archive disagreement: " + path)
+            return b
+        raw_source = json.loads(common("inputs/small_sources.json"))[2]
+        raw_chart = common("inputs/donor-anchor-3943-2.npz")
+        raw_stack = common("rank_stack.npz")
+        raw_vel = common("moving_exact_input.txt")
+        reflected = json.loads(common("reflection.json"))
+        raw_normal = get(a, "spectral/normal_solution.txt")
+        frame = json.loads(get(a, "spectral/frame_replay_receipt.json"))["Wprime"]
+        boundary = get(a, pre+"boundary.py").decode()
+
+    def qarr(x):
+        return np.vectorize(lambda v:F(str(v)), otypes=[object])(np.asarray(x, dtype=object))
+    def mod(x):
+        def one(v):
+            v = F(v)
+            require(v.denominator % p != 0, "bad reduction denominator")
+            return (v.numerator % p)*pow(v.denominator % p, -1, p)%p
+        return np.vectorize(one, otypes=[np.int64])(np.asarray(x,dtype=object))
+    def eq(a,b,msg):
+        require(np.array_equal(a,b), msg)
+    def qinv(A):
+        require(A.ndim == 2 and A.shape[0] == A.shape[1], "inverse shape")
+        return qarr(Matrix(A.tolist()).inv(method="DM").tolist())
+    def mm(A,B):
+        # All operands reduced to [0,p); the largest contracted dimension
+        # below is 84, so signed int64 cannot overflow.
+        return (A@B)%p
+    def minv(A):
+        require(A.ndim == 2 and A.shape[0] == A.shape[1], "modular inverse shape")
+        n = len(A)
+        B = np.column_stack((A.copy()%p, np.eye(n,dtype=np.int64)))
+        for j in range(n):
+            nz = np.flatnonzero(B[j:,j])
+            require(len(nz)>0, "singular modular pivot")
+            i = j+int(nz[0])
+            B[[j,i]] = B[[i,j]]
+            B[j] = B[j]*pow(int(B[j,j]),-1,p)%p
+            c = B[:,j].copy()
+            c[j] = 0
+            B = (B-c[:,None]*B[j])%p
+        return B[:,n:]
+    def echelon(A):
+        B = A.copy()%p
+        rows, cols = list(range(len(B))), []
+        k = 0
+        for j in range(B.shape[1]):
+            nz = np.flatnonzero(B[k:,j])
+            if not len(nz):
+                continue
+            i = k+int(nz[0])
+            B[[k,i]] = B[[i,k]]
+            rows[k],rows[i] = rows[i],rows[k]
+            B[k] = B[k]*pow(int(B[k,j]),-1,p)%p
+            B[k+1:] = (B[k+1:]-B[k+1:,j,None]*B[k])%p
+            cols.append(j)
+            k += 1
+            if k == len(B):
+                break
+        return rows[:k],cols
+
+    idx = [[(i,j) for i,j in product(range(8),repeat=2)
+            if (i//4+j//4)%2 == e] for e in (0,1)]
+    parity = lambda k:k//2%2
+    def pack(A,e):
+        return np.asarray([A[i,j] for i,j in idx[e]],dtype=A.dtype)
+    def unpack(v,e,dtype=object):
+        A = np.zeros((8,8),dtype=dtype)
+        for (i,j),x in zip(idx[e],v,strict=True):
+            A[i,j] = x
+        return A
+
+    # Rational anchor and fixed shear, all 1024 entries including zeros.
+    require(raw_source["base"] == [3,5,2,3,2,-1] and raw_source["u"] == "1",
+            "wrong physical source mark")
+    T = qarr(raw_source["T"])
+    require(T.shape == (2,8,8,8), "source tensor shape")
+    T[:,6] += 3*T[:,7]
+    TM = mod(T)
+    packedT = array_literal(L,"packedT")
+    require(np.shape(packedT) == (2,8,32), "Lean anchor shape")
+    for g,k in product(range(2),range(8)):
+        eq(TM[g,k],unpack(packedT[g][k],parity(k),np.int64),
+           f"original anchor mismatch {g},{k}")
+
+    with np.load(io.BytesIO(raw_chart),allow_pickle=False) as c:
+        require(int(c["prime"]) == p and int(c["source_index"]) == 2,"wrong anchor index")
+        keep,omit = c["keep"].tolist(),c["omit"].tolist()
+    require(len(keep)==172 and len(omit)==84 and sorted(keep+omit)==list(range(256)),
+            "anchor coordinate partition")
+    eq(keep,array_literal(L,"selected"),"selected coordinate mismatch")
+    eq(omit,array_literal(L,"omitted"),"omitted coordinate mismatch")
+
+    # Recover the exact eight cyclic power slices of each aggregate, and
+    # solve all 16 four-coordinate expansions directly from the source.
+    bases, gen, rinv, coef = [],[],[],[]
+    for g in range(2):
+        ri = qinv(T[g,4])
+        G = T[g,6]@ri
+        B = [T[g,4]]
+        for _ in range(7):
+            B.append(G@B[-1])
+        coeff = []
+        for k in range(8):
+            e = parity(k)
+            A = np.column_stack([pack(B[2*j+e],e) for j in range(4)])
+            rows,cols = echelon(mod(A))
+            require(cols == list(range(4)), "cyclic rank")
+            w = qinv(A[rows])@pack(T[g,k],e)[rows]
+            eq(A@w,pack(T[g,k],e),"rational cyclic coefficient mismatch")
+            coeff.append(w)
+        bases.append(B)
+        gen.append(G)
+        rinv.append(ri)
+        coef.append(coeff)
+
+    # The original coordinate gauge retains the first eight equations
+    # in each parity block, as in RationalNormalData.correction.
+    pairs = [np.column_stack([pack(bases[g][2*j+e],e)
+                             for g in range(2) for j in range(4)]) for e in (0,1)]
+    pinv = [qinv(A[:8]) for A in pairs]
+    retained = [0,1,2,3,5,7]
+    def lift(v):
+        dR,dU = unpack(v[:32],0),unpack(v[32:],1)
+        ds = []
+        for g in range(2):
+            sign = 1 if g==0 else -1
+            dG = sign*(dU-gen[g]@dR)@rinv[g]
+            b = [sign*dR]
+            for k in range(1,8):
+                b.append(dG@bases[g][k-1]+gen[g]@b[-1])
+            ds.append([sum((coef[g][k][j]*b[2*j+parity(k)] for j in range(4)),
+                           np.zeros((8,8),dtype=object)) for k in range(8)])
+        residuals = []
+        for k in retained:
+            e = parity(k)
+            d = pack(ds[0][k]+ds[1][k],e)
+            w = -(pinv[e]@d[:8])
+            for g in range(2):
+                ds[g][k] += sum((w[4*g+j]*bases[g][2*j+e] for j in range(4)),
+                                np.zeros((8,8),dtype=object))
+            residuals.extend((d+pairs[e]@w)[8:])
+        return np.asarray(ds,dtype=object),np.asarray(residuals,dtype=object)
+
+    original_normal = qarr(raw_normal.decode().split())
+    require(original_normal.shape==(64,), "original normal inventory")
+    nr = array_literal(ND,"normalRows")
+    require(len(nr)==len(set(nr))==60 and all(0<=i<144 for i in nr),"normal rows")
+    # Use only the prescribed four free rational coordinates as input;
+    # the first sixty original coordinates are comparison targets.
+    free = original_normal[60:].copy()
+    J = np.column_stack([lift(v)[1] for v in np.eye(64,dtype=object)])
+    require(J.shape==(144,64),"normal Jacobian shape")
+    v = np.concatenate((qinv(J[nr,:60])@(-J[nr,60:]@free),free))
+    eq(v,original_normal,"independent rational normal regeneration")
+    normal,res = lift(v)
+    require(not any(res) and not (normal[0]+normal[1]).any(),
+            "normal does not annihilate every actual derivative")
+    eq(mod(v),array_literal(N,"normalResidues"),"Lean normal residues")
+    eq(mod(free),array_literal(ND,"freeValues"),"Lean normal free-coordinate gauge")
+
+    # Exact moving-reference derivative; the archive's raw normal is not
+    # assumed equal over Q to Lean's intentionally different rational lift.
+    def rational_matrix(src,name):
+        m = re.search(r"(?m)^def "+re.escape(name)+r"\b[^\n]*:=\s*!!\[(.*?)\]",src,re.S)
+        require(m is not None,"missing rational matrix: "+name)
+        return qarr([[x.strip() for x in row.split(",")] for row in m.group(1).split(";")])
+    Fprime = qarr(frame)
+    require(Fprime.shape==(4,8),"moving frame shape")
+    eq(Fprime,rational_matrix(N,"frameDerivative"),"Lean exact frame derivative")
+    vel = np.stack([normal[0,:4],normal[0,:4]+np.tensordot(Fprime,T[0],axes=1)])
+    lines = raw_vel.decode().splitlines()
+    require(len(lines)==16,"moving reference input inventory")
+    original_vel = qarr([[lines[i+j].split() for j in range(4)] for i in (7,12)]).reshape(2,4,8,8)
+    eq(vel,original_vel,"independent exact moving velocities")
+    VM = mod(vel)
+    packedV = array_literal(L,"packedVelocity")
+    for g,k in product(range(2),range(4)):
+        eq(VM[g,k],unpack(packedV[g][k],parity(k),np.int64),
+           f"Lean moving velocity residue {g},{k}")
+
+    # Read the two original 2x2 boundary frame literals by AST only.
+    # No archived code is imported or executed.
+    parsed = ast.parse(boundary)
+    def boundary_block(name):
+        matches = [node.value for node in parsed.body
+                   if isinstance(node,ast.Assign)
+                   and len(node.targets)==1 and isinstance(node.targets[0],ast.Name)
+                   and node.targets[0].id==name]
+        require(len(matches)==1 and isinstance(matches[0],ast.Call),
+                "boundary frame literal "+name)
+        def cell(node):
+            require(isinstance(node,ast.Call) and isinstance(node.func,ast.Name)
+                    and node.func.id=="Q" and len(node.args)==2 and not node.keywords,
+                    "boundary fraction grammar")
+            return F(*(ast.literal_eval(x) for x in node.args))
+        return np.asarray([[cell(x) for x in row.elts]
+                           for row in matches[0].args[0].elts],dtype=object)
+    E = np.zeros((4,8),dtype=object)
+    E[:2,4:6] = boundary_block("ve")
+    E[2:,6:8] = boundary_block("vo")@np.asarray([[1,-3],[0,1]],dtype=object)
+    I = np.eye(8,dtype=np.int64)
+    Wh = (I[:4]+mod(E))%p
+    Wh[0] = (Wh[0]+Wh[1])%p
+    W = [I[4:],I[:4],I[:4],Wh,mod(qarr(reflected))]
+    for mode,k in product((1,2),(0,1)):
+        w = np.zeros((4,8),dtype=np.int64)
+        w[0,2*k:2*k+2]=[1,p-1]
+        w[1,2*k+1]=w[2,4+2*k]=w[3,5+2*k]=1
+        W.append(w)
+    eq(W,array_literal(L,"packedW"),"all nine original Lean frame residues")
+
+    # Rebuild the nine complete 64 x 84 Schur residual coefficient maps
+    # directly from the authenticated rational source and solved normal.
+    sr = array_literal(L,"spectralRows")
+    sc = list(range(46))
+    require(len(sr)==len(set(sr))==46 and all(0<=i<64 for i in sr),"spectral pivot inventory")
+    Es = np.zeros((84,8,8,8),dtype=np.int64)
+    for e,n in enumerate(omit):
+        k,j = divmod(n,32)
+        Es[e,k][idx[parity(k)][j]]=1
+    d0 = np.zeros((8,8,8),dtype=np.int64)
+    d0[:4] = VM[0]
+    comm = lambda a,b:(mm(a,b)-mm(b,a))%p
+    def entry(a,b):
+        return np.r_[pack(a,1),pack(b,0)]
+    archive_Q,lean_Q = [],[]
+    hrows = array_literal(lean["ActualAnchorResidualColumnData"],"columnMatrixRows")
+    wit = lean["ActualAnchorRank84Witness"]
+    for g,w in enumerate(W):
+        mode = 0 if g<5 else 1 if g<7 else 2
+        moving = g in (1,2)
+        raw = TM if not mode else TM.transpose(0,mode+1,4-mode,1)
+        errors = Es if not mode else Es.transpose(0,mode+1,4-mode,1)
+        Tg = np.einsum("ij,gjkl->gikl",w,raw)%p
+        U0 = Tg[0].copy()
+        if mode:
+            require(not U0[:,:,:4].any(),"alternate receiver mark")
+            U0[:,:,:4] = (np.tensordot(w,d0.transpose(mode,3-mode,0),axes=1)%p)[:,:,:4]
+        elif moving:
+            U0 = VM[g-1]
+        Y = Tg.sum(0)%p
+        Yi = minv(Y[0])
+        a,b,c = [mm(x,Yi) for x in Y[1:]]
+        R = mm(U0,minv(U0[0]))
+        S = mm(Tg[1],minv(Tg[1,0]))
+        B = (R-S)%p
+        Bi = minv(B[2])
+        X,Z = mm(B[1],Bi),mm(B[3],Bi)
+        U = mm(U0[0] if moving else Tg[0,0],Yi)
+        V = I if moving else (I-U)%p
+        C = mm(B[2],(mm(mm(V,R[2]),U)-mm(mm(U,S[2]),V))%p)
+        D = mm(mm(B[2],R[2] if moving else (mm(V,R[2])+mm(U,S[2]))%p),Bi)
+        Ci = minv(C)
+        cols = []
+        for e in (1,0):
+            for i,j in idx[e]:
+                unit = np.zeros_like(I)
+                unit[i,j] = 1
+                dx,dz = (unit,0*I) if e else (0*I,unit)
+                cols.append(entry((comm(dx,Z)+comm(X,dz))%p,
+                    (comm(a,dz)+comm(dx,c)+mm(mm(dz,b),X)+mm(mm(Z,b),dx)
+                     -mm(mm(dx,b),Z)-mm(mm(X,b),dz))%p))
+        Jf = np.asarray(cols).T
+        rr,cc = echelon(Jf)
+        require(len(cc)==46,"spectral rank "+str(g))
+        H = []
+        for err in errors:
+            eg = np.tensordot(w,err,axes=1)%p
+            u,vv,ww = [mm((eg[j]-mm(aj,eg[0]))%p,Yi)
+                       for j,aj in zip(range(1,4),(a,b,c))]
+            L1 = (comm(u,c)+comm(a,ww)-mm(X,(comm(vv,c)+comm(b,ww))%p)
+                  +mm(Z,(comm(vv,a)+comm(b,u))%p))%p
+            K = -mm(L1,Ci)%p
+            L2 = (comm(u,Z)+comm(X,ww)+mm(mm(Z,vv),X)-mm(mm(X,vv),Z))%p
+            H.append(entry(K,(-mm(K,D)-(0*L2 if moving else L2))%p))
+        H = np.asarray(H).T
+        require(H.shape==(64,84),"coefficient matrix shape")
+        rows = hrows[g]
+        require(len(rows)==64 and all(0<=n<1<<(12*84) for n in rows),"packed H shape")
+        eq(H,[[(n>>(12*j))&4095 for j in range(84)] for n in rows],
+           "all original H coefficients vs Lean, group "+str(g))
+        P = Jf[np.ix_(sr,sc)]
+        Pi = minv(P)
+        eq(P,array_literal(wit,"pivotRows"+str(g)),"Lean spectral pivot "+str(g))
+        eq(Pi,array_literal(wit,"pivotLeftRows"+str(g)),"Lean spectral inverse "+str(g))
+        q1 = (H-mm(mm(Jf[:,cc],minv(Jf[np.ix_(rr,cc)])),H[rr]))%p
+        q2 = (H-mm(mm(Jf[:,sc],Pi),H[sr]))%p
+        # Alternate pivot choices may change representatives, not the
+        # projected equation modulo the spectral image. Check the difference.
+        delta = (q2-q1)%p
+        eq(delta,mm(mm(Jf[:,sc],Pi),delta[sr]),"spectral quotient transport")
+        archive_Q.append(q1)
+        lean_Q.append(q2)
+
+    Q = np.vstack(archive_Q)
+    QL = np.vstack(lean_Q)
+    with np.load(io.BytesIO(raw_stack),allow_pickle=False) as s:
+        expected = s["Q"]
+        rows = s["rows"].tolist()
+        require(s["columns"].tolist()==list(range(84)),"original residual columns")
+        require(s["names"].tolist()==["EE","M-moving-0","M-moving-1","H","reflected",
+                "mode1-0-0--1","mode1-0-1--1","mode2-0-0--1","mode2-0-1--1"],
+                "original residual group order")
+        eq(Q,expected,"all 48384 original residual coefficients")
+    eq(rows,array_literal(L,"minorRows"),"original residual row order")
+    require(len(rows)==len(set(rows))==84 and all(0<=i<576 for i in rows),"minor rows")
+    Rminor = QL[rows]
+    eq(Rminor,Q[rows],"original residual minor vs Lean pivot convention")
+    eq(Rminor,[array_literal(wit,"residualRowsRow"+str(i)) for i in range(84)],
+       "original 84-square residual minor vs Lean literals")
+    eq(minv(Rminor),[array_literal(wit,"residualLeftRowsRow"+str(i)) for i in range(84)],
+       "independently regenerated residual inverse vs Lean literals")
+
+    return {"archive_sha256":[RESIDUAL,ANCHOR],"member_sha256":checked_members,
+            "lean_git_blobs":RESIDUAL_PINS,
+            "rational_normal_solved_coordinates":60,"fixed_free_coordinates":4,
+            "normal_exact_equations":144,"original_anchor_coordinates":1024,
+            "moving_velocity_coordinates":512,"frame_coefficients":9*4*8,
+            "selected_coordinates":172,"omitted_coordinates":84,
+            "H_coefficients":48384,"Q_coefficients":48384,
+            "spectral_pivots":9,"residual_minor_coordinates":7056,
+            "residual_inverse_coordinates":7056,
+            "full_Q_same_representative":bool(np.array_equal(Q,QL)),
+            "spectral_quotient_transport":True,"mismatches":0,
+            "lean_kernel_receipt":False,
+            "scope":"Independent rational normal at original four free coordinates, exact moving references, all original modular residual coefficients, nine Lean H/pivot bindings and original selected minor; alternate normalized rational Lean lift is compared modulo 3943, not asserted equal over Q."}
+
+
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
     a.add_argument("--four-slot",type=Path,required=True)
     a.add_argument("--nonlinear",type=Path,required=True)
+    a.add_argument("--residual",type=Path,help="original residual closure ZIP")
+    a.add_argument("--anchor",type=Path,help="original actual-anchor relative closure ZIP")
     a.add_argument("--receipt",type=Path)
     args=a.parse_args()
+    require((args.residual is None)==(args.anchor is None),"supply both --residual and --anchor")
     require(sha(args.four_slot.read_bytes())==FOUR,"four-slot archive SHA256")
     require(sha(args.nonlinear.read_bytes())==NONLINEAR,"nonlinear archive SHA256")
     lean={n:read_lean(args.root,n) for n in PIN}
@@ -299,6 +710,8 @@ def main():
                     "odd-graph-factors.json","weighted-skew189.json")]),
                 "eta":eta_check(z,lean["EtaEncodedData"],lean["EtaPolynomialData"]),
                 "scope":"independent arithmetic provenance, not kernel acceptance"}
+    if args.residual is not None:
+        result["residual"]=residual_source_check(args.root,args.residual,args.anchor)
     output=json.dumps(result,indent=2)+"\n"
     if args.receipt:
         with args.receipt.open("x") as f: f.write(output)
