@@ -2518,5 +2518,14 @@
     "audits": [
       "TessarAgarwalAudit"
     ]
+  },
+  {
+    "name": "tessar-endpoint-determinants",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.EndpointDeterminants"
+    ],
+    "audits": [
+      "TessarEndpointDeterminantsAudit"
+    ]
   }
 ]

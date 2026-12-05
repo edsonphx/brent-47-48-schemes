@@ -22,3 +22,7 @@ The new ValuationFrame candidate uses the actual Mathlib ValuationSubring struct
 ## Fifth detached commit — archived Agarwal table binding
 
 The actual two archived NPZ arrays were decoded from their Git blob 9544b6952936710bf113afbd3f52f2d3d64c10fb. Per-mode denominators are [1,8,16] and [4,8,32]. The three comparisons have explicit term permutations and rational rescalings, with 6,912 exact factor identities and 144 product-one identities independently verified. The Lean candidate states complete rank-one summand equality, including tensor weights, for D(2) and the two replacement parameters. External authentication against the Zenodo source zip and kernel acceptance are still open.
+
+## Sixth detached commit — actual endpoint determinants
+
+The square-free coefficient of the determinant of a four-label pencil is reduced to the exact signed mixed products with four distinct labels. The six cleared mode coefficients, in vertex order, are (-2^17 t^4, 2^14 t^4, -2^6 t^2) and (2^17 t^4, -2^18 t^5, -2^10 t^5). Their products divided by (8t)^12 yield 2/t^2 and 512 t^2, respectively. The proofs explicitly reference the existing LwhInvariants.coef and invariant_act machinery, rather than a sampled determinant. Kernel acceptance remains pending.
