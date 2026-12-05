@@ -1,6 +1,6 @@
-import Brent.Paper2.Originix.OriginalDPS48
-import Brent.Paper2.Originix.ArchivedScan
-import Brent.Paper2.Originix.ArchivedLwh
+import Brent.Paper2.SourceProvenance.OriginalDPS48
+import Brent.Paper2.SourceProvenance.ArchivedScan
+import Brent.Paper2.SourceProvenance.ArchivedLwh
 
 /-! All 21 manuscript presentations are covered by explicit source tables.
 The 17 SMS inputs use the independently recovered upstream literals and

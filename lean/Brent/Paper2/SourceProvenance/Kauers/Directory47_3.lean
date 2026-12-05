@@ -1,4 +1,4 @@
-import Brent.Paper2.Originix.Kauers.Core
+import Brent.Paper2.SourceProvenance.Kauers.Core
 
 namespace Brent.Paper2.Originix.Kauers
 open Brent.Paper2.Atlas Brent.Paper2.Ferrox

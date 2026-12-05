@@ -1,4 +1,4 @@
-import Brent.Paper2.Originix.Kauers.Directory47
+import Brent.Paper2.SourceProvenance.Kauers.Directory47
 
 #print axioms Brent.Paper2.Originix.Kauers.actual_equiv_of_cross
 #print axioms Brent.Paper2.Originix.Kauers.source_integral_geometry

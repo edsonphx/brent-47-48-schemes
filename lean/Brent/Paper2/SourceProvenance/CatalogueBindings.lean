@@ -1,10 +1,10 @@
-import Brent.Paper2.Originix.DirectCatalogueA
-import Brent.Paper2.Originix.DirectCatalogueB
-import Brent.Paper2.Originix.DirectCatalogueC
-import Brent.Paper2.Originix.ComposedCatalogueA
-import Brent.Paper2.Originix.ComposedCatalogueB
-import Brent.Paper2.Originix.ComposedCatalogueC
-import Brent.Paper2.Originix.ComposedCatalogueD
+import Brent.Paper2.SourceProvenance.DirectCatalogueA
+import Brent.Paper2.SourceProvenance.DirectCatalogueB
+import Brent.Paper2.SourceProvenance.DirectCatalogueC
+import Brent.Paper2.SourceProvenance.ComposedCatalogueA
+import Brent.Paper2.SourceProvenance.ComposedCatalogueB
+import Brent.Paper2.SourceProvenance.ComposedCatalogueC
+import Brent.Paper2.SourceProvenance.ComposedCatalogueD
 import Brent.Paper2.Vectrix.Classification
 
 /-! Literal upstream SMS coefficient correspondence for all seventeen

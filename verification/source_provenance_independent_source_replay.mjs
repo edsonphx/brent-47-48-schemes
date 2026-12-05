@@ -15,10 +15,10 @@ const paths=[
   "lean/Brent/Paper2/Archive/Transport/Packed6.lean",
   "lean/Brent/Paper2/Archive/Transport/Packed7.lean",
   "lean/Brent/Paper2/Archive/Transport/TransportLineData.lean",
-  "lean/Brent/Paper2/Originix/Kauers/Directory47_0.lean",
-  "lean/Brent/Paper2/Originix/Kauers/Directory47_1.lean",
-  "lean/Brent/Paper2/Originix/Kauers/Directory47_2.lean",
-  "lean/Brent/Paper2/Originix/Kauers/Directory47_3.lean",
+  "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_0.lean",
+  "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_1.lean",
+  "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_2.lean",
+  "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_3.lean",
   "verification/symmetry-classification-tomar-appendix-transcription.json"
 ];
 function check(b,m){if(!b)throw Error(m)}

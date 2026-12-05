@@ -1,6 +1,6 @@
 import SourceProvenanceCatalogueAudit
 import SourceProvenanceKauers47Audit
-import Brent.Paper2.Originix.AllPresentations
+import Brent.Paper2.SourceProvenance.AllPresentations
 
 /-! ORIGINIX source-only integration entrypoint. Running Lean is explicitly
 deferred to the coordinator. These declarations are not a kernel receipt. -/

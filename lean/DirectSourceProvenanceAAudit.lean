@@ -1,4 +1,4 @@
-import Brent.Paper2.Originix.DirectCatalogueA
+import Brent.Paper2.SourceProvenance.DirectCatalogueA
 
 /-! Focused audit of existing publication proof candidates. A source
 entry is not an accepted kernel receipt. This audit does not replace

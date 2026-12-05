@@ -1,4 +1,4 @@
-import Brent.Paper2.Originix.OriginalDPS48
+import Brent.Paper2.SourceProvenance.OriginalDPS48
 
 /-! Source-only audit entrypoint; no kernel receipt is implied by its
 presence in the repository. -/

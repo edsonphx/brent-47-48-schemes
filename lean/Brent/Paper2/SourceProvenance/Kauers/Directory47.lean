@@ -1,7 +1,7 @@
-import Brent.Paper2.Originix.Kauers.Directory47_0
-import Brent.Paper2.Originix.Kauers.Directory47_1
-import Brent.Paper2.Originix.Kauers.Directory47_2
-import Brent.Paper2.Originix.Kauers.Directory47_3
+import Brent.Paper2.SourceProvenance.Kauers.Directory47_0
+import Brent.Paper2.SourceProvenance.Kauers.Directory47_1
+import Brent.Paper2.SourceProvenance.Kauers.Directory47_2
+import Brent.Paper2.SourceProvenance.Kauers.Directory47_3
 
 /-! Exact scope: the nineteen recorded tables in the recovered
 Kauers /47/ audit. Each table is separately bound to a concrete

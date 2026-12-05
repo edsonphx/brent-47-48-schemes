@@ -1,4 +1,4 @@
-import Brent.Paper2.Originix.CatalogueBindings
+import Brent.Paper2.SourceProvenance.CatalogueBindings
 
 /-! The literal upstream rational SMS representation is bound directly
 to the original DPS48 integral point, not merely to a catalogue orbit
