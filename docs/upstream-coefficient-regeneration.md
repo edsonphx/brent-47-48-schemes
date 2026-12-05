@@ -164,3 +164,7 @@ historical references to the pinned revisions; see the
 mapping and restoration in a separate worktree. The mathematical Lean sources,
 historical receipt JSON files and build infrastructure are unchanged by this
 archival step.
+
+## Final source audit integration
+
+The independent sixth-order jet reconstruction is now explicitly imported by `lean/FiniteJetCertificateAudit.lean` and registered as a target in its existing closure group. For exact current manuscript scope and the outstanding execution boundary, see [manuscript-certificate-evidence-inventory.md](manuscript-certificate-evidence-inventory.md). The previous statements about missing Kauers source are superseded by [kauers-catalogue-coverage.md](kauers-catalogue-coverage.md); earlier limitations remain historical at their stated checkpoints. No kernel or external replay is claimed by this update.

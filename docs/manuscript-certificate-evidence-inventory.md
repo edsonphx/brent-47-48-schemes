@@ -1,5 +1,8 @@
 # Manuscript certificate evidence inventory
 
+Current manuscript: `paper.tex`, Git blob `71589375c412b9a76603f7bf420ef3d47fa24b0e` (2,923 lines), reviewed revision `1bc3a89d7f1e29e708b8c8fb4ea140bf83badc0e`.
+The earlier pinned manuscript `30fcf2f7595c13571d9ebb1dfef263cc47f74bbd` is retained as the historical source of the numbered tables below. An exact line comparison finds all 2,887 original lines unchanged and a single 36-line reading-guide insertion at current lines 2886–2921, immediately before the original final closing lines. Thus every original line range in the tables remains valid. This is source-level reconciliation, not an audit of the rendered PDF or an execution receipt.
+
 Source: paper.tex at pinned blob 30fcf2f7595c13571d9ebb1dfef263cc47f74bbd; reviewed revision bdfe4eee8741134ac533dabaff4e087f98ee32a4.
 This is a scoped paper-to-evidence inventory, not a fresh full-chain execution or acceptance of the entire manuscript by Lean.
 
@@ -111,3 +114,21 @@ historical references to the pinned revisions; see the
 mapping and restoration in a separate worktree. The mathematical Lean sources,
 historical receipt JSON files and build infrastructure are unchanged by this
 archival step.
+
+## Current manuscript reading guide and final acceptance boundary
+
+| Current paper.tex lines | Source / evidence route |
+|---|---|
+| 2886–2921 (reading guide, paragraphs 1–4) | BinaryOrbitLocalGeometryAudit, BinarySchemeIntegralObstructionAudit, PublicationClosureAudit, MarkedGeometryPublicationAudit, RestrictedDimensionsPublicationAudit, GenericRestrictedPublicationAudit, SourceProvenanceFinalAudit. The rational and special-fibre graded rings have 151 generators; the mixed integral graded ring has 152. The odd-prime theorem is conditional on a unit selected minor. |
+| 2886–2921 (paragraphs 5–7) | PublicationClosureAudit, PublicationTrustAudit, ActualAnchorResidualColumnAudit, Residual/ArchivedResidualBinding.lean, FiniteJetCertificateAudit and JetCertificate/OriginalRegeneration.lean. The latter certifies reconstruction from the original pivot, seed, lower-order forcing and fixed complementary gauge. |
+| 2886–2921 (paragraphs 8–11) | This inventory, KauersCatalogueCoverageAudit, the pinned original archives and historical receipts, and publication-reproduction/manifest.json. Distinguish literal binding, arithmetic correctness and structural theorem proofs from execution of the frozen release. |
+
+### Disposition of items 43 and 53
+
+The identified manuscript-level certificate families have Lean source and audit routes. For finite jets the independent receipt covers 65 blocks and 18,450,432 coordinates, and the Lean regeneration theorem is now explicitly included in the existing audit and target registry. For the original marked residual matrix, the source candidate binds all 48,384 residues and proves the rank through the actual Schur formula. For the upstream chain, the existing scoped independent receipts cover the original gauge, adjugate, products, weights, resolvent, trace, selected correction and eta; see [upstream-coefficient-regeneration.md](upstream-coefficient-regeneration.md). The Kauers owner-supplied snapshot coverage is separately recorded in [kauers-catalogue-coverage.md](kauers-catalogue-coverage.md).
+
+The source-level scope map is reconciled with the current paper. Do not equate this with exhaustive literal comparison of every auxiliary historical witness or independent rediscovery of every normalization choice. The remaining acceptance is the original-archive comparison/replay where not already executed, exact-head kernel compilation, transitive axiom whitelist and final reproducibility reconciliation (54–56). No unexecuted checker is promoted to a successful receipt. Items 43/53 are source-covered within the stated manuscript scope, not unconditionally execution-accepted.
+
+### Running archived reproduction programs
+
+Historical paths in the tables identify original executable locations at the corresponding pinned revisions. For the 53 archived publication-added programs use [the supplementary reproduction instructions](publication-reproduction/README.md) and [the manifest](publication-reproduction/manifest.json). Run them only from a separate historical worktree at the receipt-specific revision (or the archive's pre-archival revision when applicable). Do not restore them into the active Lean tree or use a historical execution receipt for changed script bytes.

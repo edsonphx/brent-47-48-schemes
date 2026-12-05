@@ -33,7 +33,7 @@
     ]
   },
   {
-    "name": "prometheus-truncated-comparison",
+    "name": "truncated-polynomial-comparison",
     "targets": [
       "Brent.Formal.TruncatedPolynomialComparison"
     ],
@@ -42,7 +42,7 @@
     ]
   },
   {
-    "name": "prometheus-integral-models",
+    "name": "field-model-geometry",
     "targets": [
       "Brent.Paper2.FieldModelGeometry"
     ],
@@ -2704,7 +2704,7 @@
     ]
   },
   {
-    "name": "kernix-actual-integral-completion",
+    "name": "actual-integral-completion",
     "targets": [
       "Brent.Paper2.IntegralLocalCompletion"
     ],
@@ -2713,7 +2713,7 @@
     ]
   },
   {
-    "name": "veridon-publication",
+    "name": "publication-trust-and-residual-determinant",
     "targets": [
       "PublicationTrustAudit",
       "Brent.Paper2.Residual.ActualAnchorResidualDeterminant"
@@ -2847,7 +2847,7 @@
     ]
   },
   {
-    "name": "boss-originix-direct-a",
+    "name": "source-provenance-direct-a",
     "targets": [
       "Brent.Paper2.SourceProvenance.DirectCatalogueA"
     ],
@@ -2856,7 +2856,7 @@
     ]
   },
   {
-    "name": "boss-originix-direct-b",
+    "name": "source-provenance-direct-b",
     "targets": [
       "Brent.Paper2.SourceProvenance.DirectCatalogueB"
     ],
@@ -2865,7 +2865,7 @@
     ]
   },
   {
-    "name": "boss-originix-direct-c",
+    "name": "source-provenance-direct-c",
     "targets": [
       "Brent.Paper2.SourceProvenance.DirectCatalogueC"
     ],
@@ -2874,7 +2874,7 @@
     ]
   },
   {
-    "name": "boss-originix-composed-a",
+    "name": "source-provenance-composed-a",
     "targets": [
       "Brent.Paper2.SourceProvenance.ComposedCatalogueA"
     ],
@@ -2883,7 +2883,7 @@
     ]
   },
   {
-    "name": "boss-restricted-dimensions-saturation",
+    "name": "restricted-dimensions-saturation",
     "targets": [
       "Brent.Paper2.RestrictedDimensions.Saturation.Publication"
     ],
@@ -2892,7 +2892,7 @@
     ]
   },
   {
-    "name": "boss-geometrix-regularity",
+    "name": "restricted-tangents-open-regularity",
     "targets": [
       "Brent.Paper2.RestrictedTangents.External.OpenRegular"
     ],
@@ -2921,7 +2921,7 @@
     ]
   },
   {
-    "name": "geometrix-publication",
+    "name": "restricted-tangents-marked-open-publication",
     "targets": [
       "Brent.Paper2.RestrictedTangents.External.OpenKnownRank",
       "Brent.Paper2.RestrictedTangents.External.ModularMinimum"
@@ -2931,16 +2931,17 @@
     ]
   },
   {
-    "name": "finitrix-sixth-order-certificate",
+    "name": "independent-sixth-order-certificate",
     "targets": [
-      "Brent.Paper2.JetCertificate.ArchivePublication"
+      "Brent.Paper2.JetCertificate.ArchivePublication",
+      "Brent.Paper2.JetCertificate.OriginalRegeneration"
     ],
     "audits": [
       "FiniteJetCertificateAudit"
     ]
   },
   {
-    "name": "originix-catalogue-publication",
+    "name": "source-provenance-catalogue-publication",
     "targets": [
       "Brent.Paper2.SourceProvenance.OriginalDPS48",
       "Brent.Paper2.SourceProvenance.AllPresentations"
