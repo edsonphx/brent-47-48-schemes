@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorPackedSoundness
+import Mathlib.Data.Int.Bitwise
 
 /-! Lean-only hybrid polynomial certificate. Small products use the
 existing exact sparse arithmetic. Larger products retain their circuit
@@ -377,15 +378,71 @@ theorem unpack_packed (B : ℤ) (t : Tree) :
   | sub a b ha hb => simp only [packed,unpack_sub,ha,hb,evaluate]
   | mul a b ha hb => simp only [packed,unpack_mul,ha,hb,evaluate]
 
+/-- The executable specialization uses exact bit shifts rather than
+multiplication by a large power of two. -/
+def alignBits (bits : Nat) (p : Packed) (s : Nat) : ℤ :=
+  p.value <<< ((bits*(p.offset-s) : Nat) : ℤ)
+
+theorem alignBits_eq (bits : Nat) (p : Packed) (s : Nat) :
+    alignBits bits p s = align ((2 : ℤ)^bits) p s := by
+  rw [alignBits,Int.shiftLeft_eq_mul_pow]
+  simp [align,pow_mul]
+
+def packedAddBits (bits : Nat) (a b : Packed) : Packed :=
+  let s := min a.offset b.offset
+  ⟨alignBits bits a s+alignBits bits b s,s⟩
+
+def packedSubBits (bits : Nat) (a b : Packed) : Packed :=
+  let s := min a.offset b.offset
+  ⟨alignBits bits a s-alignBits bits b s,s⟩
+
+theorem packedAddBits_eq (bits : Nat) (a b : Packed) :
+    packedAddBits bits a b=packedAdd ((2 : ℤ)^bits) a b := by
+  simp only [packedAddBits,packedAdd,alignBits_eq]
+
+theorem packedSubBits_eq (bits : Nat) (a b : Packed) :
+    packedSubBits bits a b=packedSub ((2 : ℤ)^bits) a b := by
+  simp only [packedSubBits,packedSub,alignBits_eq]
+
+def packLeafBits (bits : Nat) : Sparse → Packed
+  | [] => ⟨0,0⟩
+  | [t] => packTerm t
+  | t::u::ts => packedAddBits bits (packTerm t) (packLeafBits bits (u::ts))
+
+theorem packLeafBits_eq (bits : Nat) (p : Sparse) :
+    packLeafBits bits p=packLeaf ((2 : ℤ)^bits) p := by
+  induction p with
+  | nil => rfl
+  | cons t p ih =>
+    cases p with
+    | nil => rfl
+    | cons u p =>
+      simp only [packLeafBits,packLeaf,packedAddBits_eq,ih]
+
+def packedBits (bits : Nat) : Tree → Packed
+  | .leaf p => packLeafBits bits p
+  | .add a b => packedAddBits bits (packedBits bits a) (packedBits bits b)
+  | .sub a b => packedSubBits bits (packedBits bits a) (packedBits bits b)
+  | .mul a b => packedMul (packedBits bits a) (packedBits bits b)
+
+theorem packedBits_eq (bits : Nat) (t : Tree) :
+    packedBits bits t=packed ((2 : ℤ)^bits) t := by
+  induction t with
+  | leaf p => exact packLeafBits_eq bits p
+  | add a b ha hb => simp only [packedBits,packed,packedAddBits_eq,ha,hb]
+  | sub a b ha hb => simp only [packedBits,packed,packedSubBits_eq,ha,hb]
+  | mul a b ha hb => simp only [packedBits,packed,ha,hb]
+
 /-- Conservative, proof-backed radix selection. The bound is checked in
 the kernel, so the choice of logarithm algorithm is not trusted. -/
-def radix (t : Tree) : ℤ :=
-  2 ^ (max 1 ((mass t).natAbs.log2+1))
+def bits (t : Tree) : Nat := max 1 ((mass t).natAbs.log2+1)
+
+def radix (t : Tree) : ℤ := 2 ^ bits t
 
 def check (t : Tree) : Bool :=
   let B := radix t
   decide (1 < B ∧ mass t < B ∧ WidthOK (box t).lo (box t).hi) &&
-    decide ((packed B t).value=0)
+    decide ((packedBits (bits t) t).value=0)
 
 /-- This soundness theorem uses the proof-only expansion, never as an
 input to the closed computational check. -/
@@ -394,7 +451,7 @@ theorem evaluate_zero_of_check {R : Type*} [CommRing R]
     evaluate x t=0 := by
   have hh : (1 < radix t ∧ mass t < radix t ∧ WidthOK (box t).lo (box t).hi) ∧
       (packed (radix t) t).value=0 := by
-    simpa [check,Bool.and_eq_true] using h
+    simpa [check,Bool.and_eq_true,packedBits_eq,radix] using h
   have hz : MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates (radix t))
       (formal (raw t)) = 0 := by
     have hid : Int.castRingHom ℤ = RingHom.id ℤ := by ext n; simp
