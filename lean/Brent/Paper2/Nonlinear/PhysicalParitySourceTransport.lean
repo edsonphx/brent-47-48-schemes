@@ -39,6 +39,8 @@ theorem Eraw_parity (b : Base F) (u : UnitOpen b)
     simp only [parityInvolution, neg_sq] <;>
     field_simp [u.A, u.T, u.A1, u.k, u.w, u.wz, hwz, hzw, u.z1, u.z2, u.G] <;>
     ring
+  -- The initial denominator pass normalizes the remaining sum only afterwards.
+  all_goals field_simp [hwz, hzw, u.wz] <;> ring
 
 private theorem parity_sign_product (j : Fin 4) :
     (parityLeftSign j : F) * parityRightSign j = columnSign j := by
@@ -112,7 +114,7 @@ theorem H_parity (b : Base F) (h : Fin 2) (i j : Fin 4) :
       (oddSign i j : F) * columnSign j = -(parityLeftSign i * parityRightSign j) := by
     intro i j
     fin_cases i <;> fin_cases j <;>
-      norm_num [oddSign, columnSign, parityLeftSign, parityRightSign] <;> decide
+      norm_num [oddSign, columnSign, parityLeftSign, parityRightSign, Fin.ext_iff]
   fin_cases h
   · change (oddSign i j * columnSign j * H0 (flipT b) i j) / sourceDen b =
       parityLeftSign i * (H0 (parityInvolution b) i j / sourceDen (parityInvolution b)) *
