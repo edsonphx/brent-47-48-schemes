@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.DonorPackedGlobal
 import Brent.Paper2.Nonlinear.DonorPackedFrame
+import Brent.Paper2.Nonlinear.DonorPackedSourceDag
 
 /-! Batch the actual reflected source coefficients across all entries.
 Every requested slot, including a missing slot, and every remaining
@@ -50,24 +51,66 @@ structure Job where
   left : Expression 6
   right : Expression 6
 
+def Job.expression (j : Job) : Expression 6 :=
+  .subtract j.left j.right
+
 def Job.roots (j : Job) : List Tree :=
-  slotTrees j.slots (DonorPackedFrame.compile (.subtract j.left j.right))
+  slotTrees j.slots (DonorPackedSourceDag.compileOne j.expression)
 
 def roots (jobs : List Job) : List Tree :=
   jobs.flatMap Job.roots
 
+def rootsFromFrames : List Job → List Frame → Option (List Tree)
+  | [],[] => some []
+  | j::js,p::ps => do
+    let tail ← rootsFromFrames js ps
+    pure (slotTrees j.slots p ++ tail)
+  | _,_ => none
+
+theorem rootsFromFrames_exact (jobs : List Job) :
+    rootsFromFrames jobs
+      ((jobs.map Job.expression).map DonorPackedSourceDag.compileOne) =
+        some (roots jobs) := by
+  induction jobs with
+  | nil => rfl
+  | cons j js ih =>
+    simp [rootsFromFrames,List.map_cons,roots,Job.roots,ih]
+
+def prepare (jobs : List Job) : Option (List Tree) := do
+  let ps ← DonorPackedSourceDag.compile (jobs.map Job.expression)
+  rootsFromFrames jobs ps
+
+theorem prepare_sound (jobs : List Job) (ts : List Tree)
+    (h : prepare jobs = some ts) : ts = roots jobs := by
+  cases he : DonorPackedSourceDag.compile (jobs.map Job.expression) with
+  | none => simp [prepare,he] at h
+  | some ps =>
+    have hp := DonorPackedSourceDag.compile_sound _ ps he
+    have hh : rootsFromFrames jobs ps = some ts := by
+      simpa [prepare,he] using h
+    rw [hp,rootsFromFrames_exact] at hh
+    exact (Option.some.inj hh).symm
+
 def check (jobs : List Job) : Bool :=
-  DonorPackedGlobal.checkForest (roots jobs)
+  match prepare jobs with
+  | none => false
+  | some ts => DonorPackedGlobal.checkForest ts
 
 theorem equal_of_check {R : Type*} [CommRing R] (x : Fin 6 → R)
     (jobs : List Job) (j : Job) (hj : j ∈ jobs)
     (h : check jobs = true) :
     SparseExpression.evaluate x j.left = SparseExpression.evaluate x j.right := by
-  have hzero := DonorPackedGlobal.checkForest_sound x (roots jobs) h
+  have hcheck : DonorPackedGlobal.checkForest (roots jobs) = true := by
+    cases he : prepare jobs with
+    | none => simp [check,he] at h
+    | some ts =>
+      have hs := prepare_sound jobs ts he
+      simpa [check,he,hs] using h
+  have hzero := DonorPackedGlobal.checkForest_sound x (roots jobs) hcheck
   have hframe := slots_zero_of_roots x j.slots
-    (DonorPackedFrame.compile (.subtract j.left j.right))
+    (DonorPackedSourceDag.compileOne j.expression)
     (fun t ht => hzero t (List.mem_flatMap.mpr ⟨j,hj,ht⟩))
-  rw [DonorPackedFrame.evaluate_compile] at hframe
+  rw [DonorPackedSourceDag.compileOne_sound] at hframe
   exact sub_eq_zero.mp hframe
 
 theorem equal_of_check_get {R : Type*} [CommRing R] (x : Fin 6 → R)
@@ -76,7 +119,10 @@ theorem equal_of_check_get {R : Type*} [CommRing R] (x : Fin 6 → R)
       SparseExpression.evaluate x (jobs[i.val]).right :=
   equal_of_check x jobs jobs[i.val] (List.mem_iff_getElem.mpr ⟨i.val,i.isLt,rfl⟩) h
 
-def statistics (jobs : List Job) : DonorPackedGlobal.Statistics :=
-  DonorPackedGlobal.statistics (roots jobs)
+def statistics (jobs : List Job) : Option DonorPackedGlobal.Statistics :=
+  (prepare jobs).map DonorPackedGlobal.statistics
+
+def sourceNodeCount (jobs : List Job) : Nat :=
+  (DonorPackedSourceDag.topology (jobs.map Job.expression)).2.size
 
 end Brent.Paper2.Nonlinear.DonorPackedBatch
