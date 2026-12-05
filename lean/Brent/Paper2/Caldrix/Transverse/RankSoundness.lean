@@ -121,9 +121,7 @@ theorem outside_first146 (t : Rat) (dir : Fin 141 → Orbit.Generator 48)
     by_cases hi : i.val < 146
     · apply Submodule.subset_span
       refine ⟨⟨i.val,hi⟩,?_⟩
-      unfold first146
-      congr 1
-      exact Fin.ext rfl
+      exact congrArg (rows t dir) (Fin.ext rfl)
     · have he : i = 146 := Fin.ext (by omega)
       rw [he,witness_row]
       exact hw
