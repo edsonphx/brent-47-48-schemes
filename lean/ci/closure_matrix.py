@@ -5,11 +5,12 @@ import functools
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 
 from closure_baseline import verified_baseline
-from active_lean_targets import inventory, imports as header_imports
+from active_lean_targets import inventory
 
 SHARED_INPUTS = {
     "lean/lean-toolchain", "lean/lakefile.toml", "lean/lakefile.lean",
@@ -31,7 +32,10 @@ class Project:
 
     @functools.cache
     def imports(self, name):
-        return sorted({m for m in header_imports(self.source(name))
+        text = self.source(name).read_text()
+        lines = re.findall(r"^\s*(?:(?:public|private|meta)\s+)*import[ \t]+([^\n]+)",
+                           text, re.M)
+        return sorted({m for line in lines for m in line.split()
                        if self.source(m).is_file()})
 
     def closure(self, roots):

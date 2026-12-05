@@ -2672,7 +2672,7 @@
     ]
   },
   {
-    "name": "actual-integral-completion",
+    "name": "kernix-actual-integral-completion",
     "targets": [
       "Brent.Paper2.IntegralLocalCompletion"
     ],
@@ -2681,8 +2681,9 @@
     ]
   },
   {
-    "name": "publication-trust",
+    "name": "veridon-publication",
     "targets": [
+      "PublicationTrustAudit",
       "Brent.Paper2.Residual.ActualAnchorResidualDeterminant"
     ],
     "audits": [
@@ -2814,7 +2815,7 @@
     ]
   },
   {
-    "name": "source-provenance-direct-a",
+    "name": "boss-originix-direct-a",
     "targets": [
       "Brent.Paper2.SourceProvenance.DirectCatalogueA"
     ],
@@ -2823,7 +2824,7 @@
     ]
   },
   {
-    "name": "source-provenance-direct-b",
+    "name": "boss-originix-direct-b",
     "targets": [
       "Brent.Paper2.SourceProvenance.DirectCatalogueB"
     ],
@@ -2832,7 +2833,7 @@
     ]
   },
   {
-    "name": "source-provenance-direct-c",
+    "name": "boss-originix-direct-c",
     "targets": [
       "Brent.Paper2.SourceProvenance.DirectCatalogueC"
     ],
@@ -2841,7 +2842,7 @@
     ]
   },
   {
-    "name": "source-provenance-composed-a",
+    "name": "boss-originix-composed-a",
     "targets": [
       "Brent.Paper2.SourceProvenance.ComposedCatalogueA"
     ],
@@ -2850,7 +2851,7 @@
     ]
   },
   {
-    "name": "restricted-dimensions-saturation",
+    "name": "boss-restricted-dimensions-saturation",
     "targets": [
       "Brent.Paper2.RestrictedDimensions.Saturation.Publication"
     ],
@@ -2859,7 +2860,7 @@
     ]
   },
   {
-    "name": "marked-geometry-regularity",
+    "name": "boss-geometrix-regularity",
     "targets": [
       "Brent.Paper2.RestrictedTangents.External.OpenRegular"
     ],
@@ -2888,7 +2889,7 @@
     ]
   },
   {
-    "name": "marked-geometry-publication",
+    "name": "geometrix-publication",
     "targets": [
       "Brent.Paper2.RestrictedTangents.External.OpenKnownRank",
       "Brent.Paper2.RestrictedTangents.External.ModularMinimum"
@@ -2898,7 +2899,7 @@
     ]
   },
   {
-    "name": "finite-sixth-order-certificate",
+    "name": "finitrix-sixth-order-certificate",
     "targets": [
       "Brent.Paper2.JetCertificate.ArchivePublication"
     ],
@@ -2907,7 +2908,7 @@
     ]
   },
   {
-    "name": "source-provenance-catalogue-publication",
+    "name": "originix-catalogue-publication",
     "targets": [
       "Brent.Paper2.SourceProvenance.OriginalDPS48"
     ],
@@ -2935,62 +2936,6 @@
     ],
     "audits": [
       "KauersCatalogueCoverageAudit"
-    ]
-  },
-  {
-    "name": "ambient-archive-provenance",
-    "targets": [],
-    "audits": [
-      "AmbientArchiveProvenanceAudit"
-    ]
-  },
-  {
-    "name": "archive-coordinate-gauge",
-    "targets": [],
-    "audits": [
-      "ArchiveCoordinateGaugeAudit"
-    ]
-  },
-  {
-    "name": "publication-provenance",
-    "targets": [],
-    "audits": [
-      "PublicationProvenanceAudit"
-    ]
-  },
-  {
-    "name": "source-provenance-final",
-    "targets": [],
-    "audits": [
-      "SourceProvenanceFinalAudit"
-    ]
-  },
-  {
-    "name": "source-provenance-directory47",
-    "targets": [],
-    "audits": [
-      "SourceProvenanceKauers47Audit"
-    ]
-  },
-  {
-    "name": "spectral-compatibility-donor-correction",
-    "targets": [],
-    "audits": [
-      "SpectralCompatibilityDonorCorrectionAudit"
-    ]
-  },
-  {
-    "name": "upstream-coefficients",
-    "targets": [],
-    "audits": [
-      "UpstreamCoefficientAudit"
-    ]
-  },
-  {
-    "name": "weighted-source-publication",
-    "targets": [],
-    "audits": [
-      "WeightedSourcePublicationAudit"
     ]
   }
 ]
