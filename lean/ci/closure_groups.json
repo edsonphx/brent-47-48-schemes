@@ -2607,5 +2607,51 @@
     "audits": [
       "VectrixCatalogueLiftAudit"
     ]
+  },
+  {
+    "name": "ferrox-central-kernel-and-literal-witnesses",
+    "targets": [
+      "Brent.Paper2.Ferrox.CentralKernel",
+      "Brent.Paper2.Ferrox.LiteralWitness"
+    ],
+    "audits": [
+      "FerroxCentralKernelAudit",
+      "FerroxLiteralWitnessAudit"
+    ]
+  },
+  {
+    "name": "ferrox-local-geometry-and-smoothness",
+    "targets": [
+      "Brent.Paper2.Ferrox.LocalGeometry",
+      "Brent.Paper2.Ferrox.IntegralConsequences",
+      "Brent.Paper2.Ferrox.FormalSmoothness"
+    ],
+    "audits": [
+      "FerroxLocalGeometryAudit",
+      "FerroxSelectedEquationsAudit",
+      "FerroxSquareZeroCorrectionAudit",
+      "FerroxFormalSmoothnessAudit"
+    ]
+  },
+  {
+    "name": "ferrox-connected-orbit-openness",
+    "targets": [
+      "Brent.Paper2.Ferrox.ConnectedOrbitClosure"
+    ],
+    "audits": [
+      "FerroxFiniteTypeImageAudit",
+      "FerroxOrbitOpennessAudit",
+      "FerroxConnectedOrbitClosureAudit"
+    ]
+  },
+  {
+    "name": "ferrox-actual-symmetry-classification",
+    "targets": [
+      "Brent.Paper2.Ferrox.ActualSymmetryClassification"
+    ],
+    "audits": [
+      "FerroxRankFingerprintAudit",
+      "FerroxActualSymmetryAudit"
+    ]
   }
 ]
