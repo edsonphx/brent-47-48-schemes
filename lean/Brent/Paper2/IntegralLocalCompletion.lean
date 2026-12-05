@@ -262,7 +262,8 @@ theorem idealAt_le_seriesResidue_ker :
   apply Ideal.span_le.mpr
   rintro _ ⟨e, rfl⟩
   change Integral.rho3 (MvPowerSeries.constantCoeff (eqAt Integral.dpsR0 e)) = 0
-  rw [constantCoeff_eqAt Integral.dpsR0_solves]
+  rw [constantCoeff_eqAt Integral.dpsR0_solves e]
+  simp
 
 def centeredResidue : AhatAt Integral.dpsR0 →+* ZMod 3 :=
   Ideal.Quotient.lift (idealAt Integral.dpsR0) seriesResidue
