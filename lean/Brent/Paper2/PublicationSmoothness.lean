@@ -3,6 +3,7 @@ import Brent.Paper2.Ferrox.IndependentRelations
 import Brent.Atlas.ParameterRigidity
 import Mathlib.RingTheory.Smooth.Basic
 import Mathlib.RingTheory.Smooth.Locus
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.LocalRing.Quotient
@@ -701,6 +702,48 @@ theorem special_smoothAt :
     Algebra.IsSmoothAt (ZMod 3) (pointIdeal FieldModelGeometry.special
       FieldModelGeometry.special_solves) := by
   simpa only [Integral.dpsR0_mod3] using baseChange_smoothAt Integral.rho3
+
+
+/-- Smoothness at the base-changed rational mark over every extension,
+including the algebraic closure. The mark is transported componentwise. -/
+theorem rational_extension_smoothAt {K : Type} [Field K] [Algebra Rat K] :
+    Algebra.IsSmoothAt K
+      (pointIdeal ((dps48 Rat).map (algebraMap Rat K))
+        (Decomposition.solves_map (algebraMap Rat K) dps48_rat_solves)) := by
+  let f := IntegralPrimeModels.toRat IntegralPrimeModels.P3
+  let rho := (algebraMap Rat K).comp f
+  have hm : Integral.dpsR0.map rho = (dps48 Rat).map (algebraMap Rat K) := by
+    rw [← IntegralPrimeModels.original_mark_rat]
+    apply Decomposition.eq_of_components <;> rfl
+  simpa only [hm] using baseChange_smoothAt rho
+
+theorem rational_algebraicClosure_smoothAt :
+    Algebra.IsSmoothAt (AlgebraicClosure Rat)
+      (pointIdeal ((dps48 Rat).map (algebraMap Rat (AlgebraicClosure Rat)))
+        (Decomposition.solves_map (algebraMap Rat (AlgebraicClosure Rat))
+          dps48_rat_solves)) :=
+  rational_extension_smoothAt
+
+theorem special_extension_smoothAt {K : Type} [Field K] [Algebra (ZMod 3) K] :
+    Algebra.IsSmoothAt K
+      (pointIdeal (FieldModelGeometry.special.map (algebraMap (ZMod 3) K))
+        (Decomposition.solves_map (algebraMap (ZMod 3) K)
+          FieldModelGeometry.special_solves)) := by
+  let rho := (algebraMap (ZMod 3) K).comp Integral.rho3
+  have hm : Integral.dpsR0.map rho =
+      FieldModelGeometry.special.map (algebraMap (ZMod 3) K) := by
+    rw [← Integral.dpsR0_mod3]
+    apply Decomposition.eq_of_components <;> rfl
+  simpa only [hm] using baseChange_smoothAt rho
+
+theorem special_algebraicClosure_smoothAt :
+    Algebra.IsSmoothAt (AlgebraicClosure (ZMod 3))
+      (pointIdeal (FieldModelGeometry.special.map
+          (algebraMap (ZMod 3) (AlgebraicClosure (ZMod 3))))
+        (Decomposition.solves_map
+          (algebraMap (ZMod 3) (AlgebraicClosure (ZMod 3)))
+          FieldModelGeometry.special_solves)) :=
+  special_extension_smoothAt
 
 end
 end Brent.Paper2.PublicationSmoothness
