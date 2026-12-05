@@ -43,9 +43,10 @@ theorem evaluate_leafFrame {R : Type*} [CommRing R] (x : Fin 6 → R)
   induction p with
   | nil => rfl
   | cons t p ih =>
-    simp only [leafFrame,List.map_cons,DonorPackedFrame.evaluate_cons,
-      evaluate_leafTerm,DonorSparseInteger.denote_cons]
-    rw [← ih] <;> rfl
+    change DonorPackedFrame.evaluateTerm x (leafTerm t) +
+      DonorPackedFrame.evaluate x (leafFrame p) =
+        DonorSparseInteger.evalTerm x t + DonorSparseInteger.denote x p
+    rw [evaluate_leafTerm,ih]
 
 def sourceAlgebra : DonorPackedFlat.Algebra Frame :=
   ⟨leafFrame,DonorPackedFrame.add,
