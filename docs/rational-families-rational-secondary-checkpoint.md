@@ -1,7 +1,7 @@
-# HELIOS — rational secondary theorem checkpoint
+# RATIONAL_FAMILIES — rational secondary theorem checkpoint
 
 Base source revision: `62065d53d123d6bea1d389a2ffc6d66b82860d57`.
-All declarations below are in `Brent.Paper2.Early.Helios`. This is a
+All declarations below are in `Brent.Paper2.Early.RationalFamilies`. This is a
 candidate source implementation, not a kernel receipt.
 
 ## Exact data and independent mathematics
@@ -61,7 +61,7 @@ Reproduction (from repository root):
 ```sh
 python3 verification/rational_families_transport.py
 cd lean
-lake build +Brent.Paper2.Early.Helios.Surface1
+lake build +Brent.Paper2.Early.RationalFamilies.Surface1
 lake env lean -s 65536 RationalFamiliesSurface1Audit.lean
 ```
 Repeat the last two commands separately for Surface2, Surface3, Surface4.

@@ -1,8 +1,8 @@
 import Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart
-import Brent.Paper2.Early.Helios.Chart1Data
+import Brent.Paper2.Early.RationalFamilies.Chart1Data
 
 namespace Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart.Chart1
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option Elab.async false
@@ -139,7 +139,7 @@ private def infinityRow15 : List WedgeChoice := []
 private def pairRows : Fin 16 → List PairWitness := ![pairRow0,pairRow1,pairRow2,pairRow3,pairRow4,pairRow5,pairRow6,pairRow7,pairRow8,pairRow9,pairRow10,pairRow11,pairRow12,pairRow13,pairRow14,pairRow15]
 private def infinityRows : Fin 16 → List WedgeChoice := ![infinityRow0,infinityRow1,infinityRow2,infinityRow3,infinityRow4,infinityRow5,infinityRow6,infinityRow7,infinityRow8,infinityRow9,infinityRow10,infinityRow11,infinityRow12,infinityRow13,infinityRow14,infinityRow15]
 def data : Data where
-  family := Brent.Paper2.Early.Helios.Chart1.family
+  family := Brent.Paper2.Early.RationalFamilies.Chart1.family
   divisor := ![divisor0,divisor1,divisor2,divisor3,divisor4,divisor5,divisor6,divisor7,divisor8,divisor9,divisor10,divisor11,divisor12,divisor13,divisor14,divisor15]
   primitive := ![primitive0,primitive1,primitive2,primitive3,primitive4,primitive5,primitive6,primitive7,primitive8,primitive9,primitive10,primitive11,primitive12,primitive13,primitive14,primitive15]
   q := ![[4096],[4096,8192,4096],[4096,8192,4096],[4096],[4096,8192,4096],[4096],[4096],[4096,8192,4096],[4096,8192,4096],[4096,8192,4096],[4096,8192,4096],[4096,8192,4096],[4096],[4096],[4096],[4096]]

@@ -2439,36 +2439,36 @@
     ]
   },
   {
-    "name": "helios-rational-surface-1",
+    "name": "rational-families-rational-surface-1",
     "targets": [
-      "Brent.Paper2.Early.Helios.Surface1"
+      "Brent.Paper2.Early.RationalFamilies.Surface1"
     ],
     "audits": [
       "RationalFamiliesSurface1Audit"
     ]
   },
   {
-    "name": "helios-rational-surface-2",
+    "name": "rational-families-rational-surface-2",
     "targets": [
-      "Brent.Paper2.Early.Helios.Surface2"
+      "Brent.Paper2.Early.RationalFamilies.Surface2"
     ],
     "audits": [
       "RationalFamiliesSurface2Audit"
     ]
   },
   {
-    "name": "helios-rational-surface-3",
+    "name": "rational-families-rational-surface-3",
     "targets": [
-      "Brent.Paper2.Early.Helios.Surface3"
+      "Brent.Paper2.Early.RationalFamilies.Surface3"
     ],
     "audits": [
       "RationalFamiliesSurface3Audit"
     ]
   },
   {
-    "name": "helios-rational-surface-4",
+    "name": "rational-families-rational-surface-4",
     "targets": [
-      "Brent.Paper2.Early.Helios.Surface4"
+      "Brent.Paper2.Early.RationalFamilies.Surface4"
     ],
     "audits": [
       "RationalFamiliesSurface4Audit"
@@ -2562,37 +2562,37 @@
     ]
   },
   {
-    "name": "vectrix-symmetry-and-original",
+    "name": "symmetry-classification-symmetry-and-original",
     "targets": [
-      "Brent.Paper2.Vectrix.OriginalCertificate",
-      "Brent.Paper2.Vectrix.ScalarKernel"
+      "Brent.Paper2.SymmetryClassification.OriginalCertificate",
+      "Brent.Paper2.SymmetryClassification.ScalarKernel"
     ],
     "audits": [
       "SymmetryClassificationTransportAudit"
     ]
   },
   {
-    "name": "vectrix-rational-classification",
+    "name": "symmetry-classification-rational-classification",
     "targets": [
-      "Brent.Paper2.Vectrix.Classification"
+      "Brent.Paper2.SymmetryClassification.Classification"
     ],
     "audits": [
       "SymmetryClassificationClassificationAudit"
     ]
   },
   {
-    "name": "vectrix-first-chart",
+    "name": "symmetry-classification-first-chart",
     "targets": [
-      "Brent.Paper2.Vectrix.Chart.All"
+      "Brent.Paper2.SymmetryClassification.Chart.All"
     ],
     "audits": [
       "SymmetryClassificationChartAudit"
     ]
   },
   {
-    "name": "vectrix-exhaustive-ranks",
+    "name": "symmetry-classification-exhaustive-ranks",
     "targets": [
-      "Brent.Paper2.Vectrix.Rank.AllPresentations"
+      "Brent.Paper2.SymmetryClassification.Rank.AllPresentations"
     ],
     "audits": [
       "SymmetryClassificationSingletonRankAudit",
@@ -2600,9 +2600,9 @@
     ]
   },
   {
-    "name": "vectrix-binary-catalogue-transport",
+    "name": "symmetry-classification-binary-catalogue-transport",
     "targets": [
-      "Brent.Paper2.Vectrix.Catalogue.IntegralTransport"
+      "Brent.Paper2.SymmetryClassification.Catalogue.IntegralTransport"
     ],
     "audits": [
       "SymmetryClassificationCatalogueLiftAudit"
@@ -2655,14 +2655,14 @@
     ]
   },
   {
-    "name": "vectrix-binary-source-provenance",
+    "name": "symmetry-classification-binary-source-provenance",
     "targets": [
-      "Brent.Paper2.Vectrix.TomarAppendix.AT47",
-      "Brent.Paper2.Vectrix.TomarAppendix.KM47",
-      "Brent.Paper2.Vectrix.TomarAppendix.C3",
-      "Brent.Paper2.Vectrix.TomarAppendix.C4",
-      "Brent.Paper2.Vectrix.TomarAppendix.C5",
-      "Brent.Paper2.Vectrix.Gamma47BSource"
+      "Brent.Paper2.SymmetryClassification.TomarAppendix.AT47",
+      "Brent.Paper2.SymmetryClassification.TomarAppendix.KM47",
+      "Brent.Paper2.SymmetryClassification.TomarAppendix.C3",
+      "Brent.Paper2.SymmetryClassification.TomarAppendix.C4",
+      "Brent.Paper2.SymmetryClassification.TomarAppendix.C5",
+      "Brent.Paper2.SymmetryClassification.Gamma47BSource"
     ],
     "audits": [
       "SymmetryClassificationBinaryProvenanceAudit",
@@ -2758,19 +2758,19 @@
     ]
   },
   {
-    "name": "generix-publication",
+    "name": "generic-restricted-publication",
     "targets": [
-      "Brent.Paper2.Generix.Publication"
+      "Brent.Paper2.GenericRestricted.Publication"
     ],
     "audits": [
       "GenericRestrictedPublicationAudit"
     ]
   },
   {
-    "name": "dimetrix-restricted-geometry",
+    "name": "restricted-dimensions-restricted-geometry",
     "targets": [
-      "Brent.Paper2.Dimetrix.ExactRestricted",
-      "Brent.Paper2.Dimetrix.OrbitNormalization"
+      "Brent.Paper2.RestrictedDimensions.ExactRestricted",
+      "Brent.Paper2.RestrictedDimensions.OrbitNormalization"
     ],
     "audits": [
       "RestrictedDimensionsPublicationAudit"
@@ -2786,29 +2786,29 @@
     ]
   },
   {
-    "name": "caldrix-external-support-and-transverse-rank",
+    "name": "restricted-tangents-external-support-and-transverse-rank",
     "targets": [
-      "Brent.Paper2.Caldrix.External.Certificate",
-      "Brent.Paper2.Caldrix.External.QuartetCover",
-      "Brent.Paper2.Caldrix.Transverse.KnownSpace"
+      "Brent.Paper2.RestrictedTangents.External.Certificate",
+      "Brent.Paper2.RestrictedTangents.External.QuartetCover",
+      "Brent.Paper2.RestrictedTangents.Transverse.KnownSpace"
     ],
     "audits": [
       "RestrictedTangentsExternalWitnessAudit"
     ]
   },
   {
-    "name": "caldrix-superposition",
+    "name": "restricted-tangents-superposition",
     "targets": [
-      "Brent.Paper2.Caldrix.Superposition"
+      "Brent.Paper2.RestrictedTangents.Superposition"
     ],
     "audits": [
       "RestrictedTangentsSuperpositionAudit"
     ]
   },
   {
-    "name": "jetrix-linear-witness",
+    "name": "jet-certificate-linear-witness",
     "targets": [
-      "Brent.Paper2.Jetrix.LinearData"
+      "Brent.Paper2.JetCertificate.LinearData"
     ],
     "audits": [
       "JetCertificateLinearWitnessAudit"
@@ -2851,9 +2851,9 @@
     ]
   },
   {
-    "name": "boss-dimetrix-saturation",
+    "name": "boss-restricted-dimensions-saturation",
     "targets": [
-      "Brent.Paper2.Dimetrix.Saturation.Publication"
+      "Brent.Paper2.RestrictedDimensions.Saturation.Publication"
     ],
     "audits": [
       "RestrictedSaturationAudit"
@@ -2862,7 +2862,7 @@
   {
     "name": "boss-geometrix-regularity",
     "targets": [
-      "Brent.Paper2.Caldrix.External.OpenRegular"
+      "Brent.Paper2.RestrictedTangents.External.OpenRegular"
     ],
     "audits": [
       "MarkedGeometryRegularityAudit"
@@ -2891,8 +2891,8 @@
   {
     "name": "geometrix-publication",
     "targets": [
-      "Brent.Paper2.Caldrix.External.OpenKnownRank",
-      "Brent.Paper2.Caldrix.External.ModularMinimum"
+      "Brent.Paper2.RestrictedTangents.External.OpenKnownRank",
+      "Brent.Paper2.RestrictedTangents.External.ModularMinimum"
     ],
     "audits": [
       "MarkedGeometryPublicationAudit"
@@ -2901,7 +2901,7 @@
   {
     "name": "finitrix-sixth-order-certificate",
     "targets": [
-      "Brent.Paper2.Jetrix.ArchivePublication"
+      "Brent.Paper2.JetCertificate.ArchivePublication"
     ],
     "audits": [
       "FiniteJetCertificateAudit"

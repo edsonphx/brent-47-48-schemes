@@ -1,9 +1,9 @@
 import Brent.Paper2.Early.FamilyDegeneration.CrossTransport
 import Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart3
-import Brent.Paper2.Early.Helios.Surface3Data
+import Brent.Paper2.Early.RationalFamilies.Surface3Data
 
 namespace Brent.Paper2.Early.FamilyDegeneration.CrossTransport.Chart3
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart (core)
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -24,7 +24,7 @@ private def inv0_12 : Fin 16 → Coeffs := ![[],[],[],[],[],[],[],[],[],[],[],[]
 private def inv0_13 : Fin 16 → Coeffs := ![[],[],[],[],[],[],[],[],[],[],[],[],[],[1],[],[]]
 private def inv0_14 : Fin 16 → Coeffs := ![[],[],[],[],[],[],[],[],[],[],[],[],[],[],[1],[]]
 private def inv0_15 : Fin 16 → Coeffs := ![[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[1]]
-private def inverseData0 : InverseData := ⟨Brent.Paper2.Early.Helios.Surface3.uMap, ![inv0_0,inv0_1,inv0_2,inv0_3,inv0_4,inv0_5,inv0_6,inv0_7,inv0_8,inv0_9,inv0_10,inv0_11,inv0_12,inv0_13,inv0_14,inv0_15],0,0,0,0⟩
+private def inverseData0 : InverseData := ⟨Brent.Paper2.Early.RationalFamilies.Surface3.uMap, ![inv0_0,inv0_1,inv0_2,inv0_3,inv0_4,inv0_5,inv0_6,inv0_7,inv0_8,inv0_9,inv0_10,inv0_11,inv0_12,inv0_13,inv0_14,inv0_15],0,0,0,0⟩
 private def cov0_0 : Fin 16 → ℤ := ![(-1),1,1,(-1),0,0,0,0,0,0,0,0,0,0,0,0]
 private def cov0_1 : Fin 16 → ℤ := ![(-1),1,0,0,1,(-1),0,0,0,0,0,0,0,0,0,0]
 private def cov0_2 : Fin 16 → ℤ := ![1,(-1),0,0,0,0,1,(-1),0,0,0,0,0,0,0,0]
@@ -50,7 +50,7 @@ private def inv1_12 : Fin 16 → Coeffs := ![[0,16,24,-16],[0,8,-36,16],[0,8,28,
 private def inv1_13 : Fin 16 → Coeffs := ![[0,-4,2],[],[0,0,-16,8],[],[0,-4,2],[],[],[0,0,16,-8],[],[],[],[],[],[0,0,0,16],[],[]]
 private def inv1_14 : Fin 16 → Coeffs := ![[0,-4,2],[],[0,0,-16,8],[],[0,-4,2],[],[],[0,0,16,-8],[],[],[],[],[],[],[0,0,0,16],[]]
 private def inv1_15 : Fin 16 → Coeffs := ![[0,-4,2],[],[0,0,-16,8],[],[0,-4,2],[],[],[0,0,16,-8],[],[],[],[],[],[],[],[0,0,0,16]]
-private def inverseData1 : InverseData := ⟨Brent.Paper2.Early.Helios.Surface3.vMap, ![inv1_0,inv1_1,inv1_2,inv1_3,inv1_4,inv1_5,inv1_6,inv1_7,inv1_8,inv1_9,inv1_10,inv1_11,inv1_12,inv1_13,inv1_14,inv1_15],7,0,11,3⟩
+private def inverseData1 : InverseData := ⟨Brent.Paper2.Early.RationalFamilies.Surface3.vMap, ![inv1_0,inv1_1,inv1_2,inv1_3,inv1_4,inv1_5,inv1_6,inv1_7,inv1_8,inv1_9,inv1_10,inv1_11,inv1_12,inv1_13,inv1_14,inv1_15],7,0,11,3⟩
 private def cov1_0 : Fin 16 → ℤ := ![(-1),0,0,(-8),0,0,0,0,0,0,0,0,0,0,0,0]
 private def cov1_1 : Fin 16 → ℤ := ![0,0,0,0,(-1),0,(-8),0,0,0,0,0,0,0,0,0]
 private def cov1_2 : Fin 16 → ℤ := ![56,(-56),392,0,(-7),0,0,(-56),(-56),64,(-512),0,0,0,0,0]
@@ -76,7 +76,7 @@ private def inv2_12 : Fin 16 → Coeffs := ![[2,-1],[-2,1],[],[],[2,-1],[2,-1],[
 private def inv2_13 : Fin 16 → Coeffs := ![[2,-1],[-2,1],[],[],[2,-1],[2,-1],[],[],[],[4,-2],[],[],[],[4],[],[]]
 private def inv2_14 : Fin 16 → Coeffs := ![[-16,8],[-16,8],[],[],[-16,8],[16,-8],[],[],[],[],[],[],[],[],[4],[]]
 private def inv2_15 : Fin 16 → Coeffs := ![[-2,1],[2,-1],[],[],[-2,1],[-2,1],[],[],[],[-4,2],[],[],[],[],[],[4]]
-private def inverseData2 : InverseData := ⟨Brent.Paper2.Early.Helios.Surface3.wMap, ![inv2_0,inv2_1,inv2_2,inv2_3,inv2_4,inv2_5,inv2_6,inv2_7,inv2_8,inv2_9,inv2_10,inv2_11,inv2_12,inv2_13,inv2_14,inv2_15],1,1,3,1⟩
+private def inverseData2 : InverseData := ⟨Brent.Paper2.Early.RationalFamilies.Surface3.wMap, ![inv2_0,inv2_1,inv2_2,inv2_3,inv2_4,inv2_5,inv2_6,inv2_7,inv2_8,inv2_9,inv2_10,inv2_11,inv2_12,inv2_13,inv2_14,inv2_15],1,1,3,1⟩
 private def cov2_0 : Fin 16 → ℤ := ![8,(-8),(-1),0,8,0,(-1),0,(-8),0,0,0,0,0,0,0]
 private def cov2_1 : Fin 16 → ℤ := ![(-8),1,0,1,0,(-1),0,(-1),0,(-8),0,0,0,0,0,0]
 private def cov2_2 : Fin 16 → ℤ := ![7,(-9),(-1),(-1),7,0,(-1),0,0,0,(-1),0,0,0,0,0]
@@ -153,7 +153,7 @@ private def omitted15 : Fin 3 → OmittedChoice := ![⟨0,0,0⟩,⟨0,0,0⟩,⟨
 
 def data : CrossData where
   chart := PrimitiveChart.Chart3.data
-  support := Brent.Paper2.Early.Helios.Surface3.support
+  support := Brent.Paper2.Early.RationalFamilies.Surface3.support
   maps := ![inverseData0,inverseData1,inverseData2]
   covector := ![cov0,cov1,cov2]
   outside := ![outside0,outside1,outside2,outside3,outside4,outside5,outside6,outside7,outside8,outside9,outside10,outside11,outside12,outside13,outside14,outside15,outside16,outside17,outside18,outside19,outside20,outside21,outside22,outside23,outside24,outside25,outside26,outside27,outside28,outside29,outside30,outside31,outside32,outside33,outside34,outside35,outside36,outside37,outside38,outside39,outside40,outside41,outside42,outside43,outside44,outside45,outside46,outside47]

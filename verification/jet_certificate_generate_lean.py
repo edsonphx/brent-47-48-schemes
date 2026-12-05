@@ -1,4 +1,4 @@
-"""Deterministic data-only generator for the independent JETRIX certificate.
+"""Deterministic data-only generator for the independent JET_CERTIFICATE certificate.
 
 No Lean invocation, no CI, and no trusted arithmetic conclusion.  The default
 input is the original NPZ archive; --reconstruct independently runs the
@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = ROOT.parent / "lean/Brent/Paper2/Jetrix"
+DEFAULT_OUTPUT = ROOT.parent / "lean/Brent/Paper2/JetCertificate"
 ROWS = 128
 CHUNK = 384
 COUNTS = {2: 55, 3: 220, 4: 715, 5: 2002, 6: 5005}
@@ -72,32 +72,32 @@ def block_source(degree, block, array):
     name = block_name(degree, block)
     start = block*ROWS
     end = min(start+ROWS, len(array))
-    source = ("/-! JETRIX independent archive data. Degree "
+    source = ("/-! JET_CERTIFICATE independent archive data. Degree "
               f"{degree}, logical rows [{start},{end}).\n"
               "Source: verification/"
               f"{'rational-DPS48.npz' if degree == 2 else 'dps48-jets-Q.npz'}\n"
               "Git blob " + BLOBS['rational-DPS48.npz' if degree == 2 else 'dps48-jets-Q.npz'] +
               ".\nUntrusted signed coefficient storage, checked by the separate residual certificate. -/\n"
-              "namespace Brent.Paper2.Jetrix.Data\n"
+              "namespace Brent.Paper2.JetCertificate.Data\n"
               "set_option maxRecDepth 1000000\n"
               f"def {name} : Array (Array Nat) := #[\n")
     lines = []
     for row in array[start:end]:
         words = [pack(row[j:j+CHUNK], WIDTHS[degree]) for j in range(0, 2304, CHUNK)]
         lines.append("  #[" + ", ".join(words) + "]")
-    return source + ",\n".join(lines) + "\n]\nend Brent.Paper2.Jetrix.Data\n"
+    return source + ",\n".join(lines) + "\n]\nend Brent.Paper2.JetCertificate.Data\n"
 
 
 def index_source():
     names = [(d, b, block_name(d, b)) for d, n in COUNTS.items()
              for b in range((n+ROWS-1)//ROWS)]
-    imports = "\n".join(f"import Brent.Paper2.Jetrix.Data.{name}" for _, _, name in names)
+    imports = "\n".join(f"import Brent.Paper2.JetCertificate.Data.{name}" for _, _, name in names)
     cases = "\n".join(f"  | {d}, {b} => Data.{name}" for d, b, name in names)
     return imports + """
 
 /-! Original higher coefficients in compact signed radix storage.
 No arithmetic correctness is inferred from archive provenance. -/
-namespace Brent.Paper2.Jetrix
+namespace Brent.Paper2.JetCertificate
 
 def archiveBlock : Nat → Nat → Array (Array Nat)
 """ + cases + """
@@ -124,7 +124,7 @@ def decodeSigned (n : Nat) : Int :=
 
 def archiveCoeff (d row x : Nat) : Int := decodeSigned (archiveDigit d row x)
 
-end Brent.Paper2.Jetrix
+end Brent.Paper2.JetCertificate
 """
 
 
@@ -195,7 +195,7 @@ def main():
             write_or_check(args.output_dir/"Data"/(block_name(d,b)+".lean"),
                            block_source(d,b,array), args.check)
     write_or_check(args.output_dir/"ArchiveData.lean", index_source(), args.check)
-    print("JETRIX candidate data", "match" if args.check else "generated",
+    print("JET_CERTIFICATE candidate data", "match" if args.check else "generated",
           "the source archives. No Lean proof receipt is implied.")
 
 

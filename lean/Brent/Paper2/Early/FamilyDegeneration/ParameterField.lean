@@ -5,7 +5,7 @@ import Brent.Paper2.Early.FamilyDegeneration.ClosureValuation
 homomorphism constructed from a closure point. All inverses used
 below are actual pointwise inverses on the parameter domain. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.ParameterField
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.Invariants
 open Brent.Paper2.Early.FamilyDegeneration.ValuationFrame (Mat)
 open Brent.Paper2.Early.FamilyDegeneration.GaugeArc

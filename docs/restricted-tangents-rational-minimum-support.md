@@ -1,4 +1,4 @@
-# CALDRIX: item 9 marked rational minimum-support candidate
+# RESTRICTED_TANGENTS: item 9 marked rational minimum-support candidate
 
 The original manuscript's known space is O + K_C + <D'(t)>. RationalMinimum
 defines these three subspaces explicitly, proves the lower bound for every

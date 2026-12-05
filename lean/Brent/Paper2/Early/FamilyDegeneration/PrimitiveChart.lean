@@ -4,7 +4,7 @@ import Brent.Paper2.Early.FamilyDegeneration.Coefficient
 Every finite term tensor has the form P0⊗P1⊗P2 / q(h). This removes
 canceled denominator factors before valuation analysis. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open scoped BigOperators
 
 def core : Fin 16 → Fin 48 :=

@@ -1,10 +1,10 @@
 import Brent.Paper2.Early.FamilyDegeneration.Coefficient
-import Brent.Paper2.Early.Helios.LwhData
+import Brent.Paper2.Early.RationalFamilies.LwhData
 
 /-! Explicit wedge witnesses derived from the actual LWH numerator tables.
 Rows are split by mode and smaller term; no search runs inside the kernel. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.Lwh
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option Elab.async false
@@ -24,10 +24,10 @@ def signedPower (w : Witness) : ℤ :=
   if w.negative then -(2 : ℤ)^w.powerTwo else (2 : ℤ)^w.powerTwo
 
 def wedgeNum (m : Fin 3) (s r : Fin 48) (w : Witness) : Coeffs :=
-  sub (mul (factor Brent.Paper2.Early.Helios.Lwh.family m (w.a0,w.a1) s)
-           (factor Brent.Paper2.Early.Helios.Lwh.family m (w.b0,w.b1) r))
-      (mul (factor Brent.Paper2.Early.Helios.Lwh.family m (w.b0,w.b1) s)
-           (factor Brent.Paper2.Early.Helios.Lwh.family m (w.a0,w.a1) r))
+  sub (mul (factor Brent.Paper2.Early.RationalFamilies.Lwh.family m (w.a0,w.a1) s)
+           (factor Brent.Paper2.Early.RationalFamilies.Lwh.family m (w.b0,w.b1) r))
+      (mul (factor Brent.Paper2.Early.RationalFamilies.Lwh.family m (w.b0,w.b1) s)
+           (factor Brent.Paper2.Early.RationalFamilies.Lwh.family m (w.a0,w.a1) r))
 
 def wedgeCheck (m : Fin 3) (s r : Fin 48) (w : Witness) : Bool :=
   equalCheck (wedgeNum m s r w) (monomial w.powerT (signedPower w))
@@ -940,14 +940,14 @@ theorem wedgeNumerator_nonzero {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
   split <;> simp [h2]
 
 def modePoint {K : Type*} [Field K] (t : K) (m : Fin 3) (a : Entry)
-    (s : Fin 48) : K := eval t (factor Brent.Paper2.Early.Helios.Lwh.family m a s) / eval t Brent.Paper2.Early.Helios.Lwh.family.den
+    (s : Fin 48) : K := eval t (factor Brent.Paper2.Early.RationalFamilies.Lwh.family m a s) / eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den
 
 theorem modeWedge_nonzero {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
     (h2 : (2 : K) ≠ 0) (m : Fin 3) (s r : Fin 48) (h : s < r) :
     ∃ a b : Entry, modePoint t m a s * modePoint t m b r -
       modePoint t m b s * modePoint t m a r ≠ 0 := by
   let w := witness m s r
-  have hd : eval t Brent.Paper2.Early.Helios.Lwh.family.den ≠ 0 := by
+  have hd : eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den ≠ 0 := by
     change eval t [0,8] ≠ 0
     have h8 : (8 : K) ≠ 0 := by
       have hp := pow_ne_zero 3 h2
@@ -966,7 +966,7 @@ theorem modeWedge_nonzero {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
 def traceWeight : Fin 48 → ℤ := ![1,1,1,2,1,1,1,1,2,1,1,2,1,1,2,1,2,1,2,1,1,2,1,1,2,1,1,2,1,1,1,2,1,2,2,1,1,2,1,2,1,1,1,2,1,1,1,2]
 
 def traceCheck (m : Fin 3) (s : Fin 48) : Bool :=
-  equalCheck (pTrace (loopNum Brent.Paper2.Early.Helios.Lwh.family s m)) (monomial 3 (512 * traceWeight s))
+  equalCheck (pTrace (loopNum Brent.Paper2.Early.RationalFamilies.Lwh.family s m)) (monomial 3 (512 * traceWeight s))
 
 private theorem traceChecks0 (s : Fin 48) : traceCheck 0 s = true := by
   fin_cases s <;> decide +kernel
@@ -986,18 +986,18 @@ theorem traceWeight_values (s : Fin 48) : traceWeight s = 1 ∨ traceWeight s = 
 
 theorem trace_identity {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
     (h2 : (2 : K) ≠ 0) (s : Fin 48) (m : Fin 3) :
-    Matrix.trace (cycleLoop Brent.Paper2.Early.Helios.Lwh.family t s m) = (traceWeight s : K) := by
+    Matrix.trace (cycleLoop Brent.Paper2.Early.RationalFamilies.Lwh.family t s m) = (traceWeight s : K) := by
   have h8 : (8 : K) ≠ 0 := by
     have hp := pow_ne_zero 3 h2
     simpa only [show (2 : K)^3 = 8 by ring] using hp
-  have hd : eval t Brent.Paper2.Early.Helios.Lwh.family.den ≠ 0 := by
+  have hd : eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den ≠ 0 := by
     change eval t [0,8] ≠ 0
     simp [eval, ht, h8]
   have he := equal_sound t _ _ (traceChecks m s)
-  change eval t (pTrace (loopNum Brent.Paper2.Early.Helios.Lwh.family s m)) =
+  change eval t (pTrace (loopNum Brent.Paper2.Early.RationalFamilies.Lwh.family s m)) =
     eval t (monomial 3 (512 * traceWeight s)) at he
   rw [traceNum_eval _ _ _ _ hd, eval_monomial] at he
-  have hn : (eval t Brent.Paper2.Early.Helios.Lwh.family.den)^3 ≠ 0 := pow_ne_zero _ hd
+  have hn : (eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den)^3 ≠ 0 := pow_ne_zero _ hd
   apply mul_left_cancel₀ hn
   rw [he]
   change ((512 * traceWeight s : ℤ) : K) * t^3 =
@@ -1005,21 +1005,21 @@ theorem trace_identity {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
   simp [eval, Int.cast_mul] <;> ring
 
 theorem poleCheckZero :
-    equalCheck (pTrace (pMul (loopNum Brent.Paper2.Early.Helios.Lwh.family 0 2)
-      (loopNum Brent.Paper2.Early.Helios.Lwh.family 26 2))) (monomial 5 (-65536)) = true := by decide +kernel
+    equalCheck (pTrace (pMul (loopNum Brent.Paper2.Early.RationalFamilies.Lwh.family 0 2)
+      (loopNum Brent.Paper2.Early.RationalFamilies.Lwh.family 26 2))) (monomial 5 (-65536)) = true := by decide +kernel
 
 theorem poleCheckInfinity :
-    equalCheck (pTrace (pMul (loopNum Brent.Paper2.Early.Helios.Lwh.family 2 2)
-      (loopNum Brent.Paper2.Early.Helios.Lwh.family 5 2))) (monomial 7 1048576) = true := by decide +kernel
+    equalCheck (pTrace (pMul (loopNum Brent.Paper2.Early.RationalFamilies.Lwh.family 2 2)
+      (loopNum Brent.Paper2.Early.RationalFamilies.Lwh.family 5 2))) (monomial 7 1048576) = true := by decide +kernel
 
 theorem fixed_trace_zero {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
     (h2 : (2 : K) ≠ 0) :
-    Matrix.trace (cycleLoop Brent.Paper2.Early.Helios.Lwh.family t 0 2 * cycleLoop Brent.Paper2.Early.Helios.Lwh.family t 26 2) =
+    Matrix.trace (cycleLoop Brent.Paper2.Early.RationalFamilies.Lwh.family t 0 2 * cycleLoop Brent.Paper2.Early.RationalFamilies.Lwh.family t 26 2) =
       -1 / (4*t) := by
   have h8 : (8 : K) ≠ 0 := by
     have hp := pow_ne_zero 3 h2
     simpa only [show (2 : K)^3 = 8 by ring] using hp
-  have hd : eval t Brent.Paper2.Early.Helios.Lwh.family.den ≠ 0 := by
+  have hd : eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den ≠ 0 := by
     change eval t [0,8] ≠ 0
     simp [eval, ht, h8]
   have he := equal_sound t _ _ poleCheckZero
@@ -1035,12 +1035,12 @@ theorem fixed_trace_zero {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
 
 theorem fixed_trace_infinity {K : Type*} [Field K] (t : K) (ht : t ≠ 0)
     (h2 : (2 : K) ≠ 0) :
-    Matrix.trace (cycleLoop Brent.Paper2.Early.Helios.Lwh.family t 2 2 * cycleLoop Brent.Paper2.Early.Helios.Lwh.family t 5 2) =
+    Matrix.trace (cycleLoop Brent.Paper2.Early.RationalFamilies.Lwh.family t 2 2 * cycleLoop Brent.Paper2.Early.RationalFamilies.Lwh.family t 5 2) =
       4*t := by
   have h8 : (8 : K) ≠ 0 := by
     have hp := pow_ne_zero 3 h2
     simpa only [show (2 : K)^3 = 8 by ring] using hp
-  have hd : eval t Brent.Paper2.Early.Helios.Lwh.family.den ≠ 0 := by
+  have hd : eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den ≠ 0 := by
     change eval t [0,8] ≠ 0
     simp [eval, ht, h8]
   have he := equal_sound t _ _ poleCheckInfinity

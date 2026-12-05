@@ -1,11 +1,11 @@
 import Brent.Paper2.Early.FamilyDegeneration.Coefficient
-import Brent.Paper2.Early.Helios.Chart1Data
+import Brent.Paper2.Early.RationalFamilies.Chart1Data
 
 /-! Actual first-chart rationalization and full summand involution.
 The factor cross-products are checked coefficientwise on the original
 tables. No division by a coordinate pivot occurs. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.ChartInvolution
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option Elab.async false
@@ -53,7 +53,7 @@ theorem reflect_eval {K : Type*} [CommRing K] (h : K) (p : Coeffs) :
       Int.cast_one, mul_zero, add_zero]
     ring
 
-def family := Brent.Paper2.Early.Helios.Chart1.family
+def family := Brent.Paper2.Early.RationalFamilies.Chart1.family
 
 def check (s : Fin 48) (m : Fin 3) (a : Entry) : Bool :=
   equalCheck

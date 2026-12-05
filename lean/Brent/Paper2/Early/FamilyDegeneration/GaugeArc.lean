@@ -5,7 +5,7 @@ import Brent.Paper2.Early.FamilyDegeneration.ProjectiveBoundary
 specialize the resulting invertible integral matrices. This connects
 the frame argument to the actual residue factors. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.GaugeArc
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.Invariants
 open Brent.Paper2.Early.FamilyDegeneration.ValuationFrame
 open Brent.Paper2.Early.FamilyDegeneration.Residue

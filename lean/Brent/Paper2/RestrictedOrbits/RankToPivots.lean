@@ -1,5 +1,5 @@
 import Brent.Paper2.RestrictedOrbits.OrbitOpenImmersion
-import Brent.Paper2.Dimetrix.EmbeddingDimension
+import Brent.Paper2.RestrictedDimensions.EmbeddingDimension
 import Brent.BinaryScheme.ParameterRigidity
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 
@@ -94,82 +94,82 @@ theorem formalScaling_pivot (i : Param) :
       z * MvPowerSeries.C (r.v s (b.v s))) (formalUnit_val (s,1))
 
 def formalScalingMap (r : SmallTable K) :
-    Dimetrix.RestrictedRing r →+* Series (K:=K) :=
-  Dimetrix.evaluateRestricted r MvPowerSeries.C (formalScaling r) (formalScaling_tensor r)
+    RestrictedDimensions.RestrictedRing r →+* Series (K:=K) :=
+  RestrictedDimensions.evaluateRestricted r MvPowerSeries.C (formalScaling r) (formalScaling_tensor r)
 
 theorem formalScalingMap_mark (r : SmallTable K) :
     (MvPowerSeries.constantCoeff : Series (K:=K) →+* K).comp (formalScalingMap r) =
-      Dimetrix.restrictedMark r := by
+      RestrictedDimensions.restrictedMark r := by
   apply Ideal.Quotient.ringHom_ext
   apply MvPolynomial.ringHom_ext
   · intro c
     change MvPowerSeries.constantCoeff (formalScalingMap r
       (Ideal.Quotient.mk _ (C c))) = _
-    simp [formalScalingMap,Dimetrix.restrictedMark]
+    simp [formalScalingMap,RestrictedDimensions.restrictedMark]
   · intro x
     change MvPowerSeries.constantCoeff (formalScalingMap r
       (Ideal.Quotient.mk _ (X x))) = r.coordinates x
-    rw [formalScalingMap,Dimetrix.evaluateRestricted_X]
+    rw [formalScalingMap,RestrictedDimensions.evaluateRestricted_X]
     have h := congrArg (fun d : SmallTable K => d.coordinates x)
       (formalScaling_residue r)
     rcases x with ⟨s,m,a⟩
     cases m <;> exact h
 
 theorem formalScalingMap_unit (r : SmallTable K)
-    (a : (Dimetrix.restrictedMarkIdeal r).primeCompl) :
+    (a : (RestrictedDimensions.restrictedMarkIdeal r).primeCompl) :
     IsUnit (formalScalingMap r a) := by
   rw [MvPowerSeries.isUnit_iff_constantCoeff]
   apply isUnit_iff_ne_zero.mpr
   have h := DFunLike.congr_fun (formalScalingMap_mark r) a.val
   change MvPowerSeries.constantCoeff (formalScalingMap r a.val) =
-    Dimetrix.restrictedMark r a.val at h
+    RestrictedDimensions.restrictedMark r a.val at h
   rw [h]
   exact a.property
 
 def formalScalingPull (r : SmallTable K) :
-    Dimetrix.RestrictedLocalRing r →+* Series (K:=K) :=
-  IsLocalization.lift (M := (Dimetrix.restrictedMarkIdeal r).primeCompl)
+    RestrictedDimensions.RestrictedLocalRing r →+* Series (K:=K) :=
+  IsLocalization.lift (M := (RestrictedDimensions.restrictedMarkIdeal r).primeCompl)
     (formalScalingMap_unit r)
 
 @[simp] theorem formalScalingPull_base (r : SmallTable K)
-    (a : Dimetrix.RestrictedRing r) :
-    formalScalingPull r (algebraMap _ (Dimetrix.RestrictedLocalRing r) a) =
+    (a : RestrictedDimensions.RestrictedRing r) :
+    formalScalingPull r (algebraMap _ (RestrictedDimensions.RestrictedLocalRing r) a) =
       formalScalingMap r a :=
   IsLocalization.lift_eq _ _
 
-theorem formalScalingPull_residue (r : SmallTable K) (a : Dimetrix.RestrictedLocalRing r) :
+theorem formalScalingPull_residue (r : SmallTable K) (a : RestrictedDimensions.RestrictedLocalRing r) :
     MvPowerSeries.constantCoeff (formalScalingPull r a) = 0 ↔
-      a ∈ maximalIdeal (Dimetrix.RestrictedLocalRing r) := by
+      a ∈ maximalIdeal (RestrictedDimensions.RestrictedLocalRing r) := by
   let ρ := (MvPowerSeries.constantCoeff : Series (K:=K) →+* K).comp
     (formalScalingPull r)
   have hs : Function.Surjective ρ := by
     intro c
-    refine ⟨algebraMap _ (Dimetrix.RestrictedLocalRing r)
+    refine ⟨algebraMap _ (RestrictedDimensions.RestrictedLocalRing r)
       (Ideal.Quotient.mk _ (C c)),?_⟩
     change MvPowerSeries.constantCoeff (formalScalingPull r
-      (algebraMap _ (Dimetrix.RestrictedLocalRing r) (Ideal.Quotient.mk _ (C c)))) = c
-    rw [formalScalingPull_base,formalScalingMap,Dimetrix.evaluateRestricted_C]
+      (algebraMap _ (RestrictedDimensions.RestrictedLocalRing r) (Ideal.Quotient.mk _ (C c)))) = c
+    rw [formalScalingPull_base,formalScalingMap,RestrictedDimensions.evaluateRestricted_C]
     simp
   change a ∈ RingHom.ker ρ ↔ _
   rw [IsLocalRing.ker_eq_maximalIdeal ρ hs]
 
 /-- The actual centered pivot coordinate divided by its nonzero marked
 value, in the actual restricted local ring. -/
-def pivotLift (i : Param) : Dimetrix.RestrictedLocalRing r :=
+def pivotLift (i : Param) : RestrictedDimensions.RestrictedLocalRing r :=
   let x := smallPivot b i
   let c := r.coordinates x
-  algebraMap _ (Dimetrix.RestrictedLocalRing r)
+  algebraMap _ (RestrictedDimensions.RestrictedLocalRing r)
     (Ideal.Quotient.mk _ (C c⁻¹ * (X x - C c)))
 
 theorem pivotLift_pull (i : Param) :
     formalScalingPull r (pivotLift b i) = MvPowerSeries.X i := by
   let x := smallPivot b i
   let c := r.coordinates x
-  change formalScalingPull r (algebraMap _ (Dimetrix.RestrictedLocalRing r)
+  change formalScalingPull r (algebraMap _ (RestrictedDimensions.RestrictedLocalRing r)
     (Ideal.Quotient.mk _ (C c⁻¹ * (X x - C c)))) = _
   rw [formalScalingPull_base]
-  simp only [map_mul,map_sub,formalScalingMap,Dimetrix.evaluateRestricted_X,
-    Dimetrix.evaluateRestricted_C]
+  simp only [map_mul,map_sub,formalScalingMap,RestrictedDimensions.evaluateRestricted_X,
+    RestrictedDimensions.evaluateRestricted_C]
   rw [show (formalScaling r).coordinates x =
       (1+MvPowerSeries.X i)*MvPowerSeries.C c from formalScaling_pivot b i]
   have hc : MvPowerSeries.C c⁻¹ * MvPowerSeries.C c = (1 : Series (K:=K)) := by
@@ -179,17 +179,17 @@ theorem pivotLift_pull (i : Param) :
     _ = _ := by rw [hc,one_mul]
 
 theorem restricted_cotangent_le_24 (r : SmallTable K)
-    (hr : 552 ≤ (Dimetrix.restrictedJacobian r).rank) :
-    Module.finrank (ResidueField (Dimetrix.RestrictedLocalRing r))
-      (CotangentSpace (Dimetrix.RestrictedLocalRing r)) ≤ Fintype.card Param := by
+    (hr : 552 ≤ (RestrictedDimensions.restrictedJacobian r).rank) :
+    Module.finrank (ResidueField (RestrictedDimensions.RestrictedLocalRing r))
+      (CotangentSpace (RestrictedDimensions.RestrictedLocalRing r)) ≤ Fintype.card Param := by
   rw [← spanFinrank_maximalIdeal_eq_finrank_cotangentSpace]
-  have h := Dimetrix.restrictedMaximalIdeal_spanFinrank_le r
+  have h := RestrictedDimensions.restrictedMaximalIdeal_spanFinrank_le r
   have hrank : Module.finrank K (Submodule.span K (Set.range
       (fun x : SmallVar => fun e : EquationIndex Vertex =>
         r.jacobianColumn x e.1 e.2.1 e.2.2))) =
-      (Dimetrix.restrictedJacobian r).rank :=
+      (RestrictedDimensions.restrictedJacobian r).rank :=
     (Matrix.rank_eq_finrank_span_cols _).symm
-  rw [Dimetrix.restricted_variable_count,hrank] at h
+  rw [RestrictedDimensions.restricted_variable_count,hrank] at h
   have hc : Fintype.card Param = 24 := by decide
   rw [hc]
   exact ENat.coe_le_coe.mp (h.trans (ENat.coe_le_coe.mpr (by omega)))
@@ -198,8 +198,8 @@ theorem restricted_cotangent_le_24 (r : SmallTable K)
 The selected formal parameters detect first order exactly, and the
 rank bound is supplied by the original partial tensor quotient. -/
 theorem maximalIdeal_eq_pivot_span
-    (hr : 552 ≤ (Dimetrix.restrictedJacobian r).rank) :
-    maximalIdeal (Dimetrix.RestrictedLocalRing r) = Ideal.span (Set.range (pivotLift b)) := by
+    (hr : 552 ≤ (RestrictedDimensions.restrictedJacobian r).rank) :
+    maximalIdeal (RestrictedDimensions.RestrictedLocalRing r) = Ideal.span (Set.range (pivotLift b)) := by
   apply Brent.BinaryScheme.ParameterRigidity.generators_of_full_jet
     (formalScalingPull r) (formalScalingPull_residue r) (pivotLift b)
   · intro i

@@ -9,7 +9,7 @@ symmetry word. The original HTTP directory snapshot and x47 collection
 are not asserted by this theorem. -/
 namespace Brent.Paper2.Originix.Kauers
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Vectrix.Catalogue
+open Brent.Paper2.SymmetryClassification.Catalogue
 
 abbrev Directory47Index := Fin 19
 

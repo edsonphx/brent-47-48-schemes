@@ -4,7 +4,7 @@ import Brent.Paper2.Early.FamilyDegeneration.Residue
 on the chart tensor is entrywise integrality; no integrality assumption
 is made on the original rational factor coordinates. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.ChartResidue
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart
 open Brent.Paper2.Early.FamilyDegeneration.Residue
 

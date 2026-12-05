@@ -16,7 +16,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = "lean/Brent/Paper2/Jetrix"
+DATA = "lean/Brent/Paper2/JetCertificate"
 WIDTH = 2304
 CHUNK = 384
 ROWS = 128
@@ -231,7 +231,7 @@ def check_higher(root, manifest, arrays):
                 for d, n in COUNTS.items() for b in range((n+ROWS-1)//ROWS)]
     path = DATA + "/ArchiveData.lean"
     text = source_text(root, path, manifest)
-    imports = re.findall(r"^import Brent\.Paper2\.Jetrix\.Data\.(BlockD\d+B\d+)\s*$", text, re.M)
+    imports = re.findall(r"^import Brent\.Paper2\.JetCertificate\.Data\.(BlockD\d+B\d+)\s*$", text, re.M)
     need(imports == [name for _, _, name in expected], "archive import inventory changed")
     cases = re.findall(r"^\s*\|\s*(\d+),\s*(\d+)\s*=>\s*Data\.(BlockD\d+B\d+)\s*$", text, re.M)
     need(cases == [(str(d), str(b), name) for d, b, name in expected],

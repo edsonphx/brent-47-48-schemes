@@ -1,4 +1,4 @@
-# VECTRIX — catalogue transport, detached continuation
+# SYMMETRY_CLASSIFICATION — catalogue transport, detached continuation
 
 Status: source candidate only. No Lean executable or Lake is available in the current environment; no kernel receipt is claimed.
 

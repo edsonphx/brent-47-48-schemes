@@ -1,6 +1,6 @@
 import Brent.Paper2.Early.FamilyDegeneration.Coefficient
-import Brent.Paper2.Early.Helios.LwhData
-import Brent.Paper2.Early.Helios.Chart1Data
+import Brent.Paper2.Early.RationalFamilies.LwhData
+import Brent.Paper2.Early.RationalFamilies.Chart1Data
 
 /-! Literal archived Agarwal original/replacement tables, extracted
 from verification/scan-inputs.npz (blob 9544b6952936710bf113afbd3f52f2d3d64c10fb).
@@ -9,7 +9,7 @@ this file certifies the archived integer arrays, not independently
 the authentication of the external archive. Input/input/output order
 and each mode's recorded denominator are retained. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.Agarwal
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option Elab.async false
@@ -126,7 +126,7 @@ def tableCoord (c : Fin 3) (s : Fin 48) (m : Fin 3) (a : Entry) : ℚ :=
   (table c s m ⟨a.1.val*4+a.2.val, by omega⟩ : ℚ) / den c m
 
 def family (c : Fin 3) : Family :=
-  if c = 0 then Brent.Paper2.Early.Helios.Lwh.family else Brent.Paper2.Early.Helios.Chart1.family
+  if c = 0 then Brent.Paper2.Early.RationalFamilies.Lwh.family else Brent.Paper2.Early.RationalFamilies.Chart1.family
 
 def parameter (c : Fin 3) : ℚ :=
   if c = 0 then 2 else if c = 1 then -1/2 else -3/2

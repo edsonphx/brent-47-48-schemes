@@ -88,7 +88,7 @@ function selection(point,kernel){
 function decodeRow(row,width){const vals=[];const words=row.split(",").map(x=>x.trim());need(words.length===6,"wrong packed row width");for(const w of words){need(/^0x[0-9a-f]+$/i.test(w),"nonliteral word");let x=BigInt(w),r=1n<<BigInt(width);for(let k=0;k<384;k++){const digit=x%r;x/=r;vals.push(Number(digit%2n===0n?digit/2n:-(digit/2n)-1n))}need(x===0n,"high bits remain")}return vals}
 
 async function verifySeed(read){
- const manifest={};const files=["verification/inputs.npz","verification/rational-DPS48.npz","lean/Brent/Paper2/Data/DPS48.lean","lean/Brent/Paper2/Jetrix/LinearData.lean","lean/Brent/Paper2/Jetrix/ArchiveData.lean","lean/Brent/Paper2/Jetrix/Data/BlockD02B000.lean",...Array.from({length:10},(_,i)=>`lean/Brent/Paper2/Jetrix/LinearChunks/Row${i}.lean`)];
+ const manifest={};const files=["verification/inputs.npz","verification/rational-DPS48.npz","lean/Brent/Paper2/Data/DPS48.lean","lean/Brent/Paper2/JetCertificate/LinearData.lean","lean/Brent/Paper2/JetCertificate/ArchiveData.lean","lean/Brent/Paper2/JetCertificate/Data/BlockD02B000.lean",...Array.from({length:10},(_,i)=>`lean/Brent/Paper2/JetCertificate/LinearChunks/Row${i}.lean`)];
  const map={};for(const path of files){const x=await read(path);const b=x.bytes;const sha=digest(concat(utf8("blob "+b.length+"\0"),b),"sha1");need(!x.sha||sha===x.sha,"Git blob mismatch "+path);manifest[path]={bytes:b.length,git_blob:sha,sha256:digest(b,"sha256")};map[path]=b}
  need(manifest[files[0]].git_blob==="b00224274744026baf7c77c0269a24f91e623108","wrong original inputs");need(manifest[files[1]].git_blob==="4da1db440451524e82192d77f0eaf3348f9c8ec4","wrong original rational archive");
  const z=unzip(map[files[0]]),q=unzip(map[files[1]]),p=npy(z["DPS48.npy"]),k=npy(q["kernel.npy"]),pre=npy(q["preimages.npy"]),den=npy(q["denominators.npy"]);shape(p,[48,3,16],"point");shape(k,[151,2304],"kernel");shape(pre,[55,2304],"preimages");shape(den,[55],"denominator");need(den.values.every(x=>x===1),"nonintegral preimages");
@@ -108,19 +108,19 @@ const expected = {
   "verification/inputs.npz": "b00224274744026baf7c77c0269a24f91e623108",
   "verification/rational-DPS48.npz": "4da1db440451524e82192d77f0eaf3348f9c8ec4",
   "lean/Brent/Paper2/Data/DPS48.lean": "211fc73b00a3b21140962657e68ce1d72df1ae97",
-  "lean/Brent/Paper2/Jetrix/LinearData.lean": "b0d86d2bd8e5fb94b8f063283cd7f7d8a166841f",
-  "lean/Brent/Paper2/Jetrix/ArchiveData.lean": "778d430078d820e95954890b20ec1b2bc33a0a3d",
-  "lean/Brent/Paper2/Jetrix/Data/BlockD02B000.lean": "4433102389ff4ca6c4c4593eacccc081197eccba",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row0.lean": "b39d7269622237bdb71740e0a465d32f22df111d",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row1.lean": "a6840f260ffeb1cfcd33d3ffdc0f95d25c034e1e",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row2.lean": "29bad2da3038d9d71b615576d7c714b89d237d12",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row3.lean": "0cc727b56200eda8e4ddbde682279de44e3f47b8",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row4.lean": "60aa1db308d7803873ab8ff80f8093c05e5816f4",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row5.lean": "4823ba2999141b38ee0509c8905d2b4c6b172706",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row6.lean": "bcf89972a859d891ce30fb6d9b4a2a64de59355c",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row7.lean": "c77c4c636b05af74282904cfdafa90ea939d70d5",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row8.lean": "45443256ce866def089747f58a00489c1f9a017c",
-  "lean/Brent/Paper2/Jetrix/LinearChunks/Row9.lean": "2da167d2ec4661b3cc0c0c555c1efc81d13eeab0"
+  "lean/Brent/Paper2/JetCertificate/LinearData.lean": "b0d86d2bd8e5fb94b8f063283cd7f7d8a166841f",
+  "lean/Brent/Paper2/JetCertificate/ArchiveData.lean": "778d430078d820e95954890b20ec1b2bc33a0a3d",
+  "lean/Brent/Paper2/JetCertificate/Data/BlockD02B000.lean": "4433102389ff4ca6c4c4593eacccc081197eccba",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row0.lean": "b39d7269622237bdb71740e0a465d32f22df111d",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row1.lean": "a6840f260ffeb1cfcd33d3ffdc0f95d25c034e1e",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row2.lean": "29bad2da3038d9d71b615576d7c714b89d237d12",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row3.lean": "0cc727b56200eda8e4ddbde682279de44e3f47b8",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row4.lean": "60aa1db308d7803873ab8ff80f8093c05e5816f4",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row5.lean": "4823ba2999141b38ee0509c8905d2b4c6b172706",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row6.lean": "bcf89972a859d891ce30fb6d9b4a2a64de59355c",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row7.lean": "c77c4c636b05af74282904cfdafa90ea939d70d5",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row8.lean": "45443256ce866def089747f58a00489c1f9a017c",
+  "lean/Brent/Paper2/JetCertificate/LinearChunks/Row9.lean": "2da167d2ec4661b3cc0c0c555c1efc81d13eeab0"
 };
 const result = await verifySeed(async path => {
   need(Object.prototype.hasOwnProperty.call(expected, path), "unexpected source " + path);

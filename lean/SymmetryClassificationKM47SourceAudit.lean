@@ -1,2 +1,2 @@
-import Brent.Paper2.Vectrix.KM47Source
-#print axioms Brent.Paper2.Vectrix.KM47Source.table_binding
+import Brent.Paper2.SymmetryClassification.KM47Source
+#print axioms Brent.Paper2.SymmetryClassification.KM47Source.table_binding

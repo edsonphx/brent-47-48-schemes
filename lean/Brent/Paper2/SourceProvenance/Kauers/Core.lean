@@ -1,11 +1,11 @@
-import Brent.Paper2.Vectrix.Catalogue.IntegralTransport
+import Brent.Paper2.SymmetryClassification.Catalogue.IntegralTransport
 
 /-! Source-independent transport for an explicit rank-47 catalogue
 certificate. The finite checks are separate from this proof: no rank
 fingerprint, assumed tensor identity or external oracle is used. -/
 namespace Brent.Paper2.Originix.Kauers
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Vectrix.Catalogue
+open Brent.Paper2.SymmetryClassification.Catalogue
 
 def maskMatrix (n : Nat) : M2 :=
   fun i j => if n.testBit (4*i.val+j.val) then 1 else 0

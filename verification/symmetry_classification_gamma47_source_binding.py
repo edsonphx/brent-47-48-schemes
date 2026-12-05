@@ -47,7 +47,7 @@ def main():
     require(record["rank"] == 47 and record["field"] == "F2" and record["format"] == [4,4,4], "source metadata")
     rows = record["scheme_bitmasks"]
     require(len(rows) == 47 and all(len(t) == 3 and all(type(x) is int and 0 <= x < 65536 for x in t) for t in rows), "source masks")
-    source_lean = ROOT/"lean/Brent/Paper2/Vectrix/Gamma47BSource.lean"
+    source_lean = ROOT/"lean/Brent/Paper2/SymmetryClassification/Gamma47BSource.lean"
     table_lean = ROOT/"lean/Brent/Paper2/Data/Gamma47B.lean"
     require([x for t in rows for x in t] == literal(source_lean, "cyclicRows"), "source literal binding")
     direct = [(t[m] >> (4*j+i if m == 2 else 4*i+j)) & 1

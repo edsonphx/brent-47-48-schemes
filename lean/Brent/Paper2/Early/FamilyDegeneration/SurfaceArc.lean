@@ -3,17 +3,17 @@ import Brent.Paper2.Early.FamilyDegeneration.CrossTransport1
 import Brent.Paper2.Early.FamilyDegeneration.CrossTransport2
 import Brent.Paper2.Early.FamilyDegeneration.CrossTransport3
 import Brent.Paper2.Early.FamilyDegeneration.CrossTransport4
-import Brent.Paper2.Early.Helios.Surface1
-import Brent.Paper2.Early.Helios.Surface2
-import Brent.Paper2.Early.Helios.Surface3
-import Brent.Paper2.Early.Helios.Surface4
+import Brent.Paper2.Early.RationalFamilies.Surface1
+import Brent.Paper2.Early.RationalFamilies.Surface2
+import Brent.Paper2.Early.RationalFamilies.Surface3
+import Brent.Paper2.Early.RationalFamilies.Surface4
 
 /-! Actual four-surface valuation-arc exclusion. The chart tensor
 integrality premise is derived by undoing the genuine integral
 vertex gauges and Laurent transports. It is not an additional
 assumption on the arc. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.SurfaceArc
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.Invariants
 open Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart (core coord primTerm primCoord homCoord)
 open Brent.Paper2.Early.FamilyDegeneration.CrossTransport
@@ -107,7 +107,7 @@ theorem sum_map (D : InverseData) (t : F) (a : Fin 16) (f : Entry → F) :
   rw [forward_entry,entry_eq,entry_eq]
   rfl
 
-/-- Entry-by-entry equality with the genuine patched Helios surface. -/
+/-- Entry-by-entry equality with the genuine patched RationalFamilies surface. -/
 theorem moving_flat (c : Fin 4) (t h : F) (s : Fin 16)
     (hs : core s ∈ (data c).support) (m : Fin 3) :
     flat m (table c t h (core s) m) =

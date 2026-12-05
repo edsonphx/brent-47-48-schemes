@@ -59,11 +59,11 @@ def main():
     for col, (name, decl) in enumerate(zip(NAMES, DECLS)):
         cyclic = [row[3*col:3*col+3] for row in rows]
         masks = [x for row in cyclic for x in row]
-        source_lean = ROOT/"lean/Brent/Paper2/Vectrix/TomarAppendix"/(name+".lean")
+        source_lean = ROOT/"lean/Brent/Paper2/SymmetryClassification/TomarAppendix"/(name+".lean")
         table_lean = ROOT/"lean/Brent/Paper2/Data"/(name+".lean")
         require(masks == literal(source_lean, "cyclicRows"), name + " source literal mismatch")
         if name in ("AT47", "KM47"):
-            primary = ROOT/"lean/Brent/Paper2/Vectrix"/(name+"Source.lean")
+            primary = ROOT/"lean/Brent/Paper2/SymmetryClassification"/(name+"Source.lean")
             require(masks == literal(primary, "cyclicRows"), name + " primary source mismatch")
         direct = [(term[m] >> (4*j+i if m == 2 else 4*i+j)) & 1
                   for term in cyclic for m in range(3) for i in range(4) for j in range(4)]

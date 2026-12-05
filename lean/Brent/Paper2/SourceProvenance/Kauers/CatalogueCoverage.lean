@@ -7,7 +7,7 @@ canonical table, avoiding duplicate expensive local-ring proofs. -/
 namespace Brent.Paper2.CatalogueExtension
 
 open Brent.BinaryScheme Brent.Paper2.BinaryScheme Brent.Paper2.BinaryOrbit
-open Brent.Paper2.Vectrix.Catalogue Brent.Paper2.Originix.Kauers
+open Brent.Paper2.SymmetryClassification.Catalogue Brent.Paper2.Originix.Kauers
 
 theorem reordered_equivalent (d e : BinaryTable) (p : Equiv.Perm Term47)
     (h : ∀ s m, cyclicOf d s m = cyclicOf e (p s) m) :

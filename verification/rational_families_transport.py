@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact independent replay for HELIOS's actual source-bound surface tables.
+"""Exact independent replay for RATIONAL_FAMILIES's actual source-bound surface tables.
 
 The Lean source tables are parsed as integer literals and compared to the
 published arrays before testing any identity. No floating-point arithmetic,
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "lean/Brent/Paper2/Early/Helios"
+SOURCE = ROOT / "lean/Brent/Paper2/Early/RationalFamilies"
 DATA = ROOT / "verification"
 NAMES = ["rational12.json", "rational-chart2.json", "rational-chart3.json",
          "rational-chart4.json"]

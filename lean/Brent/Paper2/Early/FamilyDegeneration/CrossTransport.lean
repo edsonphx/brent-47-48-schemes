@@ -1,10 +1,10 @@
 import Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart
-import Brent.Paper2.Early.Helios.TransportChecks
-import Brent.Paper2.Early.Helios.LwhData
+import Brent.Paper2.Early.RationalFamilies.TransportChecks
+import Brent.Paper2.Early.RationalFamilies.LwhData
 
 /-! Actual Laurent map inverses and cross-span witnesses. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.CrossTransport
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart (core entry primCoord homCoord lead)
 open scoped BigOperators
 open Matrix
@@ -122,7 +122,7 @@ theorem forward_backward (D : InverseData) (C : InverseCertified D) (t : K) (ht 
     field_simp [den_ne D C t ht,pivot_ne D t ht]
   rw [e,one_smul]
 
-def lwhFamily := Brent.Paper2.Early.Helios.Lwh.family
+def lwhFamily := Brent.Paper2.Early.RationalFamilies.Lwh.family
 
 def lwhVec (t : K) (s : Fin 48) (m : Fin 3) : V16 K :=
   fun a => eval t (factor lwhFamily m (entry a) s) / eval t lwhFamily.den

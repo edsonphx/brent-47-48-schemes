@@ -27,7 +27,7 @@ The exact proof interface is:
 * positiveConvolutionCheck_sound: every positive degree retains its exact zero.
 
 The existing checkNode_sound and independent_sixth_order_certificate
-statements are unchanged. The dedicated JetrixFiniteCertificateAudit
+statements are unchanged. The dedicated JetCertificateFiniteCertificateAudit
 includes these dependencies. No archive data, original interpolation
 nodes, tensor entries, or mathematical premises have been replaced.
 

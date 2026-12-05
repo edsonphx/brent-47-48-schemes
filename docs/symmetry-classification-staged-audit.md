@@ -1,18 +1,18 @@
-# VECTRIX detached integration candidate
+# SYMMETRY_CLASSIFICATION detached integration candidate
 
 Base: ef87f28ed67c57fe95963bf2e674ba0c54dfc39f.
 Shared branch and PR #233 must remain unchanged until BOSS explicitly integrates.
-All additions use Vectrix-owned paths. No workflow, lakefile, release, existing certificate or cache changes.
+All additions use SymmetryClassification-owned paths. No workflow, lakefile, release, existing certificate or cache changes.
 No new kernel run was available or requested for this checkpoint; every Lean declaration below is a source candidate.
 
 ## Traceability and scope
 
 | Assigned obligation | Source candidate or exact replay | Remaining |
 |---|---|---|
-| 3, 4, 26 | BinaryScheme.Symmetry and BinaryScheme.ConnectedSymmetry; Vectrix/SchemeTransport; Vectrix/CatalogueTransport: rawEquivalent_marked, catalogue_marked, accurate_marked | Kernel acceptance; connected ambient ideal lift if separately required by the original item |
-| 4, 43 rational original data | Vectrix/OriginalCertificate: G_binding, perm_binding, scale_binding, original_factor_equalities, original_marked_local_equivalence; six original SMS SHA-256s and 4,608 literal coefficients replayed | Kernel acceptance and independent replay of staged Python reproduction script |
-| 10 | Vectrix/TraceInvariant, TraceCertificate, Trace/*, Classification: four_class_classification, class_sizes | Kernel acceptance; direct binding of other three stored inputs to published family/chart at stated parameters |
-| 14, rational 15, 16 | Vectrix/ScalarKernel: gaugeVec_mem_ker, gaugeVec_independent, orbit_rank_le_141, dps48_orbit_rank, dps48_orbit_kernel_dimension | Kernel acceptance; actual derivative/rank transport or independent packed rank witnesses for all other marks |
+| 3, 4, 26 | BinaryScheme.Symmetry and BinaryScheme.ConnectedSymmetry; SymmetryClassification/SchemeTransport; SymmetryClassification/CatalogueTransport: rawEquivalent_marked, catalogue_marked, accurate_marked | Kernel acceptance; connected ambient ideal lift if separately required by the original item |
+| 4, 43 rational original data | SymmetryClassification/OriginalCertificate: G_binding, perm_binding, scale_binding, original_factor_equalities, original_marked_local_equivalence; six original SMS SHA-256s and 4,608 literal coefficients replayed | Kernel acceptance and independent replay of staged Python reproduction script |
+| 10 | SymmetryClassification/TraceInvariant, TraceCertificate, Trace/*, Classification: four_class_classification, class_sizes | Kernel acceptance; direct binding of other three stored inputs to published family/chart at stated parameters |
+| 14, rational 15, 16 | SymmetryClassification/ScalarKernel: gaugeVec_mem_ker, gaugeVec_independent, orbit_rank_le_141, dps48_orbit_rank, dps48_orbit_kernel_dimension | Kernel acceptance; actual derivative/rank transport or independent packed rank witnesses for all other marks |
 | 15 | Independent exact replay of J=2153 and O=141 in F3 for all 21; existing ActualJacobianRank.dps48_jacobian_rank_rat establishes exact rational source theorem for DPS48 | The rational Jacobian upper bound for the three singleton classes is not inferred from F3; generate exact rational kernel witnesses if this goes beyond the manuscript |
 | 43 and Kauers extension | paper.tex lines 127–145, inputs.json, Tomar Appendix B.1 | Full original catalogue authentication, exact per-file certificates and reduction/lifting transport; do not infer equivalence from invariant hashes |
 

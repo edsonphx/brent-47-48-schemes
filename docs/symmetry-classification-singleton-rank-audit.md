@@ -1,4 +1,4 @@
-# VECTRIX singleton exact ranks
+# SYMMETRY_CLASSIFICATION singleton exact ranks
 
 ## Scope and independent receipts
 
