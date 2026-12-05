@@ -285,7 +285,7 @@ theorem residual_minor_lu : residualMinor = luLower * luUpper := by
 theorem residual_minor_det_1785 : residualMinor.det = 1785 := by
   have hfactor := congrArg Matrix.det residual_minor_lu
   rw [Matrix.det_mul, luLower_det, luUpper_det, luUpper_diagonal_product] at hfactor
-  exact hfactor
+  simpa using hfactor
 
 end Brent.Paper2.Residual.ActualAnchor
 
