@@ -1,8 +1,8 @@
 import Brent.Paper2.Nonlinear.DonorPackedDag
 
 /-! Canonical ordering of commutative physical subcircuits before
-flat interning. Fingerprints only choose an operand order. Ties retain
-the input order; an actual graph hit still requires exact node equality.
+flat interning. Fingerprints only choose an operand order. Ties use an exact syntax
+ordering; actual graph hits still require exact node equality.
 Simple identity elimination is justified over every commutative ring.
 All arithmetic is executable Lean. -/
 namespace Brent.Paper2.Nonlinear.DonorPackedCanonical
@@ -29,10 +29,34 @@ def nodeSub (a b : Tagged) : Tagged :=
 def nodeMul (a b : Tagged) : Tagged :=
   (mix 17 a.1 b.1,.mul a.2 b.2)
 
+/-- Prefix-coded syntax is used only on fingerprint ties. The leaf
+length and all six exponents, key and signed coefficient are retained.
+Even a defective ordering could affect only sharing, never soundness. -/
+private def signedCode (n : ℤ) : Nat :=
+  2*n.natAbs + if n < 0 then 1 else 0
+
+private def termCode (t : DonorSparseInteger.Term) : List Nat :=
+  [t.exponent.a,t.exponent.b,t.exponent.c,t.exponent.d,t.exponent.e,
+    t.exponent.f,t.key,signedCode t.coeff]
+
+def code : Tree → List Nat
+  | .leaf p => 0 :: p.length :: p.flatMap termCode
+  | .add a b => 1 :: (code a ++ code b)
+  | .sub a b => 2 :: (code a ++ code b)
+  | .mul a b => 3 :: (code a ++ code b)
+
+private def lexLE : List Nat → List Nat → Bool
+  | [],_ => true
+  | _::_,[] => false
+  | a::as,b::bs => if a=b then lexLE as bs else decide (a<b)
+
+def ordered (a b : Tagged) : Bool :=
+  if a.1=b.1 then lexLE (code a.2) (code b.2) else decide (a.1<b.1)
+
 def add (a b : Tagged) : Tagged :=
   if a.2 = zero then b
   else if b.2 = zero then a
-  else if a.1 ≤ b.1 then nodeAdd a b else nodeAdd b a
+  else if ordered a b then nodeAdd a b else nodeAdd b a
 
 def sub (a b : Tagged) : Tagged :=
   if b.2 = zero then a
@@ -43,7 +67,7 @@ def mul (a b : Tagged) : Tagged :=
   if a.2 = zero ∨ b.2 = zero then z
   else if a.2 = one then b
   else if b.2 = one then a
-  else if a.1 ≤ b.1 then nodeMul a b else nodeMul b a
+  else if ordered a b then nodeMul a b else nodeMul b a
 
 def normalize : Tree → Tagged
   | .leaf p => leaf p
