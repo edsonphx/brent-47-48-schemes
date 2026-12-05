@@ -14,12 +14,19 @@ def residualInt (p : BinaryPoint) (e : EquationIndex Vertex) : Int :=
 def halfResidual (p : BinaryPoint) (e : EquationIndex Vertex) : Int :=
   residualInt p e / 2
 
+/-- Local coefficient-map identity. Keep the original residual independent of
+embedding-dimension machinery, which provides the same general identity. -/
+private theorem residual_entry_map {R S α ι : Type*} [CommRing R] [CommRing S]
+    [Fintype ι] (f : R →+* S) (d : Decomposition R α ι) (a b c : α × α) :
+    (d.map f).entry a b c = f (d.entry a b c) := by
+  simp [Decomposition.entry, Decomposition.map, map_sum, map_mul]
+
 theorem residual_even (p : BinaryPoint) (e : EquationIndex Vertex) :
     (2 : Int) ∣ residualInt p e := by
   apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp
   have h := binary_solves p e.1 e.2.1 e.2.2
   change ((binaryInt p).map (Int.castRingHom (ZMod 2))).entry _ _ _ = _ at h
-  rw [Decomposition.entry_map] at h
+  rw [residual_entry_map] at h
   unfold residualInt
   push_cast
   rw [h]
