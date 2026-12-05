@@ -124,8 +124,7 @@ theorem basis_in_kernel (p : IntPoint) (B : Basis55) (C : CoordinateRows)
     exact valid_pack 3 _
   have hb (x : Fin 2304) :
       value 3 (C x) j.val = basisVector B j x := by
-    rw [← hC x,transposeRow_value]
-    rfl
+    rw [← hC x,transposeRow_value] <;> rfl
   rw [LinearMap.mem_ker]
   funext e
   obtain ⟨abc,rfl⟩ := equationNumber.surjective e
