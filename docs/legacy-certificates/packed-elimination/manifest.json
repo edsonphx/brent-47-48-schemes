@@ -2279,6 +2279,206 @@
       "bytes": 3985,
       "replacement": true,
       "source_commit": "f5ab5db89c8c6816e166809f65fe420a002de3d8"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/ExactRank.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/ExactRank.lean.txt",
+      "blob": "f655b207dc462f740ffeb6d144b027d5e40ca3a3",
+      "bytes": 2391,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacChecks.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacChecks.lean.txt",
+      "blob": "56b4a7d1292ea127b2b67c98ddcef04e67a85bd8",
+      "bytes": 18666,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B0.lean.txt",
+      "blob": "150b547943ddb93a72a0134463b9da3f540178e1",
+      "bytes": 451119,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B1.lean.txt",
+      "blob": "585d620ec29b0808483faf1c5fa922e06aa5f74b",
+      "bytes": 469307,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B2.lean.txt",
+      "blob": "92fc7c2bad8b3dad6720be1f5cec91ef9d672342",
+      "bytes": 470592,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B3.lean.txt",
+      "blob": "d671c574aae370e23174c84568c6d2f5694dc2d2",
+      "bytes": 480893,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B4.lean.txt",
+      "blob": "1721667d5b5eda8041d56d374d740d502dc4f340",
+      "bytes": 541240,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B5.lean.txt",
+      "blob": "07b0927d15906a0b23221442029e676112586dcc",
+      "bytes": 547819,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B6.lean.txt",
+      "blob": "27d62cc12d68fd34156d017b5d55b789b0558da9",
+      "bytes": 596496,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B7.lean.txt",
+      "blob": "269c35efd2db56e8ea70feb036a6b0c5b11ad7a4",
+      "bytes": 642021,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacData/B8.lean.txt",
+      "blob": "6eb023f608a13449b998d6b3dc85a9e70a9d435c",
+      "bytes": 665981,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B0.lean.txt",
+      "blob": "ed6bc67f993dc3901cfe64bd7ce978f4dbfe9219",
+      "bytes": 13979,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B12.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B12.lean.txt",
+      "blob": "ac88dcf0abdd0397435698e9ab746e1d9b5026fa",
+      "bytes": 14068,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B16.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B16.lean.txt",
+      "blob": "51fe5d7d51afb3385aee7dc52665df0feda123f2",
+      "bytes": 14101,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B20.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B20.lean.txt",
+      "blob": "4c0d0ca5426d1d2bc9bd4f51b6b612d612caf5e3",
+      "bytes": 14101,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B24.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B24.lean.txt",
+      "blob": "69fab9f7bd63ab8cadd5b7dda2f45b2fc2f63563",
+      "bytes": 14101,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B28.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B28.lean.txt",
+      "blob": "4953d8200c97aac1b60a3dfe6fd08c27224caf6c",
+      "bytes": 14101,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B32.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B32.lean.txt",
+      "blob": "fd570e7a0ac21c0f857e3b89bea20945353da686",
+      "bytes": 14101,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B4.lean.txt",
+      "blob": "862161b49305376496b1169ee959f4bf3ddb7fdd",
+      "bytes": 13997,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacSteps/B8.lean.txt",
+      "blob": "cc47565fc0f476b2eb25c69b6283eefe70633c24",
+      "bytes": 14031,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacTrace.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/JacTrace.lean.txt",
+      "blob": "5055802c30b8337194734170f20d895adb3513d0",
+      "bytes": 50774,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerChecks.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerChecks.lean.txt",
+      "blob": "1afa457581855584f334124c320b715b5b1efdff",
+      "bytes": 2393,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerData/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerData/B0.lean.txt",
+      "blob": "edb16f1d34fe3bc63005e8695e9281388af62232",
+      "bytes": 145964,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerSteps/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerSteps/B0.lean.txt",
+      "blob": "f07c7d601d1b5e1d309d0c2302de4418c05fc316",
+      "bytes": 10537,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerTrace.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/LwhOne/KerTrace.lean.txt",
+      "blob": "b77aac08bb3632db81d5371e99c8ae961e92fc69",
+      "bytes": 3961,
+      "replacement": true,
+      "source_commit": "cf69fcd1c93d83d724ff94720753a3828648cc63"
     }
   ]
 }
