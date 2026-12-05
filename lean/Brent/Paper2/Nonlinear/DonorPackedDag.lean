@@ -125,8 +125,7 @@ theorem replay_sound (bits : Nat) (t : Tree) (c : Cache) (hc : Valid c) :
     constructor
     · change DonorPackedTree.packedAddBits bits (replay bits a c).1
         (replay bits b (replay bits a c).2).1 = _
-      rw [ha'.1, hb'.1]
-      rfl
+      simp only [ha'.1, hb'.1, DonorPackedTree.packedBits]
     · exact hb'.2
   | sub a b ha hb =>
     simp only [replay]
@@ -136,8 +135,7 @@ theorem replay_sound (bits : Nat) (t : Tree) (c : Cache) (hc : Valid c) :
     constructor
     · change DonorPackedTree.packedSubBits bits (replay bits a c).1
         (replay bits b (replay bits a c).2).1 = _
-      rw [ha'.1, hb'.1]
-      rfl
+      simp only [ha'.1, hb'.1, DonorPackedTree.packedBits]
     · exact hb'.2
   | mul a b ha hb =>
     simp only [replay]
@@ -147,8 +145,7 @@ theorem replay_sound (bits : Nat) (t : Tree) (c : Cache) (hc : Valid c) :
     constructor
     · change DonorPackedTree.packedMul (replay bits a c).1
         (replay bits b (replay bits a c).2).1 = _
-      rw [ha'.1, hb'.1]
-      rfl
+      simp only [ha'.1, hb'.1, DonorPackedTree.packedBits]
     · exact hb'.2
 
 /-- Radix-dependent values may be reused only at precisely that radix. -/
