@@ -134,7 +134,15 @@ theorem Weight.den_ne {K : Type*} [Field K] [CharZero K]
 
 theorem Weight.mul_inv {K : Type*} [Field K] [CharZero K]
     (w : Weight) (t : K) (ht : t ≠ 0) : w.at t * w.inv.at t = 1 := by
-  cases w <;> simp [Weight.at, Weight.inv, Weight.num, Weight.den, eval] <;>
-    field_simp [ht]
+  have h2 : (2 : K) ≠ 0 := by norm_num
+  have hp : t / 2 * (2 / t) = 1 := by
+    rw [div_mul_div_comm, mul_comm (2 : K) t, div_self (mul_ne_zero ht h2)]
+  have hq : (2 : K) / t * (t / 2) = 1 := by
+    rw [mul_comm]
+    exact hp
+  cases w
+  · norm_num [Weight.at, Weight.inv, Weight.num, Weight.den, eval]
+  · simpa [Weight.at, Weight.inv, Weight.num, Weight.den, eval] using hp
+  · simpa [Weight.at, Weight.inv, Weight.num, Weight.den, eval] using hq
 
 end Brent.Paper2.Early.Helios
