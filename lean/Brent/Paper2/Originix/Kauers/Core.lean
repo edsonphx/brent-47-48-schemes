@@ -17,13 +17,13 @@ def point (rows : Array Nat) : BinaryTable :=
    fun s a => maskMatrix (rows.getD (3*s.val+1) 0) a.1 a.2,
    fun s a => maskMatrix (rows.getD (3*s.val+2) 0) a.2 a.1⟩
 
-def rotateOnce (d : BinaryTable) : BinaryTable :=
+noncomputable def rotateOnce (d : BinaryTable) : BinaryTable :=
   (rotation (ZMod 2) Vertex Term47).pullPoint d
 
-def reverseOnce (d : BinaryTable) : BinaryTable :=
+noncomputable def reverseOnce (d : BinaryTable) : BinaryTable :=
   (reversal (ZMod 2) Vertex Term47).pullPoint d
 
-def rotateBy (n : Nat) (d : BinaryTable) : BinaryTable :=
+noncomputable def rotateBy (n : Nat) (d : BinaryTable) : BinaryTable :=
   if n = 0 then d else if n = 1 then rotateOnce d
   else rotateOnce (rotateOnce d)
 
@@ -40,7 +40,7 @@ theorem rotateBy_equiv (n : Nat) (d : BinaryTable) :
 /-- The archived positional code reverses the triple then transposes
 each factor. The repository reversal swaps modes zero and one; two
 cyclic rotations convert it into the archived reversal. -/
-def position (f : Fin 6) (d : BinaryTable) : BinaryTable :=
+noncomputable def position (f : Fin 6) (d : BinaryTable) : BinaryTable :=
   if f.val < 3 then rotateBy f.val d
   else rotateBy ((f.val+2)%3) (reverseOnce d)
 
