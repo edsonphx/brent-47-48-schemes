@@ -15,8 +15,7 @@ def shiftCyclic (r : Fin 3) (X : CyclicTable) : CyclicTable :=
 
 theorem loop_shift (r : Fin 3) (X : CyclicTable) (s : Fin 48) (m : Fin 3) :
     loop (shiftCyclic r X) s m = loop X s (m+r) := by
-  unfold loop shiftCyclic
-  congr 1 <;> congr 1 <;> congr 1 <;> abel
+  fin_cases r <;> fin_cases m <;> rfl
 
 theorem pairTrace_shift (r : Fin 3) (X : CyclicTable) (s t : Fin 48) (m : Fin 3) :
     pairTrace (shiftCyclic r X) s t m = pairTrace X s t (m+r) := by
