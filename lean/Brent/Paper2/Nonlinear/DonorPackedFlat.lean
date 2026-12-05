@@ -73,7 +73,7 @@ theorem extends_size {g h : Graph α} (he : Extends g h) : g.size ≤ h.size := 
 
 theorem extends_push (g : Graph α) (e : Cell α) : Extends g (g.push e) := by
   intro i u hu
-  have hi := (Array.getElem?_eq_some_iff.mp hu).1
+  obtain ⟨hi, _⟩ := Array.getElem?_eq_some_iff.mp hu
   rw [Array.getElem?_push, if_neg (Nat.ne_of_lt hi)]
   exact hu
 
@@ -122,7 +122,7 @@ theorem valid_push (alg : Algebra α) (g : Graph α) (hg : Valid alg g)
     exact ⟨hn, (evalNode_ext alg (extends_push g _) n hn).symm⟩
   · rw [if_neg hi] at he
     have he' := hg i e he
-    have hit := (Array.getElem?_eq_some_iff.mp he).1
+    obtain ⟨hit, _⟩ := Array.getElem?_eq_some_iff.mp he
     have good : e.key.Good g.size := fun j hj => (he'.1 j hj).trans hit
     exact ⟨he'.1, he'.2.trans (evalNode_ext alg (extends_push g _) e.key good).symm⟩
 
