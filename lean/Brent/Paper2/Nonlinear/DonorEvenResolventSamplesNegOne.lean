@@ -1,5 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorEvenResolventData
-import Brent.Paper2.Archive.SparseExpressionTactic
+import Brent.Paper2.Archive.DonorSparseIntegerTactic
 
 /-! Exact reduced even donor certificates at a fixed source coordinate.
 All four physical graph coordinates remain indeterminates. -/
@@ -8,6 +8,8 @@ open PhysicalSource SourceAlternating EtaDivisionData EtaPolynomialFactorization
 open DonorResolventSourcePolynomial DonorResolventSourceDegree
 open DonorDivisionResidueQuotient
 variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
+
+set_option Elab.async false
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -25,7 +27,7 @@ theorem sample_neg_one_zero (p : Base K) :
       sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -43,7 +45,7 @@ theorem sample_neg_one_one (p : Base K) :
       sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -61,7 +63,7 @@ theorem sample_neg_one_neg_one (p : Base K) :
       sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -79,7 +81,7 @@ theorem sample_neg_one_two (p : Base K) :
       sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
@@ -97,6 +99,6 @@ theorem sample_neg_one_neg_two (p : Base K) :
       sourceAt,flipT,G,G0,k,f,W,PhysicalSource.L,
       Matrix.mul_apply,Matrix.add_apply,Matrix.sub_apply,Matrix.smul_apply,
       Matrix.one_apply,Matrix.neg_apply,smul_eq_mul,Fin.sum_univ_succ] <;>
-    sparse_ring [p.A,p.T,p.z,p.w]
+    donor_sparse_ring [p.A,p.T,p.z,p.w]
 
 end Brent.Paper2.Nonlinear.Receiving.DonorEvenResolvent
