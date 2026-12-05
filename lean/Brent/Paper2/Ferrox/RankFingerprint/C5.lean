@@ -1,4 +1,4 @@
-import Brent.Paper2.Ferrox.RankFingerprintCore
+import Brent.Paper2.Ferrox.FastRankFingerprint
 
 namespace Brent.Paper2.Ferrox
 open Brent.Paper2.Atlas
@@ -8,191 +8,332 @@ set_option Elab.async false
 
 private theorem term0 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 0 m) = cardTable .c5 0 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 0 m) = cardTable .c5 0 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term1 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 1 m) = cardTable .c5 1 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 1 m) = cardTable .c5 1 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term2 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 2 m) = cardTable .c5 2 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 2 m) = cardTable .c5 2 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term3 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 3 m) = cardTable .c5 3 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 3 m) = cardTable .c5 3 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term4 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 4 m) = cardTable .c5 4 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 4 m) = cardTable .c5 4 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term5 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 5 m) = cardTable .c5 5 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 5 m) = cardTable .c5 5 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term6 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 6 m) = cardTable .c5 6 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 6 m) = cardTable .c5 6 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term7 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 7 m) = cardTable .c5 7 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 7 m) = cardTable .c5 7 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term8 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 8 m) = cardTable .c5 8 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 8 m) = cardTable .c5 8 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term9 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 9 m) = cardTable .c5 9 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 9 m) = cardTable .c5 9 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term10 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 10 m) = cardTable .c5 10 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 10 m) = cardTable .c5 10 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term11 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 11 m) = cardTable .c5 11 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 11 m) = cardTable .c5 11 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term12 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 12 m) = cardTable .c5 12 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 12 m) = cardTable .c5 12 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term13 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 13 m) = cardTable .c5 13 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 13 m) = cardTable .c5 13 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term14 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 14 m) = cardTable .c5 14 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 14 m) = cardTable .c5 14 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term15 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 15 m) = cardTable .c5 15 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 15 m) = cardTable .c5 15 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term16 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 16 m) = cardTable .c5 16 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 16 m) = cardTable .c5 16 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term17 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 17 m) = cardTable .c5 17 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 17 m) = cardTable .c5 17 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term18 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 18 m) = cardTable .c5 18 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 18 m) = cardTable .c5 18 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term19 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 19 m) = cardTable .c5 19 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 19 m) = cardTable .c5 19 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term20 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 20 m) = cardTable .c5 20 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 20 m) = cardTable .c5 20 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term21 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 21 m) = cardTable .c5 21 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 21 m) = cardTable .c5 21 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term22 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 22 m) = cardTable .c5 22 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 22 m) = cardTable .c5 22 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term23 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 23 m) = cardTable .c5 23 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 23 m) = cardTable .c5 23 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term24 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 24 m) = cardTable .c5 24 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 24 m) = cardTable .c5 24 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term25 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 25 m) = cardTable .c5 25 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 25 m) = cardTable .c5 25 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term26 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 26 m) = cardTable .c5 26 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 26 m) = cardTable .c5 26 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term27 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 27 m) = cardTable .c5 27 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 27 m) = cardTable .c5 27 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term28 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 28 m) = cardTable .c5 28 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 28 m) = cardTable .c5 28 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term29 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 29 m) = cardTable .c5 29 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 29 m) = cardTable .c5 29 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term30 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 30 m) = cardTable .c5 30 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 30 m) = cardTable .c5 30 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term31 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 31 m) = cardTable .c5 31 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 31 m) = cardTable .c5 31 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term32 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 32 m) = cardTable .c5 32 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 32 m) = cardTable .c5 32 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term33 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 33 m) = cardTable .c5 33 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 33 m) = cardTable .c5 33 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term34 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 34 m) = cardTable .c5 34 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 34 m) = cardTable .c5 34 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term35 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 35 m) = cardTable .c5 35 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 35 m) = cardTable .c5 35 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term36 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 36 m) = cardTable .c5 36 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 36 m) = cardTable .c5 36 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term37 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 37 m) = cardTable .c5 37 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 37 m) = cardTable .c5 37 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term38 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 38 m) = cardTable .c5 38 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 38 m) = cardTable .c5 38 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term39 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 39 m) = cardTable .c5 39 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 39 m) = cardTable .c5 39 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term40 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 40 m) = cardTable .c5 40 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 40 m) = cardTable .c5 40 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term41 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 41 m) = cardTable .c5 41 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 41 m) = cardTable .c5 41 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term42 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 42 m) = cardTable .c5 42 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 42 m) = cardTable .c5 42 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term43 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 43 m) = cardTable .c5 43 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 43 m) = cardTable .c5 43 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term44 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 44 m) = cardTable .c5 44 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 44 m) = cardTable .c5 44 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term45 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 45 m) = cardTable .c5 45 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 45 m) = cardTable .c5 45 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 private theorem term46 : ∀ m : Fin 3,
     imageCard (cyclicFactor .c5 46 m) = cardTable .c5 46 m := by
-  decide +kernel
+  have h : ∀ m : Fin 3, fastImageCard (cyclicFactor .c5 46 m) = cardTable .c5 46 m := by
+    decide +kernel
+  intro m
+  exact (fastImageCard_eq _).symm.trans (h m)
 
 theorem cardTable_c5 (s : Term47) (m : Fin 3) :
     imageCard (cyclicFactor .c5 s m) = cardTable .c5 s m := by

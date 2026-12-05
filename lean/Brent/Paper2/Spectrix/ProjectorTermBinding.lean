@@ -30,11 +30,12 @@ theorem rawPair_entry (g : Fin 2) (s j k : Fin 8) :
     unfold rawPair
     rw [lagrange_eq]
     unfold OrderedRecovery.projector Projectors.projector rawSecond rawThird rightBasis
-    noncomm_ring
+    simp only [mul_assoc]
   rw [h]
   unfold Projectors.coordinate
   rw [Spectral.diagonal_factor_expansion]
-  simp [ite_mul]
+  classical
+  simp [mul_ite, ite_mul]
 
 /-- No freedom to reassign a projector to a different summand:
 its termwise contribution is the product in the exact original

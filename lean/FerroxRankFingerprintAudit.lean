@@ -8,3 +8,7 @@ import Brent.Paper2.Ferrox.RankFingerprint
 #print axioms Brent.Paper2.Ferrox.rankProfile_binary
 #print axioms Brent.Paper2.Ferrox.binary_pairwise_inequivalent
 #print axioms Brent.Paper2.Ferrox.binary_no_factorMoves
+
+#print axioms Brent.Paper2.Ferrox.vectorCode_injective
+#print axioms Brent.Paper2.Ferrox.vectorCode_add
+#print axioms Brent.Paper2.Ferrox.fastImageCard_eq
