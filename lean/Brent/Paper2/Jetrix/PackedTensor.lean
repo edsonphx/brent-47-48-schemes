@@ -112,12 +112,33 @@ theorem packCube_product (B : Int) (u v w : Axis → Int) :
     packCube B (fun a b c => u a * v b * w c) =
       signedPack (B^256) 16 u * signedPack (B^16) 16 v * signedPack B 16 w := by
   unfold packCube
-  simp only [signedPack_scale]
-  simp_rw [show ∀ a b c : Int, a*b*c = (a*c)*b by intros; ring]
-  simp only [signedPack_scale]
-  simp_rw [show ∀ a b c : Int, a*b*c = (b*c)*a by intros; ring]
-  rw [signedPack_scale]
-  ring
+  have hinner (a b : Axis) :
+      signedPack B 16 (fun c => u a * v b * w c) =
+        (u a * v b) * signedPack B 16 w :=
+    signedPack_scale B (u a * v b) 16 w
+  simp only [hinner]
+  have hmiddle (a : Axis) :
+      signedPack (B^16) 16 (fun b => (u a * v b) * signedPack B 16 w) =
+        (u a * signedPack B 16 w) * signedPack (B^16) 16 v := by
+    calc
+      _ = signedPack (B^16) 16
+          (fun b => (u a * signedPack B 16 w) * v b) := by
+        apply congrArg (signedPack (B^16) 16)
+        funext b
+        ring
+      _ = _ := signedPack_scale (B^16) (u a * signedPack B 16 w) 16 v
+  simp only [hmiddle]
+  calc
+    _ = signedPack (B^256) 16
+        (fun a => (signedPack (B^16) 16 v * signedPack B 16 w) * u a) := by
+      apply congrArg (signedPack (B^256) 16)
+      funext a
+      ring
+    _ = (signedPack (B^16) 16 v * signedPack B 16 w) *
+        signedPack (B^256) 16 u :=
+      signedPack_scale (B^256)
+        (signedPack (B^16) 16 v * signedPack B 16 w) 16 u
+    _ = _ := by ring
 
 theorem packCube_zero (B : Int) (hB : 0 < B)
     (f : Axis → Axis → Axis → Int)
