@@ -264,6 +264,122 @@ theorem centeredPolynomialIdeal_eq_map (q : Decomposition Integral.R0 Vertex Ter
   rw [centeredPolynomialIdeal, Brent.brentIdeal, Ideal.map_span, ← Set.range_comp]
   rfl
 
+theorem markPolynomial_comp_centeredPolynomialEval :
+    markPolynomial.comp (centeredPolynomialEval Integral.dpsR0) =
+      Integral.rho3.comp (MvPolynomial.eval Integral.dpsR0.coordinates) := by
+  apply MvPolynomial.ringHom_ext
+  · intro a
+    simp [markPolynomial, evalAtZero, centeredPolynomialEval]
+  · intro x
+    simp [markPolynomial, evalAtZero, centeredPolynomialEval]
+
+def originalMarkPolynomial : IntegralPolynomial →+* ZMod 3 :=
+  Integral.rho3.comp (MvPolynomial.eval Integral.dpsR0.coordinates)
+
+theorem originalMarkPolynomial_surjective :
+    Function.Surjective originalMarkPolynomial :=
+  rho3_surjective.comp (by
+    intro a
+    exact ⟨MvPolynomial.C a, by simp [originalMarkPolynomial]⟩)
+
+def originalMarkIdeal : Ideal IntegralPolynomial :=
+  RingHom.ker originalMarkPolynomial
+
+theorem originalMarkIdeal_isMaximal : originalMarkIdeal.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective originalMarkPolynomial
+    originalMarkPolynomial_surjective
+
+def originalCoordinateRing :=
+  IntegralPolynomial ⧸ Brent.brentIdeal Integral.R0 Vertex Term48
+
+def originalCoordinateMarkHom : originalCoordinateRing →+* ZMod 3 :=
+  Ideal.Quotient.lift (Brent.brentIdeal Integral.R0 Vertex Term48)
+    originalMarkPolynomial (by
+      apply Ideal.span_le.mpr
+      rintro _ ⟨e, rfl⟩
+      change Integral.rho3
+        (MvPolynomial.eval Integral.dpsR0.coordinates
+          (equation Integral.R0 Vertex Term48 e.1 e.2.1 e.2.2)) = 0
+      rw [Brent.eval_equation, Integral.dpsR0_solves, sub_self]
+      simp)
+
+theorem originalCoordinateMarkHom_surjective :
+    Function.Surjective originalCoordinateMarkHom := by
+  intro z
+  obtain ⟨p,hp⟩ := originalMarkPolynomial_surjective z
+  refine ⟨Ideal.Quotient.mk _ p, ?_⟩
+  simp [originalCoordinateMarkHom, hp]
+
+def originalCoordinateMarkIdeal : Ideal originalCoordinateRing :=
+  RingHom.ker originalCoordinateMarkHom
+
+theorem originalCoordinateMarkIdeal_isMaximal :
+    originalCoordinateMarkIdeal.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective originalCoordinateMarkHom
+    originalCoordinateMarkHom_surjective
+
+theorem originalCoordinateMarkIdeal_comap :
+    originalCoordinateMarkIdeal.comap
+      (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) =
+        originalMarkIdeal := by
+  rw [originalCoordinateMarkIdeal, ← RingHom.comap_ker]
+  simp [originalCoordinateMarkHom]
+
+theorem originalCoordinateMarkIdeal_eq_map :
+    originalCoordinateMarkIdeal =
+      originalMarkIdeal.map
+        (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) := by
+  calc
+    originalCoordinateMarkIdeal =
+        (originalCoordinateMarkIdeal.comap
+          (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48))).map
+          (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) := by
+            symm
+            exact Ideal.map_comap_of_surjective _
+              Ideal.Quotient.mk_surjective
+    _ = originalMarkIdeal.map
+          (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) := by
+            rw [originalCoordinateMarkIdeal_comap]
+
+theorem originalMarkIdeal_map_centered :
+    originalMarkIdeal.map (centeredPolynomialEval Integral.dpsR0) = markIdeal := by
+  have hcomap :
+      markIdeal.comap (centeredPolynomialEval Integral.dpsR0) = originalMarkIdeal := by
+    rw [markIdeal, originalMarkIdeal, ← RingHom.comap_ker,
+      markPolynomial_comp_centeredPolynomialEval]
+  calc
+    markIdeal =
+        (markIdeal.comap (centeredPolynomialEval Integral.dpsR0)).map
+          (centeredPolynomialEval Integral.dpsR0) := by
+            symm
+            exact Ideal.map_comap_of_surjective _
+              (centeredPolynomialEquiv Integral.dpsR0).surjective
+    _ = originalMarkIdeal.map (centeredPolynomialEval Integral.dpsR0) := by
+          rw [hcomap]
+
+def originalToCentered :
+    originalCoordinateRing ≃+* IntegralCoordinateRing :=
+  CofinalFiltration.quotientEquivOfRingEquiv
+    (centeredPolynomialEquiv Integral.dpsR0)
+    (Brent.brentIdeal Integral.R0 Vertex Term48)
+    (centeredPolynomialIdeal Integral.dpsR0)
+    (centeredPolynomialIdeal_eq_map Integral.dpsR0)
+
+theorem originalToCentered_mk (p : IntegralPolynomial) :
+    originalToCentered (Ideal.Quotient.mk _ p) =
+      Ideal.Quotient.mk _ (centeredPolynomialEval Integral.dpsR0 p) := by
+  simp [originalToCentered, CofinalFiltration.quotientEquivOfRingEquiv]
+
+theorem originalToCentered_markIdeal :
+    originalCoordinateMarkIdeal.map originalToCentered.toRingHom =
+      coordinateMarkIdeal := by
+  rw [originalCoordinateMarkIdeal_eq_map, coordinateMarkIdeal_eq_map,
+    Ideal.map_map, ← Ideal.map_map, originalMarkIdeal_map_centered]
+  congr 1
+  apply RingHom.ext
+  intro p
+  simp [originalToCentered_mk]
+
 theorem centeredPolynomialIdeal_map
     (q : Decomposition Integral.R0 Vertex Term48) :
     (centeredPolynomialIdeal q).map polyToSeries = idealAt q := by
