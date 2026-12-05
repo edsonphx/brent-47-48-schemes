@@ -2560,5 +2560,52 @@
     "audits": [
       "TessarBoundaryClosureAudit"
     ]
+  },
+  {
+    "name": "vectrix-symmetry-and-original",
+    "targets": [
+      "Brent.Paper2.Vectrix.OriginalCertificate",
+      "Brent.Paper2.Vectrix.ScalarKernel"
+    ],
+    "audits": [
+      "VectrixTransportAudit"
+    ]
+  },
+  {
+    "name": "vectrix-rational-classification",
+    "targets": [
+      "Brent.Paper2.Vectrix.Classification"
+    ],
+    "audits": [
+      "VectrixClassificationAudit"
+    ]
+  },
+  {
+    "name": "vectrix-first-chart",
+    "targets": [
+      "Brent.Paper2.Vectrix.Chart.All"
+    ],
+    "audits": [
+      "VectrixChartAudit"
+    ]
+  },
+  {
+    "name": "vectrix-exhaustive-ranks",
+    "targets": [
+      "Brent.Paper2.Vectrix.Rank.AllPresentations"
+    ],
+    "audits": [
+      "VectrixSingletonRankAudit",
+      "VectrixCatalogueRankAudit"
+    ]
+  },
+  {
+    "name": "vectrix-binary-catalogue-transport",
+    "targets": [
+      "Brent.Paper2.Vectrix.Catalogue.IntegralTransport"
+    ],
+    "audits": [
+      "VectrixCatalogueLiftAudit"
+    ]
   }
 ]
