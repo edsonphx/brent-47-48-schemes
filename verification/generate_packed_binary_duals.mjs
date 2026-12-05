@@ -33,7 +33,7 @@ function generate(name,tag,data){
  }
  if(src.some(v=>parity(v&best)!==0)||parity(res&best)!==1)throw Error("dual mismatch "+name);
  const ns=`Brent.Paper2.BinaryLift.DualCertificates.${name}`,dir=`lean/Brent/Paper2/BinaryLift/DualCertificates/${name}`;
- const common=`namespace ${ns}\nopen Brent.PackedRank.RightInverse\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\nset_option Elab.async false\n`;
+ const common=`namespace ${ns}\nopen Brent.PackedRank Brent.PackedRank.RightInverse\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\nset_option Elab.async false\n`;
  const out=[];
  const put=(path,content)=>out.push({path,mode:"100644",type:"blob",content});
  put(`${dir}/Mask.lean`,`import Brent.Paper2.BinaryLift.DualCertificate\n\n${common}\ndef mask : Nat := 0x${best.toString(16)}\n\ntheorem residual_checked : residualCheck .${tag} mask = true := by\n  decide +kernel\n\nend ${ns}\n`);

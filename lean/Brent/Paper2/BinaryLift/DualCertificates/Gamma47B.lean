@@ -18,7 +18,7 @@ import Brent.Paper2.BinaryLift.DualCertificates.Gamma47B.Check16
 import Brent.Paper2.BinaryLift.DualCertificates.Gamma47B.Check17
 
 namespace Brent.Paper2.BinaryLift.DualCertificates.Gamma47B
-open Brent.PackedRank.RightInverse
+open Brent.PackedRank Brent.PackedRank.RightInverse
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option Elab.async false

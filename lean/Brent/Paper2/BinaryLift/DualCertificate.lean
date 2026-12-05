@@ -24,7 +24,11 @@ def dualFunctional (mask : Nat) :
     intro j _
     split <;> simp
   map_smul' c x := by
-    simp only [Pi.smul_apply,smul_eq_mul,Finset.mul_sum]
+    change (∑ j : Fin 4096, if mask.testBit j.val then
+      c * x (equationNumber.symm j) else 0) =
+      c * (∑ j : Fin 4096, if mask.testBit j.val then
+        x (equationNumber.symm j) else 0)
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro j _
     split <;> simp

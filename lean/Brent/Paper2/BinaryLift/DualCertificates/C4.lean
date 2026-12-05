@@ -18,7 +18,7 @@ import Brent.Paper2.BinaryLift.DualCertificates.C4.Check16
 import Brent.Paper2.BinaryLift.DualCertificates.C4.Check17
 
 namespace Brent.Paper2.BinaryLift.DualCertificates.C4
-open Brent.PackedRank.RightInverse
+open Brent.PackedRank Brent.PackedRank.RightInverse
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option Elab.async false

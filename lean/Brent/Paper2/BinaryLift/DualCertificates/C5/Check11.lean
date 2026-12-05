@@ -1,7 +1,7 @@
 import Brent.Paper2.BinaryLift.DualCertificates.C5.Mask
 
 namespace Brent.Paper2.BinaryLift.DualCertificates.C5
-open Brent.PackedRank.RightInverse
+open Brent.PackedRank Brent.PackedRank.RightInverse
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option Elab.async false
