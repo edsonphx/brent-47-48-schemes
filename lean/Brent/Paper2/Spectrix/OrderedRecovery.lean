@@ -51,8 +51,7 @@ theorem lagrange_eq (g : Fin 2) (i : Fin 8) :
       (denominator c g i) (denominator_exact c g i)
   unfold lagrange RootPolynomial.operatorProjector projector
   rw [MatrixPolynomial.aeval_of_diagonalization (G c g) (c.frame g)
-    (c.roots g) (c.diagonalize g), h]
-  rfl
+    (c.roots g) (c.diagonalize g), h] <;> rfl
 
 theorem projector_mark (g : Fin 2) (i : Fin 8) :
     (projector c g i).map c.residue = Projectors.projector (eigenUnit g) i := by
