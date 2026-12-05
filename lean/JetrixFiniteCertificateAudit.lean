@@ -6,6 +6,8 @@ kernel receipts; execute on the frozen publication revision only. -/
 #print axioms Brent.Paper2.Jetrix.archivedRows_linear
 #print axioms Brent.Paper2.Jetrix.archivedRows_higher
 #print axioms Brent.Paper2.Jetrix.archived_coordinate_order
+#print axioms Brent.Paper2.Jetrix.archivedFactorRow_eq
+#print axioms Brent.Paper2.Jetrix.archivedFactorRows_eq
 #print axioms Brent.Paper2.Jetrix.archived_layout
 #print axioms Brent.Paper2.Jetrix.words_count
 #print axioms Brent.Paper2.Jetrix.node_complete
