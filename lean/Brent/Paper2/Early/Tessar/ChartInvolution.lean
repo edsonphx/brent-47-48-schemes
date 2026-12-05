@@ -774,7 +774,11 @@ theorem T_inverted (h : K) (h0 : h ≠ 0) (h1 : h+1 ≠ 0) (h2 : h+2 ≠ 0) :
     field_simp [h0] at e
     linear_combination (1/2:K)*e
   rw [T_formula _ hr1 hr2, T_formula h h1 h2]
-  field_simp [h0,h1,h2,hr1,hr2] <;> ring
+  have hprod : (2 + h * 3 + h^2) ≠ 0 := by
+    rw [show 2 + h * 3 + h^2 = (h+1)*(h+2) by ring]
+    exact mul_ne_zero h1 h2
+  field_simp [h0,h1,h2,hr1,hr2,hprod] <;> ring_nf <;>
+    field_simp [hprod] <;> ring
 
 theorem reflected_twice (h : K) : -2-(-2-h) = h := by ring
 theorem inverted_twice (h : K) (h0 : h ≠ 0) : 2/(2/h) = h := by
