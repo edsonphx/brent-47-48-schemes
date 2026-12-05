@@ -117,7 +117,7 @@ theorem valid_push (alg : Algebra α) (g : Graph α) (hg : Valid alg g)
   rw [Array.getElem?_push] at he
   by_cases hi : i = g.size
   · subst i
-    simp only [if_true, Option.some.injEq] at he
+    simp only [if_pos rfl, Option.some.injEq] at he
     subst e
     exact ⟨hn, (evalNode_ext alg (extends_push g _) n hn).symm⟩
   · rw [if_neg hi] at he
@@ -267,6 +267,8 @@ def packedForest (bits : Nat) (ts : List Tree) : List Packed × Graph Packed :=
 theorem packedForest_sound (bits : Nat) (ts : List Tree) :
     (packedForest bits ts).1 = ts.map (DonorPackedTree.packedBits bits) := by
   rw [packedForest, (compileForest_sound _ _ _ (empty_valid _)).1]
-  exact List.map_congr_left (fun t _ => fold_packing bits t)
+  induction ts with
+  | nil => rfl
+  | cons t ts ih => simp only [List.map_cons, fold_packing, ih]
 
 end Brent.Paper2.Nonlinear.DonorPackedFlat
