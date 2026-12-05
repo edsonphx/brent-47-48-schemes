@@ -239,6 +239,8 @@ theorem table_binding : Brent.Paper2.Vectrix.LwhOne.table = sourceTable := by
 literal manuscript coefficient in the original direct-output order. -/
 theorem coefficient_binding (s : Fin 48) (k : Fin 48) :
     Brent.Paper2.Vectrix.LwhOne.table.getD (48*s.val+k.val) 0 = evaluatedEntry s k := by
+  have hslt := s.isLt
+  have hklt := k.isLt
   rw [table_binding, sourceTable, unpack32_getD _ _ (by omega)]
   have hs : (48*s.val+k.val)/48 = s.val := by omega
   have hk : (48*s.val+k.val)%48 = k.val := by omega
