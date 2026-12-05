@@ -40,7 +40,7 @@ theorem pencil_evaluation (B C : M4 (K := K)) (t : K) :
   have h := congrArg (Polynomial.eval t) (pencil_expansion B C)
   simpa [QuarticCoefficientSampling.evaluation,SmallDet.det4,SmallDet.det3,
     Fin.sum_univ_succ,Matrix.submatrix_apply,Matrix.add_apply,Matrix.smul_apply,
-    Matrix.map_apply,smul_eq_mul,Fin.succAbove,Fin.castSucc,Fin.succ,add_assoc] using h
+    Matrix.map_apply,smul_eq_mul,Fin.succAbove,Fin.castSucc,Fin.succ,add_assoc,mul_comm t] using h
 
 theorem sampled_coefficients (p : Base K) (i : Fin 5) :
     24*coeffP p i =

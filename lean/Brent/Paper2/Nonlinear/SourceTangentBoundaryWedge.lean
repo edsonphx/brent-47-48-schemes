@@ -58,9 +58,8 @@ theorem left2_binding (b : Base K) (u : UnitOpen b) (j : Fin 4) :
       flipT, left2, k, Matrix.diagonal_mul, Matrix.mul_diagonal,
       Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs]
-    simp only [sourceDen, k]
-    ring
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+      (try simp only [sourceDen, k]) <;> ring
 
 theorem left3_binding (b : Base K) (u : UnitOpen b) (j : Fin 4) :
     (receiver b 3*seedAdj b) 0 j =
@@ -74,9 +73,8 @@ theorem left3_binding (b : Base K) (u : UnitOpen b) (j : Fin 4) :
       flipT, left3, j5, j6, k, Matrix.diagonal_mul, Matrix.mul_diagonal,
       Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs]
-    simp only [sourceDen, k]
-    ring
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+      (try simp only [sourceDen, k]) <;> ring
 
 theorem right2_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
     (omega (flip b)*receiver (flip b) 2) i 0 =
@@ -92,9 +90,8 @@ theorem right2_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
       flipT, right2, k, Matrix.mul_apply, Matrix.smul_apply,
       smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs]
-    simp only [sourceDen, k]
-    ring
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+      (try simp only [sourceDen, k]) <;> ring
 
 theorem right3_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
     (omega (flip b)*receiver (flip b) 3) i 0 =
@@ -110,9 +107,8 @@ theorem right3_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
       flipT, right3, j5, j6, k, Matrix.mul_apply, Matrix.smul_apply,
       smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs]
-    simp only [sourceDen, k]
-    ring
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+      (try simp only [sourceDen, k]) <;> ring
 
 /-- The small polynomial wedge retains its scale even when r vanishes. -/
 theorem vector_wedge (b : Base K) (i j : Fin 4) :

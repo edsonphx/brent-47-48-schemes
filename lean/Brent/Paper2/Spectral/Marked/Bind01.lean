@@ -13,13 +13,15 @@ def legacyMarkFactor (x : Core.FactorSlot) : Rat :=
 /-- Compatibility alias for audit scripts written before the table repair. -/
 abbrev candidateMarkFactor := ActualCore.markFactor
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem raw_discrepancy :
     legacyMarkFactor (15, Mode.v, 4)=2 ∧
     legacyMarkFactor (15, Mode.v, 5)=0 ∧
     ActualCore.markFactor (15, Mode.v, 4)=0 ∧
     ActualCore.markFactor (15, Mode.v, 5)=2 ∧
     frame1.mulVec (b0 3) 4=0 ∧
-    frame1.mulVec (b0 3) 5=2 := by decide
+    frame1.mulVec (b0 3) 5=2 := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 0 in
