@@ -74,7 +74,7 @@ theorem equal_of_check_get {R : Type*} [CommRing R] (x : Fin 6 → R)
     (jobs : List Job) (i : Fin jobs.length) (h : check jobs = true) :
     SparseExpression.evaluate x (jobs[i.val]).left =
       SparseExpression.evaluate x (jobs[i.val]).right :=
-  equal_of_check x jobs jobs[i.val] (List.getElem_mem _) h
+  equal_of_check x jobs jobs[i.val] (List.mem_iff_getElem.mpr ⟨i.val,i.isLt,rfl⟩) h
 
 def statistics (jobs : List Job) : DonorPackedGlobal.Statistics :=
   DonorPackedGlobal.statistics (roots jobs)
