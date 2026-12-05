@@ -18,6 +18,7 @@ def digit7 (a k : Nat) : Nat :=
   Brent.Arithmetic.PackedNaturalDot.digit 7 a k
 
 structure MinorTrace (n : Nat) where
+  /-- Packed upper-triangular tails, starting at the diagonal. -/
   rows : Fin n → Nat
   operations : Fin n → List (Fin n × Nat)
 
@@ -38,7 +39,7 @@ def traceOfArrays (n : Nat) [NeZero n]
     unpackOperations n a.1 a.2
 
 def reduced {n : Nat} (t : MinorTrace n) (i j : Fin n) : F :=
-  (digit7 (t.rows i) j.val : F)
+  if j < i then 0 else (digit7 (t.rows i) (j.val-i.val) : F)
 
 def fieldSteps {n : Nat} (t : MinorTrace n) (i : Fin n) :
     List (Fin n × F) :=
@@ -99,5 +100,22 @@ theorem det_ne_zero_of_full_rank {n : Nat}
 theorem det_ne_zero_of_trace {n : Nat} (M : Matrix (Fin n) (Fin n) F)
     (t : MinorTrace n) (h : ∀ i, rowCheck M t i) : M.det ≠ 0 :=
   det_ne_zero_of_full_rank M (trace_row_rank M t h)
+
+/-- Compose bounded checks without replaying the entire trace in one
+kernel reduction. All 552 indices are covered exactly once. -/
+theorem rowChecks_of_blocks {M : Matrix (Fin 552) (Fin 552) F}
+    {t : MinorTrace 552}
+    (h : ∀ b : Fin 69, ∀ k : Fin 8,
+      rowCheck M t (Fin.ofNat 552 (8*b.val+k.val))) :
+    ∀ i, rowCheck M t i := by
+  intro i
+  let b : Fin 69 := ⟨i.val/8, by have hi := i.isLt; omega⟩
+  let k : Fin 8 := ⟨i.val%8, Nat.mod_lt _ (by decide)⟩
+  have hi : Fin.ofNat 552 (8*b.val+k.val) = i := by
+    apply Fin.ext
+    change (8*(i.val/8)+i.val%8)%552 = i.val
+    rw [Nat.div_add_mod, Nat.mod_eq_of_lt i.isLt]
+  rw [← hi]
+  exact h b k
 
 end Brent.Paper2.Generix
