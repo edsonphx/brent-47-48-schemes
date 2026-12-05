@@ -105,7 +105,7 @@ theorem push_agrees (alg : DonorPackedFlat.Algebra α) (v : Values α) (g : Grap
     exact ha.symm.trans he
   · have hz' : lookup v i = some z := by
       simpa only [lookup,Array.getElem?_push,if_neg hi] using hz
-    have hgi : i≠g.size := by simpa only [hv.1] using hi
+    have hgi : i≠g.size := fun h => hi (h.trans hv.1.symm)
     unfold read
     rw [Array.getElem?_push,if_neg hgi]
     exact hv.2 i z hz'
