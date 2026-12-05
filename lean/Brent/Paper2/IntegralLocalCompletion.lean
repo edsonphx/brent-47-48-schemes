@@ -26,6 +26,114 @@ local instance zmodPrimePowerNontrivial (p n : Nat) [Fact p.Prime] :
 
 noncomputable section
 
+abbrev IntegralVariables := Variable Vertex Term48
+abbrev IntegralPolynomial := MvPolynomial IntegralVariables Integral.R0
+abbrev IntegralSeries := MvPowerSeries IntegralVariables Integral.R0
+
+/-- Evaluation of a centered polynomial at the marked point, i.e.
+at zero in the translated coordinates. -/
+def evalAtZero : IntegralPolynomial →+* Integral.R0 :=
+  MvPolynomial.eval₂Hom (RingHom.id Integral.R0) (fun _ => 0)
+
+theorem evalAtZero_C (a : Integral.R0) :
+    evalAtZero (MvPolynomial.C a) = a := by
+  simp [evalAtZero]
+
+theorem evalAtZero_X (x : IntegralVariables) :
+    evalAtZero (MvPolynomial.X x) = 0 := by
+  simp [evalAtZero]
+
+theorem evalAtZero_eq_coeff_zero (p : IntegralPolynomial) :
+    evalAtZero p = MvPolynomial.coeff 0 p := by
+  classical
+  rw [p.as_sum]
+  simp [evalAtZero, MvPolynomial.eval₂_monomial]
+
+theorem evalAtZero_ker :
+    RingHom.ker evalAtZero = MvPolynomial.idealOfVars IntegralVariables Integral.R0 := by
+  apply le_antisymm
+  · intro p hp
+    rw [MvPolynomial.idealOfVars, Set.range_eq_image,
+      MvPolynomial.mem_ideal_span_X_image]
+    intro d hd
+    by_contra h
+    have hd0 : d = 0 := by
+      apply Finsupp.ext
+      intro i
+      by_contra hi
+      exact h ⟨i, Finset.mem_univ i, hi⟩
+    subst d
+    have hc : MvPolynomial.coeff 0 p = 0 := by
+      simpa [evalAtZero_eq_coeff_zero] using hp
+    exact (MvPolynomial.mem_support_iff.mp hd) hc
+  · rw [MvPolynomial.idealOfVars, Ideal.span_le]
+    rintro _ ⟨i, rfl⟩
+    simp [evalAtZero]
+
+theorem rho3_surjective : Function.Surjective Integral.rho3 := by
+  intro z
+  obtain ⟨a, rfl⟩ := ZMod.intCast_surjective z
+  exact ⟨(a : Integral.R0), by simp [Integral.rho3_intCast]⟩
+
+theorem rho3_ker :
+    RingHom.ker Integral.rho3 = IsLocalRing.maximalIdeal Integral.R0 := by
+  letI : IsLocalHom Integral.rho3 :=
+    IsLocalHom.of_surjective Integral.rho3 rho3_surjective
+  rw [← IsLocalRing.maximalIdeal_comap Integral.rho3]
+  simp
+
+def markPolynomial : IntegralPolynomial →+* ZMod 3 :=
+  Integral.rho3.comp evalAtZero
+
+theorem markPolynomial_surjective : Function.Surjective markPolynomial :=
+  rho3_surjective.comp (by
+    intro a
+    exact ⟨MvPolynomial.C a, evalAtZero_C a⟩)
+
+def markIdeal : Ideal IntegralPolynomial := RingHom.ker markPolynomial
+
+theorem markIdeal_eq :
+    markIdeal = MvPolynomial.idealOfVars IntegralVariables Integral.R0 ⊔
+      Ideal.span {MvPolynomial.C (3 : Integral.R0)} := by
+  apply le_antisymm
+  · intro p hp
+    have hr : evalAtZero p ∈ RingHom.ker Integral.rho3 := by
+      change Integral.rho3 (evalAtZero p) = 0
+      exact RingHom.mem_ker.mp hp
+    rw [rho3_ker, MixedAdicCoefficientComparison.local_maximal 3,
+      Ideal.mem_span_singleton] at hr
+    obtain ⟨a, ha⟩ := hr
+    have hv : p - MvPolynomial.C (evalAtZero p) ∈
+        MvPolynomial.idealOfVars IntegralVariables Integral.R0 := by
+      rw [← evalAtZero_ker]
+      simp [evalAtZero]
+    have hc : MvPolynomial.C (evalAtZero p) ∈
+        Ideal.span {MvPolynomial.C (3 : Integral.R0)} := by
+      rw [ha, map_mul]
+      exact Ideal.mul_mem_right _ _
+        (Ideal.subset_span (Set.mem_singleton _))
+    exact Submodule.mem_sup.mpr ⟨_, hv, _, hc, by ring⟩
+  · apply sup_le
+    · rw [MvPolynomial.idealOfVars, Ideal.span_le]
+      rintro _ ⟨i, rfl⟩
+      simp [markPolynomial, evalAtZero]
+    · rw [Ideal.span_singleton_le_iff_mem]
+      simp [markPolynomial, evalAtZero, Integral.rho3_intCast]
+
+theorem markIdeal_isMaximal : markIdeal.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective markPolynomial markPolynomial_surjective
+
+theorem markIdeal_map_inclusion :
+    markIdeal.map (TruncatedPolynomialComparison.inclusion
+      (σ:=IntegralVariables) (A:=Integral.R0)) =
+      IsLocalRing.maximalIdeal IntegralSeries := by
+  rw [markIdeal_eq, Ideal.map_sup,
+    TruncatedPolynomialComparison.map_variables,
+    Ideal.map_span, Set.image_singleton,
+    TruncatedPolynomialComparison.inclusion_C]
+  exact MixedAdicCompleteness.maximalIdeal_eq (σ:=IntegralVariables)
+    (3 : Integral.R0) (MixedAdicCoefficientComparison.local_maximal 3)
+
 variable {A B : Type} [CommRing A] [Nontrivial A]
   [CommRing B] [Nontrivial B]
 variable (f : A →+* B)
