@@ -7,11 +7,11 @@ Status S = source declaration identified, not independently kernel checked; C = 
 
 | Item | Source / declaration | Status and remaining evidence |
 |---|---|---|
-| 11 | DPS48Closure.dps48_local_dimension, dps48_dimension_and_jacobian | S: original ordered rational point, rank 2153 and dimension 151; kernel receipt pending |
-| 12 | Geometry/MarkedRegularity.dps48_regular | S: regularity; smoothness and algebraic closure comparison O |
-| 27 | Integral.normal_elimination_exists; IntegralConsequences.models_of_dimension, actual_models_of_embedding | S candidate: all-orders centered quotient; explicit coefficient embedding and actual maximal-adic completion identification O |
-| 28 | Integral.dpsR0_mod3; IntegralConsequences.actual_models_of_embedding | S candidate: centered special fibre; completion, regularity and dimension 151 O |
-| 29 | Integral.residuals_zero_of_generic_dimension | S: generic dimension descent; odd-prime unit minor specialization, graded rings and Hilbert formulas O |
+| 11 | DPS48Closure.dps48_local_dimension, dps48_dimension_and_jacobian | Source theorem: original ordered rational point, local dimension 151 and Jacobian rank 2153; current-head kernel receipt not independently established |
+| 12 | Geometry/MarkedRegularity.dps48_regular; FieldModelGeometry.dimension_and_regular | Source theorems: rational and actual F3 local regularity/dimension routes; scheme-smoothness and algebraic-closure base-change consequences still need explicit closure |
+| 27 | Integral.normal_elimination_exists; IntegralConsequences.actual_models_of_embedding; IntegralLocalCompletion.originalMarkedLocalCompletion | Source-level chain now reaches the original uncentered marked integral local ring: coefficient embedding, original-to-centered translation, localization, compatible finite quotients and mixed maximal-adic completion. Current-head kernel acceptance remains unverified |
+| 28 | Integral.dpsR0_mod3; IntegralPrimeModels.actual_special_model; FieldModelGeometry.actual_special_dimension_and_regular | Actual F3 local dimension 151 and regularity have source theorems; the completed special-fibre identification is not yet separately stated as a theorem about the original marked special-fibre local ring |
+| 29 | Integral.residuals_zero_of_generic_dimension; IntegralPrimeModels.odd_prime_models; IntegralLocalCompletion.originalMarkedLocalCompletion | Generic-fibre residual descent and odd-prime formal-model specialization are source theorems. Odd p requires p prime, p ≠ 2, and a selected 2153-minor determinant nonzero mod p. Associated-graded/Hilbert formalization remains open |
 | 30 | Archive/Ambient/ResidualSound.full_residual, residual0/1/2, residual_projected | S: full tensor identities indexed by Fin 16 cubed, actual transport numerators/denominators; archive provenance pending |
 | 31 | Archive/Ambient/Embedding.pivot_identity | O: candidate incidence binding; literal 96 identities not yet matched |
 | 32 | Archive/Ambient/IntegerRank.source_rank | S: sourceQ built from sourceEntry, integral mod-3 rank |
@@ -23,8 +23,8 @@ Status S = source declaration identified, not independently kernel checked; C = 
 | 38 | Residual/ActualAnchorCoefficient.Q; ActualAnchorRank84.residual_eq_table, rank84 | S: actual 576 x 84 matrix via nine groups |
 | 39 | Residual/ActualAnchorRank84.residual_eq_table; ActualAnchorResidualDeterminant.residual_minor_det_1785 | S candidate: packed modular LU binds the literal 84-square table and proves determinant 1785; focused Lean receipt pending |
 | 40 | Geometry/LocalSpectralRecovery.exists_matrix_cover; Spectral/Marked/Bindings | O: literal 16-projector and 32-anchor data mapping incomplete |
-| 41 | Geometry/AbsoluteImageDimension.compatible_dimension, strict_absolute, transverse_dimension; AbsoluteCoreRecovery.core_dimension | S/C: strict prime comparison and lower bounds 8,9; exact dimensions and original image mapping review pending |
-| 42 | Geometry/ActualCoreDimension.exists_extended_chain, completed_dimension; MovingCoreDimensionTransfer.catalogue_lower; DPS48Closure.dps48_local_dimension | S: explicit 142 added coordinates and nine-dimensional lower bound, upper bound via rational rank |
+| 41 | Geometry/AbsoluteImageDimension.compatible_dimension, strict_absolute, transverse_dimension; AbsoluteCoreRecovery.core_dimension | Source theorems prove a strict inclusion of actual prime ideals and local lower bounds ≥8 and ≥9 at the mark. Exact dimensions 8 and 9 (upper bounds) are not yet established; do not label the dimensions exact |
+| 42 | Geometry/ActualCoreDimension.exists_extended_chain, completed_dimension; MovingCoreDimensionTransfer.catalogue_lower; DPS48Closure.dps48_local_dimension | Source chain gives 142 free coordinates plus a nine-dimensional marked-core lower bound, hence a 151-step prime chain; exact upper-bound transfer must be tied to the same target ring before claiming equality |
 | 43 | Archive/Ambient/CatalogueBinding; Geometry/CatalogueSparseTransfer.reverse_ideal_le | O: original published input table and archive byte binding not independently verified |
 | 47 | Nonlinear/ActualGraphCrossClosure.actual_cross_zeros; ActualMarkedOddClosure.actual_odd_zeros; MarkedDescentFinal.marked_receiving | C: actual field identities; full literal source coefficient inventory O |
 | 48 | Residual/RelativePivotHull.factor, h_nonzero; RelativeDivisor.factor, transverse_nonzero | O: compare exact g=he with manuscript parameter and regular relative ring |
@@ -38,9 +38,9 @@ Status S = source declaration identified, not independently kernel checked; C = 
 | 56 | lean/lakefile.toml; release workflow; dependency lock | O: DPS48ReleaseAudit absent from inspected defaultTargets; ReleaseTrustAudit not found in baseline tree; explicit release gate and exact SHA receipt needed |
 
 ## Integral proof plan and mathematical consequences
-For a coefficient ring A embedded in Q, use the actual 2153-unit-minor coordinate change over A. Its inverse commutes coefficientwise with base change. Killing the normal variables gives a free-series quotient with 151 variables. The actual characteristic-zero centered quotient has dimension at least 151 by MovingCoreSlice.catalogue_lower, with unconditional receiving compatibility from DPS48Closure. The residual ideal in the rational free series ring must be zero since every nonzero ideal lowers dimension. Injectivity of A -> Q then kills every integral residual coefficient. IntegralConsequences implements this chart argument as a new source candidate, including arbitrary nontrivial coefficient base change; it does not identify the actual adic completion yet.
+For a coefficient ring A embedded in Q, the actual 2153-unit-minor coordinate change over A has an inverse commuting coefficientwise with base change. Killing the normal variables gives 151 free formal coordinates. The actual characteristic-zero centered quotient has dimension at least 151 by MovingCoreSlice.catalogue_lower, and the residual ideal vanishes by the maximum-dimension argument. IntegralConsequences contains this all-orders descent. The subsequent IntegralLocalCompletion modules now provide a source-level finite-quotient chain through the original polynomial Brent equations, localization at the original marked point, translation to centered coordinates, and the genuine mixed maximal-adic completion. The conclusion is source-level only until the exact current head is kernel-checked.
 To finish: construct the canonical localization embedding R0 -> Q, prove normalization agrees with dps48 Rat, and compare the completed localized polynomial quotient at (p,x) with the centered quotient over Z_p. Do not identify Z_(p) with Z_p or confuse x-adic with (p,x)-adic completion. The same chart over F_p yields the special-fibre completed quotient after the actual comparison. For odd p require the unit-minor premise and invertibility of 16.
-Once those isomorphisms are established, the regular local dimensions are 152 and 151 respectively. Over the fields Q and F3 the associated graded ring is polynomial on 151 variables by total-degree filtration. Degree d has dimension binom(d+150,150), length modulo m^(d+1) is binom(d+151,151), and the Hilbert series is (1-t)^(-151). These are mathematical consequences, not yet Lean declarations here.
+Under the proposed integral completion Z_3[[X_1,...,X_151]], the mixed maximal ideal is (3,X_1,...,X_151), so its associated graded ring has 152 generators, Hilbert series (1-t)^(-152), and degree-d Hilbert function binom(d+151,151). The 151-generator polynomial associated graded ring, Hilbert series (1-t)^(-151), and degree-d function binom(d+150,150) apply to the rational local ring and the F_3 special fibre. The integral mixed-maximal-adic associated-graded and all-degree Hilbert statements have not yet been formalized in Lean.
 
 ## Provenance and release trust
 The twelve external archives must be supplied byte-for-byte and checked with sha256sum -c ARCHIVES.sha256 in their directory. The existing verify_full_chain.sh checks hashes, archive internal manifests, and twenty stage exit/log receipts. Replaying archived code is not independent regeneration. Independent residual rebuild/minor scripts and the rational jet reconstruction have narrower scopes; require exact source hashes, algorithm, outputs and comparisons before calling any regeneration independent.
@@ -69,14 +69,14 @@ The modular products were exact: all integer intermediates were below 2^53. The 
 
 ### Completion comparison: precise remaining steps
 
-For the actual local integer ring A=Z_(p), set B=A[X_1,...,X_2304]/(centered Brent equations), and m=(p,X)B. Localize B at m. The following sequence proves the desired completion identification mathematically; only the finite polynomial/series comparison and rectangular cofinality are new Lean source candidates so far.
+For the actual local integer ring A=Z_(p), the final source-level implementation is now in IntegralLocalCompletion.originalMarkedLocalCompletion. It starts from the original uncentered coordinate ring and its marked maximal ideal, explicitly transports the mark under the centered polynomial automorphism, identifies the two marked localizations, and then takes compatible finite quotients by the maximal-adic powers. Its finite comparison uses the actual Brent equation ideal and the rectangular (p^n,X^n) filtration.
 
-1. Powers of m and the images of (p^n,(X)^n) are cofinal. In a quotient by either family with n>0 the maximal ideal is nilpotent and the residue is F_p. Every element outside m is already invertible in these quotients. Hence localization does not change them.
-2. Modulo p^n the canonical localization of Z at p has the same residue ring as Z_p, namely Z/p^n. This is an isomorphism of coefficient rings, not of Z_(p) with Z_p.
-3. Transport the actual centered polynomial equations modulo p^n and apply the finite polynomial-series equivalence. The all-orders formal coordinate change and its inverse, including all residual zero equations, commute with this reduction. They preserve the variable ideal and its powers because both substitutions are centered.
-4. Consequently each rectangular quotient is naturally isomorphic to (Z/p^n)[[x_1,...,x_151]]/(x)^n; the maps are compatible with changing n. The limit of this system is Z_p[[x_1,...,x_151]]: every monomial coefficient is a compatible sequence of residues in Z/p^n for n larger than its degree. Ring operations are compatible coefficientwise because each convolution coefficient is a finite sum.
-5. For the special fibre and the rational point, the analogous argument uses just the variable powers, giving the complete power-series rings over F3 and Q.
-6. Formalize the finite-level localization, coefficient quotient comparison, and the inverse-limit identifications in Lean; then transfer regularity, dimension and associated graded statements. No claim of actual mixed-characteristic completion or graded/Hilbert kernel acceptance is made yet.
+1. The original marked ideal is the kernel of the explicit evaluation/reduction map to F_p; the centered coordinate automorphism transports it exactly.
+2. The original and centered coordinate quotients are ring-equivalent, and the induced map on marked localizations is explicit (originalToCenteredLocal).
+3. Compatible finite quotients retain the full centered Brent equation ideal; the coefficient reduction identifies Z_(p)/(p^n) with Z/p^n and never identifies Z_(p) with Z_p.
+4. Cofinal rectangular and mixed maximal-adic filtrations yield the completion equivalence. At p=3 the source theorem is originalMarkedLocalCompletion, with target MvPowerSeries (Fin 151) (PadicInt 3).
+5. The special-fibre actual local ring has a separate dimension-and-regularity theorem. A distinct completed special-fibre statement and the graded/Hilbert Lean declarations remain outstanding.
+6. These are source-level declarations. No current-head kernel acceptance is asserted.
 
 ### Trust gates
 
@@ -126,3 +126,40 @@ and prints its transitive axiom inventory.
 This is a source-level proof candidate only. No Lean executable is available
 in this session, no kernel receipt is claimed, and no CI was dispatched.
 
+
+## Final KERNIX checkpoint — current source inventory (2026-12-05)
+
+The completion chain is no longer merely a centered formal-chart candidate. The source declaration
+`Brent.Paper2.IntegralLocalCompletion.originalMarkedLocalCompletion` has the exact source type
+`AdicCompletion (maximalIdeal OriginalMarkedLocalRing) OriginalMarkedLocalRing ≃+* MvPowerSeries (Fin 151) (PadicInt 3)`.
+Its dependencies explicitly include `originalToCentered`, `originalToCenteredLocal`,
+`centeredFormalFiniteEquiv`, `centeredFormalFiniteEquiv_compatible`,
+`actualMarkedLocalCompletion`, and `centeredFormalMaximalCompletion`. This is the original
+uncentered marked coordinate-ring localization, not merely the ambient centered formal quotient.
+
+The standalone bridge `IntegralLocalRingCompletionBridge.actualThreeAdicCompletion` is a second
+source route through the localized centered polynomial quotient. The original-mark theorem above
+is the preferred publication-facing declaration because it explicitly names the original marked localization.
+
+The mixed-adic foundation uses separate `IsHausdorff` and `IsPrecomplete` constructions for the
+rectangle filtration; the pinned mathlib definition of `IsAdicComplete` extends precisely those two
+classes. The `exact {}` at the end of `complete_of_coefficient` constructs that class from the two
+local instances; it is not a `sorry` or an axiom.
+
+No Lean/Lake kernel acceptance for the current PR head is claimed. The audit entrypoint
+`lean/KernixIntegralCompletionAudit.lean` prints axiom dependencies for the principal completion and
+localization declarations, but the source of that file is not itself a completed audit receipt.
+
+Publication blockers still visible in the current source inventory:
+- Item 41 proves strict inclusion and lower bounds `≥8` and `≥9`, not exact dimensions 8 and 9;
+  the corresponding upper bounds remain open.
+- Item 42 has a 151-step lower-bound chain from 142 added variables and a nine-dimensional core.
+  Equality requires an upper bound for the same target ring, not merely the rational DPS48 local ring.
+- Item 28 has actual F3 local dimension and regularity, but a separate theorem identifying the
+  completed original special-fibre local ring is not yet present.
+- The mixed integral associated graded ring has 152 generators. The rational and special-fibre
+  associated graded rings have 151. The all-degree Hilbert functions and series remain mathematical
+  consequences, not Lean declarations.
+- Item 12's rational regularity and the F3 regularity route exist as source theorems; scheme
+  smoothness and algebraic-closure base-change consequences need explicit statements.
+- All source theorems remain pending kernel acceptance at the exact PR head.
