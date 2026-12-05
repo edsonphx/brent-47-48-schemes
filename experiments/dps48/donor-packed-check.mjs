@@ -50,18 +50,20 @@ function build(src){
 }
 function exactPoint(model,coords){const values=new Map();for(const n of model.nodes){const a=values.get(n.a?.id),b=values.get(n.b?.id);values.set(n.id,n.typ==="c"?n.a:n.typ==="v"?coords[n.a]:n.typ==="+"?a+b:n.typ==="-"?a-b:a*b)}return model.outs.filter(o=>values.get(o.n.id)!==0n).length}
 function evaluate(model,cap=128){
-  const start=Date.now(),{nodes,outs}=model,deg=[0,1,2,3].map(i=>Math.max(...outs.map(o=>o.n.deg[i]))),sp=new Map(),L=new Map(),M=new Map();
+  const start=Date.now(),{nodes,outs}=model,deg=[0,1,2,3].map(i=>Math.max(...outs.map(o=>o.n.deg[i]))),sp=new Map(),L=new Map(),M=new Map(),C=new Map();
   const abs=x=>x<0n?-x:x;
   const min=(a,b)=>a<b?a:b;
   const max=(a,b)=>a>b?a:b;
+  function gcd(a,b){a=abs(a);b=abs(b);while(b!==0n){const t=a%b;a=b;b=t}return a}
   function insert(m,k,v){const q=(m.get(k)||0n)+v;if(q===0n)m.delete(k);else m.set(k,q)}
   let smallProducts=0;
   for(const n of nodes){
-    let p=null,l=n.L,m=n.L;
+    let p=null,l=n.L,m=n.L,c=n.typ==='c'?abs(n.a):1n;
     if(n.typ==="c")p=n.a===0n?new Map():new Map([[0,n.a]]);
     else if(n.typ==="v")p=new Map([[32**n.a,1n]]);
     else{
       const a=sp.get(n.a.id),b=sp.get(n.b.id);
+      c=n.typ==='*'?C.get(n.a.id)*C.get(n.b.id):gcd(C.get(n.a.id),C.get(n.b.id));
       l=n.typ==="*"?L.get(n.a.id)*L.get(n.b.id):L.get(n.a.id)+L.get(n.b.id);
       // Every product coefficient is a convolution: |(fg)_e| <= min(||f||_1 ||g||_inf, ||f||_inf ||g||_1).
       m=n.typ==="*"?min(L.get(n.a.id)*M.get(n.b.id),M.get(n.a.id)*L.get(n.b.id)):M.get(n.a.id)+M.get(n.b.id);
@@ -71,13 +73,52 @@ function evaluate(model,cap=128){
         if(p&&p.size>cap)p=null;
       }
     }
-    if(p){sp.set(n.id,p);l=[...p.values()].reduce((s,x)=>s+abs(x),0n);m=[...p.values()].reduce((s,x)=>max(s,abs(x)),0n)}
+    if(p){sp.set(n.id,p);l=[...p.values()].reduce((s,x)=>s+abs(x),0n);m=[...p.values()].reduce((s,x)=>max(s,abs(x)),0n);c=[...p.values()].reduce(gcd,0n)}
     L.set(n.id,l);
-    M.set(n.id,min(m,l));
+    M.set(n.id,min(m,l)); C.set(n.id,c);
+  }
+  // Exact upper envelopes for each (z,w) slice in the remaining (A,T)
+  // polynomial: L1 and Linf per slice. The mixed-radix keys are injective
+  // because both degrees are strictly below 32 throughout this DAG.
+  function sliceBound(){
+    if(nodes.some(n=>n.deg[2]>=32||n.deg[3]>=32))throw Error("slice radix overflow");
+    const slices=new Map(),ref=new Map();
+    for(const n of nodes)if(!sp.has(n.id)&&n.typ!=="c"&&n.typ!=="v")for(const q of [n.a,n.b])ref.set(q.id,(ref.get(q.id)||0)+1);
+    for(const o of outs)ref.set(o.n.id,(ref.get(o.n.id)||0)+1);
+    let ops=0;
+    for(const n of nodes){
+      if(!ref.has(n.id))continue;
+      const p=sp.get(n.id);const s=new Map();
+      function put(k,l,m){const old=s.get(k);s.set(k,old?[old[0]+l,old[1]+m]:[l,m])}
+      if(p){
+        for(const [k,c] of p){const key=Math.floor(k/32**2)%32+32*(Math.floor(k/32**3)%32),a=abs(c),old=s.get(key);s.set(key,old?[old[0]+a,max(old[1],a)]:[a,a])}
+      }else{
+        const a=slices.get(n.a.id),b=slices.get(n.b.id);
+        if(!a||!b)throw Error("slice reference missing");
+        if(n.typ==="*"){
+          for(const [i,x] of a)for(const [j,y] of b){put(i+j,x[0]*y[0],min(x[0]*y[1],x[1]*y[0]));ops++}
+        }else{
+          for(const [i,x]of a)put(i,x[0],x[1]);for(const [i,x]of b)put(i,x[0],x[1]);
+        }
+        for(const q of [n.a,n.b]){const left=ref.get(q.id)-1;ref.set(q.id,left);if(!left)slices.delete(q.id)}
+      }
+      slices.set(n.id,s);
+    }
+    return {bounds:outs.map(o=>[...slices.get(o.n.id).values()].reduce((a,x)=>max(a,x[1]),0n)),ops};
   }
   const l1Bound=outs.reduce((a,o)=>max(a,L.get(o.n.id)),0n);
-  // Only the final signed digits need to be bounded; intermediate values are never decoded.
-  const bound=cap===0?l1Bound:outs.reduce((a,o)=>max(a,M.get(o.n.id)),0n),bits=Math.max(1,bound.toString(2).length);
+  const oldLinfBound=outs.reduce((a,o)=>max(a,M.get(o.n.id)),0n);
+  const sb=cap===0?{bounds:outs.map(o=>M.get(o.n.id)),ops:0}:sliceBound();
+  const perOutput=outs.map((o,i)=>min(M.get(o.n.id),sb.bounds[i]));
+  const unscaledBound=perOutput.reduce(max,0n);
+  // C is a provable common divisor of every integer coefficient, obtained
+  // by exact content at sparse leaves, gcd on +/- and multiplication on *.
+  // Evaluate the original (unscaled) expression at the reduced radix.
+  // Its integer value equals g times the value of the coefficientwise
+  // quotient. Thus zero implies zero for the quotient since g != 0.
+  const contentDivisors=outs.map(o=>C.get(o.n.id)||1n);
+  const bound=cap===0?l1Bound:perOutput.reduce((a,b,i)=>max(a,b/contentDivisors[i]),0n);
+  const bits=Math.max(1,bound.toString(2).length);
   const frontier=new Set(),vis=new Set();function visit(n){if(vis.has(n.id))return;vis.add(n.id);if(sp.has(n.id)){frontier.add(n.id);return}visit(n.a);visit(n.b)}outs.forEach(o=>visit(o.n));
   const active=nodes.filter(n=>vis.has(n.id)),perm=a=>a.length===0?[[]]:a.flatMap((x,i)=>perm(a.filter((_,j)=>i!==j)).map(p=>[x,...p]));
   function strideFor(order){const st=[0,0,0,0];let k=1;for(const i of order){st[i]=k;k*=deg[i]+1}return st}
@@ -92,7 +133,7 @@ function evaluate(model,cap=128){
     else{const a=values.get(n.a.id),b=values.get(n.b.id);values.set(n.id,n.typ==="+"?a+b:n.typ==="-"?a-b:a*b);if(n.typ==="*")mult++;for(const x of [n.a,n.b]){const left=references.get(x.id)-1;references.set(x.id,left);if(left===0)values.delete(x.id)}}
   }
   const failed=outs.filter(o=>values.get(o.n.id)!==0n).map(o=>[o.entry,o.s,o.r]),support=[...new Set(outs.map(o=>`${o.s},${o.r}`))].sort();
-  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,smallProducts,packedMultiplications:mult,setupMs,evaluationMs:Date.now()-t,failed};
+  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,smallProducts,packedMultiplications:mult,setupMs,evaluationMs:Date.now()-t,failed};
 }
 const root=fileURLToPath(new URL("../../",import.meta.url));
 const src=Object.fromEntries(names.map(f=>[f,readFileSync(resolve(root,"lean/Brent/Paper2/Nonlinear/"+f+".lean"),"utf8")]));
@@ -101,4 +142,4 @@ const negative={...src,SourceGraphScalars:src.SourceGraphScalars.replace("-4*b.A
 if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative),[2n,3n,5n,7n])===0)throw Error("negative control failed");
 const result=evaluate(model,process.argv.includes("--baseline")?0:128);
 console.log(JSON.stringify(result,null,2));
-if(result.failed.length||result.checks!==164||result.supportSize!==17||(!process.argv.includes("--baseline")&&BigInt(result.bound)>=1000000000n))process.exitCode=1;
+if(result.failed.length||result.checks!==164||result.supportSize!==17||(!process.argv.includes("--baseline")&&BigInt(result.bound)>=50000000n))process.exitCode=1;
