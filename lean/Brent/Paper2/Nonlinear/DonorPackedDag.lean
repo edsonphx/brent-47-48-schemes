@@ -13,13 +13,22 @@ open DonorPackedTree (Tree Packed)
 open DonorPackedSoundness
 set_option Elab.async false
 
-deriving instance Hashable for DonorSparseInteger.Exponent
-deriving instance DecidableEq, Hashable for DonorSparseInteger.Term
-deriving instance DecidableEq, Hashable for Tree
+deriving instance DecidableEq for DonorSparseInteger.Term
+deriving instance DecidableEq for DonorPackedTree.Tree
+
+-- Use a fully reducible Nat fingerprint, not an opaque runtime hash.
+private def mix (a b : Nat) : Nat := (65599 * a + b + 17) % 4294967291
+
+def fingerprint : Tree → Nat
+  | .leaf p => p.foldl (fun h t => mix (mix h t.key)
+      (2 * t.coeff.natAbs + if t.coeff < 0 then 1 else 0)) 7
+  | .add a b => mix (mix 11 (fingerprint a)) (fingerprint b)
+  | .sub a b => mix (mix 13 (fingerprint a)) (fingerprint b)
+  | .mul a b => mix (mix 17 (fingerprint a)) (fingerprint b)
 
 structure Entry where
   bits : Nat
-  fingerprint : UInt64
+  fingerprint : Nat
   tree : Tree
   value : Packed
 
@@ -28,13 +37,13 @@ abbrev Cache := List Entry
 def Valid (c : Cache) : Prop :=
   ∀ e ∈ c, e.value = DonorPackedTree.packedBits e.bits e.tree
 
-def lookup (bits : Nat) (fp : UInt64) (t : Tree) : Cache → Option Packed
+def lookup (bits : Nat) (fp : Nat) (t : Tree) : Cache → Option Packed
   | [] => none
   | e :: es =>
     if e.bits = bits ∧ e.fingerprint = fp ∧ e.tree = t then some e.value
     else lookup bits fp t es
 
-theorem lookup_sound (bits : Nat) (fp : UInt64) (t : Tree) (c : Cache)
+theorem lookup_sound (bits : Nat) (fp : Nat) (t : Tree) (c : Cache)
     (hc : Valid c) (v : Packed) (h : lookup bits fp t c = some v) :
     v = DonorPackedTree.packedBits bits t := by
   induction c with
@@ -66,7 +75,7 @@ private theorem valid_take (c : Cache) (n : Nat) (hc : Valid c) :
 entries. Eviction changes only performance, never certificate validity. -/
 def remember (bits : Nat) (t : Tree) (c : Cache)
     (body : Unit → Packed × Cache) : Packed × Cache :=
-  let fp := hash t
+  let fp := fingerprint t
   match lookup bits fp t c with
   | some v => (v, c)
   | none =>
@@ -81,7 +90,7 @@ private theorem remember_sound (bits : Nat) (t : Tree) (c : Cache)
   unfold remember
   split
   · rename_i v h
-    exact ⟨lookup_sound bits (hash t) t c hc v h, hc⟩
+    exact ⟨lookup_sound bits (fingerprint t) t c hc v h, hc⟩
   · exact ⟨hb.1, valid_take _ _ (valid_cons _ _ hb.1 hb.2)⟩
 
 def replay (bits : Nat) : Tree → Cache → Packed × Cache
