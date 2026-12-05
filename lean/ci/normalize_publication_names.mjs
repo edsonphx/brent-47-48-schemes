@@ -119,6 +119,55 @@ const changed=new Set(git("diff","--name-only","--diff-filter=ACMRT","-z",base,"
 const selected=tracked.filter(p=>p!==scriptPath&&changed.has(p)&&/\.(lean|md|json|py|mjs|js|sh|toml|ya?ml|tex|txt)$/i.test(p));
 const files=new Map(selected.map(p=>[p,readFileSync(p,"utf8")]));
 const p=makePlan(files,tracked);
+
+// The changed-file-only plan validates the imports of files it rewrites.
+// Also inspect untouched Lean modules: an unchanged importer can still
+// reference a moved module, even when every changed file is internally valid.
+function preflightUnchanged(plan,tracked){
+ const moved=new Map([...plan.dest].filter(([p,q])=>p!==q&&mod(p))
+    .map(([p,q])=>[mod(p),mod(q)]));
+ const broken=[];
+ for(const p of tracked){
+  if(!p.endsWith(".lean")||plan.out.has(p))continue;
+  for(const name of imports(readFileSync(p,"utf8"))){
+   if(moved.has(name))broken.push({importer:p,old_module:name,new_module:moved.get(name)});
+  }
+ }
+ return broken;
+}
+// Historical receipts must retain their original digests. A live verifier
+// containing a pin for a rewritten Lean blob is a separate migration concern.
+// Report it rather than silently changing a digest to make the verifier pass.
+function preflightPins(plan,files,tracked){
+ const blob=s=>{const b=Buffer.from(s,"utf8");return createHash("sha1")
+    .update("blob "+b.length+"\0").update(b).digest("hex")};
+ const changedBlobs=new Map();
+ for(const [old,next] of plan.out){
+  if(!old.endsWith(".lean"))continue;
+  const before=blob(files.get(old)),after=blob(next.content);
+  if(before!==after)changedBlobs.set(before,{old_path:old,new_path:next.path,
+     old_blob:before,new_blob:after});
+ }
+ const stale=[];
+ for(const p of tracked){
+  if(p===scriptPath||!/\.(py|mjs|js|sh)$/.test(p))continue;
+  const next=plan.out.get(p);
+  const source=next?.content??readFileSync(p,"utf8");
+  const refs=new Set(source.match(/\b[0-9a-f]{40}\b/g)??[]);
+  for(const pin of refs){
+   if(changedBlobs.has(pin))stale.push({verifier:next?.path??p,...changedBlobs.get(pin)});
+  }
+ }
+ return stale;
+}
+const brokenImports=preflightUnchanged(p,tracked);
+const stalePins=preflightPins(p,files,tracked);
+if(brokenImports.length)console.error(JSON.stringify({broken_untouched_imports:brokenImports},null,2));
+if(stalePins.length)console.error(JSON.stringify({candidate_stale_source_pins:stalePins},null,2));
+// Never permit an import break. A pin hit may intentionally reference a
+// historical Git blob; keep it visible for review, not an automatic rewrite.
+if(brokenImports.length)throw Error("Untouched modules import moved modules; extend the migration plan.");
+
 const head=git("rev-parse","HEAD").trim();
 const manifest="SHA256SUMS.txt";
 let manifestOut=null;
@@ -135,7 +184,7 @@ if(existsSync(manifest)){
  }).join("\n");
 }
 for(const [old,next] of p.out)if(next.path!==old&&existsSync(next.path)&&!files.has(next.path))throw Error("Destination already exists: "+next.path);
-const receipt={source_commit:head,scope:"Source-only path and identifier normalization; historical receipt bytes preserved. No theorem acceptance claimed.",...p.summary};
+const receipt={source_commit:head,scope:"Source-only path and identifier normalization; historical receipt bytes preserved. No theorem acceptance claimed.",...p.summary, candidate_stale_source_pins:stalePins};
 console.log(JSON.stringify(receipt,null,2));
 if(!args.includes("--apply")){console.log("Dry run only. Use --apply to modify the clean checkout.");process.exit(0)}
 if(git("rev-parse","HEAD").trim()!==head||git("status","--porcelain","--untracked-files=no").trim())throw Error("Checkout changed after planning");
