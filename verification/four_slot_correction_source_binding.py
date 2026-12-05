@@ -85,15 +85,15 @@ def mul(*polys):
     return p
 
 
-def decode(text, name):
+def decode(text, name, dimension=4):
     match = re.search(r'^def ' + name + r' := "([^"]+)"$', text, re.M)
     require(match is not None, "missing encoded polynomial " + name)
     out = {}
     for s in match[1].split("."):
-        require(len(s) >= 5 and all(c in ALPHABET for c in s), "bad encoding")
-        k = tuple(ALPHABET.index(c) for c in s[:4])
+        require(len(s) >= dimension+1 and all(c in ALPHABET for c in s), "bad encoding")
+        k = tuple(ALPHABET.index(c) for c in s[:dimension])
         v = 0
-        for c in s[4:]:
+        for c in s[dimension:]:
             v = 64*v + ALPHABET.index(c)
         v = v//2 if v % 2 == 0 else -(v//2+1)
         require(k not in out and v != 0, "duplicate or zero monomial")
@@ -187,10 +187,34 @@ def main():
                     rows.append({"slot":i,"entry":j,"source_sha256":FILES[i],
                                  "numerator_terms":len(a[0]),"denominator_terms":len(a[1]),
                                  "numerator_sha256":digest(a[0]),"denominator_sha256":digest(a[1])})
-    print(json.dumps({"scope":"Exact original four-slot numerator/denominator correspondence; not independent derivation of eta from the donor equations, common adjugate denominator, or kernel acceptance",
+            member = "DPS48_four_slot_provenance_audit/inputs/c195/upstream/adj_input.txt"
+            raw = archive.read(member)
+            require(sha(raw) == "b757bb3d060371665b4ecdab37c5bb36974e8ac5a492dab63da64f324ceee76e",
+                    "adjugate input hash mismatch")
+            lines = iter(raw.decode("ascii").splitlines())
+            polys = []
+            while (count := next(lines,None)) is not None:
+                p = {}
+                for _ in range(int(count)):
+                    *k,v = map(int,next(lines).split())
+                    k = tuple(k)
+                    require(len(k)==7 and min(k)>=0 and k not in p and v!=0,
+                            "invalid adjugate monomial")
+                    p[k] = v
+                polys.append(p)
+            require(len(polys)==19,"adjugate input inventory changed")
+            require(all(k[-1]==0 for k in polys[-1]),"denominator depends on pencil variable")
+            denominator = {k[:-1]:v for k,v in polys[-1].items()}
+            require(denominator == decode(sources[LEAN+"EtaEncodedData.lean"].decode("utf8"),
+                                           "denomData",6),
+                    "exact common adjugate denominator mismatch")
+            require(len(denominator)==332,"unexpected denominator inventory")
+    print(json.dumps({"scope":"Exact original four-slot numerator/denominator correspondence; not independent derivation of eta from the donor equations, or kernel acceptance",
                       "bundle_sha256":BUNDLE_SHA256,"nested_archive_sha256":ARCHIVE_SHA256,
                       "lean_blobs":PINS,"entries":rows,"rational_entries":len(rows),
                       "coefficient_terms":sum(x["numerator_terms"]+x["denominator_terms"] for x in rows),
+                      "common_adjugate_denominator_terms":len(denominator),
+                      "common_adjugate_denominator_sha256":digest(denominator),
                       "mismatches":0},indent=2))
 
 
