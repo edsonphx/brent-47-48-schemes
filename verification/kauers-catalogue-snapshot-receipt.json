@@ -3243,5 +3243,17 @@
   "official_tls_authenticated": false,
   "lean_kernel_verified": false,
   "ordered_large_payload_in_this_commit": false,
-  "scope": "Exact ZIP inventory and term replay against captured directory listings. Original 47 historical hashes and canonical mask hashes match. The four large canonical witnesses verified against the existing transcription. The grouped normalized inventory is concrete in Lean; full original-order payload is separate."
+  "scope": "Exact ZIP inventory and term replay against captured directory listings. Original 47 historical hashes and canonical mask hashes match. The four large canonical witnesses verified against the existing transcription. The grouped normalized inventory is concrete in Lean; full original-order payload is separate.",
+  "small_original_lean_literal_tables_matched": 19,
+  "small_original_lean_literal_term_bindings": 893,
+  "exact_total_term_bindings": 4658640,
+  "group_ordered_records_sha256": "1778cf1391cf0a38502ddef702a0ff3cc681ff462c6628dac957ad038900bf6b",
+  "swap_payload_sha256": "841b1e348f35edddb15ad6c7f8ec950d906583ae7ccd0bbab81bd59aca5afd53",
+  "decoded_permutations_checked": 99101,
+  "generated_lean_data_sha256": "b606fed173af40264a5ffb21d8c25cd20d9e6c57d396a66fa2100de0be2fc5ff",
+  "generated_lean_snapshot_sha256": "62b55a39722dccdfccd001836d47b24c80140ea90fd432ecc0a9f63272cbece3",
+  "original_order_payload_generated": true,
+  "original_order_payload_published_to_repository": false,
+  "proof_bundle_sha256": "24d11e20aef1034fb6ed44e670390f4995cb48245dd9715c235ac212ad16ca16",
+  "proof_bundle_bytes": 12057900
 }

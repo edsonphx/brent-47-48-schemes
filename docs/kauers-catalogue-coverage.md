@@ -92,3 +92,13 @@ four witnesses are recorded in verification/kauers-catalogue-snapshot-receipt.js
 The received archive used disabled TLS certificate validation; directory
 listing consistency is not independent server authentication. No Lean
 kernel run or manual CI dispatch is claimed.
+
+The second independent check also compared the 19 recovered Lean tables
+literally with the original ordered expressions (893 term bindings).
+The complete original-order payload was generated and decoded for every
+one of the 99,101 files, and supplied separately as a proof bundle with
+its SHA-256 recorded above. The bundle contains X47SnapshotData.lean,
+X47Snapshot.lean, KauersOriginalSnapshotAudit.lean, a compressed per-file
+receipt and inventory, and replay/registration scripts. These larger
+artifacts are not yet part of this commit. Their publication and frozen
+head Lean kernel acceptance remain separate gates.
