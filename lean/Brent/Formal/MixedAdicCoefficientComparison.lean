@@ -132,7 +132,7 @@ def finiteEquivRelations (f : A →+* B) (hf : Function.Surjective f)
     (L : Ideal (MvPowerSeries σ A)) (c : A) (n : Nat)
     (hc : RingHom.ker f = Ideal.span {c^n}) :
     (MvPowerSeries σ A ⧸ (L ⊔ rectangle (σ:=σ) c n)) ≃+*
-      (MvPowerSeries σ B ⧸ (L.map (MvPowerSeries.map f) ⊔ mX σ B^n) :=
+      (MvPowerSeries σ B ⧸ (L.map (MvPowerSeries.map f) ⊔ mX σ B^n)) :=
   (Ideal.quotEquivOfEq (reduceRelations_kernel f hf L c n hc).symm).trans
     (RingHom.quotientKerEquivOfSurjective (f:=reduceRelations f L n)
       (reduceRelations_surjective f hf L n))
@@ -183,10 +183,10 @@ theorem reduceRelations_compatible (f : A →+* B) (g : A →+* D)
     (s : MvPowerSeries σ A) :
     relationTransition u LB LD h hL (reduceRelations f LB n s) =
       reduceRelations g LD m s := by
-  rw [reduceRelations, relationTransition_mk, reduceRelations]
-  change Ideal.Quotient.mk _ (MvPowerSeries.map u (MvPowerSeries.map f s)) =
+  change relationTransition u LB LD h hL
+      (Ideal.Quotient.mk _ (MvPowerSeries.map f s)) =
     Ideal.Quotient.mk _ (MvPowerSeries.map g s)
-  rw [MvPowerSeries.map_map,hu]
+  rw [relationTransition_mk, MvPowerSeries.map_map, hu]
 
 section Prime
 variable (p : Nat) [Fact p.Prime]
