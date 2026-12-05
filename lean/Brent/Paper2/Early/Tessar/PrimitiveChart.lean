@@ -88,8 +88,11 @@ theorem eval_reverseHom {K : Type*} [Field K] (u : K) (hu : u ≠ 0)
     | nil => simp [reverseHom,eval]
     | cons a p =>
       have hnil : p = [] := by
-        have hlen : p.length = 0 := by simp at hp; omega
-        exact List.length_eq_zero.mp hlen
+        cases p with
+        | nil => rfl
+        | cons b bs =>
+          simp only [List.length_cons] at hp
+          omega
       subst p
       simp [reverseHom,eval]
   | succ n ih =>
@@ -293,14 +296,19 @@ theorem hom_zero_nonzero (D : Data) (C : Certified D) (s : Fin 16) (m : Fin 3) :
     homCoord D (0 : K) s m (D.leadWitness s m) ≠ 0 := by
   unfold homCoord
   rw [cast_eval_zero]
-  have h := C.leading s m
-  exact_mod_cast h
+  have h : eval (0 : ℤ) (reverseHom (D.degree s m)
+      (D.primitive s m (D.leadWitness s m))) ≠ 0 := C.leading s m
+  intro hz
+  exact h (Int.cast_injective (by simpa only [Int.cast_zero] using hz))
 
 theorem qHom_zero_nonzero (D : Data) (C : Certified D) (s : Fin 16) :
     qHom D (0 : K) s ≠ 0 := by
   unfold qHom
   rw [cast_eval_zero]
-  exact_mod_cast (C.qDegrees s).2
+  have h : eval (0 : ℤ) (reverseHom (D.qDegree s) (D.q s)) ≠ 0 :=
+    (C.qDegrees s).2
+  intro hz
+  exact h (Int.cast_injective (by simpa only [Int.cast_zero] using hz))
 
 theorem hom_coord_identity (D : Data) (C : Certified D) (h : K) (hh : h ≠ 0)
     (s : Fin 16) (m : Fin 3) (a : Fin 16) :
@@ -371,9 +379,8 @@ theorem infinity_no_two_collision (D : Data) (C : Certified D) (hf : D.finiteInf
   unfold homCoord at hz
   simp only [cast_eval_zero] at hz
   have hh : (leadWedge D s r (selectedMode p w) w.a w.b : K) = 0 := by
-    push_cast
-    exact hz
-  exact hcert (by exact_mod_cast hh)
+    simpa only [leadWedge, lead, Int.cast_sub, Int.cast_mul] using hz
+  exact hcert (Int.cast_injective (by simpa only [Int.cast_zero] using hh))
 
 end
 end Brent.Paper2.Early.Tessar.PrimitiveChart
