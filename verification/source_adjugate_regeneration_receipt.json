@@ -1,0 +1,40 @@
+{
+  "scope": "Fresh source gauge checks, 32 cofactor quotient reconstructions from signed 3x3 minors, and 128 exact Z quotient reconstructions through both polynomial divisions. No archived programs executed; not a kernel receipt.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "upstream_archive_sha256": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+  "script_sha256": "6b4e5c2d914ff62998308244c4530877058862ad7d62ccf36f7b6ab8a0c49fa0",
+  "required_inverse_weight_script_sha256": "6df13a30539f7ebd0338b80e7f2074f0bfc8f54cfefe8c7cdb8b87f188f6361f",
+  "source_member_sha256": {
+    "upstream/adj_input.txt": "b757bb3d060371665b4ecdab37c5bb36974e8ac5a492dab63da64f324ceee76e",
+    "upstream/odd_input.txt": "689534ab50ad6c9000705165094e7b0454134e11c18f4d64488eafa449ee002c",
+    "upstream/adj_quotient.txt": "f7824f5c7539fb3654c9ff9c4d9d654be4f9c3f5e3337c959c2a1cf1b4a0676e",
+    "upstream/inputs/graph193.json": "693b2f564d0c0f6d13e34f3fdfb210a61b8a95d69ec47034efcf2c936fa87899",
+    "upstream/inputs/source160.json": "371d088246abf58592aac8082aad7fa96651bdad7d11c0bba5b94bb69053cfdd",
+    "upstream/normalization.json": "6c0178a79e3a8b8b6111893ea741a2f68571892425fe3ccbbb8765971546bc79",
+    "upstream/inputs/square193.json": "7bc9d138719998a7a11b35912101ff2e7ffa33097cbbb144606c92e047155ac7"
+  },
+  "physical_entries": 64,
+  "cofactor_quotients": 32,
+  "cofactor_monomials": 178084,
+  "first_product_quotients": 32,
+  "second_product_quotients": 128,
+  "second_product_monomials": 4240154,
+  "product_batch_monomials": [
+    462968,
+    487350,
+    510884,
+    527080,
+    530702,
+    553916,
+    576478,
+    590776
+  ],
+  "product_member_manifest_count": 131,
+  "product_member_manifest_sha256": "78498cb5989dee2c6ead104169884b930c524b9f235cf1c22cb684dcc5ca2403",
+  "product_entry_manifest_sha256": "6c252cecc946aa42d00709099467c3b7c4afd6c377f7c63e9924a9abe3b0c40e",
+  "canonical_json": "SHA-256 of json.dumps(value,sort_keys=True,separators=(',',':')).encode(); merge product member_sha256 and sort entries by index.",
+  "donor_support_checked": true,
+  "diagonal_odd_support_checked": true,
+  "mismatches": 0,
+  "lean_kernel_receipt": false
+}
