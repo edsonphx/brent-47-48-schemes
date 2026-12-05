@@ -116,6 +116,11 @@ theorem source_complete_frame :
        ⟨[(0,0),(0,1),(1,0),(1,1)],sourceToy,sourceToy⟩] = true := by
   decide +kernel
 
+theorem canonical_tie_control :
+    (DonorPackedCanonical.mul (0,left) (0,right)).2 =
+      (DonorPackedCanonical.mul (0,right) (0,left)).2 := by
+  decide +kernel
+
 end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 
 #print axioms Brent.Paper2.Nonlinear.DonorPackedFlat.intern_sound
@@ -155,3 +160,5 @@ end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_shared_topology
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_shared_replay
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_complete_frame
+
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.canonical_tie_control
