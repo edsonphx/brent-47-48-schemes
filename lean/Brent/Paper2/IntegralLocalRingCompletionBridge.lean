@@ -140,6 +140,11 @@ abbrev CenteredMarkedLocal := AmbientLocal ⧸ localizedEquations
 def localQuotient : AmbientLocal →+* CenteredMarkedLocal :=
   Ideal.Quotient.mk localizedEquations
 
+@[simp] theorem localQuotient_algebraMap (p : P) :
+    localQuotient (algebraMap P AmbientLocal p) =
+      algebraMap P CenteredMarkedLocal p := by
+  simp [localQuotient, CenteredMarkedLocal]
+
 theorem localizedEquations_le_maximal :
     localizedEquations ≤ maximalIdeal AmbientLocal := by
   rw [← Localization.AtPrime.map_eq_maximalIdeal]
@@ -403,7 +408,6 @@ theorem truncatedFiniteEquiv_symm_mk
   simp [finiteComparison, actualLevel, formalLevel, localizedRectangle,
     localizedEquations, localQuotient, polynomialRectangle,
     polynomialCoefficientIdeal, polynomialVariableIdeal,
-    centeredPolynomialEquiv, centeredPolynomialEval,
     truncatedFiniteEquiv_symm_mk,
     Ideal.quotEquivOfEq_mk, DoubleQuot.quotQuotEquivQuotSup_quotQuotMk,
     DoubleQuot.quotQuotEquivQuotSup_symm_quotQuotMk,
