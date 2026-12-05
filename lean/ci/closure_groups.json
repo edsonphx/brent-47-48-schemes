@@ -2383,5 +2383,9 @@
       "BrentAxiomAudit"
     ],
     "audits": []
-  }
+  },
+  {"name":"helios-rational-surface-1","targets":["Brent.Paper2.Early.Helios.Surface1"],"audits":["HeliosSurface1Audit"]},
+  {"name":"helios-rational-surface-2","targets":["Brent.Paper2.Early.Helios.Surface2"],"audits":["HeliosSurface2Audit"]},
+  {"name":"helios-rational-surface-3","targets":["Brent.Paper2.Early.Helios.Surface3"],"audits":["HeliosSurface3Audit"]},
+  {"name":"helios-rational-surface-4","targets":["Brent.Paper2.Early.Helios.Surface4"],"audits":["HeliosSurface4Audit"]}
 ]
