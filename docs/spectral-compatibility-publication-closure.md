@@ -1,4 +1,4 @@
-# SPECTRIX — publication obligations 40 and 47
+# Spectral compatibility — publication obligations 40 and 47
 
 Source checkpoint reviewed: 3c607778db1a05e5376972d8ee394009ba135a58.
 All additions are isolated; no production dependencies or compiler settings

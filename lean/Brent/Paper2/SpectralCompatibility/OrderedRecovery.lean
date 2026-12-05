@@ -5,7 +5,7 @@ import Brent.Paper2.DPS48Closure
 anchors of the original ordered core on the same actual local cover.
 The two factor vectors of a paired matrix are not the two manuscript
 anchors: those are the first two prescribed scalar coordinates. -/
-namespace Brent.Paper2.Spectrix.OrderedRecovery
+namespace Brent.Paper2.SpectralCompatibility.OrderedRecovery
 
 open Core Geometry
 open Geometry.AbsoluteMarkedSpectra Geometry.AbsoluteJointCover
@@ -131,4 +131,4 @@ theorem publication_ordered_recovery :
     aggregate_recovered C, C.strict, C.dimension⟩
 
 end
-end Brent.Paper2.Spectrix.OrderedRecovery
+end Brent.Paper2.SpectralCompatibility.OrderedRecovery

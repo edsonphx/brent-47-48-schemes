@@ -2712,11 +2712,11 @@
   {"name":"boss-originix-composed-a","targets":["Brent.Paper2.SourceProvenance.ComposedCatalogueA"],"audits":["ComposedSourceProvenanceAAudit"]},
   {"name":"boss-dimetrix-saturation","targets":["Brent.Paper2.Dimetrix.Saturation.Publication"],"audits":["RestrictedSaturationAudit"]},
   {"name":"boss-geometrix-regularity","targets":["Brent.Paper2.Caldrix.External.OpenRegular"],"audits":["MarkedGeometryRegularityAudit"]},
-  {"name":"spectrix-publication","targets":["Brent.Paper2.Spectrix.OrderedRecovery"],"audits":["SpectralCompatibilityPublicationAudit"]}
+  {"name":"spectral-compatibility-publication","targets":["Brent.Paper2.SpectralCompatibility.OrderedRecovery"],"audits":["SpectralCompatibilityPublicationAudit"]}
 ,
   {"name":"donor-packed-local-performance","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventFactoring","Brent.Paper2.Nonlinear.DonorPackedTactic","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedLocalPerformanceAudit"]},
   {"name":"geometrix-publication","targets":["Brent.Paper2.Caldrix.External.OpenKnownRank","Brent.Paper2.Caldrix.External.ModularMinimum"],"audits":["MarkedGeometryPublicationAudit"]},
   {"name":"finitrix-sixth-order-certificate","targets":["Brent.Paper2.Jetrix.ArchivePublication"],"audits":["FiniteJetCertificateAudit"]},
   {"name":"originix-catalogue-publication","targets":["Brent.Paper2.SourceProvenance.OriginalDPS48"],"audits":["SourceProvenanceCatalogueAudit"]},
-  {"name":"spectrix-full-field","targets":["Brent.Paper2.Spectrix.CubicIdealIdentity","Brent.Paper2.Spectrix.ProjectorTermBinding"],"audits":["SpectralCompatibilityFullFieldAudit"]}
+  {"name":"spectral-compatibility-full-field","targets":["Brent.Paper2.SpectralCompatibility.CubicIdealIdentity","Brent.Paper2.SpectralCompatibility.ProjectorTermBinding"],"audits":["SpectralCompatibilityFullFieldAudit"]}
 ]

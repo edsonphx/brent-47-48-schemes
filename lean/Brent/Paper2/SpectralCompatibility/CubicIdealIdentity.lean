@@ -1,10 +1,10 @@
-import Brent.Paper2.Spectrix.FullFieldCompatibility
+import Brent.Paper2.SpectralCompatibility.FullFieldCompatibility
 
 /-! The original full-field commutator numerators are exact multiples
 of the actual determinant cubic. The equalities below hold before
 imposing the cubic equation, including on rings with nilpotents.
 No new coefficient evaluation or rank certificate is required. -/
-namespace Brent.Paper2.Spectrix.CubicIdealIdentity
+namespace Brent.Paper2.SpectralCompatibility.CubicIdealIdentity
 
 open Nonlinear Nonlinear.Receiving
 open Nonlinear.MarkedDescentChart (gv generic_open)
@@ -206,4 +206,4 @@ theorem publication_cubic_compatibility :
   on_cubic (constants K cubic) (coord K cubic 0) (coord K cubic 1) (cubic_zero K cubic)
 
 end
-end Brent.Paper2.Spectrix.CubicIdealIdentity
+end Brent.Paper2.SpectralCompatibility.CubicIdealIdentity

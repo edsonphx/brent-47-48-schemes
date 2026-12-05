@@ -1,11 +1,11 @@
 import Brent.Paper2.Nonlinear.ActualDonorDivision
 import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsEta
 import Brent.Paper2.Nonlinear.DonorAlgebra
-import Brent.Paper2.Spectrix.FullFieldCompatibility
+import Brent.Paper2.SpectralCompatibility.FullFieldCompatibility
 
 /-! The manuscript's E1 and E2 with the original four slot weights,
 all matrix entries, and the actual right-product donor convention. -/
-namespace Brent.Paper2.Spectrix.DonorCorrectionBinding
+namespace Brent.Paper2.SpectralCompatibility.DonorCorrectionBinding
 
 open Nonlinear Nonlinear.Receiving
 open Nonlinear.Receiving.GraphReflection (GraphOpen)
@@ -165,4 +165,4 @@ theorem publication_donor_correction :
       original_Lrow generic_open.r original_etaDen⟩
 
 end
-end Brent.Paper2.Spectrix.DonorCorrectionBinding
+end Brent.Paper2.SpectralCompatibility.DonorCorrectionBinding

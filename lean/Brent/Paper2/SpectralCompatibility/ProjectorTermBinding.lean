@@ -1,9 +1,9 @@
-import Brent.Paper2.Spectrix.OrderedRecovery
+import Brent.Paper2.SpectralCompatibility.OrderedRecovery
 
 /-! Bind each individual polynomial projector to its recovered original
 ordered raw tensor term, before summing the two groups. The two
 anchor scalings and the rational reference weights cancel termwise. -/
-namespace Brent.Paper2.Spectrix.ProjectorTermBinding
+namespace Brent.Paper2.SpectralCompatibility.ProjectorTermBinding
 
 open Core
 open Geometry.AbsoluteMarkedSpectra Geometry.AbsoluteJointCover
@@ -90,4 +90,4 @@ theorem publication_projector_terms :
     rawSlice_projectors C⟩
 
 end
-end Brent.Paper2.Spectrix.ProjectorTermBinding
+end Brent.Paper2.SpectralCompatibility.ProjectorTermBinding

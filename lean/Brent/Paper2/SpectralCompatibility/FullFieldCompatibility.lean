@@ -4,7 +4,7 @@ import Brent.Paper2.DPS48Closure
 and the odd family to all three commutators of the original receiving
 matrices. No evaluation at the rank-witness point is substituted for
 a characteristic-zero field identity. -/
-namespace Brent.Paper2.Spectrix.FullFieldCompatibility
+namespace Brent.Paper2.SpectralCompatibility.FullFieldCompatibility
 
 open Nonlinear
 open Nonlinear.MarkedDescentChart Nonlinear.MarkedDescentFinal
@@ -62,4 +62,4 @@ theorem publication_receiving_compatibility :
       (full_generic_coefficients 0).2⟩
 
 end
-end Brent.Paper2.Spectrix.FullFieldCompatibility
+end Brent.Paper2.SpectralCompatibility.FullFieldCompatibility
