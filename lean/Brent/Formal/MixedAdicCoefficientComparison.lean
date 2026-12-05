@@ -188,6 +188,40 @@ theorem reduceRelations_compatible (f : A →+* B) (g : A →+* D)
     Ideal.Quotient.mk _ (MvPowerSeries.map g s)
   rw [relationTransition_mk, MvPowerSeries.map_map, hu]
 
+theorem rectangle_le (c : A) {m n : Nat} (h : m ≤ n) :
+    rectangle (σ:=σ) c n ≤ rectangle c m :=
+  sup_le (Ideal.pow_le_pow_right h) (Ideal.pow_le_pow_right h)
+
+/-- The centered-equation finite comparisons commute with the actual
+coefficient transition maps, including when the equation ideal is
+transported to a different coefficient ring. -/
+theorem finiteEquivRelations_compatible
+    (f : A →+* B) (g : A →+* D) (u : B →+* D)
+    (hf : Function.Surjective f) (hg : Function.Surjective g)
+    (hu : u.comp f = g) (L : Ideal (MvPowerSeries σ A))
+    (LB : Ideal (MvPowerSeries σ B)) (LD : Ideal (MvPowerSeries σ D))
+    (c : A) {m n : Nat} (h : m ≤ n)
+    (hc_n : RingHom.ker f = Ideal.span {c^n})
+    (hc_m : RingHom.ker g = Ideal.span {c^m})
+    (hL : LB.map (MvPowerSeries.map u) ≤ LD) :
+    (relationTransition u LB LD h hL).comp
+        (finiteEquivRelations f hf L c n hc_n).toRingHom =
+      (finiteEquivRelations g hg L c m hc_m).toRingHom.comp
+        (Ideal.Quotient.factor
+          (sup_le le_rfl (rectangle_le (σ:=σ) c h))) := by
+  apply RingHom.ext
+  intro z
+  obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective z
+  change relationTransition u LB LD h hL
+      (finiteEquivRelations f hf L c n hc_n (Ideal.Quotient.mk _ s)) =
+    finiteEquivRelations g hg L c m hc_m
+      (Ideal.Quotient.factor
+        (sup_le le_rfl (rectangle_le (σ:=σ) c h))
+        (Ideal.Quotient.mk _ s))
+  rw [finiteEquivRelations_mk, Ideal.Quotient.factor_mk,
+    finiteEquivRelations_mk]
+  exact reduceRelations_compatible f g u hu LB LD h hL s
+
 section Prime
 variable (p : Nat) [Fact p.Prime]
 
