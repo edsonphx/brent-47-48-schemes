@@ -5,7 +5,7 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 /-! Small residue calculus for arbitrary valuation subrings.
 This is independent of the large receiving-component machinery. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.Residue
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open scoped BigOperators
 variable {K : Type*} [Field K] (R : ValuationSubring K)
 

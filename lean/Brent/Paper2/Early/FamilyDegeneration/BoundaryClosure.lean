@@ -5,7 +5,7 @@ import Mathlib.Algebra.MvPolynomial.Rename
 of the actual symmetry-saturated families, expressed by vanishing
 polynomials in the original ordered Brent coordinates. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.BoundaryClosure
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.Invariants
 open Brent.Paper2.Early.FamilyDegeneration.ValuationFrame (Mat Integral)
 open Brent.Paper2.Early.FamilyDegeneration.Residue

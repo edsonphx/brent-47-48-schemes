@@ -1,4 +1,4 @@
-# CALDRIX: rational open-locus proof plan and quartet persistence
+# RESTRICTED_TANGENTS: rational open-locus proof plan and quartet persistence
 
 OpenQuartets proves the open-locus stationary-quartet injectivity candidate
 at each original rational mark. For a fixed mark the 72 certified

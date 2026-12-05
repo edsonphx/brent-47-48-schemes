@@ -6,7 +6,7 @@ Each certificate expresses every matrix unit as a Laurent-linear
 combination of the actual loops and their first product.
 This is stronger for the lattice argument than a sampled determinant. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.Frames
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open scoped BigOperators
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

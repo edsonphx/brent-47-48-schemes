@@ -1,4 +1,4 @@
-import Brent.Paper2.Vectrix.Trace.LwhOne
+import Brent.Paper2.SymmetryClassification.Trace.LwhOne
 import Brent.Paper2.Early.Catalogue18.PackedTable
 
 /-! Independent extraction of all three slices of lwh-laurent.npy from the
@@ -10,7 +10,7 @@ The snapshot contains a signed int64 array of shape (3,48,3,16).
 At t=1 each Laurent monomial evaluates to 1; evaluate the three stored
 slices by summation without any assumptions about a rank witness. -/
 namespace Brent.Paper2.Originix.Archived.LwhOne
-open Brent.Paper2.Early.Catalogue18 Brent.Paper2.Vectrix
+open Brent.Paper2.Early.Catalogue18 Brent.Paper2.SymmetryClassification
 
 def slice0 : Array Nat := #[
 19778261933876444467340067187523068890392967163214028131362280610758636810790756699062847375001055694208817187291264,
@@ -228,17 +228,17 @@ theorem evaluation_binding (s : Fin 48) : ∀ k : Fin 48,
     packed32 sourceRows s k.val = evaluatedEntry s k := by
   fin_cases s <;> decide +kernel
 
-theorem packed_binding : Brent.Paper2.Vectrix.LwhOne.rawRows = sourceRows := rfl
+theorem packed_binding : Brent.Paper2.SymmetryClassification.LwhOne.rawRows = sourceRows := rfl
 
 def sourceTable : Array Int := unpack32 sourceRows
 
-theorem table_binding : Brent.Paper2.Vectrix.LwhOne.table = sourceTable := by
-  rw [Brent.Paper2.Vectrix.LwhOne.table, packed_binding]
+theorem table_binding : Brent.Paper2.SymmetryClassification.LwhOne.table = sourceTable := by
+  rw [Brent.Paper2.SymmetryClassification.LwhOne.table, packed_binding]
 
 /-- Every coefficient of the stored Laurent evaluation is the corresponding
 literal manuscript coefficient in the original direct-output order. -/
 theorem coefficient_binding (s : Fin 48) (k : Fin 48) :
-    Brent.Paper2.Vectrix.LwhOne.table.getD (48*s.val+k.val) 0 = evaluatedEntry s k := by
+    Brent.Paper2.SymmetryClassification.LwhOne.table.getD (48*s.val+k.val) 0 = evaluatedEntry s k := by
   have hslt := s.isLt
   have hklt := k.isLt
   rw [table_binding, sourceTable, unpack32_getD _ _ (by omega)]

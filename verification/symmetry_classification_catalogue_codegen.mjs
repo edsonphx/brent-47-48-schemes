@@ -1,4 +1,4 @@
-// Generate independently replayable VECTRIX catalogue gauge and orbit
+// Generate independently replayable SYMMETRY_CLASSIFICATION catalogue gauge and orbit
 // witnesses. The emitted Lean checks are on the original packed table.
 export default function generate(name, source, target, gauge, scale, packedName, bindingName) {
   const mod=x=>((x%3)+3)%3, bit=Array.from({length:2304},(_,i)=>1n<<BigInt(i));
@@ -40,11 +40,11 @@ export default function generate(name, source, target, gauge, scale, packedName,
   require(dir.length===141,"orbit rank");let t=build(dir.map(i=>all[i]));require(t.piv.size===141,"selected orbit rank");
   const ordered=[...t.piv.entries()].sort((a,b)=>b[0]-a[0]),select=ordered.map(x=>x[1]),pivot=ordered.map(x=>x[0]),cover=Array(141).fill("none");select.forEach((i,j)=>cover[i]="some "+j);
   function encode(ops){let a=0n;for(let i=ops.length-1;i>=0;i--){let [k,c]=ops[i];a=(a<<14n)|BigInt(k+4096*c)}return "("+ops.length+", "+a+")"}
-  const ns="Brent.Paper2.Vectrix.Rank.CatalogueCert."+name,orig="Brent.Paper2.Early.Catalogue18."+name,dirpath="lean/Brent/Paper2/Vectrix/Rank/CatalogueCert/"+name;
+  const ns="Brent.Paper2.SymmetryClassification.Rank.CatalogueCert."+name,orig="Brent.Paper2.Early.Catalogue18."+name,dirpath="lean/Brent/Paper2/SymmetryClassification/Rank/CatalogueCert/"+name;
   const vec=a=>"!["+a.join(", ")+"]",arr=a=>" #["+a.join(", ")+"]";
   const mat=a=>"!!["+Array.from({length:4},(_,i)=>a.slice(4*i,4*i+4).join(", ")).join("; ")+"]";
   let data=[
-    "import Brent.Paper2.Vectrix.Rank.CatalogueBase",
+    "import Brent.Paper2.SymmetryClassification.Rank.CatalogueBase",
     "import "+orig,"",
     "namespace "+ns,
     "open Brent.PackedRank Brent.Paper2.RankWitness Brent.Paper2.Orbit Brent.Paper2.BinaryScheme",

@@ -1,4 +1,4 @@
-# CALDRIX: finite-field minimum external support candidate
+# RESTRICTED_TANGENTS: finite-field minimum external support candidate
 
 The sparse separating covectors at the original two marks use 32 and 36 nonzero entries respectively. Independent exact arithmetic from the pinned LWH, core basis, and external coefficients checked 144 orbit generators, four core directions, the curve derivative, and the external witness at each mark. The latter has pairing one and exactly sixteen external terms.
 

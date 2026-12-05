@@ -11,8 +11,8 @@ const pins = {
   "verification/dps48-external-curve-Q.json": "369900b9f6fb1a47892e5a563f595eeb119628ef",
   "verification/dps48-external-Q.json": "8eed5389d1b444dfcf056663260374146beb02b4",
   "verification/dps48-external-quarter-Q.json": "3fb8d2fd7d2bb7a928ef834f52d77377c53946a2",
-  "lean/Brent/Paper2/Caldrix/External/Data.lean": "04383984c934c653e764d177302127ab4c8606a7",
-  "lean/Brent/Paper2/Early/Helios/LwhData.lean": "22a3e003043973b15c4850a0530be43506b3a13f"
+  "lean/Brent/Paper2/RestrictedTangents/External/Data.lean": "04383984c934c653e764d177302127ab4c8606a7",
+  "lean/Brent/Paper2/Early/RationalFamilies/LwhData.lean": "22a3e003043973b15c4850a0530be43506b3a13f"
 };
 function require(ok, msg) { if (!ok) throw Error(msg); }
 function read(path) {
@@ -50,7 +50,7 @@ function readRows(content, name, fallback) {
   return Array.from({length:48},(_,s)=>rows.get(s)??fallback());
 }
 const data=readRows(inputs[files[3]].text,"coefficients",()=>[]);
-const binding=read("lean/Brent/Paper2/Caldrix/External/SourceBinding.lean");
+const binding=read("lean/Brent/Paper2/RestrictedTangents/External/SourceBinding.lean");
 const sourceCurve=readRows(binding.text,"curveRows",()=>[]);
 const sourceTwo=readRows(binding.text,"twoRows",()=>[]);
 const sourceQuarter=readRows(binding.text,"quarterRows",()=>[]);

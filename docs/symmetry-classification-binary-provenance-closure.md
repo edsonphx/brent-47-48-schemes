@@ -1,4 +1,4 @@
-# VECTRIX — binary representative provenance closure candidate
+# SYMMETRY_CLASSIFICATION — binary representative provenance closure candidate
 
 ## Independently verified evidence
 

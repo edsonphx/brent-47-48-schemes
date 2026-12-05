@@ -1,16 +1,16 @@
 import Brent.Paper2.Early.FamilyDegeneration.Coefficient
-import Brent.Paper2.Early.Helios.LwhData
+import Brent.Paper2.Early.RationalFamilies.LwhData
 
 /-! Actual cyclic loop polynomial table. The 49th word is the product
 of the first two loops, not an independent formal matrix. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.Frames
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open scoped BigOperators
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-def family := Brent.Paper2.Early.Helios.Lwh.family
+def family := Brent.Paper2.Early.RationalFamilies.Lwh.family
 
 def entry (k : Fin 16) : Entry :=
   (⟨k.val / 4, by omega⟩, ⟨k.val % 4, by omega⟩)

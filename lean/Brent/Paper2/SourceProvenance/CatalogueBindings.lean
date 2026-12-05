@@ -5,7 +5,7 @@ import Brent.Paper2.SourceProvenance.ComposedCatalogueA
 import Brent.Paper2.SourceProvenance.ComposedCatalogueB
 import Brent.Paper2.SourceProvenance.ComposedCatalogueC
 import Brent.Paper2.SourceProvenance.ComposedCatalogueD
-import Brent.Paper2.Vectrix.Classification
+import Brent.Paper2.SymmetryClassification.Classification
 
 /-! Literal upstream SMS coefficient correspondence for all seventeen
 SMS-backed rank-48 presentations in the manuscript's 21-presentation
@@ -41,7 +41,7 @@ inductive SMSPresentation
 
 theorem sms_presentation_count : Fintype.card SMSPresentation = 17 := by decide
 
-def toPresentation : SMSPresentation → Brent.Paper2.Vectrix.Presentation
+def toPresentation : SMSPresentation → Brent.Paper2.SymmetryClassification.Presentation
   | .T201_balanced => .T201_balanced
   | .T201 => .T201
   | .T202 => .T202
@@ -255,12 +255,12 @@ theorem all_source_coefficients (p : SMSPresentation)
 four-class classification, including its direct-output transpose and
 tensor-scale normalization. -/
 theorem manuscript_table_binding (p : SMSPresentation) :
-    Brent.Paper2.Vectrix.presentationTable (toPresentation p) =
+    Brent.Paper2.SymmetryClassification.presentationTable (toPresentation p) =
       ratCyc (cycRaw (rawTable p)) (tensorScale p) := by
   cases p <;> rfl
 
 theorem manuscript_class (p : SMSPresentation) :
-    Brent.Paper2.Vectrix.classCode (toPresentation p) = 0 := by
+    Brent.Paper2.SymmetryClassification.classCode (toPresentation p) = 0 := by
   cases p <;> rfl
 
 end Brent.Paper2.Originix

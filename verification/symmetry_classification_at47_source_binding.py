@@ -59,7 +59,7 @@ def main():
     require(all(v in (0,1) for v in values), "nonbinary input")
     rows = [[sum(values[(m*16+j)*47+s] << j for j in range(16))
              for m in range(3)] for s in range(47)]
-    source_lean = ROOT/"lean/Brent/Paper2/Vectrix/AT47Source.lean"
+    source_lean = ROOT/"lean/Brent/Paper2/SymmetryClassification/AT47Source.lean"
     table_lean = ROOT/"lean/Brent/Paper2/Data/AT47.lean"
     require([x for t in rows for x in t] == literal(source_lean, "cyclicRows"), "cyclic mask binding mismatch")
     direct = [(t[m] >> (4*j+i if m == 2 else 4*i+j)) & 1

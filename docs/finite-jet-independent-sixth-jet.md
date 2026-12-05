@@ -8,7 +8,7 @@ These are inherited Git blob identifiers; no fresh binary archive retrieval or r
 receipt is asserted by this commit.
 
 The candidate publication theorem is
-`Brent.Paper2.Jetrix.independent_sixth_order_certificate`.
+`Brent.Paper2.JetCertificate.independent_sixth_order_certificate`.
 The integer and rational tensor congruences are `archived_sixth_jet_int`
 and `archived_sixth_jet_rat`. They use the original integral point (target
 16 times matrix multiplication), ten original selected tangent rows, the

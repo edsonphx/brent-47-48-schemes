@@ -1,4 +1,4 @@
-import Brent.Paper2.Vectrix.Classification
+import Brent.Paper2.SymmetryClassification.Classification
 
 /-! Independent extraction from the authenticated DPS48 ambient archive.
 ambient-source.zip SHA-256 a59da6cf61e5e4d5d9feda5395cf30d18a4ae88848fb6fb291299251351915e8
@@ -128,12 +128,12 @@ def sourceRows : Array Nat := #[
 1205156215985891970487866293396327205428528231009316025308052452077324106027383899059866176221077878483429354536873343013543658154598665039598968322092573679321223633643663070780281386090344588927326603901183128263549070648556432423124472293457869256405520249532564604978239655278935777710881837686923082386368558576689683667264792778236375013759495825128013794497975681718336990059681026507894674296740600660578660246971425491519144402490359322441427355384676352
 ]
 
-theorem packed_binding : Brent.Paper2.Vectrix.AgarwalTwo.rawRows = sourceRows := rfl
+theorem packed_binding : Brent.Paper2.SymmetryClassification.AgarwalTwo.rawRows = sourceRows := rfl
 
-def sourceTable : Array Int := Brent.Paper2.Vectrix.unpack32 sourceRows
+def sourceTable : Array Int := Brent.Paper2.SymmetryClassification.unpack32 sourceRows
 
-theorem table_binding : Brent.Paper2.Vectrix.AgarwalTwo.table = sourceTable := by
-  rw [Brent.Paper2.Vectrix.AgarwalTwo.table, packed_binding]
+theorem table_binding : Brent.Paper2.SymmetryClassification.AgarwalTwo.table = sourceTable := by
+  rw [Brent.Paper2.SymmetryClassification.AgarwalTwo.table, packed_binding]
 
 end AgarwalTwo
 
@@ -193,12 +193,12 @@ def sourceRows : Array Nat := #[
 1205156216547086556676339601625208242614838580047258730159914425890568279618126955131004710339502744483520188326007548474037311518449448280459820190227868518908929647745061212167493019282796756466905787507932418511152217349804365280307185995339038380637543834701849071087447392885330755199009418993695399716580107421454432111659091197648673052818032809274971828032938227240838114319320121800067940150177986547376409199580955272285772233762379030906682795695800316
 ]
 
-theorem packed_binding : Brent.Paper2.Vectrix.AgarwalReplacement.rawRows = sourceRows := rfl
+theorem packed_binding : Brent.Paper2.SymmetryClassification.AgarwalReplacement.rawRows = sourceRows := rfl
 
-def sourceTable : Array Int := Brent.Paper2.Vectrix.unpack32 sourceRows
+def sourceTable : Array Int := Brent.Paper2.SymmetryClassification.unpack32 sourceRows
 
-theorem table_binding : Brent.Paper2.Vectrix.AgarwalReplacement.table = sourceTable := by
-  rw [Brent.Paper2.Vectrix.AgarwalReplacement.table, packed_binding]
+theorem table_binding : Brent.Paper2.SymmetryClassification.AgarwalReplacement.table = sourceTable := by
+  rw [Brent.Paper2.SymmetryClassification.AgarwalReplacement.table, packed_binding]
 
 end AgarwalReplacement
 

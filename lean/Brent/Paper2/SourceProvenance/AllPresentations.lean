@@ -9,7 +9,7 @@ scan or Laurent arrays. The NPZ aliases used here are exact ordered table
 identities, independently confirmed in the archive receipt. This is not a
 claim about unseen upstream publisher files or the rank-47 census. -/
 namespace Brent.Paper2.Originix.Archived
-open Brent.Paper2.Early.Catalogue18 Brent.Paper2.Vectrix
+open Brent.Paper2.Early.Catalogue18 Brent.Paper2.SymmetryClassification
 
 def table : Presentation → Array Int
   | .T201_balanced => Brent.Paper2.Originix.T201_balanced.sourceTable

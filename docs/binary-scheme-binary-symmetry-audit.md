@@ -39,7 +39,7 @@ Tomar Zenodo ZIP, and Zaru JSON URLs and SHA-256 digests. The checked binding is
 repository's frozen NPZ, not a fresh download from those upstream sources. No claim of
 independent upstream acquisition or of complete Kauers census validation is made.
 
-## Shared interface for HELIOS/PROMETHEUS
+## Shared interface for RATIONAL_FAMILIES/PROMETHEUS
 
 The finite symmetry interface is EquationSymmetry over arbitrary commutative rings:
 a variable permutation with a matching equation permutation, the exact ideal equality,

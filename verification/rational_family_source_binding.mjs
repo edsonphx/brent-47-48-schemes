@@ -8,7 +8,7 @@ import {resolve} from "node:path";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sourcePaths=["verification/rational12.json","verification/rational-chart2.json","verification/rational-chart3.json","verification/rational-chart4.json"];
-const leanPaths=["lean/Brent/Paper2/Early/Helios/LwhData.lean",...Array.from({length:4},(_,k)=>"lean/Brent/Paper2/Early/Helios/Chart"+(k+1)+"Data.lean")];
+const leanPaths=["lean/Brent/Paper2/Early/RationalFamilies/LwhData.lean",...Array.from({length:4},(_,k)=>"lean/Brent/Paper2/Early/RationalFamilies/Chart"+(k+1)+"Data.lean")];
 const pins={
   "verification/lwh-laurent.npy":"d8684b12334e95bba5ff2958c3bd6223e7ade258",
   [sourcePaths[0]]:"ef917ac53b7467e4c215a70b36a6904bb8ca4579",

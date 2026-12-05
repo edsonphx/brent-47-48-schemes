@@ -27,7 +27,7 @@ the nominal cube width drops from 655360 to 245760 bits. This is a reduction
 in integer operand width, not a measured time or peak RSS improvement.
 All original source data, node count, degrees, tensor entries, publication
 statements and axiom constraints are unchanged. Only the new audit-branch
-JETRIX replay layer is modified; release/base modules and caches are untouched.
+JET_CERTIFICATE replay layer is modified; release/base modules and caches are untouched.
 A build, actual time/RSS measurement and frozen-head kernel receipt remain
 outstanding. No compilation or CI was initiated.
 

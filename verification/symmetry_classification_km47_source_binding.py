@@ -58,7 +58,7 @@ def main():
             data = response.read()
     rows = decode(data)
     masks = [x for term in rows for x in term]
-    source_lean = ROOT/"lean/Brent/Paper2/Vectrix/KM47Source.lean"
+    source_lean = ROOT/"lean/Brent/Paper2/SymmetryClassification/KM47Source.lean"
     table_lean = ROOT/"lean/Brent/Paper2/Data/KM47.lean"
     require(masks == literal(source_lean, "cyclicRows"), "cyclic mask binding mismatch")
     direct = [(term[m] >> (4*j+i if m == 2 else 4*i+j)) & 1

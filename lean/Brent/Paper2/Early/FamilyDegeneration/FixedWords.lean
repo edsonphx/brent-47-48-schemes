@@ -1,13 +1,13 @@
 import Brent.Paper2.Early.FamilyDegeneration.ValuationFrame
-import Brent.Paper2.Early.Helios.Surface1Data
-import Brent.Paper2.Early.Helios.Surface2Data
-import Brent.Paper2.Early.Helios.Surface3Data
-import Brent.Paper2.Early.Helios.Surface4Data
+import Brent.Paper2.Early.RationalFamilies.Surface1Data
+import Brent.Paper2.Early.RationalFamilies.Surface2Data
+import Brent.Paper2.Early.RationalFamilies.Surface3Data
+import Brent.Paper2.Early.RationalFamilies.Surface4Data
 
 /-! Bind the fixed-word witnesses to the actual four surface supports,
 then transport their integrality through the actual cyclic action. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.FixedWords
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.Frames
 open Brent.Paper2.Early.FamilyDegeneration.ValuationFrame
 open Brent.Paper2.Early.Invariants

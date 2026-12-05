@@ -1,5 +1,5 @@
 // Run from the repository root: node verification/symmetry_classification_rank_generate.mjs
-// This generates only Vectrix-owned modular trace modules, never changes refs.
+// This generates only SymmetryClassification-owned modular trace modules, never changes refs.
 import fs from "node:fs";
 import path from "node:path";
 import generate from "./symmetry_classification_rank_codegen.mjs";
@@ -7,7 +7,7 @@ const data=JSON.parse(fs.readFileSync("verification/symmetry-classification-satu
 const wanted=process.argv.slice(2);
 for(const [name,record] of Object.entries(data)){
   if(wanted.length&&!wanted.includes(name))continue;
-  const source=fs.readFileSync("lean/Brent/Paper2/Vectrix/Trace/"+name+".lean","utf8");
+  const source=fs.readFileSync("lean/Brent/Paper2/SymmetryClassification/Trace/"+name+".lean","utf8");
   const rows=source.match(/def rawRows : Array Nat := #\[([\s\S]*?)\]/);
   if(!rows)throw Error("Missing rawRows");
   const raw=rows[1].match(/\d+/g).flatMap(s=>{

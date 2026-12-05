@@ -31,7 +31,7 @@ Reproducible checks (standard Node.js, fail closed on changed input blobs):
 - `node verification/rational_family_source_binding.mjs`
 
 The new Lean declaration
-`Brent.Paper2.Caldrix.External.SourceBinding.publication_external_coefficients`
+`Brent.Paper2.RestrictedTangents.External.SourceBinding.publication_external_coefficients`
 is a candidate for exact literal correspondence of all three external
 witness tables. It is included in the existing focused axiom audit.
 Its kernel elaboration is deliberately not claimed.

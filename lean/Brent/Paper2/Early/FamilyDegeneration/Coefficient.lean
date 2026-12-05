@@ -1,10 +1,10 @@
-import Brent.Paper2.Early.Helios.Coefficient
+import Brent.Paper2.Early.RationalFamilies.Coefficient
 import Mathlib.Tactic
 
 /-! Integer polynomial soundness shared by the rational-family certificates.
 No evaluation oracle or native decision procedure is used. -/
 namespace Brent.Paper2.Early.FamilyDegeneration
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open scoped BigOperators
 
 def monomial : ℕ → ℤ → Coeffs

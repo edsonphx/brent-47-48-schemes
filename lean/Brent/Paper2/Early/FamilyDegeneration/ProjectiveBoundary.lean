@@ -7,7 +7,7 @@ import Brent.Paper2.Early.FamilyDegeneration.LoopData
 criterion is exactly vanishing of all two-by-two coordinate wedges;
 no assumption about distinct individual coordinates is used. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.ProjectiveBoundary
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.PrimitiveChart (core modePair primCoord homCoord)
 open Brent.Paper2.Early.FamilyDegeneration.CrossTransport
 open Brent.Paper2.Early.FamilyDegeneration.ChartResidue (WedgeZero)
@@ -142,8 +142,8 @@ theorem core_separate (V : Fin 16 → Fin 3 → V16 F)
 
 /-- Actual LWH vectors, with the original (nontransposed) third mode. -/
 def base (t : F) : Table F :=
-  fun s m a => eval t (factor Brent.Paper2.Early.Helios.Lwh.family m
-    (PrimitiveChart.entry a) s)/eval t Brent.Paper2.Early.Helios.Lwh.family.den
+  fun s m a => eval t (factor Brent.Paper2.Early.RationalFamilies.Lwh.family m
+    (PrimitiveChart.entry a) s)/eval t Brent.Paper2.Early.RationalFamilies.Lwh.family.den
 
 theorem entry_eq (a : Fin 16) : PrimitiveChart.entry a = Frames.entry a := by
   fin_cases a <;> rfl

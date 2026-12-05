@@ -9,7 +9,7 @@ the principal fractional ideal argument: after dividing a gauge by
 that entry, integrality of conjugated matrix units recovers every entry
 of its inverse. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.ValuationFrame
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.Frames
 open scoped BigOperators
 

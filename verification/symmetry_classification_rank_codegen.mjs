@@ -1,8 +1,8 @@
-// Deterministic source generator for the VECTRIX packed rank certificates.
+// Deterministic source generator for the SYMMETRY_CLASSIFICATION packed rank certificates.
 // Inputs are the exact original stored 48*3*16 integer coefficients, and
 // the saturated kernel witness record. No generated claim is trusted:
 // the emitted Lean modules replay each source row, step, pivot and cover.
-export default function generateVectrixRank(name, raw, rec) {
+export default function generateSymmetryClassificationRank(name, raw, rec) {
   const scales = {LwhOne:512,AgarwalTwo:128,AgarwalReplacement:1024};
   const scale = scales[name];
   if (!scale || raw.length !== 2304 || rec.vectors.length !== 10) throw Error("input shape");
@@ -16,7 +16,7 @@ export default function generateVectrixRank(name, raw, rec) {
   function build(source,expected){let owners=new Map(),rows=[],ops=[],total=0;for(let i=0;i<source.length;i++){let v=source[i],ts=[];while(v[0]|v[1]){let j=(v[0]|v[1]).toString(2).length-1,z=bits[j];if(!owners.has(j)){owners.set(j,i);break}let a=owners.get(j),u=rows[a],c=val(v,z)*val(u,z)%3;assert(c===1||c===2,"scale");v=sub(v,u,c);ts.push([a,c])}rows.push(v);ops.push(ts);total+=ts.length}assert(owners.size===expected,"rank "+owners.size);let pairs=[...owners.entries()].sort((a,b)=>b[0]-a[0]),cover=Array(source.length).fill("none");pairs.forEach(([p,i],k)=>cover[i]="some "+k);return{rows,ops,pivot:pairs.map(x=>x[0]),select:pairs.map(x=>x[1]),cover,total}}
   function chunks(a,n){let result=[];for(let i=0;i<a.length;i+=n)result.push(a.slice(i,i+n));return result}
   function encodeOps(ops){let c=0n;for(let i=ops.length-1;i>=0;i--){let [a,v]=ops[i];c=(c<<14n)|BigInt(a+4096*v)}return "("+ops.length+", "+c+")"}
-  const arr=xs=>" #["+xs.join(", ")+"]",module="Brent.Paper2.Vectrix.Rank."+name,dir="lean/Brent/Paper2/Vectrix/Rank/"+name;
+  const arr=xs=>" #["+xs.join(", ")+"]",module="Brent.Paper2.SymmetryClassification.Rank."+name,dir="lean/Brent/Paper2/SymmetryClassification/Rank/"+name;
   const or=orbit(),j=build(jac(),2153),k=build(rec.orbit_generators.map(i=>pack(or[i])).concat(rec.vectors.map(v=>pack(v))),151);
   const dataFiles={},smallFiles={};
   const size=256;

@@ -6,7 +6,7 @@ two actual LWH endpoint label sets. Coefficient extraction is
 connected to the generic polynomial invariant, not substituted
 by a numerical determinant test. -/
 namespace Brent.Paper2.Early.FamilyDegeneration.EndpointDeterminants
-open Brent.Paper2.Early.Helios
+open Brent.Paper2.Early.RationalFamilies
 open Brent.Paper2.Early.FamilyDegeneration.Frames (family denominator_ne)
 open Brent.Paper2.Early.LwhInvariants
 open MvPolynomial
@@ -164,9 +164,9 @@ def mixedProductNum (a b c d : Fin 4 → Coeffs) : Coeffs :=
 
 theorem mixedProductNum_eval {K : Type*} [CommRing K] (t : K)
     (a b c d : Fin 4 → Coeffs) :
-    Brent.Paper2.Early.Helios.eval t (mixedProductNum a b c d) =
-      mixedProduct (fun i => Brent.Paper2.Early.Helios.eval t (a i)) (fun i => Brent.Paper2.Early.Helios.eval t (b i))
-        (fun i => Brent.Paper2.Early.Helios.eval t (c i)) (fun i => Brent.Paper2.Early.Helios.eval t (d i)) := by
+    Brent.Paper2.Early.RationalFamilies.eval t (mixedProductNum a b c d) =
+      mixedProduct (fun i => Brent.Paper2.Early.RationalFamilies.eval t (a i)) (fun i => Brent.Paper2.Early.RationalFamilies.eval t (b i))
+        (fun i => Brent.Paper2.Early.RationalFamilies.eval t (c i)) (fun i => Brent.Paper2.Early.RationalFamilies.eval t (d i)) := by
   simp only [mixedProductNum, mixedProduct, eval_sumCoeffs]
   apply Finset.sum_congr rfl
   intro i hi
@@ -176,13 +176,13 @@ theorem mixedProductNum_eval {K : Type*} [CommRing K] (t : K)
   intro k hk
   apply Finset.sum_congr rfl
   intro l hl
-  split_ifs <;> simp [eval_mul,Brent.Paper2.Early.Helios.eval]
+  split_ifs <;> simp [eval_mul,Brent.Paper2.Early.RationalFamilies.eval]
 
 def mixedNum (c : Fin 2) (m : Fin 3) : Coeffs :=
   add (sub (sub (add (add (sub (sub (add (add (sub (sub (add (add (sub (sub (add (add (sub (sub (add (add (sub (sub (mixedProductNum (fun s => cyclicFactor family m 0 0 (labels c s)) (fun s => cyclicFactor family m 1 1 (labels c s)) (fun s => cyclicFactor family m 2 2 (labels c s)) (fun s => cyclicFactor family m 3 3 (labels c s))) (mixedProductNum (fun s => cyclicFactor family m 0 0 (labels c s)) (fun s => cyclicFactor family m 1 1 (labels c s)) (fun s => cyclicFactor family m 2 3 (labels c s)) (fun s => cyclicFactor family m 3 2 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 0 (labels c s)) (fun s => cyclicFactor family m 1 2 (labels c s)) (fun s => cyclicFactor family m 2 1 (labels c s)) (fun s => cyclicFactor family m 3 3 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 0 (labels c s)) (fun s => cyclicFactor family m 1 2 (labels c s)) (fun s => cyclicFactor family m 2 3 (labels c s)) (fun s => cyclicFactor family m 3 1 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 0 (labels c s)) (fun s => cyclicFactor family m 1 3 (labels c s)) (fun s => cyclicFactor family m 2 1 (labels c s)) (fun s => cyclicFactor family m 3 2 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 0 (labels c s)) (fun s => cyclicFactor family m 1 3 (labels c s)) (fun s => cyclicFactor family m 2 2 (labels c s)) (fun s => cyclicFactor family m 3 1 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 1 (labels c s)) (fun s => cyclicFactor family m 1 0 (labels c s)) (fun s => cyclicFactor family m 2 2 (labels c s)) (fun s => cyclicFactor family m 3 3 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 1 (labels c s)) (fun s => cyclicFactor family m 1 0 (labels c s)) (fun s => cyclicFactor family m 2 3 (labels c s)) (fun s => cyclicFactor family m 3 2 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 1 (labels c s)) (fun s => cyclicFactor family m 1 2 (labels c s)) (fun s => cyclicFactor family m 2 0 (labels c s)) (fun s => cyclicFactor family m 3 3 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 1 (labels c s)) (fun s => cyclicFactor family m 1 2 (labels c s)) (fun s => cyclicFactor family m 2 3 (labels c s)) (fun s => cyclicFactor family m 3 0 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 1 (labels c s)) (fun s => cyclicFactor family m 1 3 (labels c s)) (fun s => cyclicFactor family m 2 0 (labels c s)) (fun s => cyclicFactor family m 3 2 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 1 (labels c s)) (fun s => cyclicFactor family m 1 3 (labels c s)) (fun s => cyclicFactor family m 2 2 (labels c s)) (fun s => cyclicFactor family m 3 0 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 2 (labels c s)) (fun s => cyclicFactor family m 1 0 (labels c s)) (fun s => cyclicFactor family m 2 1 (labels c s)) (fun s => cyclicFactor family m 3 3 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 2 (labels c s)) (fun s => cyclicFactor family m 1 0 (labels c s)) (fun s => cyclicFactor family m 2 3 (labels c s)) (fun s => cyclicFactor family m 3 1 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 2 (labels c s)) (fun s => cyclicFactor family m 1 1 (labels c s)) (fun s => cyclicFactor family m 2 0 (labels c s)) (fun s => cyclicFactor family m 3 3 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 2 (labels c s)) (fun s => cyclicFactor family m 1 1 (labels c s)) (fun s => cyclicFactor family m 2 3 (labels c s)) (fun s => cyclicFactor family m 3 0 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 2 (labels c s)) (fun s => cyclicFactor family m 1 3 (labels c s)) (fun s => cyclicFactor family m 2 0 (labels c s)) (fun s => cyclicFactor family m 3 1 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 2 (labels c s)) (fun s => cyclicFactor family m 1 3 (labels c s)) (fun s => cyclicFactor family m 2 1 (labels c s)) (fun s => cyclicFactor family m 3 0 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 3 (labels c s)) (fun s => cyclicFactor family m 1 0 (labels c s)) (fun s => cyclicFactor family m 2 1 (labels c s)) (fun s => cyclicFactor family m 3 2 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 3 (labels c s)) (fun s => cyclicFactor family m 1 0 (labels c s)) (fun s => cyclicFactor family m 2 2 (labels c s)) (fun s => cyclicFactor family m 3 1 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 3 (labels c s)) (fun s => cyclicFactor family m 1 1 (labels c s)) (fun s => cyclicFactor family m 2 0 (labels c s)) (fun s => cyclicFactor family m 3 2 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 3 (labels c s)) (fun s => cyclicFactor family m 1 1 (labels c s)) (fun s => cyclicFactor family m 2 2 (labels c s)) (fun s => cyclicFactor family m 3 0 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 3 (labels c s)) (fun s => cyclicFactor family m 1 2 (labels c s)) (fun s => cyclicFactor family m 2 0 (labels c s)) (fun s => cyclicFactor family m 3 1 (labels c s)))) (mixedProductNum (fun s => cyclicFactor family m 0 3 (labels c s)) (fun s => cyclicFactor family m 1 2 (labels c s)) (fun s => cyclicFactor family m 2 1 (labels c s)) (fun s => cyclicFactor family m 3 0 (labels c s)))
 
 theorem mixedNum_eval {K : Type*} [CommRing K] (t : K) (c : Fin 2) (m : Fin 3) :
-    Brent.Paper2.Early.Helios.eval t (mixedNum c m) =
+    Brent.Paper2.Early.RationalFamilies.eval t (mixedNum c m) =
       mixed4 (fun s => pEval t (fun i j => cyclicFactor family m i j (labels c s))) := by
   simp only [mixedNum, mixed4, eval_add, eval_sub, mixedProductNum_eval, pEval]
 
@@ -204,22 +204,22 @@ def table {K : Type*} [Field K] (t : K) (c : Fin 2) (s : Fin 4) (m : Fin 3) :
     Matrix (Fin 4) (Fin 4) K := cyclicPoint family t (labels c s) m
 
 theorem modeIdentity {K : Type*} [Field K] (t : K) (c : Fin 2) (m : Fin 3)
-    (hd : Brent.Paper2.Early.Helios.eval t family.den ≠ 0) :
-    (Brent.Paper2.Early.Helios.eval t family.den)^4 * coef squarefree (fun s => table t c s m) Finset.univ =
-      Brent.Paper2.Early.Helios.eval t (certificate c m) := by
+    (hd : Brent.Paper2.Early.RationalFamilies.eval t family.den ≠ 0) :
+    (Brent.Paper2.Early.RationalFamilies.eval t family.den)^4 * coef squarefree (fun s => table t c s m) Finset.univ =
+      Brent.Paper2.Early.RationalFamilies.eval t (certificate c m) := by
   have h := equal_sound t _ _ (modeChecks c m)
   rw [mixedNum_eval] at h
   have e : (fun s => pEval t (fun i j => cyclicFactor family m i j (labels c s))) =
-      (fun s => Brent.Paper2.Early.Helios.eval t family.den • table t c s m) := by
+      (fun s => Brent.Paper2.Early.RationalFamilies.eval t family.den • table t c s m) := by
     funext s
     exact numerator_matrix family t (labels c s) m hd
   rw [e,mixed4_smul,← coeff_det4] at h
   exact h
 
 theorem productIdentity {K : Type*} [Field K] (t : K) (c : Fin 2)
-    (hd : Brent.Paper2.Early.Helios.eval t family.den ≠ 0) :
-    (Brent.Paper2.Early.Helios.eval t family.den)^12 * invariant squarefree Finset.univ (table t c) =
-      Brent.Paper2.Early.Helios.eval t (certificate c 0) * Brent.Paper2.Early.Helios.eval t (certificate c 1) * Brent.Paper2.Early.Helios.eval t (certificate c 2) := by
+    (hd : Brent.Paper2.Early.RationalFamilies.eval t family.den ≠ 0) :
+    (Brent.Paper2.Early.RationalFamilies.eval t family.den)^12 * invariant squarefree Finset.univ (table t c) =
+      Brent.Paper2.Early.RationalFamilies.eval t (certificate c 0) * Brent.Paper2.Early.RationalFamilies.eval t (certificate c 1) * Brent.Paper2.Early.RationalFamilies.eval t (certificate c 2) := by
   rw [invariant, Fin.prod_univ_three]
   rw [← modeIdentity t c 0 hd, ← modeIdentity t c 1 hd, ← modeIdentity t c 2 hd]
   ring
@@ -229,9 +229,9 @@ theorem endpoint_zero {K : Type*} [Field K] (t : K) (ht : t ≠ 0) (h2 : (2 : K)
   have hd := denominator_ne t ht h2
   apply mul_left_cancel₀ (pow_ne_zero 12 hd)
   rw [productIdentity t 0 hd]
-  change Brent.Paper2.Early.Helios.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 4 (-131072)) * Brent.Paper2.Early.Helios.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 4 16384) *
-    Brent.Paper2.Early.Helios.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 2 (-64)) = (Brent.Paper2.Early.Helios.eval t [0,8])^12 * (2/t^2)
-  simp only [eval_monomial, Brent.Paper2.Early.Helios.eval, Int.cast_zero, Int.cast_ofNat, Int.cast_neg,
+  change Brent.Paper2.Early.RationalFamilies.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 4 (-131072)) * Brent.Paper2.Early.RationalFamilies.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 4 16384) *
+    Brent.Paper2.Early.RationalFamilies.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 2 (-64)) = (Brent.Paper2.Early.RationalFamilies.eval t [0,8])^12 * (2/t^2)
+  simp only [eval_monomial, Brent.Paper2.Early.RationalFamilies.eval, Int.cast_zero, Int.cast_ofNat, Int.cast_neg,
     mul_zero, add_zero, zero_add]
   field_simp [ht] <;> ring
 
@@ -240,9 +240,9 @@ theorem endpoint_infinity {K : Type*} [Field K] (t : K) (ht : t ≠ 0) (h2 : (2 
   have hd := denominator_ne t ht h2
   apply mul_left_cancel₀ (pow_ne_zero 12 hd)
   rw [productIdentity t 1 hd]
-  change Brent.Paper2.Early.Helios.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 4 131072) * Brent.Paper2.Early.Helios.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 5 (-262144)) *
-    Brent.Paper2.Early.Helios.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 5 (-1024)) = (Brent.Paper2.Early.Helios.eval t [0,8])^12 * (512*t^2)
-  simp only [eval_monomial, Brent.Paper2.Early.Helios.eval, Int.cast_zero, Int.cast_ofNat, Int.cast_neg,
+  change Brent.Paper2.Early.RationalFamilies.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 4 131072) * Brent.Paper2.Early.RationalFamilies.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 5 (-262144)) *
+    Brent.Paper2.Early.RationalFamilies.eval t (Brent.Paper2.Early.FamilyDegeneration.monomial 5 (-1024)) = (Brent.Paper2.Early.RationalFamilies.eval t [0,8])^12 * (512*t^2)
+  simp only [eval_monomial, Brent.Paper2.Early.RationalFamilies.eval, Int.cast_zero, Int.cast_ofNat, Int.cast_neg,
     mul_zero, add_zero, zero_add]
   ring
 
