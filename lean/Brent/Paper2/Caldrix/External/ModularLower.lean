@@ -82,8 +82,7 @@ theorem scalePart_stationary (p : IntPoint) (g : Gauge) (v : Ambient)
     (F : Finset (Fin 48)) (hv : stationary F v) :
     stationary F (scalePart p g v) := by
   intro x hx
-  change (∑ z : ScalingIndex,
-    v (gaugeCoord g z) * scalingVector p g z x) = 0
+  simp only [scalePart,Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
   apply Finset.sum_eq_zero
   intro z _
   by_cases hz : z.1 ∈ F
