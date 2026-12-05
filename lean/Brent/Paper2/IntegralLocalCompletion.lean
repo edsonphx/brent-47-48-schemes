@@ -189,6 +189,48 @@ def centeredPolynomialEquation
     IntegralPolynomial :=
   centeredPolynomialEval q (equation Integral.R0 Vertex Term48 e.1 e.2.1 e.2.2)
 
+/-- The inverse translation of the centered polynomial coordinates. -/
+def uncenteredPolynomialEval (q : Decomposition Integral.R0 Vertex Term48) :
+    IntegralPolynomial →+* IntegralPolynomial :=
+  MvPolynomial.eval₂Hom (MvPolynomial.C : Integral.R0 →+* IntegralPolynomial)
+    (fun x => MvPolynomial.C (-q.coordinates x) + MvPolynomial.X x)
+
+theorem uncentered_comp_centered (q : Decomposition Integral.R0 Vertex Term48) :
+    (uncenteredPolynomialEval q).comp (centeredPolynomialEval q) =
+      RingHom.id IntegralPolynomial := by
+  apply MvPolynomial.ringHom_ext
+  · intro a
+    simp [uncenteredPolynomialEval, centeredPolynomialEval]
+  · intro x
+    simp [uncenteredPolynomialEval, centeredPolynomialEval]
+    ring
+
+theorem centered_comp_uncentered (q : Decomposition Integral.R0 Vertex Term48) :
+    (centeredPolynomialEval q).comp (uncenteredPolynomialEval q) =
+      RingHom.id IntegralPolynomial := by
+  apply MvPolynomial.ringHom_ext
+  · intro a
+    simp [uncenteredPolynomialEval, centeredPolynomialEval]
+  · intro x
+    simp [uncenteredPolynomialEval, centeredPolynomialEval]
+    ring
+
+def centeredPolynomialEquiv (q : Decomposition Integral.R0 Vertex Term48) :
+    IntegralPolynomial ≃+* IntegralPolynomial :=
+  RingEquiv.ofBijective (centeredPolynomialEval q) ⟨
+    (fun x y hxy => by
+      have hh := congrArg (uncenteredPolynomialEval q) hxy
+      have hleft (z : IntegralPolynomial) :
+          uncenteredPolynomialEval q (centeredPolynomialEval q z) = z := by
+        have := congrArg (fun f => f z) (uncentered_comp_centered q)
+        simpa [RingHom.comp_apply] using this
+      rw [hleft x, hleft y] at hh
+      exact hh),
+    (fun y => by
+      refine ⟨uncenteredPolynomialEval q y, ?_⟩
+      have := congrArg (fun f => f y) (centered_comp_uncentered q)
+      simpa [RingHom.comp_apply] using this)⟩
+
 def centeredPolynomialIdeal (q : Decomposition Integral.R0 Vertex Term48) :
     Ideal IntegralPolynomial :=
   Ideal.span (Set.range (centeredPolynomialEquation q))
@@ -214,6 +256,12 @@ theorem centeredPolynomialEquation_coe
     polyToSeries (centeredPolynomialEquation q e) =
         eqAt q e := by
   rw [centeredPolynomialEquation, centeredPolynomialEval_coe]
+  rfl
+
+theorem centeredPolynomialIdeal_eq_map (q : Decomposition Integral.R0 Vertex Term48) :
+    centeredPolynomialIdeal q =
+      (Brent.brentIdeal Integral.R0 Vertex Term48).map (centeredPolynomialEval q) := by
+  rw [centeredPolynomialIdeal, Brent.brentIdeal, Ideal.map_span, ← Set.range_comp]
   rfl
 
 theorem centeredPolynomialIdeal_map
