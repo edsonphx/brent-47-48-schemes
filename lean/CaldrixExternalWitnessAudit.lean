@@ -1,10 +1,10 @@
-import Brent.Paper2.Caldrix.External.Certificate
+import Brent.Paper2.Caldrix.External.RationalMinimum
 import Brent.Paper2.Caldrix.External.QuartetCover
 import Brent.Paper2.Caldrix.Transverse.KnownSpace
 
-/-! Separate the support-attainment witness from the combinatorial
-lower-bound bridge. The latter still takes the actual stationary-quartet
-span implication as a premise; this is not yet a minimum-support theorem. -/
+/-! Source-level certificate and audit entry points for the marked rational
+minimum-support theorem, and the modular lower bound. The full finite-field
+attainment and rational-open-locus statement remain separate obligations. -/
 #print axioms Brent.Paper2.Caldrix.External.tangent_all
 #print axioms Brent.Paper2.Caldrix.External.tangent_two
 #print axioms Brent.Paper2.Caldrix.External.tangent_quarter
@@ -26,3 +26,7 @@ span implication as a premise; this is not yet a minimum-support theorem. -/
 #print axioms Brent.Paper2.Caldrix.Transverse.Two.external_outside
 #print axioms Brent.Paper2.Caldrix.Transverse.quarter_orbit_rank
 #print axioms Brent.Paper2.Caldrix.Transverse.two_orbit_rank
+
+#print axioms Brent.Paper2.Caldrix.External.rational_minimum_external_support
+#print axioms Brent.Paper2.Caldrix.External.QuarterLower.lower_bound
+#print axioms Brent.Paper2.Caldrix.External.TwoLower.lower_bound
