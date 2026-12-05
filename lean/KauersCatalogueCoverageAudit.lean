@@ -27,3 +27,13 @@ import Brent.Paper2.SourceProvenance.Kauers.CatalogueSnapshot
 #print axioms Brent.Paper2.CatalogueExtension.x47_normalized_extension
 #print axioms Brent.Paper2.CatalogueExtension.x47_ordered_extension
 #print axioms Brent.Paper2.CatalogueExtension.original47Coverage
+
+#print axioms Brent.Paper2.CatalogueExtension.directory47Table_eq_point
+#print axioms Brent.Paper2.CatalogueExtension.point_cyclic_mask
+#print axioms Brent.Paper2.CatalogueExtension.original47_source_mask
+#print axioms Brent.Paper2.CatalogueExtension.original47_source_literal
+#print axioms Brent.Paper2.CatalogueExtension.original47SourceCoverage
+#print axioms Brent.Paper2.CatalogueExtension.original47_source_integral_geometry
+#print axioms Brent.Paper2.CatalogueExtension.original47_source_no_lift
+#print axioms Brent.Paper2.CatalogueExtension.x47_ordered_no_lift
+#print axioms Brent.Paper2.CatalogueExtension.x47_normalized_no_lift
