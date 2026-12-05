@@ -532,12 +532,12 @@ def centeredFormalFiniteEquiv (n : Nat) :
   have hseries := centeredK_seriesIdeal n
   exact
     (Ideal.quotEquivOfEq hC).trans
-      ((Ideal.quotQuotEquivQuotSup
+      ((DoubleQuot.quotQuotEquivQuotSup
         (centeredPolynomialIdeal Integral.dpsR0) (markIdeal^n)).trans
         ((Ideal.quotEquivOfEq hpoly.symm).trans
           ((TruncatedPolynomialComparison.finiteEquivOf centeredK n).symm.trans
             ((Ideal.quotEquivOfEq hseries).trans
-              ((Ideal.quotQuotEquivQuotSup
+              ((DoubleQuot.quotQuotEquivQuotSup
                 (idealAt Integral.dpsR0)
                 ((IsLocalRing.maximalIdeal IntegralSeries)^n)).symm.trans
                   (Ideal.quotEquivOfEq hQ).symm)))))
@@ -755,11 +755,11 @@ def centeredFiniteComparison
         idealAt (q.map f) ⊔ mX (Variable Vertex Term48) B^n := by
     rw [idealAt_map]
   exact
-    (Ideal.quotQuotEquivQuotSup (idealAt q)
+    (DoubleQuot.quotQuotEquivQuotSup (idealAt q)
       (rectangle (σ:=Variable Vertex Term48) c n)).trans
       ((finiteEquivRelations f hf (idealAt q) c n hc).trans
         ((Ideal.quotEquivOfEq hL).trans
-          (Ideal.quotQuotEquivQuotSup
+          (DoubleQuot.quotQuotEquivQuotSup
             (idealAt (q.map f)) (mX (Variable Vertex Term48) B^n)).symm))
 
 @[simp] theorem centeredFiniteComparison_mk
@@ -787,10 +787,10 @@ def centeredTransition
         (Ideal.Quotient.mk (idealAt qB))) →+*
       (AhatAt qD ⧸ (mX (Variable Vertex Term48) D^m).map
         (Ideal.Quotient.mk (idealAt qD))) :=
-  (Ideal.quotQuotEquivQuotSup (idealAt qD)
+  (DoubleQuot.quotQuotEquivQuotSup (idealAt qD)
       (mX (Variable Vertex Term48) D^m)).symm.toRingHom.comp
     ((relationTransition u (idealAt qB) (idealAt qD) h hL).comp
-      (Ideal.quotQuotEquivQuotSup (idealAt qB)
+      (DoubleQuot.quotQuotEquivQuotSup (idealAt qB)
         (mX (Variable Vertex Term48) B^n)).toRingHom)
 
 def rectangleTransition
