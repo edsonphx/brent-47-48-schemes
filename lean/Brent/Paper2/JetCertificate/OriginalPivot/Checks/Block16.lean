@@ -1,4 +1,5 @@
 import Brent.Paper2.JetCertificate.OriginalPivot.Witness
+import Brent.Paper2.JetCertificate.OriginalPivot.Checks.Block00
 
 namespace Brent.Paper2.JetCertificate.OriginalPivot
 open Brent
@@ -59,9 +60,28 @@ private theorem check12 : ∀ r : Fin 8,
     checkRow 3 source witness (Fin.ofNat 2153 (2144+r.val)) = true := by
   decide +kernel
 
-private theorem check13 : ∀ r : Fin 8,
-    checkRow 3 source witness (Fin.ofNat 2153 (2152+r.val)) = true := by
+-- One new row remains. Reuse the first seven already checked rows
+-- for the wraparound required by the public block interface.
+private theorem checkLast :
+    checkRow 3 source witness (Fin.ofNat 2153 2152) = true := by
   decide +kernel
+
+private theorem check13 (r : Fin 8) :
+    checkRow 3 source witness (Fin.ofNat 2153 (2152+r.val)) = true := by
+  have hr := r.isLt
+  by_cases h : r.val = 0
+  · rw [h]
+    exact checkLast
+  · let t : Fin 8 := ⟨r.val-1, by omega⟩
+    have he : Fin.ofNat 2153 (2152+r.val) =
+        Fin.ofNat 2153 (r.val-1) := by
+      apply Fin.ext
+      change (2152+r.val)%2153 = (r.val-1)%2153
+      omega
+    have ht := checkedBlock0 (0 : Fin 16) t
+    change checkRow 3 source witness (Fin.ofNat 2153 (r.val-1)) = true at ht
+    rw [he]
+    exact ht
 
 theorem checkedBlock16 (j : Fin 14) (r : Fin 8) :
     checkRow 3 source witness (Fin.ofNat 2153 (2048+8*j.val+r.val)) = true := by

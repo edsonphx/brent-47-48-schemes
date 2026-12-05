@@ -1,4 +1,4 @@
-import Brent.Paper2.JetCertificate.OriginalGaugeData
+import Brent.Paper2.JetCertificate.OriginalGaugeIndices
 import Brent.Paper2.Rank.Original
 import Brent.Paper2.OriginalJacobian
 import Brent.Paper2.PackedRightInverse
@@ -552,9 +552,25 @@ private theorem colForward_15 : ∀ j : Fin 128,
     colForward (Fin.ofNat 2153 (1920+j.val)) = true := by
   decide +kernel
 
-private theorem colForward_16 : ∀ j : Fin 128,
+-- Check only the 105 new indices. The wrapped suffix is already
+-- certified in block zero.
+private theorem colForward_tail : ∀ j : Fin 105,
     colForward (Fin.ofNat 2153 (2048+j.val)) = true := by
   decide +kernel
+
+private theorem colForward_16 (j : Fin 128) :
+    colForward (Fin.ofNat 2153 (2048+j.val)) = true := by
+  have hj := j.isLt
+  by_cases h : j.val < 105
+  · exact colForward_tail ⟨j.val,h⟩
+  · let r : Fin 128 := ⟨j.val-105, by omega⟩
+    have he : Fin.ofNat 2153 (2048+j.val) =
+        Fin.ofNat 2153 (0+r.val) := by
+      apply Fin.ext
+      change (2048+j.val)%2153 = (0+(j.val-105))%2153
+      omega
+    rw [he]
+    exact colForward_0 r
 
 theorem colForward_checked : ∀ i, colForward i = true := by
   apply RightInverse.all_of_blocks128 _ 17 (by decide)
@@ -642,9 +658,25 @@ private theorem eqForward_15 : ∀ j : Fin 128,
     eqForward (Fin.ofNat 2153 (1920+j.val)) = true := by
   decide +kernel
 
-private theorem eqForward_16 : ∀ j : Fin 128,
+-- Check only the 105 new indices. The wrapped suffix is already
+-- certified in block zero.
+private theorem eqForward_tail : ∀ j : Fin 105,
     eqForward (Fin.ofNat 2153 (2048+j.val)) = true := by
   decide +kernel
+
+private theorem eqForward_16 (j : Fin 128) :
+    eqForward (Fin.ofNat 2153 (2048+j.val)) = true := by
+  have hj := j.isLt
+  by_cases h : j.val < 105
+  · exact eqForward_tail ⟨j.val,h⟩
+  · let r : Fin 128 := ⟨j.val-105, by omega⟩
+    have he : Fin.ofNat 2153 (2048+j.val) =
+        Fin.ofNat 2153 (0+r.val) := by
+      apply Fin.ext
+      change (2048+j.val)%2153 = (0+(j.val-105))%2153
+      omega
+    rw [he]
+    exact eqForward_0 r
 
 theorem eqForward_checked : ∀ i, eqForward i = true := by
   apply RightInverse.all_of_blocks128 _ 17 (by decide)
@@ -981,8 +1013,14 @@ theorem mapEq_iff (j : Nat) (i : PIdx) :
     have he : eqSlot (eqNum i) = i.val := of_decide_eq_true (eqForward_checked i)
     simpa [mapEq, (eqNum i).isLt] using he
 
-def remap (xs : SparseRow.Row) : SparseRow.Row :=
-  xs.map fun p => (mapEq p.1,p.2)
+/-- Restrict and renumber in one pass. Entries outside the selected
+minor are never allocated in the restricted sparse row. The exact
+integer coefficient lemma below also covers repeated input indices. -/
+def remap : SparseRow.Row → SparseRow.Row
+  | [] => []
+  | (i,c) :: xs =>
+      let k := mapEq i
+      if k < 2153 then (k,c) :: remap xs else remap xs
 
 theorem remap_coefficient (xs : SparseRow.Row) (j : PIdx) :
     SparseRow.coefficient j.val (remap xs) =
@@ -991,11 +1029,19 @@ theorem remap_coefficient (xs : SparseRow.Row) (j : PIdx) :
   | nil => rfl
   | cons p xs ih =>
     rcases p with ⟨i,c⟩
-    change (if mapEq i = j.val then c else 0) +
-      SparseRow.coefficient j.val (remap xs) =
+    change SparseRow.coefficient j.val
+      (if mapEq i < 2153 then (mapEq i,c) :: remap xs else remap xs) =
       (if i = (eqNum j).val then c else 0) +
         SparseRow.coefficient (eqNum j).val xs
-    rw [mapEq_iff,ih]
+    by_cases hk : mapEq i < 2153
+    · rw [if_pos hk]
+      simp only [SparseRow.coefficient, mapEq_iff, ih]
+    · have hne : i ≠ (eqNum j).val := by
+        intro he
+        apply hk
+        rw [(mapEq_iff i j).2 he]
+        exact j.isLt
+      rw [if_neg hk, ih, if_neg hne, zero_add]
 
 def source (i : PIdx) : SparseRow.Row := remap (dpsOriginal (colNum i))
 

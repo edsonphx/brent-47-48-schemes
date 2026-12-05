@@ -48,14 +48,24 @@ theorem word_mask_zero (d : Degree) (hd : 2 ≤ d.val)
     have := i.isLt
     omega
   have hshape := archived_layout d hd (i.val/128) hblock
+  have hp : decide (a.size = min 128 ((words d.val).length - 128*(i.val/128))) = true ∧
+      a.all (fun row => decide (row.size = 6) &&
+        row.all (fun w => decide (w < 2^(384 * storageWidth d.val)))) = true :=
+    Bool.and_eq_true_iff.mp hshape
   have hs : a.size = min 128 ((words d.val).length - 128*(i.val/128)) :=
-    of_decide_eq_true (Bool.and_eq_true_iff.mp hshape).1
+    of_decide_eq_true hp.1
   have hr : i.val%128 < a.size := by
     rw [hs]
     have := i.isLt
-    apply lt_min <;> omega
+    apply lt_min
+    · omega
+    · omega
   let row := a[i.val%128]'hr
   have h := allBlocksChecked d hd (i.val/128) hblock
+  change (a.all fun row =>
+    (Array.ofFn (fun j : Fin 6 =>
+      decide (row.getD j.val 0 &&&
+        (Array.ofFn (fun k : Fin 6 => mask d.val k.val)).getD j.val 0 = 0))).all id) = true at h
   have hrow :
       (Array.ofFn (fun j : Fin 6 =>
         decide (row.getD j.val 0 &&&

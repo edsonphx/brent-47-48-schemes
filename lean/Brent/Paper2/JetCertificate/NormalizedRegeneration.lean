@@ -50,19 +50,21 @@ private theorem degree_term_split (v : Degree → V → Int) (d : Degree)
       (if p = (d,0,0) then nodeTerm v p s e else 0) +
       (if p = (0,d,0) then nodeTerm v p s e else 0) +
       (if p = (0,0,d) then nodeTerm v p s e else 0) := by
+  have hnv : d.val ≠ 0 := Nat.ne_of_gt hd
   have hn : d ≠ 0 := by
     intro h
-    rw [h] at hd
-    exact (Nat.lt_irrefl 0) hd
+    apply hnv
+    rw [h]
+    rfl
   by_cases h1 : p = (d,0,0)
   · subst p
-    simp [weight, hn, Ne.symm hn]
+    simp [weight, hn, Ne.symm hn, hnv]
   by_cases h2 : p = (0,d,0)
   · subst p
-    simp [weight, hn, Ne.symm hn]
+    simp [weight, hn, Ne.symm hn, hnv]
   by_cases h3 : p = (0,0,d)
   · subst p
-    simp [weight, hn, Ne.symm hn]
+    simp [weight, hn, Ne.symm hn, hnv]
   by_cases hw : weight p = d.val
   · obtain ⟨a,b,c⟩ := p
     change a.val + b.val + c.val = d.val at hw
