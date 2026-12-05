@@ -33,6 +33,24 @@
     ]
   },
   {
+    "name": "prometheus-truncated-comparison",
+    "targets": [
+      "Brent.Formal.TruncatedPolynomialComparison"
+    ],
+    "audits": [
+      "PrometheusTruncatedComparisonAudit"
+    ]
+  },
+  {
+    "name": "prometheus-integral-models",
+    "targets": [
+      "Brent.Paper2.FieldModelGeometry"
+    ],
+    "audits": [
+      "PrometheusIntegralModelsAudit"
+    ]
+  },
+  {
     "name": "physical-source-naturality",
     "targets": [
       "Brent.Paper2.Nonlinear.MarkedDescentNaturality"
