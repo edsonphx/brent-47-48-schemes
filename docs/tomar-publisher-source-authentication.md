@@ -1,5 +1,7 @@
 # Tomar publisher source authentication (items 43 and 53)
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/verify_tomar_source.py` → [`docs/publication-reproduction/source/verification/verify_tomar_source.py.txt`](publication-reproduction/source/verification/verify_tomar_source.py.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Reviewed revision: 5dc53bae640645b743c8ef3a7a2c552a33b79403.
 
 The original Zenodo archive for DOI 10.5281/zenodo.23652770 supplied by the owner matches the SHA-256 pin in verification/inputs.json. It contains 784 unique members. Every one of the 783 records of repo/SHA256SUMS was authenticated and the manifest covers every member other than itself. The three inner checker-manifest entries were separately verified (they are already covered by the outer manifest).

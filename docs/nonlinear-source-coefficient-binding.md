@@ -1,5 +1,7 @@
 # Original nonlinear source coefficient binding (items 43, 47, 53)
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/verify_nonlinear_source_coefficients.py` → [`docs/publication-reproduction/source/verification/verify_nonlinear_source_coefficients.py.txt`](publication-reproduction/source/verification/verify_nonlinear_source_coefficients.py.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Reviewed mathematical source: 4b12f9be5fa833a22b85ff4182854a2c83fc7c96.
 No Lean build, CI, or cloud job was requested.
 

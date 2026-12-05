@@ -1,5 +1,7 @@
 # Publication audit items 43 and 53 — executed evidence and scope
 
+> **Archived reproducer.** The scripts named below were moved out of the active tree and kept as inert text: `verification/prepare_finite_jet_seed.py` → [`docs/publication-reproduction/source/verification/prepare_finite_jet_seed.py.txt`](publication-reproduction/source/verification/prepare_finite_jet_seed.py.txt), `verification/regenerate_finite_jets.cpp` → [`docs/publication-reproduction/source/verification/regenerate_finite_jets.cpp.txt`](publication-reproduction/source/verification/regenerate_finite_jets.cpp.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Reviewed source: 26bf8c81052ee0dc71c0d398a6ec7a19e2be51f6.
 This checkpoint supersedes the open finite-jet and selected correction entries
 in earlier provenance documents. It distinguishes an executed arithmetic

@@ -1,5 +1,7 @@
 # Publication source and witness replay — items 43 and 53
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/verify_publication_source_witnesses.mjs` → [`docs/publication-reproduction/source/verification/verify_publication_source_witnesses.mjs.txt`](publication-reproduction/source/verification/verify_publication_source_witnesses.mjs.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Reviewed source: `9b9ac519198bc8866fd0d0f3f3a048b069e395c2`.
 
 ## New executed independent checks

@@ -1,5 +1,7 @@
 # Independent replay of rational restricted charts and tangent
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/replay_restricted_chart_certificates.mjs` → [`docs/publication-reproduction/source/verification/replay_restricted_chart_certificates.mjs.txt`](publication-reproduction/source/verification/replay_restricted_chart_certificates.mjs.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Manuscript lines 168–337, pinned paper.tex blob 30fcf2f7595c13571d9ebb1dfef263cc47f74bbd.
 Reviewed PR revision 0d1fa98b011ed1d53f661c40aa8e41ec3437bea1.
 

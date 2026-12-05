@@ -1,5 +1,7 @@
 # RATIONAL_FAMILIES — rational secondary theorem checkpoint
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/rational_families_transport.py` → [`docs/publication-reproduction/source/verification/rational_families_transport.py.txt`](publication-reproduction/source/verification/rational_families_transport.py.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Base source revision: `62065d53d123d6bea1d389a2ffc6d66b82860d57`.
 All declarations below are in `Brent.Paper2.Early.RationalFamilies`. This is a
 candidate source implementation, not a kernel receipt.

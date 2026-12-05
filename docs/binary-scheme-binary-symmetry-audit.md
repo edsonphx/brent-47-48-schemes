@@ -1,4 +1,6 @@
 # BINARY_SCHEME — Binary and symmetry formalization audit
+
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/binary_scheme_binary_binding.py` → [`docs/publication-reproduction/source/verification/binary_scheme_binary_binding.py.txt`](publication-reproduction/source/verification/binary_scheme_binary_binding.py.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
 Base: 62065d53d123d6bea1d389a2ffc6d66b82860d57. New Lean files are **source-level candidates, NOT kernel verified**.
 No local Lean/Lake toolchain was available; no paid compilation was requested. No production imports,
 release branches, CI or cache settings are changed. Review and compile these modules independently

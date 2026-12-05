@@ -1,5 +1,7 @@
 # Independent finite-jet archive correspondence
 
+> **Archived reproducer.** The scripts named below were moved out of the active tree and kept as inert text: `verification/verify_jet_archive_binding.py` → [`docs/publication-reproduction/source/verification/verify_jet_archive_binding.py.txt`](publication-reproduction/source/verification/verify_jet_archive_binding.py.txt), `verification/verify_jet_seed_binding.mjs` → [`docs/publication-reproduction/source/verification/verify_jet_seed_binding.mjs.txt`](publication-reproduction/source/verification/verify_jet_seed_binding.mjs.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Items 43 and 46: the separate reader `verification/verify_jet_archive_binding.py`
 compares the actual committed Lean constant, linear and higher-order literals to
 the pinned original NPZ Git blobs. It does not import the data generator,

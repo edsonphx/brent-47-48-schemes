@@ -1,5 +1,7 @@
 # Independent regeneration of stationary quartet covers and modular support witnesses
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/regenerate_stationary_support.mjs` → [`docs/publication-reproduction/source/verification/regenerate_stationary_support.mjs.txt`](publication-reproduction/source/verification/regenerate_stationary_support.mjs.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 The manuscript's minimum-external-support theorem (paper.tex lines 264–305) is supported by the following new independent arithmetic replay, using the original Laurent coefficient array and historical source records. Reviewed revision d4c6119fb81ffc4dbfca891f19d194fec218ae5d.
 
 At both 2 and 1/4, the full Jacobian was reconstructed, without importing a pivot or kernel witness, and reduced by exact tagged ternary bit-vector elimination. The tangent, orbit, scaling quotient and core tangent dimensions are respectively 151, 141, 55 and 36. The core modulo scaling has dimension four. The orbit plus core has dimension 145; adding the original curve derivative gives 146. The actual rational witness extends this to 147 modulo three at both marks.

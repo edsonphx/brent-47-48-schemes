@@ -1,5 +1,7 @@
 # BINARY_ORBIT — complete detached candidate chain
 
+> **Archived reproducer.** The script named below was moved out of the active tree and kept as inert text: `verification/binary_orbit_witness_binding.py` → [`docs/publication-reproduction/source/verification/binary_orbit_witness_binding.py.txt`](publication-reproduction/source/verification/binary_orbit_witness_binding.py.txt). Commands in this document use the original paths; run them in a separate worktree at `9559236a6a28` (or the receipt's own pinned revision) as described in [publication-reproduction/README.md](publication-reproduction/README.md).
+
 Original base: ef87f28ed67c57fe95963bf2e674ba0c54dfc39f.
 No branch creation, shared ref update, release change, infrastructure
 change, production import graph change, or CI dispatch by BINARY_ORBIT.
