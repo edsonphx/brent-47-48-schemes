@@ -307,6 +307,87 @@ theorem centeredFormalMaximalCompletion :
   exact ⟨eComp.trans
     (MixedAdicCoefficientComparison.completionEquiv (σ:=Fin 151) 3)⟩
 
+abbrev IntegralCoordinateRing :=
+  IntegralPolynomial ⧸ centeredPolynomialIdeal Integral.dpsR0
+
+def coordinateMarkHom : IntegralCoordinateRing →+* ZMod 3 :=
+  Ideal.Quotient.lift (centeredPolynomialIdeal Integral.dpsR0)
+    markPolynomial (fun _ h =>
+      RingHom.mem_ker.mpr
+        (centeredPolynomialIdeal_le_markIdeal Integral.dpsR0_solves h))
+
+theorem coordinateMarkHom_surjective :
+    Function.Surjective coordinateMarkHom := by
+  intro z
+  obtain ⟨p,hp⟩ := markPolynomial_surjective z
+  refine ⟨Ideal.Quotient.mk _ p, ?_⟩
+  simp [coordinateMarkHom, hp]
+
+def coordinateMarkIdeal : Ideal IntegralCoordinateRing :=
+  RingHom.ker coordinateMarkHom
+
+theorem coordinateMarkIdeal_isMaximal : coordinateMarkIdeal.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective coordinateMarkHom coordinateMarkHom_surjective
+
+theorem coordinateMarkIdeal_comap :
+    coordinateMarkIdeal.comap
+      (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) = markIdeal := by
+  rw [coordinateMarkIdeal, ← RingHom.comap_ker]
+  simp [coordinateMarkHom]
+
+theorem coordinateMarkIdeal_eq_map :
+    coordinateMarkIdeal =
+      markIdeal.map (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+  calc
+    coordinateMarkIdeal =
+        (coordinateMarkIdeal.comap
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0))).map
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+            symm
+            exact Ideal.map_comap_of_surjective _
+              Ideal.Quotient.mk_surjective
+    _ = markIdeal.map
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+            rw [coordinateMarkIdeal_comap]
+
+abbrev IntegralMarkedLocalRing :=
+  Localization.AtPrime coordinateMarkIdeal
+
+def integralLocalFiltration :
+    CofinalFiltration (IsLocalRing.maximalIdeal IntegralMarkedLocalRing) where
+  level n := (coordinateMarkIdeal^n).map
+    (algebraMap IntegralCoordinateRing IntegralMarkedLocalRing)
+  decreasing := fun m n h =>
+    Ideal.map_mono (Ideal.pow_le_pow_right h)
+  lower n := by
+    rw [← Localization.AtPrime.map_eq_maximalIdeal, ← Ideal.map_pow]
+    exact Ideal.map_mono (Ideal.pow_le_pow_right (by omega))
+  upper n := by
+    rw [← Localization.AtPrime.map_eq_maximalIdeal, ← Ideal.map_pow]
+    rfl
+
+def coordinateFiltration :
+    CofinalFiltration coordinateMarkIdeal :=
+  CofinalFiltration.powers coordinateMarkIdeal
+
+def localFiniteEquiv (n : Nat) :
+    (IntegralMarkedLocalRing ⧸ (integralLocalFiltration).level n) ≃+*
+      (IntegralCoordinateRing ⧸ coordinateMarkIdeal^n) := by
+  letI : coordinateMarkIdeal.IsMaximal := coordinateMarkIdeal_isMaximal
+  exact FiniteLocalizationComparison.quotientEquiv coordinateMarkIdeal
+    (coordinateMarkIdeal^n) (by exact le_rfl)
+
+theorem localFiniteEquiv_compatible :
+    CofinalFiltration.Compatible integralLocalFiltration coordinateFiltration
+      localFiniteEquiv := by
+  letI : coordinateMarkIdeal.IsMaximal := coordinateMarkIdeal_isMaximal
+  intro m n h z
+  exact RingHom.congr_fun
+    (FiniteLocalizationComparison.quotientEquiv_compatible
+      coordinateMarkIdeal (coordinateMarkIdeal^n) (by exact le_rfl)
+      (coordinateMarkIdeal^m) (by exact le_rfl)
+      (Ideal.pow_le_pow_right h)) z
+
 variable {A B : Type} [CommRing A] [Nontrivial A]
   [CommRing B] [Nontrivial B]
 variable (f : A →+* B)
