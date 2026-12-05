@@ -116,14 +116,29 @@ theorem partial_applyMaps (S : Finset Terms) (M : LinearMaps K) (P : Dec K)
       (if s ∈ S then term (applyMaps M P) s a b c else 0) =
       ∑ i : Entry, ∑ j : Entry, ∑ k : Entry, f s i j k := by
     by_cases h : s ∈ S
-    · simp only [h, if_true, term, applyMaps, f, Finset.sum_mul, Finset.mul_sum]
-      apply Finset.sum_congr rfl
-      intro i hi
-      apply Finset.sum_congr rfl
-      intro j hj
-      apply Finset.sum_congr rfl
-      intro k hk
-      ring
+    · simp only [h, if_true, term, applyMaps, f]
+      let u : Entry → K := fun i => M.u a i * P.u s i
+      let v : Entry → K := fun j => M.v b j * P.v s j
+      let w : Entry → K := fun k => M.w c k * P.w s k
+      change (∑ i : Entry, u i) * (∑ j : Entry, v j) * (∑ k : Entry, w k) = _
+      calc
+        _ = ∑ i : Entry, u i * (∑ j : Entry, v j) * (∑ k : Entry, w k) := by
+          rw [← Finset.sum_mul, ← Finset.sum_mul]
+        _ = ∑ i : Entry, ∑ j : Entry, u i * v j * (∑ k : Entry, w k) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [← Finset.sum_mul, ← Finset.mul_sum]
+        _ = ∑ i : Entry, ∑ j : Entry, ∑ k : Entry, u i * v j * w k := by
+          simp only [Finset.mul_sum]
+        _ = _ := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          apply Finset.sum_congr rfl
+          intro k hk
+          dsimp only [u, v, w]
+          ring
     · simp [h, f]
   calc
     _ = ∑ s : Terms, ∑ i : Entry, ∑ j : Entry, ∑ k : Entry, f s i j k := by
