@@ -66,7 +66,8 @@ theorem isolated_eval_eq (t : Slice p)
     (hc : ∀ c : K, z (Ideal.Quotient.mk _ (C c)) = f c)
     (hz : IsUnit (z t)) :
     z = f.comp (mark q (sliceFixed p) hq) := by
-  ext a
+  apply RingHom.ext
+  intro a
   let b : Slice p := a - Ideal.Quotient.mk _ (C (mark q (sliceFixed p) hq a))
   have hb : b ∈ markedIdeal q (sliceFixed p) hq := by
     change mark q (sliceFixed p) hq b = 0
@@ -114,7 +115,7 @@ theorem unique_scaling_on_normalized_open (t : Slice p)
   refine ⟨recover p f d hp,?_,?_⟩
   · rw [← hn,restore]
   · intro g hg
-    apply act_injective_of_pivots p (q.map f) (base_has_unit_pivots p hq f)
+    apply act_injective_of_pivots p (q.map f) (base_has_unit_pivots p f)
     rw [← hg,← hn,restore]
 
 end CoefficientRing
