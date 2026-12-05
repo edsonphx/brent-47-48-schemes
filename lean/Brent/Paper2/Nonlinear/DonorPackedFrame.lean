@@ -260,8 +260,8 @@ is also checked rather than being silently dropped or assumed empty. -/
 def checkSlots : List (Nat × Nat) → Frame → Bool
   | [],p => checkFrame p
   | (s,r)::ss,p =>
-    let (c,rest) := extract s r p
-    DonorPackedContent.check c && checkSlots ss rest
+    let ex := extract s r p
+    DonorPackedContent.check ex.1 && checkSlots ss ex.2
 
 theorem evaluate_zero_of_checkSlots {R : Type*} [CommRing R]
     (x : Fin 6 → R) (ss : List (Nat × Nat)) (p : Frame)
@@ -310,9 +310,9 @@ def checkSlotsMemo : List (Nat × Nat) → Frame → DonorPackedDag.Cache →
     Bool × DonorPackedDag.Cache
   | [], p, c => checkFrameMemo p c
   | (s,r) :: ss, p, c =>
-    let (t,rest) := extract s r p
-    let a := DonorPackedDag.checkCached t c
-    if a.1 then checkSlotsMemo ss rest a.2 else (false, a.2)
+    let ex := extract s r p
+    let a := DonorPackedDag.checkCached ex.1 c
+    if a.1 then checkSlotsMemo ss ex.2 a.2 else (false, a.2)
 
 theorem checkSlotsMemo_sound (ss : List (Nat × Nat)) (p : Frame)
     (c : DonorPackedDag.Cache) (hc : DonorPackedDag.Valid c) :
