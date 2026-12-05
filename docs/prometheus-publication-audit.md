@@ -163,3 +163,60 @@ Publication blockers still visible in the current source inventory:
 - Item 12's rational regularity and the F3 regularity route exist as source theorems; scheme
   smoothness and algebraic-closure base-change consequences need explicit statements.
 - All source theorems remain pending kernel acceptance at the exact PR head.
+
+## Successor checkpoint — remaining publication obligations (source candidates)
+
+This checkpoint supersedes the *absence-of-source* entries in the preceding
+KERNIX checkpoint, not its requirement for an exact-head kernel receipt.
+The six listed gaps now have new candidate declarations:
+
+| Audit item | Publication-facing Lean declaration |
+| --- | --- |
+| 12 | `PublicationSmoothness.rational_smoothAt`, `special_smoothAt`, `rational_algebraicClosure_smoothAt`, `special_algebraicClosure_smoothAt` |
+| 19 (rational completion) | `FieldLocalCompletion.originalRationalCompletion` |
+| 28 | `FieldLocalCompletion.originalSpecialCompletion`, `normalizedSpecialCompletion` |
+| 41 | `Geometry.AbsoluteImageDimension.compatible_exact`, `actual_transverse_exact` |
+| 42 | `Geometry.ActualCoreDimension.completed_upper`, `completed_exact` |
+| Hilbert | `PublicationHilbert.rational_hilbert_actual`, `special_hilbert_actual`, `integral_hilbert_actual`, `integral_hilbert_actual_card` |
+
+The exact-dimension candidates use the actual catalogue surjection to
+bound the target of the 151-step chain and preserve dimension through the
+common ordered cover. The field-completion candidates retain the actual
+original marked coordinate-ring localization and all equation ideals in
+the finite-level comparisons. The smoothness candidate uses an explicit
+selected-equation comparison and square-zero lifting, rather than
+merely asserting that a regular local ring is smooth.
+
+For the Hilbert function, `Brent.Formal.PublicationHilbert.mixed_mem_iff`
+is the candidate coefficient description of the **actual** mixed powers:
+the coefficient of a monomial of degree d must be divisible by
+3^(max(n-d,0)) in degree n of the filtration. The publication module
+uses the exact completion-evaluation kernels to compare consecutive
+maximal-adic layers of the original rings, not just cofinal rectangular
+quotients. The proposed all-degree dimensions are choose(150+n,n)
+in the rational and special rings, and choose(151+n,n) in the integral
+ring. These are the coefficient formulas for (1-t)^(-151) and
+(1-t)^(-152), respectively. This checkpoint does not separately
+construct an isomorphism of the entire associated graded algebra.
+
+**Verification status:** candidate source only; zero new kernel receipts
+for these six gaps. The modules have not been elaborated in Lean in this
+session. No claim that they compile or that the audit is discharged is
+made. The full original audit remains subject to its other traceability
+obligations and its frozen-head axiom whitelist.
+
+The focused entrypoint is `lean/PublicationClosureAudit.lean`.
+In a separate checkout of the final reviewed revision with the pinned
+Lean v4.29.1 / Mathlib dependency and compatible cache, run:
+
+```sh
+cd lean
+lake build Brent.Paper2.Geometry.PublicationExactDimensions Brent.Paper2.FieldLocalCompletion Brent.Paper2.PublicationSmoothness Brent.Paper2.PublicationHilbert
+lake env lean PublicationClosureAudit.lean
+```
+
+The build must exit successfully, and the printed transitive axioms must
+satisfy the existing release whitelist. A failure or missing receipt is
+a blocker, not evidence of proof. No old production imports, release
+reference, Lake configuration, or cache artifacts were changed by this
+checkpoint; no Cloud job was canceled or manually launched.
