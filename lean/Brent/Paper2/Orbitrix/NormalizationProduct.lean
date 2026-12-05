@@ -81,6 +81,20 @@ theorem normalize_of_normalized (f : K →+* R) (g : Scale S R) (d : Table R)
   unfold normalize
   rw [recover_of_normalized p f g d hd hp,act_inverse]
 
+theorem normalize_congr {f g : K →+* R} (hf : f = g)
+    {d e : Table R} (he : d = e) (hd : UnitPivots p d) (hp : UnitPivots p e) :
+    normalize p f d hd = normalize p g e hp := by
+  subst g
+  subst e
+  rfl
+
+theorem recover_congr {f g : K →+* R} (hf : f = g)
+    {d e : Table R} (he : d = e) (hd : UnitPivots p d) (hp : UnitPivots p e) :
+    recover p f d hd = recover p g e hp := by
+  subst g
+  subst e
+  rfl
+
 /-- Naturality of the normalized table with respect to every ring map. -/
 theorem normalize_map (f : K →+* R) (h : R →+* B) (d : Table R)
     (hf : Fixes f q (external S) d) (hp : UnitPivots p d) :
@@ -93,12 +107,26 @@ theorem normalize_map (f : K →+* R) (h : R →+* B) (d : Table R)
   have he : act S (mapScale h g) (n.map h) = d.map h := by
     rw [← map_act]
     exact congrArg (Decomposition.map h) (restore p f d hp)
-  have he' := normalize_of_normalized p (h.comp f) (mapScale h g) (n.map h)
-    hn (he.symm ▸ unitPivots_map p h d hp)
-  -- The unit-pivot proof is irrelevant; the normalization is a function
-  -- of the table, and transport through equality changes no coordinates.
-  rw [he] at he'
-  exact he'.symm
+  let hu := act_unitPivots p (mapScale h g) (n.map h)
+    (normalized_unitPivots p (h.comp f) (n.map h) hn)
+  have he' := normalize_of_normalized p (h.comp f) (mapScale h g) (n.map h) hn hu
+  exact he'.symm.trans (normalize_congr p rfl he hu (unitPivots_map p h d hp))
+
+theorem recover_map (f : K →+* R) (h : R →+* B) (d : Table R)
+    (hf : Fixes f q (external S) d) (hp : UnitPivots p d) :
+    mapScale h (recover p f d hp) =
+      recover p (h.comp f) (d.map h) (unitPivots_map p h d hp) := by
+  let n := normalize p f d hp
+  let g := recover p f d hp
+  have hn : Fixes (h.comp f) q (sliceFixed p) (n.map h) :=
+    fixes_map f h _ n (normalize_fixes p f d hp hf)
+  have he : act S (mapScale h g) (n.map h) = d.map h := by
+    rw [← map_act]
+    exact congrArg (Decomposition.map h) (restore p f d hp)
+  let hu := act_unitPivots p (mapScale h g) (n.map h)
+    (normalized_unitPivots p (h.comp f) (n.map h) hn)
+  have he' := recover_of_normalized p (h.comp f) (mapScale h g) (n.map h) hn hu
+  exact he'.symm.trans (recover_congr p rfl he hu (unitPivots_map p h d hp))
 
 abbrev PivotPoints (f : K →+* R) :=
   {d : Table R // d.Solves ∧ Fixes f q (external S) d ∧ UnitPivots p d}
