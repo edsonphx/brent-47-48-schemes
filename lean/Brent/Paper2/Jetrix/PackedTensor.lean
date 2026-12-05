@@ -251,14 +251,20 @@ the much wider U-axis. This is just distributivity in the integers:
 no digits are dropped, and the same dense specification is retained.
 For total degrees 1--6, each summand needs at most 27 wide-axis
 multiplications instead of 83 (zero convolutions are skipped). -/
+def degreePairs (d : Nat) (i : Degree) : Finset (Degree × Degree) :=
+  Finset.univ.filter (fun b => weight (i,b) = d)
+
 def packedPairSum (t : PackedFactors) (d : Nat) (s : Term48)
     (i : Degree) : Int :=
-  ∑ b ∈ (Finset.univ.filter (fun b : Degree × Degree => weight (i,b) = d)),
-    t b.1 s .v * t b.2 s .w
+  ∑ b ∈ degreePairs d i, t b.1 s .v * t b.2 s .w
 
+/-- Materialize the seven degree-pair lists outside the summand loop.
+This keeps the grouped version from rebuilding each 49-pair filter
+for every one of the 48 summands. -/
 def packedTensorWithFactors (t : PackedFactors) (d : Nat) : Int :=
+  let pairs := Array.ofFn (degreePairs d)
   ∑ s : Term48, ∑ i : Degree,
-    let vw := packedPairSum t d s i
+    let vw := ∑ b ∈ pairs.getD i.val ∅, t b.1 s .v * t b.2 s .w
     if vw = 0 then 0 else t i s .u * vw
 
 theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
@@ -270,6 +276,8 @@ theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
   rw [Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro i _
+  simp only [Array.getD_eq_getD_getElem?,Array.getElem?_ofFn,
+    dif_pos i.isLt,Option.getD_some]
   let vw := packedPairSum t d s i
   change (if vw = 0 then 0 else t i s .u * vw) =
     ∑ b : Degree × Degree, if weight (i,b) = d then
@@ -278,7 +286,7 @@ theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
   have he : (if vw = 0 then 0 else t i s .u * vw) = t i s .u * vw := by
     by_cases h : vw = 0 <;> simp [h]
   rw [he]
-  dsimp only [vw,packedPairSum]
+  dsimp only [vw,packedPairSum,degreePairs]
   rw [Finset.mul_sum,Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro b _
