@@ -139,7 +139,8 @@ theorem denote_natural (x : Fin 6 → R) (a : Nat) :
 
 theorem denote_atom (x : Fin 6 → R) (i : Fin 6) :
     denote x (atom i)=x i := by
-  fin_cases i <;> norm_num [atom,mkTerm,evalTerm,monomial,basisExp]
+  fin_cases i <;> norm_num [atom,mkTerm,evalTerm,monomial,basisExp] <;>
+    first | rfl | (apply congrArg x; apply Fin.ext; rfl)
 
 theorem denote_neg (x : Fin 6 → R) (a : Sparse) :
     denote x (neg a)= -denote x a := by
@@ -183,9 +184,9 @@ theorem denote_combineHead (x : Fin 6 → R) (t : Term) (a : Sparse) :
       · by_cases hz : t.coeff+u.coeff=0
         · have hc := congrArg (fun c : Int => (c : R)) hz
           simp only [Int.cast_add,Int.cast_zero] at hc
-          simp only [combineHead,if_neg ht,if_pos he,if_pos hz,denote_cons,evalTerm,he]
+          simp only [combineHead,if_neg ht,if_pos he,if_pos hz,if_true,denote_cons,evalTerm,he]
           rw [← add_assoc,← add_mul,hc,zero_mul,zero_add]
-        · simp only [combineHead,if_neg ht,if_pos he,if_neg hz,denote_cons,evalTerm,he,Int.cast_add]
+        · simp only [combineHead,if_neg ht,if_pos he,if_neg hz,if_true,denote_cons,evalTerm,he,Int.cast_add]
           ring
       · simp only [combineHead,if_neg ht,if_neg he,denote_cons]
 
