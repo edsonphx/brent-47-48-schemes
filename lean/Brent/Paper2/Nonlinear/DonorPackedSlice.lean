@@ -19,7 +19,7 @@ private theorem formal_eq_denote (p : S) :
       (MvPolynomial.X : Fin 6 → P) = RingHom.id P := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      rw [MvPolynomial.hom_C, MvPolynomial.hom_C]
+      simp only [MvPolynomial.hom_C]
     · intro i
       simp
   simpa only [h, RingHom.id_apply] using
@@ -170,7 +170,7 @@ def peak (p : S) : ℤ := peakOn p p
 
 private theorem peakOn_nonneg (p q : S) : 0 ≤ peakOn p q := by
   induction q with
-  | nil => rfl
+  | nil => simp [peakOn]
   | cons t q ih =>
     exact (abs_nonneg _).trans (le_max_left _ _)
 
