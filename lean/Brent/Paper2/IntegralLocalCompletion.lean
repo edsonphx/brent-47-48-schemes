@@ -304,6 +304,11 @@ theorem seriesVariables_le_maximal :
   rw [← polynomialVariables_map, ← markIdeal_map_inclusion]
   exact Ideal.map_mono variables_le_markIdeal
 
+theorem centeredK_antitone : Antitone centeredK := by
+  intro m n h
+  unfold centeredK
+  exact sup_le_sup le_rfl (Ideal.pow_le_pow_right h)
+
 theorem centeredK_polynomialIdeal (n : Nat) :
     TruncatedPolynomialComparison.polynomialIdealOf centeredK n =
       centeredPolynomialIdeal Integral.dpsR0 ⊔ markIdeal^n := by
