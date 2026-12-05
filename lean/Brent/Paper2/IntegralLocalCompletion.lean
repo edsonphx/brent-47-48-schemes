@@ -254,6 +254,59 @@ theorem centeredPolynomialIdeal_le_markIdeal
   rw [markIdeal_eq]
   exact le_sup_left hV
 
+def seriesResidue : IntegralSeries →+* ZMod 3 :=
+  Integral.rho3.comp MvPowerSeries.constantCoeff
+
+theorem idealAt_le_seriesResidue_ker :
+    idealAt Integral.dpsR0 ≤ RingHom.ker seriesResidue := by
+  apply Ideal.span_le.mpr
+  rintro _ ⟨e, rfl⟩
+  change Integral.rho3 (MvPowerSeries.constantCoeff (eqAt Integral.dpsR0 e)) = 0
+  rw [constantCoeff_eqAt Integral.dpsR0_solves]
+
+def centeredResidue : AhatAt Integral.dpsR0 →+* ZMod 3 :=
+  Ideal.Quotient.lift (idealAt Integral.dpsR0) seriesResidue
+    (fun _ h => idealAt_le_seriesResidue_ker h)
+
+theorem centeredResidue_surjective : Function.Surjective centeredResidue := by
+  intro z
+  obtain ⟨a, ha⟩ := rho3_surjective z
+  refine ⟨Ideal.Quotient.mk _ (MvPowerSeries.C a), ?_⟩
+  simp [centeredResidue, seriesResidue, ha]
+
+/-- The completion of the actual centered formal quotient at its mixed
+maximal ideal is the 151-variable p-adic series ring. This uses the
+unconditional integral chart, then the genuine mixed-adic completion
+comparison; it does not identify local integers with p-adic integers. -/
+theorem centeredFormalMaximalCompletion :
+    Nonempty
+      (AdicCompletion (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))
+        (AhatAt Integral.dpsR0) ≃+*
+        MvPowerSeries (Fin 151) (PadicInt 3)) := by
+  letI : Nontrivial (AhatAt Integral.dpsR0) :=
+    Function.Surjective.nontrivial centeredResidue centeredResidue_surjective
+  let e : AhatAt Integral.dpsR0 ≃+*
+      MvPowerSeries (Fin 151) Integral.R0 :=
+    Classical.choice IntegralPrimeModels.actual_local_models.1
+  letI : IsLocalHom e.toRingHom :=
+    IsLocalHom.of_surjective e.toRingHom e.surjective
+  letI : IsLocalHom e.symm.toRingHom :=
+    IsLocalHom.of_surjective e.symm.toRingHom e.symm.surjective
+  have hmax :
+      (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0)).map e.toRingHom =
+        IsLocalRing.maximalIdeal (MvPowerSeries (Fin 151) Integral.R0) := by
+    apply le_antisymm
+    · exact IsLocalRing.map_maximalIdeal_le e.toRingHom
+    · have hh := Ideal.map_mono
+        (IsLocalRing.map_maximalIdeal_le e.symm.toRingHom)
+      rw [Ideal.map_map] at hh
+      simpa using hh
+  let eComp := CofinalFiltration.completionEquivOfRingEquiv e
+    (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))
+    (IsLocalRing.maximalIdeal (MvPowerSeries (Fin 151) Integral.R0)) hmax
+  exact ⟨eComp.trans
+    (MixedAdicCoefficientComparison.completionEquiv (σ:=Fin 151) 3)⟩
+
 variable {A B : Type} [CommRing A] [Nontrivial A]
   [CommRing B] [Nontrivial B]
 variable (f : A →+* B)
