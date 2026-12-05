@@ -8,6 +8,7 @@ import Brent.Paper2.PublicationIntegralGraded
 import Brent.Paper2.Residual.PublicationPhysicalDeterminant
 import Brent.Paper2.OddPrimeLocalCompletion
 import Brent.Paper2.Archive.Ambient.PublicationIncidenceRankTransport
+import Brent.Paper2.Residual.PublicationRelativeHull
 
 /-! Focused publication-gap audit. A successful build of this file at
 the frozen release revision, followed by an axiom whitelist check, is
@@ -66,3 +67,32 @@ required; the presence of these commands in source is not a receipt. -/
 #print axioms Brent.Paper2.Archive.ActualTransport.Publication.scaledT_eq
 #print axioms Brent.Paper2.Archive.ActualTransport.Publication.target_is_pivot_subtensor
 #print axioms Brent.Paper2.Archive.ActualTransport.Publication.F4_all_512
+
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.solution_kernel
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.originalRelativeEquiv
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.original_relative_dimension
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.original_relative_regular
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.parameter_regular
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.divisor_kernel
+#print axioms Brent.Paper2.Residual.PublicationRelativeHull.exact_divisibility
+#print axioms Brent.Paper2.Residual.PublicationRelativePivots.physical_pivot
+#print axioms Brent.Paper2.Residual.PublicationRelativePivots.vertical_pivot
+#print axioms Brent.Paper2.Residual.PublicationRelativePivots.schur_derivative
+#print axioms Brent.Paper2.Residual.PublicationRelativePivots.normalized_minor_derivative
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.reference_units
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.reference_mark
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.moving_reference_divided
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.moving_reference_mark
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.alternate_reference_binding
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.spectral_pivots_units
+#print axioms Brent.Paper2.Residual.ActualPhysicalClosure.charts_bound
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.chart_data
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.H_mark
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.exact_error_expansion
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.relative_ideal_membership
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.actual_stack_unit
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.group_scales
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.shared_error_zero
+#print axioms Brent.Paper2.Residual.PublicationRelativeGroups.full_tensor_closure
+#print axioms Brent.Paper2.Spectral.both_riccati_products
+#print axioms Brent.Paper2.Spectral.graph_spectral
