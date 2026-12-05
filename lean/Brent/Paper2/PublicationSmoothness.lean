@@ -634,7 +634,7 @@ theorem baseChange_formallySmooth {K : Type} [Field K]
   obtain ⟨b,hb,hab,hba,hz⟩ := IntegralConsequences.residuals_vanish f0
     (IntegralPrimeModels.toRat_injective IntegralPrimeModels.P3)
     Integral.dpsR0 Integral.dpsR0_solves col hcol eqn hu hd
-  obtain ⟨hba',_⟩ := Integral.inverse_tuple_baseChange rho
+  obtain ⟨hba',_⟩ := inverse_tuple_baseChange rho
     (newCoord Integral.dpsR0 col hcol eqn) b
     (constantCoeff_newCoord Integral.dpsR0 Integral.dpsR0_solves col hcol eqn)
     hb hba hab
