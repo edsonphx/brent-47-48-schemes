@@ -59,9 +59,16 @@ theorem x47SnapshotDigit?_sound (i : Fin 99101) (s d : Term47)
           simp [if_neg hupper, Nat.mod_eq_of_lt hn]
         · simp [hb,hc,hu,hl] at h
 
-/-- Validate the exact 97-block layout at the requested record, and
-check all 47 digits. The payload has 96 full 1024-record blocks and
-a final block containing 797 records. -/
+/-- The upstream swap encoding uses only positions at or after the
+current term. A valid alphabet character alone is not sufficient. -/
+def x47SnapshotSwapValid (i : Fin 99101) (s : Term47) : Bool :=
+  match x47SnapshotDigit? i s with
+  | none => false
+  | some d => decide (s.val ≤ d.val)
+
+/-- Validate the exact 97-block layout at the requested record and all
+47 forward swap indices. This is a per-record check; it never walks the
+other 99,100 catalogue entries. -/
 def x47SnapshotRecordValid (i : Fin 99101) : Bool :=
   let b := i.val / 1024
   let expected := if b = 96 then 797 * 47 else 1024 * 47
@@ -69,21 +76,36 @@ def x47SnapshotRecordValid (i : Fin 99101) : Bool :=
     (match x47SnapshotBlocks[b]? with
     | none => false
     | some block => decide (block.size = expected))) &&
-    (Array.ofFn (fun s : Term47 => (x47SnapshotDigit? i s).isSome)).all id
+    (Array.ofFn (x47SnapshotSwapValid i)).all id
+
+theorem x47SnapshotRecordValid_swap (i : Fin 99101)
+    (h : x47SnapshotRecordValid i = true) (s : Term47) :
+    ∃ d : Term47, x47SnapshotDigit? i s = some d ∧ s.val ≤ d.val := by
+  have ha : (Array.ofFn (x47SnapshotSwapValid i)).all id = true :=
+    (Bool.and_eq_true_iff.mp h).2
+  let a := Array.ofFn (x47SnapshotSwapValid i)
+  have hi : s.val < a.size := by simpa only [a,Array.size_ofFn] using s.isLt
+  have hs : x47SnapshotSwapValid i s = true := by
+    have he := Array.all_eq_true.mp ha s.val hi
+    simpa only [a,Array.getElem_ofFn,id_eq] using he
+  cases he : x47SnapshotDigit? i s with
+  | none => simp [x47SnapshotSwapValid,he] at hs
+  | some d =>
+    refine ⟨d,rfl,?_⟩
+    simpa [x47SnapshotSwapValid,he] using hs
 
 theorem x47SnapshotRecordValid_sound (i : Fin 99101)
     (h : x47SnapshotRecordValid i = true) (s : Term47) :
     x47SnapshotDigit? i s = some (x47SnapshotDigit i s) := by
-  have ha : (Array.ofFn (fun s : Term47 => (x47SnapshotDigit? i s).isSome)).all id = true :=
-    (Bool.and_eq_true_iff.mp h).2
-  let a := Array.ofFn (fun s : Term47 => (x47SnapshotDigit? i s).isSome)
-  have hi : s.val < a.size := by simpa only [a,Array.size_ofFn] using s.isLt
-  have hs : (x47SnapshotDigit? i s).isSome = true := by
-    have he := Array.all_eq_true.mp ha s.val hi
-    simpa only [a,Array.getElem_ofFn,id_eq] using he
-  cases he : x47SnapshotDigit? i s with
-  | none => simp [he] at hs
-  | some d => rw [x47SnapshotDigit?_sound i s d he]
+  obtain ⟨d,hd,_⟩ := x47SnapshotRecordValid_swap i h s
+  rw [hd,x47SnapshotDigit?_sound i s d hd]
+
+theorem x47SnapshotRecordValid_order (i : Fin 99101)
+    (h : x47SnapshotRecordValid i = true) (s : Term47) :
+    s.val ≤ (x47SnapshotDigit i s).val := by
+  obtain ⟨d,hd,hs⟩ := x47SnapshotRecordValid_swap i h s
+  rw [← x47SnapshotDigit?_sound i s d hd]
+  exact hs
 
 def x47SnapshotPermutation (i : Fin 99101) : Equiv.Perm Term47 :=
   decodeSwaps (x47SnapshotDigit i)
@@ -109,6 +131,28 @@ noncomputable def x47SnapshotTable : Fin 99101 → BinaryTable :=
 noncomputable def x47SnapshotCoverage :
     X47Coverage x47SnapshotTable x47Canonical :=
   x47OrderedCoverage x47SnapshotPermutation
+
+/-- Public source-reading interface: a malformed source record yields
+none, never a synthetic permutation or a defaulted table. The historical
+total definitions remain mathematical specifications for existing proofs. -/
+noncomputable def x47SnapshotTable? (i : Fin 99101) : Option BinaryTable :=
+  if x47SnapshotRecordValid i then some (x47SnapshotTable i) else none
+
+theorem x47SnapshotTable?_sound (i : Fin 99101) (t : BinaryTable)
+    (h : x47SnapshotTable? i = some t) :
+    t = x47SnapshotTable i ∧
+      ∀ s : Term47, x47SnapshotDigit? i s = some (x47SnapshotDigit i s) ∧
+        s.val ≤ (x47SnapshotDigit i s).val := by
+  by_cases hv : x47SnapshotRecordValid i = true
+  · have he : x47SnapshotTable i = t := by
+      simpa [x47SnapshotTable?,hv] using h
+    exact ⟨he.symm,fun s => ⟨x47SnapshotRecordValid_sound i hv s,
+      x47SnapshotRecordValid_order i hv s⟩⟩
+  · simp [x47SnapshotTable?,hv] at h
+
+theorem x47SnapshotTable?_none_iff (i : Fin 99101) :
+    x47SnapshotTable? i = none ↔ x47SnapshotRecordValid i = false := by
+  cases h : x47SnapshotRecordValid i <;> simp [x47SnapshotTable?,h]
 
 theorem x47_snapshot_extension (i : Fin 99101) :
     ∃ p : BinaryPoint, (p = .at47 ∨ p = .km47) ∧
@@ -148,5 +192,25 @@ theorem x47_snapshot_integral_geometry (i : Fin 99101) :
     IsRegularLocalRing (IntegerLocal (x47SnapshotTable i)
       (file_solves x47SnapshotCoverage i)) :=
   file_integral_geometry x47SnapshotCoverage i
+
+/-- The publication classification for a successfully decoded original
+record, with the full original-order table rather than just a permutation. -/
+theorem x47_snapshot_checked_table_extension (i : Fin 99101) (t : BinaryTable)
+    (h : x47SnapshotTable? i = some t) :
+    ∃ q : BinaryPoint, (q = .at47 ∨ q = .km47) ∧
+      ActualEquivalence t (binary q) := by
+  rw [(x47SnapshotTable?_sound i t h).1]
+  exact x47_snapshot_extension i
+
+/-- The strict source API also exposes the no-lift consequence. -/
+theorem x47_snapshot_checked_table_no_lift {R K : Type*}
+    [CommRing R] [CharZero R] [Field K]
+    (rho : R →+* K) (f : ZMod 2 →+* K)
+    (hunit : ∀ a : R, rho a ≠ 0 → IsUnit a)
+    (i : Fin 99101) (t : BinaryTable) (h : x47SnapshotTable? i = some t) :
+    ¬ ∃ D : Decomposition R Vertex Term47,
+      D.Solves ∧ D.map rho = t.map f := by
+  rw [(x47SnapshotTable?_sound i t h).1]
+  exact x47_snapshot_no_lift rho f hunit i
 
 end Brent.Paper2.CatalogueExtension

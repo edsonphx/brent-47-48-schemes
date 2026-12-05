@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import Mathlib.Data.Fintype.Fin
 
 /-! Small original gauge index set, independent of the coefficient archive.
 The rank minor checks depend on this file, not on the 65 jet data blocks. -/

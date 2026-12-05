@@ -1,3 +1,4 @@
+import Init.Data.Int.Bitwise.Lemmas
 import Brent.Paper2.JetCertificate.PackedTensor
 
 /-! Degree-specific exact signed packing. The checker verifies the
@@ -84,22 +85,41 @@ def tightPackFactor (v : Degree → V → Int) (d : Degree)
     | .v => tightRadix^16
     | .w => tightRadix) 16 (fun a => v d (s,m,axisEntry a))
 
+/-- For a power-of-two radix, Horner packing needs only an exact signed
+integer shift, not multiplication by a wide integer. Negative digits
+retain their exact mathematical values. -/
+def signedPackShift (width : Nat) : (n : Nat) → (Fin n → Int) → Int
+  | 0, _ => 0
+  | n+1, f => f 0 + (signedPackShift width n (fun i => f i.succ) <<< width)
+
+theorem signedPackShift_eq (width n : Nat) (f : Fin n → Int) :
+    signedPackShift width n f = signedPack ((2 : Int)^width) n f := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [signedPackShift, signedPack, ih, Int.shiftLeft_eq]
+    ring
+
+/-- The executable node checker uses shifts of 15360, 960 and 60 bits.
+The signed-radix specification and its coefficient bound are unchanged. -/
 def tightPackedFactorRows (v : Degree → V → Int) :
     Array (Array (Int × Int × Int)) :=
-  -- The two wide radices are fixed across all 336 degree/summand cells.
-  let bu := tightRadix^256
-  let bv := tightRadix^16
   Array.ofFn (fun d : Degree => Array.ofFn (fun s : Term48 =>
-    (signedPack bu 16 (fun a => v d (s,.u,axisEntry a)),
-      signedPack bv 16 (fun a => v d (s,.v,axisEntry a)),
-      signedPack tightRadix 16 (fun a => v d (s,.w,axisEntry a)))))
+    (signedPackShift (60*256) 16 (fun a => v d (s,.u,axisEntry a)),
+      signedPackShift (60*16) 16 (fun a => v d (s,.v,axisEntry a)),
+      signedPackShift 60 16 (fun a => v d (s,.w,axisEntry a)))))
 
 theorem tightPackedFactorAt_eq (v : Degree → V → Int) :
     packedFactorAt (tightPackedFactorRows v) = tightPackFactor v := by
+  have hu : (2 : Int)^(60*256 : Nat) = tightRadix^256 := by
+    rw [pow_mul, tightRadix]
+  have hv : (2 : Int)^(60*16 : Nat) = tightRadix^16 := by
+    rw [pow_mul, tightRadix]
+  have hw : (2 : Int)^60 = tightRadix := rfl
   funext d s m
   cases m <;> simp only [packedFactorAt, tightPackedFactorRows, tightPackFactor,
     Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
-    dif_pos d.isLt, dif_pos s.isLt, Option.getD_some]
+    dif_pos d.isLt, dif_pos s.isLt, Option.getD_some, signedPackShift_eq, hu,hv,hw]
 
 /-- Same actual tensor, merely a narrower radix in the exact packing. -/
 theorem tightPackedTensor_eq (v : Degree → V → Int) (d : Nat) :

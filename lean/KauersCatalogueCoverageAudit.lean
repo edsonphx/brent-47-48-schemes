@@ -48,3 +48,11 @@ import Brent.Paper2.SourceProvenance.Kauers.X47Snapshot
 #print axioms Brent.Paper2.CatalogueExtension.x47SnapshotRecordValid_sound
 #print axioms Brent.Paper2.CatalogueExtension.x47SnapshotPermutation?_sound
 #print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_checked_extension
+
+-- Source-facing coverage rejects missing, malformed and backward swaps.
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotRecordValid_swap
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotRecordValid_order
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotTable?_sound
+#print axioms Brent.Paper2.CatalogueExtension.x47SnapshotTable?_none_iff
+#print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_checked_table_extension
+#print axioms Brent.Paper2.CatalogueExtension.x47_snapshot_checked_table_no_lift

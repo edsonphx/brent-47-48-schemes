@@ -53,9 +53,7 @@ private theorem degree_term_split (v : Degree → V → Int) (d : Degree)
   have hnv : d.val ≠ 0 := Nat.ne_of_gt hd
   have hn : d ≠ 0 := by
     intro h
-    apply hnv
-    rw [h]
-    rfl
+    exact hnv (congrArg Fin.val h)
   by_cases h1 : p = (d,0,0)
   · subst p
     simp [weight, hn, Ne.symm hn, hnv]
