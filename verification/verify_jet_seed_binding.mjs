@@ -102,5 +102,28 @@ async function verifySeed(read){
 
 need(digest(utf8("abc"),"sha1")==="a9993e364706816aba3e25717850c26c9cd0d89d","SHA1 self-test");
 need(digest(utf8("abc"),"sha256")==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA256 self-test");
-const result = await verifySeed(async path => ({bytes: new Uint8Array(readFileSync(path))}));
+// Pin every source file to the actual recorded run; a different checkout
+// must not silently inherit the historical revision label.
+const expected = {
+  "verification/inputs.npz": "b00224274744026baf7c77c0269a24f91e623108",
+  "verification/rational-DPS48.npz": "4da1db440451524e82192d77f0eaf3348f9c8ec4",
+  "lean/Brent/Paper2/Data/DPS48.lean": "211fc73b00a3b21140962657e68ce1d72df1ae97",
+  "lean/Brent/Paper2/Jetrix/LinearData.lean": "b0d86d2bd8e5fb94b8f063283cd7f7d8a166841f",
+  "lean/Brent/Paper2/Jetrix/ArchiveData.lean": "778d430078d820e95954890b20ec1b2bc33a0a3d",
+  "lean/Brent/Paper2/Jetrix/Data/BlockD02B000.lean": "4433102389ff4ca6c4c4593eacccc081197eccba",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row0.lean": "b39d7269622237bdb71740e0a465d32f22df111d",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row1.lean": "a6840f260ffeb1cfcd33d3ffdc0f95d25c034e1e",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row2.lean": "29bad2da3038d9d71b615576d7c714b89d237d12",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row3.lean": "0cc727b56200eda8e4ddbde682279de44e3f47b8",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row4.lean": "60aa1db308d7803873ab8ff80f8093c05e5816f4",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row5.lean": "4823ba2999141b38ee0509c8905d2b4c6b172706",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row6.lean": "bcf89972a859d891ce30fb6d9b4a2a64de59355c",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row7.lean": "c77c4c636b05af74282904cfdafa90ea939d70d5",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row8.lean": "45443256ce866def089747f58a00489c1f9a017c",
+  "lean/Brent/Paper2/Jetrix/LinearChunks/Row9.lean": "2da167d2ec4661b3cc0c0c555c1efc81d13eeab0"
+};
+const result = await verifySeed(async path => {
+  need(Object.prototype.hasOwnProperty.call(expected, path), "unexpected source " + path);
+  return {bytes: new Uint8Array(readFileSync(path)), sha: expected[path]};
+});
 console.log(JSON.stringify(result,null,2));
