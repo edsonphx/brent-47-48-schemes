@@ -166,6 +166,37 @@ def completionEquiv (he : Compatible F G e) :
       intro n
       rw [transfer_proj,transfer_proj,RingEquiv.apply_symm_apply] }
 
+/-- Quotient equivalence induced by an ideal-preserving ring equivalence. -/
+def quotientEquivOfRingEquiv (a : R ≃+* S) (U : Ideal R) (V : Ideal S)
+    (h : V = U.map a.toRingHom) : (R ⧸ U) ≃+* (S ⧸ V) :=
+  Ideal.quotientEquiv U V a h
+
+@[simp] theorem quotientEquivOfRingEquiv_mk
+    (a : R ≃+* S) (U : Ideal R) (V : Ideal S)
+    (h : V = U.map a.toRingHom) (r : R) :
+    quotientEquivOfRingEquiv a U V h (Ideal.Quotient.mk U r) =
+      Ideal.Quotient.mk V (a r) :=
+  Ideal.quotientEquiv_mk U V a h r
+
+def powerEquivOfRingEquiv (a : R ≃+* S) (U : Ideal R) (V : Ideal S)
+    (h : U.map a.toRingHom = V) (n : Nat) :
+    (R ⧸ U^n) ≃+* (S ⧸ V^n) :=
+  quotientEquivOfRingEquiv a (U^n) (V^n) (by rw [Ideal.map_pow, h])
+
+theorem powerEquivOfRingEquiv_compatible (a : R ≃+* S)
+    (U : Ideal R) (V : Ideal S) (h : U.map a.toRingHom = V) :
+    Compatible (powers U) (powers V) (powerEquivOfRingEquiv a U V h) := by
+  intro m n hmn z
+  obtain ⟨r,rfl⟩ := Ideal.Quotient.mk_surjective z
+  rfl
+
+/-- Transport actual adic completions along an ideal-preserving ring isomorphism. -/
+def completionEquivOfRingEquiv (a : R ≃+* S)
+    (U : Ideal R) (V : Ideal S) (h : U.map a.toRingHom = V) :
+    AdicCompletion U R ≃+* AdicCompletion V S :=
+  completionEquiv (powers U) (powers V) (powerEquivOfRingEquiv a U V h)
+    (powerEquivOfRingEquiv_compatible a U V h)
+
 end
 end CofinalFiltration
 end Brent.Formal

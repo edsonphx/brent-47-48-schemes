@@ -35,8 +35,8 @@ abbrev polyToSeries : IntegralPolynomial →+* IntegralSeries :=
 
 theorem polynomialVariables_map :
     (MvPolynomial.idealOfVars IntegralVariables Integral.R0).map polyToSeries =
-      MixedAdicCompleteness.mX IntegralVariables Integral.R0 := by
-  rw [MvPolynomial.idealOfVars, MixedAdicCompleteness.mX,
+      Brent.Formal.mX IntegralVariables Integral.R0 := by
+  rw [MvPolynomial.idealOfVars, Brent.Formal.mX,
     Ideal.map_span, ← Set.range_comp]
   have h : polyToSeries ∘ (MvPolynomial.X : IntegralVariables → IntegralPolynomial) =
       MvPowerSeries.X := by
@@ -168,11 +168,12 @@ theorem markIdeal_map_inclusion :
       IsLocalRing.maximalIdeal IntegralSeries := by
   rw [markIdeal_eq, Ideal.map_sup, polynomialVariables_map,
     Ideal.map_span, Set.image_singleton]
-  simp [polyToSeries]
-  rw [← MixedAdicCompleteness.maximalIdeal_eq (σ:=IntegralVariables)
-    (3 : Integral.R0) (MixedAdicCoefficientComparison.local_maximal 3)]
-  simp [MixedAdicCompleteness.mixedIdeal,
-    MixedAdicCompleteness.coefficientIdeal, sup_comm]
+  change Brent.Formal.mX IntegralVariables Integral.R0 ⊔
+      Ideal.span {MvPowerSeries.C (3 : Integral.R0)} =
+    IsLocalRing.maximalIdeal IntegralSeries
+  rw [MixedAdicCompleteness.maximalIdeal_eq (3 : Integral.R0)
+    (MixedAdicCoefficientComparison.local_maximal 3)]
+  exact sup_comm
 
 /-- The polynomial coordinate change used in the marked chart. -/
 def centeredPolynomialEval (q : Decomposition Integral.R0 Vertex Term48) :
@@ -290,7 +291,7 @@ theorem originalMarkIdeal_isMaximal : originalMarkIdeal.IsMaximal :=
   RingHom.ker_isMaximal_of_surjective originalMarkPolynomial
     originalMarkPolynomial_surjective
 
-def originalCoordinateRing :=
+abbrev originalCoordinateRing :=
   IntegralPolynomial ⧸ Brent.brentIdeal Integral.R0 Vertex Term48
 
 def originalCoordinateMarkHom : originalCoordinateRing →+* ZMod 3 :=
@@ -358,6 +359,90 @@ theorem originalMarkIdeal_map_centered :
     _ = originalMarkIdeal.map (centeredPolynomialEval Integral.dpsR0) := by
           rw [hcomap]
 
+theorem centeredPolynomialIdeal_map
+    (q : Decomposition Integral.R0 Vertex Term48) :
+    (centeredPolynomialIdeal q).map polyToSeries = idealAt q := by
+  rw [centeredPolynomialIdeal, idealAt, Ideal.map_span, ← Set.range_comp]
+  congr 1
+  funext e
+  exact centeredPolynomialEquation_coe q e
+
+theorem evalAtZero_centeredPolynomialEval
+    (q : Decomposition Integral.R0 Vertex Term48) (p : IntegralPolynomial) :
+    evalAtZero (centeredPolynomialEval q p) =
+      MvPolynomial.eval q.coordinates p := by
+  have h :
+      evalAtZero.comp (centeredPolynomialEval q) =
+        MvPolynomial.eval q.coordinates := by
+    apply MvPolynomial.ringHom_ext
+    · intro a
+      simp [evalAtZero, centeredPolynomialEval]
+    · intro x
+      simp [evalAtZero, centeredPolynomialEval]
+  exact DFunLike.congr_fun h p
+
+theorem centeredPolynomialIdeal_le_markIdeal
+    (hq : Integral.dpsR0.Solves) :
+    centeredPolynomialIdeal Integral.dpsR0 ≤ markIdeal := by
+  apply Ideal.span_le.mpr
+  rintro _ ⟨e, rfl⟩
+  have heval :
+      evalAtZero (centeredPolynomialEquation Integral.dpsR0 e) = 0 := by
+    rw [centeredPolynomialEquation, evalAtZero_centeredPolynomialEval]
+    rw [Brent.eval_equation]
+    rw [hq e.1 e.2.1 e.2.2, sub_self]
+  have hV : centeredPolynomialEquation Integral.dpsR0 e ∈
+      MvPolynomial.idealOfVars IntegralVariables Integral.R0 :=
+    by rw [← evalAtZero_ker]; exact RingHom.mem_ker.mpr heval
+  rw [markIdeal_eq]
+  exact le_sup_left hV
+
+abbrev IntegralCoordinateRing :=
+  IntegralPolynomial ⧸ centeredPolynomialIdeal Integral.dpsR0
+
+def coordinateMarkHom : IntegralCoordinateRing →+* ZMod 3 :=
+  Ideal.Quotient.lift (centeredPolynomialIdeal Integral.dpsR0)
+    markPolynomial (fun _ h =>
+      RingHom.mem_ker.mpr
+        (centeredPolynomialIdeal_le_markIdeal Integral.dpsR0_solves h))
+
+theorem coordinateMarkHom_surjective :
+    Function.Surjective coordinateMarkHom := by
+  intro z
+  obtain ⟨p,hp⟩ := markPolynomial_surjective z
+  refine ⟨Ideal.Quotient.mk _ p, ?_⟩
+  simp [coordinateMarkHom, hp]
+
+def coordinateMarkIdeal : Ideal IntegralCoordinateRing :=
+  RingHom.ker coordinateMarkHom
+
+theorem coordinateMarkIdeal_isMaximal : coordinateMarkIdeal.IsMaximal :=
+  RingHom.ker_isMaximal_of_surjective coordinateMarkHom coordinateMarkHom_surjective
+
+local instance coordinateMarkIdeal_isMaximal_inst : coordinateMarkIdeal.IsMaximal :=
+  coordinateMarkIdeal_isMaximal
+
+theorem coordinateMarkIdeal_comap :
+    coordinateMarkIdeal.comap
+      (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) = markIdeal := by
+  rw [coordinateMarkIdeal, ← RingHom.comap_ker]
+  simp [coordinateMarkHom]
+
+theorem coordinateMarkIdeal_eq_map :
+    coordinateMarkIdeal =
+      markIdeal.map (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+  calc
+    coordinateMarkIdeal =
+        (coordinateMarkIdeal.comap
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0))).map
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+            symm
+            exact Ideal.map_comap_of_surjective _
+              Ideal.Quotient.mk_surjective
+    _ = markIdeal.map
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+            rw [coordinateMarkIdeal_comap]
+
 def originalToCentered :
     originalCoordinateRing ≃+* IntegralCoordinateRing :=
   CofinalFiltration.quotientEquivOfRingEquiv
@@ -402,44 +487,6 @@ theorem originalToCentered_markIdeal :
     _ = coordinateMarkIdeal := by
               rw [originalMarkIdeal_map_centered, coordinateMarkIdeal_eq_map]
 
-theorem centeredPolynomialIdeal_map
-    (q : Decomposition Integral.R0 Vertex Term48) :
-    (centeredPolynomialIdeal q).map polyToSeries = idealAt q := by
-  rw [centeredPolynomialIdeal, idealAt, Ideal.map_span, ← Set.range_comp]
-  congr 1
-  funext e
-  exact centeredPolynomialEquation_coe q e
-
-theorem evalAtZero_centeredPolynomialEval
-    (q : Decomposition Integral.R0 Vertex Term48) (p : IntegralPolynomial) :
-    evalAtZero (centeredPolynomialEval q p) =
-      MvPolynomial.eval q.coordinates p := by
-  have h :
-      evalAtZero.comp (centeredPolynomialEval q) =
-        MvPolynomial.eval q.coordinates := by
-    apply MvPolynomial.ringHom_ext
-    · intro a
-      simp [evalAtZero, centeredPolynomialEval]
-    · intro x
-      simp [evalAtZero, centeredPolynomialEval]
-  exact DFunLike.congr_fun h p
-
-theorem centeredPolynomialIdeal_le_markIdeal
-    (hq : Integral.dpsR0.Solves) :
-    centeredPolynomialIdeal Integral.dpsR0 ≤ markIdeal := by
-  apply Ideal.span_le.mpr
-  rintro _ ⟨e, rfl⟩
-  have heval :
-      evalAtZero (centeredPolynomialEquation Integral.dpsR0 e) = 0 := by
-    rw [centeredPolynomialEquation, evalAtZero_centeredPolynomialEval]
-    rw [Brent.eval_equation]
-    rw [hq e.1 e.2.1 e.2.2, sub_self]
-  have hV : centeredPolynomialEquation Integral.dpsR0 e ∈
-      MvPolynomial.idealOfVars IntegralVariables Integral.R0 :=
-    (evalAtZero_ker).mp heval
-  rw [markIdeal_eq]
-  exact le_sup_left hV
-
 def seriesResidue : IntegralSeries →+* ZMod 3 :=
   Integral.rho3.comp MvPowerSeries.constantCoeff
 
@@ -474,8 +521,8 @@ theorem centeredFormalMaximalIdeal_eq :
         (Ideal.Quotient.mk (idealAt Integral.dpsR0)) := by
   letI : IsLocalHom (Ideal.Quotient.mk (idealAt Integral.dpsR0)) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
-  exact IsLocalRing.map_maximalIdeal_of_surjective
-    (Ideal.Quotient.mk (idealAt Integral.dpsR0)) Ideal.Quotient.mk_surjective
+  exact (IsLocalRing.map_maximalIdeal_of_surjective
+    (Ideal.Quotient.mk (idealAt Integral.dpsR0)) Ideal.Quotient.mk_surjective).symm
 
 def centeredK (n : Nat) : Ideal IntegralPolynomial :=
   centeredPolynomialIdeal Integral.dpsR0 ⊔ markIdeal^n
@@ -486,7 +533,7 @@ theorem variables_le_markIdeal :
   exact le_sup_left
 
 theorem seriesVariables_le_maximal :
-    MixedAdicCompleteness.mX IntegralVariables Integral.R0 ≤
+    Brent.Formal.mX IntegralVariables Integral.R0 ≤
       IsLocalRing.maximalIdeal IntegralSeries := by
   rw [← polynomialVariables_map, ← markIdeal_map_inclusion]
   exact Ideal.map_mono variables_le_markIdeal
@@ -500,7 +547,8 @@ theorem centeredK_polynomialIdeal (n : Nat) :
     TruncatedPolynomialComparison.polynomialIdealOf centeredK n =
       centeredPolynomialIdeal Integral.dpsR0 ⊔ markIdeal^n := by
   unfold TruncatedPolynomialComparison.polynomialIdealOf centeredK
-  exact sup_eq_left.mpr (Ideal.pow_right_mono variables_le_markIdeal n)
+  exact sup_eq_left.mpr
+    ((Ideal.pow_right_mono variables_le_markIdeal n).trans le_sup_right)
 
 theorem centeredK_seriesIdeal (n : Nat) :
     TruncatedPolynomialComparison.seriesIdealOf centeredK n =
@@ -509,7 +557,7 @@ theorem centeredK_seriesIdeal (n : Nat) :
   rw [TruncatedPolynomialComparison.seriesIdealOf, centeredK,
     Ideal.map_sup, Ideal.map_pow, centeredPolynomialIdeal_map,
     markIdeal_map_inclusion]
-  have hpow : (MixedAdicCompleteness.mX IntegralVariables Integral.R0)^n ≤
+  have hpow : (Brent.Formal.mX IntegralVariables Integral.R0)^n ≤
       (IsLocalRing.maximalIdeal IntegralSeries)^n :=
     Ideal.pow_right_mono seriesVariables_le_maximal n
   exact sup_eq_left.mpr (le_sup_of_le_right hpow)
@@ -562,64 +610,13 @@ theorem centeredFormalMaximalCompletion :
     IsLocalHom.of_surjective e.symm.toRingHom e.symm.surjective
   have hmax :
       (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0)).map e.toRingHom =
-        IsLocalRing.maximalIdeal (MvPowerSeries (Fin 151) Integral.R0) := by
-    apply le_antisymm
-    · exact IsLocalRing.map_maximalIdeal_le e.toRingHom
-    · have hh := Ideal.map_mono
-        (IsLocalRing.map_maximalIdeal_le e.symm.toRingHom)
-      rw [Ideal.map_map] at hh
-      simpa using hh
+        IsLocalRing.maximalIdeal (MvPowerSeries (Fin 151) Integral.R0) :=
+    IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
   let eComp := CofinalFiltration.completionEquivOfRingEquiv e
     (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))
     (IsLocalRing.maximalIdeal (MvPowerSeries (Fin 151) Integral.R0)) hmax
   exact ⟨eComp.trans
     (MixedAdicCoefficientComparison.completionEquiv (σ:=Fin 151) 3)⟩
-
-abbrev IntegralCoordinateRing :=
-  IntegralPolynomial ⧸ centeredPolynomialIdeal Integral.dpsR0
-
-def coordinateMarkHom : IntegralCoordinateRing →+* ZMod 3 :=
-  Ideal.Quotient.lift (centeredPolynomialIdeal Integral.dpsR0)
-    markPolynomial (fun _ h =>
-      RingHom.mem_ker.mpr
-        (centeredPolynomialIdeal_le_markIdeal Integral.dpsR0_solves h))
-
-theorem coordinateMarkHom_surjective :
-    Function.Surjective coordinateMarkHom := by
-  intro z
-  obtain ⟨p,hp⟩ := markPolynomial_surjective z
-  refine ⟨Ideal.Quotient.mk _ p, ?_⟩
-  simp [coordinateMarkHom, hp]
-
-def coordinateMarkIdeal : Ideal IntegralCoordinateRing :=
-  RingHom.ker coordinateMarkHom
-
-theorem coordinateMarkIdeal_isMaximal : coordinateMarkIdeal.IsMaximal :=
-  RingHom.ker_isMaximal_of_surjective coordinateMarkHom coordinateMarkHom_surjective
-
-local instance coordinateMarkIdeal_isMaximal_inst : coordinateMarkIdeal.IsMaximal :=
-  coordinateMarkIdeal_isMaximal
-
-theorem coordinateMarkIdeal_comap :
-    coordinateMarkIdeal.comap
-      (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) = markIdeal := by
-  rw [coordinateMarkIdeal, ← RingHom.comap_ker]
-  simp [coordinateMarkHom]
-
-theorem coordinateMarkIdeal_eq_map :
-    coordinateMarkIdeal =
-      markIdeal.map (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
-  calc
-    coordinateMarkIdeal =
-        (coordinateMarkIdeal.comap
-          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0))).map
-          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
-            symm
-            exact Ideal.map_comap_of_surjective _
-              Ideal.Quotient.mk_surjective
-    _ = markIdeal.map
-          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
-            rw [coordinateMarkIdeal_comap]
 
 abbrev IntegralMarkedLocalRing :=
   Localization.AtPrime coordinateMarkIdeal
@@ -665,8 +662,11 @@ theorem localFiniteEquiv_compatible :
       (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ p)) =
         Ideal.Quotient.mk _
           (Ideal.Quotient.mk _ (polyToSeries p)) := by
-  simp [centeredFormalFiniteEquiv, centeredK,
-    TruncatedPolynomialComparison.finiteEquivOf_symm_mk]
+  unfold centeredFormalFiniteEquiv
+  simp only [RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
+    DoubleQuot.quotQuotEquivQuotSup_quotQuotMk,
+    TruncatedPolynomialComparison.finiteEquivOf_symm_mk,
+    DoubleQuot.quotQuotEquivQuotSup_symm_quotQuotMk] <;> rfl
 
 theorem centeredFormalFiniteEquiv_compatible :
     CofinalFiltration.Compatible coordinateFiltration
@@ -714,8 +714,8 @@ theorem actualMarkedLocalCompletion :
         MvPowerSeries (Fin 151) (PadicInt 3)) :=
   actualMarkedLocalCompletion_of_compatibility centeredFormalFiniteEquiv_compatible
 
-variable {A B : Type} [CommRing A] [Nontrivial A]
-  [CommRing B] [Nontrivial B]
+variable {A B D : Type} [CommRing A] [Nontrivial A]
+  [CommRing B] [Nontrivial B] [CommRing D] [Nontrivial D]
 variable (f : A →+* B)
 variable (q : Decomposition A Vertex Term48)
 

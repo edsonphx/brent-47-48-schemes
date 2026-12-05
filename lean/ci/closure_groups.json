@@ -2670,5 +2670,23 @@
       "VectrixKM47SourceAudit",
       "VectrixGamma47BSourceAudit"
     ]
+  },
+  {
+    "name": "kernix-actual-integral-completion",
+    "targets": [
+      "Brent.Paper2.IntegralLocalCompletion"
+    ],
+    "audits": [
+      "KernixIntegralCompletionAudit"
+    ]
+  },
+  {
+    "name": "veridon-publication",
+    "targets": [
+      "VeridonPublicationAudit"
+    ],
+    "audits": [
+      "VeridonPublicationAudit"
+    ]
   }
 ]
