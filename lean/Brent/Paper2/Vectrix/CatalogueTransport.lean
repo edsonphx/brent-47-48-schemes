@@ -62,8 +62,8 @@ private theorem third_scale (l : Term48 → Fin 3 → Rat)
   rw [Fin.prod_univ_three] at h
   have h0 := scalar_nonzero l hl s 0
   have h1 := scalar_nonzero l hl s 1
-  field_simp
-  linear_combination -h
+  field_simp [h0,h1]
+  nlinarith [h]
 
 private theorem id_matrix_unit (P : Mˣ) :
     Units.map (RingHom.id Rat).mapMatrix.toMonoidHom P = P := by
@@ -84,13 +84,15 @@ theorem connected_cyc (G : Fin 3 → Mˣ) (l : Term48 → Fin 3 → Rat)
   simp only [ConnectedAction.act, id_matrix_unit, id_scalar_unit]
   fin_cases m
   · ext i j
-    simp [cyc, connected, transposeUnit, Decomposition.rescale,
-      Decomposition.changeBasis, Decomposition.asMatrix, Decomposition.entries,
-      Matrix.transpose_transpose, Matrix.smul_apply, smul_eq_mul]
+    change l s 0 * (((G 0 : M).transpose).transpose *
+      (fun i j => d.u s (i,j)) * ((↑(G 1)⁻¹ : M).transpose).transpose) i j = _
+    rw [Matrix.transpose_transpose, Matrix.transpose_transpose]
+    rfl
   · ext i j
-    simp [cyc, connected, transposeUnit, Decomposition.rescale,
-      Decomposition.changeBasis, Decomposition.asMatrix, Decomposition.entries,
-      Matrix.transpose_transpose, Matrix.smul_apply, smul_eq_mul]
+    change l s 1 * (((G 1 : M).transpose).transpose *
+      (fun i j => d.v s (i,j)) * ((↑(G 2)⁻¹ : M).transpose).transpose) i j = _
+    rw [Matrix.transpose_transpose, Matrix.transpose_transpose]
+    rfl
   · have hthird := third_scale l hl s
     have hmat :
         ((G 2 : M) * cyc d s 2 * ↑(G 0)⁻¹) =
@@ -99,11 +101,14 @@ theorem connected_cyc (G : Fin 3 → Mˣ) (l : Term48 → Fin 3 → Rat)
       simp [cyc, Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_assoc]
     rw [hmat]
     ext i j
-    simp [cyc, connected, transposeUnit, Decomposition.rescale,
-      Decomposition.changeBasis, Decomposition.asMatrix, Decomposition.entries,
-      Matrix.smul_apply, smul_eq_mul, hthird]
+    change (l s 0)⁻¹ * (l s 1)⁻¹ *
+      (((↑(G 0)⁻¹ : M).transpose *
+        (fun i j => d.w s (i,j)) * (G 2 : M).transpose) j i) =
+      l s 2 * (((↑(G 0)⁻¹ : M).transpose *
+        (fun i j => d.w s (i,j)) * (G 2 : M).transpose) j i)
+    rw [hthird]
 
-def rotate (r : Fin 3) (d : D) : D :=
+noncomputable def rotate (r : Fin 3) (d : D) : D :=
   if r = 0 then d else if r = 1 then
     (Brent.Atlas.rotation (R:=Rat) (α:=Vertex) (ι:=Term48)).pullPoint d
   else
@@ -131,7 +136,7 @@ noncomputable def rotateLocalEquiv (r : Fin 3) (d : D) (hd : d.Solves) :
     exact (g.pointLocalEquiv (g.pullPoint d) (g.pullPoint_solves d hd)).trans
       (g.pointLocalEquiv d hd)
 
-def permute (σ : Equiv.Perm Term48) (d : D) : D :=
+noncomputable def permute (σ : Equiv.Perm Term48) (d : D) : D :=
   (Brent.Atlas.termPermutation (R:=Rat) (α:=Vertex) σ.symm).pullPoint d
 
 theorem permute_cyc (σ : Equiv.Perm Term48) (d : D) (s : Term48) (m : Fin 3) :

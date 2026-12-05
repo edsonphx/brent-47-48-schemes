@@ -30,6 +30,18 @@ noncomputable def specIsoOfRingEquiv (e : R ≃+* A) :
     rw [h, Spec.map_id]
 end Generic
 
+section ConnectedScheme
+variable {R α ι : Type*} [CommRing R] [Fintype α] [DecidableEq α] [Fintype ι]
+
+/-- The connected action gives a scheme automorphism over any commutative
+coefficient ring; nilpotents are retained by coordinateEquiv. -/
+noncomputable def ConnectedAction.schemeIso (g : ConnectedAction R α ι) :
+    Spec (CommRingCat.of (CoordinateRing R α ι)) ≅
+      Spec (CommRingCat.of (CoordinateRing R α ι)) :=
+  specIsoOfRingEquiv g.coordinateEquiv
+
+end ConnectedScheme
+
 section Connected
 variable {k α ι : Type*} [Field k] [Fintype α] [DecidableEq α] [Fintype ι]
 
@@ -44,13 +56,6 @@ theorem evaluate_id_eq_pointEvaluation (d : Decomposition k α ι) (hd : d.Solve
   · intro x
     rw [evaluate_X]
     simp [pointEvaluation]
-
-/-- Connected action on the actual (possibly nonreduced) Brent scheme. -/
-noncomputable def ConnectedAction.schemeIso
-    (g : ConnectedAction k α ι) :
-    Spec (CommRingCat.of (CoordinateRing k α ι)) ≅
-      Spec (CommRingCat.of (CoordinateRing k α ι)) :=
-  specIsoOfRingEquiv g.coordinateEquiv
 
 /-- The evaluation compatibility in the original PointLocalRing convention. -/
 theorem ConnectedAction.pointEvaluation_comp
