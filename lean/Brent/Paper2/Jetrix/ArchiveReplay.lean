@@ -1,5 +1,6 @@
 import Brent.Paper2.Jetrix.ArchiveData
 import Brent.Paper2.Jetrix.TightPacking
+import Brent.Paper2.Jetrix.ConvolutionCache
 
 /-! FINITRIX: concrete, independently checkable archive consumer.
 The original integer rows are used at every degree. No regenerated tensor
@@ -92,19 +93,12 @@ theorem rowsCheck_sound (a : Array (Array Int)) (h : rowsCheck a = true) :
 /-- Degree zero is the original nonzero tensor; only positive degrees
 are tested for vanishing. Every contraction uses the same packed rows. -/
 def positivePackedCheck (p : PackedFactors) : Bool :=
-  (Array.ofFn (fun d : Degree =>
-    if d.val = 0 then true else decide (packedTensorWithFactors p d.val = 0))).all id
+  positiveConvolutionCheck p
 
 theorem positivePackedCheck_sound (p : PackedFactors)
     (h : positivePackedCheck p = true) (d : Degree) (hd : 0 < d.val) :
-    packedTensorWithFactors p d.val = 0 := by
-  unfold positivePackedCheck at h
-  have hd' : d.val < (Array.ofFn (fun k : Degree =>
-      if k.val = 0 then true else decide (packedTensorWithFactors p k.val = 0))).size := by
-    simpa using d.isLt
-  have he := Array.all_eq_true.mp h d.val hd'
-  simp only [Array.getElem_ofFn, id_eq, if_neg (Nat.ne_of_gt hd)] at he
-  exact of_decide_eq_true he
+    packedTensorWithFactors p d.val = 0 :=
+  positiveConvolutionCheck_sound p h d hd
 
 /-- Check the tighter bound on each degree, using the same factor table
 as the exact packed arithmetic. Missing entries have the specification's
