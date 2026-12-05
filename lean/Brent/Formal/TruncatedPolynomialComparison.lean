@@ -233,10 +233,8 @@ the variable-power ideal of the polynomial quotient. -/
   have hclose' : ((p - trunc n (p : S) : P) : S) ∈ W^n := by
     simpa using hclose
   have hpoly := mem_pow_idealOfVars_of_coe hclose'
-  have hmem : (trunc n (p : S) - p) ∈ polynomialIdealOf K n := by
-    have h := (polynomialIdealOf K n).neg_mem
-      (le_sup_right hpoly)
-    simpa using h
+  have hmem : (p - trunc n (p : S)) ∈ polynomialIdealOf K n :=
+    le_sup_right hpoly
   exact hmem
 
 /-- Compatibility of the inverse finite polynomial/series comparison. -/
