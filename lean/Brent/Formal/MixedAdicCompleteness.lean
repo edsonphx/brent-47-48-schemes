@@ -1,6 +1,7 @@
 import Brent.Formal.CofinalCompletion
 import Brent.Formal.PowerSeriesAdic
 import Mathlib.RingTheory.AdicCompletion.Basic
+import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.NumberTheory.Padics.PadicIntegers
 
 /-! For a principal coefficient ideal (c) and finitely many variables,
@@ -49,7 +50,8 @@ theorem rectangle_mem_iff (c : A) (n : Nat) (s : MvPowerSeries σ A) :
       intro d hd
       rw [map_sub,coeff_C_mul,sub_eq_zero]
       have he := Classical.choose_spec (hdiv d hd)
-      simpa [a,coeff,hd] using he
+      change coeff d s = c^n * a d
+      simpa [a,hd] using he
     have hleft : C (c^n) * a ∈ (coefficientIdeal (σ:=σ) c)^n := by
       rw [coefficientIdeal_pow]
       exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_singleton _))
@@ -102,8 +104,9 @@ theorem complete_of_coefficient (c : A)
   classical
   let J : Ideal A := Ideal.span {c}
   let I : Ideal (MvPowerSeries σ A) := mixedIdeal c
-  refine ⟨⟨?_⟩,⟨?_⟩⟩
-  · intro s hs
+  letI : IsHausdorff I (MvPowerSeries σ A) := by
+    refine ⟨?_⟩
+    intro s hs
     have hs' (n : Nat) : s ∈ I^n := by
       simpa [SModEq.zero,smul_eq_mul,Ideal.mul_top] using hs n
     apply MvPowerSeries.ext
@@ -119,7 +122,9 @@ theorem complete_of_coefficient (c : A)
         Ideal.pow_le_pow_right (le_max_left n (d.degree+1)) he
       simpa [SModEq.zero,smul_eq_mul,Ideal.mul_top] using hn
     simpa using hzero
-  · intro f hf
+  letI : IsPrecomplete I (MvPowerSeries σ A) := by
+    refine ⟨?_⟩
+    intro f hf
     have hf' {m n : Nat} (h : m ≤ n) : f m-f n ∈ I^m := by
       simpa [SModEq.sub_mem,smul_eq_mul,Ideal.mul_top] using hf h
     let g (d : σ →₀ ℕ) (n : Nat) : A :=
@@ -162,6 +167,7 @@ theorem complete_of_coefficient (c : A)
     have hh : f n-L ∈ I^n := by
       rwa [show (f n-f (n+n))+(f (n+n)-L) = f n-L by ring] at hsum
     simpa [SModEq.sub_mem,smul_eq_mul,Ideal.mul_top] using hh
+  exact {}
 
 theorem padic_complete (p : Nat) [Fact p.Prime] :
     IsAdicComplete (maximalIdeal (MvPowerSeries σ (PadicInt p)))
