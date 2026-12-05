@@ -219,4 +219,26 @@ theorem rectangular_cofinal {R : Type*} [CommRing R] (I J : Ideal R) (n : Nat) :
   exact sup_le (Ideal.pow_right_mono le_sup_left n)
     (Ideal.pow_right_mono le_sup_right n)
 
+/-- Compatibility of the inverse finite polynomial/series comparison. -/
+theorem finiteEquivOf_symm_compatible (K : Nat → Ideal P)
+    {m n : Nat} (h : m ≤ n) :
+    (Ideal.Quotient.factor (seriesIdealOf K n |>.trans_le (seriesIdealOf K m))).comp
+        (finiteEquivOf K n).symm.toRingHom =
+      (finiteEquivOf K m).symm.toRingHom.comp
+        (Ideal.Quotient.factor (polynomialIdealOf K n |>.trans_le (polynomialIdealOf K m))) := by
+  apply RingHom.ext
+  intro x
+  have hfin := congrArg (fun k => k ((finiteEquivOf K n).symm x))
+    (finiteEquivOf_compatible K h)
+  have hfin' :
+      (finiteEquivOf K m).symm
+          (Ideal.Quotient.factor
+            (show polynomialIdealOf K n ≤ polynomialIdealOf K m from
+              polynomialIdealOf_antitone K h) x) =
+        Ideal.Quotient.factor
+          (show seriesIdealOf K n ≤ seriesIdealOf K m from seriesIdealOf_antitone K h)
+          ((finiteEquivOf K n).symm x) := by
+    simpa using congrArg (fun y => (finiteEquivOf K m).symm y) hfin
+  exact hfin'.symm
+
 end Brent.Formal
