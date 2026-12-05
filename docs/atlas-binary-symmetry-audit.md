@@ -163,3 +163,7 @@ Added `Brent.Atlas.maximalGenerators_le_of_small_kernel` and `regular_of_small_k
 ## Successor checkpoint: actual reduction modulo two
 
 Added source candidates for the explicit coordinate-ring quotient by (2), its inverse from the universal point, the induced marked localization map and its exact kernel (2). The kernel proof clears an additional denominator when necessary; it does not assume localization injectivity. The new `actual_special_fiber` and `integral_binary_regular` connect this reduction to the previous small-kernel regularity bridge. Kernel acceptance and the subsequent argument establishing `2 = 0` (and unrestricted ramification obstruction) remain outstanding.
+
+## Successor checkpoint: all-order parameter rigidity
+
+`Brent.Atlas.ParameterRigidity` provides source candidates for an alternative to the regular-local-domain theorem: a map of a Noetherian local ring to a power-series ring with a full normalized first jet and the matching cotangent upper bound is injective. The argument first lifts residue coefficients to show that the parameter lifts form a cotangent basis, applies Nakayama, and uses same-degree monomial coefficients and Krull intersection to kill the entire kernel. It does not assume a coefficient field in the integral ring. The remaining application must construct the map from the actual integral marked ring via the binary orbit germ and provide its normalized parameter lifts. No kernel acceptance is claimed.

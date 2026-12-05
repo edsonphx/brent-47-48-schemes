@@ -1,3 +1,4 @@
+import Brent.LocalDimension
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.LocalRing.RingHom.Basic
 

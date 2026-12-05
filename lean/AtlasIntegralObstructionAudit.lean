@@ -1,3 +1,4 @@
+import Brent.Atlas.ParameterRigidity
 import Brent.Paper2.Atlas.IntegralLocalRing
 import Brent.Paper2.Atlas.IntegralRegularityBridge
 import Brent.Paper2.Atlas.SpecialFiberReduction
@@ -18,3 +19,6 @@ import Brent.Paper2.Atlas.SpecialFiberReduction
 #print axioms Brent.Paper2.Atlas.localReduce_kernel
 #print axioms Brent.Paper2.Atlas.actual_special_fiber
 #print axioms Brent.Paper2.Atlas.integral_binary_regular
+#print axioms Brent.Atlas.ParameterRigidity.generators_of_full_jet
+#print axioms Brent.Atlas.ParameterRigidity.injective_of_generators
+#print axioms Brent.Atlas.ParameterRigidity.injective_of_full_jet
