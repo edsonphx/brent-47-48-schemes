@@ -1,6 +1,7 @@
 import Brent.Paper2.JetCertificate.ArchiveAccessAudit
+import Brent.Paper2.JetCertificate.OriginalRegeneration
 
-/-! Dedicated audit entrypoint for item 46. Source commands are not
+/-! Dedicated audit entrypoint for items 46 and 53. Source commands are not
 kernel receipts; execute on the frozen publication revision only. -/
 #print axioms Brent.Paper2.JetCertificate.archivedRows_constant
 #print axioms Brent.Paper2.JetCertificate.archivedRows_linear
@@ -38,3 +39,30 @@ kernel receipts; execute on the frozen publication revision only. -/
 #print axioms Brent.Paper2.JetCertificate.cachedVW_eq
 #print axioms Brent.Paper2.JetCertificate.packedTensorWithVW_eq
 #print axioms Brent.Paper2.JetCertificate.positiveConvolutionCheck_sound
+
+-- Item 53: exact reconstruction from the original seed, certified minor,
+-- zero-gauge coordinates and lower-degree forcing. The existing audit
+-- target now imports the complete regeneration proof dependency cone.
+-- These declarations certify mathematical recovery, not an external
+-- execution receipt or authentication of unrelated historical witnesses.
+#print axioms Brent.Paper2.JetCertificate.lowerForcing_congr
+#print axioms Brent.Paper2.JetCertificate.tensorValue_degree_split
+#print axioms Brent.Paper2.JetCertificate.regenerate_congr_lower
+#print axioms Brent.Paper2.JetCertificate.regenerate_of_exact_equations
+#print axioms Brent.Paper2.JetCertificate.archived_zero_gauge_regenerated
+#print axioms Brent.Paper2.JetCertificate.OriginalGauge.coefficient_zero
+#print axioms Brent.Paper2.JetCertificate.OriginalGauge.factor_zero
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.colAt_injective
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.eqAt_injective
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.inverse_product
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.modular_det_ne_zero
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.rational_det_ne_zero
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.complement_covered
+#print axioms Brent.Paper2.JetCertificate.OriginalPivot.original_degree_regenerated
+#print axioms Brent.Paper2.JetCertificate.seedValue_eq_archived
+#print axioms Brent.Paper2.JetCertificate.rebuild_prefix
+#print axioms Brent.Paper2.JetCertificate.original_jet_regenerated
+#print axioms Brent.Paper2.JetCertificate.archivedPolynomial_hom
+#print axioms Brent.Paper2.JetCertificate.archivedPolynomial_sample
+#print axioms Brent.Paper2.JetCertificate.original_regenerated_polynomial_unique
+#print axioms Brent.Paper2.JetCertificate.original_regenerated_coefficients
