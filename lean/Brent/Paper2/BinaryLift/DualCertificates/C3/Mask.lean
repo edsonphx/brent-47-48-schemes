@@ -1,0 +1,14 @@
+import Brent.Paper2.BinaryLift.DualCertificate
+
+namespace Brent.Paper2.BinaryLift.DualCertificates.C3
+open Brent.PackedRank.RightInverse
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+def mask : Nat := 0x800002800a801100a98400081109199280105d2b000f6d00100027022281d287546276a9a97a4508a434b996d1a7d8039a01dd0b22afd58fc01f9b8562980300100001000000200029055423113e7c300300000000a288033385dd0333a6cc0000202014400a200140202001702a50000002a013302b100350000004200430d4289110f0708a318d2aa42097a13d31d428c4c513a024c640915132c01276dd27552837800aa824e22a25bbdd5df92d02991fbd0b22044dd55c86494666d2e0019144401330347220a213e5bbd117e700108d801440a3088fb39bbd88c3335c
+
+theorem residual_checked : residualCheck .c3 mask = true := by
+  decide +kernel
+
+end Brent.Paper2.BinaryLift.DualCertificates.C3

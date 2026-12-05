@@ -1,74 +1,14 @@
-import Brent.Paper2.BinaryLift.AT47.Steps
-import Brent.Paper2.BinaryLift.AT47.Pivot
-import Brent.Paper2.BinaryLift.AT47.Cover
-import Brent.Paper2.BinaryLift.AT47.Order
-import Brent.Paper2.BinaryLift.KM47.Steps
-import Brent.Paper2.BinaryLift.KM47.Pivot
-import Brent.Paper2.BinaryLift.KM47.Cover
-import Brent.Paper2.BinaryLift.KM47.Order
-import Brent.Paper2.BinaryLift.C3.Steps
-import Brent.Paper2.BinaryLift.C3.Pivot
-import Brent.Paper2.BinaryLift.C3.Cover
-import Brent.Paper2.BinaryLift.C3.Order
-import Brent.Paper2.BinaryLift.C4.Steps
-import Brent.Paper2.BinaryLift.C4.Pivot
-import Brent.Paper2.BinaryLift.C4.Cover
-import Brent.Paper2.BinaryLift.C4.Order
-import Brent.Paper2.BinaryLift.C5.Steps
-import Brent.Paper2.BinaryLift.C5.Pivot
-import Brent.Paper2.BinaryLift.C5.Cover
-import Brent.Paper2.BinaryLift.C5.Order
-import Brent.Paper2.BinaryLift.Gamma47B.Steps
-import Brent.Paper2.BinaryLift.Gamma47B.Pivot
-import Brent.Paper2.BinaryLift.Gamma47B.Cover
-import Brent.Paper2.BinaryLift.Gamma47B.Order
+import Brent.Paper2.BinaryLift.DualCertificates.AT47
+import Brent.Paper2.BinaryLift.DualCertificates.KM47
+import Brent.Paper2.BinaryLift.DualCertificates.C3
+import Brent.Paper2.BinaryLift.DualCertificates.C4
+import Brent.Paper2.BinaryLift.DualCertificates.C5
+import Brent.Paper2.BinaryLift.DualCertificates.Gamma47B
 import Brent.Paper2.Rank.Binary
 import Brent.EmbeddingDimension
 
 namespace Brent.Paper2
-open Brent.PackedRank
-
 open scoped BigOperators
-
-private theorem aug_steps (p : BinaryPoint) :
-    ∀ i, checkStep 2 (augmentedOriginal p) (augmentedTrace p) i = true := by
-  cases p <;> first
-  | exact aug_at47_steps
-  | exact aug_km47_steps
-  | exact aug_c3_steps
-  | exact aug_c4_steps
-  | exact aug_c5_steps
-  | exact aug_gamma47B_steps
-
-private theorem aug_pivot (p : BinaryPoint) :
-    ∀ i, checkPivot 2 (augmentedTrace p) i = true := by
-  cases p <;> first
-  | exact aug_at47_pivot
-  | exact aug_km47_pivot
-  | exact aug_c3_pivot
-  | exact aug_c4_pivot
-  | exact aug_c5_pivot
-  | exact aug_gamma47B_pivot
-
-private theorem aug_cover (p : BinaryPoint) :
-    ∀ i, checkCover (augmentedTrace p) i = true := by
-  cases p <;> first
-  | exact aug_at47_cover
-  | exact aug_km47_cover
-  | exact aug_c3_cover
-  | exact aug_c4_cover
-  | exact aug_c5_cover
-  | exact aug_gamma47B_cover
-
-private theorem aug_order (p : BinaryPoint) :
-    ∀ i, checkOrder (augmentedTrace p) i = true := by
-  cases p <;> first
-  | exact aug_at47_order
-  | exact aug_km47_order
-  | exact aug_c3_order
-  | exact aug_c4_order
-  | exact aug_c5_order
-  | exact aug_gamma47B_order
 
 def jacobianImage (p : BinaryPoint) :
     Submodule (ZMod 2) (EquationIndex Vertex → ZMod 2) :=
@@ -78,39 +18,45 @@ def jacobianImage (p : BinaryPoint) :
 def obstruction (p : BinaryPoint) (e : EquationIndex Vertex) : ZMod 2 :=
   halfResidual p e
 
+private def checkedMask : BinaryPoint → Nat
+  | .at47 => BinaryLift.DualCertificates.AT47.mask
+  | .km47 => BinaryLift.DualCertificates.KM47.mask
+  | .c3 => BinaryLift.DualCertificates.C3.mask
+  | .c4 => BinaryLift.DualCertificates.C4.mask
+  | .c5 => BinaryLift.DualCertificates.C5.mask
+  | .gamma47B => BinaryLift.DualCertificates.Gamma47B.mask
+
+private theorem checked_dual (p : BinaryPoint) :
+    ∀ i, dualCheck p (checkedMask p) i = true := by
+  cases p
+  · exact BinaryLift.DualCertificates.AT47.checked
+  · exact BinaryLift.DualCertificates.KM47.checked
+  · exact BinaryLift.DualCertificates.C3.checked
+  · exact BinaryLift.DualCertificates.C4.checked
+  · exact BinaryLift.DualCertificates.C5.checked
+  · exact BinaryLift.DualCertificates.Gamma47B.checked
+
+private theorem checked_residual (p : BinaryPoint) :
+    residualCheck p (checkedMask p) = true := by
+  cases p
+  · exact BinaryLift.DualCertificates.AT47.residual_checked
+  · exact BinaryLift.DualCertificates.KM47.residual_checked
+  · exact BinaryLift.DualCertificates.C3.residual_checked
+  · exact BinaryLift.DualCertificates.C4.residual_checked
+  · exact BinaryLift.DualCertificates.C5.residual_checked
+  · exact BinaryLift.DualCertificates.Gamma47B.residual_checked
+
 theorem residual_not_in_image (p : BinaryPoint) : obstruction p ∉ jacobianImage p := by
   intro hbad
-  have hr := rank_of_checks (p := 2) (by decide) equationNumber
-    (augmentedOriginal p) (augmentedTrace p) (aug_steps p) (aug_pivot p)
-    (aug_cover p) (order_of_checks _ (aug_order p))
-  have hle : Submodule.span (ZMod 2) (Set.range (fun i : Fin 2257 =>
-      SparseRow.decode (K := ZMod 2) (fun e : EquationIndex Vertex =>
-        (equationNumber e).val) (augmentedOriginal p i))) ≤ jacobianImage p := by
+  let ell := dualFunctional (checkedMask p)
+  have hle : jacobianImage p ≤ LinearMap.ker ell := by
     apply Submodule.span_le.mpr
-    rintro _ ⟨i,rfl⟩
-    by_cases h : i.val < 2256
-    · let j : Fin 2256 := ⟨i.val,h⟩
-      have he : SparseRow.decode (K := ZMod 2) (fun e : EquationIndex Vertex =>
-          (equationNumber e).val) (augmentedOriginal p i) =
-          (fun e : EquationIndex Vertex => (binary p).jacobianColumn
-            ((variableNumber 47).symm j) e.1 e.2.1 e.2.2) := by
-        funext e
-        simp only [augmentedOriginal,dif_pos h,binaryOriginal,SparseRow.decode,
-          sparseJacobianColumn_correct]
-        exact (jacobianColumn_cast (binaryInt p) _ e).symm
-      rw [he]
-      exact Submodule.subset_span ⟨(variableNumber 47).symm j,rfl⟩
-    · have he : SparseRow.decode (K := ZMod 2) (fun e : EquationIndex Vertex =>
-          (equationNumber e).val) (augmentedOriginal p i) = obstruction p := by
-        funext e
-        simp [augmentedOriginal,h,SparseRow.decode,residualRow_coeff,obstruction]
-      rwa [he]
-  have h := Submodule.finrank_mono hle
-  rw [hr] at h
-  change 2118 ≤ Module.finrank (ZMod 2) (jacobianImage p) at h
-  unfold jacobianImage at h
-  rw [binary_jacobian_rank] at h
-  omega
+    rintro _ ⟨x,rfl⟩
+    exact LinearMap.mem_ker.mpr
+      (dual_jacobian_zero p (checkedMask p) (checked_dual p) x)
+  have hz : ell (obstruction p) = 0 := LinearMap.mem_ker.mp (hle hbad)
+  have ho : ell (obstruction p) = 1 := of_decide_eq_true (checked_residual p)
+  exact zero_ne_one (hz.symm.trans ho)
 
 /-- A genuine lift with these prescribed residues has its half-residual in the
 Jacobian image. The exact cubic expansion, not a numerical finite difference,
