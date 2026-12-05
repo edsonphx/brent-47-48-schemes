@@ -1,7 +1,8 @@
 import Brent.Paper2.Geometry.ActualJacobianKernelData
 import Brent.Paper2.Geometry.ActualJacobianKernelDecoded
-import Brent.Paper2.Rank.DPS48KernelTraceData
-import Brent.Paper2.Orbit.DPS48Lower
+import Brent.Paper2.PackedField
+import Brent.Paper2.Orbit.DPS48Original
+import Brent.Paper2.OriginalJacobian
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-! Shared exact definitions for independent Jacobian certificate modules. -/

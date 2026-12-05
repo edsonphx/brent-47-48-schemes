@@ -1,4 +1,6 @@
-import Brent.Paper2.Orbit.DPS48Checks
+import Brent.Paper2.Orbit.DPS48InverseRank
+import Brent.Paper2.Orbit.Families
+import Brent.Paper2.RationalUpper
 import Brent.Paper2.Residual.ModularMinor
 
 /-! The original rational DPS48 point has an exact algebraic family

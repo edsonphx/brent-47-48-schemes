@@ -1,0 +1,18 @@
+import Brent.Paper2.SymmetryClassification.Catalogue.IntegralTransport
+open Brent.Paper2.SymmetryClassification.Catalogue
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.liftMatrix
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.liftAction
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.actualEquivalence_solves_iff
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.actualEquivalence_mark_comp
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.actualEquivalence_marked_local
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_lift_two_eq_zero
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_no_lift
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_integer_two_eq_zero
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.integerReduce_kernel
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_integer_to_fibre
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_binary_local_iso
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_binary_dimension
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_binary_regular
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_integer_local_iso
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_integer_dimension
+#print axioms Brent.Paper2.SymmetryClassification.Catalogue.matched_integer_regular

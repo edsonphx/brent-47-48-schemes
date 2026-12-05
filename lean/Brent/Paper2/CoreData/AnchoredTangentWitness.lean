@@ -1,10 +1,14 @@
 import Brent.Paper2.CoreData.AnchoredTangentData
 import Brent.Paper2.BoundedPackedVerification
-import Brent.Paper2.Rank.DPS48KernelTraceData
 
 namespace Brent.Paper2.ActualCore.AnchoredTangent
 open Brent.PackedRank
 open Brent.PackedRank.Bounded
+
+-- Previously supplied by the retired `Brent.Paper2.Rank.DPS48KernelTraceData`;
+-- needed by the `decide +kernel` equalities `state_zero` and `state_full`.
+deriving instance DecidableEq for RawTrace
+
 set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0

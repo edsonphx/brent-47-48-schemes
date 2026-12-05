@@ -1,0 +1,44 @@
+{
+  "scope": "Fresh regeneration of trace graph weights, normalization factors, all nine trace parts and final four-slot trace selector; inputs are authenticated original D and W numerators independently regenerated from Z.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "upstream_archive_sha256": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+  "script_sha256": "0303a4453d4cac7434aefe775ef1e632d602852209bdc40023afd36c6c2e4547",
+  "required_script_sha256": [
+    "6df13a30539f7ebd0338b80e7f2074f0bfc8f54cfefe8c7cdb8b87f188f6361f",
+    "6833d1bf06286ed87a1162216fa8435e36d44e457e51bcbb275f750531a73ff0"
+  ],
+  "member_manifest_count": 42,
+  "member_manifest_sha256": "d680500ca3052647a22846093dc7999c4c4cb8fb4e729771b2256722bf7f84c8",
+  "canonical_json": "SHA-256 of json.dumps(member_sha256,sort_keys=True,separators=(',',':')).encode()",
+  "delta_monomials": 84,
+  "gamma_monomials": 139,
+  "trace_weight_monomials": [
+    504,
+    1314,
+    860,
+    952,
+    512,
+    1526,
+    966,
+    1116,
+    1198
+  ],
+  "trace_weight_count": 9,
+  "normalization_count": 16,
+  "trace_part_monomials": [
+    150244,
+    146578,
+    157250,
+    131868,
+    163600,
+    155698,
+    154888,
+    159194,
+    113030
+  ],
+  "total_trace_part_monomials": 1332350,
+  "trace_selector_monomials": 6588,
+  "trace_selector_denominator_monomials": 264,
+  "mismatches": 0,
+  "lean_kernel_receipt": false
+}

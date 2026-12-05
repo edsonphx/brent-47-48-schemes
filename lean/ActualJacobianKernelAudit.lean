@@ -1,4 +1,5 @@
 import Brent.Paper2.Geometry.ActualJacobianRank
+import Brent.Paper2.Orbit.DPS48InverseRank
 
 #print axioms Brent.Paper2.ActualJacobianKernel.orbit_evaluated_zero
 #print axioms Brent.Paper2.ActualJacobianKernel.dense_evaluated_zero
@@ -9,6 +10,9 @@ import Brent.Paper2.Geometry.ActualJacobianRank
 #print axioms Brent.Paper2.dps48_actual_jacobian_rank
 #print axioms Brent.Paper2.ActualJacobianKernel.dense_binding
 #print axioms Brent.Paper2.ActualJacobianKernel.original_eq_cached
-#print axioms Brent.Paper2.ActualJacobianKernel.trace_eq_cached
-#print axioms Brent.Paper2.Orbit.DPS48.trace_eq_cached
 #print axioms Brent.Paper2.Orbit.DPS48.rank_mod3
+
+-- The replacement route checks the original coefficients through exact
+-- right-inverse identities; audit the shared theorem and public conclusions.
+#print axioms Brent.PackedRank.RightInverse.rank_lower
+#print axioms Brent.Paper2.dps48_scaled_jacobian_rank_mod3

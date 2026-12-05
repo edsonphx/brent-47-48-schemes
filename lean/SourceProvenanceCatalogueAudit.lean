@@ -1,0 +1,64 @@
+import Brent.Paper2.SourceProvenance.OriginalDPS48
+
+/-! Source-only audit entrypoint; no kernel receipt is implied by its
+presence in the repository. -/
+#print axioms Brent.Paper2.SourceProvenance.T201_balanced.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.T201_balanced.table_binding
+#print axioms Brent.Paper2.SourceProvenance.T201.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.T201.table_binding
+#print axioms Brent.Paper2.SourceProvenance.T202.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.T202.table_binding
+#print axioms Brent.Paper2.SourceProvenance.T204.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.T204.table_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_262.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_262.table_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate.table_binding
+#print axioms Brent.Paper2.SourceProvenance.canonical.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.canonical.table_binding
+#print axioms Brent.Paper2.SourceProvenance.rational.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.rational.table_binding
+#print axioms Brent.Paper2.SourceProvenance.sparse.packed_binding
+#print axioms Brent.Paper2.SourceProvenance.sparse.table_binding
+#print axioms Brent.Paper2.SourceProvenance.T204_16ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.T204_16ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.T204_16ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.T204_16ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.T204_24ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.T204_24ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.T204_24ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.T204_24ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.accurate_ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.accurate_ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_16ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.accurate_262_47ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.canonical_ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.canonical_ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.canonical_ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.canonical_ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.rational_ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.rational_ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.rational_ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.rational_ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.sparse_ALT_composed.sourceDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.sparse_ALT_composed.factorDenominator_pos
+#print axioms Brent.Paper2.SourceProvenance.sparse_ALT_composed.composition_binding
+#print axioms Brent.Paper2.SourceProvenance.sparse_ALT_composed.destination_binding
+#print axioms Brent.Paper2.SourceProvenance.sms_presentation_count
+#print axioms Brent.Paper2.SourceProvenance.all_integer_bindings
+#print axioms Brent.Paper2.SourceProvenance.all_source_coefficients
+#print axioms Brent.Paper2.SourceProvenance.manuscript_table_binding
+#print axioms Brent.Paper2.SourceProvenance.manuscript_class
+
+#print axioms Brent.Paper2.SourceProvenance.original_dps48_packed_binding
+#print axioms Brent.Paper2.SourceProvenance.original_dps48_table_binding
+#print axioms Brent.Paper2.SourceProvenance.catalogue_rational_eq_original
+#print axioms Brent.Paper2.SourceProvenance.factor_scale_product

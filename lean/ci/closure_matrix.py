@@ -10,6 +10,7 @@ import subprocess
 import sys
 
 from closure_baseline import verified_baseline
+from active_lean_targets import inventory
 
 SHARED_INPUTS = {
     "lean/lean-toolchain", "lean/lakefile.toml", "lean/lakefile.lean",
@@ -17,6 +18,8 @@ SHARED_INPUTS = {
     "lean/ci/closure_matrix.py", "lean/ci/closure_baseline.py",
     "lean/ci/test_closure_matrix.py", "lean/ci/test_closure_baseline.py",
     "lean/ci/test_check_axioms.py", ".github/workflows/lean-closure-foundations.yml",
+    "lean/ci/active_lean_targets.py", "lean/ci/test_active_lean_targets.py",
+    "docs/legacy-certificates/packed-elimination/manifest.json",
 }
 
 
@@ -70,6 +73,7 @@ def main():
     parser.add_argument("--all", action="store_true")
     args = parser.parse_args()
     root = pathlib.Path(__file__).resolve().parents[2]
+    inventory(root)  # fail before emitting any affected-audit build targets
     groups_path = "lean/ci/closure_groups.json"
     groups = json.loads((root / groups_path).read_text())
     changed = previous = None

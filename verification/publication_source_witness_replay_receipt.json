@@ -1,0 +1,119 @@
+{
+  "schema": "publication-source-witness-replay/v1",
+  "reviewed_head": "9b9ac519198bc8866fd0d0f3f3a048b069e395c2",
+  "source_blobs": {
+    "lean/Brent/Paper2/Data/AT47.lean": "04e9be7663d2a3ccddbb4c83e6ac0e8ec675ace2",
+    "lean/Brent/Paper2/Data/KM47.lean": "20055198a985a458a202bb617d70accef92b7cc3",
+    "lean/Brent/Paper2/Data/C3.lean": "e2d8d37db394dc67832732a3f5e0e621a9dccdea",
+    "lean/Brent/Paper2/Data/C4.lean": "f7dc1ff711dec7030cf4f0f2c532273ef16b1400",
+    "lean/Brent/Paper2/Data/C5.lean": "121637a1eb4844985a694d4f3056ac1d56c8816e",
+    "lean/Brent/Paper2/Data/Gamma47B.lean": "bc1acf4ea9a80fe9823483cc7b4611d685d96e68",
+    "verification/hensel-witnesses.json": "94e147abf4ddf0a236ec8e4f5022b24f2152f094",
+    "lean/Brent/Paper2/BinaryOrbit/LiteralWitnessCore.lean": "df27ebfa64d82650603c819fbb58de660c8b054e",
+    "lean/Brent/Paper2/Early/Catalogue18/Moran_Schwartz_Yuan/Data.lean": "e938f37410ca45c92a9de8dbee670ad602965dbd"
+  },
+  "execution": "Independent exact JavaScript replay against fetched GitHub blobs. The algorithm functions were executed directly in a JavaScript isolate; the Node.js CLI wrapper was not run from a checkout.",
+  "publisher": {
+    "url": "https://arxiv.org/html/2602.13171v1#A1",
+    "authors": [
+      "Yoav Moran",
+      "Oded Schwartz",
+      "Shuncheng Yuan"
+    ],
+    "version": "v1, 13 February 2026",
+    "license": "CC BY-SA 4.0",
+    "appendix": "A, j=1..48",
+    "method": "Independent transcription from published matrix entries, scaled by 2,2,8 and compared after output transpose, 2304/2304 exact; then serialized in the same source-order encoding from the now-matched table."
+  },
+  "binary": [
+    {
+      "name": "AT47",
+      "jacobian_rank": 2117,
+      "first_separating_equation": 3017,
+      "projection_weight": 12,
+      "dual_weight": 520,
+      "coefficient_slots": 2256,
+      "tensor_equations": 4096,
+      "jacobian_columns_checked": 2256,
+      "exact_archived_witness_match": true,
+      "exact_lean_mask_match": true
+    },
+    {
+      "name": "KM47",
+      "jacobian_rank": 2117,
+      "first_separating_equation": 2457,
+      "projection_weight": 149,
+      "dual_weight": 290,
+      "coefficient_slots": 2256,
+      "tensor_equations": 4096,
+      "jacobian_columns_checked": 2256,
+      "exact_archived_witness_match": true,
+      "exact_lean_mask_match": true
+    },
+    {
+      "name": "C3",
+      "jacobian_rank": 2117,
+      "first_separating_equation": 1779,
+      "projection_weight": 240,
+      "dual_weight": 606,
+      "coefficient_slots": 2256,
+      "tensor_equations": 4096,
+      "jacobian_columns_checked": 2256,
+      "exact_archived_witness_match": true,
+      "exact_lean_mask_match": true
+    },
+    {
+      "name": "C4",
+      "jacobian_rank": 2117,
+      "first_separating_equation": 2017,
+      "projection_weight": 532,
+      "dual_weight": 620,
+      "coefficient_slots": 2256,
+      "tensor_equations": 4096,
+      "jacobian_columns_checked": 2256,
+      "exact_archived_witness_match": true,
+      "exact_lean_mask_match": true
+    },
+    {
+      "name": "C5",
+      "jacobian_rank": 2117,
+      "first_separating_equation": 2698,
+      "projection_weight": 32,
+      "dual_weight": 253,
+      "coefficient_slots": 2256,
+      "tensor_equations": 4096,
+      "jacobian_columns_checked": 2256,
+      "exact_archived_witness_match": true,
+      "exact_lean_mask_match": true
+    },
+    {
+      "name": "Gamma47-B",
+      "jacobian_rank": 2117,
+      "first_separating_equation": 2513,
+      "projection_weight": 288,
+      "dual_weight": 682,
+      "coefficient_slots": 2256,
+      "tensor_equations": 4096,
+      "jacobian_columns_checked": 2256,
+      "exact_archived_witness_match": true,
+      "exact_lean_mask_match": true
+    }
+  ],
+  "msy": {
+    "terms": 48,
+    "matrices": 144,
+    "coefficient_slots": 2304,
+    "tensor_equations": 4096,
+    "mismatches": 0,
+    "untransposed_coefficient_mismatches": 384,
+    "untransposed_tensor_mismatches": 96,
+    "target_scale": 32,
+    "denominators": [
+      2,
+      2,
+      8
+    ]
+  },
+  "lean_kernel_receipt": false,
+  "original_agarwal_archive_authenticated": false
+}

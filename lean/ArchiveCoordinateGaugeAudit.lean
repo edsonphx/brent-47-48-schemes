@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.ArchiveCoordinateGauge
+
+#print axioms Brent.Paper2.Nonlinear.ArchiveCoordinateGauge.sourceDen_flip
+#print axioms Brent.Paper2.Nonlinear.ArchiveCoordinateGauge.archive_rational_binding
+#print axioms Brent.Paper2.Nonlinear.ArchiveCoordinateGauge.physical_polynomial_recovered

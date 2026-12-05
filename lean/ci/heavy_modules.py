@@ -9,21 +9,14 @@ Used by `ci/staged_build.sh` to build heavy modules one at a time.
 """
 
 import argparse
-import re
 from pathlib import Path
 
+from active_lean_targets import inventory, imports as header_imports, module
+
 ROOT = Path(__file__).resolve().parent.parent
-IMPORT = re.compile(r"^import\s+(\S+)", re.M)
-
-
 def modules():
-    out = {}
-    for f in ROOT.rglob("*.lean"):
-        rel = f.relative_to(ROOT)
-        if ".lake" in rel.parts:
-            continue
-        out[".".join(rel.with_suffix("").parts)] = f
-    return out
+    paths, _ = inventory(ROOT.parent)
+    return {module(path): ROOT.parent / path for path in paths}
 
 
 def main():
@@ -33,11 +26,16 @@ def main():
     ap.add_argument("--scores", action="store_true")
     a = ap.parse_args()
     files = modules()
-    imports = {m: [i for i in IMPORT.findall(f.read_text()) if i in files] for m, f in files.items()}
+    missing = sorted(set(a.targets) - files.keys())
+    if missing:
+        ap.error("unknown or retired Lean target(s): " + ", ".join(missing))
+
+    def dependencies(m):
+        return (i for i in header_imports(files[m]) if i in files)
     order, seen = [], set()
 
     def visit(m):          # iterative post-order DFS: dependencies first
-        stack = [(m, iter(imports[m]))]
+        stack = [(m, iter(dependencies(m)))]
         seen.add(m)
         while stack:
             node, it = stack[-1]
@@ -47,7 +45,7 @@ def main():
                 order.append(node)
             else:
                 seen.add(nxt)
-                stack.append((nxt, iter(imports[nxt])))
+                stack.append((nxt, iter(dependencies(nxt))))
 
     for t in a.targets:
         if t not in seen:

@@ -1,0 +1,120 @@
+{
+  "scope": "Original authenticated NPZ to literal Lean logical int32 coefficient digest comparison, degree 6 blocks 20-29",
+  "source_revision": "5546b9b05cb0189d92bb39c2ec44e4530ac58219",
+  "original_manifest_commit": "808e7ba28820c19f8fb01a9262391e4927f80a78",
+  "blocks": [
+    {
+      "degree": 6,
+      "block": 20,
+      "rows": 128,
+      "sha256": "dcc8c1c6a71d6350cc8b805b55f574a3912ec7bf70affa3240e8f32d9fc8e6bf",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B020.lean",
+      "lean_blob": "09069e957ee45cc2022dd58f5e9d7e49122a122e",
+      "lean_sha256": "fcc8474301c76e63b8b13b3ae1a29ab795b10d0a6004247758fcc3c7679b2594",
+      "max_abs": 20439240,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 21,
+      "rows": 128,
+      "sha256": "5fc8bbe651ef2e87840b5394171c4d8af8bb94c2ada800b9f655ebc3660721ff",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B021.lean",
+      "lean_blob": "19e35379d908917f9c4613ed74cca0c6e1604f71",
+      "lean_sha256": "9c37a7100ed13a07b2afde55b1512d11986d06c59ce609f52fed260dbf3d0a36",
+      "max_abs": 25522616,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 22,
+      "rows": 128,
+      "sha256": "af42549312d086e30c03ac09aef45336e249a20fe51c5ce928856174287cd8e7",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B022.lean",
+      "lean_blob": "f2a3882a7ccc73108a17fc91ee60edffc897c337",
+      "lean_sha256": "cebb0eaac13933dff4317b11b1996edb1dcbeb7c4f60af662dce2fe369a2f09d",
+      "max_abs": 17948840,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 23,
+      "rows": 128,
+      "sha256": "8c7d5b3359f443a740c78c1a4b9332350f2a568ca9cf239ac89eab293f30ed16",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B023.lean",
+      "lean_blob": "e81d97371ad3744cee5a3b855d4122bc9640d964",
+      "lean_sha256": "a76ee676f6ab2916a724907689ab45e6b9053b9d714c3eaba60c5b6e8d4dd54e",
+      "max_abs": 14743824,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 24,
+      "rows": 128,
+      "sha256": "6b52fbbf8cf1b3a39af9efe3b8bfe5c638d2b699c616dddf628a715601c7c249",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B024.lean",
+      "lean_blob": "c62719c74a788d741c4b6f9e972c9834ca765e01",
+      "lean_sha256": "4f34f14c2ad19184e1031d42feb307fc6dbefc4cf4c00914ac743f39589f6059",
+      "max_abs": 7348400,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 25,
+      "rows": 128,
+      "sha256": "060a7512c31a56150d0f899dd5c8d8bdfa70be9d28b97679f544cc03ff88ce02",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B025.lean",
+      "lean_blob": "4e0813babccc9ea0c8ef94ed52e94d9eb73f40d6",
+      "lean_sha256": "cd87e97fc74dc49575134412c4f04e134aa161ae4789ac866d6fc95be1a04c06",
+      "max_abs": 10326588,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 26,
+      "rows": 128,
+      "sha256": "4693d85ed7be8fdb3bdd6547f7f1a3023a053e7e39978df90a060c2f088f3a22",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B026.lean",
+      "lean_blob": "467377aa59a1f81b13415a5d85076e54a9b73105",
+      "lean_sha256": "45c9d8ef0fd5cd6ce89ebdfa2f511a7c790474af5a37e8f368a349133743b413",
+      "max_abs": 40538000,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 27,
+      "rows": 128,
+      "sha256": "8e8ce598264ed6983d548e77cfc1a3c7337f788a509b00a093bc6eed037866b9",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B027.lean",
+      "lean_blob": "26bf99444764546143592824d146575d9e853c9d",
+      "lean_sha256": "bbd1b21204e3bb8ac712d2ebafe896f60a9a8c8cdbc95556f46d2c55dd15fe5e",
+      "max_abs": 38716208,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 28,
+      "rows": 128,
+      "sha256": "67a98b594481cc65f5104921d7b7a177c9deb9fcc2ca1c58daf1e22e2294ef30",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B028.lean",
+      "lean_blob": "ee9a5fc47342eeedc35547a4c85b8a760035185e",
+      "lean_sha256": "b33be88dd0e952b77646ae0c3097dcc40135a09017928450528b94275019ba17",
+      "max_abs": 51226816,
+      "compared": 294912
+    },
+    {
+      "degree": 6,
+      "block": 29,
+      "rows": 128,
+      "sha256": "a48b74367fabe0b90a68eac4b228fc0e33f789ddaf7bd534bbc2a9405e3238a9",
+      "path": "lean/Brent/Paper2/Jetrix/Data/BlockD06B029.lean",
+      "lean_blob": "419db9502545e241d917960a180d252f420e8ecf",
+      "lean_sha256": "46840d5f0876747763fac12d9dd0c3cd86d04e94bbde7294cb4de9459d2841ae",
+      "max_abs": 59573888,
+      "compared": 294912
+    }
+  ],
+  "total_coordinates": 2949120,
+  "mismatches": 0,
+  "lean_kernel_receipt": false
+}

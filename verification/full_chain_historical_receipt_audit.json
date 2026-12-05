@@ -1,0 +1,222 @@
+{
+  "schema": "full-chain-historical-receipt-audit-v1",
+  "reviewed_commit": "bdfe4eee8741134ac533dabaff4e087f98ee32a4",
+  "input_blobs": {
+    "verification/certificates/dps48/audit-receipts.zip": "fae9b7cc4d1cbc760f2909d89173f25656da843e",
+    "verification/certificates/dps48/AUDIT_RECEIPT.sha256": "8d34deb1159e4c0affedf1c5fd7c5d7202ea2ed6",
+    "verification/certificates/dps48/ARCHIVES.sha256": "1aa987a1142119097e8329511cbf40f8e424d379",
+    "verification/certificates/dps48/verify_full_chain.sh": "77a9b84ebcba48c87dfff5ef4163b0a3969a7109"
+  },
+  "scope": "Fresh extraction and SHA256 authentication of existing Git receipt ZIP only, including all stage checkpoint records. Original twelve input archive bytes are not present in this execution; no numerical stage rerun or kernel receipt.",
+  "manifest_entries": 63,
+  "archive_pins": 12,
+  "unique_zip_files": 64,
+  "stage_checkpoints": 20,
+  "stage_logs": 20,
+  "zero_exits": 20,
+  "runner_sha256": "fa413c38f33ac94993f3364a5221959e0d20ab101610598c781d07d967ee756b",
+  "stages": [
+    {
+      "stage": "ambient",
+      "archive": "DPS48_ambient_marked_reduction.zip",
+      "archive_sha256": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50",
+      "checkpoint_sha256": "3c56f23ea8eefa29ce427692e8c0a9032c4d1b008b4457e37199543419e70524",
+      "log_sha256": "1fbe1a9d67a81963fedb2751517664e7a3430d8a822fc4f2d2a30dc285ce8409",
+      "log_bytes": 7099,
+      "exit": 0,
+      "command": "bash reproduce.sh ambient"
+    },
+    {
+      "stage": "boundary-map",
+      "archive": "DPS48_boundary_transfer_certificate.zip",
+      "archive_sha256": "b789c45a7713e5f0f1a74abbe71df946fca5a34f02183b7e95a719e303ebb3d6",
+      "checkpoint_sha256": "07a13cfc6d512f6bab9ad2c5a0c6c6c13194690b59c669a15a54f41af80c0979",
+      "log_sha256": "06659b9eb30d5b86b22be4bd47150ffd6a3646168c9d87f8de64d15b125160e8",
+      "log_bytes": 2705,
+      "exit": 0,
+      "command": "bash reproduce.sh"
+    },
+    {
+      "stage": "direct",
+      "archive": "DPS48_direct_boundary_closure.zip",
+      "archive_sha256": "abdcab1a137240977aecd7eef9670138c1e4b490a4831164157aef80579c3834",
+      "checkpoint_sha256": "6509590fec858da80547c70ceac417051bce688fa18b13c19b7167ada1409525",
+      "log_sha256": "ec039834e9b32b422804baa20416da928fe3a863c1e69c1f582ae14eab8bce27",
+      "log_bytes": 3782,
+      "exit": 0,
+      "command": "bash reproduce.sh"
+    },
+    {
+      "stage": "division",
+      "archive": "DPS48_donor_division_and_odd_jet_certificate.zip",
+      "archive_sha256": "ec33b87e124c5e0805f35ed65888768504677b1e85a6b835cf7911c2e319a1a2",
+      "checkpoint_sha256": "cb4e9004a757139a49a40a99be92ed9d050ed10f7e6f62863f8f0b149583773d",
+      "log_sha256": "5d570a347a47f18ec10ba50b9c443bf8b76b3bfaf20590112e3b224958d960f8",
+      "log_bytes": 8504,
+      "exit": 0,
+      "command": "bash reproduce.sh"
+    },
+    {
+      "stage": "donor-words",
+      "archive": "DPS48_exact_verification_supplement.zip",
+      "archive_sha256": "ed7eb46709eb15af93da8bfa8a0c2a771ea8d5d83088e9bc50b9dc8cfbf4fbde",
+      "checkpoint_sha256": "1c7812c4a8c52da936c9f7e22d6e7fc51a7310cb812e56db38d9a0eeef3f6c4d",
+      "log_sha256": "483c5935d12d82ed57bce7b23b0a3840708f45b28e1510a5d851a89d12f06dbd",
+      "log_bytes": 10526,
+      "exit": 0,
+      "command": "bash verify.sh donors"
+    },
+    {
+      "stage": "exact-extra",
+      "archive": "DPS48_exact_verification_supplement.zip",
+      "archive_sha256": "ed7eb46709eb15af93da8bfa8a0c2a771ea8d5d83088e9bc50b9dc8cfbf4fbde",
+      "checkpoint_sha256": "7be2f68e11d8134faa7103743cb7d8c84a75c82ee5e2707add1eac316bdf570a",
+      "log_sha256": "08575a5806ab4f874f6e7a33e7ec7aedf0ad04e7eae36c2a97958fc510af580c",
+      "log_bytes": 9518,
+      "exit": 0,
+      "command": "bash verify.sh"
+    },
+    {
+      "stage": "generic-targets",
+      "archive": "DPS48_actual_anchor_relative_closure.zip",
+      "archive_sha256": "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764",
+      "checkpoint_sha256": "58dc9cc736aa26443033f866de92d92a23a90cbc5229af2d268ccbb77647851f",
+      "log_sha256": "80404e260040706bc68236a9d710e5d32c1f5504a54fe87555e48aec2dc42abd",
+      "log_bytes": 3152,
+      "exit": 0,
+      "command": "cd spectral/reference_groups; python3 symbolic_targets.py"
+    },
+    {
+      "stage": "graph",
+      "archive": "DPS48_ambient_marked_reduction.zip",
+      "archive_sha256": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50",
+      "checkpoint_sha256": "c2432d58d48a013b50db577b7f0aeaacc09e0ad3f4ab772cbb8dedb776e918ff",
+      "log_sha256": "eb7eeef582c8afc4d020a1c4328d325f2885860b148ba8be14aaecd884fd9166",
+      "log_bytes": 18151,
+      "exit": 0,
+      "command": "bash reproduce.sh graph"
+    },
+    {
+      "stage": "marked",
+      "archive": "DPS48_ambient_marked_reduction.zip",
+      "archive_sha256": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50",
+      "checkpoint_sha256": "1c6841709ff6851e08a213861f503ff70ec328a23fb7eb8479b512b8f30450d5",
+      "log_sha256": "6f681bad437c7515b14b6e56c5d97309476432d1bdb08f5a8be56259a85e4c3e",
+      "log_bytes": 2310,
+      "exit": 0,
+      "command": "bash reproduce.sh marked"
+    },
+    {
+      "stage": "nonlinear-polynomial",
+      "archive": "DPS48_nonlinear_compatibility_certificate.zip",
+      "archive_sha256": "1835c65948d54fe36d6c9d8ae2d17c2b7e4f191dc4393c172e0f09c096aa4ea7",
+      "checkpoint_sha256": "fe9aef31dd3e96c9d8701ec11e823af6c0a71daab115ef1e40e0168201ab2aa6",
+      "log_sha256": "79c59e0307637e92c26dcaadb23d1acb64f0b7e7004b9284430b72ae6e54bb3c",
+      "log_bytes": 9691,
+      "exit": 0,
+      "command": "bash reproduce.sh polynomial"
+    },
+    {
+      "stage": "nonlinear-rank",
+      "archive": "DPS48_nonlinear_compatibility_certificate.zip",
+      "archive_sha256": "1835c65948d54fe36d6c9d8ae2d17c2b7e4f191dc4393c172e0f09c096aa4ea7",
+      "checkpoint_sha256": "fc140448dc3236d718bb1a5585948cfb357e4921b1be5cfb74d200f38b013661",
+      "log_sha256": "64112d43c4e1d9e22a3d8495bd69d11e7b8942806ea6c759a49e4c0b5ec127e0",
+      "log_bytes": 10369,
+      "exit": 0,
+      "command": "bash reproduce.sh rank"
+    },
+    {
+      "stage": "ordered",
+      "archive": "DPS48_aggregate_image_transfer.zip",
+      "archive_sha256": "c00964a9ee26c02ad84af9ba1494a0e991e604037ead7b3247fa8a969599e5a6",
+      "checkpoint_sha256": "03140f763823c3e059f879529ddb9cf9a48a89cd52ee1806dfc542e846436adf",
+      "log_sha256": "54251454b93bd0dc7929ad1ebc6d979a1a1e1b3c73d4749d6f47abdfc424badc",
+      "log_bytes": 811,
+      "exit": 0,
+      "command": "python3 verify.py; python3 verify_generic.py"
+    },
+    {
+      "stage": "provenance",
+      "archive": "DPS48_four_slot_provenance_audit.zip",
+      "archive_sha256": "3291e51e191407a074c78f1258c9ceca58ae75a3d5dd1845b3d9ce725bd234d8",
+      "checkpoint_sha256": "d7a5553586e8ba953cd77328c43584bec21b2c43d57870d68058af725ec4c8a7",
+      "log_sha256": "1cedafad46d636eb9007fc8bbc2d29bce1d3c8a253ffd2d04827699909943720",
+      "log_bytes": 5571,
+      "exit": 0,
+      "command": "bash reproduce.sh"
+    },
+    {
+      "stage": "reference",
+      "archive": "DPS48_reference_binding_audit.zip",
+      "archive_sha256": "e0b76a13a21b6f28e5973fc7262b5b04b21e3942496538f437db9708484fb887",
+      "checkpoint_sha256": "564d2e0c64c98b02e4ab3ffbfae66929ca2429a321473d0d5840908d5ed64041",
+      "log_sha256": "f0dfaac59961b529385231ac58f68ea47005ccea4aefc05fca4209244d49738e",
+      "log_bytes": 1499,
+      "exit": 0,
+      "command": "bash reproduce.sh"
+    },
+    {
+      "stage": "relative-anchor",
+      "archive": "DPS48_actual_anchor_relative_closure.zip",
+      "archive_sha256": "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764",
+      "checkpoint_sha256": "8be81e5f259cd98b5694c6b3818be6b20d64497e57d801670679dacdd5736975",
+      "log_sha256": "6de58792054a1f33e33666e783f7f0542c3e354b317b73697762a3c08622776a",
+      "log_bytes": 3350,
+      "exit": 0,
+      "command": "(cd relative_source; python3 actual_anchor_source.py); python3 verify_actual_pencils.py; python3 verify_anchor.py spectral; python3 verify_universal.py; python3 verify_riccati.py"
+    },
+    {
+      "stage": "relative-source",
+      "archive": "DPS48_actual_anchor_relative_closure.zip",
+      "archive_sha256": "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764",
+      "checkpoint_sha256": "dc01189be977172a4d34c3c55370cd982d60c6001ce4530f5be8853bd74b3954",
+      "log_sha256": "93208717fb0ed5450681041567c395a89cc67d51ec26d12d3d757a99fffc3f6b",
+      "log_bytes": 2968,
+      "exit": 0,
+      "command": "(cd graph_source; python3 graph_regenerate.py graph; python3 graph_regenerate.py source; python3 graph_regenerate.py donor; for i in 0 1 2 3; do python3 eta_regenerate.py \"$i\"; done; python3 eta_regenerate.py combine; python3 graph_regenerate.py mapstage; python3 export_graph.py; cmp graph_input.txt ../relative_source/graph_input.txt)"
+    },
+    {
+      "stage": "relative-spectral",
+      "archive": "DPS48_actual_anchor_relative_closure.zip",
+      "archive_sha256": "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764",
+      "checkpoint_sha256": "8b9fae3d8c1373a9bb9afd2c6d73fe98e40b999489659a63580240b9813e9247",
+      "log_sha256": "45bdc0699ec1a173e769eb8a389d3611bf31b77137d2135341927016b6cc938b",
+      "log_bytes": 3455,
+      "exit": 0,
+      "command": "(cd spectral/reference_groups; g++ -O2 -std=c++17 exact_alternate.cpp -lgmpxx -lgmp -o exact_alternate; python3 audit9.py); (cd spectral; python3 verify_frame.py; python3 verify_normal.py)"
+    },
+    {
+      "stage": "residual",
+      "archive": "DPS48_residual_closure_audit.zip",
+      "archive_sha256": "a10b2249409ca41237fc181078aafb46620928aee2d4492ec8c391a27da202f9",
+      "checkpoint_sha256": "d6f03c2f18655446b0a909cb3d16cb646a5594065b2a429b5516843f45225bd0",
+      "log_sha256": "230939bc5b9d662891e7a16acbedc1cbfe9dcf4819a3e71141c4c44677e3e1c8",
+      "log_bytes": 1137,
+      "exit": 0,
+      "command": "bash reproduce.sh"
+    },
+    {
+      "stage": "source-bridge",
+      "archive": "DPS48_source_composition_audit.zip",
+      "archive_sha256": "1450775de4dd693b6f392be27d5e1c17dc17663013ce6cc33b22deb699210965",
+      "checkpoint_sha256": "c359dd24dafeecc7d97f69f95e6bdc666216dc98a6adfdf2d12934f5962ff14f",
+      "log_sha256": "4803d83734ed4ea38ef04db6987e20bced2c20b73fdaa7a6ef372b99b299460b",
+      "log_bytes": 1757,
+      "exit": 0,
+      "command": "python3 verify_source_bridge.py; python3 verify_ruling.py"
+    },
+    {
+      "stage": "source-donor",
+      "archive": "DPS48_source_composition_audit.zip",
+      "archive_sha256": "1450775de4dd693b6f392be27d5e1c17dc17663013ce6cc33b22deb699210965",
+      "checkpoint_sha256": "bdb22b823a7c8f122b72ee54d111367810b9adcab9dc4ddb6c2981d2abdc3544",
+      "log_sha256": "2c02eb0791145e195fb58ff49d7c45f03a0282c4a15ddd955834f01c5b57fd74",
+      "log_bytes": 2235,
+      "exit": 0,
+      "command": "cd donor; bash reproduce.sh source-binding; bash reproduce.sh build; for i in 0 1 2 3 4; do bash reproduce.sh generic \"$i\"; done; bash reproduce.sh generic-negative"
+    }
+  ],
+  "lean_kernel_receipt": false,
+  "stage_arithmetic_rerun": false
+}

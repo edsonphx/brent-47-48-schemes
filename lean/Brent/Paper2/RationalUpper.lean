@@ -22,7 +22,8 @@ theorem exists_integral_minor :
         (dps48Int.map (Int.castRingHom (ZMod 3))).jacobianColumn x e.1 e.2.1 e.2.2) := by
       funext x e
       exact (jacobianColumn_cast dps48Int x e).symm
-    rw [he,dps48_scaled_jacobian_rank_mod3]
+    rw [he]
+    exact dps48_scaled_jacobian_rank_mod3_lower
   obtain ⟨eqn,col,hdet⟩ := Census.Minors.exists_minor_ne_zero M hr
   have heqn : Function.Injective eqn := by
     intro i j hij

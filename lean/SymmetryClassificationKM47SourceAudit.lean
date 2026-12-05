@@ -1,0 +1,2 @@
+import Brent.Paper2.SymmetryClassification.KM47Source
+#print axioms Brent.Paper2.SymmetryClassification.KM47Source.table_binding

@@ -1,0 +1,51 @@
+{
+  "reviewed_head": "1f0559fe7e765935d1969df3d0413d26ae98c2a5",
+  "source_blobs": [
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_0.lean",
+      "git_blob": "d7f9dfb1799a3525dfba4580c3819997f9950bb7"
+    },
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_1.lean",
+      "git_blob": "2a8cda39d1b2130b3e88a8c485c41fcfaef0d7f8"
+    },
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_2.lean",
+      "git_blob": "862ce19604387e27bf4d4c9c3c47d4b7844fadba"
+    },
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_3.lean",
+      "git_blob": "33eb38c579ff13b29e6933e440e2faba119896f4"
+    },
+    {
+      "path": "verification/symmetry-classification-tomar-appendix-transcription.json",
+      "git_blob": "518654b00d3d602e72f42cf5692221ebbb4d17b1"
+    }
+  ],
+  "recovered_tables": 19,
+  "stored_cross_equalities": 2679,
+  "stored_inverse_equalities": 114,
+  "tensor_entries": 77824,
+  "parser_roundtrips": 19,
+  "reversed_order_tests": 19,
+  "fresh_matches": [
+    {
+      "rep": "at47",
+      "position": 2
+    },
+    {
+      "rep": "km47",
+      "position": 3
+    },
+    {
+      "rep": "c3",
+      "position": 2
+    }
+  ],
+  "negative_gauge": true,
+  "negative_expression": true,
+  "synthetic_reordered_entries": 10000,
+  "synthetic_unique_tables": 1,
+  "original_catalogues_authenticated": false,
+  "lean_kernel_receipt": false
+}
