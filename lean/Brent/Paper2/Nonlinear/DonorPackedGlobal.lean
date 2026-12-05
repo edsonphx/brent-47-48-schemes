@@ -212,7 +212,8 @@ def checkForestLive (ts : List Tree) : Bool :=
   let g := topology ts
   let ss := g.1.map (DonorPackedFlat.read summaries g.2)
   let bits := commonBits ss
-  match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1 g.2 with
+  match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
+    (DonorPackedFlat.eraseValues g.2) with
   | none => false
   | some vs => checkList bits ss vs
 
@@ -225,10 +226,13 @@ theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
   change (match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1 g.2 with
     | none => false
     | some vs => checkList bits ss vs) = true at h
-  cases he : DonorPackedLive.replay (DonorPackedFast.packing bits) g.1 g.2 with
+  cases he : DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
+    (DonorPackedFlat.eraseValues g.2) with
   | none => simp [he] at h
   | some vs =>
-    have hp := DonorPackedLive.replay_sound (DonorPackedFast.packing bits) g.1 g.2 vs he
+    have hp := DonorPackedLive.replay_sound (DonorPackedFast.packing bits) g.1
+      (DonorPackedFlat.eraseValues g.2) vs he
+    rw [DonorPackedFlat.replayGraph_eraseValues] at hp
     have hv : vs = ts.map (DonorPackedFlat.fold (DonorPackedFast.packing bits)) :=
       hp.trans (DonorPackedFlat.replayRoots_sound (DonorPackedFast.packing bits) summaries ts)
     have hh : checkList bits (ts.map ofTree)
