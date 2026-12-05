@@ -1,4 +1,4 @@
-import Brent.Paper2.Originix.CatalogueBindings
+import Brent.Paper2.Originix.OriginalDPS48
 
 /-! Source-only audit entrypoint; no kernel receipt is implied by its
 presence in the repository. -/
@@ -57,3 +57,8 @@ presence in the repository. -/
 #print axioms Brent.Paper2.Originix.all_source_coefficients
 #print axioms Brent.Paper2.Originix.manuscript_table_binding
 #print axioms Brent.Paper2.Originix.manuscript_class
+
+#print axioms Brent.Paper2.Originix.original_dps48_packed_binding
+#print axioms Brent.Paper2.Originix.original_dps48_table_binding
+#print axioms Brent.Paper2.Originix.catalogue_rational_eq_original
+#print axioms Brent.Paper2.Originix.factor_scale_product
