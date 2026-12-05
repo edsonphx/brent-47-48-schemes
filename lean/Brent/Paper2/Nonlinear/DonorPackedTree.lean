@@ -380,13 +380,20 @@ theorem unpack_packed (B : ℤ) (t : Tree) :
 
 /-- The executable specialization uses exact bit shifts rather than
 multiplication by a large power of two. -/
+/-- At the lower offset the shift is zero. Avoid sending the
+already-aligned mantissa through the integer shift operation. -/
 def alignBits (bits : Nat) (p : Packed) (s : Nat) : ℤ :=
-  p.value <<< ((bits*(p.offset-s) : Nat) : ℤ)
+  if p.offset ≤ s then p.value
+  else p.value <<< ((bits*(p.offset-s) : Nat) : ℤ)
 
 theorem alignBits_eq (bits : Nat) (p : Packed) (s : Nat) :
     alignBits bits p s = align ((2 : ℤ)^bits) p s := by
-  rw [alignBits,Int.shiftLeft_eq_mul_pow]
-  simp [align,pow_mul]
+  unfold alignBits
+  split
+  · rename_i h
+    simp [align, Nat.sub_eq_zero_of_le h]
+  · rw [Int.shiftLeft_eq_mul_pow]
+    simp [align,pow_mul]
 
 def packedAddBits (bits : Nat) (a b : Packed) : Packed :=
   let s := min a.offset b.offset

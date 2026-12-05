@@ -167,17 +167,24 @@ theorem zero_of_packed_content (p : P) (B g : ℤ) (hB : 1 < B) (hg : 0 < g)
   · conv at hz => lhs; arg 1; rw [MvPolynomial.as_sum p]
     simpa only [map_sum, monomial_eval_key] using hz
 
+def bitsOf (b g : ℤ) : Nat :=
+  max 1 ((b.natAbs / g.natAbs).log2 + 1)
+
 def bits (t : Tree) : Nat :=
-  max 1 (((DonorPackedSlice.bound t).natAbs / (positiveContent t).natAbs).log2 + 1)
+  bitsOf (DonorPackedSlice.bound t) (positiveContent t)
 
 def radix (t : Tree) : ℤ := 2 ^ bits t
 
+/-- Compute each tree summary once and reuse it for both the radix
+selection and the exact certificate checks. -/
 def check (t : Tree) : Bool :=
-  let B := radix t
+  let b := DonorPackedSlice.bound t
   let g := positiveContent t
-  decide (1 < B ∧ 0 < g ∧ DonorPackedSlice.bound t < g * B ∧
-    WidthOK (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi) &&
-      decide ((DonorPackedTree.packedBits (bits t) t).value = 0)
+  let n := bitsOf b g
+  let B : ℤ := 2 ^ n
+  let box := DonorPackedTree.box t
+  decide (1 < B ∧ 0 < g ∧ b < g * B ∧ WidthOK box.lo box.hi) &&
+    decide ((DonorPackedTree.packedBits n t).value = 0)
 
 theorem evaluate_zero_of_check {R : Type*} [CommRing R]
     (x : Fin 6 → R) (t : Tree) (h : check t = true) :
@@ -186,7 +193,7 @@ theorem evaluate_zero_of_check {R : Type*} [CommRing R]
       DonorPackedSlice.bound t < positiveContent t * radix t ∧
       WidthOK (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi) ∧
       (DonorPackedTree.packed (radix t) t).value = 0 := by
-    simpa [check, Bool.and_eq_true, DonorPackedTree.packedBits_eq, radix] using h
+    simpa [check, Bool.and_eq_true, DonorPackedTree.packedBits_eq, radix, bits] using h
   have hz : MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates (radix t))
       (formal (DonorPackedTree.raw t)) = 0 := by
     have hid : Int.castRingHom ℤ = RingHom.id ℤ := by ext n; simp

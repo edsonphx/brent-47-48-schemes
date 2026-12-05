@@ -109,11 +109,13 @@ def commonBits : List Summary → Nat
   | [] => 1
   | s :: ss => max s.bits (commonBits ss)
 
-def checkAt (bits : Nat) (s : Summary) (v : Packed) : Bool :=
-  let B : ℤ := 2^bits
+def checkAtRadix (B : ℤ) (s : Summary) (v : Packed) : Bool :=
   let g := s.positiveContent
   decide (1 < B ∧ 0 < g ∧ s.bound < g * B ∧ WidthOK s.box.lo s.box.hi) &&
     decide (v.value = 0)
+
+def checkAt (bits : Nat) (s : Summary) (v : Packed) : Bool :=
+  checkAtRadix ((2 : ℤ)^bits) s v
 
 theorem checkAt_sound_of_unpack {R : Type*} [CommRing R] (x : Fin 6 → R)
     (bits : Nat) (t : Tree) (v : Packed)
@@ -126,7 +128,7 @@ theorem checkAt_sound_of_unpack {R : Type*} [CommRing R] (x : Fin 6 → R)
       (ofTree t).bound < DonorPackedContent.positiveContent t * B ∧
       WidthOK (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi) ∧
       v.value = 0 := by
-    simpa [checkAt, ofTree, Summary.positiveContent,
+    simpa [checkAt, checkAtRadix, ofTree, Summary.positiveContent,
       DonorPackedContent.positiveContent, Bool.and_eq_true, B] using h
   have hz : MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates B)
       (formal (DonorPackedTree.raw t)) = 0 := by
@@ -154,6 +156,22 @@ def checkList (bits : Nat) : List Summary → List Packed → Bool
   | [], [] => true
   | s::ss, v::vs => checkAt bits s v && checkList bits ss vs
   | _, _ => false
+
+/-- The forest uses one common radix. Pass the integer itself through
+the scan so exponentiation is not repeated for every root. -/
+def checkListRadix (B : ℤ) : List Summary → List Packed → Bool
+  | [], [] => true
+  | s::ss, v::vs => checkAtRadix B s v && checkListRadix B ss vs
+  | _, _ => false
+
+theorem checkListRadix_eq (bits : Nat) (ss : List Summary) (vs : List Packed) :
+    checkListRadix ((2 : ℤ)^bits) ss vs = checkList bits ss vs := by
+  induction ss generalizing vs with
+  | nil => cases vs <;> rfl
+  | cons s ss ih =>
+    cases vs with
+    | nil => rfl
+    | cons v vs => simp only [checkListRadix, checkList, checkAt, ih]
 
 theorem checkList_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     (bits : Nat) (ts : List Tree)
@@ -197,14 +215,14 @@ def checkForestRetained (ts : List Tree) : Bool :=
   let bits := commonBits ss
   let p := DonorPackedFlat.replayGraph (DonorPackedFlat.packing bits) g.2
   let vs := g.1.map (DonorPackedFlat.read (DonorPackedFlat.packing bits) p)
-  checkList bits ss vs
+  checkListRadix ((2 : ℤ)^bits) ss vs
 
 theorem checkForestRetained_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     (ts : List Tree) (h : checkForestRetained ts = true) :
     ∀ t ∈ ts, DonorPackedTree.evaluate x t = 0 := by
-  change checkList (commonBits (summaryForest ts).1) (summaryForest ts).1
+  change checkListRadix ((2 : ℤ)^(commonBits (summaryForest ts).1)) (summaryForest ts).1
     (sharedPacked (commonBits (summaryForest ts).1) ts) = true at h
-  rw [summaryForest_sound, sharedPacked_sound] at h
+  rw [checkListRadix_eq, summaryForest_sound, sharedPacked_sound] at h
   exact checkList_sound x _ ts h
 
 /-- Replay the original topology, retaining only values with remaining
@@ -216,7 +234,7 @@ def checkForestLive (ts : List Tree) : Bool :=
   match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
     (DonorPackedFlat.eraseValues g.2) with
   | none => false
-  | some vs => checkList bits ss vs
+  | some vs => checkListRadix ((2 : ℤ)^bits) ss vs
 
 theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     (ts : List Tree) (h : checkForestLive ts = true) :
@@ -227,7 +245,7 @@ theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
   change (match DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
     (DonorPackedFlat.eraseValues g.2) with
     | none => false
-    | some vs => checkList bits ss vs) = true at h
+    | some vs => checkListRadix ((2 : ℤ)^bits) ss vs) = true at h
   cases he : DonorPackedLive.replay (DonorPackedFast.packing bits) g.1
     (DonorPackedFlat.eraseValues g.2) with
   | none => simp [he] at h
@@ -239,7 +257,7 @@ theorem checkForestLive_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
       hp.trans (DonorPackedIndex.replayRoots_sound (DonorPackedFast.packing bits) summaries ts)
     have hh : checkList bits (ts.map ofTree)
         (ts.map (DonorPackedFlat.fold (DonorPackedFast.packing bits))) = true := by
-      simpa only [he,hv,ss,summaryForest_sound] using h
+      simpa only [he,hv,ss,summaryForest_sound,checkListRadix_eq] using h
     exact checkListFast_sound x bits ts hh
 
 def canonicalRoots (ts : List Tree) : List Tree :=

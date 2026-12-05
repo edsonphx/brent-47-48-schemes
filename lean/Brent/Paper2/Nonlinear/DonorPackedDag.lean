@@ -150,19 +150,24 @@ theorem replay_sound (bits : Nat) (t : Tree) (c : Cache) (hc : Valid c) :
 
 /-- Radix-dependent values may be reused only at precisely that radix. -/
 def checkCached (t : Tree) (c : Cache) : Bool × Cache :=
-  let n := DonorPackedContent.bits t
-  let B := DonorPackedContent.radix t
+  let b := DonorPackedSlice.bound t
   let g := DonorPackedContent.positiveContent t
+  let n := DonorPackedContent.bitsOf b g
+  let B : ℤ := 2 ^ n
+  let box := DonorPackedTree.box t
   let r := replay n t c
-  (decide (1 < B ∧ 0 < g ∧ DonorPackedSlice.bound t < g * B ∧
-      WidthOK (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi) &&
-        decide (r.1.value = 0), r.2)
+  (decide (1 < B ∧ 0 < g ∧ b < g * B ∧ WidthOK box.lo box.hi) &&
+    decide (r.1.value = 0), r.2)
 
 theorem checkCached_sound (t : Tree) (c : Cache) (hc : Valid c) :
     (checkCached t c).1 = DonorPackedContent.check t ∧ Valid (checkCached t c).2 := by
   have h := replay_sound (DonorPackedContent.bits t) t c hc
   constructor
-  · simp only [checkCached, DonorPackedContent.check, h.1]
+  · exact congrArg (fun v : Packed =>
+      decide (1 < DonorPackedContent.radix t ∧ 0 < DonorPackedContent.positiveContent t ∧
+        DonorPackedSlice.bound t < DonorPackedContent.positiveContent t * DonorPackedContent.radix t ∧
+        WidthOK (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi) &&
+          decide (v.value = 0)) h.1
   · exact h.2
 
 theorem empty_valid : Valid [] := by

@@ -72,7 +72,10 @@ class Packing:
         return r
     def decode(self,v,cap):
         raw=v.bytes();check(len(raw)<=self.count*self.w,'quotient overflow');carry=0;out={};sg=-1 if v.v.size<0 else 1
-        for i in range(self.count):
+        # Above the last stored digit, at most one additional zero slot
+        # is needed to consume a signed-digit carry. Never pass the box.
+        occupied=(len(raw)+self.w-1)//self.w
+        for i in range(min(self.count,occupied+1)):
             x=int.from_bytes(raw[i*self.w:(i+1)*self.w],'little')+carry
             if x>=self.B//2:x-=self.B;carry=1
             else:carry=0
@@ -89,12 +92,16 @@ def recover(num,den,cap,height):
 
 def verify(bundle):
     with bundle.open('rb') as f:check(hashlib.file_digest(f,'sha256').hexdigest()==BUNDLE,'bundle hash')
-    with ZipFile(bundle) as z:raw=z.read(MEMBER)
+    with ZipFile(bundle) as z:
+        check(z.namelist().count(MEMBER)==1,'missing or duplicate archive member')
+        raw=z.read(MEMBER)
     check(sha(raw)==ARCHIVE,'archive hash')
     with ZipFile(BytesIO(raw)) as z:
         hashes={}
         def get(n):
-            b=z.read(PREFIX+n);hashes[n]=sha(b);return json.loads(b)
+            path=PREFIX+n
+            check(z.namelist().count(path)==1,'missing or duplicate '+n)
+            b=z.read(path);hashes[n]=sha(b);return json.loads(b)
         g=get('upstream/inputs/graph193.json');w=get('weights.json');scaled=get('scaled-weights.json');normal=get('upstream/normalization.json')
         # Independently regenerated phi is pinned by the preceding graph receipt.
         (n0,d0),(n1,d1)=map(rat,w['phi']);c,e=rat(g['cg']);p,q=rat(g['p1'])
@@ -102,10 +109,10 @@ def verify(bundle):
         K=[(1,[e,n0,n0,d1,d1]),(-1,[c,n0,n1,d0,d1]),(-1,[A,e,n1,n1,d0,d0])];den=[(s,fs+[q]) for s,fs in K]
         nums=[[(1,[e,d0,d1,p,n0,d1]),(-1,[e,d0,d1,q,n1,d0])],[(1,[d0,d1,e,q,n0,d1]),(-1,[d0,d1,p,c,n0,d1]),(-1,[d0,d1,p,A,e,n1,d0])]]
         rebuilt=[];results=[]
-        for i,(num,pair) in enumerate(zip(nums,w['theta'])):
+        for i,(num,pair) in enumerate(zip(nums,w['theta'],strict=True)):
             old,d=map(integer,pair);new=recover([(s,fs+[d]) for s,fs in num],den,deg(old),max(map(abs,old.values())));check(new==old,'inverse weight mismatch');rebuilt.append((new,d));results.append({'weight':i,'numerator_terms':len(new),'denominator_terms':len(d)});print('PASS regenerated inverse weight',i,len(new),flush=True)
         sn,sd=map(integer,scaled['factor']);check(integer(scaled['chi'])==integer(normal['odd_scales'][0])==integer(normal['odd_scales'][1]),'chi mismatch');cd=integer(g['cg'][1]);factors=[]
-        for i,((n,d),entries) in enumerate(zip(rebuilt,scaled['numerators'])):
+        for i,((n,d),entries) in enumerate(zip(rebuilt,scaled['numerators'],strict=True)):
             old=integer(entries);new=recover([(1,[n,sd])],[(1,[d,sn,cd,cd])],deg(old),max(map(abs,old.values())));check(new==old,'primitive weight mismatch');factors.append({'weight':i,'numerator_terms':len(new)});print('PASS regenerated primitive weight',i,len(new),flush=True)
         return {'scope':'exact inverse and primitive weight numerator regeneration at fixed archive denominator normalization; original phi independently regenerated in preceding receipt; bulk W and trace remain','bundle_sha256':BUNDLE,'upstream_archive_sha256':ARCHIVE,'member_sha256':hashes,'inverse_weights':results,'primitive_weights':factors,'mismatches':0,'lean_kernel_receipt':False}
 if __name__=='__main__':
