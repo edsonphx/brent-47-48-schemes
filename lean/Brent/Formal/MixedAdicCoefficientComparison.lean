@@ -189,7 +189,7 @@ theorem mappedRelations_le (f : A →+* B) (g : A →+* D)
     intro s
     change MvPowerSeries.map u (MvPowerSeries.map f s) = MvPowerSeries.map g s
     rw [MvPowerSeries.map_map, hu]
-  rw [Ideal.map_map, hmap]
+  rw [Ideal.map_map, hmap] <;> exact le_rfl
 
 theorem reduceRelations_compatible (f : A →+* B) (g : A →+* D)
     (u : B →+* D) (hu : u.comp f = g)

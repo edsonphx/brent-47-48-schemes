@@ -1,5 +1,6 @@
 import Brent.Paper2.IntegralConsequences
 import Brent.Formal.MixedAdicCoefficientComparison
+import Brent.Formal.TruncatedPolynomialComparison
 import Brent.Formal.PrimePowerCoefficientComparison
 import Brent.Paper2.IntegralPrimeModels
 import Mathlib.RingTheory.Ideal.Quotient.Operations
@@ -93,7 +94,7 @@ theorem evalAtZero_eq_coeff_zero (p : IntegralPolynomial) :
             ring
     _ = evalAtZero (MvPolynomial.C (MvPolynomial.coeff 0 p)) +
         evalAtZero (p - MvPolynomial.C (MvPolynomial.coeff 0 p)) := map_add _ _ _
-    _ = MvPolynomial.coeff 0 p := by simp [hrest]
+    _ = MvPolynomial.coeff 0 p := by rw [evalAtZero_C, hrest, add_zero]
 
 theorem evalAtZero_ker :
     RingHom.ker evalAtZero = MvPolynomial.idealOfVars IntegralVariables Integral.R0 := by
@@ -338,7 +339,7 @@ theorem originalCoordinateMarkIdeal_eq_map :
           (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) := by
             symm
             exact Ideal.map_comap_of_surjective _
-              Ideal.Quotient.mk_surjective
+              Ideal.Quotient.mk_surjective originalCoordinateMarkIdeal
     _ = originalMarkIdeal.map
           (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) := by
             rw [originalCoordinateMarkIdeal_comap]
@@ -355,7 +356,7 @@ theorem originalMarkIdeal_map_centered :
           (centeredPolynomialEval Integral.dpsR0) := by
             symm
             exact Ideal.map_comap_of_surjective _
-              (centeredPolynomialEquiv Integral.dpsR0).surjective
+              (centeredPolynomialEquiv Integral.dpsR0).surjective markIdeal
     _ = originalMarkIdeal.map (centeredPolynomialEval Integral.dpsR0) := by
           rw [hcomap]
 
@@ -403,7 +404,7 @@ abbrev IntegralCoordinateRing :=
 def coordinateMarkHom : IntegralCoordinateRing →+* ZMod 3 :=
   Ideal.Quotient.lift (centeredPolynomialIdeal Integral.dpsR0)
     markPolynomial (fun _ h =>
-      RingHom.mem_ker.mpr
+      RingHom.mem_ker.mp
         (centeredPolynomialIdeal_le_markIdeal Integral.dpsR0_solves h))
 
 theorem coordinateMarkHom_surjective :
@@ -438,7 +439,7 @@ theorem coordinateMarkIdeal_eq_map :
           (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
             symm
             exact Ideal.map_comap_of_surjective _
-              Ideal.Quotient.mk_surjective
+              Ideal.Quotient.mk_surjective coordinateMarkIdeal
     _ = markIdeal.map
           (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
             rw [coordinateMarkIdeal_comap]
@@ -454,7 +455,7 @@ def originalToCentered :
 theorem originalToCentered_mk (p : IntegralPolynomial) :
     originalToCentered (Ideal.Quotient.mk _ p) =
       Ideal.Quotient.mk _ (centeredPolynomialEval Integral.dpsR0 p) := by
-  simp [originalToCentered, CofinalFiltration.quotientEquivOfRingEquiv]
+  rfl
 
 theorem originalToCentered_markIdeal :
     originalCoordinateMarkIdeal.map originalToCentered.toRingHom =
@@ -512,8 +513,12 @@ theorem centeredResidue_surjective : Function.Surjective centeredResidue := by
 maximal ideal is the 151-variable p-adic series ring. This uses the
 unconditional integral chart, then the genuine mixed-adic completion
 comparison; it does not identify local integers with p-adic integers. -/
-local instance centeredFormalNontrivial : Nontrivial (AhatAt Integral.dpsR0) :=
-  Function.Surjective.nontrivial centeredResidue centeredResidue_surjective
+local instance centeredFormalNontrivial : Nontrivial (AhatAt Integral.dpsR0) := by
+  obtain ⟨a, ha⟩ := centeredResidue_surjective 1
+  refine nontrivial_of_ne a 0 ?_
+  intro hz
+  rw [hz, map_zero] at ha
+  exact zero_ne_one ha
 
 theorem centeredFormalMaximalIdeal_eq :
     IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0) =
@@ -599,8 +604,7 @@ theorem centeredFormalMaximalCompletion :
       (AdicCompletion (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))
         (AhatAt Integral.dpsR0) ≃+*
         MvPowerSeries (Fin 151) (PadicInt 3)) := by
-  letI : Nontrivial (AhatAt Integral.dpsR0) :=
-    Function.Surjective.nontrivial centeredResidue centeredResidue_surjective
+  letI : Nontrivial (AhatAt Integral.dpsR0) := centeredFormalNontrivial
   let e : AhatAt Integral.dpsR0 ≃+*
       MvPowerSeries (Fin 151) Integral.R0 :=
     Classical.choice IntegralPrimeModels.actual_local_models.1
@@ -713,6 +717,73 @@ theorem actualMarkedLocalCompletion :
         IntegralMarkedLocalRing ≃+*
         MvPowerSeries (Fin 151) (PadicInt 3)) :=
   actualMarkedLocalCompletion_of_compatibility centeredFormalFiniteEquiv_compatible
+
+/-- The original and centered coordinate marks agree under the explicit
+translation, before localization or completion. -/
+theorem originalToCentered_residue :
+    coordinateMarkHom.comp originalToCentered.toRingHom =
+      originalCoordinateMarkHom := by
+  apply RingHom.ext
+  intro z
+  obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective z
+  change coordinateMarkHom (originalToCentered (Ideal.Quotient.mk _ r)) =
+    originalCoordinateMarkHom (Ideal.Quotient.mk _ r)
+  rw [originalToCentered_mk]
+  change markPolynomial (centeredPolynomialEval Integral.dpsR0 r) =
+    originalMarkPolynomial r
+  exact RingHom.congr_fun markPolynomial_comp_centeredPolynomialEval r
+
+local instance originalCoordinateMarkIdeal_isMaximal_inst :
+    originalCoordinateMarkIdeal.IsMaximal :=
+  originalCoordinateMarkIdeal_isMaximal
+
+/-- The marked localization of the original, uncentered Brent quotient
+over the local integers. -/
+abbrev OriginalMarkedLocalRing := Localization.AtPrime originalCoordinateMarkIdeal
+
+/-- Localization respects the explicit coordinate translation and its
+residue mark. This identifies the original local ring, not just its
+centered presentation. -/
+def originalToCenteredLocal :
+    OriginalMarkedLocalRing ≃+* IntegralMarkedLocalRing := by
+  apply IsLocalization.ringEquivOfRingEquiv
+    (M := originalCoordinateMarkIdeal.primeCompl)
+    (T := coordinateMarkIdeal.primeCompl)
+    OriginalMarkedLocalRing IntegralMarkedLocalRing originalToCentered
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    change coordinateMarkHom (originalToCentered x) ≠ 0
+    change originalCoordinateMarkHom x ≠ 0 at hx
+    have he : coordinateMarkHom (originalToCentered x) =
+        originalCoordinateMarkHom x := RingHom.congr_fun originalToCentered_residue x
+    rwa [he]
+  · intro hy
+    refine ⟨originalToCentered.symm y, ?_, originalToCentered.apply_symm_apply y⟩
+    change originalCoordinateMarkHom (originalToCentered.symm y) ≠ 0
+    change coordinateMarkHom y ≠ 0 at hy
+    have he : coordinateMarkHom (originalToCentered (originalToCentered.symm y)) =
+        originalCoordinateMarkHom (originalToCentered.symm y) :=
+      RingHom.congr_fun originalToCentered_residue (originalToCentered.symm y)
+    rw [originalToCentered.apply_symm_apply] at he
+    rwa [← he]
+
+/-- The actual completed local ring of the uncentered integral Brent
+scheme at the original marked solution is the 151-variable p-adic
+series ring. -/
+theorem originalMarkedLocalCompletion :
+    Nonempty
+      (AdicCompletion (IsLocalRing.maximalIdeal OriginalMarkedLocalRing)
+        OriginalMarkedLocalRing ≃+*
+        MvPowerSeries (Fin 151) (PadicInt 3)) := by
+  let e := originalToCenteredLocal
+  have hm : (IsLocalRing.maximalIdeal OriginalMarkedLocalRing).map e.toRingHom =
+      IsLocalRing.maximalIdeal IntegralMarkedLocalRing :=
+    IsLocalRing.map_maximalIdeal_of_surjective e.toRingHom e.surjective
+  exact ⟨(CofinalFiltration.completionEquivOfRingEquiv e
+    (IsLocalRing.maximalIdeal OriginalMarkedLocalRing)
+    (IsLocalRing.maximalIdeal IntegralMarkedLocalRing) hm).trans
+      (Classical.choice actualMarkedLocalCompletion)⟩
 
 variable {A B D : Type} [CommRing A] [Nontrivial A]
   [CommRing B] [Nontrivial B] [CommRing D] [Nontrivial D]

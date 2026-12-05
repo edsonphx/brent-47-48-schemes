@@ -8,3 +8,6 @@ import Brent.Paper2.IntegralLocalCompletion
 #print axioms Brent.Paper2.IntegralLocalCompletion.centeredFormalFiniteEquiv_compatible
 #print axioms Brent.Paper2.IntegralLocalCompletion.actualMarkedLocalCompletion
 #print axioms Brent.Paper2.IntegralLocalCompletion.actual_three_centered_finite_compatible
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalToCentered_residue
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalToCenteredLocal
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalMarkedLocalCompletion
