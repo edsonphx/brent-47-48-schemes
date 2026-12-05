@@ -105,10 +105,56 @@ theorem archiveChunkFactorRow_getD (w : NodePlan) (d : Degree)
     have hmod : (384*ch.val+k.val)%384 = k.val := by omega
     simp only [archiveCoeff, archiveDigit, hdiv, hmod]
 
+/-- Keep the original six-word row reference once per nonzero-weight
+monomial. An option distinguishes an omitted row from an actual empty
+archive row, without relying on a shape assumption. -/
+def archivePackedRowCache (w : NodePlan) (d : Degree) :
+    Array (Option (Array Nat)) :=
+  Array.ofFn (fun i : Fin (words d.val).length =>
+    if w.weightAt d i = 0 then none else
+      some ((archiveBlock d.val (i.val/128)).getD (i.val%128) #[]))
+
+def archiveChunkRowsCached (d : Degree) (ch : Fin 6)
+    (rows : Array (Option (Array Nat))) : Array (Array Int) :=
+  Array.ofFn (fun i : Fin (words d.val).length =>
+    match rows.getD i.val none with
+    | none => #[]
+    | some row => decodeNonzeroChunk (storageWidth d.val) (row.getD ch.val 0))
+
+theorem archiveChunkRowsCached_eq (w : NodePlan) (d : Degree) (ch : Fin 6) :
+    archiveChunkRowsCached d ch (archivePackedRowCache w d) =
+      archiveChunkRows w d ch := by
+  unfold archiveChunkRowsCached archivePackedRowCache archiveChunkRows
+  apply congrArg (fun f : Fin (words d.val).length → Array Int => Array.ofFn f)
+  funext i
+  simp only [Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
+    dif_pos i.isLt, Option.getD_some]
+  by_cases h : w.weightAt d i = 0
+  · simp [h]
+  · simp only [if_neg h, archiveWord, Array.getD_eq_getD_getElem?]
+
+/-- The support, weights and selected archive row references are shared
+by all six coordinate chunks. Only the decoded current chunk is large. -/
+def archiveChunkFactorRowCached (d : Degree)
+    (active : Finset (Fin (words d.val).length)) (weights : Array Int)
+    (packed : Array (Option (Array Nat))) (ch : Fin 6) : Array Int :=
+  let rows := archiveChunkRowsCached d ch packed
+  Array.ofFn (fun k : Fin 384 =>
+    ∑ i ∈ active, (rows.getD i.val #[]).getD k.val 0 * weights.getD i.val 0)
+
+theorem archiveChunkFactorRowCached_eq (w : NodePlan) (d : Degree) (ch : Fin 6) :
+    archiveChunkFactorRowCached d (w.active d) (Array.ofFn (w.weightAt d))
+      (archivePackedRowCache w d) ch = archiveChunkFactorRow w d ch := by
+  unfold archiveChunkFactorRowCached archiveChunkFactorRow
+  rw [archiveChunkRowsCached_eq]
+
 /-- Reassemble the original 2304-coordinate factor row, with no
 change of summand, mode, matrix entry, or monomial order. -/
 def archiveDegreeRow (w : NodePlan) (d : Degree) : Array Int :=
-  let chunks := Array.ofFn (archiveChunkFactorRow w d)
+  let active := w.active d
+  let weights := Array.ofFn (w.weightAt d)
+  let packed := archivePackedRowCache w d
+  let chunks := Array.ofFn (archiveChunkFactorRowCached d active weights packed)
   Array.ofFn (fun j : Fin 2304 =>
     (chunks.getD (j.val/384) #[]).getD (j.val%384) 0)
 
@@ -129,7 +175,8 @@ theorem archiveDegreeRow_getD (c : JetRows) (w : NodePlan) (d : Degree)
       (archiveChunkFactorRow w d ch).getD k.val 0 := by
     have hch : j.val/384 < 6 := ch.isLt
     simp only [archiveDegreeRow, Array.getD_eq_getD_getElem?,
-      Array.getElem?_ofFn, dif_pos j.isLt, dif_pos hch, Option.getD_some]
+      Array.getElem?_ofFn, dif_pos j.isLt, dif_pos hch, Option.getD_some,
+      archiveChunkFactorRowCached_eq]
   rw [hget, archiveChunkFactorRow_getD, hj]
   unfold factorValueWithPlan
   apply Finset.sum_congr rfl
@@ -163,4 +210,6 @@ end Brent.Paper2.Jetrix
 #print axioms Brent.Paper2.Jetrix.decodeChunkList_get
 #print axioms Brent.Paper2.Jetrix.decodeNonzeroChunk_getD
 #print axioms Brent.Paper2.Jetrix.archiveChunkFactorRow_getD
+#print axioms Brent.Paper2.Jetrix.archiveChunkRowsCached_eq
+#print axioms Brent.Paper2.Jetrix.archiveChunkFactorRowCached_eq
 #print axioms Brent.Paper2.Jetrix.archiveReplayRows_eq
