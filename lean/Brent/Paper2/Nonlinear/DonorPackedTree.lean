@@ -76,6 +76,16 @@ def isZero : Tree → Bool
   | .leaf p => p.isEmpty
   | _ => false
 
+/-- Exact identity rules before any sparse multiplication or box union. -/
+def addReduced (a b : Tree) : Tree :=
+  if isZero a then b else if isZero b then a else smartAdd a b
+
+def subReduced (a b : Tree) : Tree :=
+  if isZero b then a else smartSub a b
+
+def mulReduced (a b : Tree) : Tree :=
+  if isZero a || isZero b then zero else smartMul a b
+
 section Smart
 variable {R : Type*} [CommRing R]
 
@@ -111,6 +121,37 @@ theorem evaluate_zero_of_isZero (x : Fin 6 → R) (t : Tree)
   | add a b => simp [isZero] at h
   | sub a b => simp [isZero] at h
   | mul a b => simp [isZero] at h
+
+theorem evaluate_addReduced (x : Fin 6 → R) (a b : Tree) :
+    evaluate x (addReduced a b) = evaluate x a + evaluate x b := by
+  unfold addReduced
+  split
+  · rename_i h
+    rw [evaluate_zero_of_isZero x a h,zero_add]
+  · split
+    · rename_i h
+      rw [evaluate_zero_of_isZero x b h,add_zero]
+    · exact evaluate_smartAdd x a b
+
+theorem evaluate_subReduced (x : Fin 6 → R) (a b : Tree) :
+    evaluate x (subReduced a b) = evaluate x a - evaluate x b := by
+  unfold subReduced
+  split
+  · rename_i h
+    rw [evaluate_zero_of_isZero x b h,sub_zero]
+  · exact evaluate_smartSub x a b
+
+theorem evaluate_mulReduced (x : Fin 6 → R) (a b : Tree) :
+    evaluate x (mulReduced a b) = evaluate x a * evaluate x b := by
+  unfold mulReduced
+  split
+  · rename_i h
+    have hh : isZero a=true ∨ isZero b=true := by
+      simpa only [Bool.or_eq_true] using h
+    rcases hh with ha | hb
+    · simp [zero,evaluate,evaluate_zero_of_isZero x a ha]
+    · simp [zero,evaluate,evaluate_zero_of_isZero x b hb]
+  · exact evaluate_smartMul x a b
 
 end Smart
 
@@ -307,14 +348,20 @@ theorem unpack_term (B : ℤ) (t : DonorSparseInteger.Term) :
 
 def packLeaf (B : ℤ) : Sparse → Packed
   | [] => ⟨0,0⟩
-  | t::ts => packedAdd B (packTerm t) (packLeaf B ts)
+  | [t] => packTerm t
+  | t::u::ts => packedAdd B (packTerm t) (packLeaf B (u::ts))
 
 theorem unpack_leaf (B : ℤ) (p : Sparse) :
     unpack B (packLeaf B p)=DonorSparseInteger.denote (coordinates B) p := by
   induction p with
   | nil => simp [packLeaf,unpack]
   | cons t p ih =>
-    rw [packLeaf,unpack_add,unpack_term,ih,DonorSparseInteger.denote_cons]
+    cases p with
+    | nil =>
+      simp only [packLeaf,unpack_term,DonorSparseInteger.denote_cons,
+        DonorSparseInteger.denote_nil,add_zero]
+    | cons u p =>
+      rw [packLeaf,unpack_add,unpack_term,ih,DonorSparseInteger.denote_cons]
 
 def packed (B : ℤ) : Tree → Packed
   | .leaf p => packLeaf B p
