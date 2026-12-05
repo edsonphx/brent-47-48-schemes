@@ -34,6 +34,7 @@ noncomputable def exponent (e : DonorSparseInteger.Exponent) : E :=
 theorem exponent_add (a b : DonorSparseInteger.Exponent) :
     exponent (DonorSparseInteger.addExp a b) = exponent a + exponent b := by
   ext i
+  simp only [exponent_apply,Finsupp.add_apply]
   fin_cases i <;> rfl
 
 noncomputable def formalTerm (t : DonorSparseInteger.Term) : P :=
@@ -50,7 +51,7 @@ theorem eval_formalTerm {R : Type*} [CommRing R] (x : Fin 6 → R)
     MvPolynomial.eval₂Hom (Int.castRingHom R) x (formalTerm t) =
       DonorSparseInteger.evalTerm x t := by
   rw [formalTerm,MvPolynomial.eval₂Hom_monomial,Finsupp.prod_fintype]
-  · simp [DonorSparseInteger.evalTerm,DonorSparseInteger.monomial,vector,Fin.prod_univ_succ]
+  · simp [DonorSparseInteger.evalTerm,DonorSparseInteger.monomial,vector,Fin.prod_univ_succ] <;> ring
   · intro i
     exact pow_zero _
 
@@ -121,7 +122,7 @@ theorem zero_of_weighted_sum (p : P) (B : ℤ) (hB : 1 < B)
       (∑ e ∈ p.support.erase d, p.coeff e * B ^ weight e) =
         B ^ weight d * (B * q) := by
     unfold q
-    rw [Finset.mul_sum,Finset.mul_sum]
+    simp only [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro e he
     have hem := Finset.mem_erase.mp he
@@ -130,8 +131,10 @@ theorem zero_of_weighted_sum (p : P) (B : ℤ) (hB : 1 < B)
       exact hem.1 (hinj hem.2 hd hh)
     have hlt : weight d < weight e := lt_of_le_of_ne (hmin e hem.2) (Ne.symm hne)
     have hpow : weight e = weight d + 1 + (weight e - weight d - 1) := by omega
-    conv_lhs => rw [hpow,pow_add,pow_add,pow_one]
-    ring
+    calc
+      p.coeff e * B^weight e = p.coeff e * B^(weight d+1+(weight e-weight d-1)) :=
+        congrArg (fun n : Nat => p.coeff e * B^n) hpow
+      _ = _ := by simp only [pow_add,pow_one]; ring
   have heq := Finset.sum_erase_add p.support
     (fun e => p.coeff e * B ^ weight e) hd
   rw [hrest,hz] at heq
@@ -180,10 +183,7 @@ theorem monomial_eval_key (B : ℤ) (d : E) (c : ℤ) :
     MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates B)
       (MvPolynomial.monomial d c) = c * B ^ key d := by
   rw [MvPolynomial.eval₂Hom_monomial,Finsupp.prod_fintype]
-  · simp only [RingHom.id_apply,Fin.prod_univ_succ,coordinates,Matrix.cons_val_zero,
-      Matrix.cons_val_succ,Fin.prod_univ_zero,one_pow,mul_one,key]
-    simp only [← pow_mul,← pow_add]
-    ring_nf
+  · simp [coordinates,Fin.prod_univ_succ,key,pow_add,pow_mul] <;> ring
   · intro i
     exact pow_zero _
 
@@ -198,7 +198,14 @@ theorem zero_of_packed (p : P) (B : ℤ) (hB : 1 < B)
     exact key_injective_box lo hi hw a b (hs a ha) (hs b hb') h
   · intro d hd
     exact abs_lt.mp (hb d hd)
-  · conv at hz => lhs; arg 1; rw [MvPolynomial.as_sum p]
-    simpa only [map_sum,monomial_eval_key] using hz
+  · have he : MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates B) p =
+        ∑ d ∈ p.support, p.coeff d * B^key d := by
+      calc
+        _ = MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates B)
+            (∑ d ∈ p.support, MvPolynomial.monomial d (p.coeff d)) :=
+          congrArg (MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates B))
+            (MvPolynomial.as_sum p)
+        _ = _ := by simp only [map_sum,monomial_eval_key]
+    exact he.symm.trans hz
 
 end Brent.Paper2.Nonlinear.DonorPackedSoundness
