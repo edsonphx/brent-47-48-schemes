@@ -246,15 +246,42 @@ theorem sample_binding (i j : Fin 4) :
   · exact sample_v j (support i s) a
   · exact sample_w j (support i s) a
 
+/-- The direct two-factor Jacobian formula avoids evaluating a
+12-summand differential for each of the 552^2 checked entries. -/
+def sampleJacEntry (i j : Fin 4) (x : Fin 576) (e : Fin 4096) : F :=
+  let (s,m,a) := (variableNumber 12).symm x
+  let (b,c,d) := equationNumber.symm e
+  let q := sample i j
+  match m with
+  | .u => if a=b then q.v s c * q.w s d else 0
+  | .v => if a=c then q.u s b * q.w s d else 0
+  | .w => if a=d then q.u s b * q.v s c else 0
+
+theorem sampleJacEntry_binding (i j : Fin 4) (x : Fin 576) (e : Fin 4096) :
+    sampleJacEntry i j x e = jac (sample i j) x e := by
+  let v := (variableNumber 12).symm x
+  let abc := equationNumber.symm e
+  change (let (s,m,a) := v; let (b,c,d) := abc
+    match m with
+    | .u => if a=b then (sample i j).v s c * (sample i j).w s d else 0
+    | .v => if a=c then (sample i j).u s b * (sample i j).w s d else 0
+    | .w => if a=d then (sample i j).u s b * (sample i j).v s c else 0) =
+    (sample i j).jacobianColumn v abc.1 abc.2.1 abc.2.2
+  rcases v with ⟨s,m,a⟩
+  rcases abc with ⟨b,c,d⟩
+  rw [Decomposition.jacobianColumn_eq]
+
 def sampleMinor (i j : Fin 4) (cols : Fin 552 → Fin 576)
     (eqs : Fin 552 → Fin 4096) : Matrix (Fin 552) (Fin 552) F :=
-  (jac (sample i j)).submatrix cols eqs
+  fun x e => sampleJacEntry i j (cols x) (eqs e)
 
 theorem sampleMinor_binding (i j : Fin 4) (cols : Fin 552 → Fin 576)
     (eqs : Fin 552 → Fin 4096) :
     sampleMinor i j cols eqs = minor i j (1 : F) cols eqs := by
-  unfold sampleMinor minor
-  rw [sample_binding]
+  ext x e
+  change sampleJacEntry i j (cols x) (eqs e) =
+    jac (numerator i j (1 : F)) (cols x) (eqs e)
+  rw [sampleJacEntry_binding,sample_binding]
 
 theorem denominator_sample (j : Fin 4) : eval (1 : F) (chart j).den ≠ 0 := by
   fin_cases j <;> decide +kernel
