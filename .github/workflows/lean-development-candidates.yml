@@ -1,0 +1,123 @@
+name: Lean development candidate cones
+# Focused PR diagnostics are separate from cumulative development coverage.
+# This workflow is never accepted as a full-closure verification baseline.
+on:
+  pull_request:
+    branches: ['lean/to-compile']
+    types: [opened, synchronize, reopened, closed]
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean-development-candidates.yml'
+permissions:
+  contents: read
+concurrency:
+  # A merged/closed PR no longer needs its candidate matrix. Keep deliberate
+  # reruns separate from automatic updates and closure cleanup.
+  group: lean-candidate-cones-${{ github.run_attempt == 1 && github.event.pull_request.number || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
+jobs:
+  select_cones:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      has_work: ${{ steps.select.outputs.has_work }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Check exact audit selection and dependency coverage
+        run: |
+          python3 lean/ci/test_check_axioms.py
+          python3 lean/ci/test_closure_matrix.py
+          python3 lean/ci/test_closure_baseline.py
+      - name: Select groups affected by this development candidate
+        id: select
+        env:
+          CANDIDATE_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PYCODE'
+          import json, os, pathlib, re, subprocess, sys
+          root = pathlib.Path.cwd()
+          sys.path.insert(0, str(root / "lean/ci"))
+          from closure_matrix import Project
+          base = os.environ["CANDIDATE_BASE"]
+          if not re.fullmatch(r"[0-9a-f]{40}", base):
+              raise SystemExit("Missing exact development base revision")
+          groups_path = "lean/ci/closure_groups.json"
+          groups = json.loads((root / groups_path).read_text())
+          previous = json.loads(subprocess.check_output(
+              ["git", "show", base + ":" + groups_path], text=True))
+          changed = set(subprocess.check_output(
+              ["git", "diff", "--no-renames", "--name-only", "-z", base, "HEAD"],
+              text=True).rstrip("\0").split("\0"))
+          matrix = Project(root).matrix(groups, changed, previous)
+          encoded = json.dumps(matrix, separators=(",", ":"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+              stream.write("matrix=" + encoded + "\n")
+              stream.write("has_work=" + str(bool(matrix["include"])).lower() + "\n")
+          print("Exact candidate revision:", subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True).strip())
+          print("Exact base revision:", base)
+          print(encoded)
+          PYCODE
+  foundation-cones:
+    needs: select_cones
+    if: needs.select_cones.outputs.has_work == 'true'
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.select_cones.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install and verify the pinned toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          { git rev-parse HEAD; uname -a; free -h; df -h; } > receipts/environment.txt
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.29.1
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          sha256sum /tmp/elan.tar.gz > receipts/elan-download.sha256
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.29.1 2>&1 | tee receipts/toolchain.log
+      - name: Verify Mathlib and obtain its cache
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          python3 -c 'from pathlib import Path; assert "version 4.29.1," in Path("../receipts/lean-version.txt").read_text()'
+          lake update 2>&1 | tee ../receipts/lake-update.log
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          python3 -c 'import json; p=[x for x in json.load(open("lake-manifest.json"))["packages"] if x["name"]=="mathlib"]; assert len(p)==1 and p[0]["rev"]=="5e932f97dd25535344f80f9dd8da3aab83df0fe6"'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          lake exe cache get 2>&1 | tee ../receipts/cache.log
+      - name: Compile the selected dependency cone
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake build ${{ matrix.targets }} 2>&1 | tee ../receipts/foundation-build.log
+      - name: Audit transitive axioms of the compiled declarations
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          for audit in ${{ matrix.audits }}; do
+            mkdir -p "$(dirname "../receipts/$audit.log")"
+            lake env lean -s 65536 "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
+            python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ matrix.name }}-receipts
+          path: receipts/

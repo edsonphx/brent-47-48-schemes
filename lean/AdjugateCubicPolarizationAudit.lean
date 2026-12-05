@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.AdjugateCubicPolarization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.AdjugateCubicPolarization.coefficient_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.AdjugateCubicPolarization.coefficient_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.AdjugateCubicPolarization.trace_coefficient_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.AdjugateCubicPolarization.trace_coefficient_two

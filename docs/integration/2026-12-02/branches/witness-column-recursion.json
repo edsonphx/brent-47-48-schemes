@@ -1,0 +1,20 @@
+{
+  "branch": "lean/witness-column-recursion",
+  "source_tip": "5dd2c9e72005f6255c5c9e5a5128ad02cee1008f",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "adce04c98a7224f9f7a8464ec7c1ab3e8539a4ef",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 1,
+  "file_disposition_counts": {
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "033-15"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

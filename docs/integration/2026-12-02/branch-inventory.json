@@ -1,0 +1,2679 @@
+{
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "branch_count": 150,
+  "source_only": true,
+  "branches": [
+    {
+      "branch": "lean/adjugate-pencil-coefficients",
+      "source_tip": "c9bbe9bc848870d0b4752bcb8c30a9eb68864dbb",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 8,
+      "file_disposition_counts": {
+        "already_represented_exact": 8
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/adjugate-pencil-kernel",
+      "source_tip": "427c2fde613640e2f7a5249f0b9a7abae433ec52",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "427c2fde613640e2f7a5249f0b9a7abae433ec52",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 434,
+      "file_disposition_counts": {
+        "already_merged_exact": 323,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/algebraic-proof-optimization",
+      "source_tip": "7a915457146b79c5e437091edd3148ada8d5dc2e",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 22,
+      "file_disposition_counts": {
+        "superseded_by_current_gate": 4,
+        "already_represented_exact": 13,
+        "registrations_reconciled": 3,
+        "source_integrated": 1,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/anchor-rank-kernel-validation",
+      "source_tip": "4cb12331afa7fe77f6e79ecfdac55fe0af706642",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "41ac9128ae774bb24b1af8ca2664332baeba420c",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "source_integrated": 2,
+        "registrations_reconciled": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/archive-decoding-foundations-production",
+      "source_tip": "41a0fe87377c729f4c1749cf7f765a67536a8d48",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "already_represented_exact": 7,
+        "registrations_reconciled": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/arithmetic-transport-production",
+      "source_tip": "6c428e0fea0cd67404ebc0ae8edf610b57de46b3",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "superseded_by_current_gate": 1,
+        "registrations_reconciled": 3,
+        "already_represented_exact": 5,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/audited-algebraic-foundations",
+      "source_tip": "ec78f9ac8fc75cd2ab3413cfe2c204715e55b7a6",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 35,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "source_integrated": 6,
+        "already_represented_exact": 23,
+        "represented_by_retained_source": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/augmented-derivative-transport",
+      "source_tip": "020139005b580c4375185e7f9971b3a28b95d648",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 38,
+      "file_disposition_counts": {
+        "already_represented_exact": 25,
+        "represented_by_retained_source": 11,
+        "source_integrated": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/boundary-scalar-norm-production",
+      "source_tip": "a23714aba8e77ee830828e9f67538cc22db7fcf3",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 9,
+      "file_disposition_counts": {
+        "already_represented_exact": 5,
+        "registrations_reconciled": 3,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/compact-pencil-foundations",
+      "source_tip": "4ded981d2905b002507a783a60ee5fa4d6e9120d",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "4ded981d2905b002507a783a60ee5fa4d6e9120d",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 516,
+      "file_disposition_counts": {
+        "already_merged_exact": 394,
+        "already_merged_deletion": 78,
+        "already_merged_then_revised": 44
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/compact-receiving-adjugate",
+      "source_tip": "a9403d05c4a13badb33ecf628eca2cdff2afc030",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 18,
+      "file_disposition_counts": {
+        "already_represented_exact": 16,
+        "represented_by_retained_source": 1,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/cross-rank-inverse-reuse",
+      "source_tip": "6859dfdbe688a92536aefbdb3ba6426c8f0b193a",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "source_integrated": 4,
+        "registrations_reconciled": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/cubic-adjugate-foundations",
+      "source_tip": "148377b4f2ef84a769936ee57aa7c5de3c0d929a",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 9,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/cyclic-tangent-foundations",
+      "source_tip": "d4e103b63cfdea87d817ef0f80ac18bcc22f3d8e",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "d4e103b63cfdea87d817ef0f80ac18bcc22f3d8e",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 534,
+      "file_disposition_counts": {
+        "already_merged_exact": 411,
+        "already_merged_deletion": 78,
+        "already_merged_then_revised": 45
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/dependency-cones",
+      "source_tip": "b442d77715c4d6c1bce82107b501e10577208bdd",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 14,
+      "file_disposition_counts": {
+        "registrations_reconciled": 1,
+        "source_integrated": 11,
+        "already_represented_exact": 1,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/determinant-integration",
+      "source_tip": "bd5919f9a4ebc95baa1b4371ebeb946d62fe09ef",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bdb12c8b334cb28ac0fcf6c9a004e93de17751a3",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 7,
+      "file_disposition_counts": {
+        "registrations_reconciled": 2,
+        "already_represented_exact": 3,
+        "source_integrated": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/diagonal-pencil-determinants",
+      "source_tip": "f7e5025ebf151d34c6f91d61438e26e51a3418ea",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "f7e5025ebf151d34c6f91d61438e26e51a3418ea",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 391,
+      "file_disposition_counts": {
+        "already_merged_exact": 280,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/donor-cofactor-source-frame",
+      "source_tip": "c744c2e47845aa00303556f61849e940f7a3675c",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "062499b68a8f8356fb034455df5348dfecadc688",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 95,
+      "file_disposition_counts": {
+        "registrations_reconciled": 2,
+        "already_represented_exact": 78,
+        "represented_by_retained_source": 9,
+        "source_integrated": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/donor-determinant-source-coordinates",
+      "source_tip": "69486d63e753580e90a96b66299d417b66670699",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 6,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/donor-division-source-sampling-production",
+      "source_tip": "07347ee0ddc898f95535616ab3c4d0ef2738dda5",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 28,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "represented_by_retained_source": 2,
+        "already_represented_exact": 21,
+        "source_integrated": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/donor-division-word-data-verification",
+      "source_tip": "4ae817eea796717a09922780e83c0ffd2d49dbd6",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bb8ee0fa5869d16e89dec71b780a76847257e6bb",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/donor-intertwiner-units",
+      "source_tip": "6fcc078b00c58fbfd398ce4b767ad614eadd6d04",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 12,
+      "file_disposition_counts": {
+        "source_integrated": 3,
+        "already_represented_exact": 6,
+        "represented_by_retained_source": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/donor-polynomial-verification",
+      "source_tip": "f1e9cde6bfecd55e54953284cc82d5dbf989d6f6",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "94a03b31b09ac6620a11f69667c7c4122141653c",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/donor-reference-unit-production",
+      "source_tip": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 8,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 3,
+        "represented_by_retained_source": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/dps48-local-dimension-foundations",
+      "source_tip": "a4583de3a8c6401317040b116ce47d4505a45aa0",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "6c0962e3fcaf08ec5a2405c4d7de9b97ce2d3c1f",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 8,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 4,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/eta-pairing-jet-foundations",
+      "source_tip": "0c86ec04a6b0b7cafd2bce0105b099910a99fcab",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "0c86ec04a6b0b7cafd2bce0105b099910a99fcab",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 495,
+      "file_disposition_counts": {
+        "already_merged_exact": 370,
+        "already_merged_then_revised": 47,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/eta-source-square",
+      "source_tip": "7a2002eb68154750ccbe32626fcc6ee1f17d0c29",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "1f485bc875ba80502b835ccfee01fbc51df84b53",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 1,
+        "already_represented_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/even-pairing-identities",
+      "source_tip": "06391b3531291ce2c978e962ae4d826f9bd4f718",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "06391b3531291ce2c978e962ae4d826f9bd4f718",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 495,
+      "file_disposition_counts": {
+        "already_merged_exact": 376,
+        "already_merged_then_revised": 41,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/factored-donor-word-contractions",
+      "source_tip": "2ba157f803d095086cce1bf4e655e26cff80c6c4",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "2ba157f803d095086cce1bf4e655e26cff80c6c4",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_merged_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "de8f9431a2582d733196d361b0856e6342bca348"
+    },
+    {
+      "branch": "lean/factored-graph-ruling",
+      "source_tip": "bada2ad0cb6302a452e4a68ecd8e956c3bc25c0f",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "062499b68a8f8356fb034455df5348dfecadc688",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 57,
+      "file_disposition_counts": {
+        "already_represented_exact": 47,
+        "represented_by_retained_source": 4,
+        "source_integrated": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/factored-graph-ruling-production",
+      "source_tip": "b27acf48e9ed13f84395b7c2f88b855124a7393a",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "b27acf48e9ed13f84395b7c2f88b855124a7393a",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 478,
+      "file_disposition_counts": {
+        "already_merged_exact": 362,
+        "already_merged_then_revised": 38,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/factored-mark-replay",
+      "source_tip": "490fdc16501524fb909299ed94dfa3b2cfb0b982",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "490fdc16501524fb909299ed94dfa3b2cfb0b982",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "7312d67acc2046844adb05c10077afd6354e55ad"
+    },
+    {
+      "branch": "lean/first-jet-compact-source-factors",
+      "source_tip": "f684511adc2be68d5d87e43c275468803128927a",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "f684511adc2be68d5d87e43c275468803128927a",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 6,
+      "file_disposition_counts": {
+        "already_merged_exact": 5,
+        "already_merged_then_revised": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "59db013ae99a6c6905f1371c910a24174a5ab970"
+    },
+    {
+      "branch": "lean/first-jet-cross-parity",
+      "source_tip": "1b7b62b9ded33cfe38d1912777391e2b799d2fc4",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "1b7b62b9ded33cfe38d1912777391e2b799d2fc4",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 1,
+        "already_merged_exact": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "ce70f3c21291825eb6d32a2cc43099ce0b25ab6e"
+    },
+    {
+      "branch": "lean/first-jet-eta-coefficients",
+      "source_tip": "e9fb593ac2a647e54dfafb79285043f46020d981",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "e9fb593ac2a647e54dfafb79285043f46020d981",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 6,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "a7cce5ffa943f18fb31f83cdfbb6a8e856d7572f"
+    },
+    {
+      "branch": "lean/first-jet-source-parity",
+      "source_tip": "5f445f2db1981f928b178febdf3f23d1f053177e",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "54423595a225d6ed70bdfd2083cfe47f0564fb17",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 250,
+      "file_disposition_counts": {
+        "already_represented_exact": 217,
+        "registrations_reconciled": 3,
+        "source_integrated": 12,
+        "represented_by_retained_source": 18
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/fixed-ruling-polarization",
+      "source_tip": "70ba72a45af81b8e3f208065c649871121b6a850",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "062499b68a8f8356fb034455df5348dfecadc688",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 43,
+      "file_disposition_counts": {
+        "already_represented_exact": 27,
+        "represented_by_retained_source": 3,
+        "source_integrated": 13
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/formal-coordinate-foundations",
+      "source_tip": "31e73deb4222af0ed88ce8937288bcd346c0cb07",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "31e73deb4222af0ed88ce8937288bcd346c0cb07",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 346,
+      "file_disposition_counts": {
+        "already_merged_exact": 232,
+        "already_merged_then_revised": 36,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/formal-receiving-normalization",
+      "source_tip": "1abb915cf793cabf9c7c235bb1d082ffc910bba7",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "already_represented_exact": 9,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/formal-receiving-normalization-production",
+      "source_tip": "a8d18af1939c3aad4a4ea696e03dfe374b0fcee2",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e4f61590d2805ab79b5edbbdad2df7845edf77f9",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 7
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/formal-series-equivalence-production",
+      "source_tip": "329a73785f119b526420d76370dacb14219e7385",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/formal-spectral-geometry-f27db5d",
+      "source_tip": "1989e73d1346fbb24e86f546fe1327984349b81f",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "1989e73d1346fbb24e86f546fe1327984349b81f",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 251,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 35,
+        "already_merged_exact": 138,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/germ-family-foundations",
+      "source_tip": "13035f1b894094256a29c0b5dc5c72a2678e3c05",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "13035f1b894094256a29c0b5dc5c72a2678e3c05",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 388,
+      "file_disposition_counts": {
+        "already_merged_exact": 274,
+        "already_merged_then_revised": 36,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/graded-donor-word-assembly",
+      "source_tip": "44368b75adf02a8a2936499b75e4c7658ee42668",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "062499b68a8f8356fb034455df5348dfecadc688",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 97,
+      "file_disposition_counts": {
+        "registrations_reconciled": 2,
+        "already_represented_exact": 81,
+        "represented_by_retained_source": 8,
+        "source_integrated": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-axis-verification",
+      "source_tip": "b5dcf9052e9b93e2e981442671ea055eced233d1",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "389718e3670065e97861b63d5c1f727a2e7b9908",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-cofactor-polarization-production",
+      "source_tip": "298665e2d8539fa4cef70378d5649f58e2c8de12",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 9,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "source_integrated": 4,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-coordinate-definitions",
+      "source_tip": "c89dd6e876f962513c2faf418467d001e57c0a1f",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "c89dd6e876f962513c2faf418467d001e57c0a1f",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 343,
+      "file_disposition_counts": {
+        "already_merged_exact": 230,
+        "already_merged_then_revised": 35,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/graph-frame-determinants",
+      "source_tip": "d9dc05351ef983fb90af357bd4f8f112f44e2b40",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "58fc00f33d99c3b6dd107c3326c4e379b147899d",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "source_integrated": 1,
+        "already_represented_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-frame-determinants-production",
+      "source_tip": "b38259e4a9185f2e7c8ef2111668c8f416696a14",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "b38259e4a9185f2e7c8ef2111668c8f416696a14",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 432,
+      "file_disposition_counts": {
+        "already_merged_exact": 321,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/graph-gauge-imports",
+      "source_tip": "4efcf07cae49754165fc8d839ae5b105c88344d0",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 29,
+      "file_disposition_counts": {
+        "superseded_by_current_gate": 4,
+        "already_represented_exact": 16,
+        "registrations_reconciled": 3,
+        "source_integrated": 5,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-matrix-verification",
+      "source_tip": "7bf03d95c65b9add23736d350900fb358bbf545f",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "d8a8453ff0db2be9b01accc11fad34c72aa334ee",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-reference-units",
+      "source_tip": "857a448dab46bf57995ffa4e030a25b7fcfa0349",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "857a448dab46bf57995ffa4e030a25b7fcfa0349",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 2,
+        "already_merged_exact": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "28e499a6978746193a5b489cf8456fea956d0506"
+    },
+    {
+      "branch": "lean/graph-reflection-verification",
+      "source_tip": "96bc1b4789aa23d490663245317ab252291b4c30",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7407011dced82f324d04754b044752108da56a37",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/graph-root-family-verification-9c6d2a0",
+      "source_tip": "02c30ef43c3a46ba980fa42989da6d9c8a9c6522",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "02c30ef43c3a46ba980fa42989da6d9c8a9c6522",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 333,
+      "file_disposition_counts": {
+        "already_merged_exact": 217,
+        "already_merged_then_revised": 38,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/import-graph-extractor",
+      "source_tip": "40ba265473bc058cdc6602da513968568e04a63d",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "already_represented_exact": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/jacobian-kernel-symmetry-cache",
+      "source_tip": "b9b52d62c3dbd15bc9235bb1d968dc9e004e1702",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 3,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 2,
+        "already_represented_exact": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/local-geometry-foundations",
+      "source_tip": "c5cd0836adc83d8df9dbf4922b2f17eea575cbf7",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "c5cd0836adc83d8df9dbf4922b2f17eea575cbf7",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 387,
+      "file_disposition_counts": {
+        "already_merged_exact": 272,
+        "already_merged_then_revised": 37,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/marked-eta-unit-regularity",
+      "source_tip": "a92c9501395e62bfa3c55c4f3dba887b91d57c69",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "already_represented_exact": 1,
+        "source_integrated": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/marked-frame-ambient-performance",
+      "source_tip": "d7cfc68366359eb4b7e5925ef574e52c1b34eed3",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "fb837b7944bb54d1d9294aabf883650d1981e382",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "already_represented_exact": 5
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/modular-anchor-batch",
+      "source_tip": "e44fbf84511a06172c209250f061ac098777ae0b",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "270883e96ac60889d3cee761651429afab68dfac",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "source_integrated": 8,
+        "registrations_reconciled": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/modular-anchor-validation-f46852d",
+      "source_tip": "ccd3017785a972a4b951b1d6333acb9938d3e5a7",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "74b6af902baf571dee9af738b78a3b528e110bbe",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 3,
+      "file_disposition_counts": {
+        "registrations_reconciled": 1,
+        "source_integrated": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/natural-minor-residues",
+      "source_tip": "e13998a00347f500c96a37d4bc0b521e97b22df9",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/nonlinear-shared-closure-descent",
+      "source_tip": "ed30e27c9f60396d1014f6576bc4fc3fe442887f",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 6,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 3,
+        "source_integrated": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/normalized-physical-pairings",
+      "source_tip": "d9aeca92cd855d2e67ae9ed3b7e4414b45037f54",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e4f61590d2805ab79b5edbbdad2df7845edf77f9",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 14,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 10,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/orbit-differential-certificates",
+      "source_tip": "b1bb501a623e21ece2d6a487c82dfd052d4d7b94",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "d326aff78fee3a3ce74b5cd2ae2c88d87cd92a37",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 48,
+      "file_disposition_counts": {
+        "source_integrated": 46,
+        "represented_by_retained_source": 1,
+        "already_represented_exact": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-cofactor-kernel",
+      "source_tip": "a810ac4febd1d35969576a32d7bee77975d7593c",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 69,
+      "file_disposition_counts": {
+        "already_represented_exact": 61,
+        "registrations_reconciled": 3,
+        "represented_by_retained_source": 4,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-eta-aggregate-production",
+      "source_tip": "103bfa024ebab6acad94ca1976f6741cbf93731f",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e63533d4bc782acaf7e2ec5cb303c69c70f9d3d6",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 11,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 4,
+        "represented_by_retained_source": 3,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-eta-aggregate-regularity",
+      "source_tip": "55391e7cc90c51c8d7be94594b5976bcb5e01075",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 42,
+      "file_disposition_counts": {
+        "source_integrated": 8,
+        "already_represented_exact": 21,
+        "represented_by_retained_source": 13
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-formal-source-closure",
+      "source_tip": "8cf8367e88a90f3a4a857a1a6c743bfeaccbe2bd",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "105da989d38bc15a675f6c62c5b5257d7f944fa6",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 34,
+      "file_disposition_counts": {
+        "source_integrated": 7,
+        "already_represented_exact": 17,
+        "represented_by_retained_source": 10
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-inverse-entries",
+      "source_tip": "05e32a6f37672f0ea4f77d4d8f6da7b13d43e864",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 22,
+      "file_disposition_counts": {
+        "already_represented_exact": 11,
+        "source_integrated": 7,
+        "represented_by_retained_source": 3,
+        "registrations_reconciled": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-inverse-interfaces",
+      "source_tip": "b18cf3893ee053d1f55a1ddf66d3cc4cfdc6820c",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 11,
+      "file_disposition_counts": {
+        "source_integrated": 11
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-ruling-matrix-unit",
+      "source_tip": "0867baa2b354dc6ef05aa31358e7afad7e432420",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e6de03647a8ab960e21d1dfa7d3c56a18e78810f",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 22,
+      "file_disposition_counts": {
+        "already_represented_exact": 17,
+        "represented_by_retained_source": 1,
+        "source_integrated": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-tangent-brackets",
+      "source_tip": "1f8ddcd88805b973ec10757e54bd35fa6a2a1176",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 8,
+      "file_disposition_counts": {
+        "already_represented_exact": 7,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/original-tangent-resolvent",
+      "source_tip": "428a204515c7da7f5f580a8205702dc61e789eac",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 69,
+      "file_disposition_counts": {
+        "already_represented_exact": 52,
+        "represented_by_retained_source": 17
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/packed-column-dot",
+      "source_tip": "03d900c93a9dad8bc9d5af91dd992265c1c138fe",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "54423595a225d6ed70bdfd2083cfe47f0564fb17",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/packed-witness-determinants",
+      "source_tip": "82c9fff978d8615cb718b716bca67633e6fdc172",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "54423595a225d6ed70bdfd2083cfe47f0564fb17",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 3,
+        "source_integrated": 5,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/packed-witness-dimensions",
+      "source_tip": "39c688fb6879acbd2c339636e1e5e66820966bff",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "39c688fb6879acbd2c339636e1e5e66820966bff",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "already_merged_exact": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "e6de03647a8ab960e21d1dfa7d3c56a18e78810f"
+    },
+    {
+      "branch": "lean/pair-chart-symbolic-jets",
+      "source_tip": "26b794ccf5e9d42e3e21c8e990f56496059f1a9b",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "0498701018417397aacb6f807531dd41d0d6f979",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 7,
+      "file_disposition_counts": {
+        "already_represented_exact": 2,
+        "represented_by_retained_source": 5
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/paired-even-core",
+      "source_tip": "527f8832399f8409f0bbd55c5c9170fbecc8b8af",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "527f8832399f8409f0bbd55c5c9170fbecc8b8af",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 4,
+      "file_disposition_counts": {
+        "already_merged_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "26b2b853f0f45b2374ca86fac44239ab7286d21b"
+    },
+    {
+      "branch": "lean/paired-pencil-factorization",
+      "source_tip": "f3f9b73035c9f6de16a782e08dc1f8764592339d",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 4,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 2,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/paired-pencil-kernel",
+      "source_tip": "e4d4b98278c33a1fca2c2ef217f4d27b89f9afec",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 6,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/pfaffian-adjugate-congruence",
+      "source_tip": "03a85c36b09f806c9fbcd7c33f44ccfbbd24339c",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-augmented-boundary",
+      "source_tip": "fca3d0322d7acc09ffd1829b47f32fec2e3795de",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "adce04c98a7224f9f7a8464ec7c1ab3e8539a4ef",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 11,
+      "file_disposition_counts": {
+        "already_represented_exact": 8,
+        "source_integrated": 1,
+        "represented_by_retained_source": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-border-verification",
+      "source_tip": "3a76a4fdaba33fb50f412644fc535430a7c54394",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "c60e53f3eb4c3d08159125d72ce5b098ab842d1f",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-cross-scalar-units",
+      "source_tip": "d5c507e3d737a03ef2b24953a7bd16d731beada8",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 38,
+      "file_disposition_counts": {
+        "already_represented_exact": 28,
+        "source_integrated": 5,
+        "represented_by_retained_source": 5
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-derivative-entries",
+      "source_tip": "f2921ddd1d36f7193039a1a9e8871940f2597115",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "389718e3670065e97861b63d5c1f727a2e7b9908",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 24,
+      "file_disposition_counts": {
+        "already_represented_exact": 18,
+        "source_integrated": 1,
+        "represented_by_retained_source": 4,
+        "registrations_reconciled": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-derivative-expansion",
+      "source_tip": "bf18f332358cf7d004327586e81d01d866738332",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 41,
+      "file_disposition_counts": {
+        "already_represented_exact": 14,
+        "source_integrated": 23,
+        "represented_by_retained_source": 3,
+        "registrations_reconciled": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-entry-elaboration-repair",
+      "source_tip": "77b8e9484a76172ae3c9f4844e175b5ee97c3b5b",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 309,
+      "file_disposition_counts": {
+        "already_represented_exact": 285,
+        "registrations_reconciled": 3,
+        "source_integrated": 7,
+        "represented_by_retained_source": 14
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-graph-derived-units",
+      "source_tip": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 14,
+      "file_disposition_counts": {
+        "already_represented_exact": 11,
+        "source_integrated": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-graph-receiving-foundations",
+      "source_tip": "77ee4abd86d595832fc1a6d010c7384acb46c1f5",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "77ee4abd86d595832fc1a6d010c7384acb46c1f5",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 376,
+      "file_disposition_counts": {
+        "already_merged_exact": 259,
+        "already_merged_then_revised": 39,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/physical-graph-units-production",
+      "source_tip": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 465,
+      "file_disposition_counts": {
+        "already_merged_exact": 350,
+        "already_merged_then_revised": 37,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/physical-pairing-moving-algebra",
+      "source_tip": "926f14dcfd8e6fa0721b6f858ae581d37386c13b",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "926f14dcfd8e6fa0721b6f858ae581d37386c13b",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 339,
+      "file_disposition_counts": {
+        "already_merged_exact": 224,
+        "already_merged_then_revised": 37,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/physical-proof-regeneration",
+      "source_tip": "a677658c5721b997319d0b1ed0c7eb586f7a0e09",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-resolvent-certificates",
+      "source_tip": "6dd9fb2a452d42c02d0cb8270a2fefc556a511e5",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "6dd9fb2a452d42c02d0cb8270a2fefc556a511e5",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 13,
+      "file_disposition_counts": {
+        "already_merged_exact": 12,
+        "already_merged_then_revised": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "6b56befaf1a823e3f8a9420e1e14beb6b78b040c"
+    },
+    {
+      "branch": "lean/physical-resolvent-unit-closure",
+      "source_tip": "164eda766aad1886bf5f9e3b6c45dfd74d6f7531",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9ce9ab1def7ef09297fb5ce4f066178b29b849f",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 26,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 4,
+        "source_integrated": 21,
+        "already_represented_exact": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-scalar-entry-production",
+      "source_tip": "2c071fabe714be8365c0dbba825c797ef990787e",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 21,
+      "file_disposition_counts": {
+        "already_represented_exact": 15,
+        "registrations_reconciled": 3,
+        "represented_by_retained_source": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-source-verification",
+      "source_tip": "b5a23bce5b8f2d91ff8d4d6d5e3d04ab9b044def",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "bfc179adbd28586ed50c7aa5a4b0dbfba90baad0",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-witness-border-transport",
+      "source_tip": "c60e53f3eb4c3d08159125d72ce5b098ab842d1f",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "c60e53f3eb4c3d08159125d72ce5b098ab842d1f",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 80,
+      "file_disposition_counts": {
+        "already_merged_exact": 69,
+        "already_merged_then_revised": 11
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "848e7d5dd3f6c6eeca61a276520bd3549da43221"
+    },
+    {
+      "branch": "lean/physical-witness-partition",
+      "source_tip": "027cc8cbb5f606e3cf8263810eccc7d93069813e",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "54423595a225d6ed70bdfd2083cfe47f0564fb17",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 49,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 3,
+        "source_integrated": 46
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-witness-product-transport",
+      "source_tip": "5fe1229b2d42da14181db601c462651a834937be",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 3,
+      "file_disposition_counts": {
+        "already_represented_exact": 2,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/physical-witness-replay",
+      "source_tip": "ab481748b4904ba772253ee05848f16176b14402",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/polynomial-closure-foundations",
+      "source_tip": "39c82ad688fbc8d6723e7b3e2c378187c0a2e256",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "39c82ad688fbc8d6723e7b3e2c378187c0a2e256",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 526,
+      "file_disposition_counts": {
+        "already_merged_exact": 403,
+        "already_merged_deletion": 78,
+        "already_merged_then_revised": 45
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/production-algebra-2745591",
+      "source_tip": "e008cfe7bcc4040d3d884f293705f85b07618896",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "e008cfe7bcc4040d3d884f293705f85b07618896",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 200,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 26,
+        "already_merged_exact": 96,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/quadratic-resolvent",
+      "source_tip": "8df7e9ccf03c6f344bf2de688cc79fd4dad639a8",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "8df7e9ccf03c6f344bf2de688cc79fd4dad639a8",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 401,
+      "file_disposition_counts": {
+        "already_merged_exact": 290,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/quintic-coefficient-sampling",
+      "source_tip": "bb73f5f859e951e7bb39d0df19f6f126546b7ec2",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e4f61590d2805ab79b5edbbdad2df7845edf77f9",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-differential-reduction-production",
+      "source_tip": "65632aad9353327d5b833b3d41f385a1ba1a74a9",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 13,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 9,
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-normal-certificates",
+      "source_tip": "9256eb27365c061f50648580dd536068b3782db5",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 388,
+      "file_disposition_counts": {
+        "already_represented_exact": 359,
+        "registrations_reconciled": 3,
+        "source_integrated": 13,
+        "represented_by_retained_source": 13
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-normal-linear-production",
+      "source_tip": "d76d7ac6fadf54de192296ef768fbec214b88af4",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 17,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 13,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-physical-derivative-transport",
+      "source_tip": "61da22613468a46f6555dc8e9547371ab0b9c7e8",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "c3a0beb1a2d0e2c09251d583859240e1eead6630",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 18,
+      "file_disposition_counts": {
+        "already_represented_exact": 11,
+        "represented_by_retained_source": 5,
+        "source_integrated": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-physical-entry-refresh",
+      "source_tip": "85909a56ac721670ff2df9bf4344bff2cf042c66",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 270,
+      "file_disposition_counts": {
+        "already_represented_exact": 240,
+        "registrations_reconciled": 3,
+        "source_integrated": 7,
+        "represented_by_retained_source": 20
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-reduction-arithmetic",
+      "source_tip": "903241094f744a26d72d20fa2a5b03ecfccfbdc9",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "062499b68a8f8356fb034455df5348dfecadc688",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-reduction-inverse",
+      "source_tip": "be77ba6fbaa20656e264b85d07875c7df723dde8",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "ab83c6648b9700f6c17e3f8640b6a8f12c8da132",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 4,
+      "file_disposition_counts": {
+        "already_represented_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-reference-group-transport",
+      "source_tip": "37a5f6eb58b18172412d30406a4ce2d759104402",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 309,
+      "file_disposition_counts": {
+        "already_represented_exact": 283,
+        "registrations_reconciled": 3,
+        "source_integrated": 7,
+        "represented_by_retained_source": 16
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/rational-schur-pivot-transport",
+      "source_tip": "478dec4b7ed37ebc9b30aff25451df801bad7ab2",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 312,
+      "file_disposition_counts": {
+        "already_represented_exact": 287,
+        "registrations_reconciled": 3,
+        "source_integrated": 8,
+        "represented_by_retained_source": 14
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/receiving-adjugate-factor",
+      "source_tip": "9562d2bf94ac54011b5eb8cec8d79093a5c1d544",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "5195232ecb3adcd74ce717b909e70e21b1c5f505",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 21,
+      "file_disposition_counts": {
+        "already_represented_exact": 8,
+        "represented_by_retained_source": 1,
+        "source_integrated": 12
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/receiving-anchor-cache",
+      "source_tip": "fdf96c42866e95d9ba540d7d7f683b64f949d874",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 22,
+      "file_disposition_counts": {
+        "superseded_by_current_gate": 4,
+        "already_represented_exact": 12,
+        "registrations_reconciled": 3,
+        "source_integrated": 2,
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/receiving-anchor-simple-root",
+      "source_tip": "50ace7a6ea737fb96a286f3ccdb5ed424af6d82c",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "50ace7a6ea737fb96a286f3ccdb5ed424af6d82c",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_merged_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "8de28b703ffcf68a97701705a2713c1020344bce"
+    },
+    {
+      "branch": "lean/receiving-cofactor-transfer",
+      "source_tip": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 85,
+      "file_disposition_counts": {
+        "already_represented_exact": 74,
+        "represented_by_retained_source": 6,
+        "source_integrated": 5
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/receiving-cyclic-transport",
+      "source_tip": "389bbf62f4e3a6b300689f1c2cf68f262e64b189",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "1f485bc875ba80502b835ccfee01fbc51df84b53",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 19,
+      "file_disposition_counts": {
+        "source_integrated": 10,
+        "represented_by_retained_source": 3,
+        "already_represented_exact": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/receiving-normalization-bezout",
+      "source_tip": "c3733a0f36105a31ad903c7be6eb63ce46e03f47",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "5195232ecb3adcd74ce717b909e70e21b1c5f505",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 5,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 1,
+        "already_represented_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/receiving-normalization-production",
+      "source_tip": "e959a80cbcc88cb4db9df03374604eee9b2c8f7c",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "b4b6b45316048e696dd9261450d3a79d8894a66a",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 6,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 3
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/reference-resolvent-balance",
+      "source_tip": "9e9d3cc389d4f558c298037c930b20d2800176c9",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 393,
+      "file_disposition_counts": {
+        "already_represented_exact": 365,
+        "registrations_reconciled": 3,
+        "source_integrated": 12,
+        "represented_by_retained_source": 13
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/regular-scalar-inverses",
+      "source_tip": "9b663886a146949132297e51781ce7fd80011b2c",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "9b663886a146949132297e51781ce7fd80011b2c",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 4,
+      "file_disposition_counts": {
+        "already_merged_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "b90b6c9181a8ae77aca36b67006a4508e72131cf"
+    },
+    {
+      "branch": "lean/relative-chart-jet-refresh",
+      "source_tip": "6665c3953fe264947fd6cb8a5ba2bd4a95703ef3",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 299,
+      "file_disposition_counts": {
+        "already_represented_exact": 273,
+        "registrations_reconciled": 3,
+        "source_integrated": 7,
+        "represented_by_retained_source": 16
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/relative-receiving-verification",
+      "source_tip": "be89e2eff9641763b03a479f5e62bfdba21988f7",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7c7a641c461cadc6e0bd98e6d27142249e8e365c",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/reuse-marked-reference-unit",
+      "source_tip": "bb1fc6d4b09aca808fe7b5226b77dcf391ba4f58",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/row-certificate-verification",
+      "source_tip": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 11,
+      "file_disposition_counts": {
+        "already_merged_exact": 10,
+        "already_merged_then_revised": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "848e7d5dd3f6c6eeca61a276520bd3549da43221"
+    },
+    {
+      "branch": "lean/ruling-matrix-unit-production",
+      "source_tip": "908f1d201f493d0fb799cd4b9842e314346286df",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "908f1d201f493d0fb799cd4b9842e314346286df",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 471,
+      "file_disposition_counts": {
+        "already_merged_exact": 355,
+        "already_merged_then_revised": 38,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/selected-receiving-root-production",
+      "source_tip": "f088815304062034d64f7411e07bf03ed3e0cd7c",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "f088815304062034d64f7411e07bf03ed3e0cd7c",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 448,
+      "file_disposition_counts": {
+        "already_merged_exact": 334,
+        "already_merged_then_revised": 36,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/singular-physical-source",
+      "source_tip": "94bc9cbab2b6068b1cdfcc483ed594e5ddb4408a",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 46,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 33,
+        "represented_by_retained_source": 10
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/small-determinant-dependency-core",
+      "source_tip": "a6ab1afc5827e26d35da209fa07cee66569545b0",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "58b1ee78a520932a8cefd6c4732e2b8ed9843247",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 9,
+      "file_disposition_counts": {
+        "already_represented_exact": 9
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/source-certificate-kernel-fixes",
+      "source_tip": "7d737149a1cb4c92723eba4702a13b39d5eff6ad",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "7d737149a1cb4c92723eba4702a13b39d5eff6ad",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 359,
+      "file_disposition_counts": {
+        "already_merged_exact": 249,
+        "already_merged_then_revised": 32,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/sparse-cached-key-normalization",
+      "source_tip": "ebc7d0ced5b23dadddf1650ddcdf132580e87c75",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "ebc7d0ced5b23dadddf1650ddcdf132580e87c75",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 2,
+      "file_disposition_counts": {
+        "already_merged_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "7312d67acc2046844adb05c10077afd6354e55ad"
+    },
+    {
+      "branch": "lean/tensor-frame-contraction-production",
+      "source_tip": "67f5f21805674f04827effc9e6b8bebbe33b48f2",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "67f5f21805674f04827effc9e6b8bebbe33b48f2",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 432,
+      "file_disposition_counts": {
+        "already_merged_exact": 321,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/verified-frame-data",
+      "source_tip": "9dc233f8701bb00572b27a89e2097cb39740fd5b",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "9dc233f8701bb00572b27a89e2097cb39740fd5b",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 391,
+      "file_disposition_counts": {
+        "already_merged_exact": 279,
+        "already_merged_then_revised": 34,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/verified-gaussian-correctness",
+      "source_tip": "12007aa9e401dc8ea0b90fe283806c8304db14f8",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "12007aa9e401dc8ea0b90fe283806c8304db14f8",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 430,
+      "file_disposition_counts": {
+        "already_merged_exact": 319,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/verified-generic-foundations",
+      "source_tip": "6142882d354f3b2d164f008ef5378146930281a3",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "6142882d354f3b2d164f008ef5378146930281a3",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 397,
+      "file_disposition_counts": {
+        "already_merged_exact": 286,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/verified-graph-matrix-identities",
+      "source_tip": "384ddb7d076960fe7dd1c5ba7af2a8dcbfd4a0a3",
+      "dependency_group": "geometry",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "384ddb7d076960fe7dd1c5ba7af2a8dcbfd4a0a3",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 395,
+      "file_disposition_counts": {
+        "already_merged_exact": 284,
+        "already_merged_then_revised": 33,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/verified-packed-natural-dot",
+      "source_tip": "9f00dded3d9b4e64d79e24e35a3a004c741afa96",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "9f00dded3d9b4e64d79e24e35a3a004c741afa96",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 450,
+      "file_disposition_counts": {
+        "already_merged_exact": 336,
+        "already_merged_then_revised": 36,
+        "already_merged_deletion": 78
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "9dec1d81dc46524073c8922b383df36da0353219"
+    },
+    {
+      "branch": "lean/verified-reference-localization",
+      "source_tip": "4388bb5ded478a3b0da24d979c6d52f964638f98",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "4388bb5ded478a3b0da24d979c6d52f964638f98",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 4,
+      "file_disposition_counts": {
+        "already_merged_exact": 4
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "a5b230d3e33cb578aed01bea58d650d203ab1f35"
+    },
+    {
+      "branch": "lean/verified-tensor-frame-contraction",
+      "source_tip": "c9440b2ff5bb0aa4d5ec0a647b0a636151fd79ee",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 11,
+      "file_disposition_counts": {
+        "source_integrated": 9,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/verify-natural-witness-border",
+      "source_tip": "b95051ba8d318cd9fd7e295356a18c6c94dbcc92",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": true,
+      "source_merge_base": "b95051ba8d318cd9fd7e295356a18c6c94dbcc92",
+      "disposition": "already_merged",
+      "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+      "file_count": 9,
+      "file_disposition_counts": {
+        "already_merged_then_revised": 3,
+        "already_merged_exact": 6
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false,
+      "historical_boundary": "202729a0811e9661685994b02b7b75724ccd7e66"
+    },
+    {
+      "branch": "lean/verify-natural-witness-field",
+      "source_tip": "c696c78fc971fd97fdcbb0fed5d2bdf171b0c7e4",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "4dd7773f46886c3ff94d0f179972732f2da33c14",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "source_integrated": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/verify-packed-witness-determinants",
+      "source_tip": "82c9fff978d8615cb718b716bca67633e6fdc172",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "54423595a225d6ed70bdfd2083cfe47f0564fb17",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 10,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 3,
+        "source_integrated": 5,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/verify-witness-packed-blocks",
+      "source_tip": "223b353df7b8d5ab71020b2bd889708aa0eb46f9",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "disposition": "historical_verification_superseded",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 28,
+      "file_disposition_counts": {
+        "historical_recipe_archived": 3,
+        "already_represented_exact": 25
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/weighted-diagonal-identities",
+      "source_tip": "30abc98597a384a7efc32413ebb1a4bd58cd07c9",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "668481efd157c963a65f35e23632dcaf3eec1d46",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 7,
+      "file_disposition_counts": {
+        "registrations_reconciled": 2,
+        "already_represented_exact": 3,
+        "source_integrated": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/weighted-reference-chart-units",
+      "source_tip": "afafbd37bbb15cfd89fee6e398a23876b117a120",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "ff527aa1e892822b781920ee2ee47f41f5c38522",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 44,
+      "file_disposition_counts": {
+        "already_represented_exact": 32,
+        "source_integrated": 7,
+        "represented_by_retained_source": 5
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/weighted-reference-unit-production",
+      "source_tip": "8599f64da6070572be6523a5c79b5adfbe779b2a",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 14,
+      "file_disposition_counts": {
+        "registrations_reconciled": 3,
+        "already_represented_exact": 11
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/weighted-spectral-transfer",
+      "source_tip": "9b335ef53b99a9859b72695b7040be8b1b91d201",
+      "dependency_group": "algebra",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "0d80a9859b17efd93c4e4d209580ba2e93ec5ad8",
+      "disposition": "integrated_and_reconciled",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 17,
+      "file_disposition_counts": {
+        "source_integrated": 14,
+        "represented_by_retained_source": 1,
+        "already_represented_exact": 2
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    },
+    {
+      "branch": "lean/witness-column-recursion",
+      "source_tip": "5dd2c9e72005f6255c5c9e5a5128ad02cee1008f",
+      "dependency_group": "residual",
+      "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+      "source_tip_ancestor_of_baseline": false,
+      "source_merge_base": "adce04c98a7224f9f7a8464ec7c1ab3e8539a4ef",
+      "disposition": "already_represented",
+      "review_scope": "Every changed path from source merge-base through source tip.",
+      "file_count": 1,
+      "file_disposition_counts": {
+        "represented_by_retained_source": 1
+      },
+      "unresolved_integration_items": [],
+      "kernel_verified": false
+    }
+  ]
+}

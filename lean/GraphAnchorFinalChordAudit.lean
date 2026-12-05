@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.GraphAnchorFinalChord
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.original_anchor_gauge_invariants
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.original_anchor_penultimate_sample
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.original_anchor_final_chord_leading
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.original_anchor_final_chord_ne

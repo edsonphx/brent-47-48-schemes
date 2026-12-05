@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "subject": "Original witness field border and Schur verification",
+  "mathematical_source_commit": "4dd7773f46886c3ff94d0f179972732f2da33c14",
+  "mathematical_source_tree": "6a8096a54494893497d0f1a1a3d6427dc5cf271d",
+  "status": "Not yet accepted: complete 13-unit / 20-query verification is required.",
+  "manifest": {
+    "path": "lean/ci/natural_witness_field_manifest.json",
+    "sha256": "db54e4a6e25505f2515a94315b7266cce5dffee79c36a7aba6fe6604c909e056"
+  },
+  "corrected_source": {
+    "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean",
+    "sha256": "2c1b8be221ad9ddc002c1058cc52638e0831b542f5d9fcb9d2b707b84056ac6f"
+  },
+  "toolchain": "leanprover/lean4:v4.29.1",
+  "compiler_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+  "runner_sha256": "7c093b13e28cc902d6f16b4ea7ebaa8a26d8c32445526df8fbdcf43be61a3282",
+  "workflow_sha256": "16f093ea82e56627de0898d56595ee173235c4315045b02e61226a24beade1af",
+  "units": [
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean",
+      "sha256": "a680e39ba72db172ba2f8fbdb04e367232f957b6d44a6269befd80d69488f5d5",
+      "memory_mb": 2000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProduct.lean",
+      "sha256": "298980e1c0d6212d8ba2767b2bc095f0749b09036211188e0fd209a7f4fd0b89",
+      "memory_mb": 2000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/Brent/Arithmetic/RangeSumSupport.lean",
+      "sha256": "0114bc73de3b2fc74fc87000ec5fc349908831f97648327ccc7f476cecb130d0",
+      "memory_mb": 2000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/RangeSumSupportAudit.lean",
+      "sha256": "3880a492aefd07e929ac6b00615f46eb94b9acb6ba6a24a45780b1c3c12028da",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Arithmetic.RangeSumSupport.sum_range_eq_zero",
+        "Brent.Arithmetic.RangeSumSupport.sum_range_eq_tail"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorder.lean",
+      "sha256": "b485c95f184e5fa17971ab90cc8a07c291d725742de8f3e72fe574c3c71092dd",
+      "memory_mb": 2000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessBorderAudit.lean",
+      "sha256": "90fe36b25f7cf65aa8ca5afddd632e734b49f815b1bf62633cfeee124856634e",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_support",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.solution_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.row_support",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.row_product_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.corner_zero"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderSum.lean",
+      "sha256": "0b56b841db3eddb5a218d7a87df8b88cedf5249db230907089c10ed72ee6ca6e",
+      "memory_mb": 2000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessBorderSumAudit.lean",
+      "sha256": "7ecd70a9d5ea3ad70142d32b07f0b9594f5b8d59adabd6e1ce298d1285aeef86",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_product_eq_sparse",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_product_residue"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorData.lean",
+      "sha256": "dbf45ec19c78cd5cbbdb6cd465bc94993eb06d8a0b0cefa9cf466d6325cdbb2c",
+      "memory_mb": 4000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderCast.lean",
+      "sha256": "176c5ae1f908f17dabe1fa6934f79c5dc5d16e606e44dbd3bf4da87c352cdd9e",
+      "memory_mb": 4000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessBorderCastAudit.lean",
+      "sha256": "d5a20bd508923d591c57f0d043c77a6cba9bb0386a8cf58e9f1cee098c27be05",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_border_column_sum",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_column_product_eq_cast",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_column_solution",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_solution"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean",
+      "sha256": "2c1b8be221ad9ddc002c1058cc52638e0831b542f5d9fcb9d2b707b84056ac6f",
+      "memory_mb": 4000,
+      "timeout_s": 240,
+      "audit_queries": []
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessSchurAudit.lean",
+      "sha256": "85b14e79dabb77accc090770d592ec02f16baa8cebe59320c9855f14d9b0ac46",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_border_row_sum",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_row_pairing_eq_cast",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_row_pairing_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_corner_zero",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_schur_value",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_schur_value",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_schur_ne_zero"
+      ]
+    }
+  ],
+  "review_sha256": {
+    "coordinator": "614d723397a9233c3aecf29a3d232aab8bb6202287203eeb30af9080308cf381",
+    "independent_trust": "e1861abc5c8288804d6c0bb02b65118d1dc6114402cb98ac1f0723167981308f",
+    "independent_proof": "2dc6d254d81ed9a81dd1ffab46d6850461998482ed8890a9224a58b2a0e9aefa"
+  },
+  "preceding_failed_attempt": {
+    "source_commit": "713d044c85ce5edd045a8369b815d77062f333c4",
+    "run": 46907604764,
+    "job": 143553975161,
+    "conclusion": "failure",
+    "log_sha256": "f17082e3efd9bf6ece51db27157f97864f1ef9fca0ff93ef0eaf6eea21075dad",
+    "provisional_successful_units": 11,
+    "provisional_audit_queries": 13,
+    "failing_unit": "ActualAnchorNaturalWitnessSchur",
+    "observed_errors": [
+      "39:8 maximum recursion depth",
+      "56:28 unsolved numeral-cast equality"
+    ],
+    "artifact": {
+      "id": 15624351305,
+      "size_bytes": 272718972,
+      "server_zip_sha256": "17543378e72b20bb7e50e1c927c954e98de00b18cf16a36740b986796e234e7f",
+      "independently_extracted": false
+    }
+  },
+  "repair": [
+    "Theorem-local maxRecDepth 16384 before natural_border_row_sum",
+    "Explicit Nat.cast_ofNat after the existing residue rewrite"
+  ],
+  "preserved": [
+    "All seven Schur theorem statements",
+    "All prior proof commands",
+    "All original mathematical data and matrix expressions",
+    "All 20 audit queries",
+    "Verifier self-tests, guards, package pins and atomic success seal",
+    "Memory, wall-time and single-thread execution caps"
+  ],
+  "acceptance_requires": [
+    "Fresh successful compilation of all 13 ordered units",
+    "All 20 exact axiom queries with approved dependencies only",
+    "Every source/compiler/runtime/external-input guard",
+    "Final dependency snapshot and atomic success seal",
+    "Actual verifier exit zero",
+    "Successful complete receipt upload"
+  ],
+  "push_delivery_observation": "After the normal source update, exact-head and branch Actions views showed no run for 4dd7773f. This documentation-only checkpoint preserves the reviewed verification inputs and supplies a subsequent normal push; it does not assert that a run has started."
+}

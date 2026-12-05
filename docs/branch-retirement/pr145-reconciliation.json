@@ -1,0 +1,1580 @@
+{
+  "branch": "certificates/original-graph-center-candidates",
+  "pr_number": 145,
+  "source_tip": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+  "central_reviewed_tip": "7021cf048d64955ccf24b5e29a2284e7b4a548ae",
+  "merge_base": "997e67797211ddc69ba8da476c4816a319fcbc2b",
+  "unique_commits": [
+    "2997629d5bec0d5892e8b1eac7a81f796aea8083"
+  ],
+  "files": [
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "50427c23e78cc34b4a6beab4bfb25732fb59f1a4"
+      },
+      "central": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+        "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+        "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+      },
+      "byte_identical": false,
+      "declarations": [
+        {
+          "name": "originalAt",
+          "kind": "theorem",
+          "source_statement": "theorem originalAt (o : Fin 2) : MovedRegular.SourceAt (context o) (physicalBase o) (MovedRegular.markedBase 0)",
+          "central_statement": "theorem originalAt (o : Fin 2) : MovedRegular.SourceAt (context o) (physicalBase o) (MovedRegular.markedBase 0)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "originalGaugeAt",
+          "kind": "theorem",
+          "source_statement": "theorem originalGaugeAt (o : Fin 2) : MovedRegular.GaugeAt (context o) (gauge (physicalBase o)) (gauge anchor)",
+          "central_statement": "theorem originalGaugeAt (o : Fin 2) : MovedRegular.GaugeAt (context o) (gauge (physicalBase o)) (gauge anchor)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp",
+          "kind": "def",
+          "source_statement": "def gp (o : Fin 2) (n : Fin 6) : L o \u00d7 L o",
+          "central_statement": "def gp (o : Fin 2) (n : Fin 6) : L o \u00d7 L o",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp0",
+          "kind": "def",
+          "source_statement": "def gp0 (n : Fin 6) : E \u00d7 E",
+          "central_statement": "def gp0 (n : Fin 6) : E \u00d7 E",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "graph_sample_certificate",
+          "kind": "theorem",
+          "source_statement": "theorem graph_sample_certificate (o : Fin 2) : (\u2200 n : Fin 6, PointAt (context o) (gp o n) (gp0 n)) \u2227 (\u2200 n : Fin 6, onCurve (physicalBase o).z (gauge (physicalBase o)).h (gauge (physicalBase o)).d (gp o n)) \u2227 (sampleMatrix (physicalBase o).z (gauge (physicalBase o)).h (gauge (physicalBase o)).d).det\u22600",
+          "central_statement": "theorem graph_sample_certificate (o : Fin 2) : (\u2200 n : Fin 6, PointAt (context o) (gp o n) (gp0 n)) \u2227 (\u2200 n : Fin 6, onCurve (physicalBase o).z (gauge (physicalBase o)).h (gauge (physicalBase o)).d (gp o n)) \u2227 (sampleMatrix (physicalBase o).z (gauge (physicalBase o)).h (gauge (physicalBase o)).d).det\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_at",
+          "kind": "theorem",
+          "source_statement": "theorem gp_at (o : Fin 2) (n : Fin 6) : PointAt (context o) (gp o n) (gp0 n)",
+          "central_statement": "theorem gp_at (o : Fin 2) (n : Fin 6) : PointAt (context o) (gp o n) (gp0 n)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_phi",
+          "kind": "theorem",
+          "source_statement": "theorem gp_phi (o : Fin 2) (n : Fin 6) : planePhi (physicalBase o) (gp o n).1 (gp o n).2=0",
+          "central_statement": "theorem gp_phi (o : Fin 2) (n : Fin 6) : planePhi (physicalBase o) (gp o n).1 (gp o n).2=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_E_at",
+          "kind": "theorem",
+          "source_statement": "theorem gp_E_at (o : Fin 2) (n : Fin 6) : At (context o) (planeE (physicalBase o) (gp o n).1 (gp o n).2) (planeE anchor (gp0 n).1 (gp0 n).2)",
+          "central_statement": "theorem gp_E_at (o : Fin 2) (n : Fin 6) : At (context o) (planeE (physicalBase o) (gp o n).1 (gp o n).2) (planeE anchor (gp0 n).1 (gp0 n).2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_D_at",
+          "kind": "theorem",
+          "source_statement": "theorem gp_D_at (o : Fin 2) (n : Fin 6) : At (context o) (planeD (physicalBase o) (gp o n).1 (gp o n).2) (planeD anchor (gp0 n).1 (gp0 n).2)",
+          "central_statement": "theorem gp_D_at (o : Fin 2) (n : Fin 6) : At (context o) (planeD (physicalBase o) (gp o n).1 (gp o n).2) (planeD anchor (gp0 n).1 (gp0 n).2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_Dt_at",
+          "kind": "theorem",
+          "source_statement": "theorem gp_Dt_at (o : Fin 2) (n : Fin 6) : At (context o) (planeDt (physicalBase o) (gp o n).1 (gp o n).2) (planeDt anchor (gp0 n).1 (gp0 n).2)",
+          "central_statement": "theorem gp_Dt_at (o : Fin 2) (n : Fin 6) : At (context o) (planeDt (physicalBase o) (gp o n).1 (gp o n).2) (planeDt anchor (gp0 n).1 (gp0 n).2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_Lg_at",
+          "kind": "theorem",
+          "source_statement": "theorem gp_Lg_at (o : Fin 2) (n : Fin 6) : At (context o) (planeLg (physicalBase o) (gp o n).1 (gp o n).2) (planeLg anchor (gp0 n).1 (gp0 n).2)",
+          "central_statement": "theorem gp_Lg_at (o : Fin 2) (n : Fin 6) : At (context o) (planeLg (physicalBase o) (gp o n).1 (gp o n).2) (planeLg anchor (gp0 n).1 (gp0 n).2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_D_ne",
+          "kind": "theorem",
+          "source_statement": "theorem gp_D_ne (o : Fin 2) (n : Fin 6) : planeD (physicalBase o) (gp o n).1 (gp o n).2\u22600",
+          "central_statement": "theorem gp_D_ne (o : Fin 2) (n : Fin 6) : planeD (physicalBase o) (gp o n).1 (gp o n).2\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_Dt_ne",
+          "kind": "theorem",
+          "source_statement": "theorem gp_Dt_ne (o : Fin 2) (n : Fin 6) : planeDt (physicalBase o) (gp o n).1 (gp o n).2\u22600",
+          "central_statement": "theorem gp_Dt_ne (o : Fin 2) (n : Fin 6) : planeDt (physicalBase o) (gp o n).1 (gp o n).2\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_Lg_ne",
+          "kind": "theorem",
+          "source_statement": "theorem gp_Lg_ne (o : Fin 2) (n : Fin 6) : planeLg (physicalBase o) (gp o n).1 (gp o n).2\u22600",
+          "central_statement": "theorem gp_Lg_ne (o : Fin 2) (n : Fin 6) : planeLg (physicalBase o) (gp o n).1 (gp o n).2\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gm",
+          "kind": "def",
+          "source_statement": "def gm (o : Fin 2) (n : Fin 6) : GraphBase (L o)",
+          "central_statement": "def gm (o : Fin 2) (n : Fin 6) : GraphBase (L o)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gm_at",
+          "kind": "theorem",
+          "source_statement": "theorem gm_at (o : Fin 2) (n : Fin 6) : MovedRegular.SourceAt (context o) (gm o n) (MovedRegular.markedBase n.succ)",
+          "central_statement": "theorem gm_at (o : Fin 2) (n : Fin 6) : MovedRegular.SourceAt (context o) (gm o n) (MovedRegular.markedBase n.succ)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gm_open",
+          "kind": "theorem",
+          "source_statement": "theorem gm_open (o : Fin 2) (n : Fin 6) : GraphReflection.GraphOpen (gm o n)",
+          "central_statement": "theorem gm_open (o : Fin 2) (n : Fin 6) : GraphReflection.GraphOpen (gm o n)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gm_delta",
+          "kind": "theorem",
+          "source_statement": "theorem gm_delta (o : Fin 2) (n : Fin 6) : DonorAlgebra.delta (gm o n).physical\u22600",
+          "central_statement": "theorem gm_delta (o : Fin 2) (n : Fin 6) : DonorAlgebra.delta (gm o n).physical\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_coord_at",
+          "kind": "theorem",
+          "source_statement": "theorem gp_coord_at (o : Fin 2) (n : Fin 6) {l : L o} {l0 : E} (hl : At (context o) l l0) : At (context o) (coord (physicalBase o) l (gp o n).1 (gp o n).2) (coord anchor l0 (gp0 n).1 (gp0 n).2)",
+          "central_statement": "theorem gp_coord_at (o : Fin 2) (n : Fin 6) {l : L o} {l0 : E} (hl : At (context o) l l0) : At (context o) (coord (physicalBase o) l (gp o n).1 (gp o n).2) (coord anchor l0 (gp0 n).1 (gp0 n).2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_left_unit",
+          "kind": "theorem",
+          "source_statement": "theorem gp_left_unit (o : Fin 2) (n : Fin 6) : (refR (physicalBase o) (graphRoot o)+ coord (physicalBase o) (graphRoot o) (gp o n).1 (gp o n).2 \u2022 refU (physicalBase o) (graphRoot o)).det\u22600",
+          "central_statement": "theorem gp_left_unit (o : Fin 2) (n : Fin 6) : (refR (physicalBase o) (graphRoot o)+ coord (physicalBase o) (graphRoot o) (gp o n).1 (gp o n).2 \u2022 refU (physicalBase o) (graphRoot o)).det\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "gp_right_unit",
+          "kind": "theorem",
+          "source_statement": "theorem gp_right_unit (o : Fin 2) (n : Fin 6) : (refR (physicalBase o) (graphOther o)+ coord (physicalBase o) (graphOther o) (gp o n).1 (gp o n).2 \u2022 refU (physicalBase o) (graphOther o)).det\u22600",
+          "central_statement": "theorem gp_right_unit (o : Fin 2) (n : Fin 6) : (refR (physicalBase o) (graphOther o)+ coord (physicalBase o) (graphOther o) (gp o n).1 (gp o n).2 \u2022 refU (physicalBase o) (graphOther o)).det\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "odd_affine_swap",
+          "kind": "theorem",
+          "source_statement": "theorem odd_affine_swap {K : Type*} [Field K] [CharZero K] [DecidableEq K] (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) (hne : l\u2260m) : affine (oddAffine s v m l h) d c=affine (oddAffine s v l m h) c d",
+          "central_statement": "theorem odd_affine_swap {K : Type*} [Field K] [CharZero K] [DecidableEq K] (s : Source K) (v : Input K) (l m c d : K) (h : Fin 2) (hne : l\u2260m) : affine (oddAffine s v m l h) d c=affine (oddAffine s v l m h) c d",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "actual_graph_left_zero",
+          "kind": "theorem",
+          "source_statement": "theorem actual_graph_left_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) : leftMatrix (physicalBase o) (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h k=0",
+          "central_statement": "theorem actual_graph_left_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) : leftMatrix (physicalBase o) (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h k=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "actual_graph_right_zero",
+          "kind": "theorem",
+          "source_statement": "theorem actual_graph_right_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) : rightMatrix (physicalBase o) (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h k=0",
+          "central_statement": "theorem actual_graph_right_zero (o : Fin 2) (h : Fin 2) (k : Fin 5) : rightMatrix (physicalBase o) (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h k=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "actual_symmetryNumerator_zero",
+          "kind": "theorem",
+          "source_statement": "theorem actual_symmetryNumerator_zero (o : Fin 2) (h g k : Fin 2) (hgk : g\u2260k) : TwoCrossGraph.symmetryNumerator (physicalBase o) h g k=0",
+          "central_statement": "theorem actual_symmetryNumerator_zero (o : Fin 2) (h g k : Fin 2) (hgk : g\u2260k) : TwoCrossGraph.symmetryNumerator (physicalBase o) h g k=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "actual_graph_common_zeros",
+          "kind": "theorem",
+          "source_statement": "theorem actual_graph_common_zeros (o : Fin 2) (h g : Fin 2) : (actualCommonPoly (physicalBase o) h g (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o))=0 \u2227 (actualCommonPoly (physicalBase o) h g (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphOther o))=0",
+          "central_statement": "theorem actual_graph_common_zeros (o : Fin 2) (h g : Fin 2) : (actualCommonPoly (physicalBase o) h g (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphRoot o))=0 \u2227 (actualCommonPoly (physicalBase o) h g (CrossPolynomialOperator.other g)).map (Polynomial.evalRingHom (graphOther o))=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "actual_graph_vector_zero",
+          "kind": "theorem",
+          "source_statement": "theorem actual_graph_vector_zero (o : Fin 2) (h g : Fin 2) : ActualGenericCrossRows.actualVector (physicalBase o) (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h g=0",
+          "central_statement": "theorem actual_graph_vector_zero (o : Fin 2) (h g : Fin 2) : ActualGenericCrossRows.actualVector (physicalBase o) (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) h g=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateClosure.lean",
+            "commit": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+            "blob": "5ec6829ff3fe1a11578346b2801f4a908d67361e"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        }
+      ],
+      "source_audit_queries": [],
+      "central_audit_queries": [],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "CENTRAL_SUPERSESSION_VERIFIED",
+      "semantic_review": "The only branch-specific proof changes are actual_graph_left_zero and actual_graph_right_zero switching to coefficients_of_five_points and accepting n != 2. Both are retained centrally with identical normalized declarations. The central graph_sample_certificate additionally uses samples_at_of_residue_rank, original_anchor_sample_det_ne, original_anchor_final_chord_ne and unconditional samples_onCurve; gp_left_unit/gp_right_unit handle the center structurally using central_reference_det_ne_of_rank. All 27 source declaration statements are retained; none gains a premise."
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "986bfa43c1fff5440b99f9e58ccac11ce68eaf72"
+      },
+      "central": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+        "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+        "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+      },
+      "byte_identical": false,
+      "declarations": [
+        {
+          "name": "coord",
+          "kind": "def",
+          "source_statement": "def coord (b : GraphBase K) (l a t : K) : K",
+          "central_statement": "def coord (b : GraphBase K) (l a t : K) : K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "coord_affine",
+          "kind": "theorem",
+          "source_statement": "theorem coord_affine (b : GraphBase K) (l a t : K) : coord b l a t=coord b l 0 0+ a*(coord b l 1 0-coord b l 0 0)+ t*(coord b l 0 1-coord b l 0 0)",
+          "central_statement": "theorem coord_affine (b : GraphBase K) (l a t : K) : coord b l a t=coord b l 0 0+ a*(coord b l 1 0-coord b l 0 0)+ t*(coord b l 0 1-coord b l 0 0)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "coords_injective",
+          "kind": "theorem",
+          "source_statement": "theorem coords_injective (b : GraphBase K) (u : GraphOpen b) {l m a t a' t' : K} (hlm : l\u2260m) (hc : coord b l a t=coord b l a' t') (hd : coord b m a t=coord b m a' t') : a=a' \u2227 t=t'",
+          "central_statement": "theorem coords_injective (b : GraphBase K) (u : GraphOpen b) {l m a t a' t' : K} (hlm : l\u2260m) (hc : coord b l a t=coord b l a' t') (hd : coord b m a t=coord b m a' t') : a=a' \u2227 t=t'",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "cx",
+          "kind": "def",
+          "source_statement": "def cx (b : GraphBase K) (l : K) : K",
+          "central_statement": "def cx (b : GraphBase K) (l : K) : K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "ct",
+          "kind": "def",
+          "source_statement": "def ct (b : GraphBase K) (l : K) : K",
+          "central_statement": "def ct (b : GraphBase K) (l : K) : K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "coordDet",
+          "kind": "def",
+          "source_statement": "def coordDet (b : GraphBase K) (l m : K) : K",
+          "central_statement": "def coordDet (b : GraphBase K) (l m : K) : K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "coord_line",
+          "kind": "theorem",
+          "source_statement": "theorem coord_line (b : GraphBase K) (l a t : K) : coord b l a t=coord b l 0 0+a*cx b l+t*ct b l",
+          "central_statement": "theorem coord_line (b : GraphBase K) (l a t : K) : coord b l a t=coord b l 0 0+a*cx b l+t*ct b l",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "coordDet_ne",
+          "kind": "theorem",
+          "source_statement": "theorem coordDet_ne (b : GraphBase K) (u : GraphOpen b) (l m : K) (hlm : l\u2260m) : coordDet b l m\u22600",
+          "central_statement": "theorem coordDet_ne (b : GraphBase K) (u : GraphOpen b) (l m : K) (hlm : l\u2260m) : coordDet b l m\u22600",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphFivePointInterpolation.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "906e5c3fd4beeaaaeccc276e1c7f6d3a8e55bad3"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "coords_surjective",
+          "kind": "theorem",
+          "source_statement": "theorem coords_surjective (b : GraphBase K) (u : GraphOpen b) (l m c d : K) (hlm : l\u2260m) : \u2203 a t, coord b l a t=c \u2227 coord b m a t=d",
+          "central_statement": "theorem coords_surjective (b : GraphBase K) (u : GraphOpen b) (l m c d : K) (hlm : l\u2260m) : \u2203 a t, coord b l a t=c \u2227 coord b m a t=d",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_sample_center",
+          "kind": "theorem",
+          "source_statement": "theorem initial_sample_center (b : GraphBase K) (u : GraphOpen b) (hh : (gauge b).h\u22600) : p4 b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv)",
+          "central_statement": "theorem initial_sample_center (b : GraphBase K) (u : GraphOpen b) (hh : (gauge b).h\u22600) : p4 b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphFivePointInterpolation.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "906e5c3fd4beeaaaeccc276e1c7f6d3a8e55bad3"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "center_coord_zero",
+          "kind": "theorem",
+          "source_statement": "theorem center_coord_zero (b : GraphBase K) (l : K) : coord b l (gauge b).av (gauge b).bv = 0",
+          "central_statement": "theorem center_coord_zero (b : GraphBase K) (l : K) : coord b l (gauge b).av (gauge b).bv=0",
+          "explicit_statement_equal": false,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphFivePointInterpolation.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "906e5c3fd4beeaaaeccc276e1c7f6d3a8e55bad3"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "central_evaluation_zero",
+          "kind": "theorem",
+          "source_statement": "theorem central_evaluation_zero (b : GraphBase K) (u : GraphOpen b) (hh : (gauge b).h\u22600) (l m : K) (M : Fin 5 \u2192 M8 (K:=K)) : let p := samples b.z (gauge b).h (gauge b).d 2 evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2) = 0",
+          "central_statement": "theorem central_evaluation_zero (b : GraphBase K) (u : GraphOpen b) (hh : (gauge b).h\u22600) (l m : K) (M : Fin 5 \u2192 M8 (K:=K)) : let p := samples b.z (gauge b).h (gauge b).d 2 evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2)=0",
+          "explicit_statement_equal": false,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphFivePointInterpolation.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "906e5c3fd4beeaaaeccc276e1c7f6d3a8e55bad3"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        },
+        {
+          "name": "scalarPullback",
+          "kind": "def",
+          "source_statement": "def scalarPullback (w : Fin 5 \u2192 K) (c0 cx ct d0 dx dt : K) : Fin 6 \u2192 K",
+          "central_statement": "def scalarPullback (w : Fin 5 \u2192 K) (c0 cx ct d0 dx dt : K) : Fin 6 \u2192 K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "planeMon",
+          "kind": "def",
+          "source_statement": "def planeMon (a t : K) : Fin 6 \u2192 K",
+          "central_statement": "def planeMon (a t : K) : Fin 6 \u2192 K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "scalar_pullback_exact",
+          "kind": "theorem",
+          "source_statement": "theorem scalar_pullback_exact (w : Fin 5 \u2192 K) (c0 cx ct d0 dx dt a t : K) : \u2211 k : Fin 5, CrossCoefficient.mon (c0+a*cx+t*ct) (d0+a*dx+t*dt) k*w k = \u2211 k : Fin 6, planeMon a t k*scalarPullback w c0 cx ct d0 dx dt k",
+          "central_statement": "theorem scalar_pullback_exact (w : Fin 5 \u2192 K) (c0 cx ct d0 dx dt a t : K) : \u2211 k : Fin 5, CrossCoefficient.mon (c0+a*cx+t*ct) (d0+a*dx+t*dt) k*w k = \u2211 k : Fin 6, planeMon a t k*scalarPullback w c0 cx ct d0 dx dt k",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "planeCoeffs",
+          "kind": "def",
+          "source_statement": "def planeCoeffs (b : GraphBase K) (l m : K) (w : Fin 5 \u2192 K) : Fin 6 \u2192 K",
+          "central_statement": "def planeCoeffs (b : GraphBase K) (l m : K) (w : Fin 5 \u2192 K) : Fin 6 \u2192 K",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "evaluation_pullback",
+          "kind": "theorem",
+          "source_statement": "theorem evaluation_pullback (b : GraphBase K) (l m a t : K) (M : Fin 5 \u2192 M8 (K:=K)) (i j : Fin 8) : evalFive M (coord b l a t) (coord b m a t) i j = \u2211 k : Fin 6, planeMon a t k* planeCoeffs b l m (fun k => M k i j) k",
+          "central_statement": "theorem evaluation_pullback (b : GraphBase K) (l m a t : K) (M : Fin 5 \u2192 M8 (K:=K)) (i j : Fin 8) : evalFive M (coord b l a t) (coord b m a t) i j = \u2211 k : Fin 6, planeMon a t k* planeCoeffs b l m (fun k => M k i j) k",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "coefficients_of_six_points",
+          "kind": "theorem",
+          "source_statement": "theorem coefficients_of_six_points (b : GraphBase K) (u : GraphOpen b) (l m : K) (hlm : l\u2260m) (M : Fin 5 \u2192 M8 (K:=K)) (hr : (sampleMatrix b.z (gauge b).h (gauge b).d).det\u22600) (he : \u2200 n : Fin 6, let p := samples b.z (gauge b).h (gauge b).d n evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2)=0) : \u2200 k : Fin 5, M k=0",
+          "central_statement": "theorem coefficients_of_six_points (b : GraphBase K) (u : GraphOpen b) (l m : K) (hlm : l\u2260m) (M : Fin 5 \u2192 M8 (K:=K)) (hr : (sampleMatrix b.z (gauge b).h (gauge b).d).det\u22600) (he : \u2200 n : Fin 6, let p := samples b.z (gauge b).h (gauge b).d n evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2)=0) : \u2200 k : Fin 5, M k=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateInterpolation.lean",
+            "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+            "blob": "3578da033f2ea50d1cc48a1d2ea1779a87e7d244"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "coefficients_of_five_points",
+          "kind": "theorem",
+          "source_statement": "theorem coefficients_of_five_points (b : GraphBase K) (u : GraphOpen b) (l m : K) (hlm : l\u2260m) (M : Fin 5 \u2192 M8 (K:=K)) (hr : (sampleMatrix b.z (gauge b).h (gauge b).d).det\u22600) (he : \u2200 n : Fin 6, n\u22602 \u2192 let p := samples b.z (gauge b).h (gauge b).d n evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2)=0) : \u2200 k : Fin 5, M k=0",
+          "central_statement": "theorem coefficients_of_five_points (b : GraphBase K) (u : GraphOpen b) (l m : K) (hlm : l\u2260m) (M : Fin 5 \u2192 M8 (K:=K)) (hr : (sampleMatrix b.z (gauge b).h (gauge b).d).det\u22600) (he : \u2200 n : Fin 6, n\u22602 \u2192 let p := samples b.z (gauge b).h (gauge b).d n evalFive M (coord b l p.1 p.2) (coord b m p.1 p.2)=0) : \u2200 k : Fin 5, M k=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphFivePointInterpolation.lean",
+            "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+            "blob": "906e5c3fd4beeaaaeccc276e1c7f6d3a8e55bad3"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_relocated"
+        }
+      ],
+      "source_audit_queries": [],
+      "central_audit_queries": [],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "CENTRAL_SUPERSESSION_VERIFIED",
+      "semantic_review": "All 19 source declarations retain their explicit statements. Six coordinate definitions/lemmas are provided by GraphPlaneCoordinates, and coordDet_ne plus the four new center/five-point results are provided by GraphFivePointInterpolation. That module is directly imported, preserving the original namespace/API. coefficients_of_five_points now proves invertibility of the actual five-sample matrix using the exact fourth-power coordinate determinant factor and recovers coefficients by injective mulVec, with exactly the original premises. The same-file six-point interface remains with elaboration repairs giving explicit coefficient goals. No duplicate definitions should be restored."
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "751cbd222fbab8d295c3cc74a889456165604ae6"
+      },
+      "central": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+        "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+        "blob": "e7ef94d47882fa46d9f7d16037ad98828ca6c624"
+      },
+      "byte_identical": false,
+      "declarations": [
+        {
+          "name": "gauge_center",
+          "kind": "theorem",
+          "source_statement": "theorem gauge_center (b : GraphBase K) : center b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv)",
+          "central_statement": "theorem gauge_center (b : GraphBase K) : center b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "e7ef94d47882fa46d9f7d16037ad98828ca6c624"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_sample_center_of_denominator",
+          "kind": "theorem",
+          "source_statement": "theorem initial_sample_center_of_denominator (b : GraphBase K) (hz : b.z+1\u22600) (hh : (gauge b).h\u22600) (hd : centerDen b.z (gauge b).h (gauge b).d\u22600) : p4 b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv)",
+          "central_statement": "theorem initial_sample_center_of_denominator (b : GraphBase K) (hz : b.z+1\u22600) (hh : (gauge b).h\u22600) (hd : centerDen b.z (gauge b).h (gauge b).d\u22600) : p4 b.z (gauge b).h (gauge b).d = ((gauge b).av,(gauge b).bv)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "e7ef94d47882fa46d9f7d16037ad98828ca6c624"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_sample_frame_zero",
+          "kind": "theorem",
+          "source_statement": "theorem initial_sample_frame_zero (b : GraphBase K) (hz : b.z+1\u22600) (hh : (gauge b).h\u22600) (hd : centerDen b.z (gauge b).h (gauge b).d\u22600) : inv ((gauge b).V*(gauge b).J) * (((p4 b.z (gauge b).h (gauge b).d).1-(gauge b).av) \u2022 (1 : M2 (K:=K))+ ((p4 b.z (gauge b).h (gauge b).d).2-(gauge b).bv) \u2022 (gauge b).B)=0",
+          "central_statement": "theorem initial_sample_frame_zero (b : GraphBase K) (hz : b.z+1\u22600) (hh : (gauge b).h\u22600) (hd : centerDen b.z (gauge b).h (gauge b).d\u22600) : inv ((gauge b).V*(gauge b).J) * (((p4 b.z (gauge b).h (gauge b).d).1-(gauge b).av) \u2022 (1 : M2 (K:=K))+ ((p4 b.z (gauge b).h (gauge b).d).2-(gauge b).bv) \u2022 (gauge b).B)=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "e7ef94d47882fa46d9f7d16037ad98828ca6c624"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_sample_root_coordinate_zero",
+          "kind": "theorem",
+          "source_statement": "theorem initial_sample_root_coordinate_zero (b : GraphBase K) (hz : b.z+1\u22600) (hh : (gauge b).h\u22600) (hd : centerDen b.z (gauge b).h (gauge b).d\u22600) (l : K) : let v : M2 (K:=K) := inv ((gauge b).V*(gauge b).J) * (((p4 b.z (gauge b).h (gauge b).d).1-(gauge b).av) \u2022 (1 : M2 (K:=K))+ ((p4 b.z (gauge b).h (gauge b).d).2-(gauge b).bv) \u2022 (gauge b).B) v 0 0+v 1 0*l=0",
+          "central_statement": "theorem initial_sample_root_coordinate_zero (b : GraphBase K) (hz : b.z+1\u22600) (hh : (gauge b).h\u22600) (hd : centerDen b.z (gauge b).h (gauge b).d\u22600) (l : K) : let v : M2 (K:=K) := inv ((gauge b).V*(gauge b).J) * (((p4 b.z (gauge b).h (gauge b).d).1-(gauge b).av) \u2022 (1 : M2 (K:=K))+ ((p4 b.z (gauge b).h (gauge b).d).2-(gauge b).bv) \u2022 (gauge b).B) v 0 0+v 1 0*l=0",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphGaugeCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "e7ef94d47882fa46d9f7d16037ad98828ca6c624"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        }
+      ],
+      "source_audit_queries": [],
+      "central_audit_queries": [],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "CENTRAL_SUPERSESSION_VERIFIED",
+      "semantic_review": "All four original results survive with the original characteristic-zero wrapper interfaces. The central file also proves gauge_onCurve over every field, and generalizes the center, zero-frame and root-coordinate certificates to an explicit nonzero-two hypothesis. The original CharZero wrappers instantiate two_ne_zero. Keep these stronger generalizations and their wrapper interfaces."
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+      },
+      "central": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+        "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+        "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+      },
+      "byte_identical": true,
+      "declarations": [
+        {
+          "name": "centerDen",
+          "kind": "def",
+          "source_statement": "def centerDen (z h d : F) : F",
+          "central_statement": "def centerDen (z h d : F) : F",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "center",
+          "kind": "def",
+          "source_statement": "def center (z h d : F) : F \u00d7 F",
+          "central_statement": "def center (z h d : F) : F \u00d7 F",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "axis_chord_leading",
+          "kind": "theorem",
+          "source_statement": "private theorem axis_chord_leading (z h d a t : F) (ht : h*t = -1) : chordA z h d (a,0) (0,t) = (a*(a+1)+d*t^2)*(z*(-2*a-1)-2*a)",
+          "central_statement": "private theorem axis_chord_leading (z h d a t : F) (ht : h*t = -1) : chordA z h d (a,0) (0,t) = (a*(a+1)+d*t^2)*(z*(-2*a-1)-2*a)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "axis_chord_linear",
+          "kind": "theorem",
+          "source_statement": "private theorem axis_chord_linear (z h d a t : F) (ht : h*t = -1) : chordC z h d (a,0) (0,t) = -a*(a+1)*(6*a*(z+1)+3*z+4)",
+          "central_statement": "private theorem axis_chord_linear (z h d a t : F) (ht : h*t = -1) : chordC z h d (a,0) (0,t) = -a*(a+1)*(6*a*(z+1)+3*z+4)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_leading_of_two_ne_zero",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_leading_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) : chordA z h d (p2 z) (p3 h) = centerDen z h d/(2*h^2*(z+1)^2)",
+          "central_statement": "theorem initial_chord_leading_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) : chordA z h d (p2 z) (p3 h) = centerDen z h d/(2*h^2*(z+1)^2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_linear_of_two_ne_zero",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_linear_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) : chordC z h d (p2 z) (p3 h) = -z*(z+2)/(2*(z+1)^2)",
+          "central_statement": "theorem initial_chord_linear_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) : chordC z h d (p2 z) (p3 h) = -z*(z+2)/(2*(z+1)^2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_parameter_of_two_ne_zero",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_parameter_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : chordC z h d (p2 z) (p3 h) / chordA z h d (p2 z) (p3 h) = -h^2*z*(z+2)/centerDen z h d",
+          "central_statement": "theorem initial_chord_parameter_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : chordC z h d (p2 z) (p3 h) / chordA z h d (p2 z) (p3 h) = -h^2*z*(z+2)/centerDen z h d",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_center_of_two_ne_zero",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_center_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : p4 z h d = center z h d",
+          "central_statement": "theorem initial_chord_center_of_two_ne_zero (z h d : F) (h2 : (2 : F)\u22600) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : p4 z h d = center z h d",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_leading",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_leading (z h d : F) (hz : z+1\u22600) (hh : h\u22600) : chordA z h d (p2 z) (p3 h) = centerDen z h d/(2*h^2*(z+1)^2)",
+          "central_statement": "theorem initial_chord_leading (z h d : F) (hz : z+1\u22600) (hh : h\u22600) : chordA z h d (p2 z) (p3 h) = centerDen z h d/(2*h^2*(z+1)^2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_linear",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_linear (z h d : F) (hz : z+1\u22600) (hh : h\u22600) : chordC z h d (p2 z) (p3 h) = -z*(z+2)/(2*(z+1)^2)",
+          "central_statement": "theorem initial_chord_linear (z h d : F) (hz : z+1\u22600) (hh : h\u22600) : chordC z h d (p2 z) (p3 h) = -z*(z+2)/(2*(z+1)^2)",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_parameter",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_parameter (z h d : F) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : chordC z h d (p2 z) (p3 h) / chordA z h d (p2 z) (p3 h) = -h^2*z*(z+2)/centerDen z h d",
+          "central_statement": "theorem initial_chord_parameter (z h d : F) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : chordC z h d (p2 z) (p3 h) / chordA z h d (p2 z) (p3 h) = -h^2*z*(z+2)/centerDen z h d",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "initial_chord_center",
+          "kind": "theorem",
+          "source_statement": "theorem initial_chord_center (z h d : F) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : p4 z h d = center z h d",
+          "central_statement": "theorem initial_chord_center (z h d : F) (hz : z+1\u22600) (hh : h\u22600) (hden : centerDen z h d\u22600) : p4 z h d = center z h d",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCenter.lean",
+            "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+            "blob": "59aa025cba2757e1c80f9f88eead2e1c33f8da0f"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        }
+      ],
+      "source_audit_queries": [],
+      "central_audit_queries": [],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "EXACT_BLOB",
+      "semantic_review": "Exact identical Git blob. The generalized four explicit-nonzero-two chord certificates and their characteristic-zero wrappers, as well as center definitions and internal polynomial identities, are preserved verbatim."
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "ac1eeb07159264ef079a4674c8823f0ac5afee95"
+      },
+      "central": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+        "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+        "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+      },
+      "byte_identical": false,
+      "declarations": [
+        {
+          "name": "triangleArea",
+          "kind": "def",
+          "source_statement": "def triangleArea (p q r : R \u00d7 R) : R",
+          "central_statement": "def triangleArea (p q r : R \u00d7 R) : R",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "chordChainFactor",
+          "kind": "def",
+          "source_statement": "def chordChainFactor (u v w x : R) : R",
+          "central_statement": "def chordChainFactor (u v w x : R) : R",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "three_collinear_evaluation_det",
+          "kind": "theorem",
+          "source_statement": "theorem three_collinear_evaluation_det (a t : Fin 6 \u2192 R) (h0 : t 0=0) (h1 : t 1=0) (h2 : t 2=0) : (sixPointEvaluation a t).det = -(a 1-a 0)*(a 2-a 0)*(a 2-a 1)*t 3*t 4*t 5* ((a 4-a 3)*(t 5-t 3)-(a 5-a 3)*(t 4-t 3))",
+          "central_statement": "theorem three_collinear_evaluation_det (a t : Fin 6 \u2192 R) (h0 : t 0=0) (h1 : t 1=0) (h2 : t 2=0) : (sixPointEvaluation a t).det = -(a 1-a 0)*(a 2-a 0)*(a 2-a 1)*t 3*t 4*t 5* ((a 4-a 3)*(t 5-t 3)-(a 5-a 3)*(t 4-t 3))",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "line_coordinates_det",
+          "kind": "theorem",
+          "source_statement": "theorem line_coordinates_det (a t : Fin 6 \u2192 R) : (sixPointEvaluation t (fun i => a i+t i-1)).det= (sixPointEvaluation a t).det",
+          "central_statement": "theorem line_coordinates_det (a t : Fin 6 \u2192 R) : (sixPointEvaluation t (fun i => a i+t i-1)).det= (sixPointEvaluation a t).det",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "normalizedChordFirst",
+          "kind": "def",
+          "source_statement": "def normalizedChordFirst (u v w x : R) : Fin 6 \u2192 R",
+          "central_statement": "def normalizedChordFirst (u v w x : R) : Fin 6 \u2192 R",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "normalizedChordSecond",
+          "kind": "def",
+          "source_statement": "def normalizedChordSecond (u v w x : R) : Fin 6 \u2192 R",
+          "central_statement": "def normalizedChordSecond (u v w x : R) : Fin 6 \u2192 R",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "normalized_chord_evaluation_det",
+          "kind": "theorem",
+          "source_statement": "theorem normalized_chord_evaluation_det (u v w x : R) : (sixPointEvaluation (normalizedChordFirst u v w x) (normalizedChordSecond u v w x)).det=chordChainFactor u v w x",
+          "central_statement": "theorem normalized_chord_evaluation_det (u v w x : R) : (sixPointEvaluation (normalizedChordFirst u v w x) (normalizedChordSecond u v w x)).det=chordChainFactor u v w x",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "affineChord",
+          "kind": "def",
+          "source_statement": "def affineChord (p q : R \u00d7 R) (u : R) : R \u00d7 R",
+          "central_statement": "def affineChord (p q : R \u00d7 R) (u : R) : R \u00d7 R",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "chordChain",
+          "kind": "def",
+          "source_statement": "def chordChain (p q r : R \u00d7 R) (u v w x : R) : Fin 6 \u2192 R \u00d7 R",
+          "central_statement": "def chordChain (p q r : R \u00d7 R) (u v w x : R) : Fin 6 \u2192 R \u00d7 R",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "chord_chain_evaluation_det",
+          "kind": "theorem",
+          "source_statement": "theorem chord_chain_evaluation_det (p q r : R \u00d7 R) (u v w x : R) : (sixPointEvaluation (fun i => (chordChain p q r u v w x i).1) (fun i => (chordChain p q r u v w x i).2)).det= chordChainFactor u v w x*(triangleArea p q r)^4",
+          "central_statement": "theorem chord_chain_evaluation_det (p q r : R \u00d7 R) (u v w x : R) : (sixPointEvaluation (fun i => (chordChain p q r u v w x i).1) (fun i => (chordChain p q r u v w x i).2)).det= chordChainFactor u v w x*(triangleArea p q r)^4",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": true,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        },
+        {
+          "name": "sampleMatrix_det_chord_factors",
+          "kind": "theorem",
+          "source_statement": "theorem sampleMatrix_det_chord_factors (z h d : F) : let u := chordC z h d (p2 z) (p3 h)/chordA z h d (p2 z) (p3 h) let v := chordC z h d p1 (p4 z h d)/chordA z h d p1 (p4 z h d) let w := chordC z h d (p2 z) (p5 z h d)/chordA z h d (p2 z) (p5 z h d) let x := chordC z h d p1 (p6 z h d)/chordA z h d p1 (p6 z h d) (sampleMatrix z h d).det= chordChainFactor u v w x*(triangleArea p1 (p2 z) (p3 h))^4",
+          "central_statement": "theorem sampleMatrix_det_chord_factors (z h d : F) : let u := chordC z h d (p2 z) (p3 h)/chordA z h d (p2 z) (p3 h) let v := chordC z h d p1 (p4 z h d)/chordA z h d p1 (p4 z h d) let w := chordC z h d (p2 z) (p5 z h d)/chordA z h d (p2 z) (p5 z h d) let x := chordC z h d p1 (p6 z h d)/chordA z h d p1 (p6 z h d) (sampleMatrix z h d).det= chordChainFactor u v w x*(triangleArea p1 (p2 z) (p3 h))^4",
+          "explicit_statement_equal": true,
+          "normalized_declaration_equal": false,
+          "representative": {
+            "file": "lean/Brent/Paper2/Nonlinear/GraphSecantDeterminant.lean",
+            "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+            "blob": "ea3fdc5d72a21574ba9e1a7d70839e92d6878279"
+          },
+          "explicit_statement_equal_ignoring_whitespace": true,
+          "source_statement_contains_all_original_premises": true,
+          "source_reconciliation": "same_namespace_and_interface_preserved"
+        }
+      ],
+      "source_audit_queries": [],
+      "central_audit_queries": [],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "CENTRAL_SUPERSESSION_VERIFIED",
+      "semantic_review": "All eleven source declarations retain their explicit statements and original ring/field assumptions, including unconditional sampleMatrix_det_chord_factors at zero denominators. Central proof repairs explicitly unfold finSumFinEquiv/Fin casts, witness the transposition indices as unequal, and identify the chord chain with the original ordered samples by h4-h7/hchain and a matrix extensionality proof. The source determinant formula, triangle factor, chord parameters, and sample ordering are unchanged."
+    },
+    {
+      "path": "lean/GraphGaugeCenterAudit.lean",
+      "source": {
+        "file": "lean/GraphGaugeCenterAudit.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "f7b5d6f7e2703e37eb266a47f7f0cfa05f6bc59a"
+      },
+      "central": {
+        "file": "lean/GraphGaugeCenterAudit.lean",
+        "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+        "blob": "c27c7b2d66be2f7889968b46c1aa6c93c5863140"
+      },
+      "byte_identical": false,
+      "declarations": [],
+      "source_audit_queries": [
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.gauge_center",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_center_of_denominator",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_frame_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_root_coordinate_zero"
+      ],
+      "central_audit_queries": [
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.gauge_center",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.gauge_onCurve",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_center_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_frame_zero_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_root_coordinate_zero_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_center_of_denominator",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_frame_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_root_coordinate_zero"
+      ],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "CENTRAL_SUPERSESSION_VERIFIED",
+      "semantic_review": "All four original axiom queries remain; four additional queries cover gauge_onCurve and the generalized nonzero-two certificates. Retain the expanded audit; there is no missing or duplicate query to restore."
+    },
+    {
+      "path": "lean/GraphSecantCenterAudit.lean",
+      "source": {
+        "file": "lean/GraphSecantCenterAudit.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "8ca39b25eb897e7818ec996226e2a0a55f34d63a"
+      },
+      "central": {
+        "file": "lean/GraphSecantCenterAudit.lean",
+        "commit": "1fc32fe71eb61673eed28ae36bf539bb043f68e8",
+        "blob": "8ca39b25eb897e7818ec996226e2a0a55f34d63a"
+      },
+      "byte_identical": true,
+      "declarations": [],
+      "source_audit_queries": [
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_leading_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_linear_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_parameter_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_center_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_leading",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_linear",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_parameter",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_center"
+      ],
+      "central_audit_queries": [
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_leading_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_linear_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_parameter_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_center_of_two_ne_zero",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_leading",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_linear",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_parameter",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_chord_center"
+      ],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "EXACT_BLOB",
+      "semantic_review": "Exact identical Git blob; all eight source axiom queries and the original check are preserved."
+    },
+    {
+      "path": "lean/GraphSecantDeterminantAudit.lean",
+      "source": {
+        "file": "lean/GraphSecantDeterminantAudit.lean",
+        "commit": "2997629d5bec0d5892e8b1eac7a81f796aea8083",
+        "blob": "b297449a481e5e69c3dab6602de2fcf41bcd5e5d"
+      },
+      "central": {
+        "file": "lean/GraphSecantDeterminantAudit.lean",
+        "commit": "b90b6c9181a8ae77aca36b67006a4508e72131cf",
+        "blob": "b297449a481e5e69c3dab6602de2fcf41bcd5e5d"
+      },
+      "byte_identical": true,
+      "declarations": [],
+      "source_audit_queries": [
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.three_collinear_evaluation_det",
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.line_coordinates_det",
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.normalized_chord_evaluation_det",
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.chord_chain_evaluation_det",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.sampleMatrix_det_chord_factors"
+      ],
+      "central_audit_queries": [
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.three_collinear_evaluation_det",
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.line_coordinates_det",
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.normalized_chord_evaluation_det",
+        "Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.chord_chain_evaluation_det",
+        "Brent.Paper2.Nonlinear.Receiving.GraphCertificate.sampleMatrix_det_chord_factors"
+      ],
+      "audit_queries_preserved": true,
+      "source_reconciliation": "EXACT_BLOB",
+      "semantic_review": "Exact identical Git blob; all five source axiom queries are preserved."
+    }
+  ],
+  "declaration_count": 73,
+  "statement_comparison": {
+    "source_declarations": 73,
+    "all_original_declaration_statements_preserved": true,
+    "comparison": "Explicit source declaration headers, ignoring whitespace; manually reviewed inherited field/characteristic assumptions, namespace bindings and proof changes. This is source evidence, not kernel elaboration."
+  },
+  "supporting_representatives": [
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/GraphFivePointInterpolation.lean",
+      "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+      "blob": "906e5c3fd4beeaaaeccc276e1c7f6d3a8e55bad3"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/GraphPlaneCoordinates.lean",
+      "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+      "blob": "aec2b32c100a4eb0da1a18102cd180555682947f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/GraphSampleRankRegularity.lean",
+      "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+      "blob": "ed6cf16b549c6ac6b0cfd743e4c397d2d6f4c643"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/GraphSampleRankCoordinates.lean",
+      "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+      "blob": "a33a58116aead4392931f6f980fb34c0e372f02f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/GraphSecantCurveMembership.lean",
+      "commit": "a5b230d3e33cb578aed01bea58d650d203ab1f35",
+      "blob": "e25e98da174340245e6cc56fb85a4cc3c8191203"
+    },
+    {
+      "file": "lean/GraphFivePointInterpolationAudit.lean",
+      "commit": "23dd6ffee6fda7360b54d11b0504522385297070",
+      "blob": "30f2ace925fe634caaf39863c25d223c4a6570e3"
+    },
+    {
+      "file": "lean/GraphCertificateInterpolationAudit.lean",
+      "commit": "ce22d5864393027e9f8a6398e809d80f34f353ae",
+      "blob": "67259aec7a4d7f1946273c072c9813d07376e1a7"
+    },
+    {
+      "file": "lean/lakefile.toml",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "1b3592839f1207e704584e1f39333f15959b7d8d"
+    },
+    {
+      "file": "lean/ci/closure_groups.json",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68"
+    }
+  ],
+  "build_and_audit_registration": {
+    "groups": [
+      {
+        "name": "integrated-graph-audits-01",
+        "targets": [
+          "Brent.Paper2.Nonlinear.GraphAnchorFinalChord",
+          "Brent.Paper2.Nonlinear.GraphAnchorSampleDeterminant",
+          "Brent.Paper2.Nonlinear.GraphCenterCurve",
+          "Brent.Paper2.Nonlinear.GraphCentralLinearUnit",
+          "Brent.Paper2.Nonlinear.GraphCentralSampleUnits",
+          "Brent.Paper2.Nonlinear.GraphCertificateInterpolation",
+          "Brent.Paper2.Nonlinear.GraphFivePointInterpolation",
+          "Brent.Paper2.Nonlinear.GraphGaugeCenter",
+          "Brent.Paper2.Nonlinear.GraphMarkedCrossClosure",
+          "Brent.Paper2.Nonlinear.GraphMovingCrossClosure",
+          "Brent.Paper2.Nonlinear.GraphOddClosure",
+          "Brent.Paper2.Nonlinear.GraphReducedOddDiagonal"
+        ],
+        "audits": [
+          "GraphAnchorFinalChordAudit",
+          "GraphAnchorSampleDeterminantAudit",
+          "GraphCenterCurveAudit",
+          "GraphCentralLinearUnitAudit",
+          "GraphCentralSampleUnitsAudit",
+          "GraphCertificateInterpolationAudit",
+          "GraphFivePointInterpolationAudit",
+          "GraphGaugeCenterAudit",
+          "GraphMarkedCrossAudit",
+          "GraphMovingCrossClosureAudit",
+          "GraphOddClosureAudit",
+          "GraphOddDiagonalAudit"
+        ]
+      },
+      {
+        "name": "integrated-graph-audits-02",
+        "targets": [
+          "Brent.Paper2.Nonlinear.GraphCertificateClosure",
+          "Brent.Paper2.Nonlinear.GraphCertificateSecants",
+          "Brent.Paper2.Nonlinear.GraphOddInteriorClosure",
+          "Brent.Paper2.Nonlinear.GraphParityInvolution",
+          "Brent.Paper2.Nonlinear.GraphParityMatrices",
+          "Brent.Paper2.Nonlinear.GraphParityOpen",
+          "Brent.Paper2.Nonlinear.GraphParityPhysicalMatrices",
+          "Brent.Paper2.Nonlinear.GraphParityScalar",
+          "Brent.Paper2.Nonlinear.GraphPhysicalFirstJet",
+          "Brent.Paper2.Nonlinear.GraphPlaneCoordinates",
+          "Brent.Paper2.Nonlinear.GraphReferenceUnits",
+          "Brent.Paper2.Nonlinear.GraphSampleRankCoordinates",
+          "Brent.Paper2.Nonlinear.ParityGaugeAlgebra"
+        ],
+        "audits": [
+          "GraphOddInteriorAudit",
+          "GraphParityInvolutionAudit",
+          "GraphParityMatricesAudit",
+          "GraphParityOpenAudit",
+          "GraphParityPhysicalMatricesAudit",
+          "GraphParityScalarAudit",
+          "GraphPhysicalFirstJetAudit",
+          "GraphPlaneCoordinatesAudit",
+          "GraphReferenceUnitsAudit",
+          "GraphSampleClosureAudit",
+          "GraphSampleCurveMembershipAudit",
+          "GraphSampleRankCoordinatesAudit"
+        ]
+      },
+      {
+        "name": "integrated-graph-audits-03",
+        "targets": [
+          "Brent.Paper2.Nonlinear.GraphSampleRankRegularity",
+          "Brent.Paper2.Nonlinear.GraphSecantCenter",
+          "Brent.Paper2.Nonlinear.GraphSecantCurveMembership",
+          "Brent.Paper2.Nonlinear.GraphSecantDeterminant",
+          "Brent.Paper2.Nonlinear.GraphSecantPolynomials",
+          "Brent.Paper2.Nonlinear.GraphSecantRankCenter",
+          "Brent.Paper2.Nonlinear.GraphSecantRankDenominators",
+          "Brent.Paper2.Nonlinear.GraphSecantRegularity",
+          "Brent.Paper2.Nonlinear.GraphSecantSampleRank"
+        ],
+        "audits": [
+          "GraphSampleRankRegularityAudit",
+          "GraphSecantCenterAudit",
+          "GraphSecantCurveMembershipAudit",
+          "GraphSecantDeterminantAudit",
+          "GraphSecantPolynomialAudit",
+          "GraphSecantRankCenterAudit",
+          "GraphSecantRankDenominatorsAudit",
+          "GraphSecantRegularityAudit",
+          "GraphSecantSampleRankAudit"
+        ]
+      }
+    ],
+    "lake_libraries": [
+      "GraphGaugeCenterAudit",
+      "GraphSecantCenterAudit",
+      "GraphSecantDeterminantAudit",
+      "GraphFivePointInterpolationAudit",
+      "GraphCertificateInterpolationAudit",
+      "GraphPlaneCoordinatesAudit"
+    ],
+    "production_import_reachability": {
+      "Brent.Paper2.Nonlinear.GraphCertificateClosure": {
+        "Brent": true,
+        "BrentAxiomAudit": true
+      },
+      "Brent.Paper2.Nonlinear.GraphCertificateInterpolation": {
+        "Brent": true,
+        "BrentAxiomAudit": true
+      },
+      "Brent.Paper2.Nonlinear.GraphGaugeCenter": {
+        "Brent": true,
+        "BrentAxiomAudit": true
+      },
+      "Brent.Paper2.Nonlinear.GraphSecantCenter": {
+        "Brent": true,
+        "BrentAxiomAudit": true
+      },
+      "Brent.Paper2.Nonlinear.GraphSecantDeterminant": {
+        "Brent": true,
+        "BrentAxiomAudit": true
+      }
+    }
+  },
+  "assessment": {
+    "history_only_merge_approved": true,
+    "missing_contributions": [],
+    "source_edits_required": false,
+    "open_mathematical_proof_obligations_identified": [],
+    "verification_deferred": [
+      "Lean elaboration, kernel proof checking and axiom audit execution remain reserved for the independent release workflow. No claim of compilation success is made."
+    ],
+    "builds_or_project_generators_executed": false,
+    "new_axioms_or_placeholders_introduced": false,
+    "production_statements_weakened": false,
+    "note": "Approval is conditional on preserving the reviewed central Lean source tree, its build/audit registrations and production gates; the merge may add reconciliation documentation and Git ancestry only."
+  },
+  "reviewer": "pr145_reconciliation",
+  "reviewed_at_utc": "2026-12-03T00:08:57.069972+00:00",
+  "worktree_branch": "retirement/pr145-review"
+}

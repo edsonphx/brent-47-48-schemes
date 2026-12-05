@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorProductBinding
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_minor_rows_binding
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_inverse_rows_binding
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_product_value_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_row_of_core

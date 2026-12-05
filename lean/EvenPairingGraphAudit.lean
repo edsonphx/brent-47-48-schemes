@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.EvenPairingGraphCoefficients
+import Brent.Paper2.Nonlinear.AlternatingPairingEntry
+
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenPairingGraphCoefficient_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.shifted_alternating_entry

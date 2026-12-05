@@ -43,13 +43,19 @@ def evenPairingCombination (b : Base K) : M4 (K:=K) :=
 private theorem evenPairingDefect_cleared (b : Base K) (u : UnitOpen b)
     (i j : Fin 4) :
     evenPairingClear b*evenPairingDefect b i j=evenPairingCombination b i j := by
+  -- The source coefficient identity holds for four independent graph rows.
+  -- Keep those rows abstract while clearing the source denominators.
+  unfold evenPairingDefect evenPairingCombination evenPairingGraphCoefficient
+  generalize E b 0 = X
+  generalize Eprime b 0 = Y
+  generalize E b 1 = U
+  generalize Eprime b 1 = V
   have hA := u.A
   have hT := u.T
   have hA1 := u.A1
   have hk := u.k
   fin_cases i <;> fin_cases j <;>
-    simp [evenPairingClear,evenPairingDefect,evenPairingCombination,
-      evenPairingGraphCoefficient,evenPairingCoefficient,
+    simp [evenPairingClear,evenPairingCoefficient,
       evenGram,omegaH0,omegaH1,omega,k] <;>
     field_simp [hA,hT,hA1,hk] <;> ring <;> simp -failIfUnchanged only [or_true]
 

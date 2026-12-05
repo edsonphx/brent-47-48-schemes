@@ -1,0 +1,8 @@
+import Brent.Paper2.Nonlinear.PfaffianReferenceJetTransport
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.PfaffianReferenceJetTransport.inverse_coefficients
+#print axioms Brent.Paper2.Nonlinear.Receiving.PfaffianReferenceJetTransport.actual_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.PfaffianReferenceJetTransport.actual_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.PfaffianReferenceJetTransport.actual_inverse_affine
+#print axioms Brent.Paper2.Nonlinear.Receiving.PfaffianReferenceJetTransport.actual_graph_reference_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.PfaffianReferenceJetTransport.actual_graph_reference_right

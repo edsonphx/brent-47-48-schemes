@@ -1,0 +1,20 @@
+{
+  "branch": "lean/verify-natural-witness-field",
+  "source_tip": "c696c78fc971fd97fdcbb0fed5d2bdf171b0c7e4",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "4dd7773f46886c3ff94d0f179972732f2da33c14",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 1,
+  "file_disposition_counts": {
+    "source_integrated": 1
+  },
+  "evidence_ids": [
+    "044-39"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

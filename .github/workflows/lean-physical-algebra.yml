@@ -1,0 +1,70 @@
+name: Physical source algebra
+# Automatic physical checks use the transitive dependency matrix.
+# Keep explicit replay separate from automatic push verification.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical-source-identities:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: even-source-pencils
+            target: Brent.Paper2.Nonlinear.SourceEvenDet
+            audit: SourceEvenPencilAudit
+          - name: alternating-source-pairings
+            target: Brent.Paper2.Nonlinear.NormalizedPairing
+            audit: SourcePairingAudit
+          - name: cross-ruling-data
+            target: Brent.Paper2.Nonlinear.CrossRuling
+            audit: CrossRulingDataAudit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install and verify the pinned toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          { git rev-parse HEAD; uname -a; free -h; df -h; } > receipts/environment.txt
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.29.1
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          sha256sum /tmp/elan.tar.gz > receipts/elan-download.sha256
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.29.1 2>&1 | tee receipts/toolchain.log
+      - name: Verify Mathlib and obtain its cache
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          python3 -c 'from pathlib import Path; assert "version 4.29.1," in Path("../receipts/lean-version.txt").read_text()'
+          lake update 2>&1 | tee ../receipts/lake-update.log
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          python3 -c 'import json; p=[x for x in json.load(open("lake-manifest.json"))["packages"] if x["name"]=="mathlib"]; assert len(p)==1 and p[0]["rev"]=="5e932f97dd25535344f80f9dd8da3aab83df0fe6"'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          lake exe cache get 2>&1 | tee ../receipts/cache.log
+      - name: Compile the selected physical identity cone
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake build +${{ matrix.target }} 2>&1 | tee ../receipts/physical-source-build.log
+      - name: Audit the complete exact source certificates
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake env lean -s 65536 "${{ matrix.audit }}.lean" 2>&1 | tee "../receipts/${{ matrix.audit }}.log"
+          python3 ci/check_axioms.py "${{ matrix.audit }}.lean" "../receipts/${{ matrix.audit }}.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ matrix.name }}-receipts
+          path: receipts/

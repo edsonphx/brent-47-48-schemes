@@ -1,0 +1,9 @@
+import Brent.Paper2.Residual.ActualAnchorSpectralCertificates
+
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.product_eq_cast
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.natural_product
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.inverse_mul_pivot
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.original_left_inverse
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.original_right_inverse
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.original_pivot_nonzero
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralData.canonical_inverse_binding

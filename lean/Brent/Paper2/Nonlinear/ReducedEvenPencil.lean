@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.PhysicalSource
 import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.EvenPencilFrameDeterminant
 
 /-! The original even source coefficients with their common diagonal factors
 removed. The two independent top-row directions split off the pencil variables
@@ -94,6 +95,42 @@ theorem evenRowDirections_det (b : Base K) :
   simp [evenRowDirections,SmallDet.det4,SmallDet.det3,Matrix.submatrix_apply,
     Fin.sum_univ_four,Fin.succAbove,Fin.succ,Fin.castSucc] <;> ring
 
+/-- The paired frame of the original reduced physical even pencil. -/
+def evenPencilFrame (b : Base K) : EvenPencilFrame.Data K where
+  p := b.r*(b.s-1)
+  q := b.r+1
+  t := b.s*(b.r+1)
+  v := b.s-1
+  r := b.r
+  s := b.s
+  a := b.A*b.s+b.T
+  b := b.A+b.T*b.s
+  c := b.s*(b.T*b.r+1)
+  d := b.A*(b.T+b.r)
+  scale := (b.A+1)*k b
+
+theorem evenPencilFrame_volume (b : Base K) :
+    EvenPencilFrame.volume (evenPencilFrame b) = (b.s+b.r)*(b.s*b.r+1) := by
+  dsimp [EvenPencilFrame.volume,evenPencilFrame]
+  ring
+
+theorem evenPencilFrame_energy (b : Base K) :
+    EvenPencilFrame.energy (evenPencilFrame b) =
+      b.A*b.T*(b.s+b.r)*(b.s*b.r+1) := by
+  dsimp [EvenPencilFrame.energy,evenPencilFrame,k]
+  ring
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+/-- Bind the compact paired frame to every entry of the original core. -/
+theorem evenPencilCore_frame (b : Base K) (x y : K) :
+    evenPencilCore b x y = EvenPencilFrame.core (evenPencilFrame b)
+      ((b.A-b.T)*x+(b.T+1)*y) (b.A*(b.T+1)*x-(b.A-b.T)*y) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [evenPencilCore,smallH0,smallH1,EvenPencilFrame.core,
+      evenPencilFrame,k] <;> ring
+
 set_option maxRecDepth 1000000 in
 set_option maxHeartbeats 0 in
 /-- The remaining determinant is quadratic in the two pencil coordinates. -/
@@ -101,9 +138,8 @@ theorem evenPencilCore_det (b : Base K) (x y : K) :
     (evenPencilCore b x y).det =
       16*b.A^2*b.T^2*(b.s+b.r)^3*(b.s*b.r+1)^3*
         ((b.A-b.T)*x+(b.T+1)*y)*(b.A*(b.T+1)*x-(b.A-b.T)*y) := by
-  rw [← SmallDet.det4_eq]
-  simp [evenPencilCore,smallH0,smallH1,SmallDet.det4,SmallDet.det3,
-    Matrix.submatrix_apply,Fin.sum_univ_four,Fin.succAbove,
-    Fin.succ,Fin.castSucc] <;> ring
+  rw [evenPencilCore_frame,EvenPencilFrame.core_det,
+    evenPencilFrame_volume,evenPencilFrame_energy]
+  ring
 
 end Brent.Paper2.Nonlinear.PhysicalSource

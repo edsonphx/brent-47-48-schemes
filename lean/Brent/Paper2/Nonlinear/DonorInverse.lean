@@ -1,4 +1,5 @@
-import Mathlib.Tactic
+import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic.Ring
 
 /-! Corrected inverse and the two quadratic remainder coefficients
 in the original donor division certificate. -/
@@ -25,7 +26,12 @@ theorem coefficient_product (A c α β Z₀ Z₁ x : R)
     (hx : x*x+c*x-A=0) :
     (α+β*x)*(Z₀+x*Z₁) =
       (α*Z₀+A*β*Z₁)+x*(β*Z₀+(α-c*β)*Z₁) := by
-  linear_combination (β*Z₁)*hx
+  have hx' : x*x=A-c*x := eq_sub_iff_add_eq.mpr (sub_eq_zero.mp hx)
+  calc
+    (α+β*x)*(Z₀+x*Z₁) =
+        α*Z₀+x*(β*Z₀+α*Z₁)+(β*Z₁)*(x*x) := by ring
+    _ = α*Z₀+x*(β*Z₀+α*Z₁)+(β*Z₁)*(A-c*x) := by rw [hx']
+    _ = (α*Z₀+A*β*Z₁)+x*(β*Z₀+(α-c*β)*Z₁) := by ring
 
 theorem division_numerators (A c α β Z₀ Z₁ : R) :
     let w := α-c*β

@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.DonorDivisionResidueQuotient
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionResidueQuotient.scale_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionResidueQuotient.residue_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionResidueQuotient.residue_zero_of_quotient

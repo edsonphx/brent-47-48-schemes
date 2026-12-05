@@ -1,0 +1,499 @@
+{
+  "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1",
+  "source_commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+  "scope_complete": false,
+  "kernel_verified": false,
+  "records": [
+    {
+      "branch": "lean/adjugate-pencil-coefficients",
+      "original_head_sha": "c9bbe9bc848870d0b4752bcb8c30a9eb68864dbb",
+      "responsible_agent": 1,
+      "merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+      "outstanding_commits": [
+        "03a85c36b09f806c9fbcd7c33f44ccfbbd24339c",
+        "be3a25d5f7eb222b2974f5ab9dfcc3d038eff1f2",
+        "ac44565700674ab793003ace8455c80c2af22219",
+        "e43a01598de961a1d71db5dd3c2a98238c60647f",
+        "c9bbe9bc848870d0b4752bcb8c30a9eb68864dbb"
+      ],
+      "changed_paths": [
+        "lean/AdjugatePencilCoefficientsAudit.lean",
+        "lean/AdjugatePencilGaugeAudit.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilCoefficients.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilGauge.lean",
+        "lean/Brent/Paper2/Nonlinear/PfaffianCongruenceWords.lean",
+        "lean/Brent/Paper2/Nonlinear/SpectralCofactorSource.lean",
+        "lean/Brent/Paper2/Nonlinear/SpectralGauge.lean",
+        "lean/PfaffianCongruenceAudit.lean"
+      ],
+      "missing_contributions_identified": [
+        "lean/AdjugatePencilCoefficientsAudit.lean",
+        "lean/AdjugatePencilGaugeAudit.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilCoefficients.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilGauge.lean",
+        "lean/Brent/Paper2/Nonlinear/PfaffianCongruenceWords.lean",
+        "lean/Brent/Paper2/Nonlinear/SpectralCofactorSource.lean",
+        "lean/Brent/Paper2/Nonlinear/SpectralGauge.lean",
+        "lean/PfaffianCongruenceAudit.lean"
+      ],
+      "recovered_contributions": [
+        "See source reconciliation commit; existing identical blobs retained, paired kernel variant preferred, central determinant proof preserved."
+      ],
+      "integration_commit_shas": [
+        "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4"
+      ],
+      "remaining_conflicts": [
+        "Archival reference and associated PR disposition not yet verified"
+      ],
+      "final_disposition": "BLOCKED",
+      "deletion_eligibility": "not_yet",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...c9bbe9bc848870d0b4752bcb8c30a9eb68864dbb",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/pfaffian-adjugate-congruence",
+      "original_head_sha": "03a85c36b09f806c9fbcd7c33f44ccfbbd24339c",
+      "responsible_agent": 1,
+      "merge_base": "2cd7adfc53b7891febc6cd1031eaae63801da9db",
+      "outstanding_commits": [
+        "03a85c36b09f806c9fbcd7c33f44ccfbbd24339c"
+      ],
+      "changed_paths": [
+        "lean/Brent/Paper2/Nonlinear/PfaffianCongruenceWords.lean",
+        "lean/PfaffianCongruenceAudit.lean"
+      ],
+      "missing_contributions_identified": [
+        "lean/Brent/Paper2/Nonlinear/PfaffianCongruenceWords.lean",
+        "lean/PfaffianCongruenceAudit.lean"
+      ],
+      "recovered_contributions": [
+        "See source reconciliation commit; existing identical blobs retained, paired kernel variant preferred, central determinant proof preserved."
+      ],
+      "integration_commit_shas": [
+        "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4"
+      ],
+      "remaining_conflicts": [
+        "Archival reference and associated PR disposition not yet verified"
+      ],
+      "final_disposition": "BLOCKED",
+      "deletion_eligibility": "not_yet",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...03a85c36b09f806c9fbcd7c33f44ccfbbd24339c",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/paired-pencil-factorization",
+      "original_head_sha": "f3f9b73035c9f6de16a782e08dc1f8764592339d",
+      "responsible_agent": 1,
+      "merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+      "outstanding_commits": [
+        "f3f9b73035c9f6de16a782e08dc1f8764592339d"
+      ],
+      "changed_paths": [
+        "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "lean/PairedPencilFactorizationAudit.lean",
+        "lean/ReducedEvenPencilFactorizationAudit.lean"
+      ],
+      "missing_contributions_identified": [
+        "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "lean/PairedPencilFactorizationAudit.lean",
+        "lean/ReducedEvenPencilFactorizationAudit.lean"
+      ],
+      "recovered_contributions": [
+        "See source reconciliation commit; existing identical blobs retained, paired kernel variant preferred, central determinant proof preserved."
+      ],
+      "integration_commit_shas": [
+        "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4"
+      ],
+      "remaining_conflicts": [
+        "Archival reference and associated PR disposition not yet verified"
+      ],
+      "final_disposition": "BLOCKED",
+      "deletion_eligibility": "not_yet",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...f3f9b73035c9f6de16a782e08dc1f8764592339d",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/paired-pencil-kernel",
+      "original_head_sha": "e4d4b98278c33a1fca2c2ef217f4d27b89f9afec",
+      "responsible_agent": 1,
+      "merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+      "outstanding_commits": [
+        "7edfc5b3cf42394f36bb22dd9536a18344bc493a",
+        "54a2c3ad675d73adadb786bb78edd0518ebb986f",
+        "dd1b0ad99b6946081bbc50901eedd780377e7f82",
+        "b04b2ddf70acf2d1e81bde665d254bee13618f0a",
+        "e4d4b98278c33a1fca2c2ef217f4d27b89f9afec"
+      ],
+      "changed_paths": [
+        "lean/Brent.lean",
+        "lean/Brent/Paper2/Nonlinear/EvenPencilFrame.lean",
+        "lean/Brent/Paper2/Nonlinear/EvenPencilFrameDeterminant.lean",
+        "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencil.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "lean/BrentAxiomAudit.lean",
+        "lean/PairedPencilFactorizationAudit.lean",
+        "lean/ReducedEvenPencilFactorizationAudit.lean",
+        "lean/lakefile.lean"
+      ],
+      "missing_contributions_identified": [
+        "lean/Brent/Paper2/Nonlinear/EvenPencilFrame.lean",
+        "lean/Brent/Paper2/Nonlinear/EvenPencilFrameDeterminant.lean",
+        "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencil.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "lean/PairedPencilFactorizationAudit.lean",
+        "lean/ReducedEvenPencilFactorizationAudit.lean"
+      ],
+      "recovered_contributions": [
+        "See source reconciliation commit; existing identical blobs retained, paired kernel variant preferred, central determinant proof preserved."
+      ],
+      "integration_commit_shas": [
+        "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4"
+      ],
+      "remaining_conflicts": [
+        "Archival reference and associated PR disposition not yet verified"
+      ],
+      "final_disposition": "BLOCKED",
+      "deletion_eligibility": "not_yet",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...e4d4b98278c33a1fca2c2ef217f4d27b89f9afec",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/compact-receiving-adjugate",
+      "original_head_sha": "a9403d05c4a13badb33ecf628eca2cdff2afc030",
+      "responsible_agent": 1,
+      "merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+      "outstanding_commits": [
+        "ecc52bf7aa213f9ab862123a639340ce5a51b08f",
+        "f607992b5a636a97f56454f9792861c18adfbc3f",
+        "a9403d05c4a13badb33ecf628eca2cdff2afc030"
+      ],
+      "changed_paths": [
+        "lean/AdjugatePencilCoefficientsAudit.lean",
+        "lean/AdjugatePencilGaugeAudit.lean",
+        "lean/AdjugatePencilTranslationAudit.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilCoefficients.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilGauge.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilTranslation.lean",
+        "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+        "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+        "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+        "lean/Brent/Paper2/Nonlinear/ReceivingAdjugateFrame.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/SourceAdjugateFrame.lean",
+        "lean/Brent/Paper2/Nonlinear/SpectralCofactorSource.lean",
+        "lean/PairedPencilFactorizationAudit.lean",
+        "lean/ReceivingAdjugateFrameAudit.lean",
+        "lean/ReducedEvenPencilFactorizationAudit.lean",
+        "lean/SourceAdjugateFrameAudit.lean"
+      ],
+      "missing_contributions_identified": [
+        "lean/AdjugatePencilCoefficientsAudit.lean",
+        "lean/AdjugatePencilGaugeAudit.lean",
+        "lean/AdjugatePencilTranslationAudit.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilCoefficients.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilGauge.lean",
+        "lean/Brent/Paper2/Nonlinear/AdjugatePencilTranslation.lean",
+        "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+        "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+        "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+        "lean/Brent/Paper2/Nonlinear/ReceivingAdjugateFrame.lean",
+        "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "lean/Brent/Paper2/Nonlinear/SourceAdjugateFrame.lean",
+        "lean/Brent/Paper2/Nonlinear/SpectralCofactorSource.lean",
+        "lean/PairedPencilFactorizationAudit.lean",
+        "lean/ReceivingAdjugateFrameAudit.lean",
+        "lean/ReducedEvenPencilFactorizationAudit.lean",
+        "lean/SourceAdjugateFrameAudit.lean"
+      ],
+      "recovered_contributions": [
+        "See source reconciliation commit; existing identical blobs retained, paired kernel variant preferred, central determinant proof preserved."
+      ],
+      "integration_commit_shas": [
+        "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4"
+      ],
+      "remaining_conflicts": [
+        "Archival reference and associated PR disposition not yet verified"
+      ],
+      "final_disposition": "BLOCKED",
+      "deletion_eligibility": "not_yet",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...a9403d05c4a13badb33ecf628eca2cdff2afc030",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/adjugate-pencil-kernel",
+      "original_head_sha": "427c2fde613640e2f7a5249f0b9a7abae433ec52",
+      "responsible_agent": 1,
+      "merge_base": "427c2fde613640e2f7a5249f0b9a7abae433ec52",
+      "outstanding_commits": [],
+      "changed_paths": [],
+      "missing_contributions_identified": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "final_disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "ancestry_safe_pending_coordinator_PR_check",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...427c2fde613640e2f7a5249f0b9a7abae433ec52",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/compact-pencil-foundations",
+      "original_head_sha": "4ded981d2905b002507a783a60ee5fa4d6e9120d",
+      "responsible_agent": 1,
+      "merge_base": "4ded981d2905b002507a783a60ee5fa4d6e9120d",
+      "outstanding_commits": [],
+      "changed_paths": [],
+      "missing_contributions_identified": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "final_disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "ancestry_safe_pending_coordinator_PR_check",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...4ded981d2905b002507a783a60ee5fa4d6e9120d",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/polynomial-closure-foundations",
+      "original_head_sha": "39c82ad688fbc8d6723e7b3e2c378187c0a2e256",
+      "responsible_agent": 1,
+      "merge_base": "39c82ad688fbc8d6723e7b3e2c378187c0a2e256",
+      "outstanding_commits": [],
+      "changed_paths": [],
+      "missing_contributions_identified": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "final_disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "ancestry_safe_pending_coordinator_PR_check",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...39c82ad688fbc8d6723e7b3e2c378187c0a2e256",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/production-algebra-2745591",
+      "original_head_sha": "e008cfe7bcc4040d3d884f293705f85b07618896",
+      "responsible_agent": 1,
+      "merge_base": "e008cfe7bcc4040d3d884f293705f85b07618896",
+      "outstanding_commits": [],
+      "changed_paths": [],
+      "missing_contributions_identified": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "final_disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "ancestry_safe_pending_coordinator_PR_check",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...e008cfe7bcc4040d3d884f293705f85b07618896",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    },
+    {
+      "branch": "lean/quadratic-resolvent",
+      "original_head_sha": "8df7e9ccf03c6f344bf2de688cc79fd4dad639a8",
+      "responsible_agent": 1,
+      "merge_base": "8df7e9ccf03c6f344bf2de688cc79fd4dad639a8",
+      "outstanding_commits": [],
+      "changed_paths": [],
+      "missing_contributions_identified": [],
+      "recovered_contributions": [],
+      "integration_commit_shas": [],
+      "remaining_conflicts": [],
+      "final_disposition": "ANCESTOR_INTEGRATED",
+      "deletion_eligibility": "ancestry_safe_pending_coordinator_PR_check",
+      "supporting_evidence": {
+        "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/74d55e3834aeb01ff03b3e8617123f1603e054b1...8df7e9ccf03c6f344bf2de688cc79fd4dad639a8",
+        "baseline": "74d55e3834aeb01ff03b3e8617123f1603e054b1"
+      }
+    }
+  ],
+  "wave5": {
+    "baseline": "8f6d1a300eeb6a532356bf82d316d5af2926339c",
+    "scope_complete": false,
+    "kernel_verified": false,
+    "records": [
+      {
+        "branch": "lean/cyclic-tangent-foundations",
+        "original_head_sha": "d4e103b63cfdea87d817ef0f80ac18bcc22f3d8e",
+        "responsible_agent": 1,
+        "associated_prs": [
+          117
+        ],
+        "outstanding_commits": [
+          "d4e103b63cfdea87d817ef0f80ac18bcc22f3d8e"
+        ],
+        "merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+        "missing_contributions_identified": [
+          "lean/Brent/Paper2/Nonlinear/CyclicAlternatingForms.lean",
+          "lean/Brent/Paper2/Nonlinear/CyclicBasisTransport.lean",
+          "lean/Brent/Paper2/Nonlinear/QuadraticTangentReduction.lean",
+          "lean/Brent/Paper2/Nonlinear/TracefreeQuadraticDivision.lean",
+          "lean/CyclicAlternatingFormsAudit.lean",
+          "lean/CyclicBasisTransportAudit.lean",
+          "lean/QuadraticTangentReductionAudit.lean",
+          "lean/TracefreeQuadraticDivisionAudit.lean"
+        ],
+        "recovered_contributions": [
+          "lean/Brent/Paper2/Nonlinear/CyclicAlternatingForms.lean",
+          "lean/Brent/Paper2/Nonlinear/CyclicBasisTransport.lean",
+          "lean/Brent/Paper2/Nonlinear/QuadraticTangentReduction.lean",
+          "lean/Brent/Paper2/Nonlinear/TracefreeQuadraticDivision.lean",
+          "lean/CyclicAlternatingFormsAudit.lean",
+          "lean/CyclicBasisTransportAudit.lean",
+          "lean/QuadraticTangentReductionAudit.lean",
+          "lean/TracefreeQuadraticDivisionAudit.lean"
+        ],
+        "integration_evidence": {
+          "base": "8f6d1a300eeb6a532356bf82d316d5af2926339c",
+          "source_blobs": [
+            [
+              "lean/Brent/Paper2/Nonlinear/CyclicAlternatingForms.lean",
+              "0e9e70d911d2dd7df380d8f8c26843ddc7dab563"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/CyclicBasisTransport.lean",
+              "a2919230318f0a782931d50919e28817d1a84f3a"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/QuadraticTangentReduction.lean",
+              "b64cbcb1058d19a9f2daef6e08fedf9abb7e9aa6"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/TracefreeQuadraticDivision.lean",
+              "d8321cc20ff8443a360b959bdd477e9fa14a2259"
+            ],
+            [
+              "lean/CyclicAlternatingFormsAudit.lean",
+              "afb257431edfe35918411e6a1c6b9c55fc838710"
+            ],
+            [
+              "lean/CyclicBasisTransportAudit.lean",
+              "8a82d4a65bed0da662152fb1050c9d90a8b228cc"
+            ],
+            [
+              "lean/QuadraticTangentReductionAudit.lean",
+              "5acc2e168e9f48e6d4334fb6c7344f16469749db"
+            ],
+            [
+              "lean/TracefreeQuadraticDivisionAudit.lean",
+              "2387b312ae905ae920b71057ee3bb6e6ff38a651"
+            ]
+          ],
+          "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/8f6d1a300eeb6a532356bf82d316d5af2926339c...d4e103b63cfdea87d817ef0f80ac18bcc22f3d8e"
+        },
+        "archival_reference": "Original HEAD is additional parent of the source-bearing integration commit; retain via non-squash merge",
+        "remaining_conflicts": [],
+        "final_disposition": "RECONCILED_AND_INTEGRATED",
+        "deletion_eligibility": "after non-squash integration and PR disposition"
+      },
+      {
+        "branch": "lean/quintic-coefficient-sampling",
+        "original_head_sha": "bb73f5f859e951e7bb39d0df19f6f126546b7ec2",
+        "responsible_agent": 1,
+        "associated_prs": [
+          94
+        ],
+        "outstanding_commits": [
+          "9abe068f26f9c33e290ef342b3786828bdf9bcf9",
+          "bb73f5f859e951e7bb39d0df19f6f126546b7ec2"
+        ],
+        "merge_base": "e4f61590d2805ab79b5edbbdad2df7845edf77f9",
+        "missing_contributions_identified": [],
+        "recovered_contributions": [],
+        "integration_evidence": {
+          "base": "8f6d1a300eeb6a532356bf82d316d5af2926339c",
+          "source_blobs": [
+            [
+              "lean/Brent/Paper2/Nonlinear/QuinticCoefficientSampling.lean",
+              "9f19a38bce726b138e944ec682a28c9091acf77b"
+            ],
+            [
+              "lean/QuinticCoefficientSamplingAudit.lean",
+              "5ef28eb9001ac8d1217df15bcf171344f0822ea5"
+            ]
+          ],
+          "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/8f6d1a300eeb6a532356bf82d316d5af2926339c...bb73f5f859e951e7bb39d0df19f6f126546b7ec2"
+        },
+        "archival_reference": "Tag creation unavailable in connector; coordinator must tag bb73f5f859e951e7bb39d0df19f6f126546b7ec2",
+        "remaining_conflicts": [],
+        "final_disposition": "CONTENT_EQUIVALENT",
+        "deletion_eligibility": "pending archival tag and PR disposition"
+      },
+      {
+        "branch": "lean/cubic-adjugate-foundations",
+        "original_head_sha": "148377b4f2ef84a769936ee57aa7c5de3c0d929a",
+        "responsible_agent": 1,
+        "associated_prs": [
+          90
+        ],
+        "outstanding_commits": [
+          "07c95e701ac3bf2aa3d13c356f3e84ad1dd6dd3b",
+          "d7e81a36b8a348fc6373c59bf1cc9164eedd1518",
+          "8c469c2e555a269ead355c7aa1679104aeaacddf",
+          "eda22db436c2e89fc8f99c9028bb4635fd4e70d4",
+          "148377b4f2ef84a769936ee57aa7c5de3c0d929a"
+        ],
+        "merge_base": "db4bbe175ebf70248000c6fa68c4ba24ce2fb29c",
+        "missing_contributions_identified": [
+          "Explicit default audit target"
+        ],
+        "recovered_contributions": [
+          "CubicAdjugatePolarizationAudit default target"
+        ],
+        "integration_evidence": {
+          "base": "8f6d1a300eeb6a532356bf82d316d5af2926339c",
+          "source_blobs": [
+            [
+              "lean/Brent/Paper2/Nonlinear/AlternatingScalarForms.lean",
+              "1c8a175278b63925c6c38adb039f59e94ca8ec90"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/CubicAdjugatePolarization.lean",
+              "cdfc4826c46f12da4f94a6be16be7b16178886c3"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/CubicCoefficientData.lean",
+              "9e940795ac979205a8ee05ce2d737f47df5bdcaf"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/CubicDeterminantCoefficients.lean",
+              "e1625fd9474966517e9e5d7483ec5850ca3dcff3"
+            ],
+            [
+              "lean/Brent/Paper2/Nonlinear/CubicHomogeneousSkew.lean",
+              "ffe3f0f043d9f0b028efa302cc59379c524487e0"
+            ],
+            [
+              "lean/CubicAdjugatePolarizationAudit.lean",
+              "2895b48dcd4379dd3d790682ebaa95a10a171781"
+            ]
+          ],
+          "comparison_url": "https://github.com/edsonphx/brent-47-48-schemes/compare/8f6d1a300eeb6a532356bf82d316d5af2926339c...148377b4f2ef84a769936ee57aa7c5de3c0d929a"
+        },
+        "archival_reference": "Tag creation unavailable in connector; coordinator must tag 148377b4f2ef84a769936ee57aa7c5de3c0d929a",
+        "remaining_conflicts": [],
+        "final_disposition": "CONTENT_EQUIVALENT",
+        "deletion_eligibility": "pending archival tag and PR disposition"
+      }
+    ]
+  }
+}

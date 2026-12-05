@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.ReceivingAdjugateDivisibility
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingAdjugateDivisibility.coefficient_zero_zero_two

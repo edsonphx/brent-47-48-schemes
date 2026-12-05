@@ -1,6 +1,6 @@
 import Brent.Paper2.Residual.CommutatorVariation
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
 
 /-! Explicit linearization of the two spectral equations.
 Independent of the historical row/column numbering. -/

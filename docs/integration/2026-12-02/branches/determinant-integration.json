@@ -1,0 +1,28 @@
+{
+  "branch": "lean/determinant-integration",
+  "source_tip": "bd5919f9a4ebc95baa1b4371ebeb946d62fe09ef",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "bdb12c8b334cb28ac0fcf6c9a004e93de17751a3",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 7,
+  "file_disposition_counts": {
+    "registrations_reconciled": 2,
+    "already_represented_exact": 3,
+    "source_integrated": 2
+  },
+  "evidence_ids": [
+    "014-23",
+    "014-24",
+    "014-25",
+    "014-26",
+    "014-27",
+    "014-28",
+    "014-29"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

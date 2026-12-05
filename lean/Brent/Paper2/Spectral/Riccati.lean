@@ -1,6 +1,6 @@
 import Brent.Paper2.Spectral.BlockDilation
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Tactic
+import Brent.Paper2.Spectral.AffineGraphCommutation
 
 /-! Riccati product and transfer commutator calculations.  Scalar symbols
 are represented by central algebra-map elements; the matrix variables
@@ -118,33 +118,6 @@ theorem transfer_equation_of_commutation (a b c X Z t : A)
   rw [bracket_eq_zero_of_commute hpq] at h
   exact neg_eq_zero.mp (hcancel _ h.symm)
 
-/-- The common-quadric relation and the inverse graph automatically
-supply the first transfer commutator. -/
-theorem affine_graph_commute (T W X Z α β d : A)
-    (hTW : Commute T W)
-    (hα : ∀ x : A, Commute α x) (hβ : ∀ x : A, Commute β x)
-    (hd : ∀ x : A, Commute d x)
-    (hX : X = α*(T+W)) (hZ : Z = β*(T-W)-d) :
-    Commute X Z := by
-  rw [hX,hZ]
-  show α*(T+W)*(β*(T-W)-d) = (β*(T-W)-d)*(α*(T+W))
-  have h1 : Commute (T+W) (T-W) := by
-    show (T+W)*(T-W) = (T-W)*(T+W)
-    calc
-      _ = T*T-T*W+W*T-W*W := by noncomm_ring
-      _ = T*T+T*W-W*T-W*W := by rw [hTW.eq]; noncomm_ring
-      _ = _ := by noncomm_ring
-  have h2 : Commute (α*(T+W)) (β*(T-W)) := by
-    show α*(T+W)*(β*(T-W)) = β*(T-W)*(α*(T+W))
-    calc
-      _ = α*((T+W)*β)*(T-W) := by noncomm_ring
-      _ = α*(β*(T+W))*(T-W) := by rw [(hβ (T+W)).eq]
-      _ = (α*β)*((T+W)*(T-W)) := by noncomm_ring
-      _ = (β*α)*((T-W)*(T+W)) := by rw [(hα β).eq,h1.eq]
-      _ = β*(α*(T-W))*(T+W) := by noncomm_ring
-      _ = β*((T-W)*α)*(T+W) := by rw [(hα (T-W)).eq]
-      _ = _ := by noncomm_ring
-  exact (h2.sub_right (hd (α*(T+W))).symm).eq
 
 end Ring
 end Brent.Paper2.Spectral

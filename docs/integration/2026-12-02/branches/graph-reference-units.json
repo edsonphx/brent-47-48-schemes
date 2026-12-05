@@ -1,0 +1,26 @@
+{
+  "branch": "lean/graph-reference-units",
+  "source_tip": "857a448dab46bf57995ffa4e030a25b7fcfa0349",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "857a448dab46bf57995ffa4e030a25b7fcfa0349",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "already_merged_then_revised": 2,
+    "already_merged_exact": 3
+  },
+  "evidence_ids": [
+    "025-14",
+    "025-15",
+    "025-16",
+    "025-17",
+    "025-18"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "28e499a6978746193a5b489cf8456fea956d0506"
+}

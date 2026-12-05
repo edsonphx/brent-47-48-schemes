@@ -1,0 +1,25 @@
+{
+  "branch": "lean/formal-series-equivalence-production",
+  "source_tip": "329a73785f119b526420d76370dacb14219e7385",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "024-02",
+    "024-03",
+    "024-04",
+    "024-05",
+    "024-06"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

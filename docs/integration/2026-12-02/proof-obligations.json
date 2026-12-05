@@ -1,0 +1,74 @@
+{
+  "vertical_rank": {
+    "status": "closed_in_source_not_kernel_verified",
+    "proof": "RelativeVerticalRank.actual_vertical_nonzero : RelativeSourceJets.physicalJac.det \u2260 0 has no compatibility or hb hypotheses. Its reduced_det proof combines exact firstPivot and denominator-safe lowerReplay 2x2 binding certificates. The two lower first-column entries of the old full 3x3 hb interface are unnecessary for the determinant."
+  },
+  "chart_vertical_rank": {
+    "status": "closed_for_actual_pair_in_source_not_kernel_verified",
+    "proof": "RelativeSourceSections.actual_vertical_unit hc uses actual_vertical_binding and RelativeVerticalRank.chartVerticalJac_unit hc; the latter uses observation_pullback to identify the chart Jacobian with physicalJac. hc identifies the actual pair, and is supplied by the unconditional receiving theorem below."
+  },
+  "generic_compatibility": {
+    "status": "closed_in_source_not_kernel_verified",
+    "proof": "DPS48Closure.dps48_receiving_compatible has no hypotheses and applies MarkedDescentFinal.marked_receiving to ActualGraphCrossClosure.actual_cross_zeros 0 and ActualMarkedOddClosure.actual_odd_zeros 0. ActualPhysicalClosure.aggregate_compatible_of_receiving combines it with actual_donor_compatible. Hence RelativeSourceSections.actualCompatible can be instantiated without an open user-supplied commutator premise."
+  },
+  "old_hb_interfaces": {
+    "status": "conditional_general_interfaces_not_final_missing_obligations",
+    "proof": "RelativeSourceSections.vertical_unit_of_binding and RelativeSourceJets.physicalJac_nonzero retain explicit full 3x3 reduction hypotheses. The actual route proves the needed rank by the reduced block certificate instead; no need to invent full bindings for unnecessary entries."
+  },
+  "modular_scope_comments": "ActualAnchorVertical and ResidualOperatorAxiomAudit correctly limit their detached modular certificates. These comments do not override the stronger source theorems in RelativeVerticalRank and DPS48Closure.",
+  "evidence": [
+    {
+      "file": "lean/Brent/Paper2/Residual/RelativeVerticalRank.lean",
+      "commit": "5fbae6d7a57d2db685fa665afe0e2b7afcff1290",
+      "blob": "da2c07923f468f812cd41c4d4b27984885d4df7a"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/RelativeVerticalFirstRow.lean",
+      "commit": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "blob": "d7e9082d64e6c1841be7af586e1960282ce664d7"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/RelativeEvenDerivative.lean",
+      "commit": "7312d67acc2046844adb05c10077afd6354e55ad",
+      "blob": "7f828d78c7930b830c257836e218b5a0de07a95f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/RelativeSourceSections.lean",
+      "commit": "b31f2d7e1b1741db37bdb45522343107396eb088",
+      "blob": "034ed9b15c936f9ed845d64d3b5788826eb536e5"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/RelativeSourceJets.lean",
+      "commit": "413df14849ca205275e0d3c1377ff81031cbf266",
+      "blob": "6f13278da57f84b74f3b77394c580b016c538691"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualPhysicalClosure.lean",
+      "commit": "a0b88dcaffc672420aab8d1b5c9172d186d41a15",
+      "blob": "f2eb1304c6e6336b354802da1ae8994a44d5d341"
+    },
+    {
+      "file": "lean/Brent/Paper2/DPS48Closure.lean",
+      "commit": "05dc5279ae085491e74017cec288695fd5c82861",
+      "blob": "967236027529012ae006f4666c6505ac84e66ad1"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/ActualGraphCrossClosure.lean",
+      "commit": "19dbb827d3749952f4f4ae78c9ec674f361b5238",
+      "blob": "093a367c8cb45e5bfee412a5da03ee7aaab6e15c"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/ActualMarkedOddClosure.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "7ba1aac2f18cc4e55cfd1d5ffa29bbd95c992f93"
+    },
+    {
+      "file": "lean/Brent/Paper2/Nonlinear/GraphOddClosure.lean",
+      "commit": "8b7f93040e90170392dc94509adba592e1774b17",
+      "blob": "a7c621853c55b02604b557b88f3ba4ea5dbd86cc"
+    }
+  ],
+  "open_mathematical_obligations_identified": [],
+  "unperformed_release_obligation": "Lean elaboration, kernel verification and trust/axiom audit execution remain exclusively for the separate release workflow.",
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3"
+}
