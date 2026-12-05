@@ -11,6 +11,12 @@ import { spawnSync } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'lean/Brent/Paper2/Residual');
 const PRIME = 3943;
+const EXPECTED_GIT_BLOBS = {
+  'ActualAnchorInputData.lean': '1937d87a00a75b245b2d8e6e9ea797ff5dce2e00',
+  'ActualAnchorVertical.lean': 'b97c994e10db3dfe39d32b675294b7f2305c7dee',
+  'ActualAnchorSchurData.lean': '04852644db088a407047f47f54b4fa470a80cffc',
+  'ActualAnchorSchurComplement.lean': 'f871919dff114ac631c0d0df3382a63e5ec75e88',
+};
 const mod = x => ((x % PRIME) + PRIME) % PRIME;
 const requireThat = (condition, message) => {
   if (!condition) throw new Error(message);
@@ -18,9 +24,15 @@ const requireThat = (condition, message) => {
 
 function read(name) {
   const bytes = fs.readFileSync(path.join(DIR, name));
+  const gitBlobSha1 = crypto.createHash('sha1')
+    .update(Buffer.concat([Buffer.from('blob ' + bytes.length + '\0'), bytes]))
+    .digest('hex');
+  requireThat(gitBlobSha1 === EXPECTED_GIT_BLOBS[name],
+    'source blob changed for ' + name + ': ' + gitBlobSha1);
   return {
     text: bytes.toString('utf8'),
     sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    git_blob_sha1: gitBlobSha1,
   };
 }
 
@@ -253,6 +265,12 @@ function main() {
     schur_pivot: { shape: [4, 4], determinant: schurDet, expected: 1629 },
     normal_derivative: { row: 0, column: 2, value: normalDerivative, expected: 2831 },
     stored_witnesses: storedWitnesses,
+    source_git_blob_sha1: {
+      'ActualAnchorInputData.lean': input.git_blob_sha1,
+      'ActualAnchorVertical.lean': vertical.git_blob_sha1,
+      'ActualAnchorSchurData.lean': schurData.git_blob_sha1,
+      'ActualAnchorSchurComplement.lean': schurProof.git_blob_sha1,
+    },
     source_sha256: {
       'ActualAnchorInputData.lean': input.sha256,
       'ActualAnchorVertical.lean': vertical.sha256,
