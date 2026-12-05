@@ -1,4 +1,4 @@
-# FINITRIX — chunk-local original archive replay
+# Finite jet certificate — chunk-local original archive replay
 
 The old evaluator looks up a packed archive word independently for
 each coordinate of each nonzero-weight monomial. The new evaluator

@@ -3,7 +3,7 @@
 // Independent reconstruction through cubic order from original point and
 // linear source rows. No archive coefficient is used as a reconstruction
 // input: compare only after exact integer residual verification.
-// Usage: node verification/finitrix_independent_regeneration.cjs [2|3]
+// Usage: node verification/finite_jet_independent_regeneration.cjs [2|3]
 // This is evidence, not a trusted Lean oracle.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 async function reconstruct(read,maxDegree,report){

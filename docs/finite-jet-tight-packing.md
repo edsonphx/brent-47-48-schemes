@@ -1,4 +1,4 @@
-# FINITRIX — tighter signed-radix replay
+# Finite jet certificate — tighter signed-radix replay
 
 The independent archive replay previously packed 4096 tensor coordinates
 with radix 2^160. The new checker uses radix 2^60, checking the following

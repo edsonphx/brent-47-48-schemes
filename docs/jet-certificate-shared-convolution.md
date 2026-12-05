@@ -1,4 +1,4 @@
-# JETRIX/FINITRIX: exact shared homogeneous convolution
+# Sixth-order jet certificates: exact shared homogeneous convolution
 
 The positive-degree checker now uses the same seven V-W convolution
 coefficients for every output degree. The coefficients are constructed

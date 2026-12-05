@@ -1,4 +1,4 @@
-# FINITRIX — item 46 source closure candidate
+# Finite jet certificate — item 46 source closure candidate
 
 Original verifier: `verification/dps48_local.py` (`sixth_jet`).
 Source archive references: `inputs.npz` (b00224274744026baf7c77c0269a24f91e623108),

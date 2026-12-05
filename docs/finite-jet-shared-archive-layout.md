@@ -1,4 +1,4 @@
-# FINITRIX — shared row selection and total archive access
+# Finite jet certificate — shared row selection and total archive access
 
 Previously the chunk decoder selected the original archive row for each
 of six chunks, repeating the support and weight setup. The replay now
