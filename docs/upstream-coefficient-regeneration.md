@@ -80,3 +80,76 @@ upstream coefficient chain, but exhaustive literal publisher
 correspondence is not asserted by this checkpoint.
 
 No Lean build, CI dispatch, new branch, or paid Cloud job was performed.
+
+
+## Successor checkpoint — selected correction, eta and ambient source
+
+Reviewed revision: `4eb6f74ca9a508bd0f6521bcc9804676fb7643cf`.
+
+The preceding selected-correction limitation is superseded by executed
+exact arithmetic. Both rows and both columns now pass. The original graph
+and source coefficients determine the forcing and the triangular equations;
+no archived executable, interpolation or specialization is used.
+
+| Stage | Executed result |
+| --- | --- |
+| Selected graph coefficient checks | 44 |
+| Complete forcing polynomials | 4, with 2,380,296 regenerated monomials |
+| Archived selected coefficient files | 28 exact comparisons |
+| Selected Y rational numerators | 16/16, 18,204 monomials |
+| Full triangular polynomial identities | 4/4 |
+| Graph mixing fractions | 4/4 |
+| Eta rational numerators at original denominator normalization | 16/16, 22,316 monomials |
+| Trace-free donor slots | 4/4 |
+| Exact byte comparisons to three downstream archive copies | 12/12 |
+
+The regenerated eta numerator/denominator pairs coincide with the exact
+files consumed by the donor-division and four-slot provenance archives.
+In particular the four eta-original files, already compared with the
+Lean source in source-coefficient-correspondence.md, are byte-identical
+to the corresponding upstream outputs. All 16 denominators are nonzero
+and their archived normalization is retained.
+
+The previously missing original line-incidence chart was recovered from
+the authenticated nested ambient source ZIP. Fresh rational reconstruction
+solves 45 triangular substitutions, verifies 192 line coordinates,
+48 original shared groups, all 96 generic incidences and 192 exterior
+line IDs. A separate exact comparison of the three original generic core
+subspace matrices matches all 384 embedding entries, 24 pivots, all 32
+exterior weights, and the 96 exterior normalization factors. All 2,304
+original sparse marked factor coordinates are reconstructed. The generic
+core-subspace and weight choices themselves are read from the authenticated
+external certificate, not independently derived.
+
+The small Lean module `Archive/Ambient/RecoveredInventory.lean` binds
+the recovered original incidence, exterior/core labels, line IDs and
+pivots to the existing Lean certificates without an assumed premise.
+`lean/AmbientArchiveProvenanceAudit.lean` provides eight focused axiom
+entrypoints. No existing heavy production certificate was changed.
+
+Reproducers, exact executed Git blobs and receipts (paths in verification/):
+
+| Script | Executed Git blob | Receipt |
+| --- | --- | --- |
+| verify_four_slot_correction.py | b2850527f2277f6b7612e14b070a3cf1dd74c431 | selected_correction_regeneration_receipt.json |
+| verify_eta_coefficients.py | 6b37a0c3c034605a4e74b6186e453ff7c5038d48 | eta_regeneration_receipt.json |
+| verify_eta_archive_chain.py | 0422fad923547da4999d8f4c3e005ee3eac27f57 | eta_archive_chain_receipt.json |
+| verify_incidence_archive.py | 85e75a55d3c5c68947dfc78dbf1fa72d491b9319 | incidence_regeneration_receipt.json |
+| verify_ambient_source.py | 56034ead5e28f0db5d3a95958d1210825f55e12a | ambient_source_binding_receipt.json |
+
+For the selected correction, invoke the script separately with row 0 and
+row 1. For eta and the archive-chain comparison use only the bundle path.
+The incidence and ambient checkers accept the bundle path and a checkout
+containing the pinned Lean blobs. All five committed scripts were compared
+against the executed Git blob hashes. Arithmetic mismatches: zero.
+
+Scope decision: the specific selected forcing/Y/eta gap in item 53 is
+now discharged as independent exact reconstruction from the authenticated
+and previously regenerated source inputs. This is not a claim that every
+historical coefficient table and witness choice in the manuscript was
+independently derived. Item 43 gains the original incidence, embedding,
+weight and eta provenance. Exhaustive higher-order jet archive comparison
+and the remaining full publication-wide source inventory still require
+verification. Item 3 remains blocked on the original exhaustive Kauers
+snapshot. All final kernel and trust gates remain pending; no Lean,
+CI, paid Cloud job or archived verifier was run.
