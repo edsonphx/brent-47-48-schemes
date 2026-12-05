@@ -148,22 +148,24 @@ open Brent.PackedRank Brent.Paper2.RankWitness
 /-- Compressed witness representation, with bounded lookup. No supplied
 array is accepted until all replay and triangular-pivot checks hold. -/
 structure MinorWitness where
-  vars : Array (Fin 576)
-  eqs : Array (Fin 4096)
-  rows : Array Row
-  ops : Array (Nat × Nat)
-  selected : Array (Fin 551)
-  coverage : Array (Option (Fin 551))
+  -- The generator provides bounded, index-addressed chunks rather than
+  -- one array rebuilt at every kernel lookup.
+  vars : Fin 551 → Fin 576
+  eqs : Fin 551 → Fin 4096
+  rows : Fin 551 → Row
+  ops : Fin 551 → Nat × Nat
+  selected : Fin 551 → Fin 551
+  coverage : Fin 551 → Option (Fin 551)
 
-def MinorWitness.var (w : MinorWitness) (j : Fin 551) := w.vars.getD j.val 0
-def MinorWitness.eqn (w : MinorWitness) (j : Fin 551) := w.eqs.getD j.val 0
+def MinorWitness.var (w : MinorWitness) (j : Fin 551) := w.vars j
+def MinorWitness.eqn (w : MinorWitness) (j : Fin 551) := w.eqs j
 
 def MinorWitness.trace (w : MinorWitness) : Trace 551 551 551 where
-  reduced j := w.rows.getD j.val zero
-  operations j := let p := w.ops.getD j.val (0,0); decodeOps p.1 p.2
-  select j := w.selected.getD j.val 0
+  reduced := w.rows
+  operations j := let p := w.ops j; decodeOps p.1 p.2
+  select := w.selected
   pivot j := ⟨550-j.val,by omega⟩
-  cover j := w.coverage.getD j.val none
+  cover := w.coverage
 
 def MinorWitness.original (w : MinorWitness) (i : Fin 2) (c : Fin 4) :=
   minorOriginal i c w.var w.eqn
