@@ -1,4 +1,5 @@
 import Brent.Paper2.Nonlinear.DonorPackedFlat
+import Brent.Paper2.Nonlinear.DonorPackedTight
 
 /-! Global two-pass replay. First intern all physical roots under the
 coefficient-bound algebra. Then choose one common radix, replay all
@@ -16,29 +17,30 @@ set_option Elab.async false
 structure Summary where
   mass : ℤ
   peak : ℤ
-  profile : S
+  profile : DonorPackedTight.Frame DonorPackedTight.Bounds
   content : ℤ
   box : Box
 
 def ofTree (t : Tree) : Summary :=
   ⟨DonorPackedTree.mass t, DonorPackedSlice.uniformPeak t,
-    DonorPackedSlice.profile t, DonorPackedContent.content t,
+    DonorPackedTight.profile t, DonorPackedContent.content t,
     DonorPackedTree.box t⟩
 
 def leaf (p : S) : Summary :=
   ⟨l1 p, DonorPackedSlice.peak p,
-    DonorSparseInteger.normalize (p.map DonorPackedSlice.projectTerm),
+    DonorPackedTight.leafProfile p,
     DonorPackedContent.leafContent p, DonorPackedTree.leafBox p⟩
 
 def add (a b : Summary) : Summary :=
   ⟨a.mass + b.mass, a.peak + b.peak,
-    DonorSparseInteger.mergeAdd a.profile b.profile,
+    DonorPackedTight.addFrame DonorPackedTight.Bounds.add a.profile b.profile,
     (Int.gcd a.content b.content : ℤ),
     DonorPackedTree.join a.box b.box⟩
 
 def mul (a b : Summary) : Summary :=
   ⟨a.mass * b.mass, min (a.mass * b.peak) (a.peak * b.mass),
-    DonorSparseInteger.mul a.profile b.profile, a.content * b.content,
+    DonorPackedTight.mulFrame DonorPackedTight.Bounds.add DonorPackedTight.Bounds.mul
+      a.profile b.profile, a.content * b.content,
     DonorPackedTree.productBox a.box b.box⟩
 
 def summaries : DonorPackedFlat.Algebra Summary :=
@@ -90,7 +92,11 @@ theorem sharedPacked_sound (bits : Nat) (ts : List Tree) :
   | cons t ts ih => simp only [List.map_cons, DonorPackedFlat.fold_packing, ih]
 
 def Summary.bound (s : Summary) : ℤ :=
-  min s.peak (DonorPackedSlice.peak s.profile)
+  min s.peak (DonorPackedTight.peak s.profile)
+
+theorem bound_sound (t : Tree) (d : E) :
+    |(formal (DonorPackedTree.raw t)).coeff d| ≤ (ofTree t).bound := by
+  exact le_min (DonorPackedSlice.uniformPeak_sound t d) (DonorPackedTight.bound_sound t d)
 
 def Summary.positiveContent (s : Summary) : ℤ :=
   if 0 < s.content then s.content else 1
@@ -114,11 +120,11 @@ theorem checkAt_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     DonorPackedTree.evaluate x t = 0 := by
   let B : ℤ := 2^bits
   have hh : (1 < B ∧ 0 < DonorPackedContent.positiveContent t ∧
-      DonorPackedSlice.bound t < DonorPackedContent.positiveContent t * B ∧
+      (ofTree t).bound < DonorPackedContent.positiveContent t * B ∧
       WidthOK (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi) ∧
       (DonorPackedTree.packed B t).value = 0 := by
-    simpa [checkAt, ofTree, Summary.bound, Summary.positiveContent,
-      DonorPackedContent.positiveContent, DonorPackedSlice.bound,
+    simpa [checkAt, ofTree, Summary.positiveContent,
+      DonorPackedContent.positiveContent,
       Bool.and_eq_true, DonorPackedTree.packedBits_eq, B] using h
   have hz : MvPolynomial.eval₂Hom (RingHom.id ℤ) (coordinates B)
       (formal (DonorPackedTree.raw t)) = 0 := by
@@ -131,7 +137,7 @@ theorem checkAt_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     hh.1.1 hh.1.2.1 (DonorPackedTree.box t).lo (DonorPackedTree.box t).hi
     hh.1.2.2.2 (DonorPackedTree.support_in_box t)
     (fun d _ => DonorPackedContent.coeff_dvd t d)
-    (fun d _ => (DonorPackedSlice.bound_sound t d).trans_lt hh.1.2.2.1) hz
+    (fun d _ => (bound_sound t d).trans_lt hh.1.2.2.1) hz
   have he := congrArg (MvPolynomial.eval₂Hom (Int.castRingHom R) x) hf
   simpa only [eval_formal, DonorPackedTree.evaluate_raw, map_zero] using he
 
