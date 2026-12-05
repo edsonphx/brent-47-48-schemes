@@ -1,0 +1,5 @@
+# AT47 primary source binding
+
+Independently fetched the original DeepMind archive at pinned commit `1949163da3bef7e3eb268a3ac015fd1c2dbfc767`. Its SHA-256 equals the existing verification/inputs.json pin: `70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da`. ZIP member `4,4,4.npy` decompressed to 18176 bytes, with matching CRC-32 and SHA-256 `dbb26eb19bc009a311bb69d9b10b5f33c2dd0e1f40e7e92301c9a47b2a602fd0`. The NPY header records C-order little-endian signed 64-bit values of shape (3,16,47). All coefficients are binary.
+
+After transposing the output factor only, every one of the 2,256 ordered coordinates matches the existing Lean AT47 table exactly. All 4,096 binary Brent equations independently passed. No term permutation or vertex change is needed. `AT47Source.table_binding` is a new uncompiled Lean candidate, supported by 141 original cyclic masks and a separate reproducible source replay script using only Python's standard library. This result and the preceding KM47 binding authenticate the original public representative inputs, not the external Kauers directory census or any unavailable Tomar archive member.

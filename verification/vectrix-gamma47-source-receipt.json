@@ -1,0 +1,17 @@
+{
+  "source_url": "https://raw.githubusercontent.com/big-brain-zaru/FastMatrixF2/5fd32f680acf2a7708ea6a2d40d10f7e7537957c/results/records/gamma47_B_rank47.json",
+  "source_sha256": "9433454d1178fe0314bf623b127fc9dd3f1a31ffb093cc64f5edc324437d858b",
+  "source_git_blob": "6f9766cf4780347deca618bbbbd52be70c31f682",
+  "source_bytes": 2701,
+  "lean_table_git_blob": "bc1acf4ea9a80fe9823483cc7b4611d685d96e68",
+  "ordered_terms": 47,
+  "literal_masks": 141,
+  "coefficients": 2256,
+  "brent_equations": 4096,
+  "third_factor_transposed": true,
+  "term_permutation": "identity",
+  "negative_control_coordinate_errors": 180,
+  "negative_control_tensor_errors": 96,
+  "replay": "independent exact JavaScript JSON parse, SHA-256 of base64 source bytes (prior call), and arithmetic",
+  "lean_kernel_receipt": false
+}

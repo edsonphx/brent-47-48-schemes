@@ -2653,5 +2653,22 @@
       "FerroxRankFingerprintAudit",
       "FerroxActualSymmetryAudit"
     ]
+  },
+  {
+    "name": "vectrix-binary-source-provenance",
+    "targets": [
+      "Brent.Paper2.Vectrix.TomarAppendix.AT47",
+      "Brent.Paper2.Vectrix.TomarAppendix.KM47",
+      "Brent.Paper2.Vectrix.TomarAppendix.C3",
+      "Brent.Paper2.Vectrix.TomarAppendix.C4",
+      "Brent.Paper2.Vectrix.TomarAppendix.C5",
+      "Brent.Paper2.Vectrix.Gamma47BSource"
+    ],
+    "audits": [
+      "VectrixBinaryProvenanceAudit",
+      "VectrixAT47SourceAudit",
+      "VectrixKM47SourceAudit",
+      "VectrixGamma47BSourceAudit"
+    ]
   }
 ]

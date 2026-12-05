@@ -1,0 +1,16 @@
+{
+  "source_url": "https://raw.githubusercontent.com/jakobmoosbauer/flips/e31a0a0f0d2577cee5da047ca7dcae0c61992e40/solutions/444-47-mod2.exp",
+  "source_sha256": "3f7d141d494a93fd4a674bae2a31e96e413a8eaa05a224d986afd98641e8051e",
+  "source_git_blob": "71d7ebf63d609ff8d441ca313a5ad83e889206ac",
+  "source_bytes": 2990,
+  "lean_table_git_blob": "20055198a985a458a202bb617d70accef92b7cc3",
+  "ordered_terms": 47,
+  "literal_masks": 141,
+  "coefficients": 2256,
+  "brent_equations": 4096,
+  "third_factor_transposed": true,
+  "term_permutation": "identity",
+  "replay": "independent exact JavaScript arithmetic and SHA-256 from GitHub base64 bytes",
+  "lean_kernel_receipt": false,
+  "scope": "single public KM47 representative; not exhaustive Kauers catalogue authentication"
+}
