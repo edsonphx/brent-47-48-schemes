@@ -67,24 +67,24 @@ theorem complement_rejected :
 end Brent.Paper2.Nonlinear.DonorPackedControls
 
 open Brent.Paper2.Nonlinear
-#print axioms DonorPackedSoundness.key_injective_box
-#print axioms DonorPackedSlice.bound_sound
-#print axioms DonorPackedContent.coeff_dvd
-#print axioms DonorPackedContent.zero_of_packed_content
-#print axioms DonorPackedContent.evaluate_zero_of_check
-#print axioms DonorPackedDag.lookup_sound
-#print axioms DonorPackedDag.replay_sound
-#print axioms DonorPackedFrame.checkSlotsMemo_sound
-#print axioms DonorPackedFrame.equal_of_checkWithSlots
-#print axioms DonorPackedInventory.slot_count
-#print axioms DonorPackedInventory.slot_unique
-#print axioms DonorPackedControls.slice_improves_mass
-#print axioms DonorPackedControls.content_reduces_radix
-#print axioms DonorPackedControls.positive_control
-#print axioms DonorPackedControls.negative_control
-#print axioms DonorPackedControls.mixed_radix_collision_rejected
-#print axioms DonorPackedControls.memo_positive
-#print axioms DonorPackedControls.memo_reuses_root
-#print axioms DonorPackedControls.memo_hash_collision_rejected
-#print axioms DonorPackedControls.source_positive
-#print axioms DonorPackedControls.complement_rejected
+#print axioms Brent.Paper2.Nonlinear.DonorPackedSoundness.key_injective_box
+#print axioms Brent.Paper2.Nonlinear.DonorPackedSlice.bound_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedContent.coeff_dvd
+#print axioms Brent.Paper2.Nonlinear.DonorPackedContent.zero_of_packed_content
+#print axioms Brent.Paper2.Nonlinear.DonorPackedContent.evaluate_zero_of_check
+#print axioms Brent.Paper2.Nonlinear.DonorPackedDag.lookup_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedDag.replay_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedFrame.checkSlotsMemo_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedFrame.equal_of_checkWithSlots
+#print axioms Brent.Paper2.Nonlinear.DonorPackedInventory.slot_count
+#print axioms Brent.Paper2.Nonlinear.DonorPackedInventory.slot_unique
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.slice_improves_mass
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.content_reduces_radix
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.positive_control
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.negative_control
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.mixed_radix_collision_rejected
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.memo_positive
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.memo_reuses_root
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.memo_hash_collision_rejected
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.source_positive
+#print axioms Brent.Paper2.Nonlinear.DonorPackedControls.complement_rejected
