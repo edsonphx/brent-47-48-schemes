@@ -38,6 +38,16 @@ theorem idealAt_map :
   funext e
   exact IntegralConsequences.eqAt_map f q e
 
+theorem idealAt_map_comp
+    (f : A →+* B) (g : A →+* D) (u : B →+* D)
+    (hu : u.comp f = g) (q : Decomposition A Vertex Term48) :
+    (idealAt (q.map f)).map (MvPowerSeries.map u) = idealAt (q.map g) := by
+  rw [idealAt_map]
+  have hq : (q.map f).map u = q.map g := by
+    apply Decomposition.eq_of_components <;>
+      funext s a <;> simp [Decomposition.map, Function.comp_def, hu]
+  rw [hq]
+
 /-- The exact finite quotient comparison for the centered Brent chart.
 At order n the source remembers both the coefficient ideal (c^n) and
 the variable ideal (X)^n; the target retains the actual reduced Brent
@@ -113,12 +123,8 @@ theorem centeredFiniteComparison_compatible
     (c : A) {m n : Nat} (h : m ≤ n)
     (hc_n : RingHom.ker f = Ideal.span {c^n})
     (hc_m : RingHom.ker g = Ideal.span {c^m}) :
-    (centeredTransition u (q.map f) (q.map g) h (by
-        rw [idealAt_map]
-        have hq : (q.map f).map u = q.map g := by
-          apply Decomposition.eq_of_components <;>
-            funext s a <;> simp [Decomposition.map, Function.comp_def, hu]
-        rw [hq])) .comp
+    (centeredTransition u (q.map f) (q.map g) h
+      (idealAt_map_comp f g u hu q)).comp
         (centeredFiniteComparison f hf q c n hc_n).toRingHom =
       (centeredFiniteComparison g hg q c m hc_m).toRingHom.comp
         (rectangleTransition q c h) := by
@@ -180,21 +186,14 @@ theorem actual_three_centered_finite_compatible
         (PrimePowerCoefficientComparison.localReduction 3 (n+1)))
       (Integral.dpsR0.map
         (PrimePowerCoefficientComparison.localReduction 3 (m+1)))
-      (Nat.add_le_add_right h 1) (by
-        rw [idealAt_map]
-        have hq :
-            (Integral.dpsR0.map
-              (PrimePowerCoefficientComparison.localReduction 3 (n+1))).map
-                (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
-                  (ZMod (3^(m+1)))) =
-              Integral.dpsR0.map
-                (PrimePowerCoefficientComparison.localReduction 3 (m+1)) := by
-          apply Decomposition.eq_of_components <;>
-            funext s a <;>
-            simp [Decomposition.map, Function.comp_def,
-              PrimePowerCoefficientComparison.localReduction_compatible,
-              Nat.add_le_add_right]
-        rw [hq]) .comp
+      (Nat.add_le_add_right h 1)
+      (idealAt_map_comp
+        (PrimePowerCoefficientComparison.localReduction 3 (n+1))
+        (PrimePowerCoefficientComparison.localReduction 3 (m+1))
+        (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
+          (ZMod (3^(m+1))))
+        (PrimePowerCoefficientComparison.localReduction_compatible 3
+          (Nat.add_le_add_right h 1)) Integral.dpsR0) .comp
       (centeredFiniteComparison
         (PrimePowerCoefficientComparison.localReduction 3 (n+1))
         (PrimePowerCoefficientComparison.localReduction_surjective 3 (n+1))
