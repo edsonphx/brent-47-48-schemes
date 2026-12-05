@@ -187,7 +187,7 @@ theorem actual_three_centered_finite_compatible
       (Integral.dpsR0.map
         (PrimePowerCoefficientComparison.localReduction 3 (m+1)))
       (Nat.add_le_add_right h 1)
-      (idealAt_map_comp
+      (le_of_eq (idealAt_map_comp
         (PrimePowerCoefficientComparison.localReduction 3 (n+1))
         (PrimePowerCoefficientComparison.localReduction 3 (m+1))
         (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
