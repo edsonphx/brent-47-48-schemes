@@ -20,24 +20,33 @@ completed kernel receipt.
 
 ## Original x47/ catalogue
 
-The captured inventory contains 99,101 expression files and four
-unordered canonical tables, with populations 52,319 KM47, 1,768 AT47,
-26,413 AT47 and 18,601 KM47. All four actual symmetry witnesses are
-encoded in CatalogueSnapshot.lean. The concrete normalized inventory,
-its coverage theorem and no-lift corollary are implemented, as is the
-general theorem for arbitrary genuine term-order permutations. The
-large, already generated Lean-only original-order payload must still
-be incorporated in the PR tree; a theorem over the normalized inventory
-alone does not prove that every original file is bound to its index.
-Historical archive receipts document the exact independent file replay,
-but do not discharge this Lean data-publication obligation.
+The complete owner-supplied downloaded snapshot contains 99,101 x47
+expression files and four unordered canonical tables, with populations
+52,319 KM47, 1,768 AT47, 26,413 AT47 and 18,601 KM47.
+The original-order Lean data and snapshot definitions were published
+in commit ae00dea1f06d4019aef8320a1f7105b360bebab1.
+The data file contains 4,659,026 bytes (Git blob
+`d30002bcd57137067b0c1cd4b9ac87d8f6880865`).
+All four canonical symmetry witnesses, the normalized inventory, the
+original-order permutation decoder and the concrete indexed coverage,
+integral geometry and no-lift theorems are implemented. The existing
+KauersCatalogueCoverageAudit and closure group include both new modules.
 
-## Trust boundary
+## Evidence and disposition
 
-The mathematical code depends only on Lean declarations and literal
-certificate data; no external interpreter is in the proof chain. The
-captured directory listings match the inventory; the download disabled
-TLS validation, so upstream authentication is a separate external
-provenance limitation. The final exact-head kernel and transitive axiom
-checks remain part of the existing cloud pipeline. No new computation,
-compilation or cache mutation was performed in this source-edit step.
+The preserved snapshot receipt records 273 captured directory listings,
+99,120 expression files in both catalogues, zero missing or extra files
+relative to those listings, all ZIP CRC checks, 19 matching historical
+file hashes and 4,658,640 exact term bindings. The archive is pinned by
+SHA-256 in verification/kauers-catalogue-snapshot-receipt.json.
+The published mathematical coverage refers to this identified snapshot;
+the historical receipt is preserved unchanged as evidence of the
+original acquisition and comparison scope. No stronger claim about the
+publisher's server identity is necessary for the mathematical result
+on these concrete tables.
+
+Item 3 is complete at the source-implementation level. No remaining
+catalogue data-publication or Lean-writing task is identified. Final
+kernel acceptance and transitive axiom checks belong to items 54–56.
+No new runner, computation, compilation, CI dispatch or cache mutation
+was performed in this documentation update.
