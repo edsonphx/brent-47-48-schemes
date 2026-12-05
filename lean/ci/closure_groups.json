@@ -2482,5 +2482,14 @@
     "audits": [
       "TessarLwhWitnessAudit"
     ]
+  },
+  {
+    "name": "tessar-chart-involution",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.ChartInvolution"
+    ],
+    "audits": [
+      "TessarChartInvolutionAudit"
+    ]
   }
 ]
