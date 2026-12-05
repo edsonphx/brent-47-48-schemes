@@ -221,15 +221,15 @@ theorem rectangular_cofinal {R : Type*} [CommRing R] (I J : Ideal R) (n : Nat) :
 
 /-- Compatibility of the inverse finite polynomial/series comparison. -/
 theorem finiteEquivOf_symm_compatible (K : Nat → Ideal P)
-    {m n : Nat} (h : m ≤ n) :
+    (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
     (Ideal.Quotient.factor
       (show seriesIdealOf K n ≤ seriesIdealOf K m from
-        sup_le_sup (Ideal.map_mono le_rfl) (Ideal.pow_le_pow_right h))).comp
+        sup_le_sup (Ideal.map_mono (hK h)) (Ideal.pow_le_pow_right h))).comp
         (finiteEquivOf K n).symm.toRingHom =
       (finiteEquivOf K m).symm.toRingHom.comp
         (Ideal.Quotient.factor
           (show polynomialIdealOf K n ≤ polynomialIdealOf K m from
-            sup_le_sup le_rfl (Ideal.pow_le_pow_right h))) := by
+            sup_le_sup (hK h) (Ideal.pow_le_pow_right h))) := by
   apply RingHom.ext
   intro x
   have hfin := congrArg (fun k => k ((finiteEquivOf K n).symm x))
@@ -238,10 +238,10 @@ theorem finiteEquivOf_symm_compatible (K : Nat → Ideal P)
       (finiteEquivOf K m).symm
           (Ideal.Quotient.factor
             (show polynomialIdealOf K n ≤ polynomialIdealOf K m from
-              sup_le_sup le_rfl (Ideal.pow_le_pow_right h)) x) =
+              sup_le_sup (hK h) (Ideal.pow_le_pow_right h)) x) =
         Ideal.Quotient.factor
           (show seriesIdealOf K n ≤ seriesIdealOf K m from
-            sup_le_sup (Ideal.map_mono le_rfl) (Ideal.pow_le_pow_right h))
+            sup_le_sup (Ideal.map_mono (hK h)) (Ideal.pow_le_pow_right h))
           ((finiteEquivOf K n).symm x) := by
     simpa using congrArg (fun y => (finiteEquivOf K m).symm y) hfin
   exact hfin'.symm
