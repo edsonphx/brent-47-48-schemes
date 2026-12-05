@@ -75,7 +75,8 @@ theorem eval_map {R S : Type*} [CommRing R] [CommRing S]
 theorem numerator_map {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (i j : Fin 4) (t : R) :
     (numerator i j t).map f = numerator i j (f t) := by
-  apply Decomposition.eq_of_components <;> funext s a
+  simp only [Decomposition.map,numerator,Decomposition.mk.injEq]
+  refine ⟨?_,?_,?_⟩ <;> funext s a
   · exact eval_map f t ((chart j).u a (support i s))
   · exact eval_map f t ((chart j).v a (support i s))
   · exact eval_map f t ((chart j).w a (support i s))
