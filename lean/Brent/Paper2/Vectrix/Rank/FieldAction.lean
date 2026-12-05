@@ -128,7 +128,8 @@ theorem rotate_solves (r : Fin 3) (d : Dec R) (hd : d.Solves) :
 theorem rotate_inverse (r : Fin 3) (d : Dec R) : rotate (-r) (rotate r d) = d := by
   apply cyc_injective
   funext s m
-  rw [rotate_cyc,rotate_cyc,neg_add_cancel_right]
+  rw [rotate_cyc,rotate_cyc]
+  simp [add_assoc]
 
 theorem rotate_solves_iff (r : Fin 3) (d : Dec R) :
     (rotate r d).Solves ↔ d.Solves := by
@@ -293,7 +294,9 @@ theorem moveLinear_cyc (G : Fin 3 → (Mat K)ˣ) (l : Term48 → Fin 3 → Kˣ)
       (l (σ.symm s) m : K) • ((G m : Mat K) *
         cyc (ofCoords v) (σ.symm s) (m+r) * (↑((G (m+1))⁻¹) : Mat K)) := by
   change coordCyc (moveLinear G l σ r v) s m = _
-  simp [moveLinear,LinearEquiv.trans_apply,termLinear,gaugeLinear,gauge,shiftLinear,coordCyc]
+  change coordCyc (coordCyc.symm (termLinear σ (gaugeLinear G l (shiftLinear r (coordCyc v))))) s m = _
+  rw [LinearEquiv.apply_symm_apply]
+  rfl
 
 end Linear
 end Brent.Paper2.Vectrix.FieldAction
