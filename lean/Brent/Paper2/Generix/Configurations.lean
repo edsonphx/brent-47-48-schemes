@@ -4,6 +4,7 @@ import Brent.Paper2.Early.Helios.Chart3Data
 import Brent.Paper2.Early.Helios.Chart4Data
 import Brent.Paper2.Jacobian
 import Brent.EmbeddingDimension
+import Brent.FamilyTangents
 import Brent.Census.Minors
 import Brent.Paper2.Residual.ModularMinor
 import Mathlib.Algebra.Field.ZMod
@@ -74,14 +75,10 @@ theorem eval_map {R S : Type*} [CommRing R] [CommRing S]
 theorem numerator_map {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (i j : Fin 4) (t : R) :
     (numerator i j t).map f = numerator i j (f t) := by
-  cases h : numerator i j t
-  -- Componentwise equality avoids unfolding the archived data.
-  congr 1
-  all_goals
-    first
-    | funext s a
-      simp [Decomposition.map, numerator, ← h, eval_map]
-    | simp [Decomposition.map, numerator, ← h, eval_map]
+  apply Decomposition.eq_of_components <;> funext s a
+  · exact eval_map f t ((chart j).u a (support i s))
+  · exact eval_map f t ((chart j).v a (support i s))
+  · exact eval_map f t ((chart j).w a (support i s))
 
 theorem minor_map {R S : Type*} [CommRing R] [CommRing S]
     (f : R →+* S) (i j : Fin 4) (t : R)
