@@ -50,7 +50,7 @@ def proj (F : CofinalFiltration I) (n : Nat) :
     AdicCompletion I R →+* (R ⧸ F.level n) :=
   (Ideal.Quotient.factor (F.lower n)).comp (AdicCompletion.evalₐ I (n+n)).toRingHom
 
-theorem proj_mk (F : CofinalFiltration I) (n : Nat) (a : AdicCauchySequence I R) :
+theorem proj_mk (F : CofinalFiltration I) (n : Nat) (a : AdicCompletion.AdicCauchySequence I R) :
     F.proj n (AdicCompletion.mk I R a) =
       Ideal.Quotient.mk (F.level n) (a.val (n+n)) := by
   change Ideal.Quotient.factor (F.lower n)
@@ -115,7 +115,8 @@ def transfer (he : Compatible F G e) : AdicCompletion I R →+* AdicCompletion J
 
 theorem transfer_spec (he : Compatible F G e) (n : Nat) (x : AdicCompletion I R) :
     AdicCompletion.evalₐ J n (transfer F G e he x) = transferLevel F G e n x :=
-  AdicCompletion.evalₐ_liftRingHom J _ _ n x
+  AdicCompletion.evalₐ_liftRingHom J (transferLevel F G e)
+    (transferLevel_compatible F G e he) n x
 
 theorem transfer_proj (he : Compatible F G e) (n : Nat) (x : AdicCompletion I R) :
     G.proj n (transfer F G e he x) = e n (F.proj n x) := by
@@ -145,6 +146,8 @@ def completionEquiv (he : Compatible F G e) :
     left_inv := transfer_inverse F G e he
     right_inv := by
       intro x
+      change transfer F G e he
+        (transfer G F (fun n => (e n).symm) (compatible_symm F G e he) x) = x
       apply G.proj_separates
       intro n
       rw [transfer_proj,transfer_proj,RingEquiv.apply_symm_apply] }
