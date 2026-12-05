@@ -1,5 +1,5 @@
-import Brent.Paper2.Caldrix.External.Projection
-import Brent.Paper2.Caldrix.External.QuarterBasis
+import Brent.Paper2.Caldrix.External.FastProjection
+import Brent.Paper2.Caldrix.External.QuarterTransposeBinding
 
 /-! Eighteen independent stationary-quartet projection certificates.
 The supplied trace data are checked against the packed gauge basis. -/
@@ -19,7 +19,8 @@ private def w0 : ProjectionWitness where
 
 private theorem rank0 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 0 ∅)).rank := by
-  refine w0.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w0.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -35,7 +36,8 @@ private def w1 : ProjectionWitness where
 
 private theorem rank1 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 1 ∅)).rank := by
-  refine w1.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w1.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -51,7 +53,8 @@ private def w2 : ProjectionWitness where
 
 private theorem rank2 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 2 ∅)).rank := by
-  refine w2.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w2.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -67,7 +70,8 @@ private def w3 : ProjectionWitness where
 
 private theorem rank3 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 3 ∅)).rank := by
-  refine w3.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w3.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -83,7 +87,8 @@ private def w4 : ProjectionWitness where
 
 private theorem rank4 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 4 ∅)).rank := by
-  refine w4.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w4.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -99,7 +104,8 @@ private def w5 : ProjectionWitness where
 
 private theorem rank5 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 5 ∅)).rank := by
-  refine w5.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w5.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -115,7 +121,8 @@ private def w6 : ProjectionWitness where
 
 private theorem rank6 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 6 ∅)).rank := by
-  refine w6.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w6.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -131,7 +138,8 @@ private def w7 : ProjectionWitness where
 
 private theorem rank7 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 7 ∅)).rank := by
-  refine w7.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w7.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -147,7 +155,8 @@ private def w8 : ProjectionWitness where
 
 private theorem rank8 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 8 ∅)).rank := by
-  refine w8.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w8.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -163,7 +172,8 @@ private def w9 : ProjectionWitness where
 
 private theorem rank9 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 9 ∅)).rank := by
-  refine w9.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w9.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -179,7 +189,8 @@ private def w10 : ProjectionWitness where
 
 private theorem rank10 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 10 ∅)).rank := by
-  refine w10.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w10.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -195,7 +206,8 @@ private def w11 : ProjectionWitness where
 
 private theorem rank11 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 11 ∅)).rank := by
-  refine w11.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w11.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -211,7 +223,8 @@ private def w12 : ProjectionWitness where
 
 private theorem rank12 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 12 ∅)).rank := by
-  refine w12.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w12.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -227,7 +240,8 @@ private def w13 : ProjectionWitness where
 
 private theorem rank13 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 13 ∅)).rank := by
-  refine w13.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w13.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -243,7 +257,8 @@ private def w14 : ProjectionWitness where
 
 private theorem rank14 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 14 ∅)).rank := by
-  refine w14.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w14.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -259,7 +274,8 @@ private def w15 : ProjectionWitness where
 
 private theorem rank15 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 15 ∅)).rank := by
-  refine w15.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w15.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -275,7 +291,8 @@ private def w16 : ProjectionWitness where
 
 private theorem rank16 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 16 ∅)).rank := by
-  refine w16.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w16.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
@@ -291,7 +308,8 @@ private def w17 : ProjectionWitness where
 
 private theorem rank17 :
     51 ≤ (projection QuarterBasis.vector ((quartets 0).getD 17 ∅)).rank := by
-  refine w17.rank_ge _ _ (by decide +kernel) ?_ (by decide +kernel)
+  refine w17.rank_ge_fast _ _ QuarterKernel.coordinates QuarterKernel.transpose_binding
+    (by decide +kernel) ?_ (by decide +kernel)
     (by decide +kernel) (by decide +kernel)
   apply RankWitness.all_of_blocks8 _ 7 (by decide)
   intro k
