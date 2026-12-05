@@ -173,8 +173,8 @@ not kernel receipts until this focused module is compiled. -/
 #print axioms Brent.Paper2.VeridonPublicationAudit.literal_anchor_factorization
 #print axioms Brent.Paper2.VeridonPublicationAudit.marked_spectral_lifts
 #print axioms Brent.Paper2.VeridonPublicationAudit.receiving_compatible_unconditional
-#print axioms Brent.Paper2.Archive.Ambient.SourceRank.source_mod3
-#print axioms Brent.Paper2.Archive.Ambient.ProjectedRank.normal_mod3
+#print axioms Brent.Paper2.Archive.AmbientChart.Differential.source_mod3
+#print axioms Brent.Paper2.Archive.AmbientChart.Differential.normal_mod3
 #print axioms Brent.Paper2.Residual.ActualAnchor.rank84
 #print axioms Brent.Paper2.dps48Int_scaled_solves
 #print axioms Brent.Paper2.Residual.ActualAnchor.slice_binding
