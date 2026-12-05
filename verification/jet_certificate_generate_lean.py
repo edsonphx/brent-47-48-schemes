@@ -12,6 +12,7 @@ rows of regenerate_dps48_jets.py.
 """
 import argparse
 import hashlib
+import io
 import os
 import tempfile
 from pathlib import Path
@@ -32,9 +33,22 @@ BLOBS = {
 }
 
 
-def git_blob(path):
-    data = path.read_bytes()
-    return hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
+def authenticated_archive(filename):
+    data = (ROOT / filename).read_bytes()
+    digest = hashlib.sha1(b"blob " + str(len(data)).encode() + bytes([0]) + data).hexdigest()
+    if digest != BLOBS[filename]:
+        raise ValueError(f"{filename} blob {digest} differs from {BLOBS[filename]}")
+    return io.BytesIO(data)
+
+
+def quadratic_correction(a):
+    if a.shape != (COUNTS[2], 2304) or a.dtype.kind not in ("i", "u"):
+        raise ValueError("invalid quadratic preimage shape or dtype")
+    # Check the actual source coefficients before any cast or negation.
+    lo, hi = int(a.min()), int(a.max())
+    if not -(1 << 63) < lo <= hi < (1 << 63):
+        raise ValueError("unsafe quadratic preimage conversion or negation")
+    return -a.astype(np.int64, copy=False)
 
 
 def pack(values, width):
@@ -153,15 +167,12 @@ def main():
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--reconstruct", action="store_true")
     args = parser.parse_args()
-    for filename, expected in BLOBS.items():
-        actual = git_blob(ROOT/filename)
-        if actual != expected:
-            raise ValueError(f"{filename} blob {actual} differs from {expected}")
-    with np.load(ROOT/"rational-DPS48.npz", allow_pickle=False) as a:
-        if not np.all(a["denominators"] == 1):
-            raise ValueError("nonintegral quadratic preimages")
-        arrays = {2: -a["preimages"].astype(np.int64)}
-    with np.load(ROOT/"dps48-jets-Q.npz", allow_pickle=False) as a:
+    with np.load(authenticated_archive("rational-DPS48.npz"), allow_pickle=False) as a:
+        den = a["denominators"]
+        if den.shape != (COUNTS[2],) or den.dtype.kind not in ("i", "u") or not np.all(den == 1):
+            raise ValueError("invalid or nonintegral quadratic preimage denominators")
+        arrays = {2: quadratic_correction(a["preimages"])}
+    with np.load(authenticated_archive("dps48-jets-Q.npz"), allow_pickle=False) as a:
         arrays.update({d: a[name] for d, name in NAMES.items()})
     if args.reconstruct:
         from regenerate_dps48_jets import reconstruct

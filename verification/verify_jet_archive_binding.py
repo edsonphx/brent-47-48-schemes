@@ -90,9 +90,12 @@ def signed_array(a, shape, label):
 
 def same(actual, expected, label):
     need(actual.shape == expected.shape, f"{label}: shape mismatch")
-    mismatch = np.argwhere(actual != expected)
-    if len(mismatch):
-        at = tuple(int(k) for k in mismatch[0])
+    mismatch = actual != expected
+    if mismatch.any():
+        # The old argwhere allocated indices for every differing entry.
+        # Only the first mismatch is needed for the fail-closed diagnostic.
+        at = np.unravel_index(int(mismatch.argmax()), mismatch.shape)
+        at = tuple(int(k) for k in at)
         raise ValueError(f"{label}{at}: Lean {actual[at]}, original {expected[at]}")
 
 
