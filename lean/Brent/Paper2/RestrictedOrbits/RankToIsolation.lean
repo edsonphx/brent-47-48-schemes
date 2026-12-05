@@ -1,10 +1,10 @@
-import Brent.Paper2.Orbitrix.RankToPivots
+import Brent.Paper2.RestrictedOrbits.RankToPivots
 
 /-! Comparison between the actual full ordered quotient with frozen
 external coordinates, and DIMETRIX's 576-variable partial tensor ring.
 At rank 552, the map to the normalized localization kills its entire
 marked maximal ideal, not just the reduced point. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent MvPolynomial IsLocalRing
 open Brent.Paper2.Early.Helios (partialTensor patch patch_eq partial_eq_of_exact)
 noncomputable section
@@ -219,8 +219,8 @@ theorem restricted_orbit_open_of_rank
   scaling_orbit_open_immersion p hq (slice_cotangent_zero_of_rank i p hq hr)
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.sliceMap_mark
-#print axioms Brent.Paper2.Orbitrix.normalized_maximalIdeal_eq_bot
-#print axioms Brent.Paper2.Orbitrix.restricted_orbit_open_of_rank
+#print axioms Brent.Paper2.RestrictedOrbits.sliceMap_mark
+#print axioms Brent.Paper2.RestrictedOrbits.normalized_maximalIdeal_eq_bot
+#print axioms Brent.Paper2.RestrictedOrbits.restricted_orbit_open_of_rank

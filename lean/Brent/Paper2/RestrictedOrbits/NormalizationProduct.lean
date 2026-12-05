@@ -1,9 +1,9 @@
-import Brent.Paper2.Orbitrix.SliceIsolation
+import Brent.Paper2.RestrictedOrbits.SliceIsolation
 
 /-! Normalization is an exact product decomposition of the pivot-open
 functor, including on nonreduced coefficient rings. The proof uses
 only invertible pivots, not division by arbitrary elements. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent
 noncomputable section
 variable {K : Type*} [Field K] {q : Table K} {S : Finset Term}
@@ -166,8 +166,8 @@ def normalizationProduct (f : K →+* R) :
       exact normalize_of_normalized p f z.1 z.2.val z.2.property.2 _
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.recover_of_normalized
-#print axioms Brent.Paper2.Orbitrix.normalize_map
-#print axioms Brent.Paper2.Orbitrix.normalizationProduct
+#print axioms Brent.Paper2.RestrictedOrbits.recover_of_normalized
+#print axioms Brent.Paper2.RestrictedOrbits.normalize_map
+#print axioms Brent.Paper2.RestrictedOrbits.normalizationProduct

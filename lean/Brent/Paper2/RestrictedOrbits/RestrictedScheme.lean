@@ -7,7 +7,7 @@ The fixed coordinates are equations X_x - q_x in the original polynomial
 ring. Additional fixed coordinates describe the normalization slice.
 The universal property below holds over every commutative coefficient
 ring, including rings with nilpotents. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent MvPolynomial
 open scoped BigOperators
 noncomputable section
@@ -142,9 +142,9 @@ abbrev MarkedLocal (q : Table K) (F : Set Var) (hq : q.Solves) :=
   Localization.AtPrime (markedIdeal q F hq)
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.universal_solves
-#print axioms Brent.Paper2.Orbitrix.universal_fixes
-#print axioms Brent.Paper2.Orbitrix.universal_map_evaluate
-#print axioms Brent.Paper2.Orbitrix.hom_ext
+#print axioms Brent.Paper2.RestrictedOrbits.universal_solves
+#print axioms Brent.Paper2.RestrictedOrbits.universal_fixes
+#print axioms Brent.Paper2.RestrictedOrbits.universal_map_evaluate
+#print axioms Brent.Paper2.RestrictedOrbits.hom_ext

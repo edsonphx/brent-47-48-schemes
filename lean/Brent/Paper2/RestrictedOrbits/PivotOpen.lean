@@ -1,10 +1,10 @@
-import Brent.Paper2.Orbitrix.NormalizationProduct
+import Brent.Paper2.RestrictedOrbits.NormalizationProduct
 import Mathlib.RingTheory.Localization.Away.Basic
 
 /-! Real coordinate rings of principal open subschemes and the regular
 normalization morphism. Localizing at a product of pivots makes each
 pivot a unit, without throwing away any nilpotent elements. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent MvPolynomial
 open scoped BigOperators
 noncomputable section
@@ -202,8 +202,8 @@ theorem orbitOpenMark_base (t : Slice p)
   rw [orbitOpenMark,awayLift_base,pivotMark_base]
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.pivotTable_unitPivots
-#print axioms Brent.Paper2.Orbitrix.normalizeHom_mark
-#print axioms Brent.Paper2.Orbitrix.orbitOpenMark_base
+#print axioms Brent.Paper2.RestrictedOrbits.pivotTable_unitPivots
+#print axioms Brent.Paper2.RestrictedOrbits.normalizeHom_mark
+#print axioms Brent.Paper2.RestrictedOrbits.orbitOpenMark_base

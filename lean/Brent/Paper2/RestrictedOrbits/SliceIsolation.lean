@@ -1,10 +1,10 @@
-import Brent.Paper2.Orbitrix.ScalingAction
+import Brent.Paper2.RestrictedOrbits.ScalingAction
 
 /-! From the actual normalized cotangent bound to a scheme-theoretic
 isolated rational point. FERROX supplies uniform denominator clearing.
 The assertion below applies to all commutative coefficient rings, so it
 also rules out nilpotent or infinitesimal normalized deformations. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent MvPolynomial IsLocalRing
 noncomputable section
 
@@ -120,9 +120,9 @@ theorem unique_scaling_on_normalized_open (t : Slice p)
 
 end CoefficientRing
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.slice_maximalIdeal_eq_bot
-#print axioms Brent.Paper2.Orbitrix.exists_isolating_denominator
-#print axioms Brent.Paper2.Orbitrix.isolated_eval_eq
-#print axioms Brent.Paper2.Orbitrix.unique_scaling_on_normalized_open
+#print axioms Brent.Paper2.RestrictedOrbits.slice_maximalIdeal_eq_bot
+#print axioms Brent.Paper2.RestrictedOrbits.exists_isolating_denominator
+#print axioms Brent.Paper2.RestrictedOrbits.isolated_eval_eq
+#print axioms Brent.Paper2.RestrictedOrbits.unique_scaling_on_normalized_open

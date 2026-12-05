@@ -1,11 +1,11 @@
-import Brent.Paper2.Orbitrix.RestrictedScheme
+import Brent.Paper2.RestrictedOrbits.RestrictedScheme
 import Brent.Atlas.ConnectedSymmetry
 
 /-! The actual restricted product-one scaling action. All definitions
 and inverse statements are valid over arbitrary commutative rings.
 The pivots are chosen in the first two modes of each active summand;
 the third factor is scaled by the inverse product. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent
 noncomputable section
 
@@ -190,10 +190,10 @@ theorem act_injective_of_pivots (d : Table R) (hd : UnitPivots p d)
     exact mul_right_cancel e'
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.act_external
-#print axioms Brent.Paper2.Orbitrix.act_solves
-#print axioms Brent.Paper2.Orbitrix.normalize_fixes
-#print axioms Brent.Paper2.Orbitrix.restore
-#print axioms Brent.Paper2.Orbitrix.act_injective_of_pivots
+#print axioms Brent.Paper2.RestrictedOrbits.act_external
+#print axioms Brent.Paper2.RestrictedOrbits.act_solves
+#print axioms Brent.Paper2.RestrictedOrbits.normalize_fixes
+#print axioms Brent.Paper2.RestrictedOrbits.restore
+#print axioms Brent.Paper2.RestrictedOrbits.act_injective_of_pivots

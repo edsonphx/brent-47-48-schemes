@@ -1,11 +1,11 @@
-import Brent.Paper2.Orbitrix.TorusRing
+import Brent.Paper2.RestrictedOrbits.TorusRing
 
 /-! Scheme-theoretic restricted orbit openness from the actual normalized
 cotangent condition. The two principal localizations are isomorphic
 to the finite-type torus itself, compatibly with the original coordinate
 map. This is an open immersion of affine schemes, not merely a statement
 about K-points. The concrete rank-552 input is a separate obligation. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent MvPolynomial
 open scoped BigOperators
 noncomputable section
@@ -321,9 +321,9 @@ theorem scaling_orbit_open_immersion (h : SliceCotangentZero p hq) :
   exact orbitOpenHom_original p hq t ht
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.orbitPivotHom_normalizeHom
-#print axioms Brent.Paper2.Orbitrix.openTable_is_orbit
-#print axioms Brent.Paper2.Orbitrix.orbitOpenEquiv
-#print axioms Brent.Paper2.Orbitrix.scaling_orbit_open_immersion
+#print axioms Brent.Paper2.RestrictedOrbits.orbitPivotHom_normalizeHom
+#print axioms Brent.Paper2.RestrictedOrbits.openTable_is_orbit
+#print axioms Brent.Paper2.RestrictedOrbits.orbitOpenEquiv
+#print axioms Brent.Paper2.RestrictedOrbits.scaling_orbit_open_immersion

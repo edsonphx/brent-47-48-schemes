@@ -1,11 +1,11 @@
-import Brent.Paper2.Orbitrix.PivotOpen
+import Brent.Paper2.RestrictedOrbits.PivotOpen
 import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 import Mathlib.RingTheory.FinitePresentation
 
 /-! A finite-type algebraic torus over K, represented by the localization
 of a polynomial ring at the product of its 2*|S| variables. This is the
 coordinate ring of the actual scaling group, not its formal germ. -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent MvPolynomial
 open scoped BigOperators
 noncomputable section
@@ -133,8 +133,8 @@ theorem torusEvaluate_unique (f : K →+* R) (g : Scale S R)
 
 end Evaluation
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.torusVariable_unit
-#print axioms Brent.Paper2.Orbitrix.torusEvaluate_scale
-#print axioms Brent.Paper2.Orbitrix.torusEvaluate_unique
+#print axioms Brent.Paper2.RestrictedOrbits.torusVariable_unit
+#print axioms Brent.Paper2.RestrictedOrbits.torusEvaluate_scale
+#print axioms Brent.Paper2.RestrictedOrbits.torusEvaluate_unique

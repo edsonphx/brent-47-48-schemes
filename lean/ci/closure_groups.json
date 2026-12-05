@@ -2701,7 +2701,7 @@
   {"name":"publication-remaining-geometry-and-integral","targets":["Brent.Paper2.Geometry.PublicationExactDimensions","Brent.Paper2.FieldLocalCompletion","Brent.Paper2.PublicationSmoothness","Brent.Paper2.PublicationHilbert","Brent.Paper2.PublicationFiniteJets","Brent.Paper2.PublicationAssociatedGraded","Brent.Paper2.PublicationIntegralGraded","Brent.Paper2.Residual.PublicationPhysicalDeterminant","Brent.Paper2.OddPrimeLocalCompletion","Brent.Paper2.Archive.Ambient.PublicationIncidenceRankTransport","Brent.Paper2.Residual.PublicationRelativeHull"],"audits":["PublicationClosureAudit"]},
   {"name":"generix-publication","targets":["Brent.Paper2.Generix.Publication"],"audits":["GenericRestrictedPublicationAudit"]},
   {"name":"dimetrix-restricted-geometry","targets":["Brent.Paper2.Dimetrix.ExactRestricted","Brent.Paper2.Dimetrix.OrbitNormalization"],"audits":["RestrictedDimensionsPublicationAudit"]},
-  {"name":"orbitrix-restricted-orbits","targets":["Brent.Paper2.Orbitrix.Publication"],"audits":["RestrictedOrbitsPublicationAudit"]},
+  {"name":"restricted-orbits-restricted-orbits","targets":["Brent.Paper2.RestrictedOrbits.Publication"],"audits":["RestrictedOrbitsPublicationAudit"]},
   {"name":"caldrix-external-support-and-transverse-rank","targets":["Brent.Paper2.Caldrix.External.Certificate","Brent.Paper2.Caldrix.External.QuartetCover","Brent.Paper2.Caldrix.Transverse.KnownSpace"],"audits":["RestrictedTangentsExternalWitnessAudit"]},
   {"name":"caldrix-superposition","targets":["Brent.Paper2.Caldrix.Superposition"],"audits":["RestrictedTangentsSuperpositionAudit"]},
   {"name":"jetrix-linear-witness","targets":["Brent.Paper2.Jetrix.LinearData"],"audits":["JetCertificateLinearWitnessAudit"]}

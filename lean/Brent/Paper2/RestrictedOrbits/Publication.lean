@@ -1,4 +1,4 @@
-import Brent.Paper2.Orbitrix.RankToIsolation
+import Brent.Paper2.RestrictedOrbits.RankToIsolation
 import Brent.Paper2.Generix.Publication
 
 /-! Restricted-orbit portion of publication item 45.
@@ -11,7 +11,7 @@ product-one scaling torus, and openness is the explicit isomorphism
 of its coordinate ring with an open of the unreduced Brent scheme.
 No characteristic-zero field is required to be algebraically closed.
 -/
-namespace Brent.Paper2.Orbitrix
+namespace Brent.Paper2.RestrictedOrbits
 open Brent Brent.Paper2.Early.Helios
 open scoped BigOperators
 noncomputable section
@@ -115,9 +115,9 @@ theorem common_sequential_orbits_open [CharZero K] :
   exact ⟨hs,hr,hd,hreg,sequential_orbit_open i j a hg⟩
 
 end
-end Brent.Paper2.Orbitrix
+end Brent.Paper2.RestrictedOrbits
 
-#print axioms Brent.Paper2.Orbitrix.restricted_torus_has_24_parameters
-#print axioms Brent.Paper2.Orbitrix.sequential_orbit_open
-#print axioms Brent.Paper2.Orbitrix.sequential_generic_orbit_open
-#print axioms Brent.Paper2.Orbitrix.common_sequential_orbits_open
+#print axioms Brent.Paper2.RestrictedOrbits.restricted_torus_has_24_parameters
+#print axioms Brent.Paper2.RestrictedOrbits.sequential_orbit_open
+#print axioms Brent.Paper2.RestrictedOrbits.sequential_generic_orbit_open
+#print axioms Brent.Paper2.RestrictedOrbits.common_sequential_orbits_open
