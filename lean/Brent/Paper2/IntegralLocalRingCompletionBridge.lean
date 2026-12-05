@@ -427,5 +427,69 @@ def finiteComparison (n : Nat) :
       (rectangle (σ:=IntegralVariables) (3 : Integral.R0) n)).symm
   exact e0.trans (e1.trans (e2.trans e3))
 
+
+/-- The inverse of the finite polynomial-to-series comparison sends a
+polynomial class to its actual series class.  Truncation changes the
+polynomial only by the prescribed variable-power ideal. -/
+theorem truncatedFiniteEquiv_symm_mk
+    (J : Ideal P) (n : Nat) (p : P) :
+    (TruncatedPolynomialComparison.finiteEquiv J n).symm
+      (Ideal.Quotient.mk _ p) =
+        Ideal.Quotient.mk _ (polyToSeries p) := by
+  have hagree := TruncatedPolynomialComparison.agrees J n
+    (polyToSeries p) p (by simp [polyToSeries])
+  apply (TruncatedPolynomialComparison.finiteEquiv J n).injective
+  rw [RingEquiv.apply_symm_apply,
+    TruncatedPolynomialComparison.finiteEquiv_mk]
+  exact hagree
+
+@[simp] theorem finiteComparison_algebraMap (n : Nat) (p : P) :
+    finiteComparison n
+      (Ideal.Quotient.mk (actualLevel n) (algebraMap P CenteredMarkedLocal p)) =
+    Ideal.Quotient.mk (formalLevel n)
+      (Ideal.Quotient.mk E (polyToSeries p)) := by
+  simp [finiteComparison, actualLevel, formalLevel, localizedRectangle,
+    localizedEquations, localQuotient, polynomialRectangle,
+    polynomialCoefficientIdeal, polynomialVariableIdeal,
+    centeredPolynomialEquiv, centeredPolynomialEval,
+    truncatedFiniteEquiv_symm_mk,
+    Ideal.quotEquivOfEq_mk, Ideal.quotQuotEquivQuotSup_quotQuotMk,
+    Ideal.quotQuotEquivQuotSup_symm_quotQuotMk,
+    FiniteLocalizationComparison.quotientEquiv_mk,
+    IsLocalization.lift_eq]
+
+/-- The finite quotient isomorphisms are compatible with every transition
+map.  The proof reduces to polynomial generators after the localization
+extension theorem; on those generators every comparison is the same
+centered polynomial-to-series map. -/
+theorem finiteComparison_compatible :
+    CofinalFiltration.Compatible actualFiltration formalFiltration
+      finiteComparison := by
+  intro m n h z
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
+  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
+  have hmaps :
+      ((Ideal.Quotient.factor (formalFiltration.decreasing h)).comp
+        (finiteComparison n).toRingHom).comp
+        ((Ideal.Quotient.mk (actualLevel n)).comp localQuotient) =
+      ((finiteComparison m).toRingHom.comp
+        (Ideal.Quotient.factor (actualFiltration.decreasing h))).comp
+        ((Ideal.Quotient.mk (actualLevel n)).comp localQuotient) := by
+    apply IsLocalization.ringHom_ext markIdeal.primeCompl
+    apply RingHom.ext
+    intro p
+    simp [RingHom.comp_apply, finiteComparison_algebraMap,
+      Ideal.Quotient.factor_mk, actualLevel, localQuotient]
+  simpa [RingHom.comp_apply] using congrArg (fun f => f y) hmaps
+
+/-- The completion of the actual centered marked local ring is the
+completion of the actual centered formal-equation quotient. -/
+noncomputable def actualCompletionEquivFormalCompletion :
+    AdicCompletion (maximalIdeal CenteredMarkedLocal) CenteredMarkedLocal ≃+*
+      AdicCompletion (maximalIdeal (AhatAt Integral.dpsR0))
+        (AhatAt Integral.dpsR0) :=
+  CofinalFiltration.completionEquiv actualFiltration formalFiltration
+    finiteComparison finiteComparison_compatible
+
 end
 end Brent.Paper2.IntegralLocalCompletionBridge
