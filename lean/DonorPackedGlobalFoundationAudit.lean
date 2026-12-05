@@ -57,6 +57,46 @@ theorem batch_complement_rejected :
       [⟨[(0,0)],.add .one (.atom 4),.one⟩] = false := by
   decide +kernel
 
+/-- The commuted physical products intern to the same node. -/
+theorem canonical_mul_reuses_node :
+    (DonorPackedGlobal.statistics [.mul left right,.mul right left]).packedNodes = 3 := by
+  decide +kernel
+
+theorem canonical_cancel :
+    (DonorPackedCanonical.normalize (.sub toy toy)).2 = DonorPackedTree.zero := by
+  decide +kernel
+
+/-- Exercise reference counts without the canonical subtraction shortcut. -/
+theorem live_repeated_operands :
+    DonorPackedGlobal.checkForestLive [.sub toy toy,.sub toy toy] = true := by
+  decide +kernel
+
+theorem live_retains_only_root :
+    let g := DonorPackedGlobal.topology [toy]
+    match DonorPackedLive.run (DonorPackedFast.packing 4) g.2.toList
+        ⟨#[],DonorPackedLive.referenceCounts g.1 g.2⟩ with
+    | none => False
+    | some s => (DonorPackedLive.lookup s.values 0).isNone = true ∧
+      (DonorPackedLive.lookup s.values 1).isNone = true ∧
+      (DonorPackedLive.lookup s.values 2).isSome = true := by
+  decide +kernel
+
+theorem invalid_reference_schedule_rejected :
+    let g := DonorPackedGlobal.topology [toy]
+    (DonorPackedLive.run (DonorPackedFast.packing 4) g.2.toList
+      ⟨#[],Array.replicate g.2.size 0⟩).isNone = true := by
+  decide +kernel
+
+theorem fast_zero_offset :
+    let p := DonorPackedFast.add 25 ⟨0,1000000⟩ ⟨7,3⟩
+    p.value = 7 ∧ p.offset = 3 := by
+  decide +kernel
+
+theorem fast_signed_unit :
+    let p := DonorPackedFast.mul ⟨-1,100⟩ ⟨7,5⟩
+    p.value = -7 ∧ p.offset = 105 := by
+  decide +kernel
+
 end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 
 #print axioms Brent.Paper2.Nonlinear.DonorPackedFlat.intern_sound
@@ -75,3 +115,16 @@ end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.packed_collision_rejected
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.batch_positive
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.batch_complement_rejected
+
+#print axioms Brent.Paper2.Nonlinear.DonorPackedLive.replay_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedCanonical.normalize_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedFast.fold_unpack
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobal.checkAt_sound_of_unpack
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobal.checkForestLive_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.canonical_mul_reuses_node
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.canonical_cancel
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.live_repeated_operands
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.live_retains_only_root
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.invalid_reference_schedule_rejected
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.fast_zero_offset
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.fast_signed_unit
