@@ -10,6 +10,7 @@ table and one factor table, and checks its bounds and six exact packed
 contractions using the existing signed-radix soundness theorem. -/
 namespace Brent.Paper2.Jetrix
 open Brent
+open scoped BigOperators
 
 def archivedRows : JetRows := fun d i x =>
   if d.val = 0 then dps48Int.coordinates x
