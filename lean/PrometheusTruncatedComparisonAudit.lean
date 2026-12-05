@@ -1,3 +1,4 @@
+import Brent.Formal.PolynomialCoefficientComparison
 import Brent.Formal.CofinalCompletion
 import Brent.Formal.PrimePowerCoefficientComparison
 import Brent.Formal.TruncatedPolynomialComparison
@@ -24,3 +25,9 @@ import Brent.Formal.FiniteLocalizationComparison
 #print axioms Brent.Formal.CofinalFiltration.proj_separates
 #print axioms Brent.Formal.CofinalFiltration.transfer_proj
 #print axioms Brent.Formal.CofinalFiltration.completionEquiv
+#print axioms Brent.Formal.PolynomialCoefficientComparison.kernel_map
+#print axioms Brent.Formal.PolynomialCoefficientComparison.reduce_kernel
+#print axioms Brent.Formal.PolynomialCoefficientComparison.finiteEquiv
+#print axioms Brent.Formal.PolynomialCoefficientComparison.map_relation_and_variables
+#print axioms Brent.Formal.PolynomialCoefficientComparison.finiteEquiv_compatible
+#print axioms Brent.Formal.PolynomialCoefficientComparison.compareThrough_mk

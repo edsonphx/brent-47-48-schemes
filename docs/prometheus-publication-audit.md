@@ -99,3 +99,7 @@ Added `Brent.Formal.PrimePowerCoefficientComparison`: exact kernels and surjecti
 ## Cofinal completion transfer
 
 Added `Brent.Formal.CofinalFiltration.completionEquiv`: a compatible isomorphism of finite quotients under two-sided cofinal bounds I^(2n) <= K_n <= I^n induces an isomorphism of actual adic completions, using the universal property and explicit quotient transitions. The rectangular filtration of a sum of ideals satisfies those bounds. This is the general inverse-limit step for the mixed (p,X)-adic comparison; the coefficient and centered-equation finite-level equivalences still must be instantiated together. Candidate only until kernel receipt.
+
+## Polynomial coefficient reduction
+
+`PolynomialCoefficientComparison.kernel_map` identifies the exact polynomial kernel of coefficient reduction by a coefficientwise monomial argument. `finiteEquiv` includes arbitrary relation ideals; `map_relation_and_variables` retains both the centered relations and all variable-ideal powers. `compareThrough` compares the two original polynomial presentations via their common finite coefficient quotient, subject to equality of the actual mapped relation ideals. The general finite comparison is a source candidate; the specialized prime-power comparison module compiled at ffd570e, but its combined axiom audit was blocked by the separate cofinal-completion elaboration errors, now repaired in ceb5999. No global completion claim yet.
