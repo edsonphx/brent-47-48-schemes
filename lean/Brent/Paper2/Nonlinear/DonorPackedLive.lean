@@ -6,7 +6,7 @@ root. Last consumers discard their operands. Missing reads fail
 closed: the soundness theorem needs no assumption about the reference
 counter algorithm, and even a faulty schedule cannot certify zero. -/
 namespace Brent.Paper2.Nonlinear.DonorPackedLive
-open DonorPackedFlat (Node Cell Graph Algebra evalNode read)
+open DonorPackedFlat (Node Cell Graph evalNode read)
 set_option Elab.async false
 
 abbrev Values (α : Type) := Array (Option α)
@@ -14,16 +14,16 @@ abbrev Values (α : Type) := Array (Option α)
 def lookup (v : Values α) (i : Nat) : Option α :=
   (v[i]?).getD none
 
-def Agrees (alg : Algebra α) (v : Values α) (g : Graph α) : Prop :=
+def Agrees (alg : DonorPackedFlat.Algebra α) (v : Values α) (g : Graph α) : Prop :=
   v.size = g.size ∧ ∀ i a, lookup v i = some a → read alg g i = a
 
-theorem empty_agrees (alg : Algebra α) :
+theorem empty_agrees (alg : DonorPackedFlat.Algebra α) :
     Agrees alg (#[] : Values α) (#[] : Graph α) := by
   refine ⟨rfl,?_⟩
   intro i a h
   simp [lookup] at h
 
-def evalLive (alg : Algebra α) (v : Values α) : Node → Option α
+def evalLive (alg : DonorPackedFlat.Algebra α) (v : Values α) : Node → Option α
   | .leaf p => some (alg.leaf p)
   | .add a b => do
     let u ← lookup v a
@@ -38,7 +38,7 @@ def evalLive (alg : Algebra α) (v : Values α) : Node → Option α
     let w ← lookup v b
     pure (alg.mul u w)
 
-theorem evalLive_sound (alg : Algebra α) (v : Values α) (g : Graph α)
+theorem evalLive_sound (alg : DonorPackedFlat.Algebra α) (v : Values α) (g : Graph α)
     (hv : Agrees alg v g) (n : Node) (z : α)
     (h : evalLive alg v n = some z) : z = evalNode alg g n := by
   cases n with
@@ -77,7 +77,7 @@ theorem evalLive_sound (alg : Algebra α) (v : Values α) (g : Graph α)
         have he : alg.mul u w = z := by simpa [evalLive,ha,hb] using h
         simpa only [evalNode,hu,hw] using he.symm
 
-theorem erase_agrees (alg : Algebra α) (v : Values α) (g : Graph α)
+theorem erase_agrees (alg : DonorPackedFlat.Algebra α) (v : Values α) (g : Graph α)
     (hv : Agrees alg v g) (j : Nat) :
     Agrees alg (v.setIfInBounds j none) g := by
   refine ⟨by simpa using hv.1,?_⟩
@@ -90,7 +90,7 @@ theorem erase_agrees (alg : Algebra α) (v : Values α) (g : Graph α)
       simpa only [lookup,Array.getElem?_setIfInBounds_ne h] using hi
     exact hv.2 i a h'
 
-theorem push_agrees (alg : Algebra α) (v : Values α) (g : Graph α)
+theorem push_agrees (alg : DonorPackedFlat.Algebra α) (v : Values α) (g : Graph α)
     (hv : Agrees alg v g) (n : Node) (a : α)
     (ha : a = evalNode alg g n) :
     Agrees alg (v.push (some a)) (g.push ⟨n,evalNode alg g n⟩) := by
@@ -123,7 +123,7 @@ def discardUnused (s : State α) (i : Nat) : State α :=
 def release (s : State α) (i : Nat) : State α :=
   discardUnused {s with refs := s.refs.modify i (fun k => k-1)} i
 
-theorem discard_agrees (alg : Algebra α) (s : State α) (g : Graph α)
+theorem discard_agrees (alg : DonorPackedFlat.Algebra α) (s : State α) (g : Graph α)
     (h : Agrees alg s.values g) (i : Nat) :
     Agrees alg (discardUnused s i).values g := by
   unfold discardUnused
@@ -131,12 +131,12 @@ theorem discard_agrees (alg : Algebra α) (s : State α) (g : Graph α)
   · exact erase_agrees alg s.values g h i
   · exact h
 
-theorem release_agrees (alg : Algebra α) (s : State α) (g : Graph α)
+theorem release_agrees (alg : DonorPackedFlat.Algebra α) (s : State α) (g : Graph α)
     (h : Agrees alg s.values g) (i : Nat) :
     Agrees alg (release s i).values g :=
   discard_agrees alg {s with refs := s.refs.modify i (fun k => k-1)} g h i
 
-theorem releaseAll_agrees (alg : Algebra α) (s : State α) (g : Graph α)
+theorem releaseAll_agrees (alg : DonorPackedFlat.Algebra α) (s : State α) (g : Graph α)
     (h : Agrees alg s.values g) (ids : List Nat) :
     Agrees alg (ids.foldl release s).values g := by
   induction ids generalizing s with
@@ -153,14 +153,14 @@ def referenceCounts (roots : List Nat) (g : Graph β) : Array Nat :=
   let a := roots.foldl bump (Array.replicate g.size 0)
   g.toList.foldl (fun a c => c.key.children.foldl bump a) a
 
-def step (alg : Algebra α) (s : State α) (n : Node) : Option (State α) := do
+def step (alg : DonorPackedFlat.Algebra α) (s : State α) (n : Node) : Option (State α) := do
   let a ← evalLive alg s.values n
   let i := s.values.size
   let pushed := {s with values := s.values.push (some a)}
   let pruned := n.children.foldl release pushed
   pure (discardUnused pruned i)
 
-theorem step_sound (alg : Algebra α) (s : State α) (g : Graph α)
+theorem step_sound (alg : DonorPackedFlat.Algebra α) (s : State α) (g : Graph α)
     (hs : Agrees alg s.values g) (n : Node) (s' : State α)
     (h : step alg s n = some s') :
     Agrees alg s'.values (g.push ⟨n,evalNode alg g n⟩) := by
@@ -178,13 +178,13 @@ theorem step_sound (alg : Algebra α) (s : State α) (g : Graph α)
     rw [hEq] at hd
     exact hd
 
-def run (alg : Algebra α) : List (Cell β) → State α → Option (State α)
+def run (alg : DonorPackedFlat.Algebra α) : List (Cell β) → State α → Option (State α)
   | [],s => some s
   | c::cs,s => do
     let s' ← step alg s c.key
     run alg cs s'
 
-theorem run_sound (alg : Algebra α) (cs : List (Cell β))
+theorem run_sound (alg : DonorPackedFlat.Algebra α) (cs : List (Cell β))
     (s : State α) (g : Graph α) (hs : Agrees alg s.values g)
     (s' : State α) (h : run alg cs s = some s') :
     Agrees alg s'.values
@@ -209,7 +209,7 @@ def readRoots (v : Values α) : List Nat → Option (List α)
     let as ← readRoots v is
     pure (a::as)
 
-theorem readRoots_sound (alg : Algebra α) (v : Values α) (g : Graph α)
+theorem readRoots_sound (alg : DonorPackedFlat.Algebra α) (v : Values α) (g : Graph α)
     (h : Agrees alg v g) (ids : List Nat) (as : List α)
     (hs : readRoots v ids = some as) : as = ids.map (read alg g) := by
   induction ids generalizing as with
@@ -224,12 +224,12 @@ theorem readRoots_sound (alg : Algebra α) (v : Values α) (g : Graph α)
         have he : a::tail=as := by simpa [readRoots,hi,ht] using hs
         rw [← he,List.map_cons,h.2 i a hi,ih tail ht]
 
-def replay (alg : Algebra α) (roots : List Nat) (g : Graph β) :
+def replay (alg : DonorPackedFlat.Algebra α) (roots : List Nat) (g : Graph β) :
     Option (List α) := do
   let s ← run alg g.toList ⟨#[],referenceCounts roots g⟩
   readRoots s.values roots
 
-theorem replay_sound (alg : Algebra α) (roots : List Nat) (g : Graph β)
+theorem replay_sound (alg : DonorPackedFlat.Algebra α) (roots : List Nat) (g : Graph β)
     (as : List α) (h : replay alg roots g = some as) :
     as = roots.map (read alg (DonorPackedFlat.replayGraph alg g)) := by
   unfold replay at h
