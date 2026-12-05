@@ -132,6 +132,25 @@ theorem rank_of_sparse_trace {r n : Nat} {K : Type*} [Field K]
   rw [hrange]
   exact h
 
+/-- Rank lower bounds transfer from the original numbered sparse columns
+without requiring a numerical upper-rank certificate. -/
+theorem rank_ge_of_sparse_trace {r n : Nat} {K : Type*} [Field K]
+    (p : Decomposition Int Vertex (Fin r))
+    (h : n ≤ Module.finrank K (Submodule.span K (Set.range
+      (fun i : Fin (r * 48) => SparseRow.decode (K := K)
+        (fun e : EquationIndex Vertex => (equationNumber e).val)
+        (sparseJacobianColumn p ((variableNumber r).symm i)))))) :
+    n ≤ Module.finrank K (Submodule.span K (Set.range
+      (fun x : Variable Vertex (Fin r) => fun e : EquationIndex Vertex =>
+        (p.map (Int.castRingHom K)).jacobianColumn x e.1 e.2.1 e.2.2))) := by
+  let m := Module.finrank K (Submodule.span K (Set.range
+    (fun i : Fin (r * 48) => SparseRow.decode (K := K)
+      (fun e : EquationIndex Vertex => (equationNumber e).val)
+      (sparseJacobianColumn p ((variableNumber r).symm i)))))
+  have he := rank_of_sparse_trace (K := K) (n := m) p rfl
+  rw [he]
+  exact h
+
 theorem nullity_of_rank {r n : Nat} {K : Type*} [Field K]
     (p : Decomposition K Vertex (Fin r))
     (h : Module.finrank K (Submodule.span K (Set.range (fun x : Variable Vertex (Fin r) =>

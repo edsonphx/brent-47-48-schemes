@@ -1,3 +1,4 @@
+import Brent.Paper2.Orbit.DPS48InverseRank
 import Brent.Paper2.Orbit.DPS48Source.B0
 import Brent.Paper2.Orbit.DPS48Source.B1
 import Brent.Paper2.Orbit.DPS48Source.B2
@@ -590,7 +591,7 @@ theorem order : ∀ i : Fin 140, checkOrder trace i=true := by
   · exact order_16
   · exact order_17
 
-theorem rank_mod3 :
+theorem rank_mod3_trace :
     Module.finrank (ZMod 3) (Submodule.span (ZMod 3)
       (Set.range (fun i : Fin 141 => fun x : V48 => (rowInt i x : ZMod 3))))=141 := by
   have h := rank_of_checks (p:=3) (by decide) (variableNumber 48)
