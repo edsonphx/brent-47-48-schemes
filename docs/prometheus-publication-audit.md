@@ -95,3 +95,7 @@ The older conditional comments in Main.lean describe an intermediate composition
 ## Successor checkpoint: prime-power coefficient completion
 
 Added `Brent.Formal.PrimePowerCoefficientComparison`: exact kernels and surjectivity of reduction from the local integers and p-adic integers at every p^n; an isomorphism of their finite coefficient quotients compatible with all transition maps; and a candidate ring equivalence between the maximal-adic completion of the local integers and PadicInt p, using the two actual inverse-limit universal properties. These are separate from the mixed (p,X)-adic polynomial/series comparison, which still needs the joint filtration and marked equation quotient transport. Kernel verification is pending.
+
+## Cofinal completion transfer
+
+Added `Brent.Formal.CofinalFiltration.completionEquiv`: a compatible isomorphism of finite quotients under two-sided cofinal bounds I^(2n) <= K_n <= I^n induces an isomorphism of actual adic completions, using the universal property and explicit quotient transitions. The rectangular filtration of a sum of ideals satisfies those bounds. This is the general inverse-limit step for the mixed (p,X)-adic comparison; the coefficient and centered-equation finite-level equivalences still must be instantiated together. Candidate only until kernel receipt.
