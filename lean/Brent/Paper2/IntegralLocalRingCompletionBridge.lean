@@ -1,6 +1,7 @@
 import Brent.Paper2.IntegralLocalCompletion
 import Mathlib.RingTheory.AdicCompletion.Algebra
 import Mathlib.RingTheory.Localization.AtPrime.Basic
+import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 /-!
 # Actual marked-local finite quotients for DPS48
@@ -52,8 +53,14 @@ theorem localizedEquations_le_maximal :
   exact Ideal.map_mono
     (centeredPolynomialIdeal_le_markIdeal Integral.dpsR0_solves)
 
+theorem localizedEquations_ne_top : localizedEquations ≠ ⊤ := by
+  intro h
+  have htop : maximalIdeal AmbientLocal = ⊤ :=
+    top_le_iff.mp (h ▸ localizedEquations_le_maximal)
+  exact (maximalIdeal.isMaximal AmbientLocal).ne_top htop
+
 instance centeredMarkedLocal_nontrivial : Nontrivial CenteredMarkedLocal :=
-  Function.Surjective.nontrivial (Ideal.Quotient.mk_surjective (I := localizedEquations))
+  Ideal.Quotient.nontrivial_iff.mpr localizedEquations_ne_top
 
 instance centeredMarkedLocal_isLocalRing : IsLocalRing CenteredMarkedLocal :=
   IsLocalRing.of_surjective' localQuotient Ideal.Quotient.mk_surjective
@@ -134,14 +141,17 @@ theorem centeredEquation_le_seriesMaximal :
   apply Ideal.span_le.mpr
   rintro _ ⟨e, rfl⟩
   rw [IsLocalRing.mem_maximalIdeal]
-  intro hu
-  have hcc := (MvPowerSeries.isUnit_iff_constantCoeff).mp hu
-  rw [constantCoeff_eqAt Integral.dpsR0_solves e] at hcc
-  exact (not_isUnit_zero hcc)
+  change ¬ IsUnit (eqAt Integral.dpsR0 e)
+  rw [MvPowerSeries.isUnit_iff_constantCoeff,
+    constantCoeff_eqAt Integral.dpsR0_solves e]
+  simp
+
+theorem centeredEquation_ne_top : idealAt Integral.dpsR0 ≠ ⊤ := by
+  apply ne_top_of_le_ne_top (maximalIdeal.isMaximal S).ne_top
+  exact centeredEquation_le_seriesMaximal
 
 instance formalLocal_nontrivial : Nontrivial (AhatAt Integral.dpsR0) :=
-  Function.Surjective.nontrivial
-    (Ideal.Quotient.mk_surjective (I := idealAt Integral.dpsR0))
+  Ideal.Quotient.nontrivial_iff.mpr centeredEquation_ne_top
 
 instance formalLocal_isLocalRing : IsLocalRing (AhatAt Integral.dpsR0) :=
   IsLocalRing.of_surjective'
@@ -246,8 +256,9 @@ def finiteComparison (n : Nat) :
               (σ:=IntegralVariables) (3 : Integral.R0)) ^ n := by
       rw [J, Ideal.map_sup, centeredPolynomialIdeal_map,
         Ideal.map_pow, hc]
-    rw [TruncatedPolynomialComparison.seriesIdeal, hJ]
-    rfl
+    rw [TruncatedPolynomialComparison.seriesIdeal, hJ,
+      MixedAdicCompleteness.rectangle]
+    exact sup_assoc _ _ _
   have hpow : markIdeal ^ (n+n) ≤ E ⊔ Rn :=
     mark_pow_le_polynomialRectangle n
   let e0 :
