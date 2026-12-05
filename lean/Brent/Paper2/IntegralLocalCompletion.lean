@@ -329,6 +329,9 @@ def coordinateMarkIdeal : Ideal IntegralCoordinateRing :=
 theorem coordinateMarkIdeal_isMaximal : coordinateMarkIdeal.IsMaximal :=
   RingHom.ker_isMaximal_of_surjective coordinateMarkHom coordinateMarkHom_surjective
 
+local instance coordinateMarkIdeal_isMaximal_inst : coordinateMarkIdeal.IsMaximal :=
+  coordinateMarkIdeal_isMaximal
+
 theorem coordinateMarkIdeal_comap :
     coordinateMarkIdeal.comap
       (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) = markIdeal := by
