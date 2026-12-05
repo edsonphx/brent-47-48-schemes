@@ -70,8 +70,8 @@ def summaryForest (ts : List Tree) : List Summary × DonorPackedFlat.Graph Summa
 
 theorem summaryForest_sound (ts : List Tree) :
     (summaryForest ts).1 = ts.map ofTree := by
-  change (DonorPackedFlat.compileRoots summaries ts #[]).1.map
-    (DonorPackedFlat.read summaries (DonorPackedFlat.compileRoots summaries ts #[]).2)
+  change (DonorPackedIndex.build summaries ts).1.map
+    (DonorPackedFlat.read summaries (DonorPackedIndex.build summaries ts).2)
       = _
   rw [DonorPackedIndex.build_sound]
   induction ts with
