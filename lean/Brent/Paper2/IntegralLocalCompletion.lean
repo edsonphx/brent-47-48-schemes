@@ -124,7 +124,7 @@ theorem centeredFiniteComparison_compatible
     (hc_n : RingHom.ker f = Ideal.span {c^n})
     (hc_m : RingHom.ker g = Ideal.span {c^m}) :
     (centeredTransition u (q.map f) (q.map g) h
-      (idealAt_map_comp f g u hu q)).comp
+      (le_of_eq (idealAt_map_comp f g u hu q))).comp
         (centeredFiniteComparison f hf q c n hc_n).toRingHom =
       (centeredFiniteComparison g hg q c m hc_m).toRingHom.comp
         (rectangleTransition q c h) := by
@@ -193,7 +193,7 @@ theorem actual_three_centered_finite_compatible
         (ZMod.castHom (pow_dvd_pow 3 (Nat.add_le_add_right h 1))
           (ZMod (3^(m+1))))
         (PrimePowerCoefficientComparison.localReduction_compatible 3
-          (Nat.add_le_add_right h 1)) Integral.dpsR0) .comp
+          (Nat.add_le_add_right h 1)) Integral.dpsR0).le .comp
       (centeredFiniteComparison
         (PrimePowerCoefficientComparison.localReduction 3 (n+1))
         (PrimePowerCoefficientComparison.localReduction_surjective 3 (n+1))
