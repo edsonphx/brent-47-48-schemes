@@ -81,7 +81,7 @@ def centralFactors (A : ActionData R) (a : Rˣ) : Fin 3 → Rˣ :=
   ![a * A.scale 47 1 * A.scale 47 0, a * A.scale 47 1, a]
 
 def normalizedAction (A : ActionData R)
-    (hu : IsUnit (A.matrix 2).val 3 3) : ActionData R where
+    (hu : IsUnit ((A.matrix 2).val 3 3)) : ActionData R where
   matrix g := centralMatrixScale (centralFactors A hu.unit⁻¹ g) (A.matrix g)
   scale s m :=
     if m = 0 then (centralFactors A hu.unit⁻¹ 0)⁻¹ *
@@ -90,7 +90,7 @@ def normalizedAction (A : ActionData R)
       centralFactors A hu.unit⁻¹ 2 * A.scale s 1
 
 theorem normalizedAction_preserves (A : ActionData R)
-    (hu : IsUnit (A.matrix 2).val 3 3) (p : Dec R) :
+    (hu : IsUnit ((A.matrix 2).val 3 3)) (p : Dec R) :
     action p (normalizedAction A hu).matrix (normalizedAction A hu).scale =
       action p A.matrix A.scale := by
   simpa only [action,normalizedAction,if_pos rfl,show (1 : Fin 2) ≠ 0 by decide,if_false]
@@ -99,13 +99,13 @@ theorem normalizedAction_preserves (A : ActionData R)
       (centralFactors A hu.unit⁻¹ 2) (fun s => A.scale s 0) (fun s => A.scale s 1)
 
 theorem normalizedAction_matrix (A : ActionData R)
-    (hu : IsUnit (A.matrix 2).val 3 3) :
+    (hu : IsUnit ((A.matrix 2).val 3 3)) :
     ((normalizedAction A hu).matrix 2).val 3 3 = 1 := by
   change (↑hu.unit⁻¹ : R) * (A.matrix 2).val 3 3 = 1
   rw [← hu.unit_spec,← Units.val_mul,inv_mul_cancel,Units.val_one]
 
 theorem normalizedAction_scale (A : ActionData R)
-    (hu : IsUnit (A.matrix 2).val 3 3) (m : Fin 2) :
+    (hu : IsUnit ((A.matrix 2).val 3 3)) (m : Fin 2) :
     (normalizedAction A hu).scale 47 m = 1 := by
   fin_cases m <;> simp [normalizedAction,centralFactors,mul_inv_rev,mul_assoc]
 
@@ -126,7 +126,7 @@ theorem chartAction_scale_residue (slot : Gen → Option (Fin n)) (s : Terms) (m
   scaleUnit_residue K slot s m
 
 theorem chartAction_diag_unit (slot : Gen → Option (Fin n)) :
-    IsUnit ((chartAction K slot).matrix 2).val 3 3 := by
+    IsUnit (((chartAction K slot).matrix 2).val 3 3) := by
   apply isUnit_of_residue_ne_zero K n
   have h := congrArg (fun U : (Matrix (Fin 4) (Fin 4) K)ˣ => U.val 3 3)
     (chartAction_matrix_residue K slot 2)
