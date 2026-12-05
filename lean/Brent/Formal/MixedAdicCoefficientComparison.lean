@@ -213,6 +213,7 @@ theorem relation_rectangle_le (L : Ideal (MvPowerSeries σ A))
   sup_le_sup le_rfl (rectangle_le c h)
 
 /-- Naturality for the actual centered relation ideals. -/
+set_option maxHeartbeats 2000000 in
 theorem finiteEquivRelations_compatible
     (f : A →+* B) (g : A →+* D) (u : B →+* D)
     (hf : Function.Surjective f) (hg : Function.Surjective g)
@@ -225,13 +226,11 @@ theorem finiteEquivRelations_compatible
         (finiteEquivRelations f hf L c n hc_n).toRingHom =
       (finiteEquivRelations g hg L c m hc_m).toRingHom.comp
         (Ideal.Quotient.factor (relation_rectangle_le L c h)) := by
+  apply Ideal.Quotient.ringHom_ext
   apply RingHom.ext
-  intro z
-  obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective z
-  change relationTransition u _ _ h (mappedRelations_le f g u hu L)
-      (finiteEquivRelations f hf L c n hc_n (Ideal.Quotient.mk _ s)) =
-    finiteEquivRelations g hg L c m hc_m (Ideal.Quotient.mk _ s)
-  rw [finiteEquivRelations_mk, finiteEquivRelations_mk]
+  intro s
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    Ideal.Quotient.factor_mk, finiteEquivRelations_mk]
   exact reduceRelations_compatible f g u hu L h s
 
 section Prime
