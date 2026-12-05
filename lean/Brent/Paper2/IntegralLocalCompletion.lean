@@ -278,6 +278,82 @@ theorem centeredResidue_surjective : Function.Surjective centeredResidue := by
 maximal ideal is the 151-variable p-adic series ring. This uses the
 unconditional integral chart, then the genuine mixed-adic completion
 comparison; it does not identify local integers with p-adic integers. -/
+local instance centeredFormalNontrivial : Nontrivial (AhatAt Integral.dpsR0) :=
+  Function.Surjective.nontrivial centeredResidue centeredResidue_surjective
+
+theorem centeredFormalMaximalIdeal_eq :
+    IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0) =
+      (IsLocalRing.maximalIdeal IntegralSeries).map
+        (Ideal.Quotient.mk (idealAt Integral.dpsR0)) := by
+  letI : IsLocalHom (Ideal.Quotient.mk (idealAt Integral.dpsR0)) :=
+    IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
+  exact IsLocalRing.map_maximalIdeal_of_surjective
+    (Ideal.Quotient.mk (idealAt Integral.dpsR0)) Ideal.Quotient.mk_surjective
+
+def centeredK (n : Nat) : Ideal IntegralPolynomial :=
+  centeredPolynomialIdeal Integral.dpsR0 ⊔ markIdeal^n
+
+theorem variables_le_markIdeal :
+    MvPolynomial.idealOfVars IntegralVariables Integral.R0 ≤ markIdeal := by
+  rw [markIdeal_eq]
+  exact le_sup_left
+
+theorem seriesVariables_le_maximal :
+    MixedAdicCompleteness.mX IntegralVariables Integral.R0 ≤
+      IsLocalRing.maximalIdeal IntegralSeries := by
+  rw [← polynomialVariables_map, ← markIdeal_map_inclusion]
+  exact Ideal.map_mono variables_le_markIdeal
+
+theorem centeredK_polynomialIdeal (n : Nat) :
+    TruncatedPolynomialComparison.polynomialIdealOf centeredK n =
+      centeredPolynomialIdeal Integral.dpsR0 ⊔ markIdeal^n := by
+  unfold TruncatedPolynomialComparison.polynomialIdealOf centeredK
+  exact sup_eq_left.mpr (Ideal.pow_right_mono variables_le_markIdeal n)
+
+theorem centeredK_seriesIdeal (n : Nat) :
+    TruncatedPolynomialComparison.seriesIdealOf centeredK n =
+      idealAt Integral.dpsR0 ⊔
+        (IsLocalRing.maximalIdeal IntegralSeries)^n := by
+  rw [TruncatedPolynomialComparison.seriesIdealOf, centeredK,
+    Ideal.map_sup, Ideal.map_pow, centeredPolynomialIdeal_map,
+    markIdeal_map_inclusion]
+  have hpow : (MixedAdicCompleteness.mX IntegralVariables Integral.R0)^n ≤
+      (IsLocalRing.maximalIdeal IntegralSeries)^n :=
+    Ideal.pow_right_mono seriesVariables_le_maximal n
+  exact sup_eq_left.mpr (le_sup_of_le_right hpow)
+
+def centeredFormalFiniteEquiv (n : Nat) :
+    (IntegralCoordinateRing ⧸ coordinateMarkIdeal^n) ≃+*
+      (AhatAt Integral.dpsR0 ⧸
+        (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))^n) := by
+  have hC :
+      coordinateMarkIdeal^n =
+        (markIdeal^n).map
+          (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)) := by
+    rw [coordinateMarkIdeal_eq_map, Ideal.map_pow]
+  have hQ :
+      (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))^n =
+        ((IsLocalRing.maximalIdeal IntegralSeries)^n).map
+          (Ideal.Quotient.mk (idealAt Integral.dpsR0)) := by
+    rw [centeredFormalMaximalIdeal_eq, Ideal.map_pow]
+  have hpoly := centeredK_polynomialIdeal n
+  have hseries := centeredK_seriesIdeal n
+  exact
+    (Ideal.quotEquivOfEq hC).trans
+      ((Ideal.quotQuotEquivQuotSup
+        (centeredPolynomialIdeal Integral.dpsR0) (markIdeal^n)).trans
+        ((Ideal.quotEquivOfEq hpoly.symm).trans
+          ((TruncatedPolynomialComparison.finiteEquivOf centeredK n).symm.trans
+            ((Ideal.quotEquivOfEq hseries).trans
+              ((Ideal.quotQuotEquivQuotSup
+                (idealAt Integral.dpsR0)
+                ((IsLocalRing.maximalIdeal IntegralSeries)^n)).symm.trans
+                  (Ideal.quotEquivOfEq hQ).symm)))))
+
+/-- The completion of the actual centered formal quotient at its mixed
+maximal ideal is the 151-variable p-adic series ring. This uses the
+unconditional integral chart, then the genuine mixed-adic completion
+comparison; it does not identify local integers with p-adic integers. -/
 theorem centeredFormalMaximalCompletion :
     Nonempty
       (AdicCompletion (IsLocalRing.maximalIdeal (AhatAt Integral.dpsR0))
