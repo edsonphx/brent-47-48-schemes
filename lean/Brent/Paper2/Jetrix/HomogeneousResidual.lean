@@ -115,6 +115,45 @@ theorem factorValueWithPlan_eq (c : JetRows) (z : Transverse → Int)
   (factorValueWithPlan_eq_dense c z w hw d x).trans
     (factorValue_eq_dense c z d x).symm
 
+/-- Materialize a single degree at a time. The active support and its
+weights are constructed outside the coordinate loop. This representation
+also permits concrete, bounded per-node/per-degree replay certificates. -/
+def factorRowWithPlan (c : JetRows) (w : NodePlan) (d : Degree) : Array Int :=
+  let active := w.active d
+  let weights := Array.ofFn (fun i : Fin (words d.val).length => w.weightAt d i)
+  Array.ofFn (fun j : Fin 2304 =>
+    ∑ i ∈ active, c d i ((variableNumber 48).symm j) * weights.getD i.val 0)
+
+theorem factorRowWithPlan_getD (c : JetRows) (w : NodePlan)
+    (d : Degree) (x : V) :
+    (factorRowWithPlan c w d).getD (variableNumber 48 x).val 0 =
+      factorValueWithPlan c w d x := by
+  simp only [factorRowWithPlan, factorValueWithPlan, Array.getD_eq_getD_getElem?,
+    Array.getElem?_ofFn, dif_pos (variableNumber 48 x).isLt,
+    Option.getD_some, Equiv.symm_apply_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [dif_pos i.isLt, Option.getD_some]
+
+def nodeFactorRows (c : JetRows) (w : NodePlan) : Array (Array Int) :=
+  Array.ofFn (factorRowWithPlan c w)
+
+def nodeFactorAt (a : Array (Array Int)) (d : Degree) (x : V) : Int :=
+  (a.getD d.val #[]).getD (variableNumber 48 x).val 0
+
+theorem nodeFactorAt_rows (c : JetRows) (w : NodePlan) (d : Degree) (x : V) :
+    nodeFactorAt (nodeFactorRows c w) d x = factorValueWithPlan c w d x := by
+  simp only [nodeFactorAt, nodeFactorRows, Array.getD_eq_getD_getElem?,
+    Array.getElem?_ofFn, dif_pos d.isLt, Option.getD_some]
+  simpa only [Array.getD_eq_getD_getElem?] using
+    factorRowWithPlan_getD c w d x
+
+theorem nodeFactorAt_eq (c : JetRows) (z : Transverse → Int)
+    (w : NodePlan) (hw : w.Valid z) :
+    nodeFactorAt (nodeFactorRows c w) = factorValue c z := by
+  funext d x
+  exact (nodeFactorAt_rows c w d x).trans (factorValueWithPlan_eq c z w hw d x)
+
 theorem eval_homogeneousFactor (c : JetRows) (z : Transverse → Int)
     (d : Degree) (x : V) :
     eval z (homogeneousFactor c d x) = factorValue c z d x := by
