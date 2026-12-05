@@ -6,63 +6,29 @@ set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem steps : ∀ i : Fin 151, checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalReplacement.kerOriginal trace i = true := by
-  apply RankWitness.all_of_blocks _ 3 (by decide)
+theorem checked : ∀ i : Fin 151,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalReplacement.kerOriginal witness i = true := by
+  apply RightInverse.all_of_blocks8 _ 19 (by decide)
   intro b
   fin_cases b
-  · exact step_block_0
-  · exact step_block_1
-  · exact step_block_2
-
-private theorem pivot_checks_0 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 151 (0+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_1 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 151 (64+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_2 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 151 (128+j.val)) = true := by decide +kernel
-
-theorem pivot_checks : ∀ i : Fin 151, checkPivot 3 trace i = true := by
-  apply RankWitness.all_of_blocks _ 3 (by decide)
-  intro b
-  fin_cases b
-  · exact pivot_checks_0
-  · exact pivot_checks_1
-  · exact pivot_checks_2
-
-private theorem cover_checks_0 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 151 (0+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_1 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 151 (64+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_2 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 151 (128+j.val)) = true := by decide +kernel
-
-theorem cover_checks : ∀ i : Fin 151, checkCover trace i = true := by
-  apply RankWitness.all_of_blocks _ 3 (by decide)
-  intro b
-  fin_cases b
-  · exact cover_checks_0
-  · exact cover_checks_1
-  · exact cover_checks_2
-
-private theorem order_checks_0 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 150 (0+j.val)) = true := by decide +kernel
-
-private theorem order_checks_1 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 150 (64+j.val)) = true := by decide +kernel
-
-private theorem order_checks_2 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 150 (128+j.val)) = true := by decide +kernel
-
-theorem order_checks : ∀ i : Fin 150, checkOrder trace i = true := by
-  apply RankWitness.all_of_blocks _ 3 (by decide)
-  intro b
-  fin_cases b
-  · exact order_checks_0
-  · exact order_checks_1
-  · exact order_checks_2
+  · exact inverse_check_0
+  · exact inverse_check_1
+  · exact inverse_check_2
+  · exact inverse_check_3
+  · exact inverse_check_4
+  · exact inverse_check_5
+  · exact inverse_check_6
+  · exact inverse_check_7
+  · exact inverse_check_8
+  · exact inverse_check_9
+  · exact inverse_check_10
+  · exact inverse_check_11
+  · exact inverse_check_12
+  · exact inverse_check_13
+  · exact inverse_check_14
+  · exact inverse_check_15
+  · exact inverse_check_16
+  · exact inverse_check_17
+  · exact inverse_check_18
 
 end Brent.Paper2.SymmetryClassification.Rank.AgarwalReplacement.KerCert

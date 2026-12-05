@@ -1879,6 +1879,206 @@
       "bytes": 1009,
       "replacement": true,
       "source_commit": "97f42a95390b4cf5424bb79df2c815f90ade1412"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/ExactRank.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/ExactRank.lean.txt",
+      "blob": "dca33964b3a7a769cb1054f39a9fad3f7cde16c1",
+      "bytes": 2455,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacChecks.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacChecks.lean.txt",
+      "blob": "9407bdbc32a7e3d181f11e99a785d33817769ed3",
+      "bytes": 18810,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B0.lean.txt",
+      "blob": "0802bc27eb6a97eb53084dc019447e31301dbc8d",
+      "bytes": 421528,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B1.lean.txt",
+      "blob": "dc44589eb0dfe343fa1c95e62567e3dea332b062",
+      "bytes": 455889,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B2.lean.txt",
+      "blob": "b4a2bd851de8a2e344057e06cc9614107c09e7d2",
+      "bytes": 481809,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B3.lean.txt",
+      "blob": "42ae43a2669bb0b7b2d0356fb6e5bf86baa5b4d0",
+      "bytes": 495358,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B4.lean.txt",
+      "blob": "6f12a16e1418de61a445f0c7ffa1afc8d6b7c176",
+      "bytes": 535053,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B5.lean.txt",
+      "blob": "57b85cb525d2a0bb7b113e973d8ba9a71bc36e1e",
+      "bytes": 580935,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B6.lean.txt",
+      "blob": "5ced0e89ad13229d9e89e731451ea3c407627da6",
+      "bytes": 611838,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B7.lean.txt",
+      "blob": "8f602752efb52d1c4f37fa3930d93e809e1fb65c",
+      "bytes": 718151,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacData/B8.lean.txt",
+      "blob": "4e848cbf62156b0bb485a0326c812426b24661a5",
+      "bytes": 700107,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B0.lean.txt",
+      "blob": "98ca7d1e24db8ea6fbd3a8d9e8480a7fac8bc0c3",
+      "bytes": 14447,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B12.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B12.lean.txt",
+      "blob": "7b0efb20000aadd21492bdeb5b9cc413c20244d1",
+      "bytes": 14536,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B16.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B16.lean.txt",
+      "blob": "7fe0c9b4354c286121aaa9be764192745ded5e15",
+      "bytes": 14569,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B20.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B20.lean.txt",
+      "blob": "c527e57907617c31f5927175ede568366226246a",
+      "bytes": 14569,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B24.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B24.lean.txt",
+      "blob": "0c6ad34c31735c73af13965a5848902e91a22f0d",
+      "bytes": 14569,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B28.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B28.lean.txt",
+      "blob": "bbfc60000c7427d0fb15ccd1fbbd042709812e2b",
+      "bytes": 14569,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B32.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B32.lean.txt",
+      "blob": "b675e10a313769012fc346c18f0693af3a55264a",
+      "bytes": 14569,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B4.lean.txt",
+      "blob": "6d38c95dfdfd86a4a00ec0f087f2cf3ece481e8e",
+      "bytes": 14465,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacSteps/B8.lean.txt",
+      "blob": "d681da3e461e323a9e4b5f0d379e5770635837ae",
+      "bytes": 14499,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacTrace.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/JacTrace.lean.txt",
+      "blob": "e6a5df8ffb3c862f39252aef4273adb069e00fee",
+      "bytes": 51135,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerChecks.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerChecks.lean.txt",
+      "blob": "224f59ce6a257c8da689bea60adbc82e2e773384",
+      "bytes": 2441,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerData/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerData/B0.lean.txt",
+      "blob": "13500fb1cbd4bf12c330006c14fc63676d8825c7",
+      "bytes": 145759,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerSteps/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerSteps/B0.lean.txt",
+      "blob": "9417b97994e7043e5c6dcd6c46326208df3de3d3",
+      "bytes": 10897,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
+    },
+    {
+      "source": "lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerTrace.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/SymmetryClassification/Rank/AgarwalReplacement/KerTrace.lean.txt",
+      "blob": "4224e1af3facdf48224a9b178546b5c2ae250bab",
+      "bytes": 4032,
+      "replacement": true,
+      "source_commit": "5bb85b003060f6cc1d18a0cf72d68f3c133f4224"
     }
   ]
 }
