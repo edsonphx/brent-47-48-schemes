@@ -6,6 +6,9 @@ The 141 raw masks use the source's ordered cyclic factors. The independent
 byte-to-literal replay verifies the archive and NPY layout. -/
 namespace Brent.Paper2.Vectrix.AT47Source
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
 def cyclicRows : Array Nat := #[
   4, 256, 19,
   100, 2192, 4098,

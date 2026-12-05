@@ -999,5 +999,11 @@
       "leanBlob": "121637a1eb4844985a694d4f3056ac1d56c8816e",
       "decl": "c5Table"
     }
-  ]
+  ],
+  "canonical_numeric_sha256": "c8755690828104be6864272f77c4ae8cbcb2bd8c6c3c984f21f6c39482b1667e",
+  "canonical_encoding": "47 lines in source order; 15 lowercase zero-padded hexadecimal masks per line separated by spaces; LF including final newline",
+  "total_coefficients": 11280,
+  "total_brent_equations": 20480,
+  "source_archive_authenticated": false,
+  "lean_kernel_receipt": false
 }

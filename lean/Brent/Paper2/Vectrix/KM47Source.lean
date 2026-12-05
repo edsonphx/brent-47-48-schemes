@@ -9,6 +9,9 @@ The external-byte-to-literal link is independently replayable by
 verification/vectrix_km47_source_binding.py. -/
 namespace Brent.Paper2.Vectrix.KM47Source
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
 /-- Original term order; the third factor is in cyclic convention. -/
 def cyclicRows : Array Nat := #[
   8, 60910, 47784,

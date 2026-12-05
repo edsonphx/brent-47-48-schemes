@@ -7,6 +7,9 @@ The independent replay rejects a direct interpretation (180 wrong ordered
 coordinates and 96 failed Brent equations). -/
 namespace Brent.Paper2.Vectrix.Gamma47BSource
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 2000000
+
 def cyclicRows : Array Nat := #[
   11, 4113, 22796,
   13, 4353, 854,
