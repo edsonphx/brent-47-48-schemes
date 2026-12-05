@@ -20,8 +20,7 @@ theorem orbitDifferential_range (d : Decomposition K Vertex (Fin r)) :
     LinearMap.range (orbitDifferential d) =
       Submodule.span K (Set.range (coefficient d)) := by
   unfold orbitDifferential
-  rw [Matrix.range_mulVecLin]
-  rfl
+  exact Matrix.range_mulVecLin _
 
 theorem coefficient_mem_tangent (d : Decomposition K Vertex (Fin r))
     (hd : d.Solves) (g : Generator r) :
@@ -80,7 +79,7 @@ theorem binaryOver_orbit_kernel_dimension (p : BinaryPoint) :
 
 /-- Every infinitesimal solution direction is an actual connected-action
 direction; this is the form needed in a ramified normalization induction. -/
-theorem binaryOver_tangent_lifts (p : BinaryPoint) (v : V47 → K)
+theorem binaryOver_tangent_lifts (p : BinaryPoint) (v : Variable Vertex Term47 → K)
     (hv : differential (binaryOver f p) v = 0) :
     ∃ a : Generator 47 → K, orbitDifferential (binaryOver f p) a = v := by
   have hm : v ∈ LinearMap.ker (differential (binaryOver f p)) :=

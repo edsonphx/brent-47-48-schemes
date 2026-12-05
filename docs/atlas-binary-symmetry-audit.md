@@ -139,3 +139,19 @@ Additional independent validation targets (after checking first checkpoint):
     lake env lean Brent/Paper2/Atlas/IntegralObstruction.lean
     lake env lean Brent/Paper2/Atlas/IntegralLocalRing.lean
     lake env lean Brent/Paper2/Atlas/OrbitTangent.lean
+
+### Connected-action quotient automorphism candidate
+
+Brent.Atlas.ConnectedAction.act, unact, map_act, map_unact, coordinateEquiv,
+evaluate_comp and localEquiv extend the earlier finite symmetry interface
+to fixed invertible vertex matrices and term rescalings over arbitrary
+coefficient rings. The proof applies the action to the universal ordered
+point; it proves inverse maps on the actual quotient, including nilpotents.
+This is the shared transport mechanism for the accurate rational DPS48
+mark and lifted binary equivalences. The actual accurate-table certificate
+has not yet been composed with this mechanism, and the lift of binary
+matrix units to Z_(2) has not been formalized. All declarations are
+source-level candidates pending Lean acceptance.
+
+Additional target:
+    lake env lean Brent/Atlas/ConnectedSymmetry.lean
