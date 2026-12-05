@@ -9,6 +9,13 @@ namespace Brent.Atlas
 open MvPolynomial
 open scoped BigOperators
 
+/-- Universe-polymorphic component extensionality for the universal scheme. -/
+theorem decomposition_ext {A β κ : Type*} {d e : Decomposition A β κ}
+    (hu : d.u = e.u) (hv : d.v = e.v) (hw : d.w = e.w) : d = e := by
+  cases d
+  cases e
+  simp_all
+
 section Universal
 variable {R α ι : Type*} [CommRing R] [DecidableEq α] [Fintype ι]
 
@@ -54,7 +61,8 @@ noncomputable def evaluate (f : R →+* S) (d : Decomposition S α ι) (hd : d.S
     have h : brentIdeal R α ι ≤ RingHom.ker (eval₂Hom f d.coordinates) := by
       apply Ideal.span_le.mpr
       rintro _ ⟨⟨a,b,c⟩,rfl⟩
-      rw [RingHom.mem_ker,eval₂_equation,hd a b c,sub_self]
+      change eval₂Hom f d.coordinates (equation R α ι a b c) = 0
+      rw [eval₂_equation,hd a b c,sub_self]
     exact fun _ hp => h hp)
 
 @[simp] theorem evaluate_X (f : R →+* S) (d : Decomposition S α ι)
@@ -70,7 +78,7 @@ noncomputable def evaluate (f : R →+* S) (d : Decomposition S α ι) (hd : d.S
 theorem universal_map_evaluate (f : R →+* S)
     (d : Decomposition S α ι) (hd : d.Solves) :
     (universal (R:=R)).map (evaluate f d hd) = d := by
-  apply Decomposition.eq_of_components <;> funext s a
+  apply decomposition_ext <;> funext s a
   · exact evaluate_X f d hd (s,.u,a)
   · exact evaluate_X f d hd (s,.v,a)
   · exact evaluate_X f d hd (s,.w,a)

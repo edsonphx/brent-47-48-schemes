@@ -57,6 +57,7 @@ private theorem rotation_target (a b c : α × α) :
       matrixMultiplicationEntry R a b c := by
   simp only [matrixMultiplicationEntry]
   congr 1
+  apply propext
   constructor
   · intro h
     exact ⟨h.2.2,h.1.symm,h.2.1.symm⟩
@@ -68,7 +69,22 @@ private theorem reversal_target (a b c : α × α) :
       matrixMultiplicationEntry R a b c := by
   simp only [matrixMultiplicationEntry]
   congr 1
+  apply propext
   constructor <;> intro h <;> exact ⟨h.1.symm,h.2.2,h.2.1⟩
+
+private theorem rotationVars_u (s : ι) (a : α × α) :
+    rotationVars (s,.u,a) = (s,.v,a) := rfl
+private theorem rotationVars_v (s : ι) (a : α × α) :
+    rotationVars (s,.v,a) = (s,.w,(a.2,a.1)) := by cases a; rfl
+private theorem rotationVars_w (s : ι) (a : α × α) :
+    rotationVars (s,.w,a) = (s,.u,(a.2,a.1)) := by cases a; rfl
+
+private theorem reversalVars_u (s : ι) (a : α × α) :
+    reversalVars (s,.u,a) = (s,.v,(a.2,a.1)) := by cases a; rfl
+private theorem reversalVars_v (s : ι) (a : α × α) :
+    reversalVars (s,.v,a) = (s,.u,(a.2,a.1)) := by cases a; rfl
+private theorem reversalVars_w (s : ι) (a : α × α) :
+    reversalVars (s,.w,a) = (s,.w,(a.2,a.1)) := by cases a; rfl
 
 /-- An exact permutation of the actual defining polynomials. -/
 structure EquationSymmetry (R α ι : Type*) [CommRing R] [DecidableEq α] [Fintype ι] where
@@ -83,8 +99,10 @@ noncomputable def rotation : EquationSymmetry R α ι where
   eqs := rotationEqs
   preserves := by
     rintro ⟨a,b,c⟩
+    change rename rotationVars (equation R α ι a b c) =
+      equation R α ι (c.2,c.1) a (b.2,b.1)
     simp only [equation, map_sub, map_sum, map_mul, rename_X, rename_C,
-      rotationVars, rotationEqs, rotation_target]
+      rotationVars_u, rotationVars_v, rotationVars_w, rotation_target]
     congr 1
     apply Finset.sum_congr rfl
     intro s _
@@ -95,8 +113,10 @@ noncomputable def reversal : EquationSymmetry R α ι where
   eqs := reversalEqs
   preserves := by
     rintro ⟨a,b,c⟩
+    change rename reversalVars (equation R α ι a b c) =
+      equation R α ι (b.2,b.1) (a.2,a.1) (c.2,c.1)
     simp only [equation, map_sub, map_sum, map_mul, rename_X, rename_C,
-      reversalVars, reversalEqs, reversal_target]
+      reversalVars_u, reversalVars_v, reversalVars_w, reversal_target]
     congr 1
     apply Finset.sum_congr rfl
     intro s _
@@ -172,6 +192,12 @@ theorem evaluation_comp (d : Decomposition R α ι) (hd : d.Solves) :
 
 end EquationSymmetry
 
+/-- The kernel of a field-valued mark is prime. Supply that proof at
+the type boundary instead of relying on a tactic-local instance. -/
+noncomputable abbrev ResidueMarkedRing {A k : Type*} [CommRing A] [Field k]
+    (r : A →+* k) :=
+  @Localization.AtPrime A _ (RingHom.ker r) (RingHom.ker_isPrime r)
+
 /-- Localization at the actual residue marks. The formulation also
 applies to integral points with residue characteristic different
 from the coefficient ring. -/
@@ -179,7 +205,7 @@ noncomputable def markedLocalEquiv
     {A B k : Type*} [CommRing A] [CommRing B] [Field k]
     (e : A ≃+* B) (ra : A →+* k) (rb : B →+* k)
     (h : rb.comp e.toRingHom = ra) :
-    Localization.AtPrime (RingHom.ker ra) ≃+* Localization.AtPrime (RingHom.ker rb) := by
+    ResidueMarkedRing ra ≃+* ResidueMarkedRing rb := by
   letI : (RingHom.ker ra).IsPrime := RingHom.ker_isPrime _
   letI : (RingHom.ker rb).IsPrime := RingHom.ker_isPrime _
   apply IsLocalization.ringEquivOfRingEquiv _ _ e

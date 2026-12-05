@@ -17,7 +17,7 @@ variable {R α ι : Type*} [CommRing R] [Fintype α] [DecidableEq α]
 /-- The existing change-of-basis convention, with its exact inverse. -/
 theorem undo_basis (d : Decomposition R α ι) (P Q T : (Matrix α α R)ˣ) :
     (d.changeBasis P Q T).changeBasis P⁻¹ Q⁻¹ T⁻¹ = d := by
-  apply Decomposition.eq_of_components <;> funext s a
+  apply decomposition_ext <;> funext s a
   · change (P.inv.transpose*(P.val.transpose*(fun i j => d.u s (i,j))*
       Q.inv.transpose)*Q.val.transpose) a.1 a.2 = d.u s a
     rw [show P.inv.transpose*(P.val.transpose*(fun i j => d.u s (i,j))*
@@ -41,7 +41,7 @@ theorem undo_basis (d : Decomposition R α ι) (P Q T : (Matrix α α R)ˣ) :
 
 theorem undo_rescale (d : Decomposition R α ι) (a b : ι → Rˣ) :
     (d.rescale a b).rescale (fun s => (a s)⁻¹) (fun s => (b s)⁻¹) = d := by
-  apply Decomposition.eq_of_components <;> funext s x <;>
+  apply decomposition_ext <;> funext s x <;>
     simp [Decomposition.rescale, ← mul_assoc]
   all_goals
     calc
@@ -212,8 +212,8 @@ theorem evaluate_comp {S : Type*} [CommRing S] (f : R →+* S) (d : Decompositio
 once the prescribed vertex matrices have been lifted as units. -/
 noncomputable def localEquiv {k : Type*} [Field k] (f : R →+* k)
     (d : Decomposition k α ι) (hd : d.Solves) :
-    Localization.AtPrime (RingHom.ker (evaluate f (g.act f d) (g.act_solves f hd))) ≃+*
-      Localization.AtPrime (RingHom.ker (evaluate f d hd)) :=
+    ResidueMarkedRing (evaluate f (g.act f d) (g.act_solves f hd)) ≃+*
+      ResidueMarkedRing (evaluate f d hd) :=
   markedLocalEquiv g.coordinateEquiv _ _ (g.evaluate_comp f d hd)
 
 end ConnectedAction
