@@ -1,5 +1,5 @@
 import Brent.Paper2.PackedRightInverse
-import Brent.Paper2.Orbit.DPS48Data
+import Brent.Paper2.Orbit.DPS48Original
 
 /-! Exact zero-padded right inverse from the original ordered coefficient table.
 Every selected original row is checked against a packed identity row. -/

@@ -105,7 +105,7 @@ theorem applySparse_value {w p : Nat} (hp : p = 2 ∨ p = 3)
             value p (B j) k) = 0 := by
         apply Finset.sum_eq_zero
         intro j _
-        have hn : i ≠ j.val := fun he => hi (he ▸ j.isLt)
+        have hn : i ≠ j.val := fun he => hi (by simpa [he] using j.isLt)
         simp [hn]
       rw [applySparse,dif_neg hi,hzero,zero_add]
 
