@@ -212,8 +212,8 @@ theorem centeredPolynomialEquation_coe
     (q : Decomposition Integral.R0 Vertex Term48) (e : E48) :
     polyToSeries (centeredPolynomialEquation q e) =
         eqAt q e := by
-  simp [centeredPolynomialEquation, centeredPolynomialEval,
-    centeredSeriesEval, eqAt]
+  rw [centeredPolynomialEquation, centeredPolynomialEval_coe]
+  rfl
 
 theorem centeredPolynomialIdeal_map
     (q : Decomposition Integral.R0 Vertex Term48) :
