@@ -75,3 +75,53 @@ change. The JavaScript benchmark does not establish a Lean speedup.
 Keep the current production import graph, release ref and Cloud cache
 untouched. No cache purge, Lake configuration change, or release
 dispatch is required for this source candidate.
+
+
+## Global Lean DAG follow-up
+
+The new, separate candidate `DonorEvenResolventPackedGlobal` uses one
+kernel-checked Boolean premise for all 16 scalar entries. It obtains
+the same explicit 164-slot inventory and independently checks every
+remaining source coefficient. `DonorPackedBatch.equal_of_check_get`
+binds the shared result to each original scalar equality.
+
+- `DonorPackedFlat`: stable Nat IDs, exact sparse leaf keys and
+  operation/operand-ID keys, append-only array topology, generic
+  semantic simulation, no 512-entry limit. The first pass constructs
+  the topology; the second traverses that same topology.
+- `DonorPackedTight`: per-(z,w) L1/L-infinity envelopes; product
+  contributions use min(L1(a)*Linf(b), Linf(a)*L1(b)) and accumulate
+  by slice. A proof-only exact slice frame establishes soundness.
+- `DonorPackedGlobal`: one common content-normalized radix selected
+  from the root metadata, exact signed mantissa/offset evaluation,
+  independent strict-bound and support-box checks for every root.
+- `DonorPackedGlobalFoundationAudit`: small positive, negative,
+  collision, complement and shared-node controls.
+- `DonorPackedGlobalResidualAudit`: full original-residue theorem
+  and axiom inventory.
+- `DonorPackedPerformanceAudit`: same-runner #time commands for the
+  complete global and previous per-entry bounded-cache proofs.
+  Both must pass with the allowed axioms before quoting a ratio.
+
+The global graph is shared across all entries; it does not yet use
+reference-counted release of dead packed values, commutative node
+canonicalization, or a direct graph-valued source compiler. The
+exact 2,987-node / 25-bit JavaScript experimental result has not
+been reproduced or measured in Lean. The Lean source candidates and
+closed controls still need actual kernel receipts.
+
+Suggested isolated commands, after dependencies have been built:
+
+```sh
+cd lean
+lake build +Brent.Paper2.Nonlinear.DonorPackedBatch
+lake env lean -s 65536 DonorPackedGlobalFoundationAudit.lean
+lake build +Brent.Paper2.Nonlinear.DonorEvenResolventPackedGlobal
+lake env lean -s 65536 DonorPackedGlobalResidualAudit.lean
+/usr/bin/time -v lake env lean -s 65536 DonorPackedPerformanceAudit.lean
+```
+
+The #time values compare elaboration including the actual closed
+kernel check; the external time command records process wall time and
+peak RSS, not a separate RSS for each theorem. No new dependency,
+production import, or paid Cloud dispatch is required.
