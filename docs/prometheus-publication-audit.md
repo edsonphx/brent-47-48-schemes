@@ -21,7 +21,7 @@ Status S = source declaration identified, not independently kernel checked; C = 
 | 36 | Nonlinear/CrossRank.kernel_zero; ActualGraphCrossClosure.actual_cross_zeros | S/C: 160-column operator, actual weighted derivative and field descent |
 | 37 | Nonlinear/OddJetRank.kernel_zero, generic_kernel; ActualMarkedOddClosure.actual_odd_zeros | S/C: 448-column operator and actual odd closure; exact route comparison pending |
 | 38 | Residual/ActualAnchorCoefficient.Q; ActualAnchorRank84.residual_eq_table, rank84 | S: actual 576 x 84 matrix via nine groups |
-| 39 | Residual/ActualAnchorRank84.residual_minor_ne_zero | C: inverse witness proves nonzero, not literal determinant 1785 |
+| 39 | Residual/ActualAnchorRank84.residual_eq_table; ActualAnchorResidualDeterminant.residual_minor_det_1785 | S candidate: packed modular LU binds the literal 84-square table and proves determinant 1785; focused Lean receipt pending |
 | 40 | Geometry/LocalSpectralRecovery.exists_matrix_cover; Spectral/Marked/Bindings | O: literal 16-projector and 32-anchor data mapping incomplete |
 | 41 | Geometry/AbsoluteImageDimension.compatible_dimension, strict_absolute, transverse_dimension; AbsoluteCoreRecovery.core_dimension | S/C: strict prime comparison and lower bounds 8,9; exact dimensions and original image mapping review pending |
 | 42 | Geometry/ActualCoreDimension.exists_extended_chain, completed_dimension; MovingCoreDimensionTransfer.catalogue_lower; DPS48Closure.dps48_local_dimension | S: explicit 142 added coordinates and nine-dimensional lower bound, upper bound via rational rank |
@@ -111,3 +111,18 @@ Added `Brent.Formal.CofinalFiltration.completionEquiv`: a compatible isomorphism
 ## Mixed-adic coefficient comparison
 
 `MixedAdicCoefficientComparison` gives the candidate actual mixed-adic equivalence of formal series over the local integers and p-adic formal series. It proves the principal coefficient kernel on all power series, finite rectangular quotient equivalences through ZMod(p^n)[[X]]/(X)^n, transition compatibility, and applies the cofinal completion transfer and p-adic completeness. This step is general in the number of variables and prime p. The remaining application is the actual Brent centered polynomial and localized quotient comparison, followed by the established chart. All new declarations require their kernel receipts.
+
+### Item 39 — exact residual determinant source candidate
+
+A new Lean module, `ActualAnchorResidualDeterminant`, reconstructs the
+84-square residual table as an explicit packed modular LU factorization.
+The generator used no row swaps; the lower factor is unitriangular and the
+upper diagonal product is 1785 in `ZMod 3943`. Seven bounded row blocks
+state the complete factorization against `residualTable`; the existing
+`residual_eq_table` then transports it to the original `residualMinor`.
+The unified `VeridonPublicationAudit` exposes the exact determinant theorem
+and prints its transitive axiom inventory.
+
+This is a source-level proof candidate only. No Lean executable is available
+in this session, no kernel receipt is claimed, and no CI was dispatched.
+

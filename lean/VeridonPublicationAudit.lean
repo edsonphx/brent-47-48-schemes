@@ -11,6 +11,7 @@ import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
 import Brent.Paper2.Nonlinear.ActualMarkedOddClosure
 import Brent.Paper2.Residual.ActualAnchorPhysical
 import Brent.Paper2.Residual.ActualAnchorRank84
+import Brent.Paper2.Residual.ActualAnchorResidualDeterminant
 import Brent.Paper2.Residual.ActualAnchorVertical
 import Brent.Paper2.Residual.ActualAnchorSchurComplement
 import Brent.Paper2.Residual.ActualAnchorSpectralCertificates
@@ -166,6 +167,11 @@ theorem original_rank84 :
     Brent.Paper2.Residual.ActualAnchor.Q.rank = 84 :=
   Brent.Paper2.Residual.ActualAnchor.rank84
 
+/-- Exact determinant of the original 84-square residual minor modulo 3943. -/
+theorem original_residual_minor_determinant :
+    Brent.Paper2.Residual.ActualAnchor.residualMinor.det = 1785 :=
+  Brent.Paper2.Residual.ActualAnchor.residual_minor_det_1785
+
 end Brent.Paper2.VeridonPublicationAudit
 
 /-! Explicit transitive trust-audit entrypoints. These are source declarations,
@@ -187,6 +193,7 @@ not kernel receipts until this focused module is compiled. -/
 #print axioms Brent.Paper2.Residual.ActualAnchor.Q
 #print axioms Brent.Paper2.Residual.ActualAnchor.residual_eq_table
 #print axioms Brent.Paper2.Residual.ActualAnchor.residual_minor_ne_zero
+#print axioms Brent.Paper2.VeridonPublicationAudit.original_residual_minor_determinant
 #print axioms Brent.Paper2.Residual.ActualAnchor.vertical_minor_mod
 #print axioms Brent.Paper2.Residual.ActualAnchor.schur_minor
 #print axioms Brent.Paper2.Residual.ActualAnchor.normal_derivative

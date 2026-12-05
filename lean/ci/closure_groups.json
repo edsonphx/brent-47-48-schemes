@@ -2683,7 +2683,8 @@
   {
     "name": "veridon-publication",
     "targets": [
-      "VeridonPublicationAudit"
+      "VeridonPublicationAudit",
+      "Brent.Paper2.Residual.ActualAnchorResidualDeterminant"
     ],
     "audits": [
       "VeridonPublicationAudit"
