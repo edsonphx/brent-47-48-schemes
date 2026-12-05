@@ -1,0 +1,42 @@
+{
+  "scope": "Independent regeneration of finite-jet seed from original authenticated Git blobs; no higher-order rerun or Lean kernel acceptance.",
+  "reviewed_commit": "11bbaef8847d1dc42edc66a55562fb4ab106176b",
+  "input_blobs": {
+    "inputs.npz": "b00224274744026baf7c77c0269a24f91e623108",
+    "rational-DPS48.npz": "4da1db440451524e82192d77f0eaf3348f9c8ec4"
+  },
+  "original_receipt_blob": "33e731b2809b34aa2436fb17c44ca69f1c046ee7",
+  "original_preparer_blob": "fe19e339d0e02fa1d9bf08de17bed5f8f628460e",
+  "current_preparer_blob": "00b6b1b02fd17544fd7907fd69adb3c5a149c18c",
+  "input_sha256": {
+    "inputs.npz": "3d7c3806d7b25d5896e4a8b66362c0a6992fef239fe9520ed102c8188c0bcf01",
+    "rational-DPS48.npz": "eed3e564f10315e6f685eda281646c8ac7b62cc085d4be9261407e563cf964df"
+  },
+  "dtypes": [
+    "<i8",
+    "<i8"
+  ],
+  "fortran_order": [
+    "False",
+    "True"
+  ],
+  "orbit_rank_mod3": 141,
+  "combined_rank_mod3": 151,
+  "selected_linear_rows": [
+    67,
+    77,
+    103,
+    104,
+    109,
+    110,
+    112,
+    113,
+    115,
+    117
+  ],
+  "seed_sha256": "c4e148dea61dfa413cc89cb5061189a7ec21768d942307539572c6b94e8625ef",
+  "seed_bytes": 101376,
+  "original_seed_match": true,
+  "method": "Independently decoded NPZ/NPY, including Fortran storage, and regenerated orbit generators and F3 elimination in JavaScript; exact digest match. Node CLI wrapper not separately executed.",
+  "lean_kernel_receipt": false
+}
