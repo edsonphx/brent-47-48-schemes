@@ -14,476 +14,280 @@ set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem steps : ∀ i : Fin 2304, checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace i = true := by
-  apply RankWitness.all_of_blocks _ 36 (by decide)
+theorem checked : ∀ i : Fin 2153,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness i = true := by
+  apply RightInverse.all_of_blocks8 _ 270 (by decide)
   intro b
   fin_cases b
-  · exact step_block_0
-  · exact step_block_1
-  · exact step_block_2
-  · exact step_block_3
-  · exact step_block_4
-  · exact step_block_5
-  · exact step_block_6
-  · exact step_block_7
-  · exact step_block_8
-  · exact step_block_9
-  · exact step_block_10
-  · exact step_block_11
-  · exact step_block_12
-  · exact step_block_13
-  · exact step_block_14
-  · exact step_block_15
-  · exact step_block_16
-  · exact step_block_17
-  · exact step_block_18
-  · exact step_block_19
-  · exact step_block_20
-  · exact step_block_21
-  · exact step_block_22
-  · exact step_block_23
-  · exact step_block_24
-  · exact step_block_25
-  · exact step_block_26
-  · exact step_block_27
-  · exact step_block_28
-  · exact step_block_29
-  · exact step_block_30
-  · exact step_block_31
-  · exact step_block_32
-  · exact step_block_33
-  · exact step_block_34
-  · exact step_block_35
-
-private theorem pivot_checks_0 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (0+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_1 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (64+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_2 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (128+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_3 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (192+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_4 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (256+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_5 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (320+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_6 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (384+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_7 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (448+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_8 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (512+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_9 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (576+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_10 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (640+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_11 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (704+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_12 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (768+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_13 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (832+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_14 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (896+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_15 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (960+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_16 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1024+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_17 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1088+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_18 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1152+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_19 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1216+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_20 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1280+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_21 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1344+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_22 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1408+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_23 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1472+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_24 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1536+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_25 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1600+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_26 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1664+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_27 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1728+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_28 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1792+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_29 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1856+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_30 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1920+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_31 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (1984+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_32 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (2048+j.val)) = true := by decide +kernel
-
-private theorem pivot_checks_33 : ∀ j : Fin 64,
-    checkPivot 3 trace (Fin.ofNat 2153 (2112+j.val)) = true := by decide +kernel
-
-theorem pivot_checks : ∀ i : Fin 2153, checkPivot 3 trace i = true := by
-  apply RankWitness.all_of_blocks _ 34 (by decide)
-  intro b
-  fin_cases b
-  · exact pivot_checks_0
-  · exact pivot_checks_1
-  · exact pivot_checks_2
-  · exact pivot_checks_3
-  · exact pivot_checks_4
-  · exact pivot_checks_5
-  · exact pivot_checks_6
-  · exact pivot_checks_7
-  · exact pivot_checks_8
-  · exact pivot_checks_9
-  · exact pivot_checks_10
-  · exact pivot_checks_11
-  · exact pivot_checks_12
-  · exact pivot_checks_13
-  · exact pivot_checks_14
-  · exact pivot_checks_15
-  · exact pivot_checks_16
-  · exact pivot_checks_17
-  · exact pivot_checks_18
-  · exact pivot_checks_19
-  · exact pivot_checks_20
-  · exact pivot_checks_21
-  · exact pivot_checks_22
-  · exact pivot_checks_23
-  · exact pivot_checks_24
-  · exact pivot_checks_25
-  · exact pivot_checks_26
-  · exact pivot_checks_27
-  · exact pivot_checks_28
-  · exact pivot_checks_29
-  · exact pivot_checks_30
-  · exact pivot_checks_31
-  · exact pivot_checks_32
-  · exact pivot_checks_33
-
-private theorem cover_checks_0 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (0+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_1 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (64+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_2 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (128+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_3 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (192+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_4 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (256+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_5 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (320+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_6 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (384+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_7 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (448+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_8 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (512+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_9 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (576+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_10 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (640+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_11 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (704+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_12 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (768+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_13 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (832+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_14 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (896+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_15 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (960+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_16 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1024+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_17 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1088+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_18 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1152+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_19 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1216+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_20 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1280+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_21 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1344+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_22 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1408+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_23 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1472+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_24 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1536+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_25 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1600+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_26 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1664+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_27 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1728+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_28 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1792+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_29 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1856+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_30 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1920+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_31 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (1984+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_32 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (2048+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_33 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (2112+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_34 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (2176+j.val)) = true := by decide +kernel
-
-private theorem cover_checks_35 : ∀ j : Fin 64,
-    checkCover trace (Fin.ofNat 2304 (2240+j.val)) = true := by decide +kernel
-
-theorem cover_checks : ∀ i : Fin 2304, checkCover trace i = true := by
-  apply RankWitness.all_of_blocks _ 36 (by decide)
-  intro b
-  fin_cases b
-  · exact cover_checks_0
-  · exact cover_checks_1
-  · exact cover_checks_2
-  · exact cover_checks_3
-  · exact cover_checks_4
-  · exact cover_checks_5
-  · exact cover_checks_6
-  · exact cover_checks_7
-  · exact cover_checks_8
-  · exact cover_checks_9
-  · exact cover_checks_10
-  · exact cover_checks_11
-  · exact cover_checks_12
-  · exact cover_checks_13
-  · exact cover_checks_14
-  · exact cover_checks_15
-  · exact cover_checks_16
-  · exact cover_checks_17
-  · exact cover_checks_18
-  · exact cover_checks_19
-  · exact cover_checks_20
-  · exact cover_checks_21
-  · exact cover_checks_22
-  · exact cover_checks_23
-  · exact cover_checks_24
-  · exact cover_checks_25
-  · exact cover_checks_26
-  · exact cover_checks_27
-  · exact cover_checks_28
-  · exact cover_checks_29
-  · exact cover_checks_30
-  · exact cover_checks_31
-  · exact cover_checks_32
-  · exact cover_checks_33
-  · exact cover_checks_34
-  · exact cover_checks_35
-
-private theorem order_checks_0 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (0+j.val)) = true := by decide +kernel
-
-private theorem order_checks_1 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (64+j.val)) = true := by decide +kernel
-
-private theorem order_checks_2 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (128+j.val)) = true := by decide +kernel
-
-private theorem order_checks_3 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (192+j.val)) = true := by decide +kernel
-
-private theorem order_checks_4 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (256+j.val)) = true := by decide +kernel
-
-private theorem order_checks_5 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (320+j.val)) = true := by decide +kernel
-
-private theorem order_checks_6 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (384+j.val)) = true := by decide +kernel
-
-private theorem order_checks_7 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (448+j.val)) = true := by decide +kernel
-
-private theorem order_checks_8 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (512+j.val)) = true := by decide +kernel
-
-private theorem order_checks_9 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (576+j.val)) = true := by decide +kernel
-
-private theorem order_checks_10 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (640+j.val)) = true := by decide +kernel
-
-private theorem order_checks_11 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (704+j.val)) = true := by decide +kernel
-
-private theorem order_checks_12 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (768+j.val)) = true := by decide +kernel
-
-private theorem order_checks_13 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (832+j.val)) = true := by decide +kernel
-
-private theorem order_checks_14 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (896+j.val)) = true := by decide +kernel
-
-private theorem order_checks_15 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (960+j.val)) = true := by decide +kernel
-
-private theorem order_checks_16 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1024+j.val)) = true := by decide +kernel
-
-private theorem order_checks_17 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1088+j.val)) = true := by decide +kernel
-
-private theorem order_checks_18 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1152+j.val)) = true := by decide +kernel
-
-private theorem order_checks_19 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1216+j.val)) = true := by decide +kernel
-
-private theorem order_checks_20 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1280+j.val)) = true := by decide +kernel
-
-private theorem order_checks_21 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1344+j.val)) = true := by decide +kernel
-
-private theorem order_checks_22 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1408+j.val)) = true := by decide +kernel
-
-private theorem order_checks_23 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1472+j.val)) = true := by decide +kernel
-
-private theorem order_checks_24 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1536+j.val)) = true := by decide +kernel
-
-private theorem order_checks_25 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1600+j.val)) = true := by decide +kernel
-
-private theorem order_checks_26 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1664+j.val)) = true := by decide +kernel
-
-private theorem order_checks_27 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1728+j.val)) = true := by decide +kernel
-
-private theorem order_checks_28 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1792+j.val)) = true := by decide +kernel
-
-private theorem order_checks_29 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1856+j.val)) = true := by decide +kernel
-
-private theorem order_checks_30 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1920+j.val)) = true := by decide +kernel
-
-private theorem order_checks_31 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (1984+j.val)) = true := by decide +kernel
-
-private theorem order_checks_32 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (2048+j.val)) = true := by decide +kernel
-
-private theorem order_checks_33 : ∀ j : Fin 64,
-    checkOrder trace (Fin.ofNat 2152 (2112+j.val)) = true := by decide +kernel
-
-theorem order_checks : ∀ i : Fin 2152, checkOrder trace i = true := by
-  apply RankWitness.all_of_blocks _ 34 (by decide)
-  intro b
-  fin_cases b
-  · exact order_checks_0
-  · exact order_checks_1
-  · exact order_checks_2
-  · exact order_checks_3
-  · exact order_checks_4
-  · exact order_checks_5
-  · exact order_checks_6
-  · exact order_checks_7
-  · exact order_checks_8
-  · exact order_checks_9
-  · exact order_checks_10
-  · exact order_checks_11
-  · exact order_checks_12
-  · exact order_checks_13
-  · exact order_checks_14
-  · exact order_checks_15
-  · exact order_checks_16
-  · exact order_checks_17
-  · exact order_checks_18
-  · exact order_checks_19
-  · exact order_checks_20
-  · exact order_checks_21
-  · exact order_checks_22
-  · exact order_checks_23
-  · exact order_checks_24
-  · exact order_checks_25
-  · exact order_checks_26
-  · exact order_checks_27
-  · exact order_checks_28
-  · exact order_checks_29
-  · exact order_checks_30
-  · exact order_checks_31
-  · exact order_checks_32
-  · exact order_checks_33
+  · exact inverse_check_0
+  · exact inverse_check_1
+  · exact inverse_check_2
+  · exact inverse_check_3
+  · exact inverse_check_4
+  · exact inverse_check_5
+  · exact inverse_check_6
+  · exact inverse_check_7
+  · exact inverse_check_8
+  · exact inverse_check_9
+  · exact inverse_check_10
+  · exact inverse_check_11
+  · exact inverse_check_12
+  · exact inverse_check_13
+  · exact inverse_check_14
+  · exact inverse_check_15
+  · exact inverse_check_16
+  · exact inverse_check_17
+  · exact inverse_check_18
+  · exact inverse_check_19
+  · exact inverse_check_20
+  · exact inverse_check_21
+  · exact inverse_check_22
+  · exact inverse_check_23
+  · exact inverse_check_24
+  · exact inverse_check_25
+  · exact inverse_check_26
+  · exact inverse_check_27
+  · exact inverse_check_28
+  · exact inverse_check_29
+  · exact inverse_check_30
+  · exact inverse_check_31
+  · exact inverse_check_32
+  · exact inverse_check_33
+  · exact inverse_check_34
+  · exact inverse_check_35
+  · exact inverse_check_36
+  · exact inverse_check_37
+  · exact inverse_check_38
+  · exact inverse_check_39
+  · exact inverse_check_40
+  · exact inverse_check_41
+  · exact inverse_check_42
+  · exact inverse_check_43
+  · exact inverse_check_44
+  · exact inverse_check_45
+  · exact inverse_check_46
+  · exact inverse_check_47
+  · exact inverse_check_48
+  · exact inverse_check_49
+  · exact inverse_check_50
+  · exact inverse_check_51
+  · exact inverse_check_52
+  · exact inverse_check_53
+  · exact inverse_check_54
+  · exact inverse_check_55
+  · exact inverse_check_56
+  · exact inverse_check_57
+  · exact inverse_check_58
+  · exact inverse_check_59
+  · exact inverse_check_60
+  · exact inverse_check_61
+  · exact inverse_check_62
+  · exact inverse_check_63
+  · exact inverse_check_64
+  · exact inverse_check_65
+  · exact inverse_check_66
+  · exact inverse_check_67
+  · exact inverse_check_68
+  · exact inverse_check_69
+  · exact inverse_check_70
+  · exact inverse_check_71
+  · exact inverse_check_72
+  · exact inverse_check_73
+  · exact inverse_check_74
+  · exact inverse_check_75
+  · exact inverse_check_76
+  · exact inverse_check_77
+  · exact inverse_check_78
+  · exact inverse_check_79
+  · exact inverse_check_80
+  · exact inverse_check_81
+  · exact inverse_check_82
+  · exact inverse_check_83
+  · exact inverse_check_84
+  · exact inverse_check_85
+  · exact inverse_check_86
+  · exact inverse_check_87
+  · exact inverse_check_88
+  · exact inverse_check_89
+  · exact inverse_check_90
+  · exact inverse_check_91
+  · exact inverse_check_92
+  · exact inverse_check_93
+  · exact inverse_check_94
+  · exact inverse_check_95
+  · exact inverse_check_96
+  · exact inverse_check_97
+  · exact inverse_check_98
+  · exact inverse_check_99
+  · exact inverse_check_100
+  · exact inverse_check_101
+  · exact inverse_check_102
+  · exact inverse_check_103
+  · exact inverse_check_104
+  · exact inverse_check_105
+  · exact inverse_check_106
+  · exact inverse_check_107
+  · exact inverse_check_108
+  · exact inverse_check_109
+  · exact inverse_check_110
+  · exact inverse_check_111
+  · exact inverse_check_112
+  · exact inverse_check_113
+  · exact inverse_check_114
+  · exact inverse_check_115
+  · exact inverse_check_116
+  · exact inverse_check_117
+  · exact inverse_check_118
+  · exact inverse_check_119
+  · exact inverse_check_120
+  · exact inverse_check_121
+  · exact inverse_check_122
+  · exact inverse_check_123
+  · exact inverse_check_124
+  · exact inverse_check_125
+  · exact inverse_check_126
+  · exact inverse_check_127
+  · exact inverse_check_128
+  · exact inverse_check_129
+  · exact inverse_check_130
+  · exact inverse_check_131
+  · exact inverse_check_132
+  · exact inverse_check_133
+  · exact inverse_check_134
+  · exact inverse_check_135
+  · exact inverse_check_136
+  · exact inverse_check_137
+  · exact inverse_check_138
+  · exact inverse_check_139
+  · exact inverse_check_140
+  · exact inverse_check_141
+  · exact inverse_check_142
+  · exact inverse_check_143
+  · exact inverse_check_144
+  · exact inverse_check_145
+  · exact inverse_check_146
+  · exact inverse_check_147
+  · exact inverse_check_148
+  · exact inverse_check_149
+  · exact inverse_check_150
+  · exact inverse_check_151
+  · exact inverse_check_152
+  · exact inverse_check_153
+  · exact inverse_check_154
+  · exact inverse_check_155
+  · exact inverse_check_156
+  · exact inverse_check_157
+  · exact inverse_check_158
+  · exact inverse_check_159
+  · exact inverse_check_160
+  · exact inverse_check_161
+  · exact inverse_check_162
+  · exact inverse_check_163
+  · exact inverse_check_164
+  · exact inverse_check_165
+  · exact inverse_check_166
+  · exact inverse_check_167
+  · exact inverse_check_168
+  · exact inverse_check_169
+  · exact inverse_check_170
+  · exact inverse_check_171
+  · exact inverse_check_172
+  · exact inverse_check_173
+  · exact inverse_check_174
+  · exact inverse_check_175
+  · exact inverse_check_176
+  · exact inverse_check_177
+  · exact inverse_check_178
+  · exact inverse_check_179
+  · exact inverse_check_180
+  · exact inverse_check_181
+  · exact inverse_check_182
+  · exact inverse_check_183
+  · exact inverse_check_184
+  · exact inverse_check_185
+  · exact inverse_check_186
+  · exact inverse_check_187
+  · exact inverse_check_188
+  · exact inverse_check_189
+  · exact inverse_check_190
+  · exact inverse_check_191
+  · exact inverse_check_192
+  · exact inverse_check_193
+  · exact inverse_check_194
+  · exact inverse_check_195
+  · exact inverse_check_196
+  · exact inverse_check_197
+  · exact inverse_check_198
+  · exact inverse_check_199
+  · exact inverse_check_200
+  · exact inverse_check_201
+  · exact inverse_check_202
+  · exact inverse_check_203
+  · exact inverse_check_204
+  · exact inverse_check_205
+  · exact inverse_check_206
+  · exact inverse_check_207
+  · exact inverse_check_208
+  · exact inverse_check_209
+  · exact inverse_check_210
+  · exact inverse_check_211
+  · exact inverse_check_212
+  · exact inverse_check_213
+  · exact inverse_check_214
+  · exact inverse_check_215
+  · exact inverse_check_216
+  · exact inverse_check_217
+  · exact inverse_check_218
+  · exact inverse_check_219
+  · exact inverse_check_220
+  · exact inverse_check_221
+  · exact inverse_check_222
+  · exact inverse_check_223
+  · exact inverse_check_224
+  · exact inverse_check_225
+  · exact inverse_check_226
+  · exact inverse_check_227
+  · exact inverse_check_228
+  · exact inverse_check_229
+  · exact inverse_check_230
+  · exact inverse_check_231
+  · exact inverse_check_232
+  · exact inverse_check_233
+  · exact inverse_check_234
+  · exact inverse_check_235
+  · exact inverse_check_236
+  · exact inverse_check_237
+  · exact inverse_check_238
+  · exact inverse_check_239
+  · exact inverse_check_240
+  · exact inverse_check_241
+  · exact inverse_check_242
+  · exact inverse_check_243
+  · exact inverse_check_244
+  · exact inverse_check_245
+  · exact inverse_check_246
+  · exact inverse_check_247
+  · exact inverse_check_248
+  · exact inverse_check_249
+  · exact inverse_check_250
+  · exact inverse_check_251
+  · exact inverse_check_252
+  · exact inverse_check_253
+  · exact inverse_check_254
+  · exact inverse_check_255
+  · exact inverse_check_256
+  · exact inverse_check_257
+  · exact inverse_check_258
+  · exact inverse_check_259
+  · exact inverse_check_260
+  · exact inverse_check_261
+  · exact inverse_check_262
+  · exact inverse_check_263
+  · exact inverse_check_264
+  · exact inverse_check_265
+  · exact inverse_check_266
+  · exact inverse_check_267
+  · exact inverse_check_268
+  · exact inverse_check_269
 
 end Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.JacCert

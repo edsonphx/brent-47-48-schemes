@@ -1,5 +1,4 @@
 import Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.JacTrace
-import Brent.Paper2.Rank.CheckBlocks
 
 namespace Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.JacCert
 open Brent.PackedRank
@@ -7,316 +6,164 @@ set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-private theorem step_24_0 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1536+j.val)) = true := by decide +kernel
+theorem inverse_check_192 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1536+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_1 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1544+j.val)) = true := by decide +kernel
+theorem inverse_check_193 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1544+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_2 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1552+j.val)) = true := by decide +kernel
+theorem inverse_check_194 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1552+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_3 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1560+j.val)) = true := by decide +kernel
+theorem inverse_check_195 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1560+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_4 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1568+j.val)) = true := by decide +kernel
+theorem inverse_check_196 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1568+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_5 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1576+j.val)) = true := by decide +kernel
+theorem inverse_check_197 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1576+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_6 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1584+j.val)) = true := by decide +kernel
+theorem inverse_check_198 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1584+i.val)) = true := by
+  decide +kernel
 
-private theorem step_24_7 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1592+j.val)) = true := by decide +kernel
+theorem inverse_check_199 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1592+i.val)) = true := by
+  decide +kernel
 
-theorem step_block_24 : ∀ j : Fin 64,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1536+j.val)) = true := by
-  apply RankWitness.all_of_blocks8 _ 8 (by decide)
-  intro k
-  fin_cases k
-  · intro j
-    have hj : (Fin.ofNat 64 (0+j.val)).val = 0+j.val := by
-      change (0+j.val)%64 = 0+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_0 j
-  · intro j
-    have hj : (Fin.ofNat 64 (8+j.val)).val = 8+j.val := by
-      change (8+j.val)%64 = 8+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_1 j
-  · intro j
-    have hj : (Fin.ofNat 64 (16+j.val)).val = 16+j.val := by
-      change (16+j.val)%64 = 16+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_2 j
-  · intro j
-    have hj : (Fin.ofNat 64 (24+j.val)).val = 24+j.val := by
-      change (24+j.val)%64 = 24+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_3 j
-  · intro j
-    have hj : (Fin.ofNat 64 (32+j.val)).val = 32+j.val := by
-      change (32+j.val)%64 = 32+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_4 j
-  · intro j
-    have hj : (Fin.ofNat 64 (40+j.val)).val = 40+j.val := by
-      change (40+j.val)%64 = 40+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_5 j
-  · intro j
-    have hj : (Fin.ofNat 64 (48+j.val)).val = 48+j.val := by
-      change (48+j.val)%64 = 48+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_6 j
-  · intro j
-    have hj : (Fin.ofNat 64 (56+j.val)).val = 56+j.val := by
-      change (56+j.val)%64 = 56+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_24_7 j
+theorem inverse_check_200 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1600+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_0 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1600+j.val)) = true := by decide +kernel
+theorem inverse_check_201 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1608+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_1 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1608+j.val)) = true := by decide +kernel
+theorem inverse_check_202 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1616+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_2 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1616+j.val)) = true := by decide +kernel
+theorem inverse_check_203 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1624+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_3 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1624+j.val)) = true := by decide +kernel
+theorem inverse_check_204 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1632+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_4 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1632+j.val)) = true := by decide +kernel
+theorem inverse_check_205 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1640+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_5 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1640+j.val)) = true := by decide +kernel
+theorem inverse_check_206 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1648+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_6 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1648+j.val)) = true := by decide +kernel
+theorem inverse_check_207 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1656+i.val)) = true := by
+  decide +kernel
 
-private theorem step_25_7 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1656+j.val)) = true := by decide +kernel
+theorem inverse_check_208 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1664+i.val)) = true := by
+  decide +kernel
 
-theorem step_block_25 : ∀ j : Fin 64,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1600+j.val)) = true := by
-  apply RankWitness.all_of_blocks8 _ 8 (by decide)
-  intro k
-  fin_cases k
-  · intro j
-    have hj : (Fin.ofNat 64 (0+j.val)).val = 0+j.val := by
-      change (0+j.val)%64 = 0+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_0 j
-  · intro j
-    have hj : (Fin.ofNat 64 (8+j.val)).val = 8+j.val := by
-      change (8+j.val)%64 = 8+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_1 j
-  · intro j
-    have hj : (Fin.ofNat 64 (16+j.val)).val = 16+j.val := by
-      change (16+j.val)%64 = 16+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_2 j
-  · intro j
-    have hj : (Fin.ofNat 64 (24+j.val)).val = 24+j.val := by
-      change (24+j.val)%64 = 24+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_3 j
-  · intro j
-    have hj : (Fin.ofNat 64 (32+j.val)).val = 32+j.val := by
-      change (32+j.val)%64 = 32+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_4 j
-  · intro j
-    have hj : (Fin.ofNat 64 (40+j.val)).val = 40+j.val := by
-      change (40+j.val)%64 = 40+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_5 j
-  · intro j
-    have hj : (Fin.ofNat 64 (48+j.val)).val = 48+j.val := by
-      change (48+j.val)%64 = 48+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_6 j
-  · intro j
-    have hj : (Fin.ofNat 64 (56+j.val)).val = 56+j.val := by
-      change (56+j.val)%64 = 56+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_25_7 j
+theorem inverse_check_209 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1672+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_0 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1664+j.val)) = true := by decide +kernel
+theorem inverse_check_210 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1680+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_1 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1672+j.val)) = true := by decide +kernel
+theorem inverse_check_211 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1688+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_2 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1680+j.val)) = true := by decide +kernel
+theorem inverse_check_212 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1696+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_3 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1688+j.val)) = true := by decide +kernel
+theorem inverse_check_213 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1704+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_4 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1696+j.val)) = true := by decide +kernel
+theorem inverse_check_214 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1712+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_5 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1704+j.val)) = true := by decide +kernel
+theorem inverse_check_215 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1720+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_6 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1712+j.val)) = true := by decide +kernel
+theorem inverse_check_216 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1728+i.val)) = true := by
+  decide +kernel
 
-private theorem step_26_7 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1720+j.val)) = true := by decide +kernel
+theorem inverse_check_217 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1736+i.val)) = true := by
+  decide +kernel
 
-theorem step_block_26 : ∀ j : Fin 64,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1664+j.val)) = true := by
-  apply RankWitness.all_of_blocks8 _ 8 (by decide)
-  intro k
-  fin_cases k
-  · intro j
-    have hj : (Fin.ofNat 64 (0+j.val)).val = 0+j.val := by
-      change (0+j.val)%64 = 0+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_0 j
-  · intro j
-    have hj : (Fin.ofNat 64 (8+j.val)).val = 8+j.val := by
-      change (8+j.val)%64 = 8+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_1 j
-  · intro j
-    have hj : (Fin.ofNat 64 (16+j.val)).val = 16+j.val := by
-      change (16+j.val)%64 = 16+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_2 j
-  · intro j
-    have hj : (Fin.ofNat 64 (24+j.val)).val = 24+j.val := by
-      change (24+j.val)%64 = 24+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_3 j
-  · intro j
-    have hj : (Fin.ofNat 64 (32+j.val)).val = 32+j.val := by
-      change (32+j.val)%64 = 32+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_4 j
-  · intro j
-    have hj : (Fin.ofNat 64 (40+j.val)).val = 40+j.val := by
-      change (40+j.val)%64 = 40+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_5 j
-  · intro j
-    have hj : (Fin.ofNat 64 (48+j.val)).val = 48+j.val := by
-      change (48+j.val)%64 = 48+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_6 j
-  · intro j
-    have hj : (Fin.ofNat 64 (56+j.val)).val = 56+j.val := by
-      change (56+j.val)%64 = 56+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_26_7 j
+theorem inverse_check_218 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1744+i.val)) = true := by
+  decide +kernel
 
-private theorem step_27_0 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1728+j.val)) = true := by decide +kernel
+theorem inverse_check_219 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1752+i.val)) = true := by
+  decide +kernel
 
-private theorem step_27_1 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1736+j.val)) = true := by decide +kernel
+theorem inverse_check_220 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1760+i.val)) = true := by
+  decide +kernel
 
-private theorem step_27_2 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1744+j.val)) = true := by decide +kernel
+theorem inverse_check_221 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1768+i.val)) = true := by
+  decide +kernel
 
-private theorem step_27_3 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1752+j.val)) = true := by decide +kernel
+theorem inverse_check_222 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1776+i.val)) = true := by
+  decide +kernel
 
-private theorem step_27_4 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1760+j.val)) = true := by decide +kernel
-
-private theorem step_27_5 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1768+j.val)) = true := by decide +kernel
-
-private theorem step_27_6 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1776+j.val)) = true := by decide +kernel
-
-private theorem step_27_7 : ∀ j : Fin 8,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1784+j.val)) = true := by decide +kernel
-
-theorem step_block_27 : ∀ j : Fin 64,
-    checkStep 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal trace (Fin.ofNat 2304 (1728+j.val)) = true := by
-  apply RankWitness.all_of_blocks8 _ 8 (by decide)
-  intro k
-  fin_cases k
-  · intro j
-    have hj : (Fin.ofNat 64 (0+j.val)).val = 0+j.val := by
-      change (0+j.val)%64 = 0+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_0 j
-  · intro j
-    have hj : (Fin.ofNat 64 (8+j.val)).val = 8+j.val := by
-      change (8+j.val)%64 = 8+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_1 j
-  · intro j
-    have hj : (Fin.ofNat 64 (16+j.val)).val = 16+j.val := by
-      change (16+j.val)%64 = 16+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_2 j
-  · intro j
-    have hj : (Fin.ofNat 64 (24+j.val)).val = 24+j.val := by
-      change (24+j.val)%64 = 24+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_3 j
-  · intro j
-    have hj : (Fin.ofNat 64 (32+j.val)).val = 32+j.val := by
-      change (32+j.val)%64 = 32+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_4 j
-  · intro j
-    have hj : (Fin.ofNat 64 (40+j.val)).val = 40+j.val := by
-      change (40+j.val)%64 = 40+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_5 j
-  · intro j
-    have hj : (Fin.ofNat 64 (48+j.val)).val = 48+j.val := by
-      change (48+j.val)%64 = 48+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_6 j
-  · intro j
-    have hj : (Fin.ofNat 64 (56+j.val)).val = 56+j.val := by
-      change (56+j.val)%64 = 56+j.val
-      exact Nat.mod_eq_of_lt (by omega)
-    rw [hj]
-    simpa only [← Nat.add_assoc] using step_27_7 j
+theorem inverse_check_223 : ∀ i : Fin 8,
+    RightInverse.checkRow 3 Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.jacOriginal witness
+      (Fin.ofNat 2153 (1784+i.val)) = true := by
+  decide +kernel
 
 end Brent.Paper2.SymmetryClassification.Rank.AgarwalTwo.JacCert
