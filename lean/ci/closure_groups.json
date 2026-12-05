@@ -2713,4 +2713,10 @@
   {"name":"boss-dimetrix-saturation","targets":["Brent.Paper2.Dimetrix.Saturation.Publication"],"audits":["BossDimetrixSaturationAudit"]},
   {"name":"boss-geometrix-regularity","targets":["Brent.Paper2.Caldrix.External.OpenRegular"],"audits":["BossGeometrixRegularityAudit"]},
   {"name":"spectrix-publication","targets":["Brent.Paper2.Spectrix.OrderedRecovery"],"audits":["SpectrixPublicationAudit"]}
+,
+  {"name":"donor-packed-local-performance","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventFactoring","Brent.Paper2.Nonlinear.DonorPackedTactic","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedLocalPerformanceAudit"]},
+  {"name":"geometrix-publication","targets":["Brent.Paper2.Caldrix.External.OpenKnownRank","Brent.Paper2.Caldrix.External.ModularMinimum"],"audits":["GeometrixPublicationAudit"]},
+  {"name":"finitrix-sixth-order-certificate","targets":["Brent.Paper2.Jetrix.ArchivePublication"],"audits":["JetrixFiniteCertificateAudit"]},
+  {"name":"originix-catalogue-publication","targets":["Brent.Paper2.Originix.OriginalDPS48"],"audits":["OriginixCatalogueAudit"]},
+  {"name":"spectrix-full-field","targets":["Brent.Paper2.Spectrix.CubicIdealIdentity","Brent.Paper2.Spectrix.ProjectorTermBinding"],"audits":["SpectrixFullFieldAudit"]}
 ]
