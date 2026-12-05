@@ -36,8 +36,10 @@ theorem map_kernel (f : A →+* B) (c : A)
       rw [hc,Ideal.mem_span_singleton] at hk
       exact hk
     choose a ha using h
-    have he : s = C c * (fun d => a d : MvPowerSeries σ A) := by
-      ext d
+    let q : MvPowerSeries σ A := fun d => a d
+    have he : s = C c * q := by
+      apply MvPowerSeries.ext
+      intro d
       rw [coeff_C_mul]
       exact ha d
     rw [he,coefficientIdeal]
@@ -143,7 +145,8 @@ def finiteEquivRelations (f : A →+* B) (hf : Function.Surjective f)
     (s : MvPowerSeries σ A) :
     finiteEquivRelations f hf L c n hc (Ideal.Quotient.mk _ s) =
       reduceRelations f L n s := by
-  simp [finiteEquivRelations, reduceRelations]
+  rw [finiteEquivRelations, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
+    RingHom.quotientKerEquivOfSurjective_apply_mk]
 
 /-- The transition between finite quotients after coefficient reduction,
 with a possibly changing centered equation ideal. -/
@@ -163,7 +166,7 @@ def relationTransition (u : B →+* D)
     have hmap : (LB ⊔ mX σ B^n).map (MvPowerSeries.map u) ≤
         LD ⊔ mX σ D^m := by
       rw [Ideal.map_sup]
-      exact sup_le hL hpow
+      exact sup_le (hL.trans le_sup_left) (hpow.trans le_sup_right)
     exact hmap hm)
 
 @[simp] theorem relationTransition_mk (u : B →+* D)
@@ -175,52 +178,61 @@ def relationTransition (u : B →+* D)
       Ideal.Quotient.mk _ (MvPowerSeries.map u s) := by
   simp [relationTransition]
 
+/-- Both reduced relation ideals are images of the same source ideal. -/
+theorem mappedRelations_le (f : A →+* B) (g : A →+* D)
+    (u : B →+* D) (hu : u.comp f = g) (L : Ideal (MvPowerSeries σ A)) :
+    (L.map (MvPowerSeries.map f)).map (MvPowerSeries.map u) ≤
+      L.map (MvPowerSeries.map g) := by
+  have hmap : (MvPowerSeries.map (σ:=σ) u).comp (MvPowerSeries.map f) =
+      MvPowerSeries.map g := by
+    apply RingHom.ext
+    intro s
+    change MvPowerSeries.map u (MvPowerSeries.map f s) = MvPowerSeries.map g s
+    rw [MvPowerSeries.map_map, hu]
+  rw [Ideal.map_map, hmap]
+
 theorem reduceRelations_compatible (f : A →+* B) (g : A →+* D)
     (u : B →+* D) (hu : u.comp f = g)
-    (LB : Ideal (MvPowerSeries σ B)) (LD : Ideal (MvPowerSeries σ D))
-    {m n : Nat} (h : m ≤ n)
-    (hL : LB.map (MvPowerSeries.map u) ≤ LD)
+    (L : Ideal (MvPowerSeries σ A)) {m n : Nat} (h : m ≤ n)
     (s : MvPowerSeries σ A) :
-    relationTransition u LB LD h hL (reduceRelations f LB n s) =
-      reduceRelations g LD m s := by
-  change relationTransition u LB LD h hL
-      (Ideal.Quotient.mk _ (MvPowerSeries.map f s)) =
+    relationTransition u (L.map (MvPowerSeries.map f))
+      (L.map (MvPowerSeries.map g)) h (mappedRelations_le f g u hu L)
+      (reduceRelations f L n s) = reduceRelations g L m s := by
+  change Ideal.Quotient.mk _ (MvPowerSeries.map u (MvPowerSeries.map f s)) =
     Ideal.Quotient.mk _ (MvPowerSeries.map g s)
-  rw [relationTransition_mk, MvPowerSeries.map_map, hu]
+  rw [MvPowerSeries.map_map, hu]
 
 theorem rectangle_le (c : A) {m n : Nat} (h : m ≤ n) :
-    rectangle (σ:=σ) c n ≤ rectangle c m :=
-  sup_le (Ideal.pow_le_pow_right h) (Ideal.pow_le_pow_right h)
+    rectangle (σ:=σ) c n ≤ rectangle c m := by
+  unfold rectangle
+  exact sup_le_sup (Ideal.pow_le_pow_right h) (Ideal.pow_le_pow_right h)
 
-/-- The centered-equation finite comparisons commute with the actual
-coefficient transition maps, including when the equation ideal is
-transported to a different coefficient ring. -/
+theorem relation_rectangle_le (L : Ideal (MvPowerSeries σ A))
+    (c : A) {m n : Nat} (h : m ≤ n) :
+    L ⊔ rectangle (σ:=σ) c n ≤ L ⊔ rectangle c m :=
+  sup_le_sup le_rfl (rectangle_le c h)
+
+/-- Naturality for the actual centered relation ideals. -/
 theorem finiteEquivRelations_compatible
     (f : A →+* B) (g : A →+* D) (u : B →+* D)
     (hf : Function.Surjective f) (hg : Function.Surjective g)
     (hu : u.comp f = g) (L : Ideal (MvPowerSeries σ A))
-    (LB : Ideal (MvPowerSeries σ B)) (LD : Ideal (MvPowerSeries σ D))
     (c : A) {m n : Nat} (h : m ≤ n)
     (hc_n : RingHom.ker f = Ideal.span {c^n})
-    (hc_m : RingHom.ker g = Ideal.span {c^m})
-    (hL : LB.map (MvPowerSeries.map u) ≤ LD) :
-    (relationTransition u LB LD h hL).comp
+    (hc_m : RingHom.ker g = Ideal.span {c^m}) :
+    (relationTransition u (L.map (MvPowerSeries.map f))
+        (L.map (MvPowerSeries.map g)) h (mappedRelations_le f g u hu L)).comp
         (finiteEquivRelations f hf L c n hc_n).toRingHom =
       (finiteEquivRelations g hg L c m hc_m).toRingHom.comp
-        (Ideal.Quotient.factor
-          (sup_le le_rfl (rectangle_le (σ:=σ) c h))) := by
+        (Ideal.Quotient.factor (relation_rectangle_le L c h)) := by
   apply RingHom.ext
   intro z
   obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective z
-  change relationTransition u LB LD h hL
+  change relationTransition u _ _ h (mappedRelations_le f g u hu L)
       (finiteEquivRelations f hf L c n hc_n (Ideal.Quotient.mk _ s)) =
-    finiteEquivRelations g hg L c m hc_m
-      (Ideal.Quotient.factor
-        (sup_le le_rfl (rectangle_le (σ:=σ) c h))
-        (Ideal.Quotient.mk _ s))
-  rw [finiteEquivRelations_mk, Ideal.Quotient.factor_mk,
-    finiteEquivRelations_mk]
-  exact reduceRelations_compatible f g u hu LB LD h hL s
+    finiteEquivRelations g hg L c m hc_m (Ideal.Quotient.mk _ s)
+  rw [finiteEquivRelations_mk, finiteEquivRelations_mk]
+  exact reduceRelations_compatible f g u hu L h s
 
 section Prime
 variable (p : Nat) [Fact p.Prime]
@@ -229,7 +241,7 @@ theorem local_maximal :
     maximalIdeal (L p) = Ideal.span {(p : L p)} := by
   rw [← Localization.AtPrime.map_eq_maximalIdeal]
   change (Ideal.span {(p : Int)}).map (algebraMap Int (L p)) = _
-  rw [Ideal.map_span,Set.image_singleton,map_intCast,Int.cast_natCast]
+  rw [Ideal.map_span, Set.image_singleton, map_natCast]
 
 theorem local_kernel_span (n : Nat) :
     RingHom.ker (localReduction p n) = Ideal.span {(p : L p)^n} := by
@@ -318,10 +330,11 @@ theorem compareLevel_compatible :
 /-- The complete mixed-adic comparison, with no identification of
 the uncompleted local integers and the p-adic integers. -/
 def completionEquiv :
-    AdicCompletion (maximalIdeal (LocalSeries (σ:=σ) p)) (LocalSeries p) ≃+*
+    AdicCompletion (maximalIdeal (LocalSeries (σ:=σ) p)) (LocalSeries (σ:=σ) p) ≃+*
       PadicSeries (σ:=σ) p :=
-  (CofinalFiltration.completionEquiv (localFiltration p) (padicFiltration p)
-    (compareLevel p) (compareLevel_compatible p)).trans (padicCompletionEquiv p)
+  (CofinalFiltration.completionEquiv (localFiltration (σ:=σ) p)
+    (padicFiltration (σ:=σ) p) (compareLevel (σ:=σ) p)
+    (compareLevel_compatible (σ:=σ) p)).trans (padicCompletionEquiv (σ:=σ) p)
 
 end Prime
 end

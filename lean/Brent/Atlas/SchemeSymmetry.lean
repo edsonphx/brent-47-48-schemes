@@ -16,14 +16,18 @@ noncomputable def EquationSymmetry.schemeIso (g : EquationSymmetry R α ι) :
     rw [← Spec.map_comp]
     have h : CommRingCat.ofHom g.coordinateEquiv.symm.toRingHom ≫
         CommRingCat.ofHom g.coordinateEquiv.toRingHom = 𝟙 _ := by
-      ext x
+      apply CommRingCat.hom_ext
+      apply RingHom.ext
+      intro x
       exact g.coordinateEquiv.apply_symm_apply x
     rw [h, Spec.map_id]
   inv_hom_id := by
     rw [← Spec.map_comp]
     have h : CommRingCat.ofHom g.coordinateEquiv.toRingHom ≫
         CommRingCat.ofHom g.coordinateEquiv.symm.toRingHom = 𝟙 _ := by
-      ext x
+      apply CommRingCat.hom_ext
+      apply RingHom.ext
+      intro x
       exact g.coordinateEquiv.symm_apply_apply x
     rw [h, Spec.map_id]
 

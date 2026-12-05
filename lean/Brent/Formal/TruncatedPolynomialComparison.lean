@@ -190,8 +190,10 @@ theorem finiteEquivOf_compatible (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     finiteEquiv (K m) m
       (Ideal.Quotient.factor (seriesIdealOf_le K hK h)
         (Ideal.Quotient.mk _ s))
-  rw [finiteEquiv_mk, Ideal.Quotient.factor_mk,
-    Ideal.Quotient.factor_mk, finiteEquiv_mk]
+  rw [finiteEquiv_mk (K n) n s]
+  change Ideal.Quotient.mk (polynomialIdealOf K m) (trunc n s) =
+    finiteEquiv (K m) m (Ideal.Quotient.mk (seriesIdeal (K m) m) s)
+  rw [finiteEquiv_mk (K m) m s]
   apply Ideal.Quotient.eq.mpr
   have hclose : inclusion (trunc n s) - inclusion (trunc m s) ∈ W^m := by
     rw [show inclusion (trunc n s) - inclusion (trunc m s) =
@@ -204,6 +206,48 @@ theorem finiteEquivOf_compatible (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     rw [map_sub]
     exact hclose
   exact (show V^m ≤ polynomialIdealOf K m from le_sup_right) hpol
+
+/-- The finite comparison preserves the original polynomial class. -/
+@[simp] theorem finiteEquivOf_poly
+    (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat)
+    (p : P (σ:=σ) (A:=A)) :
+    finiteEquivOf K n (Ideal.Quotient.mk (seriesIdealOf K n) (inclusion p)) =
+      Ideal.Quotient.mk (polynomialIdealOf K n) p := by
+  change finiteEquiv (K n) n (Ideal.Quotient.mk (seriesIdeal (K n) n) (inclusion p)) = _
+  rw [finiteEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
+    RingHom.quotientKerEquivOfSurjective_apply_mk]
+  exact finiteMap_poly (K n) n p
+
+@[simp] theorem finiteEquivOf_mk
+    (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat)
+    (s : S (σ:=σ) (A:=A)) :
+    finiteEquivOf K n (Ideal.Quotient.mk (seriesIdealOf K n) s) =
+      Ideal.Quotient.mk (polynomialIdealOf K n) (trunc n s) :=
+  finiteEquiv_mk (K n) n s
+
+@[simp] theorem finiteEquivOf_symm_mk
+    (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat)
+    (p : P (σ:=σ) (A:=A)) :
+    (finiteEquivOf K n).symm (Ideal.Quotient.mk (polynomialIdealOf K n) p) =
+      Ideal.Quotient.mk (seriesIdealOf K n) (inclusion p) := by
+  apply (finiteEquivOf K n).injective
+  rw [RingEquiv.apply_symm_apply, finiteEquivOf_poly]
+
+theorem finiteEquivOf_symm_compatible
+    (K : Nat → Ideal (P (σ:=σ) (A:=A))) (hK : Antitone K)
+    {m n : Nat} (h : m ≤ n) :
+    (Ideal.Quotient.factor (seriesIdealOf_le K hK h)).comp
+        (finiteEquivOf K n).symm.toRingHom =
+      (finiteEquivOf K m).symm.toRingHom.comp
+        (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)) := by
+  apply RingHom.ext
+  intro z
+  obtain ⟨p,rfl⟩ := Ideal.Quotient.mk_surjective z
+  change Ideal.Quotient.factor (seriesIdealOf_le K hK h)
+      ((finiteEquivOf K n).symm (Ideal.Quotient.mk _ p)) =
+    (finiteEquivOf K m).symm (Ideal.Quotient.mk _ p)
+  rw [finiteEquivOf_symm_mk, finiteEquivOf_symm_mk]
+  rfl
 
 end
 end Brent.Formal.TruncatedPolynomialComparison
@@ -218,25 +262,5 @@ theorem rectangular_cofinal {R : Type*} [CommRing R] (I J : Ideal R) (n : Nat) :
   refine ⟨Ideal.sup_pow_add_le_pow_sup_pow,?_⟩
   exact sup_le (Ideal.pow_right_mono le_sup_left n)
     (Ideal.pow_right_mono le_sup_right n)
-
-/-- The inverse finite comparison sends a polynomial class to
-its original power-series class. The truncation error is already in
-the variable-power ideal of the polynomial quotient. -/
-@[simp] theorem finiteEquivOf_symm_mk (K : Nat → Ideal P) (n : Nat)
-    (p : P) :
-    (finiteEquivOf K n).symm (Ideal.Quotient.mk _ p) =
-      Ideal.Quotient.mk _ (p : S) := by
-  apply (finiteEquivOf K n).injective
-  rw [RingEquiv.apply_symm_apply, finiteEquivOf_mk]
-  apply Ideal.Quotient.eq.mpr
-  have hclose := sub_trunc_mem n (p : S)
-  have hclose' : ((p - trunc n (p : S) : P) : S) ∈ W^n := by
-    simpa using hclose
-  have hpoly := mem_pow_idealOfVars_of_coe hclose'
-  have hmem : (p - trunc n (p : S)) ∈ polynomialIdealOf K n :=
-    le_sup_right hpoly
-  exact hmem
-
-/-- Compatibility of the inverse finite polynomial/series comparison. -/
 
 end Brent.Formal
