@@ -44,14 +44,20 @@ def falling (a : Simplex) : P :=
 theorem falling_hom (a : Simplex) : (falling a).IsHomogeneous 6 := by
   have he : ∑ i : Transverse, a.val i = 6 := by
     rw [← Finsupp.degree_eq_sum,a.property]
-  rw [← he]
-  apply IsHomogeneous.prod _ _ _ 
-  intro i _
-  have hn : ∑ _j ∈ Finset.range (a.val i), (1 : Nat) = a.val i := by simp
-  rw [← hn]
-  apply IsHomogeneous.prod _ _ _
-  intro j _
-  exact (isHomogeneous_C_mul_X (6 : Rat) i).sub (sumX_hom.C_mul (j : Rat))
+  have hfactor (i : Transverse) :
+      (∏ j ∈ Finset.range (a.val i),
+        (C (6 : Rat) * X i - C (j : Rat) * sumX)).IsHomogeneous (a.val i) := by
+    have h := IsHomogeneous.prod (Finset.range (a.val i))
+      (fun j : Nat => C (6 : Rat) * X i - C (j : Rat) * sumX)
+      (fun _ => (1 : Nat))
+      (fun j _ => (isHomogeneous_C_mul_X (6 : Rat) i).sub
+        (sumX_hom.C_mul (j : Rat)))
+    simpa using h
+  have h := IsHomogeneous.prod (Finset.univ : Finset Transverse)
+    (fun i => ∏ j ∈ Finset.range (a.val i),
+      (C (6 : Rat) * X i - C (j : Rat) * sumX))
+    (fun i => a.val i) (fun i _ => hfactor i)
+  simpa only [falling,he] using h
 
 def fallingBasis (a : Simplex) : H := ⟨falling a,falling_hom a⟩
 
