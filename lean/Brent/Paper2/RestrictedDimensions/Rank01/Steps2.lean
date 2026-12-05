@@ -1,73 +1,90 @@
-import Brent.Paper2.RestrictedDimensions.Rank01.Data
+import Brent.Paper2.RestrictedDimensions.Rank01.InverseData
 
+/-! Bounded direct inverse checks, replacing the historical elimination replay. -/
 namespace Brent.Paper2.RestrictedDimensions.Rank01
-open Brent.PackedRank Brent.Paper2.RankWitness
+open Brent.PackedRank
 set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem step_32 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (256+k.val)) = true := by
+theorem inverse_check_32 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (256+j.val)) = true := by
   decide +kernel
 
-theorem step_33 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (264+k.val)) = true := by
+theorem inverse_check_33 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (264+j.val)) = true := by
   decide +kernel
 
-theorem step_34 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (272+k.val)) = true := by
+theorem inverse_check_34 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (272+j.val)) = true := by
   decide +kernel
 
-theorem step_35 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (280+k.val)) = true := by
+theorem inverse_check_35 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (280+j.val)) = true := by
   decide +kernel
 
-theorem step_36 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (288+k.val)) = true := by
+theorem inverse_check_36 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (288+j.val)) = true := by
   decide +kernel
 
-theorem step_37 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (296+k.val)) = true := by
+theorem inverse_check_37 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (296+j.val)) = true := by
   decide +kernel
 
-theorem step_38 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (304+k.val)) = true := by
+theorem inverse_check_38 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (304+j.val)) = true := by
   decide +kernel
 
-theorem step_39 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (312+k.val)) = true := by
+theorem inverse_check_39 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (312+j.val)) = true := by
   decide +kernel
 
-theorem step_40 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (320+k.val)) = true := by
+theorem inverse_check_40 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (320+j.val)) = true := by
   decide +kernel
 
-theorem step_41 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (328+k.val)) = true := by
+theorem inverse_check_41 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (328+j.val)) = true := by
   decide +kernel
 
-theorem step_42 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (336+k.val)) = true := by
+theorem inverse_check_42 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (336+j.val)) = true := by
   decide +kernel
 
-theorem step_43 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (344+k.val)) = true := by
+theorem inverse_check_43 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (344+j.val)) = true := by
   decide +kernel
 
-theorem step_44 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (352+k.val)) = true := by
+theorem inverse_check_44 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (352+j.val)) = true := by
   decide +kernel
 
-theorem step_45 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (360+k.val)) = true := by
+theorem inverse_check_45 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (360+j.val)) = true := by
   decide +kernel
 
-theorem step_46 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (368+k.val)) = true := by
+theorem inverse_check_46 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (368+j.val)) = true := by
   decide +kernel
 
-theorem step_47 : ∀ k : Fin 8,
-    checkStep 3 (witness.original 0 1) witness.trace (Fin.ofNat 551 (376+k.val)) = true := by
+theorem inverse_check_47 : ∀ j : Fin 8,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness
+      (Fin.ofNat 551 (376+j.val)) = true := by
   decide +kernel
 
 end Brent.Paper2.RestrictedDimensions.Rank01

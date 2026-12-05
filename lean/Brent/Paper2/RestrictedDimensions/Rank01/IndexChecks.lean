@@ -1,81 +1,88 @@
-import Brent.Paper2.RestrictedDimensions.Rank01.Data
+import Brent.Paper2.RestrictedDimensions.Rank01.Steps0
+import Brent.Paper2.RestrictedDimensions.Rank01.Steps1
+import Brent.Paper2.RestrictedDimensions.Rank01.Steps2
+import Brent.Paper2.RestrictedDimensions.Rank01.Steps3
+import Brent.Paper2.RestrictedDimensions.Rank01.Steps4
 
 namespace Brent.Paper2.RestrictedDimensions.Rank01
-open Brent.PackedRank Brent.Paper2.RankWitness
+open Brent.PackedRank
 set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-theorem pivot_block_0 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (0+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_1 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (64+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_2 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (128+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_3 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (192+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_4 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (256+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_5 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (320+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_6 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (384+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_7 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (448+j.val)) = true := by
-  decide +kernel
-
-theorem pivot_block_8 : ∀ j : Fin 64,
-    checkPivot 3 witness.trace (Fin.ofNat 551 (512+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_0 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (0+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_1 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (64+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_2 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (128+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_3 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (192+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_4 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (256+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_5 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (320+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_6 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (384+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_7 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (448+j.val)) = true := by
-  decide +kernel
-
-theorem cover_block_8 : ∀ j : Fin 64,
-    checkCover witness.trace (Fin.ofNat 551 (512+j.val)) = true := by
-  decide +kernel
+theorem inverse_checked : ∀ j : Fin 551,
+    RightInverse.checkRow 3 (witness.original 0 1) inverseWitness j = true := by
+  apply RightInverse.all_of_blocks8 _ 69 (by decide)
+  intro b
+  fin_cases b
+  · exact inverse_check_0
+  · exact inverse_check_1
+  · exact inverse_check_2
+  · exact inverse_check_3
+  · exact inverse_check_4
+  · exact inverse_check_5
+  · exact inverse_check_6
+  · exact inverse_check_7
+  · exact inverse_check_8
+  · exact inverse_check_9
+  · exact inverse_check_10
+  · exact inverse_check_11
+  · exact inverse_check_12
+  · exact inverse_check_13
+  · exact inverse_check_14
+  · exact inverse_check_15
+  · exact inverse_check_16
+  · exact inverse_check_17
+  · exact inverse_check_18
+  · exact inverse_check_19
+  · exact inverse_check_20
+  · exact inverse_check_21
+  · exact inverse_check_22
+  · exact inverse_check_23
+  · exact inverse_check_24
+  · exact inverse_check_25
+  · exact inverse_check_26
+  · exact inverse_check_27
+  · exact inverse_check_28
+  · exact inverse_check_29
+  · exact inverse_check_30
+  · exact inverse_check_31
+  · exact inverse_check_32
+  · exact inverse_check_33
+  · exact inverse_check_34
+  · exact inverse_check_35
+  · exact inverse_check_36
+  · exact inverse_check_37
+  · exact inverse_check_38
+  · exact inverse_check_39
+  · exact inverse_check_40
+  · exact inverse_check_41
+  · exact inverse_check_42
+  · exact inverse_check_43
+  · exact inverse_check_44
+  · exact inverse_check_45
+  · exact inverse_check_46
+  · exact inverse_check_47
+  · exact inverse_check_48
+  · exact inverse_check_49
+  · exact inverse_check_50
+  · exact inverse_check_51
+  · exact inverse_check_52
+  · exact inverse_check_53
+  · exact inverse_check_54
+  · exact inverse_check_55
+  · exact inverse_check_56
+  · exact inverse_check_57
+  · exact inverse_check_58
+  · exact inverse_check_59
+  · exact inverse_check_60
+  · exact inverse_check_61
+  · exact inverse_check_62
+  · exact inverse_check_63
+  · exact inverse_check_64
+  · exact inverse_check_65
+  · exact inverse_check_66
+  · exact inverse_check_67
+  · exact inverse_check_68
 
 end Brent.Paper2.RestrictedDimensions.Rank01
