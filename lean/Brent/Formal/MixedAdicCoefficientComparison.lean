@@ -104,6 +104,90 @@ theorem reduce_compatible (f : A →+* B) (g : A →+* D) (u : B →+* D)
     Ideal.Quotient.mk (mX σ D^m) (MvPowerSeries.map g s)
   rw [MvPowerSeries.map_map,hu]
 
+/-- Reduce a centered formal equation ideal together with the exact
+coefficient-prime-power and variable-power relations. -/
+def reduceRelations (f : A →+* B) (L : Ideal (MvPowerSeries σ A)) (n : Nat) :
+    MvPowerSeries σ A →+*
+      (MvPowerSeries σ B ⧸ (L.map (MvPowerSeries.map f) ⊔ mX σ B^n)) :=
+  (Ideal.Quotient.mk _).comp (MvPowerSeries.map f)
+
+theorem reduceRelations_kernel (f : A →+* B) (hf : Function.Surjective f)
+    (L : Ideal (MvPowerSeries σ A)) (c : A) (n : Nat)
+    (hc : RingHom.ker f = Ideal.span {c^n}) :
+    RingHom.ker (reduceRelations (σ:=σ) f L n) =
+      L ⊔ rectangle (σ:=σ) c n := by
+  rw [reduceRelations, ← RingHom.comap_ker, Ideal.mk_ker,
+    ← map_variables f, ← Ideal.map_pow, ← Ideal.map_sup,
+    Ideal.comap_map_of_surjective' _ (map_surjective f hf),
+    map_kernel f (c^n) hc]
+  rw [rectangle, coefficientIdeal_pow, coefficientIdeal]
+  ac_rfl
+
+theorem reduceRelations_surjective (f : A →+* B) (hf : Function.Surjective f)
+    (L : Ideal (MvPowerSeries σ A)) (n : Nat) :
+    Function.Surjective (reduceRelations (σ:=σ) f L n) :=
+  Ideal.Quotient.mk_surjective.comp (map_surjective f hf)
+
+def finiteEquivRelations (f : A →+* B) (hf : Function.Surjective f)
+    (L : Ideal (MvPowerSeries σ A)) (c : A) (n : Nat)
+    (hc : RingHom.ker f = Ideal.span {c^n}) :
+    (MvPowerSeries σ A ⧸ (L ⊔ rectangle (σ:=σ) c n)) ≃+*
+      (MvPowerSeries σ B ⧸ (L.map (MvPowerSeries.map f) ⊔ mX σ B^n) :=
+  (Ideal.quotEquivOfEq (reduceRelations_kernel f hf L c n hc).symm).trans
+    (RingHom.quotientKerEquivOfSurjective (f:=reduceRelations f L n)
+      (reduceRelations_surjective f hf L n))
+
+@[simp] theorem finiteEquivRelations_mk (f : A →+* B)
+    (hf : Function.Surjective f) (L : Ideal (MvPowerSeries σ A))
+    (c : A) (n : Nat) (hc : RingHom.ker f = Ideal.span {c^n})
+    (s : MvPowerSeries σ A) :
+    finiteEquivRelations f hf L c n hc (Ideal.Quotient.mk _ s) =
+      reduceRelations f L n s := by
+  simp [finiteEquivRelations, reduceRelations]
+
+/-- The transition between finite quotients after coefficient reduction,
+with a possibly changing centered equation ideal. -/
+def relationTransition (u : B →+* D)
+    (LB : Ideal (MvPowerSeries σ B)) (LD : Ideal (MvPowerSeries σ D))
+    {m n : Nat} (h : m ≤ n)
+    (hL : LB.map (MvPowerSeries.map u) ≤ LD) :
+    (MvPowerSeries σ B ⧸ (LB ⊔ mX σ B^n)) →+*
+      (MvPowerSeries σ D ⧸ (LD ⊔ mX σ D^m)) :=
+  Ideal.Quotient.lift _ ((Ideal.Quotient.mk _).comp (MvPowerSeries.map u)) (by
+    intro s hs
+    apply Ideal.Quotient.eq_zero_iff_mem.mpr
+    have hm := Ideal.mem_map_of_mem (MvPowerSeries.map u) hs
+    have hpow : (mX σ B^n).map (MvPowerSeries.map u) ≤ mX σ D^m := by
+      rw [Ideal.map_pow,map_variables]
+      exact Ideal.pow_le_pow_right h
+    have hmap : (LB ⊔ mX σ B^n).map (MvPowerSeries.map u) ≤
+        LD ⊔ mX σ D^m := by
+      rw [Ideal.map_sup]
+      exact sup_le hL hpow
+    exact hmap hm)
+
+@[simp] theorem relationTransition_mk (u : B →+* D)
+    (LB : Ideal (MvPowerSeries σ B)) (LD : Ideal (MvPowerSeries σ D))
+    {m n : Nat} (h : m ≤ n)
+    (hL : LB.map (MvPowerSeries.map u) ≤ LD)
+    (s : MvPowerSeries σ B) :
+    relationTransition u LB LD h hL (Ideal.Quotient.mk _ s) =
+      Ideal.Quotient.mk _ (MvPowerSeries.map u s) := by
+  simp [relationTransition]
+
+theorem reduceRelations_compatible (f : A →+* B) (g : A →+* D)
+    (u : B →+* D) (hu : u.comp f = g)
+    (LB : Ideal (MvPowerSeries σ B)) (LD : Ideal (MvPowerSeries σ D))
+    {m n : Nat} (h : m ≤ n)
+    (hL : LB.map (MvPowerSeries.map u) ≤ LD)
+    (s : MvPowerSeries σ A) :
+    relationTransition u LB LD h hL (reduceRelations f LB n s) =
+      reduceRelations g LD m s := by
+  rw [reduceRelations, relationTransition_mk, reduceRelations]
+  change Ideal.Quotient.mk _ (MvPowerSeries.map u (MvPowerSeries.map f s)) =
+    Ideal.Quotient.mk _ (MvPowerSeries.map g s)
+  rw [MvPowerSeries.map_map,hu]
+
 section Prime
 variable (p : Nat) [Fact p.Prime]
 
