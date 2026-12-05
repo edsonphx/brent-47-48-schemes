@@ -2,7 +2,7 @@ import Brent.Paper2.RestrictedTangents.External.SourceBinding
 import Brent.Paper2.RestrictedTangents.External.OpenKnownRank
 import Brent.Paper2.RestrictedTangents.External.ModularMinimum
 
-/-! GEOMETRIX focused audit. Run only at the coordinator's frozen head.
+/-! Marked geometry focused audit. Run only at the coordinator's frozen head.
 These commands are entrypoints, not preexisting kernel receipts. -/
 #print axioms Brent.Paper2.RestrictedTangents.External.OpenRegular.reg_det
 #print axioms Brent.Paper2.RestrictedTangents.External.OpenRegular.reg_nonzero_all

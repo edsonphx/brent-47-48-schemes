@@ -1,4 +1,6 @@
 # PROMETHEUS — publication audit
+
+> Historical reproduction commands use the executable paths at the receipt-pinned revision. For archived publication-added programs, see [the separate worktree procedure](publication-reproduction/README.md) and [manifest](publication-reproduction/manifest.json). Do not restore scripts into the active Lean tree.
 Baseline: 62065d53d123d6bea1d389a2ffc6d66b82860d57 (lean/to-compile).
 Status: source inspection only; no local Lean/Lake/Elan available, network checkout unavailable. No kernel acceptance or measured compilation memory claimed. No paid cloud build requested.
 

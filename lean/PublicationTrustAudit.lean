@@ -29,7 +29,7 @@ import Brent.Paper2.Spectral.Marked.FrameLift0
 import Brent.Paper2.Spectral.Marked.FrameLift1
 
 /-!
-# VERIDON — publication trust closure entrypoint
+# Publication trust closure entrypoint
 
 This module binds the literal marked spectral projectors and their two
 rank-one anchor vectors to the original ordered factors. It also exposes

@@ -1,5 +1,7 @@
 # Additional publication source correspondence: obligations 43, 47 and 53
 
+> Historical reproduction commands use the executable paths at the receipt-pinned revision. For archived publication-added programs, see [the separate worktree procedure](publication-reproduction/README.md) and [manifest](publication-reproduction/manifest.json). Do not restore scripts into the active Lean tree.
+
 Reviewed source revision: 4b12f9be5fa833a22b85ff4182854a2c83fc7c96.
 No Lean build, CI dispatch, archived-program execution or cloud job.
 These are narrowly scoped provenance receipts, not a closure declaration
