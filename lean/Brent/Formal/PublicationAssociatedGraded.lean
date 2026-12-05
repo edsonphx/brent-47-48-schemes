@@ -242,6 +242,54 @@ theorem ringEquiv_mon (n : Nat) (x : ↥(I^n)) :
     L.ringEquiv (Ideal.Quotient.mk _ (mon I n x)) = L.component n x := by
   simp [ringEquiv]
 
+section Transport
+variable {S : Type*} [CommRing S] {J : Ideal S}
+  (f : R →+* S) (hf : ∀ n r, f r ∈ J^n ↔ r ∈ I^n)
+  (hd : ∀ n s, ∃ r, f r-s ∈ J^n)
+
+/-- The map on each actual ideal power. -/
+def powerMap (n : Nat) : ↥(I^n) →+ ↥(J^n) where
+  toFun x := ⟨f x.1,(hf n _).mpr x.2⟩
+  map_zero' := Subtype.ext (map_zero f)
+  map_add' a b := Subtype.ext (map_add f a.1 b.1)
+
+variable (M : Leading J σ k)
+
+/-- A map inducing exact, surjective comparisons at every finite
+level transports the multiplication and the kernel of the leading
+forms to the original ring. -/
+def pullback : Leading I σ k where
+  component n := (M.component n).comp (powerMap f hf n)
+  homogeneous n x := M.homogeneous n _
+  one := by
+    change M.component 0 (powerMap f hf 0 (powOne I))=1
+    have h : powerMap f hf 0 (powOne I)=powOne J := Subtype.ext (map_one f)
+    rw [h,M.one]
+  mul m n x y := by
+    change M.component (m+n) (powerMap f hf (m+n) (powMul I x y)) =
+      M.component m (powerMap f hf m x)*M.component n (powerMap f hf n y)
+    have h : powerMap f hf (m+n) (powMul I x y) =
+        powMul J (powerMap f hf m x) (powerMap f hf n y) :=
+      Subtype.ext (map_mul f x.1 y.1)
+    rw [h,M.mul]
+  ker n x := by
+    change M.component n (powerMap f hf n x)=0 ↔ _
+    rw [M.ker]
+    exact hf (n+1) x.1
+  onto n p hp := by
+    obtain ⟨y,hy⟩ := M.onto n p hp
+    obtain ⟨r,hr⟩ := hd (n+1) y.1
+    have hsmall := Ideal.pow_le_pow_right (Nat.le_succ n) hr
+    have hm : f r ∈ J^n := by
+      have h := Ideal.add_mem _ hsmall y.2
+      simpa only [sub_add_cancel] using h
+    let x : ↥(I^n) := ⟨r,(hf n r).mp hm⟩
+    refine ⟨x,?_⟩
+    have hz := (M.ker n (powerMap f hf n x-y)).mpr hr
+    rw [map_sub,sub_eq_zero,hy] at hz
+    exact hz
+end Transport
+
 end Leading
 
 end
