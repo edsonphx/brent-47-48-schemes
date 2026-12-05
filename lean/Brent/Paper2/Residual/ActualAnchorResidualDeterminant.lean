@@ -1,6 +1,7 @@
 import Brent.Paper2.Residual.ActualAnchorRank84
 import Brent.Arithmetic.PackedNaturalDot
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # Exact LU certificate for the 84 by 84 residual minor
