@@ -95,6 +95,20 @@ theorem compatible_symm (he : Compatible F G e) :
   rw [RingEquiv.apply_symm_apply]
   exact hh.symm
 
+/-- Compatible levelwise ring equivalences compose. -/
+theorem Compatible.trans
+    {T : Type*} [CommRing T] {K : Ideal T}
+    (F : CofinalFiltration I) (G : CofinalFiltration J)
+    (H : CofinalFiltration K)
+    (e : ∀ n : Nat, (R ⧸ F.level n) ≃+* (S ⧸ G.level n))
+    (g : ∀ n : Nat, (S ⧸ G.level n) ≃+* (T ⧸ H.level n))
+    (he : Compatible F G e) (hg : Compatible G H g) :
+    Compatible F H (fun n => (e n).trans (g n)) := by
+  intro m n h z
+  change Ideal.Quotient.factor (H.decreasing h) (g n (e n z)) =
+    g m (e m (Ideal.Quotient.factor (F.decreasing h) z))
+  rw [hg h, he h]
+
 def transferLevel (n : Nat) : AdicCompletion I R →+* (S ⧸ J^n) :=
   (Ideal.Quotient.factor (G.upper n)).comp ((e n).toRingHom.comp (F.proj n))
 
