@@ -100,3 +100,14 @@ No new runner, Python, arithmetic verifier, CI or compilation is added.
 The serialization comparison is not a kernel receipt. All mathematical
 proofs are source candidates pending elaboration; exact equality of a
 historical differently normalized rational lift is not asserted.
+
+## Supplementary source archive
+
+The publication-added auxiliary reproduction programs are now preserved as
+non-executable text in [publication-reproduction](publication-reproduction/README.md).
+Original script paths and executed blob identities in this document remain
+historical references to the pinned revisions; see the
+[archive manifest](publication-reproduction/manifest.json) for exact byte-level
+mapping and restoration in a separate worktree. The mathematical Lean sources,
+historical receipt JSON files and build infrastructure are unchanged by this
+archival step.
