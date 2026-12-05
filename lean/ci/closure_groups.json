@@ -2491,5 +2491,14 @@
     "audits": [
       "TessarChartInvolutionAudit"
     ]
+  },
+  {
+    "name": "tessar-loop-frames",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.LoopFrames"
+    ],
+    "audits": [
+      "TessarLoopFrameAudit"
+    ]
   }
 ]
