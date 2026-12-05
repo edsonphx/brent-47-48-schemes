@@ -39,7 +39,7 @@ def boundedEquiv (σ : Type*) [Fintype σ] (n : Nat) :
       | none => n-d.1.degree
       | some j => d.1 j), by
         rw [Finsupp.degree_eq_sum,Fintype.sum_option]
-        simp only [Finsupp.equivFunOnFinite_symm_apply_toFun]
+        change n-d.1.degree + (∑ i, d.1 i) = n
         rw [← Finsupp.degree_eq_sum]
         exact Nat.sub_add_cancel d.2⟩
   invFun e := ⟨Finsupp.equivFunOnFinite.symm (fun i => e.1 (some i)), by
@@ -60,7 +60,7 @@ def boundedEquiv (σ : Type*) [Fintype σ] (n : Nat) :
     | none =>
       have he := e.2
       rw [Finsupp.degree_eq_sum,Fintype.sum_option] at he
-      simp only [Finsupp.equivFunOnFinite_symm_apply_toFun,Finsupp.degree_eq_sum]
+      simp [Finsupp.degree_eq_sum]
       omega
 
 instance boundedFintype (σ : Type*) [Fintype σ] [DecidableEq σ] (n : Nat) :
