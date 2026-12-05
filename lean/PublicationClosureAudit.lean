@@ -1,0 +1,29 @@
+import Brent.Paper2.Geometry.PublicationExactDimensions
+import Brent.Paper2.FieldLocalCompletion
+import Brent.Paper2.PublicationSmoothness
+import Brent.Paper2.PublicationHilbert
+
+/-! Focused publication-gap audit. A successful build of this file at
+the frozen release revision, followed by an axiom whitelist check, is
+required; the presence of these commands in source is not a receipt. -/
+
+#print axioms Brent.Paper2.IntegralLocalCompletion.originalMarkedLocalCompletion
+#print axioms Brent.Paper2.FieldLocalCompletion.originalRationalCompletion
+#print axioms Brent.Paper2.FieldLocalCompletion.originalSpecialCompletion
+#print axioms Brent.Paper2.FieldLocalCompletion.normalizedSpecialCompletion
+#print axioms Brent.Paper2.PublicationSmoothness.baseChange_formallySmooth
+#print axioms Brent.Paper2.PublicationSmoothness.rational_smoothAt
+#print axioms Brent.Paper2.PublicationSmoothness.special_smoothAt
+#print axioms Brent.Paper2.PublicationSmoothness.rational_algebraicClosure_smoothAt
+#print axioms Brent.Paper2.PublicationSmoothness.special_algebraicClosure_smoothAt
+#print axioms Brent.Paper2.Geometry.ActualCoreDimension.completed_upper
+#print axioms Brent.Paper2.Geometry.ActualCoreDimension.completed_exact
+#print axioms Brent.Paper2.Geometry.ActualCoreDimension.marked_core_exact
+#print axioms Brent.Paper2.Geometry.AbsoluteImageDimension.compatible_exact
+#print axioms Brent.Paper2.Geometry.AbsoluteImageDimension.actual_transverse_exact
+#print axioms Brent.Formal.PublicationHilbert.mixed_mem_iff
+#print axioms Brent.Paper2.PublicationHilbert.completion_eval_kernel
+#print axioms Brent.Paper2.PublicationHilbert.rational_hilbert_actual
+#print axioms Brent.Paper2.PublicationHilbert.special_hilbert_actual
+#print axioms Brent.Paper2.PublicationHilbert.integral_hilbert_actual
+#print axioms Brent.Paper2.PublicationHilbert.integral_hilbert_actual_card
