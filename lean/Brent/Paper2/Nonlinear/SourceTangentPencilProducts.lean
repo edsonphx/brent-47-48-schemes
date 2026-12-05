@@ -36,9 +36,26 @@ theorem adjugate_pencil_binding (b : Base K) (x : K) :
     x • (receiver b 0 * adj (gram1 b) + receiver b 1 * adj (gram0 b)) +
     x^2 • (receiver b 0 * adj (gram2 b) + receiver b 1 * adj (gram1 b)) +
     x^3 • (receiver b 1 * adj (gram2 b)) = _ at h
-  simpa only [adjugate0,adjugate1,adjugate2,adjugate3,
-    add_comm (receiver b 0 * adj (gram1 b)),
-    add_comm (receiver b 0 * adj (gram2 b))] using h
+  rw [adjugate0,adjugate1,adjugate2,adjugate3]
+  rw [add_comm (receiver b 1 * adj (gram0 b)) (receiver b 0 * adj (gram1 b)),
+      add_comm (receiver b 1 * adj (gram1 b)) (receiver b 0 * adj (gram2 b))]
+  exact h
+
+/-- Reduce the closed six-entry vector lookup once, at arbitrary matrices. -/
+private theorem pf_entries (M : M4 (K := K)) :
+    SourceTangentAtZero.pf M =
+      M 0 1 * M 2 3 - M 0 2 * M 1 3 + M 0 3 * M 1 2 := by
+  rfl
+
+/-- Abstract quartic expansion: no physical receiver or Gram entries
+are unfolded by the scalar ring normalization. -/
+private theorem pf_pencil (M N P : M4 (K := K)) (x : K) :
+    SourceTangentAtZero.pf (M + x • N + x^2 • P) =
+      SourceTangentAtZero.pf M + x * mixed M N +
+        x^2 * (SourceTangentAtZero.pf N + mixed M P) +
+        x^3 * mixed N P + x^4 * SourceTangentAtZero.pf P := by
+  simp only [pf_entries, mixed, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  ring
 
 theorem adjugate_pencil_product (b : Base K) (x : K) :
     (adjugate0 b+x • adjugate1 b+x^2 • adjugate2 b+x^3 • adjugate3 b)*
@@ -59,13 +76,7 @@ theorem adjugate_pencil_product (b : Base K) (x : K) :
       Matrix.transpose_smul, Matrix.add_mul, Matrix.mul_add,
       Matrix.smul_mul, Matrix.mul_smul, smul_add, smul_smul]
     module
-  rw [he, hr, reference_product, hg]
-  congr 1
-  simp only [SourceTangentAtZero.pf, mixed, pfaffianCoefficient,
-    SkewProduct.pf, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
-    Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.isValue]
-  change _ = _
-  simp [Matrix.cons_val_zero, Matrix.cons_val_succ] <;> ring
+  rw [he, hr, reference_product, hg, pf_pencil] <;> rfl
 
 private theorem product_residual (b : Base K) (x : K) (i j : Fin 4) :
     x*((adjugate0 b*row b 1+adjugate1 b*row b 0-
