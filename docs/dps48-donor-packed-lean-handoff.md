@@ -162,9 +162,27 @@ certificate against the previous per-entry checker in the same runner.
 
 No exact Lean time, node count for the full residual, or peak RSS is
 claimed. The historical 13.82x result is an experimental measurement,
-not a kernel receipt. In particular, the current flat interner still
-uses exact linear node-key lookup rather than the experimental hash
-table; the reference-counted replay has not been profiled in Lean.
+not a kernel receipt. The reference-counted replay has not been profiled in Lean. The
+next checkpoint replaces full-graph linear lookup with bucket indexing.
 All mathematical proof candidates must pass the pinned Lean kernel,
 the full original residue proof, and the transitive axiom audits before
 production adoption. No Cloud dispatch or production import change was made.
+
+## Indexed interning checkpoint
+
+`DonorPackedIndex` uses a 4096-bucket Nat fingerprint index, shared
+by the source and physical DAG construction. Each bucket contains
+candidate node IDs; every reuse checks the complete original node
+key in the graph. No probabilistic equality or completeness claim
+about the index is used in the soundness proof. Invalid IDs and
+collisions are ignored; omitted entries can only duplicate nodes.
+The bucket count limits neither graph size nor certificate coverage.
+The algebra-independent replay theorem preserves the topology across
+metadata and packed arithmetic, and the focused foundations audit
+includes collision and invalid-hint controls. The old linear builder
+remains available as a reference implementation.
+
+This optimization is a Lean source candidate, not a measured speedup.
+Array update cost during kernel reduction may differ from native
+execution. Confirm the pinned kernel receipt and actual A/B time
+before adopting it in the production import graph.
