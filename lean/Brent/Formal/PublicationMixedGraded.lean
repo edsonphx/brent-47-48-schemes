@@ -17,7 +17,10 @@ variable {τ k : Type*} [Fintype τ] [DecidableEq τ] [Field k]
 def fromValues (n : Nat) : (Exponents τ n → k) →+ MvPolynomial τ k where
   toFun a := ∑ e : Exponents τ n, MvPolynomial.monomial e.1 (a e)
   map_zero' := by simp
-  map_add' a b := by simp [map_add,Finset.sum_add_distrib]
+  map_add' a b := by
+    change (∑ e : Exponents τ n, MvPolynomial.monomial e.1 (a e+b e)) = _
+    simp only [map_add,Finset.sum_add_distrib]
+    rfl
 
 theorem coeff_fromValues (n : Nat) (a : Exponents τ n → k) (e : τ →₀ Nat) :
     (fromValues n a).coeff e =
@@ -259,6 +262,16 @@ def mulRight {m n : Nat} (x : MP c m) : MP c n →+ MP c (m+n) where
   map_zero' := Subtype.ext (mul_zero _)
   map_add' y z := powMul_add_right c x y z
 
+theorem powMul_sum_left {ι : Type*} {m n : Nat} (s : Finset ι)
+    (a : ι → MP c m) (y : MP c n) :
+    powMul (J c) (∑ i ∈ s, a i) y = ∑ i ∈ s, powMul (J c) (a i) y :=
+  map_sum (mulLeft c y) a s
+
+theorem powMul_sum_right {ι : Type*} {m n : Nat} (s : Finset ι)
+    (x : MP c m) (b : ι → MP c n) :
+    powMul (J c) x (∑ i ∈ s, b i) = ∑ i ∈ s, powMul (J c) x (b i) :=
+  map_sum (mulRight c x) b s
+
 theorem representative_mul (m n : Nat) (x : MP c m) (y : MP c n) :
     component c hc rho (m+n)
         (powMul (J c) (representative c m x) (representative c n y)) =
@@ -266,12 +279,10 @@ theorem representative_mul (m n : Nat) (x : MP c m) (y : MP c n) :
         component c hc rho n (representative c n y) := by
   classical
   unfold representative
-  change component c hc rho (m+n) (mulLeft c _ (∑ _, _))=_
-  rw [map_sum,map_sum,Finset.sum_mul]
+  rw [powMul_sum_left,map_sum,map_sum,Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro e _
-  change component c hc rho (m+n) (mulRight c _ (∑ _, _))=_
-  rw [map_sum,map_sum,map_sum,Finset.mul_sum]
+  rw [powMul_sum_right,map_sum,map_sum,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro f _
   exact component_gen_mul c hc rho _ _ _ _
