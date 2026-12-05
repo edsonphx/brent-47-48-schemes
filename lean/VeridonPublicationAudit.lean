@@ -14,6 +14,13 @@ import Brent.Paper2.Residual.ActualAnchorRank84
 import Brent.Paper2.Residual.ActualAnchorVertical
 import Brent.Paper2.Residual.ActualAnchorSchurComplement
 import Brent.Paper2.Residual.ActualAnchorSpectralCertificates
+import Brent.Paper2.Residual.ActualAnchorCoefficient
+import Brent.Paper2.Residual.ActualAnchorSliceBinding
+import Brent.Paper2.Residual.ActualAnchorPhysicalEntryBinding
+import Brent.Paper2.Residual.ActualAnchorResidualReferences
+import Brent.Paper2.Residual.ActualAnchorResidualError
+import Brent.Paper2.Residual.ActualAnchorResidualColumnModel
+import Brent.Paper2.TensorSlices.DPS48Tensor
 import Brent.Paper2.Spectral.Marked.Bindings
 import Brent.Paper2.Spectral.Marked.Recover0
 import Brent.Paper2.Spectral.Marked.Recover1
@@ -169,6 +176,17 @@ not kernel receipts until this focused module is compiled. -/
 #print axioms Brent.Paper2.Archive.Ambient.SourceRank.source_mod3
 #print axioms Brent.Paper2.Archive.Ambient.ProjectedRank.normal_mod3
 #print axioms Brent.Paper2.Residual.ActualAnchor.rank84
+#print axioms Brent.Paper2.dps48Int_scaled_solves
+#print axioms Brent.Paper2.Residual.ActualAnchor.slice_binding
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorTransport.physical_entry_eq_literal
+#print axioms Brent.Paper2.Residual.ActualAnchorResidualData.C_binding
+#print axioms Brent.Paper2.Residual.ActualAnchorResidualData.D_binding
+#print axioms Brent.Paper2.Residual.ActualAnchorResidualData.Cinv_binding
+#print axioms Brent.Paper2.Residual.ActualAnchorResidualData.combine_error
+#print axioms Brent.Paper2.Residual.ActualAnchorResidualData.Hcol_eq_model
+#print axioms Brent.Paper2.Residual.ActualAnchor.Q
+#print axioms Brent.Paper2.Residual.ActualAnchor.residual_eq_table
+#print axioms Brent.Paper2.Residual.ActualAnchor.residual_minor_ne_zero
 #print axioms Brent.Paper2.Residual.ActualAnchor.vertical_minor_mod
 #print axioms Brent.Paper2.Residual.ActualAnchor.schur_minor
 #print axioms Brent.Paper2.Residual.ActualAnchor.normal_derivative

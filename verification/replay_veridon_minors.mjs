@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'lean/Brent/Paper2/Residual');
@@ -231,6 +232,15 @@ function main() {
   const schurDet = determinant(schurPivot);
   const normalDerivative = derivative[0][2];
 
+  // Reuse the separately maintained exact replay for the 84- and 172-square
+  // stored witnesses (1785 and 2776); this is not a source regeneration.
+  const stored = spawnSync(process.execPath,
+    [path.join(ROOT, 'lean/ci/replay_publication_minors.mjs')],
+    { cwd: ROOT, encoding: 'utf8' });
+  requireThat(stored.status === 0,
+    'stored-witness replay failed: ' + (stored.stderr || stored.stdout));
+  const storedWitnesses = JSON.parse(stored.stdout);
+
   requireThat(verticalDet === 2206, 'vertical minor determinant mismatch: ' + verticalDet);
   requireThat(schurDet === 1629, 'Schur pivot determinant mismatch: ' + schurDet);
   requireThat(normalDerivative === 2831,
@@ -242,6 +252,7 @@ function main() {
     vertical_minor: { shape: [3, 3], determinant: verticalDet, expected: 2206 },
     schur_pivot: { shape: [4, 4], determinant: schurDet, expected: 1629 },
     normal_derivative: { row: 0, column: 2, value: normalDerivative, expected: 2831 },
+    stored_witnesses: storedWitnesses,
     source_sha256: {
       'ActualAnchorInputData.lean': input.sha256,
       'ActualAnchorVertical.lean': vertical.sha256,
