@@ -2473,5 +2473,14 @@
     "audits": [
       "HeliosSurface4Audit"
     ]
+  },
+  {
+    "name": "tessar-lwh-invariants",
+    "targets": [
+      "Brent.Paper2.Early.Tessar.LwhWitnesses"
+    ],
+    "audits": [
+      "TessarLwhWitnessAudit"
+    ]
   }
 ]
