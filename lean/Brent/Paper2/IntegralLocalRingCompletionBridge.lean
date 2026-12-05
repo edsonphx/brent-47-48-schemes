@@ -358,7 +358,7 @@ def finiteComparison (n : Nat) :
       (CenteredMarkedLocal ⧸ actualLevel n) ≃+*
         (AmbientLocal ⧸ (localizedEquations ⊔ localizedRectangle n)) :=
     (Ideal.quotEquivOfEq (actualLevel_eq n)).trans
-      (Ideal.quotQuotEquivQuotSup localizedEquations (localizedRectangle n))
+      (DoubleQuot.quotQuotEquivQuotSup localizedEquations (localizedRectangle n))
   let e1 :
       (AmbientLocal ⧸ (localizedEquations ⊔ localizedRectangle n)) ≃+*
         (P ⧸ (E ⊔ Rn)) :=
@@ -375,7 +375,7 @@ def finiteComparison (n : Nat) :
       (S ⧸ (idealAt Integral.dpsR0 ⊔
         rectangle (σ:=IntegralVariables) (3 : Integral.R0) n)) ≃+*
         (AhatAt Integral.dpsR0 ⧸ formalLevel n) :=
-    (Ideal.quotQuotEquivQuotSup (idealAt Integral.dpsR0)
+    (DoubleQuot.quotQuotEquivQuotSup (idealAt Integral.dpsR0)
       (rectangle (σ:=IntegralVariables) (3 : Integral.R0) n)).symm
   exact e0.trans (e1.trans (e2.trans e3))
 
@@ -405,8 +405,8 @@ theorem truncatedFiniteEquiv_symm_mk
     polynomialCoefficientIdeal, polynomialVariableIdeal,
     centeredPolynomialEquiv, centeredPolynomialEval,
     truncatedFiniteEquiv_symm_mk,
-    Ideal.quotEquivOfEq_mk, Ideal.quotQuotEquivQuotSup_quotQuotMk,
-    Ideal.quotQuotEquivQuotSup_symm_quotQuotMk,
+    Ideal.quotEquivOfEq_mk, DoubleQuot.quotQuotEquivQuotSup_quotQuotMk,
+    DoubleQuot.quotQuotEquivQuotSup_symm_quotQuotMk,
     FiniteLocalizationComparison.quotientEquiv_mk,
     IsLocalization.lift_eq]
 
