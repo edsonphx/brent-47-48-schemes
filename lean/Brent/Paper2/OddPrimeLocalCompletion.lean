@@ -323,6 +323,17 @@ def originalCoordinateMarkHom : (originalCoordinateRing ell) →+* ZMod ell :=
       rw [Brent.eval_equation, (localPoint_solves ell hodd) e.1 e.2.1 e.2.2, sub_self]
       simp)
 
+/-- The marked homomorphism is the reduction of evaluation at the
+original normalized decomposition, not a replacement closed point. -/
+theorem originalCoordinateMarkHom_eq :
+    originalCoordinateMarkHom ell hodd =
+      (residue ell).comp (pointEvaluation (localPoint ell hodd)
+        (localPoint_solves ell hodd)) := by
+  apply RingHom.ext
+  intro a
+  obtain ⟨f,rfl⟩ := Ideal.Quotient.mk_surjective a
+  rfl
+
 theorem originalCoordinateMarkHom_surjective :
     Function.Surjective (originalCoordinateMarkHom ell hodd) := by
   intro z
@@ -506,7 +517,7 @@ theorem centeredResidue_surjective : Function.Surjective (centeredResidue ell ho
 
 /-- The completion of the actual centered formal quotient at its mixed
 maximal ideal is the 151-variable p-adic series ring. This uses the
-unconditional integral chart, then the genuine mixed-adic completion
+unit-minor integral chart, then the genuine mixed-adic completion
 comparison; it does not identify local integers with p-adic integers. -/
 local instance centeredFormalNontrivial : Nontrivial (AhatAt (localPoint ell hodd)) := by
   obtain ⟨a, ha⟩ := (centeredResidue_surjective ell hodd) 1
@@ -540,13 +551,13 @@ theorem seriesVariables_le_maximal :
 
 theorem centeredK_antitone : Antitone (centeredK ell hodd) := by
   intro m n h
-  unfold (centeredK ell hodd)
+  unfold centeredK
   exact sup_le_sup le_rfl (Ideal.pow_le_pow_right h)
 
 theorem centeredK_polynomialIdeal (n : Nat) :
     TruncatedPolynomialComparison.polynomialIdealOf (centeredK ell hodd) n =
       (centeredPolynomialIdeal ell) (localPoint ell hodd) ⊔ (markIdeal ell)^n := by
-  unfold TruncatedPolynomialComparison.polynomialIdealOf (centeredK ell hodd)
+  unfold TruncatedPolynomialComparison.polynomialIdealOf centeredK
   exact sup_eq_left.mpr
     ((Ideal.pow_right_mono (variables_le_markIdeal ell) n).trans le_sup_right)
 
@@ -663,7 +674,7 @@ theorem localFiniteEquiv_compatible :
       (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ p)) =
         Ideal.Quotient.mk _
           (Ideal.Quotient.mk _ ((polyToSeries ell) p)) := by
-  unfold (centeredFormalFiniteEquiv ell hodd)
+  unfold centeredFormalFiniteEquiv
   simp only [RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
     DoubleQuot.quotQuotEquivQuotSup_quotQuotMk,
     TruncatedPolynomialComparison.finiteEquivOf_symm_mk,
@@ -709,7 +720,7 @@ theorem actualMarkedLocalCompletion_of_compatibility
   exact ⟨eComp.trans (Classical.choice (centeredFormalMaximalCompletion ell hodd hmodel))⟩
 
 /-- The actual marked integral Brent local ring has completed
-local ring Z₃[[X₁,…,X₁₅₁]]. -/
+local ring Z_p[[X₁,…,X₁₅₁]] under the stated chart premise. -/
 theorem actualMarkedLocalCompletion
     (hmodel : Nonempty (AhatAt (localPoint ell hodd) ≃+*
       MvPowerSeries (Fin 151) (LocalIntegers ell))) :
@@ -766,7 +777,7 @@ def originalToCenteredLocal :
     have he : (coordinateMarkHom ell hodd) ((originalToCentered ell hodd) ((originalToCentered ell hodd).symm y)) =
         (originalCoordinateMarkHom ell hodd) ((originalToCentered ell hodd).symm y) :=
       RingHom.congr_fun (originalToCentered_residue ell hodd) ((originalToCentered ell hodd).symm y)
-    rw [originalToCentered.apply_symm_apply] at he
+    rw [RingEquiv.apply_symm_apply] at he
     rwa [← he]
 
 /-- The actual completed local ring of the uncentered integral Brent
@@ -820,8 +831,51 @@ theorem odd_prime_original_special_completion
     (specialPoint_solves ell hodd) 151
     (odd_prime_models ell hodd col eqn hc hu).2.1
 
+
+/-- The topology on the target is the full mixed maximal-adic topology. -/
+theorem padic_maximal_eq_mixed :
+    IsLocalRing.maximalIdeal (MvPowerSeries (Fin 151) (PadicInt ell)) =
+      MixedAdicCompleteness.mixedIdeal (σ:=Fin 151) (ell : PadicInt ell) :=
+  MixedAdicCompleteness.maximalIdeal_eq _ PadicInt.maximalIdeal_eq_span_p
+
+/-- Both original completed local rings under one identical arithmetic
+premise. Neither conclusion identifies the uncompleted local integers
+with their p-adic completion. -/
+theorem odd_prime_original_models
+    (col : Fin 2153 → V48) (eqn : Fin 2153 → E48)
+    (hc : Function.Injective col)
+    (hu : ¬ (ell : Int) ∣ (JInt.submatrix eqn col).det) :
+    Nonempty (AdicCompletion
+      (IsLocalRing.maximalIdeal (OriginalMarkedLocalRing ell hodd))
+      (OriginalMarkedLocalRing ell hodd) ≃+*
+      MvPowerSeries (Fin 151) (PadicInt ell)) ∧
+    Nonempty (PointCompletion (specialPoint ell hodd)
+      (specialPoint_solves ell hodd) ≃+* MvPowerSeries (Fin 151) (ZMod ell)) :=
+  ⟨odd_prime_original_completion ell hodd col eqn hc hu,
+    odd_prime_original_special_completion ell hodd col eqn hc hu⟩
+
+/-- A single nonzero selected integer minor, already known to be
+a unit at three, certifies the same conditional result at every odd
+prime not dividing its determinant. This does not assert the absence
+of exceptional primes. -/
+theorem exists_fixed_admissibility_minor :
+    ∃ (col : Fin 2153 → V48) (eqn : Fin 2153 → E48),
+      Function.Injective col ∧
+      (JInt.submatrix eqn col).det ≠ 0 ∧
+      ¬ (3 : Int) ∣ (JInt.submatrix eqn col).det := by
+  obtain ⟨eqn,col,_,hc,hu⟩ := exists_integral_minor
+  refine ⟨col,eqn,hc,?_,hu⟩
+  intro h
+  rw [h] at hu
+  exact hu (dvd_zero _)
+
+
 end
 end Brent.Paper2.OddPrimeLocalCompletion
 
 #print axioms Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_completion
 #print axioms Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_special_completion
+
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.odd_prime_original_models
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.exists_fixed_admissibility_minor
+#print axioms Brent.Paper2.OddPrimeLocalCompletion.originalCoordinateMarkHom_eq
