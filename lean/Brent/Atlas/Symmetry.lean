@@ -208,7 +208,8 @@ noncomputable def markedLocalEquiv
     ResidueMarkedRing ra ≃+* ResidueMarkedRing rb := by
   letI : (RingHom.ker ra).IsPrime := RingHom.ker_isPrime _
   letI : (RingHom.ker rb).IsPrime := RingHom.ker_isPrime _
-  apply IsLocalization.ringEquivOfRingEquiv _ _ e
+  apply IsLocalization.ringEquivOfRingEquiv (M := (RingHom.ker ra).primeCompl)
+    (T := (RingHom.ker rb).primeCompl) (ResidueMarkedRing ra) (ResidueMarkedRing rb) e
   ext y
   constructor
   · rintro ⟨x,hx,rfl⟩
