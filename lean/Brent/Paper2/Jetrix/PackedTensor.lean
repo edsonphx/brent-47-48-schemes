@@ -202,6 +202,29 @@ def PackedFactors.Valid (t : PackedFactors) (v : Degree → V → Int) : Prop :=
 theorem packFactors_valid (v : Degree → V → Int) : (packFactors v).Valid v :=
   fun _ _ _ => rfl
 
+/-- Materialize each packed factor once, independently of the number
+of degree triples that use it. The nested arrays have dimensions 7 × 48;
+each cell contains the three mode-specific packs. -/
+def packedFactorRows (v : Degree → V → Int) : Array (Array (Int × Int × Int)) :=
+  Array.ofFn (fun d : Degree =>
+    Array.ofFn (fun s : Term48 =>
+      (packFactor v d s .u, packFactor v d s .v, packFactor v d s .w)))
+
+def packedFactorAt (a : Array (Array (Int × Int × Int))) : PackedFactors :=
+  fun d s m =>
+    let t := (a.getD d.val #[]).getD s.val (0,0,0)
+    match m with
+    | .u => t.1
+    | .v => t.2.1
+    | .w => t.2.2
+
+theorem packedFactorAt_valid (v : Degree → V → Int) :
+    (packedFactorAt (packedFactorRows v)).Valid v := by
+  intro d s m
+  cases m <;> simp only [packedFactorAt, packedFactorRows,
+    Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
+    dif_pos d.isLt, dif_pos s.isLt, Option.getD_some]
+
 def packedTensorWithFactors (t : PackedFactors) (d : Nat) : Int :=
   ∑ s : Term48, ∑ p ∈ degreeTriples d,
     t p.1 s .u * t p.2.1 s .v * t p.2.2 s .w
@@ -225,6 +248,22 @@ theorem packedTensorWithFactors_eq (v : Degree → V → Int)
     (t : PackedFactors) (ht : t.Valid v) (d : Nat) :
     packedTensorWithFactors t d = packedTensor v d :=
   (packedTensorWithFactors_eq_dense v t ht d).trans (packedTensor_eq_dense v d).symm
+
+/-- Evaluate a node once, pack its evaluated factors once, and expose
+all seven homogeneous contractions from the same exact tables. A consumer
+should materialize this result per bounded node batch. -/
+def nodePackedTensors (c : JetRows) (w : NodePlan) : Array Int :=
+  let values := nodeFactorRows c w
+  let packs := packedFactorRows (nodeFactorAt values)
+  Array.ofFn (fun d : Degree => packedTensorWithFactors (packedFactorAt packs) d.val)
+
+theorem nodePackedTensors_getD (c : JetRows) (z : Transverse → Int)
+    (w : NodePlan) (hw : w.Valid z) (d : Degree) :
+    (nodePackedTensors c w).getD d.val 0 = packedTensor (factorValue c z) d.val := by
+  simp only [nodePackedTensors, Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
+    dif_pos d.isLt, Option.getD_some]
+  rw [nodeFactorAt_eq c z w hw]
+  exact packedTensorWithFactors_eq _ _ (packedFactorAt_valid _) _
 
 theorem packedTensor_eq (v : Degree → V → Int) (d : Nat) :
     packCube radix (fun a b c =>
