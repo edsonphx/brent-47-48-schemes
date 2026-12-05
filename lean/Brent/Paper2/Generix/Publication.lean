@@ -99,9 +99,7 @@ theorem eval_commonPolynomial (t : K) :
     (commonPolynomial (K:=K)).eval t =
       ∏ i : Fin 4, ∏ j : Fin 4,
         if i = j then 1 else (genericPolynomial i j).eval t := by
-  change Polynomial.evalRingHom t (commonPolynomial (K:=K)) = _
-  unfold commonPolynomial
-  simp only [map_prod,apply_ite,map_one,Polynomial.evalRingHom_apply]
+  simp only [commonPolynomial,Polynomial.eval_prod,apply_ite,Polynomial.eval_one]
 
 theorem common_at_one [CharZero K] :
     (commonPolynomial (K:=K)).eval 1 ≠ 0 := by
