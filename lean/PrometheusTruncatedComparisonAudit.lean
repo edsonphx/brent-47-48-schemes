@@ -9,3 +9,5 @@ import Brent.Formal.FiniteLocalizationComparison
 #print axioms Brent.Formal.FiniteLocalizationComparison.localizedMap_kernel
 #print axioms Brent.Formal.FiniteLocalizationComparison.quotient_unit
 #print axioms Brent.Formal.FiniteLocalizationComparison.quotientEquiv
+#print axioms Brent.Formal.FiniteLocalizationComparison.localizedMap_compatible
+#print axioms Brent.Formal.FiniteLocalizationComparison.quotientEquiv_compatible

@@ -87,5 +87,43 @@ def quotientEquiv :
       (localizedMap_surjective P.primeCompl (Ideal.Quotient.mk J)
         (quotient_unit P J hpow) Ideal.Quotient.mk_surjective))
 
+
+/-- Naturality at the unlocalized elements. -/
+@[simp] theorem quotientEquiv_mk (x : Localization.AtPrime P) :
+    quotientEquiv P J hpow (Ideal.Quotient.mk _ x) =
+      localizedMap P.primeCompl (Ideal.Quotient.mk J) (quotient_unit P J hpow) x := by
+  simp [quotientEquiv]
+
+/-- The localization comparison is compatible with every transition map
+between finite marked quotients. This is a statement about the actual
+quotient maps, not just an abstract isomorphism at each order. -/
+theorem localizedMap_compatible (K : Ideal R) {m : Nat}
+    (hk : P^m ≤ K) (hJK : J ≤ K) :
+    (Ideal.Quotient.factor hJK).comp
+      (localizedMap P.primeCompl (Ideal.Quotient.mk J) (quotient_unit P J hpow)) =
+      localizedMap P.primeCompl (Ideal.Quotient.mk K) (quotient_unit P K hk) := by
+  apply IsLocalization.ringHom_ext P.primeCompl
+  apply RingHom.ext
+  intro x
+  simp only [RingHom.comp_apply, localizedMap, IsLocalization.lift_eq,
+    Ideal.Quotient.factor_mk]
+
+theorem quotientEquiv_compatible (K : Ideal R) {m : Nat}
+    (hk : P^m ≤ K) (hJK : J ≤ K) :
+    (Ideal.Quotient.factor hJK).comp (quotientEquiv P J hpow).toRingHom =
+      (quotientEquiv P K hk).toRingHom.comp
+        (Ideal.Quotient.factor (Ideal.map_mono
+          (f := algebraMap R (Localization.AtPrime P)) hJK)) := by
+  apply RingHom.ext
+  intro z
+  obtain ⟨x,rfl⟩ := Ideal.Quotient.mk_surjective z
+  change Ideal.Quotient.factor hJK (quotientEquiv P J hpow (Ideal.Quotient.mk _ x)) =
+    quotientEquiv P K hk
+      (Ideal.Quotient.factor (Ideal.map_mono
+        (f := algebraMap R (Localization.AtPrime P)) hJK) (Ideal.Quotient.mk _ x))
+  rw [Ideal.Quotient.factor_mk, quotientEquiv_mk, quotientEquiv_mk]
+  exact RingHom.congr_fun (localizedMap_compatible P J hpow K hk hJK) x
+
+
 end
 end Brent.Formal.FiniteLocalizationComparison

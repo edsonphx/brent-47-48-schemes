@@ -87,3 +87,7 @@ The older conditional comments in Main.lean describe an intermediate composition
 ## Successor checkpoint: finite localization comparison
 
 `Brent.Formal.FiniteLocalizationComparison` adds a source candidate for the exact finite-quotient localization step: if J contains P^n at a maximal ideal P, all denominators outside P are units modulo J, the localized reduction is surjective, its kernel is exactly the extended ideal, and the quotient of the localization is ring-equivalent to the original quotient. This supplies the localization portion of completion step 1 for any ideal containing a maximal-ideal power; it does not yet construct the compatible inverse-limit isomorphism or identify coefficient quotients. Focused candidate cones now separately verify finite comparisons and actual field/integral model declarations. Kernel acceptance is pending.
+
+## Successor checkpoint: compatible marked quotients
+
+`localizedMap_compatible` and `quotientEquiv_compatible` establish source candidates for naturality under each inclusion of finite quotient ideals. The proof compares the actual ring homomorphisms on the unlocalized ring and invokes the localization universal property. This supplies the transition-map compatibility required for the inverse-limit argument; constructing the limit and the coefficient-wise p-adic identification still requires Lean work. No kernel receipt is claimed.
