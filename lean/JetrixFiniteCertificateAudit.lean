@@ -1,0 +1,21 @@
+import Brent.Paper2.Jetrix.ArchivePublication
+
+/-! Dedicated audit entrypoint for item 46. Source commands are not
+kernel receipts; execute on the frozen publication revision only. -/
+#print axioms Brent.Paper2.Jetrix.archivedRows_constant
+#print axioms Brent.Paper2.Jetrix.archivedRows_linear
+#print axioms Brent.Paper2.Jetrix.archivedRows_higher
+#print axioms Brent.Paper2.Jetrix.archived_coordinate_order
+#print axioms Brent.Paper2.Jetrix.archived_layout
+#print axioms Brent.Paper2.Jetrix.words_count
+#print axioms Brent.Paper2.Jetrix.node_complete
+#print axioms Brent.Paper2.Jetrix.replayPlan_valid
+#print axioms Brent.Paper2.Jetrix.checkNode_sound
+#print axioms Brent.Paper2.Jetrix.allNodesChecked
+#print axioms Brent.Paper2.Jetrix.combined_rank_mod3
+#print axioms Brent.Paper2.Jetrix.combined_rank_rat
+#print axioms Brent.Paper2.Jetrix.archived_constant_tensor
+#print axioms Brent.Paper2.Jetrix.archived_positive_residual
+#print axioms Brent.Paper2.Jetrix.archived_sixth_jet_int
+#print axioms Brent.Paper2.Jetrix.archived_sixth_jet_rat
+#print axioms Brent.Paper2.Jetrix.independent_sixth_order_certificate
