@@ -176,24 +176,18 @@ def finiteEquivOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
       (P (σ:=σ) (A:=A) ⧸ polynomialIdealOf K n) :=
   finiteEquiv (K n) n
 
+set_option maxHeartbeats 2000000 in
 theorem finiteEquivOf_compatible (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
     (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)).comp
         (finiteEquivOf K n).toRingHom =
       (finiteEquivOf K m).toRingHom.comp
         (Ideal.Quotient.factor (seriesIdealOf_le K hK h)) := by
+  apply Ideal.Quotient.ringHom_ext
   apply RingHom.ext
-  intro z
-  obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective z
-  change Ideal.Quotient.factor (polynomialIdealOf_le K hK h)
-      (finiteEquiv (K n) n (Ideal.Quotient.mk _ s)) =
-    finiteEquiv (K m) m
-      (Ideal.Quotient.factor (seriesIdealOf_le K hK h)
-        (Ideal.Quotient.mk _ s))
-  rw [finiteEquiv_mk (K n) n s]
-  change Ideal.Quotient.mk (polynomialIdealOf K m) (trunc n s) =
-    finiteEquiv (K m) m (Ideal.Quotient.mk (seriesIdeal (K m) m) s)
-  rw [finiteEquiv_mk (K m) m s]
+  intro s
+  simp only [RingHom.comp_apply, RingEquiv.coe_toRingHom,
+    Ideal.Quotient.factor_mk, finiteEquivOf, finiteEquiv_mk]
   apply Ideal.Quotient.eq.mpr
   have hclose : inclusion (trunc n s) - inclusion (trunc m s) ∈ W^m := by
     rw [show inclusion (trunc n s) - inclusion (trunc m s) =
