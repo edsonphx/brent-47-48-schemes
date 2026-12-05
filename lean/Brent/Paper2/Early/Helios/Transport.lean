@@ -17,7 +17,7 @@ variable {K : Type*} [CommRing K]
 def term (P : Dec K) (s : Terms) (a b c : Entry) : K :=
   P.u s a * P.v s b * P.w s c
 
-def partial (S : Finset Terms) (P : Dec K) (a b c : Entry) : K :=
+def partialTensor (S : Finset Terms) (P : Dec K) (a b c : Entry) : K :=
   ∑ s : Terms, if s ∈ S then term P s a b c else 0
 
 def patch (S : Finset Terms) (P Q : Dec K) : Dec K where
@@ -27,8 +27,8 @@ def patch (S : Finset Terms) (P Q : Dec K) : Dec K where
 
 theorem entry_patch (S : Finset Terms) (P Q : Dec K) (a b c : Entry) :
     (patch S P Q).entry a b c =
-      P.entry a b c + partial S Q a b c - partial S P a b c := by
-  unfold Brent.Decomposition.entry partial
+      P.entry a b c + partialTensor S Q a b c - partialTensor S P a b c := by
+  unfold Brent.Decomposition.entry partialTensor
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro s hs
@@ -88,7 +88,7 @@ theorem patch_eq_base (S : Finset Terms) (P Q : Dec K)
 
 theorem partial_eq_of_exact (S : Finset Terms) (P Q : Dec K)
     (hp : P.Solves) (hq : Q.Solves) (hf : patch S P Q = Q) :
-    ∀ a b c, partial S P a b c = partial S Q a b c := by
+    ∀ a b c, partialTensor S P a b c = partialTensor S Q a b c := by
   intro a b c
   have e := entry_patch S P Q a b c
   rw [hf, hp a b c, hq a b c] at e
@@ -106,9 +106,9 @@ def applyMaps (M : LinearMaps K) (P : Dec K) : Dec K where
 
 theorem partial_applyMaps (S : Finset Terms) (M : LinearMaps K) (P : Dec K)
     (a b c : Entry) :
-    partial S (applyMaps M P) a b c =
+    partialTensor S (applyMaps M P) a b c =
       ∑ i : Entry, ∑ j : Entry, ∑ k : Entry,
-        (M.u a i * M.v b j * M.w c k) * partial S P i j k := by
+        (M.u a i * M.v b j * M.w c k) * partialTensor S P i j k := by
   classical
   let f := fun s i j k =>
     (M.u a i * M.v b j * M.w c k) * (if s ∈ S then term P s i j k else 0)
@@ -127,7 +127,7 @@ theorem partial_applyMaps (S : Finset Terms) (M : LinearMaps K) (P : Dec K)
     · simp [h, f]
   calc
     _ = ∑ s : Terms, ∑ i : Entry, ∑ j : Entry, ∑ k : Entry, f s i j k := by
-      unfold partial
+      unfold partialTensor
       exact Finset.sum_congr rfl (fun s _ => hs s)
     _ = ∑ i : Entry, ∑ s : Terms, ∑ j : Entry, ∑ k : Entry, f s i j k :=
       Finset.sum_comm
@@ -142,12 +142,12 @@ theorem partial_applyMaps (S : Finset Terms) (M : LinearMaps K) (P : Dec K)
       intro j hj
       exact Finset.sum_comm
     _ = _ := by
-      simp only [f, partial, Finset.mul_sum]
+      simp only [f, partialTensor, Finset.mul_sum]
 
-/-- The maps preserve equality of partial tensors, not arbitrary Brent tensors. -/
+/-- The maps preserve equality of partialTensor tensors, not arbitrary Brent tensors. -/
 theorem partial_applyMaps_congr (S : Finset Terms) (M : LinearMaps K) (P Q : Dec K)
-    (h : ∀ a b c, partial S P a b c = partial S Q a b c) (a b c : Entry) :
-    partial S (applyMaps M P) a b c = partial S (applyMaps M Q) a b c := by
+    (h : ∀ a b c, partialTensor S P a b c = partialTensor S Q a b c) (a b c : Entry) :
+    partialTensor S (applyMaps M P) a b c = partialTensor S (applyMaps M Q) a b c := by
   simp only [partial_applyMaps, h]
 
 /-- Apply reciprocal rescalings of layers 1 and 2 (the second and third
@@ -159,8 +159,8 @@ def scalePair (v w : Terms → K) (P : Dec K) : Dec K where
 
 theorem partial_scalePair (S : Finset Terms) (v w : Terms → K) (P : Dec K)
     (h : ∀ s, s ∈ S → v s * w s = 1) (a b c : Entry) :
-    partial S (scalePair v w P) a b c = partial S P a b c := by
-  unfold partial
+    partialTensor S (scalePair v w P) a b c = partialTensor S P a b c := by
+  unfold partialTensor
   apply Finset.sum_congr rfl
   intro s hs
   by_cases hm : s ∈ S
@@ -171,13 +171,13 @@ theorem partial_scalePair (S : Finset Terms) (v w : Terms → K) (P : Dec K)
   · simp [hm]
 
 /-- Exact gluing: an exact chart and its base agree off the support;
-its transported base matches the moving LWH partial tensor. -/
+its transported base matches the moving LWH partialTensor tensor. -/
 theorem solves_surface (S : Finset Terms) (M : LinearMaps K) (v w : Terms → K)
     (P Q D : Dec K) (hp : P.Solves) (hq : Q.Solves) (hd : D.Solves)
     (hf : patch S P Q = Q)
     (hs : ∀ s, s ∈ S → v s * w s = 1)
-    (ha : ∀ a b c, partial S (scalePair v w (applyMaps M P)) a b c =
-      partial S D a b c) :
+    (ha : ∀ a b c, partialTensor S (scalePair v w (applyMaps M P)) a b c =
+      partialTensor S D a b c) :
     (patch S D (scalePair v w (applyMaps M Q))).Solves := by
   intro a b c
   rw [entry_patch, hd a b c, partial_scalePair S v w _ hs]

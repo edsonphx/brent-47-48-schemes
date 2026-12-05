@@ -71,7 +71,21 @@ def rows(src, mode):
     block = src[start:]
     a = block.index("![") + 1
     b = block.index("\n]", a) + 2
-    return ast.literal_eval(block[a:b])
+    literal = block[a:b]
+    # The larger charts use separately elaborated, private literal rows.
+    # Only the exact canonical sixteen identifiers are accepted; each
+    # definition is still parsed as an integer literal, never evaluated.
+    names = [x.strip() for x in literal[1:-1].split(",")]
+    if names == [f"{mode}Row{i}" for i in range(16)]:
+        result = []
+        for name in names:
+            matches = re.findall(
+                rf"^private def {re.escape(name)} : List Coeffs := (\[.*\])$",
+                src, flags=re.MULTILINE)
+            require(len(matches) == 1, "unique split row: " + name)
+            result.append(ast.literal_eval(matches[0]))
+        return result
+    return ast.literal_eval(literal)
 
 def den(src, name):
     return ast.literal_eval(re.search(r"den := (\[[^\]]*\])",

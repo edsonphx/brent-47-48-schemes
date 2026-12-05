@@ -152,12 +152,12 @@ theorem solves (t h : K) (ht : t ≠ 0) (hh : eval h Chart2.family.den ≠ 0) :
         Chart2.family.v s a hd2 hh (fixed_v a s hs))
       (fun s a hs => fixedFactor h Lwh.family Chart2.family Lwh.family.w
         Chart2.family.w s a hd2 hh (fixed_w a s hs))
-  have ha : ∀ a b c, partial support
+  have ha : ∀ a b c, partialTensor support
       (scalePair (fun s => (correction s).at t) (fun s => (correction s).inv.at t)
         (applyMaps (maps t) (point Lwh.family (2 : K)))) a b c =
-      partial support (point Lwh.family t) a b c := by
+      partialTensor support (point Lwh.family t) a b c := by
     intro a b c
-    unfold partial
+    unfold partialTensor
     apply Finset.sum_congr rfl
     intro s hs
     by_cases hm : s ∈ support
