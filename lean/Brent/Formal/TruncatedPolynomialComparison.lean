@@ -219,6 +219,24 @@ theorem rectangular_cofinal {R : Type*} [CommRing R] (I J : Ideal R) (n : Nat) :
   exact sup_le (Ideal.pow_right_mono le_sup_left n)
     (Ideal.pow_right_mono le_sup_right n)
 
+/-- The inverse finite comparison sends a polynomial class to
+its original power-series class. The truncation error is already in
+the variable-power ideal of the polynomial quotient. -/
+@[simp] theorem finiteEquivOf_symm_mk (K : Nat → Ideal P) (n : Nat)
+    (p : P) :
+    (finiteEquivOf K n).symm (Ideal.Quotient.mk _ p) =
+      Ideal.Quotient.mk _ (p : S) := by
+  apply (finiteEquivOf K n).injective
+  rw [RingEquiv.apply_symm_apply, finiteEquivOf_mk]
+  apply Ideal.Quotient.eq.mpr
+  have hclose := sub_trunc_mem n (p : S)
+  have hpoly := mem_pow_idealOfVars_of_coe hclose
+  have hmem : (trunc n (p : S) - p) ∈ polynomialIdealOf K n := by
+    have h := (polynomialIdealOf K n).neg_mem
+      (le_sup_right hpoly)
+    simpa using h
+  exact hmem
+
 /-- Compatibility of the inverse finite polynomial/series comparison. -/
 theorem finiteEquivOf_symm_compatible (K : Nat → Ideal P)
     (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
