@@ -246,10 +246,20 @@ theorem packedFactorAt_valid (v : Degree → V → Int) :
     Array.getD_eq_getD_getElem?, Array.getElem?_ofFn,
     dif_pos d.isLt, dif_pos s.isLt, Option.getD_some]
 
+/-- The two smaller radix axes are convolved before multiplying by
+the much wider U-axis. This is just distributivity in the integers:
+no digits are dropped, and the same dense specification is retained.
+For total degrees 1--6, each summand needs at most 27 wide-axis
+multiplications instead of 83 (zero convolutions are skipped). -/
+def packedPairSum (t : PackedFactors) (d : Nat) (s : Term48)
+    (i : Degree) : Int :=
+  ∑ b ∈ (Finset.univ.filter (fun b : Degree × Degree => weight (i,b) = d)),
+    t b.1 s .v * t b.2 s .w
+
 def packedTensorWithFactors (t : PackedFactors) (d : Nat) : Int :=
-  let triples := degreeTriples d
-  ∑ s : Term48, ∑ p ∈ triples,
-    t p.1 s .u * t p.2.1 s .v * t p.2.2 s .w
+  ∑ s : Term48, ∑ i : Degree,
+    let vw := packedPairSum t d s i
+    if vw = 0 then 0 else t i s .u * vw
 
 theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
     (t : PackedFactors) (ht : t.Valid v) (d : Nat) :
@@ -257,7 +267,24 @@ theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
   unfold packedTensorWithFactors packedTensorDense
   apply Finset.sum_congr rfl
   intro s _
-  simp only [degreeTriples,Finset.sum_filter,ht]
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i _
+  let vw := packedPairSum t d s i
+  change (if vw = 0 then 0 else t i s .u * vw) =
+    ∑ b : Degree × Degree, if weight (i,b) = d then
+      packFactor v i s .u * packFactor v b.1 s .v *
+        packFactor v b.2 s .w else 0
+  have he : (if vw = 0 then 0 else t i s .u * vw) = t i s .u * vw := by
+    by_cases h : vw = 0 <;> simp [h]
+  rw [he]
+  dsimp only [vw,packedPairSum]
+  rw [Finset.mul_sum,Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro b _
+  by_cases h : weight (i,b) = d
+  · simp only [h,if_true,ht,mul_assoc]
+  · simp only [h,if_false,mul_zero]
 
 def packedTensor (v : Degree → V → Int) (d : Nat) : Int :=
   packedTensorWithFactors (packFactors v) d
