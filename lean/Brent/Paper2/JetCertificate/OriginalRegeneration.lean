@@ -126,8 +126,7 @@ theorem original_regenerated_coefficients (d : Degree) (x : V) (p : P)
       (Nat.le_of_lt_succ d.isLt) (hp.sub (archivedPolynomial_hom d x))
     intro j
     rw [map_sub, hs j, archivedPolynomial_sample d x j, sub_self]
-  rw [he,archivedPolynomial,MvPolynomial.coeff_map]
-  rfl
+  rw [he,archivedPolynomial,MvPolynomial.coeff_map] <;> rfl
 
 end
 end Brent.Paper2.JetCertificate
