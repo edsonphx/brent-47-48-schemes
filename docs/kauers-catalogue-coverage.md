@@ -102,3 +102,22 @@ X47Snapshot.lean, KauersOriginalSnapshotAudit.lean, a compressed per-file
 receipt and inventory, and replay/registration scripts. These larger
 artifacts are not yet part of this commit. Their publication and frozen
 head Lean kernel acceptance remain separate gates.
+
+## One-command publication of the complete original-order bundle
+
+The exact 12,057,900-byte proof bundle has SHA-256
+`24d11e20aef1034fb6ed44e670390f4995cb48245dd9715c235ac212ad16ca16`.
+In a clean checkout of the existing PR branch, run:
+
+```sh
+python3 verification/install_kauers_snapshot.py /path/to/kauers-snapshot-proof-bundle.zip --push
+```
+
+The installer verifies the archive, binds all original-order data to the
+actual checkout, registers the original-order audit, and makes a normal
+non-forced push. It does not run Lean, invoke CI, or touch cache files.
+Without --push it installs and verifies without committing. The installer
+alone does not constitute publication of the large payload. The captured
+inventory and class census agree with Tomar, Appendix B.1, version 2
+(https://hexagonmath.org/2611.00375v2), but that corroboration is not an
+independent checksum for the official upstream x47 bytes.
