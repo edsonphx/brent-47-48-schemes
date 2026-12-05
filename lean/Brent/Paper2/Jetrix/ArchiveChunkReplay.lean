@@ -39,19 +39,43 @@ theorem decodeChunk_getD (width word : Nat) (k : Fin 384) :
   simp only [decodeChunk, Array.getD_eq_getD_getElem?, List.getElem?_toArray,
     decodeChunkList_get width 384 word k.val k.isLt, Option.getD_some]
 
-/-- All-zero packed words represent exactly 384 zero coordinates.
-Keep an empty array rather than constructing 384 zero list cells
-and their array; the existing accessor's zero fallback is exact. -/
+/-- Decode only until the packed word is exhausted. Any remaining
+high digits are literally zero, and the archive accessor supplies
+zero for every omitted suffix coordinate. Interior zeros are retained. -/
+def decodeTrimmedChunkList (width : Nat) : Nat → Nat → List Int
+  | 0, _ => []
+  | n+1, w =>
+    if w = 0 then [] else
+      decodeSigned (w % (2^width)) ::
+        decodeTrimmedChunkList width n (w >>> width)
+
+/-- Unlike the fixed-length list specification, the trimmed list need
+not have an entry at k: the zero fallback is part of the exact statement. -/
+theorem decodeTrimmedChunkList_getD (width n w k : Nat) (hk : k < n) :
+    ((decodeTrimmedChunkList width n w)[k]?).getD 0 =
+      decodeSigned ((w >>> (width*k)) % (2^width)) := by
+  induction n generalizing w k with
+  | zero => omega
+  | succ n ih =>
+    by_cases hw : w = 0
+    · subst w
+      simp [decodeTrimmedChunkList, decodeSigned]
+    · cases k with
+      | zero =>
+        simp [decodeTrimmedChunkList, hw]
+      | succ k =>
+        simp only [decodeTrimmedChunkList, if_neg hw, List.getElem?_cons_succ]
+        rw [ih (w >>> width) k (by omega), Nat.mul_succ,
+          Nat.add_comm (width*k) width, Nat.shiftRight_add]
+
 def decodeNonzeroChunk (width word : Nat) : Array Int :=
-  if word = 0 then #[] else decodeChunk width word
+  (decodeTrimmedChunkList width 384 word).toArray
 
 theorem decodeNonzeroChunk_getD (width word : Nat) (k : Fin 384) :
     (decodeNonzeroChunk width word).getD k.val 0 =
       decodeSigned ((word >>> (width*k.val)) % (2^width)) := by
-  by_cases h : word = 0
-  · subst word
-    simp [decodeNonzeroChunk, decodeSigned]
-  · rw [decodeNonzeroChunk, if_neg h, decodeChunk_getD]
+  simp only [decodeNonzeroChunk, Array.getD_eq_getD_getElem?, List.getElem?_toArray]
+  exact decodeTrimmedChunkList_getD width 384 word k.val k.isLt
 
 /-- A zero-weight row need not be decoded. The equality proof below
 covers arbitrary plans, including ones that retain zero-weight rows. -/
@@ -208,6 +232,7 @@ theorem archiveReplayRows_eq (c : JetRows) (w : NodePlan)
 end Brent.Paper2.Jetrix
 
 #print axioms Brent.Paper2.Jetrix.decodeChunkList_get
+#print axioms Brent.Paper2.Jetrix.decodeTrimmedChunkList_getD
 #print axioms Brent.Paper2.Jetrix.decodeNonzeroChunk_getD
 #print axioms Brent.Paper2.Jetrix.archiveChunkFactorRow_getD
 #print axioms Brent.Paper2.Jetrix.archiveChunkRowsCached_eq
