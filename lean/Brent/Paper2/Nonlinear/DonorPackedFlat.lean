@@ -271,4 +271,128 @@ theorem packedForest_sound (bits : Nat) (ts : List Tree) :
   | nil => rfl
   | cons t ts ih => simp only [List.map_cons, fold_packing, ih]
 
+/-- Replay the already constructed flat topology with a different
+algebra. Values in the input graph are deliberately ignored. -/
+def replayGraph (alg : Algebra α) (g : Graph β) : Graph α :=
+  g.foldl (fun acc c => acc.push ⟨c.key,evalNode alg acc c.key⟩) #[]
+
+theorem replayGraph_push (alg : Algebra α) (g : Graph β) (c : Cell β) :
+    replayGraph alg (g.push c) =
+      (replayGraph alg g).push ⟨c.key,evalNode alg (replayGraph alg g) c.key⟩ := by
+  simp only [replayGraph, Array.foldl_push]
+
+private theorem fold_keys (alg : Algebra α) (ls : List (Cell β)) (acc : Graph α) :
+    ((ls.foldl (fun a c => a.push ⟨c.key,evalNode alg a c.key⟩) acc).map
+      Cell.key).toList = (acc.map Cell.key).toList ++ ls.map Cell.key := by
+  induction ls generalizing acc with
+  | nil => simp
+  | cons c ls ih =>
+    simp only [List.foldl_cons, ih, Array.map_push, Array.toList_push,
+      List.map_cons, List.append_assoc, List.singleton_append]
+
+theorem replayGraph_keys (alg : Algebra α) (g : Graph β) :
+    (replayGraph alg g).map Cell.key = g.map Cell.key := by
+  apply Array.toList_inj.mp
+  rw [Array.toList_map]
+  unfold replayGraph
+  rw [← Array.foldl_toList]
+  simpa using fold_keys alg g.toList (#[] : Graph α)
+
+theorem replayGraph_size (alg : Algebra α) (g : Graph β) :
+    (replayGraph alg g).size = g.size := by
+  simpa only [Array.size_map] using congrArg Array.size (replayGraph_keys alg g)
+
+theorem replayGraph_find (alg : Algebra α) (g : Graph β) (n : Node) :
+    (replayGraph alg g).findIdx? (fun c => decide (c.key = n)) =
+      g.findIdx? (fun c => decide (c.key = n)) := by
+  have h := congrArg (fun ks : Array Node => ks.findIdx? (fun k => decide (k = n)))
+    (replayGraph_keys alg g)
+  simpa only [Array.findIdx?_map, Function.comp_def] using h
+
+theorem intern_replay (alg : Algebra α) (meta : Algebra β)
+    (g : Graph β) (n : Node) :
+    intern alg (replayGraph alg g) n =
+      ((intern meta g n).1, replayGraph alg (intern meta g n).2) := by
+  unfold intern
+  rw [replayGraph_find]
+  split
+  · rfl
+  · simp only [replayGraph_size, replayGraph_push]
+
+theorem compile_replay (alg : Algebra α) (meta : Algebra β)
+    (t : Tree) (g : Graph β) :
+    compile alg t (replayGraph alg g) =
+      ((compile meta t g).1, replayGraph alg (compile meta t g).2) := by
+  induction t generalizing g with
+  | leaf p => exact intern_replay alg meta g (.leaf p)
+  | add a b ha hb =>
+    simp only [compile]
+    rw [ha g]
+    change intern alg (compile alg b (replayGraph alg (compile meta a g).2)).2
+      (.add (compile meta a g).1 (compile alg b (replayGraph alg (compile meta a g).2)).1) = _
+    rw [hb (compile meta a g).2]
+    exact intern_replay alg meta _ _
+  | sub a b ha hb =>
+    simp only [compile]
+    rw [ha g]
+    change intern alg (compile alg b (replayGraph alg (compile meta a g).2)).2
+      (.sub (compile meta a g).1 (compile alg b (replayGraph alg (compile meta a g).2)).1) = _
+    rw [hb (compile meta a g).2]
+    exact intern_replay alg meta _ _
+  | mul a b ha hb =>
+    simp only [compile]
+    rw [ha g]
+    change intern alg (compile alg b (replayGraph alg (compile meta a g).2)).2
+      (.mul (compile meta a g).1 (compile alg b (replayGraph alg (compile meta a g).2)).1) = _
+    rw [hb (compile meta a g).2]
+    exact intern_replay alg meta _ _
+
+def compileRoots (alg : Algebra α) : List Tree → Graph α → List Nat × Graph α
+  | [], g => ([],g)
+  | t::ts, g =>
+    let a := compile alg t g
+    let b := compileRoots alg ts a.2
+    (a.1::b.1,b.2)
+
+theorem compileRoots_sound (alg : Algebra α) (ts : List Tree)
+    (g : Graph α) (hg : Valid alg g) :
+    ((compileRoots alg ts g).1.map (read alg (compileRoots alg ts g).2) =
+      ts.map (fold alg)) ∧ Valid alg (compileRoots alg ts g).2 ∧
+        Extends g (compileRoots alg ts g).2 := by
+  induction ts generalizing g with
+  | nil => exact ⟨rfl,hg,extends_refl g⟩
+  | cons t ts ih =>
+    have ha := compile_sound alg t g hg
+    have hb := ih (compile alg t g).2 ha.2.1
+    refine ⟨?_,hb.2.1,extends_trans ha.1 hb.2.2⟩
+    simp only [compileRoots,List.map_cons,hb.1]
+    rw [read_ext alg hb.2.2 ha.2.2.1,ha.2.2.2]
+
+theorem compileRoots_replay (alg : Algebra α) (meta : Algebra β)
+    (ts : List Tree) (g : Graph β) :
+    compileRoots alg ts (replayGraph alg g) =
+      ((compileRoots meta ts g).1,replayGraph alg (compileRoots meta ts g).2) := by
+  induction ts generalizing g with
+  | nil => rfl
+  | cons t ts ih =>
+    simp only [compileRoots]
+    rw [compile_replay alg meta t g]
+    change ((compile meta t g).1 :: (compileRoots alg ts
+      (replayGraph alg (compile meta t g).2)).1,
+      (compileRoots alg ts (replayGraph alg (compile meta t g).2)).2) = _
+    rw [ih (compile meta t g).2]
+
+/-- The same node IDs are used for metadata and packed arithmetic.
+The proof reduces to the generic interning invariant, not to an
+untrusted comparison of the resulting integers. -/
+theorem replayRoots_sound (alg : Algebra α) (meta : Algebra β) (ts : List Tree) :
+    (compileRoots meta ts #[]).1.map
+      (read alg (replayGraph alg (compileRoots meta ts #[]).2)) =
+        ts.map (fold alg) := by
+  have h := compileRoots_replay alg meta ts #[]
+  change compileRoots alg ts #[] = _ at h
+  have hs := (compileRoots_sound alg ts #[] (empty_valid alg)).1
+  rw [h] at hs
+  exact hs
+
 end Brent.Paper2.Nonlinear.DonorPackedFlat
