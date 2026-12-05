@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce the literal KM47 source binding, not a replacement rank witness.
 
-Usage: python3 verification/vectrix_km47_source_binding.py [original.exp]
+Usage: python3 verification/symmetry_classification_km47_source_binding.py [original.exp]
 Without an argument, fetch the exact pinned GitHub source. No dependencies.
 """
 import hashlib

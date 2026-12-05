@@ -10,10 +10,10 @@ assertion that the exact original numbering has been independently recovered.
 |---|---|---|---|
 | 1, 2 (binary dimension and regularity) | Brent.Paper2.Atlas.binary_regular, binaryOver_jacobian_rank, binaryOver_orbit_rank, binaryOver_dimension, binaryOver_regular | Orbit.orbit_rank, Orbit.binary_localDimension_ge_139, binary_jacobian_rank, pointLocalRing_regular, Census.Minors | Source candidates; extension to any field map from F2; smoothness as a scheme morphism and local openness still open |
 | 17, 18, 19 (integral/ramified argument) | binary_cokernel_functional, obstruction_iff_functional; existing no_prescribed_mod4_lift | BinaryLift.residual_not_in_image; dual separation | Cokernel equivalence candidate; actual integral cotangent rank, special-fiber local-ring identification, regularity, 2=0, and arbitrary DVR consequence remain open. No extrapolation from mod 4 alone. |
-| 44, binary 45 | binary_cokernel_functional; gamma_equivalent_c5; verification/atlas_binary_binding.py | original NPZ, Hensel supports, Gamma certificate | Exact external replay; Lean functional equivalence and Gamma factor check candidates; rank-multiset invariant and pairwise inequivalence over algebraic closure still require kernel proof |
+| 44, binary 45 | binary_cokernel_functional; gamma_equivalent_c5; verification/binary_scheme_binary_binding.py | original NPZ, Hensel supports, Gamma certificate | Exact external replay; Lean functional equivalence and Gamma factor check candidates; rank-multiset invariant and pairwise inequivalence over algebraic closure still require kernel proof |
 | 3, 4 | Brent.Atlas.rotation, reversal, termPermutation, EquationSymmetry.ideal_map, coordinateEquiv, evaluation_comp, markedLocalEquiv, pointLocalEquiv, schemeIso | actual equation, brentIdeal, MvPolynomial.renameEquiv, quotientEquiv, Localization.AtPrime, Spec | Source candidates for discrete symmetries over any coefficient ring; connected action and integral basis-change lifting still open |
 | 13, 14, 15, 16 (assigned portions) | existing Orbit.coefficient_differential, Orbit.DPS48.independent, Early.Catalogue18.equivalent_accurate | Orbit/Deformations, Catalogue18 | Exact scalar-kernel dimension and upper rank bound not yet formalized here; accurate-presentation local-ring/regularity/rank transfer and exhaustive Kauers extension remain open |
-| 43 (binary) | verification/atlas_binary_binding.py; original table blob IDs below | exact NPZ input, factorIndex, actual tables and JSON witnesses | Independent in-session exact replay passed all 13,536 entries, six tensor identities, six rank pairs, six Appendix witnesses, rank fingerprints, and all 2,256 Gamma factor comparisons; Python reproduction script added but not itself executed in this environment |
+| 43 (binary) | verification/binary_scheme_binary_binding.py; original table blob IDs below | exact NPZ input, factorIndex, actual tables and JSON witnesses | Independent in-session exact replay passed all 13,536 entries, six tensor identities, six rank pairs, six Appendix witnesses, rank fingerprints, and all 2,256 Gamma factor comparisons; Python reproduction script added but not itself executed in this environment |
 
 ## Exact independent replay receipt (not a Lean kernel receipt)
 
@@ -69,7 +69,7 @@ representative examples is not an exhaustive census.
 ## Reproduction (no cloud dispatch)
 
 From the repository root:
-    python3 verification/atlas_binary_binding.py
+    python3 verification/binary_scheme_binary_binding.py
 From lean/ using the existing pinned toolchain and dependencies:
     lake env lean Brent/Atlas/Symmetry.lean
     lake env lean Brent/Atlas/SchemeSymmetry.lean

@@ -29,7 +29,7 @@ order are:
 
 They are Laurent units for t != 0. All maps use the published frames,
 with output-mode transpose undone. The independent Python replay
-`verification/helios_transport.py` is supplied for reproduction;
+`verification/rational_families_transport.py` is supplied for reproduction;
 the independent executed checks for this checkpoint used BigInt arithmetic,
 not a local Python/Lean run.
 
@@ -59,9 +59,9 @@ have not been elaborated locally because Lean and Lake are unavailable.
 
 Reproduction (from repository root):
 ```sh
-python3 verification/helios_transport.py
+python3 verification/rational_families_transport.py
 cd lean
 lake build +Brent.Paper2.Early.Helios.Surface1
-lake env lean -s 65536 HeliosSurface1Audit.lean
+lake env lean -s 65536 RationalFamiliesSurface1Audit.lean
 ```
 Repeat the last two commands separately for Surface2, Surface3, Surface4.

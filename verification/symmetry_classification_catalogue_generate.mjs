@@ -1,7 +1,7 @@
-// Run from repository root: node verification/vectrix_catalogue_generate.mjs
+// Run from repository root: node verification/symmetry_classification_catalogue_generate.mjs
 import fs from "node:fs";
 import path from "node:path";
-import generate from "./vectrix_catalogue_codegen.mjs";
+import generate from "./symmetry_classification_catalogue_codegen.mjs";
 const base="lean/Brent/Paper2/Early/Catalogue18/";
 const parse=(text,name)=>text.match(new RegExp("def "+name+" : Array Nat := #\\[([\\s\\S]*?)\\]"))[1].match(/\d+/g).flatMap(s=>{let n=BigInt(s);return Array.from({length:48},(_,i)=>Number((n>>BigInt(8*i))&255n)-128)});
 const source=parse(fs.readFileSync(base+"PackedTable.lean","utf8"),"dps48PackedRows");

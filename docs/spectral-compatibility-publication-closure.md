@@ -62,7 +62,7 @@ equality and radix before reuse. The packed global residual is a separate
 candidate theorem, not a production substitution. Keep it separate until
 its exact kernel receipt and axiom whitelist are available.
 
-Focused future audit targets (BOSS only): SpectrixPublicationAudit.lean,
+Focused future audit targets (BOSS only): SpectralCompatibilityPublicationAudit.lean,
 DonorPackedGlobalFoundationAudit.lean, DonorPackedGlobalResidualAudit.lean.
 No build was run for this change. Source-only candidates; no external
 coefficient regeneration or kernel acceptance is asserted.

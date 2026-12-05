@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Authenticate Gamma47-B original JSON and exact Lean ordered coefficients.
 
-Usage: python3 verification/vectrix_gamma47_source_binding.py [original.json]
+Usage: python3 verification/symmetry_classification_gamma47_source_binding.py [original.json]
 """
 import hashlib
 import itertools

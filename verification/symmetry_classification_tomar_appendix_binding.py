@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check Tomar's published numeric table against the exact ordered Lean tables.
 
-Usage: python3 verification/vectrix_tomar_appendix_binding.py [main.tex]
+Usage: python3 verification/symmetry_classification_tomar_appendix_binding.py [main.tex]
 Fetches Hexagon v2 source if no local file is provided. No third-party modules.
 """
 import hashlib
@@ -53,7 +53,7 @@ def main():
         with urllib.request.urlopen(URL, timeout=30) as response:
             source = response.read().decode("utf-8")
     rows = parse(source)
-    receipt = json.loads((ROOT/"verification/vectrix-tomar-appendix-transcription.json").read_text())
+    receipt = json.loads((ROOT/"verification/symmetry-classification-tomar-appendix-transcription.json").read_text())
     require(rows == [row["masks"] for row in receipt["rows"]], "transcription mismatch")
     result = {}
     for col, (name, decl) in enumerate(zip(NAMES, DECLS)):

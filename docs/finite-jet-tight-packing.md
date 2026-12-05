@@ -31,4 +31,4 @@ JETRIX replay layer is modified; release/base modules and caches are untouched.
 A build, actual time/RSS measurement and frozen-head kernel receipt remain
 outstanding. No compilation or CI was initiated.
 
-Audit: lean/JetrixFiniteCertificateAudit.lean.
+Audit: lean/FiniteJetCertificateAudit.lean.

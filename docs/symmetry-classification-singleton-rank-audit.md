@@ -20,10 +20,10 @@ equations. The saturated vectors were rechecked over the integers
 (another 122880 products), and their union with 141 genuine orbit
 generators has rank 151 modulo three for each representative.
 
-The data are in verification/vectrix-singleton-kernel-witnesses.json and
-verification/vectrix-saturated-kernel-witnesses.json. The pure JS generator
-and Node runner are verification/vectrix_rank_codegen.mjs and
-verification/vectrix_rank_generate.mjs.
+The data are in verification/symmetry-classification-singleton-kernel-witnesses.json and
+verification/symmetry-classification-saturated-kernel-witnesses.json. The pure JS generator
+and Node runner are verification/symmetry_classification_rank_codegen.mjs and
+verification/symmetry_classification_rank_generate.mjs.
 
 This proves the rational ranks mathematically: a modular minor gives
 rank >=2153, while 151 independent exact rational kernel vectors give
@@ -44,7 +44,7 @@ No implication from a modular zero to an integer zero is used.
   rank and exact integer product.
 - Rank/Orbit and each singleton's OrbitRank: orbit rank 141, scalar
   kernel dimension 3, actual rational/ternary solutions, raw data binding.
-- VectrixSingletonRankAudit.lean lists the axiom audit targets.
+- SymmetryClassificationSingletonRankAudit.lean lists the axiom audit targets.
 
 These are source candidates, not Lean kernel receipts. No kernel build
 has been run on the detached commits. The generated data add about

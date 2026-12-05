@@ -1,9 +1,9 @@
-// Run from the repository root: node verification/vectrix_rank_generate.mjs
+// Run from the repository root: node verification/symmetry_classification_rank_generate.mjs
 // This generates only Vectrix-owned modular trace modules, never changes refs.
 import fs from "node:fs";
 import path from "node:path";
-import generate from "./vectrix_rank_codegen.mjs";
-const data=JSON.parse(fs.readFileSync("verification/vectrix-saturated-kernel-witnesses.json","utf8")).results;
+import generate from "./symmetry_classification_rank_codegen.mjs";
+const data=JSON.parse(fs.readFileSync("verification/symmetry-classification-saturated-kernel-witnesses.json","utf8")).results;
 const wanted=process.argv.slice(2);
 for(const [name,record] of Object.entries(data)){
   if(wanted.length&&!wanted.includes(name))continue;

@@ -13,7 +13,7 @@ Gamma negative control: without the third-factor transpose, 180 ordered coeffici
 - AT47Source.table_binding, KM47Source.table_binding, Gamma47BSource.table_binding.
 - TomarAppendix.AT47.original_masks_binding and TomarAppendix.KM47.original_masks_binding.
 - TomarAppendix.{AT47,KM47,C3,C4,C5}.table_binding.
-- VectrixBinaryProvenanceAudit.lean: all ten axiom checks (three primary, two cross-source, five appendix).
+- SymmetryClassificationBinaryProvenanceAudit.lean: all ten axiom checks (three primary, two cross-source, five appendix).
 
 All are uncompiled Lean candidates. The arithmetic receipts were produced independently in JavaScript; the provided standalone Python standard-library replay scripts have not been executed locally. No new kernel receipt is claimed. The published table is CC BY 4.0, attributed to Tejasvi Singh Tomar, https://hexagonmath.org/2611.00375v2. The source replay script can be run against a local copy of main.tex or the exact public source URL.
 

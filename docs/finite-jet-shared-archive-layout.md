@@ -19,5 +19,5 @@ not independent authentication of external archive bytes.
 
 The original publication theorem, data blocks, node certificates,
 convolution optimization and signed-radix soundness are unchanged.
-Audit: lean/JetrixFiniteCertificateAudit.lean.
+Audit: lean/FiniteJetCertificateAudit.lean.
 No Lean compilation, CI or cloud execution was initiated.

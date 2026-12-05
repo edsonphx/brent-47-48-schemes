@@ -25,7 +25,7 @@ The checker validates the bounds on the same materialized factor table
 used for the contractions. The node-local weight table is derived from
 the original monomial enumeration and validated by `replayPlan_valid`.
 
-Focused frozen-head entrypoint: `lean/JetrixFiniteCertificateAudit.lean`.
+Focused frozen-head entrypoint: `lean/FiniteJetCertificateAudit.lean`.
 No CI, paid cloud job, compilation, external verifier execution, or
 kernel/axiom-whitelist receipt was performed in this session. The new
 source remains a candidate pending elaboration, exact kernel acceptance,

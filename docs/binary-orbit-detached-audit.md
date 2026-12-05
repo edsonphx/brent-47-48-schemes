@@ -64,7 +64,7 @@ acceptance in the pinned mathlib environment.
 The initial exact replay verified J rank 2117, augmented rank 2118,
 orbit rank 139, all six printed supports, all 846 factor ranks,
 and all 2256 Gamma-C5 coordinate equalities. The separate
-verification/ferrox_witness_binding.py binds the literal masks to the
+verification/binary_orbit_witness_binding.py binds the literal masks to the
 published JSON. Run that checker and all eleven audit entrypoints
 after the imported modules are built. The candidate chain does not
 authorize marking any assigned audit obligation as closed.

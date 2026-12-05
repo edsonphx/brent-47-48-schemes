@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Authenticate the exact pinned AT47 NPZ and bind it to both Lean tables.
 
-Usage: python3 verification/vectrix_at47_source_binding.py [factorizations_f2.npz]
+Usage: python3 verification/symmetry_classification_at47_source_binding.py [factorizations_f2.npz]
 The only optional input is the original archive; no NumPy dependency.
 """
 import ast

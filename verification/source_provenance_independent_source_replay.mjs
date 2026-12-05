@@ -19,7 +19,7 @@ const paths=[
   "lean/Brent/Paper2/Originix/Kauers/Directory47_1.lean",
   "lean/Brent/Paper2/Originix/Kauers/Directory47_2.lean",
   "lean/Brent/Paper2/Originix/Kauers/Directory47_3.lean",
-  "verification/vectrix-tomar-appendix-transcription.json"
+  "verification/symmetry-classification-tomar-appendix-transcription.json"
 ];
 function check(b,m){if(!b)throw Error(m)}
 function replay(s){

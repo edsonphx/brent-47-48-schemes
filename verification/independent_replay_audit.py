@@ -23,7 +23,7 @@ CHECKS = (
     ("independent_jet_reconstruction", "regenerate_dps48_jets.py"),
 )
 CODE_INPUTS = (
-    "orvex_audit.py",
+    "independent_replay_audit.py",
     "families.py",
     "dps48_support.py",
     "dps48_superposition.py",
@@ -108,7 +108,7 @@ def git_blob_sha1(path: Path) -> str:
 
 def verify_source_pins() -> dict[str, str]:
     required = set(CODE_INPUTS) | set(DATA_INPUTS)
-    required.discard("orvex_audit.py")
+    required.discard("independent_replay_audit.py")
     require(set(EXPECTED_GIT_BLOBS) == required,
             "the pinned Git-blob manifest does not cover the declared inputs")
     actual = {}
@@ -313,7 +313,7 @@ def main() -> None:
         pin_receipt = {
             "schema": "orvex-dps48-source-pins/v1",
             "source_revision": source_revision,
-            "driver_sha256": sha256_file(ROOT / "orvex_audit.py"),
+            "driver_sha256": sha256_file(ROOT / "independent_replay_audit.py"),
             "source_git_blob_sha1": source_git_blob_sha1,
             "numerical_checks_run": [],
             "numerical_checks_not_run": [name for name, _ in CHECKS],

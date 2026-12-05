@@ -147,7 +147,7 @@ classes. The `exact {}` at the end of `complete_of_coefficient` constructs that 
 local instances; it is not a `sorry` or an axiom.
 
 No Lean/Lake kernel acceptance for the current PR head is claimed. The audit entrypoint
-`lean/KernixIntegralCompletionAudit.lean` prints axiom dependencies for the principal completion and
+`lean/OriginalIntegralCompletionAudit.lean` prints axiom dependencies for the principal completion and
 localization declarations, but the source of that file is not itself a completed audit receipt.
 
 Publication blockers still visible in the current source inventory:

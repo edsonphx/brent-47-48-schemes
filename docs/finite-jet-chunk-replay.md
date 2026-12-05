@@ -19,7 +19,7 @@ coordinate remains covered. Existing tight packing and convolution
 cache are unchanged. The 65 original archive blocks and all 5005
 node certificates are untouched.
 
-Audit entrypoint: lean/JetrixFiniteCertificateAudit.lean.
+Audit entrypoint: lean/FiniteJetCertificateAudit.lean.
 No Lean compilation, CI or paid cloud job was initiated. Source
 elaboration, kernel acceptance and performance measurements remain
 outstanding.

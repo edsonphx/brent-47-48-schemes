@@ -34,4 +34,4 @@ The manuscript cites the public Kauers directories x47 (99,101 files) and 47 (19
 ## Handoff
 
 Use the detached commit tip given in PR #233's coordination comment; inspect the diff and integrate only with BOSS authorization. If the shared branch has advanced, cherry-pick/rebase locally first and check for conflicts. Do not force-push or launch a paid build.
-For later targeted Lean verification, use the two standalone axiom audit modules VectrixTransportAudit.lean and VectrixClassificationAudit.lean, building their newly introduced local dependencies in the correct order. Register the candidate cones only when BOSS integrates. The existing branch CI does not automatically verify an unattached commit.
+For later targeted Lean verification, use the two standalone axiom audit modules SymmetryClassificationTransportAudit.lean and SymmetryClassificationClassificationAudit.lean, building their newly introduced local dependencies in the correct order. Register the candidate cones only when BOSS integrates. The existing branch CI does not automatically verify an unattached commit.
