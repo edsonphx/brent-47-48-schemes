@@ -68,6 +68,58 @@ def centeredFiniteComparison
   simp [centeredFiniteComparison, finiteEquivRelations_mk,
     reduceRelations, idealAt_map]
 
+/-- The transition between centered finite quotients after a
+coefficient map. This transports the actual equation ideal, not only
+the ambient coefficient ring. -/
+def centeredTransition
+    (u : B →+* D) (qB : Decomposition B Vertex Term48)
+    (qD : Decomposition D Vertex Term48)
+    {m n : Nat} (h : m ≤ n)
+    (hL : (idealAt qB).map (MvPowerSeries.map u) ≤ idealAt qD) :
+    (AhatAt qB ⧸ (mX (Variable Vertex Term48) B^n).map
+        (Ideal.Quotient.mk (idealAt qB))) →+*
+      (AhatAt qD ⧸ (mX (Variable Vertex Term48) D^m).map
+        (Ideal.Quotient.mk (idealAt qD))) :=
+  (Ideal.quotQuotEquivQuotSup (idealAt qB)
+    (mX (Variable Vertex Term48) B^n)).toRingHom.comp
+    ((relationTransition u (idealAt qB) (idealAt qD) h hL).comp
+      (RingHom.id _))
+  |> fun g => (Ideal.quotQuotEquivQuotSup (idealAt qD)
+      (mX (Variable Vertex Term48) D^m)).symm.toRingHom.comp g
+
+def rectangleTransition
+    (q : Decomposition A Vertex Term48) (c : A)
+    {m n : Nat} (h : m ≤ n) :
+    (AhatAt q ⧸ (rectangle (σ:=Variable Vertex Term48) c n).map
+        (Ideal.Quotient.mk (idealAt q))) →+*
+      (AhatAt q ⧸ (rectangle (σ:=Variable Vertex Term48) c m).map
+        (Ideal.Quotient.mk (idealAt q))) :=
+  Ideal.Quotient.factor (Ideal.map_mono
+    (rectangle_le (σ:=Variable Vertex Term48) c h))
+
+theorem centeredFiniteComparison_compatible
+    (f : A →+* B) (g : A →+* D) (u : B →+* D)
+    (hf : Function.Surjective f) (hg : Function.Surjective g)
+    (hu : u.comp f = g)
+    (q : Decomposition A Vertex Term48)
+    (qB : Decomposition B Vertex Term48) (qD : Decomposition D Vertex Term48)
+    (c : A) {m n : Nat} (h : m ≤ n)
+    (hc_n : RingHom.ker f = Ideal.span {c^n})
+    (hc_m : RingHom.ker g = Ideal.span {c^m})
+    (hB : qB = q.map f) (hD : qD = q.map g) :
+    (centeredTransition u qB qD h (by
+        rw [hB, hD, idealAt_map])) .comp
+        (centeredFiniteComparison f hf q c n hc_n).toRingHom =
+      (centeredFiniteComparison g hg q c m hc_m).toRingHom.comp
+        (rectangleTransition q c h) := by
+  apply RingHom.ext
+  intro z
+  obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective z
+  obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective a
+  simp [centeredTransition, rectangleTransition,
+    centeredFiniteComparison, finiteEquivRelations_mk,
+    relationTransition_mk, reduceRelations, hB, hD, hu]
+
 /-- Every prime-power reduction of the actual local-integer
 DPS48 chart has the exact centered finite quotient comparison. The
 truncation order is shifted by one so the coefficient quotient is
