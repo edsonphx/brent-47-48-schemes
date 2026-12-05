@@ -268,5 +268,31 @@ theorem integral_hilbert_actual_card (n : Nat) :
   rw [Nat.card_congr (integralLayer n).toEquiv,Nat.card_eq_fintype_card,
     Fintype.card_fun,card_bounded,Fintype.card_fin,ZMod.card]
 
+
+/-- The integral layer is killed by 3. Its F3-module structure is the
+canonical one on a 3-torsion additive group, not an arbitrary scalar
+action chosen to force a dimension count. -/
+theorem integralLayer_three_nsmul (n : Nat)
+    (x : Layer (maximalIdeal OriginalMarkedLocalRing) n) : 3 • x = 0 := by
+  apply (integralLayer n).injective
+  rw [map_nsmul,map_zero]
+  funext d
+  change 3 • (integralLayer n x d) = 0
+  rw [← Nat.cast_smul_eq_nsmul (R:=ZMod 3)]
+  norm_num
+
+local instance integralLayerModule (n : Nat) :
+    Module (ZMod 3) (Layer (maximalIdeal OriginalMarkedLocalRing) n) :=
+  AddCommGroup.zmodModule (integralLayer_three_nsmul n)
+
+/-- The actual integral Hilbert function in every degree. -/
+theorem integral_hilbert_actual (n : Nat) :
+    Module.finrank (ZMod 3) (Layer (maximalIdeal OriginalMarkedLocalRing) n) =
+      Nat.choose (151+n) n := by
+  let e : Layer (maximalIdeal OriginalMarkedLocalRing) n
+      ≃ₗ[ZMod 3] (BoundedExponents (Fin 151) n → ZMod 3) :=
+    { integralLayer n with map_smul' := fun a x => ZMod.map_smul (integralLayer n) a x }
+  rw [e.finrank_eq,Module.finrank_fintype_fun_eq_card,card_bounded,Fintype.card_fin]
+
 end
 end Brent.Paper2.PublicationHilbert
