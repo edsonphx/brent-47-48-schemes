@@ -103,12 +103,12 @@ binds the shared result to each original scalar equality.
   complete global and previous per-entry bounded-cache proofs.
   Both must pass with the allowed axioms before quoting a ratio.
 
-The global graph is shared across all entries; it does not yet use
-reference-counted release of dead packed values, commutative node
-canonicalization, or a direct graph-valued source compiler. The
-exact 2,987-node / 25-bit JavaScript experimental result has not
-been reproduced or measured in Lean. The Lean source candidates and
-closed controls still need actual kernel receipts.
+The global graph is shared across all entries. The next implementation
+checkpoint adds reference-counted release of dead values, commutative
+canonicalization and a shared source-expression compiler. The exact
+2,987-node / 25-bit historical experimental result has not been
+reproduced or measured in Lean; the source candidates and closed
+controls still need actual kernel receipts.
 
 Suggested isolated commands, after dependencies have been built:
 
@@ -125,3 +125,46 @@ The #time values compare elaboration including the actual closed
 kernel check; the external time command records process wall time and
 peak RSS, not a separate RSS for each theorem. No new dependency,
 production import, or paid Cloud dispatch is required.
+
+
+## Source DAG and last-use replay checkpoint
+
+The production candidate (not a production import) now proceeds through
+two separate shared graphs:
+
+1. `DonorPackedSourceDag` interns the entire reified source expression
+   before constructing any coefficient frames. Its first topology has
+   unit payloads. Reference-counted replay compiles the source frames
+   once per distinct node; `compileOne_sound` binds the result to the
+   original reified scalar expression. `DonorPackedBatch.prepare_sound`
+   binds the resulting complete set of requested and complementary slots.
+2. `DonorPackedCanonical` orders commutative operands, using complete
+   structural syntax to break fingerprint ties; cancellation of equal
+   subtrees requires exact equality. Zero and unit simplifications have
+   ring-semantic proof candidates.
+3. `DonorPackedGlobal` builds one physical-coefficient topology and
+   tight per-slice summary. Its packed pass drops metadata payloads and
+   uses one common checked content-normalized radix.
+4. `DonorPackedLive` counts every operand occurrence and requested root.
+   It releases a value when its last reference is consumed. Every
+   missing read yields none and makes the enclosing checker false.
+   The generic replay agreement theorem proves soundness of any
+   successful replay independently of counter correctness.
+5. `DonorPackedFast` removes zero offsets and uses signed unit
+   mantissa shortcuts; its soundness theorem proves equality after
+   unpacking, rather than incorrectly requiring the same offset.
+
+The global foundations audit includes the new source-topology,
+commutative-tie, last-use, invalid-schedule, zero-offset and signed-unit
+controls, in addition to the previous slot, complement and collision
+controls. The A/B benchmark still compares the actual global
+certificate against the previous per-entry checker in the same runner.
+
+No exact Lean time, node count for the full residual, or peak RSS is
+claimed. The historical 13.82x result is an experimental measurement,
+not a kernel receipt. In particular, the current flat interner still
+uses exact linear node-key lookup rather than the experimental hash
+table; the reference-counted replay has not been profiled in Lean.
+All mathematical proof candidates must pass the pinned Lean kernel,
+the full original residue proof, and the transitive axiom audits before
+production adoption. No Cloud dispatch or production import change was made.
