@@ -1,4 +1,5 @@
 import Brent.CoordinateRing
+import Mathlib.Algebra.Field.ZMod
 import Brent.Paper2.TensorSlices.Binary0
 import Brent.Paper2.TensorSlices.Binary1
 import Brent.Paper2.TensorSlices.Binary2
@@ -34,8 +35,7 @@ theorem binary_solves (p : BinaryPoint) : (binary p).Solves := by
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
 noncomputable abbrev BinaryLocalRing (p : BinaryPoint) : Type :=
-  @PointLocalRing (ZMod 2) Vertex Term47 inferInstance inferInstance inferInstance
-    (binary p) (binary_solves p)
+  PointLocalRing (binary p) (binary_solves p)
 
 
 end Brent.Paper2

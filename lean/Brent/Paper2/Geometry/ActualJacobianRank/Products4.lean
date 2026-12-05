@@ -1,75 +1,47 @@
-import Brent.Paper2.Geometry.ActualJacobianRank.VectorDefinitions
+import Brent.Paper2.Geometry.ActualJacobianRank.PackedProductBounds
 
-/-! Exact integral products on two transverse rows, in four disjoint blocks per row.
-Each kernel decision checks 4 * 16 * 16 = 1024 original equations. -/
+/-! Exact signed-radix certificates for the original transverse rows.
+Each packed equality covers every one of the 4096 tensor equations;
+separate kernel-checked bounds exclude cancellation between coordinates.
+The original decoder bindings and public product statements are unchanged. -/
 namespace Brent.Paper2.ActualJacobianKernel
-open scoped BigOperators
-open Brent.PackedRank
-open Archive.ActualTransport (split number signed)
+
+open Brent.Paper2.SymmetryClassification.Rank.PackedProduct
 
 set_option Elab.async false
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
-private theorem decoded_product_8_block0 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector8 (((0 : Vertex), a₂), b, c) = 0 := by
-  decide +kernel
+private theorem tail_bound_8 : TailBound 3104 Decoded.vector8 := by
+  unfold TailBound
+  intro s
+  fin_cases s <;> decide +kernel
 
-private theorem decoded_product_8_block1 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector8 (((1 : Vertex), a₂), b, c) = 0 := by
-  decide +kernel
-
-private theorem decoded_product_8_block2 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector8 (((2 : Vertex), a₂), b, c) = 0 := by
-  decide +kernel
-
-private theorem decoded_product_8_block3 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector8 (((3 : Vertex), a₂), b, c) = 0 := by
+private theorem packed_zero_8 : packedTail (2^32 : Int) dps48Int Decoded.vector8 = 0 := by
   decide +kernel
 
 theorem decoded_product_8 :
     ∀ e : E48, evaluatedDense Decoded.vector8 e = 0 := by
   intro e
-  obtain ⟨⟨a₁,a₂⟩,b,c⟩ := e
-  fin_cases a₁
-  · exact decoded_product_8_block0 a₂ b c
-  · exact decoded_product_8_block1 a₂ b c
-  · exact decoded_product_8_block2 a₂ b c
-  · exact decoded_product_8_block3 a₂ b c
+  change Brent.Paper2.SymmetryClassification.Rank.evalTail dps48Int Decoded.vector8 e = 0
+  exact evalTail_zero 8 3104 (2^32) dps48Int Decoded.vector8
+    (by norm_num) (by norm_num) actual_packed_point_bound tail_bound_8
+    (by norm_num) packed_zero_8 e
 
-private theorem decoded_product_9_block0 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector9 (((0 : Vertex), a₂), b, c) = 0 := by
-  decide +kernel
+private theorem tail_bound_9 : TailBound 21524 Decoded.vector9 := by
+  unfold TailBound
+  intro s
+  fin_cases s <;> decide +kernel
 
-private theorem decoded_product_9_block1 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector9 (((1 : Vertex), a₂), b, c) = 0 := by
-  decide +kernel
-
-private theorem decoded_product_9_block2 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector9 (((2 : Vertex), a₂), b, c) = 0 := by
-  decide +kernel
-
-private theorem decoded_product_9_block3 :
-    ∀ a₂ : Vertex, ∀ b c : MatEntry,
-      evaluatedDense Decoded.vector9 (((3 : Vertex), a₂), b, c) = 0 := by
+private theorem packed_zero_9 : packedTail (2^32 : Int) dps48Int Decoded.vector9 = 0 := by
   decide +kernel
 
 theorem decoded_product_9 :
     ∀ e : E48, evaluatedDense Decoded.vector9 e = 0 := by
   intro e
-  obtain ⟨⟨a₁,a₂⟩,b,c⟩ := e
-  fin_cases a₁
-  · exact decoded_product_9_block0 a₂ b c
-  · exact decoded_product_9_block1 a₂ b c
-  · exact decoded_product_9_block2 a₂ b c
-  · exact decoded_product_9_block3 a₂ b c
-
+  change Brent.Paper2.SymmetryClassification.Rank.evalTail dps48Int Decoded.vector9 e = 0
+  exact evalTail_zero 8 21524 (2^32) dps48Int Decoded.vector9
+    (by norm_num) (by norm_num) actual_packed_point_bound tail_bound_9
+    (by norm_num) packed_zero_9 e
 
 end Brent.Paper2.ActualJacobianKernel
