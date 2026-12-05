@@ -32,6 +32,10 @@ jobs:
       - name: Classify exact checkout
         id: scope
         run: python3 .github/ci/classify_changes.py
+      - name: Validate active Lean inventory (no compiler)
+        run: |
+          python3 lean/ci/test_active_lean_targets.py
+          python3 lean/ci/active_lean_targets.py --check
       - name: Production module naming
         run: |
           python3 - <<'PY'

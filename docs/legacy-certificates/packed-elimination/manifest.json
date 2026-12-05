@@ -1,0 +1,1428 @@
+{
+  "schema_version": 1,
+  "source_commit": "bea068ed3d75ac5da5940726f60b60d58369305f",
+  "purpose": "Retire redundant finite-field elimination replay after packed right-inverse and dual certificates. Archives retain the exact original Git blobs, but no archived path ends in .lean.",
+  "entries": [
+    {
+      "source": "lean/ActualJacobianKernelAudit.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/ActualJacobianKernelAudit.lean.txt",
+      "blob": "7b3c1e385dc405b5847de6459865a12f7705e6d4",
+      "bytes": 909,
+      "replacement": true
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/AT47/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/AT47/Cover.lean.txt",
+      "blob": "d38ba171728cf656590d6dad5f9011d98b332712",
+      "bytes": 444,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/AT47/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/AT47/Order.lean.txt",
+      "blob": "7f42bc331f0959f3d92f1b91dbcdb3b32defd680",
+      "bytes": 734,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/AT47/Pivot.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/AT47/Pivot.lean.txt",
+      "blob": "0ee28ae6390530acfabc564c8849ad305176ff98",
+      "bytes": 582,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/AT47/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/AT47/Steps.lean.txt",
+      "blob": "965554ce087e29911528803d0331445bdeeaa43a",
+      "bytes": 536,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Base.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Base.lean.txt",
+      "blob": "67bec2b88d31bb78bdf3b2a6df2276ea9b85d21f",
+      "bytes": 1712,
+      "replacement": true
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C3/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C3/Cover.lean.txt",
+      "blob": "26adf72a1ee404d372958128086142253b7e1449",
+      "bytes": 432,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C3/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C3/Order.lean.txt",
+      "blob": "7ccd2a74328e545ed3f341fbdc7b72b7e89bce62",
+      "bytes": 714,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C3/Pivot.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C3/Pivot.lean.txt",
+      "blob": "9ff3c3eb37a73c3b92157eec423121f471d420a2",
+      "bytes": 568,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C3/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C3/Steps.lean.txt",
+      "blob": "054ec129089c81b6dcc26268ce9b92f6c31c5a12",
+      "bytes": 520,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C4/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C4/Cover.lean.txt",
+      "blob": "4a6e41ee2057bb6a0cb8efffc70d0d8815603ef1",
+      "bytes": 432,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C4/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C4/Order.lean.txt",
+      "blob": "935042e89505fc75578923cbbf34b3973453b305",
+      "bytes": 714,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C4/Pivot.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C4/Pivot.lean.txt",
+      "blob": "b67ae1ef0816fb2b980aeda0ed31e12aa05f39aa",
+      "bytes": 568,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C4/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C4/Steps.lean.txt",
+      "blob": "73a03714fb1f3e4b65d62f9d2b7a38e007f6c79c",
+      "bytes": 520,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C5/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C5/Cover.lean.txt",
+      "blob": "6087139c34de1c5a07628c716a82bbd078544adc",
+      "bytes": 432,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C5/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C5/Order.lean.txt",
+      "blob": "c2c01979e9e35586e09a185d03f876f8419dc3f4",
+      "bytes": 714,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C5/Pivot.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C5/Pivot.lean.txt",
+      "blob": "aee62a07303d1be8ce921304f61f11b16dd5f7a6",
+      "bytes": 568,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/C5/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/C5/Steps.lean.txt",
+      "blob": "700869ebb3123bd12311f26f89e6e394c3a01b1a",
+      "bytes": 520,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Gamma47B/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Gamma47B/Cover.lean.txt",
+      "blob": "66ea34e0e17c85cd30f2ac5c648a02a50e4cc065",
+      "bytes": 468,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Gamma47B/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Gamma47B/Order.lean.txt",
+      "blob": "37a21ab91fd28dd8b5ee68a8c8b52cf8cd9ef87a",
+      "bytes": 774,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Gamma47B/Pivot.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Gamma47B/Pivot.lean.txt",
+      "blob": "cd21fb484789d535de9e285fda15c7be39cacc9c",
+      "bytes": 610,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Gamma47B/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Gamma47B/Steps.lean.txt",
+      "blob": "f27101a372444e8df11fcfa9ef533bba294ef230",
+      "bytes": 568,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/KM47/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/KM47/Cover.lean.txt",
+      "blob": "1181855d09bd8dea6356d176e9a79edc83cfc9b8",
+      "bytes": 444,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/KM47/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/KM47/Order.lean.txt",
+      "blob": "9f4bc783706fc9fedeb622173fbabd084a5182e2",
+      "bytes": 734,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/KM47/Pivot.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/KM47/Pivot.lean.txt",
+      "blob": "55fcfaa32dcc545a13a4e117f36833f07b2d7aef",
+      "bytes": 582,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/KM47/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/KM47/Steps.lean.txt",
+      "blob": "cf249feadd0fd0d2d5553b426717e9124a6b558e",
+      "bytes": 536,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Metadata.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Metadata.lean.txt",
+      "blob": "ed806e43e6ae1bcd50fbef72f7d645616f1babe7",
+      "bytes": 6567,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/BinaryLift/Witness.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/BinaryLift/Witness.lean.txt",
+      "blob": "3f7d1bc0797ca29900aa0f1a608514bb370b523d",
+      "bytes": 16014,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceBinding.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceBinding.lean.txt",
+      "blob": "0e4ce743150b9a8c6b9c912b7b3d907d8bd69585",
+      "bytes": 4134,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceChecks.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceChecks.lean.txt",
+      "blob": "ff5e836d5308f9e66403422afb73ad58dbfa6ec3",
+      "bytes": 12347,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B0.lean.txt",
+      "blob": "b506c907a859f553333a0aba9dcbc90e01ddddb8",
+      "bytes": 14662,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B1.lean.txt",
+      "blob": "11b24aae709233f57a11e93453584d8596dc62b0",
+      "bytes": 14669,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B2.lean.txt",
+      "blob": "fe868e366a96432104be36d633c0ca8149903549",
+      "bytes": 14657,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B3.lean.txt",
+      "blob": "9fa695fd089f8330e9ec7efb38455e5351f47f21",
+      "bytes": 14660,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B4.lean.txt",
+      "blob": "3943b23cbb1a195c91225f1d41dcc8d441a85496",
+      "bytes": 14662,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B5.lean.txt",
+      "blob": "b3f1786fa8cc955ec197fed13ad41c67ca0ee9bb",
+      "bytes": 14655,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B6.lean.txt",
+      "blob": "62bf93c3c81bfefba66c7f90872de61cd42b183d",
+      "bytes": 14659,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B7.lean.txt",
+      "blob": "2b5f8a946af3842a40e3d83266a32974c54d4078",
+      "bytes": 14645,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B8.lean.txt",
+      "blob": "425d76653a800b2fc4cd33d23a93c053fff5c5a4",
+      "bytes": 14664,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B9.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTail/B9.lean.txt",
+      "blob": "f5ee3ee70e1f441c1d55434ad3922efd8490a428",
+      "bytes": 14667,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTailData.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Geometry/ActualJacobianRank/TraceTailData.lean.txt",
+      "blob": "0d03134919eb16a9ca610aca195b7e472854d8ea",
+      "bytes": 16534,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47.lean.txt",
+      "blob": "c8d2533b20c80ce9d9f0947d08235ceed8f837d3",
+      "bytes": 13718,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47/B0.lean.txt",
+      "blob": "b421d471e89e5e5579414675c6a35da19af82786",
+      "bytes": 106129,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47/B1.lean.txt",
+      "blob": "8e0557a45c39ee72d2f3a93a15afdd2e786c92ba",
+      "bytes": 106447,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47/B2.lean.txt",
+      "blob": "ed8f01924be366f9c089897ed53b78fb8dc0b667",
+      "bytes": 39437,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47/B3.lean.txt",
+      "blob": "ecf1b0e915198fc936bc92940dac3367af78c4aa",
+      "bytes": 48625,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47/B4.lean.txt",
+      "blob": "3daccd0fd83e77abe5f1a5a7adb7a1e134800e7d",
+      "bytes": 57348,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/AT47/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/AT47/B5.lean.txt",
+      "blob": "8351847576d2f5480486e854e0c3798fd71241f5",
+      "bytes": 60162,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3.lean.txt",
+      "blob": "cba3a9a77e6322b323b7aa47542cec634a68ecc0",
+      "bytes": 13296,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3/B0.lean.txt",
+      "blob": "3a45c8da09ca1039c0f413ac1ac1d5afb054d2c6",
+      "bytes": 106395,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3/B1.lean.txt",
+      "blob": "6b3699d833c9f91e1388646a786812907b3c0e33",
+      "bytes": 106913,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3/B2.lean.txt",
+      "blob": "505dd5a0a515927f6d1ba8dbc1c1a59b12e8ea44",
+      "bytes": 39203,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3/B3.lean.txt",
+      "blob": "7601fc5613458431eeb77e9b76181305db6e6eca",
+      "bytes": 48421,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3/B4.lean.txt",
+      "blob": "ba81fefcf370fe53df49224c954508fee8f5b423",
+      "bytes": 56787,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C3/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C3/B5.lean.txt",
+      "blob": "3824809ce2b2988c6b334a73025f2d275335b5e9",
+      "bytes": 59684,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4.lean.txt",
+      "blob": "0fd38533cd8b8a51c8af4121ef5f7660e476af47",
+      "bytes": 13296,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4/B0.lean.txt",
+      "blob": "f2f7b8514a9dc75624488ff2df4c64f4ae74199d",
+      "bytes": 106191,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4/B1.lean.txt",
+      "blob": "b36d5645c4bcb2175de1706a73d2d6044063609b",
+      "bytes": 106935,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4/B2.lean.txt",
+      "blob": "a119801b9a0e267b52d54fab233191aa29cad667",
+      "bytes": 38951,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4/B3.lean.txt",
+      "blob": "5ed9175f64015392108f9579673e94949f3bd85c",
+      "bytes": 48425,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4/B4.lean.txt",
+      "blob": "7086c67ddfb1106c72dafec4c25fcff88cd9d2fe",
+      "bytes": 56779,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C4/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C4/B5.lean.txt",
+      "blob": "e70ebb0e76170cfaeb52db7f73d443ba18f70020",
+      "bytes": 59676,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5.lean.txt",
+      "blob": "c0e61b8baeabfeb18cb89d8a7449001c4ede38f7",
+      "bytes": 13296,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5/B0.lean.txt",
+      "blob": "5eb96e93442c57a66fe2122d6d2df2678ab24921",
+      "bytes": 106302,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5/B1.lean.txt",
+      "blob": "1126af43cec985f304868afa35341beebb77a968",
+      "bytes": 106363,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5/B2.lean.txt",
+      "blob": "ec6296319aa873158a5269dae59da296b92c2069",
+      "bytes": 38919,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5/B3.lean.txt",
+      "blob": "e6cb377d3d12eac044ac5e4ecee659f366f16ce4",
+      "bytes": 48373,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5/B4.lean.txt",
+      "blob": "d30511b4012b0c4a44c9ce0f949eac18f16850ba",
+      "bytes": 56783,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/C5/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/C5/B5.lean.txt",
+      "blob": "f2124ee62b35dbbb46efceb03de5d2011ba2561c",
+      "bytes": 59644,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B.lean.txt",
+      "blob": "648d048c9373e465c02694e0d01d343fe2e589a0",
+      "bytes": 14562,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B/B0.lean.txt",
+      "blob": "0707418292ae5641065327a16cb644a756b93b95",
+      "bytes": 107945,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B/B1.lean.txt",
+      "blob": "e0cf9f2872c48a668a9fe3a5c397b88f5471f04b",
+      "bytes": 108556,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B/B2.lean.txt",
+      "blob": "fb6171ffd1a17875748e5f3af1ece1d1a8a87852",
+      "bytes": 40653,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B/B3.lean.txt",
+      "blob": "99fbb17da018c874d9344d46fdeadbe402fc82d6",
+      "bytes": 50096,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B/B4.lean.txt",
+      "blob": "ebaa092207a51180a706618785fbcac2006e6135",
+      "bytes": 58485,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/Gamma47B/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/Gamma47B/B5.lean.txt",
+      "blob": "11e043b0f560017ec8f1beef8125862a396150b2",
+      "bytes": 61226,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47.lean.txt",
+      "blob": "e0b65ec0757491274e374e152e9c469b3ba9ed71",
+      "bytes": 13718,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47/B0.lean.txt",
+      "blob": "a5230a3d2fa07f6c1f212b2585dff12d782aa244",
+      "bytes": 106361,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47/B1.lean.txt",
+      "blob": "1b6586dcd928799825f0ab73aa3766189607ca11",
+      "bytes": 107377,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47/B2.lean.txt",
+      "blob": "9d532272ef3627761b90938f63a4aa9a518dc89f",
+      "bytes": 39752,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47/B3.lean.txt",
+      "blob": "e78130f6c732cfd6c2fabc96cbad7849b2cf81c0",
+      "bytes": 48922,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47/B4.lean.txt",
+      "blob": "036ebb5ab825af0d88eaed7dfdb98b28e08aca53",
+      "bytes": 57322,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/Checks/KM47/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/Checks/KM47/B5.lean.txt",
+      "blob": "28e73f4a4dc04056a8fea206e053baf5c4549040",
+      "bytes": 60182,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Checks.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Checks.lean.txt",
+      "blob": "5e1392e66a68a4b3a14e33a5d3bb1276ef9fb2fe",
+      "bytes": 17735,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B0.lean.txt",
+      "blob": "9783d54e350ec96513bcf7bfd81f8f84341b1e0c",
+      "bytes": 45232,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B1.lean.txt",
+      "blob": "360c946ccba955913a2cee9bb65e7328e6cf2064",
+      "bytes": 45611,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B10.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B10.lean.txt",
+      "blob": "042d884c2193ec05861a475376043c4a9229d5f6",
+      "bytes": 17536,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B11.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B11.lean.txt",
+      "blob": "1914021cddafa3517e6195a18842479c96bde45d",
+      "bytes": 18300,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B12.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B12.lean.txt",
+      "blob": "94cabb6dcb017f2707f816a5a50f017df2cf1e94",
+      "bytes": 18902,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B13.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B13.lean.txt",
+      "blob": "3e4919988972b7dbd293dd2af2e98faed991f529",
+      "bytes": 20141,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B14.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B14.lean.txt",
+      "blob": "755b2e7f31be646e72a1b7de0cd2d35940d3fe6b",
+      "bytes": 20488,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B15.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B15.lean.txt",
+      "blob": "d265b50ab1806ce071e5710a216cab61e250093a",
+      "bytes": 21687,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B16.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B16.lean.txt",
+      "blob": "e23e52f0ff353b30beeb025cfbcc0edba8922038",
+      "bytes": 21937,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B17.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B17.lean.txt",
+      "blob": "a150d174b6fdc0afbe23a25176136f82bf48dabb",
+      "bytes": 14526,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B2.lean.txt",
+      "blob": "02b9594b559cb2cd9da6761e5d0b0770cc209670",
+      "bytes": 45372,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B3.lean.txt",
+      "blob": "96a21157c811cbb9533a0d0cdd0fa662b05ea5ff",
+      "bytes": 45001,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B4.lean.txt",
+      "blob": "e99910794f9bcf3ba3c6fd5215264494ddaee018",
+      "bytes": 45361,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B5.lean.txt",
+      "blob": "bb2873de9feaa332ce4f827a1a943133d77f3c59",
+      "bytes": 41672,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B6.lean.txt",
+      "blob": "1a707e872ed365fc4f70b6d3e298fc5d2ab3c39a",
+      "bytes": 14453,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B7.lean.txt",
+      "blob": "fae933fec87f34cbf98472262e3ed8a103b89657",
+      "bytes": 15216,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B8.lean.txt",
+      "blob": "319b0cb8631ab9f2dad63875976ed0ff4f27713f",
+      "bytes": 15982,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48Source/B9.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48Source/B9.lean.txt",
+      "blob": "81629e24e1ee03503a318290c050ece929779645",
+      "bytes": 16761,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Orbit/DPS48SourceData.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Orbit/DPS48SourceData.lean.txt",
+      "blob": "cc55e7770c4335eb32a2ae2481def094fe3477f9",
+      "bytes": 115313,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/AT47/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/AT47/Cover.lean.txt",
+      "blob": "1330158d86d078c5e080d8b5ee7d4907caf4d03a",
+      "bytes": 5890,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/AT47/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/AT47/Order.lean.txt",
+      "blob": "2cd9a04b4538f5b0e2af2183aa676c3be7961524",
+      "bytes": 5580,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/AT47/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/AT47/Pivots.lean.txt",
+      "blob": "74813b0fcb4c5d642123fd595956aac529a9641d",
+      "bytes": 5651,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/AT47/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/AT47/Steps.lean.txt",
+      "blob": "c498aac4010a6a7ef0206896f14a8d5decf6f71f",
+      "bytes": 117826,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Base.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Base.lean.txt",
+      "blob": "b920529e9e3c2e55f442657282a5463a48f4b3cd",
+      "bytes": 876,
+      "replacement": true
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C3/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C3/Cover.lean.txt",
+      "blob": "890918a066a6e0912c6c8f93abeb04d9657cfde0",
+      "bytes": 5814,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C3/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C3/Order.lean.txt",
+      "blob": "18a3294a243e0df63481f73e172096e121867ce2",
+      "bytes": 5508,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C3/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C3/Pivots.lean.txt",
+      "blob": "75a92324066c2aed2e6d1192b415a42b5a3cbb15",
+      "bytes": 5579,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C3/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C3/Steps.lean.txt",
+      "blob": "ba05de1a133f5e58110e4ec8a409a34e0219a8ae",
+      "bytes": 116524,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C4/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C4/Cover.lean.txt",
+      "blob": "8acae9fcdb23cd7ecb7e6feb714ce6d3fc7d3cfa",
+      "bytes": 5814,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C4/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C4/Order.lean.txt",
+      "blob": "97069027c71d2d8196690617f465d817c3ddd66d",
+      "bytes": 5508,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C4/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C4/Pivots.lean.txt",
+      "blob": "bfe12f537aefa3d4533a63717d48345b6cc54ea1",
+      "bytes": 5579,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C4/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C4/Steps.lean.txt",
+      "blob": "e53aaf8edfcef8b726f9a50268b93cd317297b7d",
+      "bytes": 116524,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C5/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C5/Cover.lean.txt",
+      "blob": "58a451b0a413fbc6ff635e224310916a5e56b79a",
+      "bytes": 5814,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C5/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C5/Order.lean.txt",
+      "blob": "fd0da89d6f55b0bf7802c544eb796b6853aa6923",
+      "bytes": 5508,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C5/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C5/Pivots.lean.txt",
+      "blob": "8e6bc4477006a9fe5fc4a5e9d2d1947e754b0f4b",
+      "bytes": 5579,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/C5/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/C5/Steps.lean.txt",
+      "blob": "e2fc3d250eaaa8d86bf9a4662ac9317a831910d6",
+      "bytes": 116524,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/DPS48/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/DPS48/Cover.lean.txt",
+      "blob": "700b24a3c7024d845ed99b2b0120c56ee77bd404",
+      "bytes": 5484,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/DPS48/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/DPS48/Order.lean.txt",
+      "blob": "e905b7fca473a6d69ef777d7f9c6ecdee0cb95a3",
+      "bytes": 5196,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/DPS48/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/DPS48/Pivots.lean.txt",
+      "blob": "7492cc35b37dcfe04faf2786efa3c0cb76ddf28f",
+      "bytes": 5267,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/DPS48/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/DPS48/Steps.lean.txt",
+      "blob": "b29ea69f27516344c82d7f323e533c5318b821e2",
+      "bytes": 110677,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/DPS48KernelTraceData.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/DPS48KernelTraceData.lean.txt",
+      "blob": "c8f2d1769613661cc75f24f7a639cf0e75a41fb1",
+      "bytes": 163619,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Gamma47B/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Gamma47B/Cover.lean.txt",
+      "blob": "548e0054105dabf56d83188933eb296d6030f350",
+      "bytes": 6042,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Gamma47B/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Gamma47B/Order.lean.txt",
+      "blob": "18fc2a6a013209ff9ae1dde6d2a066111678a4cf",
+      "bytes": 5724,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Gamma47B/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Gamma47B/Pivots.lean.txt",
+      "blob": "c80956b9c25c5527f9282f949642708ca70cfd45",
+      "bytes": 5795,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Gamma47B/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Gamma47B/Steps.lean.txt",
+      "blob": "e2a827d294306b640161785fb2e32893ea5e7baf",
+      "bytes": 120430,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/KM47/Cover.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/KM47/Cover.lean.txt",
+      "blob": "fb8290759d23cd0adef8adeafc656f0caf365b66",
+      "bytes": 5890,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/KM47/Order.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/KM47/Order.lean.txt",
+      "blob": "356782ee23184eb610acb18e97acaeeb4ee630e3",
+      "bytes": 5580,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/KM47/Pivots.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/KM47/Pivots.lean.txt",
+      "blob": "076cdb2450b867f4864b350e6bd3733878e1f3ad",
+      "bytes": 5651,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/KM47/Steps.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/KM47/Steps.lean.txt",
+      "blob": "4be0ff47ee6a7ac4b1fd026159b865d51fecd0ae",
+      "bytes": 117826,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47.lean.txt",
+      "blob": "acf1f3dade97ed0a53bd3a047d73d27efd9073d1",
+      "bytes": 75482,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B0.lean.txt",
+      "blob": "8d23ec579527908faba72b284b23b5ee66105f3d",
+      "bytes": 38497,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B1.lean.txt",
+      "blob": "ca22eaa6bb2a2d7ad0f6949657de2c245a4692d6",
+      "bytes": 131753,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B2.lean.txt",
+      "blob": "ed06ebabd21ff9c2bbe760974b328dff7b87140e",
+      "bytes": 129895,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B3.lean.txt",
+      "blob": "525f5b45a11a8d74ffb4df774bdd622b84ed1e73",
+      "bytes": 94550,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B4.lean.txt",
+      "blob": "ac36c242a043b66d883780ca7a51fba22d7316de",
+      "bytes": 104539,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B5.lean.txt",
+      "blob": "2cf88b034855e8817462ddaf72c876e50722d112",
+      "bytes": 93207,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B6.lean.txt",
+      "blob": "7f1c3e95268417c7a6383682ff9edce06d4eece5",
+      "bytes": 118259,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B7.lean.txt",
+      "blob": "b6409f5d784ab6fb1e7d46ebe5946355f745267f",
+      "bytes": 99047,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/AT47/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/AT47/B8.lean.txt",
+      "blob": "b5130ca24dc0736143d324f9b04722eee35b038f",
+      "bytes": 112286,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3.lean.txt",
+      "blob": "81dd2635b3c08b0845ffe9ab6696499b33dba668",
+      "bytes": 75498,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B0.lean.txt",
+      "blob": "c99c4ce2847984bb293c30d106b45ee33f0cd417",
+      "bytes": 155073,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B1.lean.txt",
+      "blob": "354e3084a5b91a695aaa2ae9a81849b2f0681120",
+      "bytes": 146495,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B2.lean.txt",
+      "blob": "b78f511f1ed5a83cd85901a883e807a8031f7814",
+      "bytes": 186228,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B3.lean.txt",
+      "blob": "220677557920a82b805e996b225b514d8d50ab16",
+      "bytes": 178552,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B4.lean.txt",
+      "blob": "5f43c3e2444f2c5b2c63998ea94b13d561c1888b",
+      "bytes": 167943,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B5.lean.txt",
+      "blob": "302844553ac365da27d5d1a4842102f58f87df01",
+      "bytes": 212564,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B6.lean.txt",
+      "blob": "9c0994369139b307513a06a9ca58c699203de424",
+      "bytes": 186349,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B7.lean.txt",
+      "blob": "aeac95655369883f8fa1838663a7b1f6ea2ee0f5",
+      "bytes": 190830,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C3/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C3/B8.lean.txt",
+      "blob": "766e9d4e0e92ab0ea50af56f0514a21fc129c798",
+      "bytes": 257038,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4.lean.txt",
+      "blob": "4b1c2cb5d640139b2fbe8f1ffea0d64c2e4032f4",
+      "bytes": 75545,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B0.lean.txt",
+      "blob": "29a8699472ce1c379d7a4b81953379094785aafb",
+      "bytes": 112205,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B1.lean.txt",
+      "blob": "eb5bba8b03f3437ba988a3cf7a91e4fde19e4367",
+      "bytes": 167105,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B2.lean.txt",
+      "blob": "99d16e8073636b45af377045964baa65a6e4c022",
+      "bytes": 176146,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B3.lean.txt",
+      "blob": "68e8ea0017e4dad04749d5bfef8c2889ab070dd0",
+      "bytes": 174831,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B4.lean.txt",
+      "blob": "b43c69e437ea7feadb079d51485b4f796933e7e1",
+      "bytes": 208933,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B5.lean.txt",
+      "blob": "243e740861e540eddd9d1ebffec56ff5b9a07eab",
+      "bytes": 195631,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B6.lean.txt",
+      "blob": "13fe6a669bbfdbd47897d0a12950d48019f9f6a0",
+      "bytes": 192918,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B7.lean.txt",
+      "blob": "eea3a76778ffcefeecd3e0b9a3401f274160bb52",
+      "bytes": 237345,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C4/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C4/B8.lean.txt",
+      "blob": "00b47ab65eb2b4ef8593d9682979cf8d2225884d",
+      "bytes": 209418,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5.lean.txt",
+      "blob": "7cb43e555c02387107fe5d11c5df730b7b167a83",
+      "bytes": 75410,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B0.lean.txt",
+      "blob": "1dd99e279de8f03661d1c960372c30d6223f50ea",
+      "bytes": 35562,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B1.lean.txt",
+      "blob": "23f08c74e9db1c7077dfcd64d820c90911ed9244",
+      "bytes": 150919,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B2.lean.txt",
+      "blob": "f1ece8b82c2aa72a3b4d897b1ad9a063c3bc098e",
+      "bytes": 99193,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B3.lean.txt",
+      "blob": "5f6add7c899ec5c6c88e018796c663ad48d3bb96",
+      "bytes": 108261,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B4.lean.txt",
+      "blob": "21346928eaccd6039a77447a8ad2e6f09f4f7dfd",
+      "bytes": 110041,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B5.lean.txt",
+      "blob": "23fbea2337c04277c36a10efefea24e2a1eb1a4d",
+      "bytes": 123723,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B6.lean.txt",
+      "blob": "d1c20bfb0ed6cf1607da729bb4d51ce2395102ff",
+      "bytes": 95520,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B7.lean.txt",
+      "blob": "cb61efec4a7230a4d14732d2f917f8d8df78cd8a",
+      "bytes": 116232,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/C5/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/C5/B8.lean.txt",
+      "blob": "c889e720a744adec92cc15d7ff07ee9fe7e6af22",
+      "bytes": 100622,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48.lean.txt",
+      "blob": "88254252d7b7a4e734d5f4a59869ed1e10a674eb",
+      "bytes": 77017,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B0.lean.txt",
+      "blob": "a6c4442f466396af73193841a6aac931cd924aa4",
+      "bytes": 272471,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B1.lean.txt",
+      "blob": "f9a3a5b2552e4aeedb917c50a664411090c6365a",
+      "bytes": 311841,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B2.lean.txt",
+      "blob": "a065b72666a1cd954a46040f925baa0fb023163c",
+      "bytes": 331237,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B3.lean.txt",
+      "blob": "18609b025db5bd98ea6cb963fa900a078dc228cc",
+      "bytes": 354872,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B4.lean.txt",
+      "blob": "032bbe767c44736662780d7c7d1b57c81b98af13",
+      "bytes": 421646,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B5.lean.txt",
+      "blob": "c0d55e67930283ded0599d53eec795eff59553d4",
+      "bytes": 424119,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B6.lean.txt",
+      "blob": "626ec4b9feb64ef9a41f7e47b082bfeba71647a0",
+      "bytes": 468120,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B7.lean.txt",
+      "blob": "93ced763178d1b34424734850b5c57710b1e3087",
+      "bytes": 517352,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/DPS48/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/DPS48/B8.lean.txt",
+      "blob": "794f1c8eb766add645d15a4aad4711d480a695be",
+      "bytes": 550252,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B.lean.txt",
+      "blob": "3d2480ad3fcfe8305f73696c8eff033c8769facd",
+      "bytes": 75686,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B0.lean.txt",
+      "blob": "e26ea5073975987739a0f9740d7a43d0d2871df4",
+      "bytes": 57514,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B1.lean.txt",
+      "blob": "43c11736ddf5683e08ae8514fc1d5952e1aa9059",
+      "bytes": 79320,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B2.lean.txt",
+      "blob": "d71f7b7f7d33235d3df3e5d2a0ca6ce45ff71d53",
+      "bytes": 107477,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B3.lean.txt",
+      "blob": "84ccb3724e3d680208b9781ead5bdf7d61eb9e1a",
+      "bytes": 130474,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B4.lean.txt",
+      "blob": "10af5ff847d12ced09e14a695b434a2005f7bde3",
+      "bytes": 153401,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B5.lean.txt",
+      "blob": "8f12baa8252d955a871bee974eddf1c908477ee6",
+      "bytes": 162452,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B6.lean.txt",
+      "blob": "8b47b0f552ce2850a4b781a5dd1a86b3661648db",
+      "bytes": 184306,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B7.lean.txt",
+      "blob": "c211764d04f24d6f4e54bc9c47bcde18fc6da5e7",
+      "bytes": 215431,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/Gamma47B/B8.lean.txt",
+      "blob": "3c9fbd3f8e2bb669a7963cfb629213164fde6696",
+      "bytes": 260453,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47.lean.txt",
+      "blob": "f6757e9548dd3c522d7094b9fd6c07fca7bec1ed",
+      "bytes": 75472,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B0.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B0.lean.txt",
+      "blob": "054e098f64fc2f20435c16bcc7435fea8ef89efe",
+      "bytes": 89024,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B1.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B1.lean.txt",
+      "blob": "74a5e2ddddb53d0efac8fab0ab205856d666cd8e",
+      "bytes": 105822,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B2.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B2.lean.txt",
+      "blob": "e4f4d170abb8355c0c7fc06473cb867a62bab941",
+      "bytes": 102618,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B3.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B3.lean.txt",
+      "blob": "8a86efc4685e80fd2b60d16e4a14cfa8dd19c043",
+      "bytes": 122089,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B4.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B4.lean.txt",
+      "blob": "b98f51d755ade41871ca935d2350d44e6d4ce6ba",
+      "bytes": 115444,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B5.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B5.lean.txt",
+      "blob": "006d1878ad999b030956f99abbec471ef69a99ca",
+      "bytes": 89037,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B6.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B6.lean.txt",
+      "blob": "066fc19802986a5428dfddd8e5aa9a5d62567d11",
+      "bytes": 147760,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B7.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B7.lean.txt",
+      "blob": "c2cb11ab5de3917588a13534373f60b7bb9ffa9e",
+      "bytes": 119599,
+      "replacement": false
+    },
+    {
+      "source": "lean/Brent/Paper2/Rank/Witnesses/KM47/B8.lean",
+      "archive": "docs/legacy-certificates/packed-elimination/lean/Brent/Paper2/Rank/Witnesses/KM47/B8.lean.txt",
+      "blob": "b84cc93b9e36a904e13cbfa0f8ee7cdf8415efb2",
+      "bytes": 143722,
+      "replacement": false
+    }
+  ]
+}

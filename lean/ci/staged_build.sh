@@ -14,6 +14,9 @@ TARGETS=("${@:-Brent.Paper2.DPS48Closure}")
 LOG=${RECEIPTS:-../receipts}
 MEM_EVERY=${MEM_EVERY:-20}
 mkdir -p "$LOG"
+# Fail before the watchdog or any compiler is started if legacy sources
+# have been restored or an active module imports a retired certificate.
+python3 ci/active_lean_targets.py --check
 
 ( while sleep "$MEM_EVERY"; do
     { date -u +%FT%TZ; free -m | sed -n 2p
@@ -24,7 +27,11 @@ mkdir -p "$LOG"
 WATCH=$!
 trap 'kill $WATCH 2>/dev/null || true' EXIT
 
-mapfile -t HEAVY < <(python3 ci/heavy_modules.py "${TARGETS[@]}")
+heavy_output=$(python3 ci/heavy_modules.py "${TARGETS[@]}")
+HEAVY=()
+if [[ -n "$heavy_output" ]]; then
+  mapfile -t HEAVY <<< "$heavy_output"
+fi
 echo "Staged build: ${#HEAVY[@]} heavy modules, then ${TARGETS[*]}" | tee "$LOG/staged.log"
 n=0
 for m in "${HEAVY[@]}"; do
