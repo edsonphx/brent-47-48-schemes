@@ -155,3 +155,7 @@ source-level candidates pending Lean acceptance.
 
 Additional target:
     lake env lean Brent/Atlas/ConnectedSymmetry.lean
+
+## Successor checkpoint: small-kernel regularity bridge
+
+Added `Brent.Atlas.maximalGenerators_le_of_small_kernel` and `regular_of_small_kernel`: lift a minimal spanning set from a surjective quotient, use the containment of the kernel in the maximal square, then apply Nakayama and dimension monotonicity. `integral_regular_of_specialization` applies this to the actual binary marked ring once a surjective reduction to `BinaryLocalRing p` with kernel `(2)` is constructed. The weighted obstruction already supplies the maximal-square condition. The reduction identification and `2 = 0` are still open; no kernel acceptance is claimed. Focused candidate cones now audit symmetry, tangent, integral obstruction and Gamma equivalence independently.
