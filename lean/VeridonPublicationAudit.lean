@@ -113,21 +113,21 @@ theorem marked_spectral_lifts {σ : Type} [Fintype σ]
     (G0 G1 : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))
     (h0 : G0.map constantCoeff = generator0)
     (h1 : G1.map constantCoeff = generator1) :
-    ∃ roots0 roots1
+    ∃ liftedRoots0 liftedRoots1
       (B0' : (Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))ˣ)
       (B1' : (Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat))ˣ),
-      (∀ i, constantCoeff (roots0 i) = roots0 i) ∧
-      (∀ i, constantCoeff (roots1 i) = roots1 i) ∧
-      (∀ i j, i ≠ j → IsUnit (roots0 i - roots0 j)) ∧
-      (∀ i j, i ≠ j → IsUnit (roots1 i - roots1 j)) ∧
+      (∀ i, constantCoeff (liftedRoots0 i) = roots0 i) ∧
+      (∀ i, constantCoeff (liftedRoots1 i) = roots1 i) ∧
+      (∀ i j, i ≠ j → IsUnit (liftedRoots0 i - liftedRoots0 j)) ∧
+      (∀ i j, i ≠ j → IsUnit (liftedRoots1 i - liftedRoots1 j)) ∧
       (B0' : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)).map constantCoeff = B0 ∧
       (B1' : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)).map constantCoeff = B1 ∧
       (↑B0'⁻¹ : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)) * G0 *
         (B0' : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)) =
-          Matrix.diagonal roots0 ∧
+          Matrix.diagonal liftedRoots0 ∧
       (↑B1'⁻¹ : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)) * G1 *
         (B1' : Matrix (Fin 8) (Fin 8) (MvPowerSeries σ Rat)) =
-          Matrix.diagonal roots1 := by
+          Matrix.diagonal liftedRoots1 := by
   obtain ⟨roots0, B0', h0r, h0d, h0b, h0diag⟩ := marked_frame0_lift G0 h0
   obtain ⟨roots1, B1', h1r, h1d, h1b, h1diag⟩ := marked_frame1_lift G1 h1
   exact ⟨roots0, roots1, B0', B1', h0r, h1r, h0d, h1d, h0b, h1b, h0diag, h1diag⟩
