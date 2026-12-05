@@ -147,7 +147,9 @@ theorem compatible {m n : Nat} (h : m ≤ n) :
 @[simp] theorem finiteEquiv_mk (n : Nat) (s : S (σ:=σ) (A:=A)) :
     finiteEquiv J n (Ideal.Quotient.mk (seriesIdeal J n) s) =
       Ideal.Quotient.mk (polynomialIdeal J n) (trunc n s) := by
-  simp [finiteEquiv, finiteMap, finiteValue]
+  rw [finiteEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
+    RingHom.quotientKerEquivOfSurjective_apply_mk]
+  rfl
 
 /-- Polynomial and series quotient comparisons remain compatible when
 the relation ideal varies antitonically with the truncation level. -/
@@ -162,12 +164,12 @@ def seriesIdealOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
 theorem polynomialIdealOf_le (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
     polynomialIdealOf K n ≤ polynomialIdealOf K m :=
-  sup_le (hK h) (Ideal.pow_le_pow_right h)
+  sup_le_sup (hK h) (Ideal.pow_le_pow_right h)
 
 theorem seriesIdealOf_le (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
     seriesIdealOf K n ≤ seriesIdealOf K m :=
-  sup_le (Ideal.map_mono (hK h)) (Ideal.pow_le_pow_right h)
+  sup_le_sup (Ideal.map_mono (hK h)) (Ideal.pow_le_pow_right h)
 
 def finiteEquivOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
     (S (σ:=σ) (A:=A) ⧸ seriesIdealOf K n) ≃+*
@@ -176,17 +178,17 @@ def finiteEquivOf (K : Nat → Ideal (P (σ:=σ) (A:=A))) (n : Nat) :
 
 theorem finiteEquivOf_compatible (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     (hK : Antitone K) {m n : Nat} (h : m ≤ n) :
-    (Ideal.Quotient.factor (seriesIdealOf_le K hK h)).comp
+    (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)).comp
         (finiteEquivOf K n).toRingHom =
       (finiteEquivOf K m).toRingHom.comp
-        (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)) := by
+        (Ideal.Quotient.factor (seriesIdealOf_le K hK h)) := by
   apply RingHom.ext
   intro z
   obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective z
-  change Ideal.Quotient.factor (seriesIdealOf_le K hK h)
+  change Ideal.Quotient.factor (polynomialIdealOf_le K hK h)
       (finiteEquiv (K n) n (Ideal.Quotient.mk _ s)) =
     finiteEquiv (K m) m
-      (Ideal.Quotient.factor (polynomialIdealOf_le K hK h)
+      (Ideal.Quotient.factor (seriesIdealOf_le K hK h)
         (Ideal.Quotient.mk _ s))
   rw [finiteEquiv_mk, Ideal.Quotient.factor_mk,
     Ideal.Quotient.factor_mk, finiteEquiv_mk]
@@ -201,7 +203,7 @@ theorem finiteEquivOf_compatible (K : Nat → Ideal (P (σ:=σ) (A:=A)))
     change inclusion (trunc n s - trunc m s) ∈ W^m
     rw [map_sub]
     exact hclose
-  exact le_sup_right hpol
+  exact (show V^m ≤ polynomialIdealOf K m from le_sup_right) hpol
 
 end
 end Brent.Formal.TruncatedPolynomialComparison

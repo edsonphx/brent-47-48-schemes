@@ -75,8 +75,8 @@ theorem maximalIdeal_eq [IsLocalRing A] (c : A)
   classical
   have hmem (s : MvPowerSeries σ A) :
       s ∈ maximalIdeal (MvPowerSeries σ A) ↔ constantCoeff s ∈ maximalIdeal A := by
-    rw [IsLocalRing.mem_maximalIdeal,IsLocalRing.mem_maximalIdeal,
-      MvPowerSeries.isUnit_iff_constantCoeff]
+    change (¬ IsUnit s) ↔ ¬ IsUnit (constantCoeff s)
+    rw [MvPowerSeries.isUnit_iff_constantCoeff]
   apply le_antisymm
   · intro s hs
     have hz : constantCoeff s ∈ Ideal.span {c} := hc ▸ (hmem s).mp hs
@@ -93,7 +93,9 @@ theorem maximalIdeal_eq [IsLocalRing A] (c : A)
       exact Ideal.subset_span (Set.mem_singleton _)
     · rw [mX,Ideal.span_le]
       rintro _ ⟨i,rfl⟩
-      rw [hmem,constantCoeff_X]
+      change MvPowerSeries.X i ∈ maximalIdeal (MvPowerSeries σ A)
+      apply (hmem (MvPowerSeries.X i)).mpr
+      rw [constantCoeff_X]
       exact Ideal.zero_mem _
 
 /-- Completeness for the mixed maximal-adic topology by taking actual
