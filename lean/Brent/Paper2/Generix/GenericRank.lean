@@ -231,9 +231,7 @@ theorem eval_genericPolynomial {K : Type*} [Field K] (i j : Fin 4) (t : K) :
       eval t (chart j).den *
       (minor i j t (selectedCols i j) (selectedEqs i j)).det *
       ∏ s : Fin 48, ∏ m : Fin 3, eval t (pivotCoeffs j m s) := by
-  change Polynomial.evalRingHom t (genericPolynomial i j) = _
-  unfold genericPolynomial
-  simp only [map_mul,map_prod,Polynomial.evalRingHom_apply,
+  simp only [genericPolynomial,Polynomial.eval_mul,Polynomial.eval_prod,
     eval_coeffPoly,eval_minorPolynomial]
 
 theorem generic_at_one {K : Type*} [Field K] [CharZero K]
@@ -255,13 +253,8 @@ def GoodParameter {K : Type*} [Field K] (i j : Fin 4) (t : K) : Prop :=
 
 theorem exceptional_finite {K : Type*} [Field K] [CharZero K]
     (i j : Fin 4) (hij : i ≠ j) : {t : K | ¬ GoodParameter i j t}.Finite := by
-  classical
-  let p := genericPolynomial (K:=K) i j
-  have hp : p ≠ 0 := genericPolynomial_ne_zero i j hij
-  refine (p.roots.toFinset.finite_toSet).subset ?_
-  intro t ht
-  have hz : p.eval t = 0 := by simpa [GoodParameter,p] using ht
-  exact Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hp).mpr hz)
+  simpa only [GoodParameter,not_ne_iff,Polynomial.IsRoot] using
+    (Polynomial.finite_setOf_isRoot (genericPolynomial_ne_zero (K:=K) i j hij))
 
 theorem good_components {K : Type*} [Field K] (i j : Fin 4) (t : K)
     (h : GoodParameter i j t) :
