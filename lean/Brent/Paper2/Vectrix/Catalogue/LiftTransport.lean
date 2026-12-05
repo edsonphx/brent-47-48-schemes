@@ -26,7 +26,8 @@ theorem liftScalar (a : (ZMod 2)ˣ) :
     rw [map_intCast, ← hz, map_intCast]
   have hu : IsUnit (z : R) := hunit _ (by
     rw [he]
-    exact (a.isUnit.map f).ne_zero)
+    intro hzero
+    exact a.isUnit.ne_zero (f.injective (by simpa only [map_zero] using hzero)))
   obtain ⟨b,hb⟩ := hu
   refine ⟨b,Units.ext ?_⟩
   change rho (b : R) = f (a : ZMod 2)
@@ -50,7 +51,9 @@ theorem liftMatrix (A : (Matrix Vertex Vertex (ZMod 2))ˣ) :
   have hu : IsUnit M.det := by
     apply hunit
     rw [rho.map_det,hm,← f.map_det]
-    exact ((Matrix.isUnits_det_units A).map f).ne_zero
+    intro hzero
+    exact (Matrix.isUnits_det_units A).ne_zero
+      (f.injective (by simpa only [map_zero] using hzero))
   obtain ⟨B,hB⟩ := (Matrix.isUnit_iff_isUnit_det M).mpr hu
   refine ⟨B,Units.ext ?_⟩
   change rho.mapMatrix B.val = f.mapMatrix A.val
