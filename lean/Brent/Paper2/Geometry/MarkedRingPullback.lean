@@ -95,11 +95,11 @@ introduce any further comparison condition. -/
 theorem ext_from_coordinates {D : Type} [CommRing D]
     (F G : DPS48LocalRing →+* D)
     (hc : ∀ c : Rat,
-      F (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk _ (C c))) =
-      G (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk _ (C c))))
+      F (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk (brentIdeal Rat Vertex Term48) (C c : MvPolynomial V48 Rat))) =
+      G (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk (brentIdeal Rat Vertex Term48) (C c : MvPolynomial V48 Rat))))
     (hx : ∀ x : V48,
-      F (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk _ (X x))) =
-      G (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk _ (X x)))) :
+      F (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk (brentIdeal Rat Vertex Term48) (X x : MvPolynomial V48 Rat))) =
+      G (algebraMap _ DPS48LocalRing (Ideal.Quotient.mk (brentIdeal Rat Vertex Term48) (X x : MvPolynomial V48 Rat)))) :
     F = G := by
   have hq : F.comp (algebraMap (CoordinateRing Rat Vertex Term48) DPS48LocalRing) =
       G.comp (algebraMap (CoordinateRing Rat Vertex Term48) DPS48LocalRing) := by

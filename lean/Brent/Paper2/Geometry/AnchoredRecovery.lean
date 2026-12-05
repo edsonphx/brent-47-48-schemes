@@ -82,8 +82,8 @@ theorem tensor_reconstruction (T : I → J → K → R)
     fromTensorU T b c α d i * fromTensorV T a c β d j *
       fromTensorW T a b α β k = T i j k := by
   have hαβ : (α : R) * (β : R) * (↑(α*β)⁻¹ : R) = 1 := by
-    rw [← Units.val_mul]
-    simp
+    have hu : (α*β)*(α*β)⁻¹ = (1 : Rˣ) := by simp
+    exact congrArg (fun x : Rˣ => (x : R)) hu
   have hd' : (d : R)^2 * (↑d⁻¹ : R)^2 = 1 := by
     rw [← mul_pow]
     simp
@@ -100,9 +100,12 @@ theorem tensor_reconstruction (T : I → J → K → R)
 
 /-- The 32 actual ordered core anchor values are nonzero. This is a
 closed rational table check in the corrected five-base section. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem actual_anchor_nonzero :
     ∀ s : Fin 16, ∀ j : Fin 2,
       ActualCore.markFactor (ActualCore.anchor (s,j)) ≠ 0 := by
-  decide
+  intro s
+  fin_cases s <;> decide +kernel
 
 end Brent.Paper2.Geometry.AnchoredRecovery

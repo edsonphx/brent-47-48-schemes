@@ -1,5 +1,6 @@
 import Brent.Paper2.Spectral.Marked.Bind01
 import Brent.Paper2.PackedTrace
+import Brent.Paper2.CoreData.RankAuditWitness
 
 /-! Fixed-target differential of the unanchored 16-term, 8×8×8
 ordered core. The legacy table is reconstructed from the repaired
@@ -23,15 +24,23 @@ def raw (s : Fin 16) (m : Mode) (i : Fin 8) : Int :=
 def candidate (s : Fin 16) (m : Mode) (i : Fin 8) : Int :=
   (ActualCore.markFactor (s,m,i)).num
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem raw_integer : ∀ s : Fin 16, ∀ i : Fin 8,
     (raw s .u i : Rat)=MarkedSpectral.legacyMarkFactor (s,.u,i) ∧
     (raw s .v i : Rat)=MarkedSpectral.legacyMarkFactor (s,.v,i) ∧
-    (raw s .w i : Rat)=MarkedSpectral.legacyMarkFactor (s,.w,i) := by decide
+    (raw s .w i : Rat)=MarkedSpectral.legacyMarkFactor (s,.w,i) := by
+  intro s
+  fin_cases s <;> decide +kernel
 
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
 theorem candidate_integer : ∀ s : Fin 16, ∀ i : Fin 8,
     (candidate s .u i : Rat)=ActualCore.markFactor (s,.u,i) ∧
     (candidate s .v i : Rat)=ActualCore.markFactor (s,.v,i) ∧
-    (candidate s .w i : Rat)=ActualCore.markFactor (s,.w,i) := by decide
+    (candidate s .w i : Rat)=ActualCore.markFactor (s,.w,i) := by
+  intro s
+  fin_cases s <;> decide +kernel
 
 def equation (e : Fin 512) : Fin 8 × Fin 8 × Fin 8 :=
   (Fin.ofNat 8 (e.val/64),Fin.ofNat 8 (e.val/8),Fin.ofNat 8 e.val)
@@ -56,7 +65,7 @@ theorem original_entry (f : Fin 16 → Mode → Fin 8 → Int)
   simp only [Fin.val_inj]
   simp
 
-def rawTrace : Trace 384 512 350 := build 3 (original raw)
-def candidateTrace : Trace 384 512 348 := build 3 (original candidate)
+def rawTrace : Trace 384 512 350 := RankAuditWitness.raw
+def candidateTrace : Trace 384 512 348 := RankAuditWitness.candidate
 
 end Brent.Paper2.ActualCore.RankAudit
