@@ -116,21 +116,30 @@ extended additively to arbitrary Rees elements. -/
 theorem additive_mul (p q : Rees I) :
     L.additive (p*q)=L.additive p*L.additive q := by
   classical
-  conv_lhs =>
-    arg 2
-    rw [← rees_decompose I p,← rees_decompose I q]
-  rw [Finset.sum_mul,map_sum]
-  conv_rhs =>
-    rw [← rees_decompose I p,map_sum,Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [Finset.mul_sum,map_sum]
-  conv_rhs =>
-    rw [← rees_decompose I q,map_sum,Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j hj
-  rw [mon_mul,additive_mon,additive_mon,additive_mon]
-  exact L.mul i j _ _
+  have hm (i : Nat) (x : ↥(I^i)) :
+      L.additive (mon I i x*q)=L.additive (mon I i x)*L.additive q := by
+    calc
+      _ = L.additive (mon I i x *
+          ∑ j ∈ q.1.support, mon I j (atDegree I q j)) :=
+        congrArg (fun z => L.additive (mon I i x*z)) (rees_decompose I q).symm
+      _ = ∑ j ∈ q.1.support,
+          L.additive (mon I i x * mon I j (atDegree I q j)) := by
+        rw [Finset.mul_sum,map_sum]
+      _ = ∑ j ∈ q.1.support,
+          L.additive (mon I i x)*L.additive (mon I j (atDegree I q j)) := by
+        apply Finset.sum_congr rfl
+        intro j _
+        rw [mon_mul,additive_mon,additive_mon,additive_mon]
+        exact L.mul i j _ _
+      _ = _ := by rw [← Finset.mul_sum,← map_sum,rees_decompose]
+  calc
+    _ = L.additive ((∑ i ∈ p.1.support, mon I i (atDegree I p i))*q) :=
+      congrArg (fun z => L.additive (z*q)) (rees_decompose I p).symm
+    _ = ∑ i ∈ p.1.support, L.additive (mon I i (atDegree I p i)*q) := by
+      rw [Finset.sum_mul,map_sum]
+    _ = ∑ i ∈ p.1.support, L.additive (mon I i (atDegree I p i))*L.additive q := by
+      exact Finset.sum_congr rfl (fun i _ => hm i _)
+    _ = _ := by rw [← Finset.sum_mul,← map_sum,rees_decompose]
 
 def hom : Rees I →+* MvPolynomial σ k :=
   { L.additive with
@@ -184,7 +193,6 @@ using I * I^n rather than a dimension argument. -/
 theorem mon_mem_extended (n : Nat) (x : ↥(I^n)) (hx : x.1 ∈ I^(n+1)) :
     mon I n x ∈ extended I := by
   let J := extended I
-  let f : R →ₗ[R] Polynomial R := Polynomial.monomial n
   have hmono (a : R) (ha : a ∈ I^(n+1)) :
       ∃ h : a ∈ I^n, mon I n ⟨a,h⟩ ∈ J := by
     rw [pow_succ'] at ha
@@ -214,13 +222,13 @@ theorem hom_ker : RingHom.ker L.hom = extended I := by
   · intro p hp
     have hz := (L.hom_zero_iff p).mp (RingHom.mem_ker.mp hp)
     rw [← rees_decompose I p]
-    exact Ideal.sum_mem _ fun n _ => L.mon_mem_extended n _ (hz n)
+    exact Ideal.sum_mem _ fun n _ => mon_mem_extended (I:=I) n _ (hz n)
   · apply Ideal.map_le_iff_le_comap.mpr
     intro r hr
     change L.hom (algebraMap R (Rees I) r)=0
     have h : (algebraMap R (Rees I) r) = mon I 0 ⟨r,by simp⟩ := by
       apply Subtype.ext
-      exact Polynomial.monomial_zero_left.symm
+      exact (Polynomial.monomial_zero_left r).symm
     rw [h,hom_mon]
     exact (L.ker 0 _).mpr (by simpa using hr)
 
