@@ -230,7 +230,9 @@ the variable-power ideal of the polynomial quotient. -/
   rw [RingEquiv.apply_symm_apply, finiteEquivOf_mk]
   apply Ideal.Quotient.eq.mpr
   have hclose := sub_trunc_mem n (p : S)
-  have hpoly := mem_pow_idealOfVars_of_coe hclose
+  have hclose' : ((p - trunc n (p : S) : P) : S) ∈ mX σ R ^ n := by
+    simpa using hclose
+  have hpoly := mem_pow_idealOfVars_of_coe hclose'
   have hmem : (trunc n (p : S) - p) ∈ polynomialIdealOf K n := by
     have h := (polynomialIdealOf K n).neg_mem
       (le_sup_right hpoly)
