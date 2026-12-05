@@ -1,11 +1,11 @@
 // Independent exact experiment, NOT a Lean kernel receipt.
-// Run: node experiments/dps48/donor-packed-check.mjs [--baseline]
+// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored] [--cap=256]
 // Extracts audited source formulas; rejects unsupported syntax and structural drift.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 const names=["DonorResolventSourcePolynomial","ReducedEvenPencil","DonorPencilPolynomialData","PencilCoefficientData","EtaPolynomialFactorization","SourceGraphScalars","PhysicalSource","DonorDivisionResidueQuotient","DonorEvenResolventData"];
-function build(src){
+function build(src,factored=true){
   const nodes=[],intern=new Map();
   function N(key,typ,a,b,deg,L){if(intern.has(key))return intern.get(key);const n={id:nodes.length,typ,a,b,deg,L};nodes.push(n);intern.set(key,n);return n}
   function c(x){x=BigInt(x);return N("c"+x,"c",x,null,[0,0,0,0],x<0n?-x:x)}
@@ -43,7 +43,12 @@ function build(src){
   env.reducedScale=parse(body("DonorDivisionResidueQuotient","reducedScale"));
   const eta=src.DonorEvenResolventData.match(/theorem etaDen_source[^]*?etaDen \(sourceAt p s r\)=([^]*?) :=/);
   if(!eta)throw Error("eta binding missing");env.eta=parse(eta[1]);
-  const R=ms(ms(ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),sm(parse("A*w*cgNum"),mm(Q0,P1))),sm(parse("A*(w+z)*cgDen"),mm(Q1,P1))),sm(parse("reducedScale*eta"),P1));
+  // Distribute the common right factor P1 only once. I4 absorbs the
+  // scalar eta contribution, so no extra matrix product is required.
+  const I=P1.map((row,i)=>row.map((_,j)=>i===j?P(O):new Map()));
+  const R=factored
+    ? ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),mm(ma(ma(sm(parse("A*w*cgNum"),Q0),sm(parse("A*(w+z)*cgDen"),Q1)),sm(parse("reducedScale*eta"),I)),P1))
+    : ms(ms(ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),sm(parse("A*w*cgNum"),mm(Q0,P1))),sm(parse("A*(w+z)*cgDen"),mm(Q1,P1))),sm(parse("reducedScale*eta"),P1));
   const outs=R.flat().flatMap((m,i)=>[...m].map(([k,n])=>({entry:i,s:Math.floor(k/32),r:k%32,n})));
   const reached=new Set();function visit(n){if(reached.has(n.id))return;reached.add(n.id);if(n.typ!=="c"&&n.typ!=="v"){visit(n.a);visit(n.b)}}outs.forEach(o=>visit(o.n));
   return {nodes:nodes.filter(n=>reached.has(n.id)),outs};
@@ -137,9 +142,15 @@ function evaluate(model,cap=128){
 }
 const root=fileURLToPath(new URL("../../",import.meta.url));
 const src=Object.fromEntries(names.map(f=>[f,readFileSync(resolve(root,"lean/Brent/Paper2/Nonlinear/"+f+".lean"),"utf8")]));
-const model=build(src);
+const baseline=process.argv.includes("--baseline");
+const factored=!baseline&&!process.argv.includes("--unfactored");
+const capArg=process.argv.find(s=>s.startsWith("--cap="));
+const cap=baseline?0:capArg?Number(capArg.slice(6)):128;
+if(!Number.isSafeInteger(cap)||cap<0||cap>2048||(!baseline&&cap===0))throw Error("invalid cap");
+const model=build(src,factored);
 const negative={...src,SourceGraphScalars:src.SourceGraphScalars.replace("-4*b.A*b.T*b.z","-3*b.A*b.T*b.z")};
-if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative),[2n,3n,5n,7n])===0)throw Error("negative control failed");
-const result=evaluate(model,process.argv.includes("--baseline")?0:128);
-console.log(JSON.stringify(result,null,2));
-if(result.failed.length||result.checks!==164||result.supportSize!==17||(!process.argv.includes("--baseline")&&BigInt(result.bound)>=50000000n))process.exitCode=1;
+if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative,factored),[2n,3n,5n,7n])===0)throw Error("negative control failed");
+const result=evaluate(model,cap);
+const negResult=evaluate(build(negative,factored),cap);
+console.log(JSON.stringify({...result,factored,negativeControlFailures:negResult.failed.length},null,2));
+if(result.failed.length||result.checks!==164||result.supportSize!==17||!negResult.failed.length||(!baseline&&cap>=128&&BigInt(result.bound)>=50000000n)||(factored&&cap>=128&&result.packedMultiplications>=2000))process.exitCode=1;
