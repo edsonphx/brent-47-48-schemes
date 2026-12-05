@@ -39,7 +39,7 @@ def insert (t : FrameTerm) : Frame → Frame
   | u::us =>
     if DonorPackedTree.isZero t.coeff then u::us
     else if t.s=u.s ∧ t.r=u.r then
-      let c := DonorPackedTree.smartAdd t.coeff u.coeff
+      let c := DonorPackedTree.addReduced t.coeff u.coeff
       if DonorPackedTree.isZero c then us else ⟨u.s,u.r,c⟩::us
     else u::insert t us
 
@@ -64,11 +64,11 @@ theorem evaluate_insert {R : Type*} [CommRing R] (x : Fin 6 → R)
         split
         · rename_i hz
           have h := DonorPackedTree.evaluate_zero_of_isZero x
-            (DonorPackedTree.smartAdd t.coeff u.coeff) hz
-          rw [DonorPackedTree.evaluate_smartAdd] at h
+            (DonorPackedTree.addReduced t.coeff u.coeff) hz
+          rw [DonorPackedTree.evaluate_addReduced] at h
           simp only [evaluate_cons,evaluateTerm,hs,hr]
           rw [← add_assoc,← add_mul,← add_mul,h,zero_mul,zero_mul,zero_add]
-        · simp only [evaluate_cons,evaluateTerm,hs,hr,DonorPackedTree.evaluate_smartAdd]
+        · simp only [evaluate_cons,evaluateTerm,hs,hr,DonorPackedTree.evaluate_addReduced]
           ring
       · simp only [evaluate_cons,ih]
         abel
@@ -84,7 +84,7 @@ theorem evaluate_add {R : Type*} [CommRing R] (x : Fin 6 → R)
     rw [evaluate_insert,ih,evaluate_cons,add_assoc]
 
 def negateTerm (t : FrameTerm) : FrameTerm :=
-  {t with coeff:=DonorPackedTree.smartSub DonorPackedTree.zero t.coeff}
+  {t with coeff:=DonorPackedTree.subReduced DonorPackedTree.zero t.coeff}
 
 def neg (a : Frame) : Frame := a.map negateTerm
 
@@ -95,17 +95,17 @@ theorem evaluate_neg {R : Type*} [CommRing R] (x : Fin 6 → R) (a : Frame) :
   | cons t a ih =>
     change evaluateTerm x (negateTerm t)+evaluate x (neg a)=_
     rw [ih,evaluate_cons]
-    simp only [negateTerm,evaluateTerm,DonorPackedTree.evaluate_smartSub,
+    simp only [negateTerm,evaluateTerm,DonorPackedTree.evaluate_subReduced,
       DonorPackedTree.zero,DonorPackedTree.evaluate,DonorSparseInteger.denote_nil]
     ring
 
 def mulTerm (a b : FrameTerm) : FrameTerm :=
-  ⟨a.s+b.s,a.r+b.r,DonorPackedTree.smartMul a.coeff b.coeff⟩
+  ⟨a.s+b.s,a.r+b.r,DonorPackedTree.mulReduced a.coeff b.coeff⟩
 
 theorem evaluate_mulTerm {R : Type*} [CommRing R] (x : Fin 6 → R)
     (a b : FrameTerm) :
     evaluateTerm x (mulTerm a b)=evaluateTerm x a*evaluateTerm x b := by
-  simp only [mulTerm,evaluateTerm,DonorPackedTree.evaluate_smartMul,pow_add]
+  simp only [mulTerm,evaluateTerm,DonorPackedTree.evaluate_mulReduced,pow_add]
   ring
 
 def products (t : FrameTerm) (b : Frame) : Frame :=
@@ -222,6 +222,69 @@ theorem equal_of_check {R : Type*} [CommRing R] (x : Fin 6 → R)
     (a b : Expression 6) (h : check a b=true) :
     SparseExpression.evaluate x a=SparseExpression.evaluate x b := by
   have hz := evaluate_zero_of_checkFrame x (compile (.subtract a b)) h
+  rw [evaluate_compile] at hz
+  exact sub_eq_zero.mp hz
+
+
+/-- Extract and sum *all* terms at the named bidegree. No uniqueness
+assumption on the frame representation is needed. Missing slots yield
+the exact zero polynomial. -/
+def extract (s r : Nat) : Frame → Tree × Frame
+  | [] => (DonorPackedTree.zero,[])
+  | t::ts =>
+    let (c,rest) := extract s r ts
+    if t.s=s ∧ t.r=r then (DonorPackedTree.addReduced t.coeff c,rest)
+    else (c,t::rest)
+
+theorem evaluate_extract {R : Type*} [CommRing R] (x : Fin 6 → R)
+    (s r : Nat) (p : Frame) :
+    evaluate x p =
+      DonorPackedTree.evaluate x (extract s r p).1*x 4^s*x 5^r +
+        evaluate x (extract s r p).2 := by
+  induction p with
+  | nil =>
+    simp [extract,DonorPackedTree.zero,DonorPackedTree.evaluate]
+  | cons t p ih =>
+    by_cases h : t.s=s ∧ t.r=r
+    · rcases h with ⟨hs,hr⟩
+      simp only [extract,hs,hr,true_and,if_true,evaluate_cons,
+        DonorPackedTree.evaluate_addReduced,evaluateTerm]
+      rw [ih]
+      ring
+    · simp only [extract,if_neg h,evaluate_cons]
+      rw [ih]
+      abel
+
+/-- Every requested coefficient is checked individually. The complement
+is also checked rather than being silently dropped or assumed empty. -/
+def checkSlots : List (Nat × Nat) → Frame → Bool
+  | [],p => checkFrame p
+  | (s,r)::ss,p =>
+    let (c,rest) := extract s r p
+    DonorPackedTree.check c && checkSlots ss rest
+
+theorem evaluate_zero_of_checkSlots {R : Type*} [CommRing R]
+    (x : Fin 6 → R) (ss : List (Nat × Nat)) (p : Frame)
+    (h : checkSlots ss p=true) : evaluate x p=0 := by
+  induction ss generalizing p with
+  | nil => exact evaluate_zero_of_checkFrame x p h
+  | cons sr ss ih =>
+    rcases sr with ⟨s,r⟩
+    have hh : DonorPackedTree.check (extract s r p).1=true ∧
+        checkSlots ss (extract s r p).2=true := by
+      simpa only [checkSlots,Bool.and_eq_true] using h
+    rw [evaluate_extract x s r p,
+      DonorPackedTree.evaluate_zero_of_check x _ hh.1,ih _ hh.2]
+    simp
+
+def checkWithSlots (ss : List (Nat × Nat)) (a b : Expression 6) : Bool :=
+  checkSlots ss (compile (.subtract a b))
+
+theorem equal_of_checkWithSlots {R : Type*} [CommRing R] (x : Fin 6 → R)
+    (ss : List (Nat × Nat)) (a b : Expression 6)
+    (h : checkWithSlots ss a b=true) :
+    SparseExpression.evaluate x a=SparseExpression.evaluate x b := by
+  have hz := evaluate_zero_of_checkSlots x ss (compile (.subtract a b)) h
   rw [evaluate_compile] at hz
   exact sub_eq_zero.mp hz
 
