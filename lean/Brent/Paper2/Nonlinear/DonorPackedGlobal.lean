@@ -51,14 +51,11 @@ theorem fold_summaries (t : Tree) :
   induction t with
   | leaf p => rfl
   | add a b ha hb =>
-    simp only [DonorPackedFlat.fold, ha, hb]
-    rfl
+    simp only [DonorPackedFlat.fold, ha, hb] <;> rfl
   | sub a b ha hb =>
-    simp only [DonorPackedFlat.fold, ha, hb]
-    rfl
+    simp only [DonorPackedFlat.fold, ha, hb] <;> rfl
   | mul a b ha hb =>
-    simp only [DonorPackedFlat.fold, ha, hb]
-    rfl
+    simp only [DonorPackedFlat.fold, ha, hb] <;> rfl
 
 def topology (ts : List Tree) : List Nat × DonorPackedFlat.Graph Summary :=
   DonorPackedFlat.compileRoots summaries ts #[]
