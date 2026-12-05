@@ -16,6 +16,11 @@ def corePivot : Fin 4 → Fin 2304 := ![144,160,176,384]
 def constrained (g : Gauge) (F : Finset (Fin 48)) (x : Fin 2304) : Prop :=
   coordinateTerm x ∈ F ∨ (∃ z, gaugeCoord g z = x) ∨ (∃ j, corePivot j = x)
 
+local instance (g : Gauge) (F : Finset (Fin 48)) (x : Fin 2304) :
+    Decidable (constrained g F x) := by
+  unfold constrained
+  infer_instance
+
 def constrainedMatrix (p : IntPoint) (g : Gauge) (F : Finset (Fin 48)) :
     Matrix (Fin 4096 ⊕ Fin 2304) (Fin 2304) Int := by
   classical
