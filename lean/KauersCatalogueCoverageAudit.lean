@@ -1,5 +1,4 @@
 import Brent.Paper2.SourceProvenance.Kauers.CatalogueCoverage
-import SourceProvenanceKauers47Audit
 
 /-! Source audit only; a successful kernel run is still required. -/
 #print axioms Brent.Paper2.CatalogueExtension.reordered_equivalent
@@ -12,3 +11,11 @@ import SourceProvenanceKauers47Audit
 #print axioms Brent.Paper2.CatalogueExtension.file_no_lift
 #print axioms Brent.Paper2.CatalogueExtension.x47_extension
 #print axioms Brent.Paper2.CatalogueExtension.recoveredDirectoryCoverage
+
+-- Standalone audit: do not import an unregistered top-level audit library.
+#print axioms Brent.Paper2.Originix.Kauers.directory47_equivalence
+#print axioms Brent.Paper2.Originix.Kauers.directory47_filename_injective
+#print axioms Brent.Paper2.Originix.Kauers.directory47_counts
+#print axioms Brent.Paper2.Originix.Kauers.directory47_integral_geometry
+#print axioms Brent.Paper2.Originix.Kauers.directory47_binary_geometry
+#print axioms Brent.Paper2.Originix.Kauers.directory47_no_lift

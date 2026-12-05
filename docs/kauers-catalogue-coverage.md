@@ -52,3 +52,25 @@ manifest does not establish upstream provenance. Original files, a
 trusted complete inventory, Lean instantiation of the 99,101 exact
 bindings and frozen-head kernel/axiom checks remain necessary. This
 is not a complete item 3 closure or a measured compilation speedup.
+
+## Double-check: exact source binding and indexed replay
+
+The audit now imports only the production namespace and prints the
+recovered directory's aggregate dependencies directly. This avoids an
+unregistered top-level audit module import.
+
+The checker independently decodes the three actual Lean representative
+arrays (6,768 coefficients) and compares them against the transcription,
+including third-factor transpose. Strict token parsing rejects whitespace
+within a variable. Once a canonical table is discovered, the checker
+indexes the exact 48-bit term codes and all their matching slots. Repeated
+files now require no sort and retain exact multiset multiplicities and
+one-to-one permutations. A 64 KiB output buffer reduces synchronous
+writes. A class-specific search budget exhaustion permits an attempt
+against the other class; failure to find an explicit witness still
+prevents publication of a receipt.
+
+The exact amended arithmetic functions passed a synthetic 99,101-file
+test over four recovered distinct tables (4,657,747 exact term bindings),
+including a wrong-multiplicity control. This is not an authenticated x47
+scan or a wall-clock/RSS benchmark. No Lean build or CI dispatch.
