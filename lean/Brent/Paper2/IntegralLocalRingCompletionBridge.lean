@@ -491,5 +491,82 @@ noncomputable def actualCompletionEquivFormalCompletion :
   CofinalFiltration.completionEquiv actualFiltration formalFiltration
     finiteComparison finiteComparison_compatible
 
+
+/-- A ring equivalence induces compatible equivalences on all finite
+quotients by corresponding ideals. -/
+noncomputable def quotientEquivOfRingEquiv
+    {R T : Type*} [CommRing R] [CommRing T]
+    (e : R ≃+* T) (I : Ideal R) :
+    (R ⧸ I) ≃+* (T ⧸ I.map e.toRingHom) := by
+  let f : R →+* (T ⧸ I.map e.toRingHom) :=
+    (Ideal.Quotient.mk (I.map e.toRingHom)).comp e.toRingHom
+  have hker : RingHom.ker f = I := by
+    dsimp [f]
+    rw [← RingHom.comap_ker, Ideal.mk_ker,
+      Ideal.comap_map_of_surjective' _ e.surjective]
+  exact (Ideal.quotEquivOfEq hker.symm).trans
+    (RingHom.quotientKerEquivOfSurjective
+      (f:=f) (Ideal.Quotient.mk_surjective.comp e.surjective))
+
+@[simp] theorem quotientEquivOfRingEquiv_mk
+    {R T : Type*} [CommRing R] [CommRing T]
+    (e : R ≃+* T) (I : Ideal R) (x : R) :
+    quotientEquivOfRingEquiv e I (Ideal.Quotient.mk I x) =
+      Ideal.Quotient.mk (I.map e.toRingHom) (e x) := by
+  simp [quotientEquivOfRingEquiv]
+
+/-- The induced isomorphism at each maximal-adic finite level. -/
+noncomputable def maximalLevelEquiv
+    {R T : Type*} [CommRing R] [CommRing T]
+    [IsLocalRing R] [IsLocalRing T]
+    (e : R ≃+* T) (n : Nat) :
+    (R ⧸ maximalIdeal R ^ n) ≃+* (T ⧸ maximalIdeal T ^ n) :=
+  (quotientEquivOfRingEquiv e (maximalIdeal R ^ n)).trans
+    (Ideal.quotEquivOfEq (by
+      rw [Ideal.map_pow, RingEquiv.map_ringEquiv_maximalIdeal]))
+
+theorem maximalLevelEquiv_compatible
+    {R T : Type*} [CommRing R] [CommRing T]
+    [IsLocalRing R] [IsLocalRing T]
+    (e : R ≃+* T) :
+    CofinalFiltration.Compatible
+      (CofinalFiltration.powers (maximalIdeal R))
+      (CofinalFiltration.powers (maximalIdeal T))
+      (maximalLevelEquiv e) := by
+  intro m n h z
+  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
+  simp [maximalLevelEquiv, quotientEquivOfRingEquiv,
+    Ideal.Quotient.factor_mk]
+
+/-- Completion is invariant under a ring equivalence, with the maximal
+ideals transported by that equivalence. -/
+noncomputable def completionEquivOfRingEquiv
+    {R T : Type*} [CommRing R] [CommRing T]
+    [IsLocalRing R] [IsLocalRing T]
+    (e : R ≃+* T) :
+    AdicCompletion (maximalIdeal R) R ≃+*
+      AdicCompletion (maximalIdeal T) T :=
+  CofinalFiltration.completionEquiv
+    (CofinalFiltration.powers (maximalIdeal R))
+    (CofinalFiltration.powers (maximalIdeal T))
+    (maximalLevelEquiv e) (maximalLevelEquiv_compatible e)
+
+/-- The integral centered formal quotient has the actual 151-variable
+model over the localized integers. -/
+noncomputable def integralFormalModel :
+    AhatAt Integral.dpsR0 ≃+* MvPowerSeries (Fin 151) Integral.R0 :=
+  Classical.choice IntegralPrimeModels.actual_local_models.1
+
+/-- Final mixed-characteristic completion theorem for the centered marked
+DPS48 local ring.  The coefficient ring is completed from Z_(3) to Z_3;
+it is never identified with Z_3 before completion. -/
+noncomputable def actualThreeAdicCompletion :
+    AdicCompletion (maximalIdeal CenteredMarkedLocal) CenteredMarkedLocal ≃+*
+      MvPowerSeries (Fin 151) (PadicInt 3) :=
+  actualCompletionEquivFormalCompletion.trans
+    ((completionEquivOfRingEquiv integralFormalModel).trans
+      (MixedAdicCoefficientComparison.completionEquiv
+        (σ:=Fin 151) 3))
+
 end
 end Brent.Paper2.IntegralLocalCompletionBridge
