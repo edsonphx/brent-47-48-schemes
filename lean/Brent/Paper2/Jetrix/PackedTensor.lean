@@ -267,10 +267,14 @@ def packedTensorWithFactors (t : PackedFactors) (d : Nat) : Int :=
     let vw := ∑ b ∈ pairs.getD i.val ∅, t b.1 s .v * t b.2 s .w
     if vw = 0 then 0 else t i s .u * vw
 
-theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
-    (t : PackedFactors) (ht : t.Valid v) (d : Nat) :
-    packedTensorWithFactors t d = packedTensorDense v d := by
-  unfold packedTensorWithFactors packedTensorDense
+/-- Representation-independent contraction identity. Downstream narrow
+radix implementations should use this theorem, rather than unfolding
+the optimized implementation. -/
+theorem packedTensorWithFactors_eq_sum (t : PackedFactors) (d : Nat) :
+    packedTensorWithFactors t d =
+      ∑ s : Term48, ∑ p : Powers, if weight p = d then
+        t p.1 s .u * t p.2.1 s .v * t p.2.2 s .w else 0 := by
+  unfold packedTensorWithFactors
   apply Finset.sum_congr rfl
   intro s _
   rw [Fintype.sum_prod_type]
@@ -281,8 +285,7 @@ theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
   let vw := packedPairSum t d s i
   change (if vw = 0 then 0 else t i s .u * vw) =
     ∑ b : Degree × Degree, if weight (i,b) = d then
-      packFactor v i s .u * packFactor v b.1 s .v *
-        packFactor v b.2 s .w else 0
+      t i s .u * t b.1 s .v * t b.2 s .w else 0
   have he : (if vw = 0 then 0 else t i s .u * vw) = t i s .u * vw := by
     by_cases h : vw = 0 <;> simp [h]
   rw [he]
@@ -291,8 +294,14 @@ theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
   apply Finset.sum_congr rfl
   intro b _
   by_cases h : weight (i,b) = d
-  · simp only [h,if_true,ht,mul_assoc]
+  · simp only [h,if_true,mul_assoc]
   · simp only [h,if_false,mul_zero]
+
+theorem packedTensorWithFactors_eq_dense (v : Degree → V → Int)
+    (t : PackedFactors) (ht : t.Valid v) (d : Nat) :
+    packedTensorWithFactors t d = packedTensorDense v d := by
+  rw [packedTensorWithFactors_eq_sum]
+  simp only [packedTensorDense,ht]
 
 def packedTensor (v : Degree → V → Int) (d : Nat) : Int :=
   packedTensorWithFactors (packFactors v) d
