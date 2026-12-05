@@ -58,7 +58,7 @@ theorem left2_binding (b : Base K) (u : UnitOpen b) (j : Fin 4) :
       flipT, left2, k, Matrix.diagonal_mul, Matrix.mul_diagonal,
       Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, u.z2, u.w, u.wz, u.G, hs] <;>
       (try simp only [sourceDen, k]) <;> ring
 
 theorem left3_binding (b : Base K) (u : UnitOpen b) (j : Fin 4) :
@@ -73,7 +73,7 @@ theorem left3_binding (b : Base K) (u : UnitOpen b) (j : Fin 4) :
       flipT, left3, j5, j6, k, Matrix.diagonal_mul, Matrix.mul_diagonal,
       Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, u.z2, u.w, u.wz, u.G, hs] <;>
       (try simp only [sourceDen, k]) <;> ring
 
 theorem right2_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
@@ -83,14 +83,19 @@ theorem right2_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
   have hd : sourceDen (flip b) = -sourceDen b := by
     simp [sourceDen, PhysicalSource.flip, k]
     ring
-  simp only [receiver, H, hd]
+  have hH (h i j : Fin 4) :
+      H (flip b) h i j = Hpoly (flip b) h i j / (-sourceDen b) := by
+    unfold H
+    rw [hd]
+  simp only [Matrix.mul_apply, Fin.sum_univ_succ, receiver, Matrix.smul_apply,
+    Matrix.sub_apply, smul_eq_mul, hH]
   fin_cases i <;>
     simp [pair, Hpoly, H0, H1, oddSign, columnSign, omega,
       diag, Eprime, reflectScale, Eraw, PhysicalSource.flip,
       flipT, right2, k, Matrix.mul_apply, Matrix.smul_apply,
       smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, u.z2, u.w, u.wz, u.G, hs] <;>
       (try simp only [sourceDen, k]) <;> ring
 
 theorem right3_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
@@ -100,14 +105,19 @@ theorem right3_binding (b : Base K) (u : UnitOpen b) (i : Fin 4) :
   have hd : sourceDen (flip b) = -sourceDen b := by
     simp [sourceDen, PhysicalSource.flip, k]
     ring
-  simp only [receiver, H, hd]
+  have hH (h i j : Fin 4) :
+      H (flip b) h i j = Hpoly (flip b) h i j / (-sourceDen b) := by
+    unfold H
+    rw [hd]
+  simp only [Matrix.mul_apply, Fin.sum_univ_succ, receiver, Matrix.smul_apply,
+    Matrix.sub_apply, smul_eq_mul, hH]
   fin_cases i <;>
     simp [pair, Hpoly, H0, H1, oddSign, columnSign, omega,
       diag, Eprime, reflectScale, Eraw, PhysicalSource.flip,
       flipT, right3, j5, j6, k, Matrix.mul_apply, Matrix.smul_apply,
       smul_eq_mul, Fin.sum_univ_succ]
   all_goals
-    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, hs] <;>
+    field_simp [u.A, u.T, u.A1, u.k, u.z, u.z1, u.z2, u.w, u.wz, u.G, hs] <;>
       (try simp only [sourceDen, k]) <;> ring
 
 /-- The small polynomial wedge retains its scale even when r vanishes. -/
