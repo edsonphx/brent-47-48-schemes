@@ -164,4 +164,20 @@ theorem all_of_blocks8 {n : Nat} [NeZero n] (f : Fin n → Bool) (m : Nat)
   rw [← hi]
   exact h b j
 
+theorem all_of_blocks128 {n : Nat} [NeZero n] (f : Fin n → Bool) (m : Nat)
+    (hm : n ≤ 128*m)
+    (h : ∀ b : Fin m, ∀ j : Fin 128,
+      f (Fin.ofNat n (128*b.val+j.val)) = true) :
+    ∀ i, f i = true := by
+  intro i
+  have hil := i.isLt
+  let b : Fin m := ⟨i.val / 128, by omega⟩
+  let j : Fin 128 := ⟨i.val % 128, Nat.mod_lt _ (by decide)⟩
+  have hi : Fin.ofNat n (128*b.val+j.val) = i := by
+    apply Fin.ext
+    change (128*(i.val/128)+i.val%128)%n = i.val
+    rw [Nat.div_add_mod, Nat.mod_eq_of_lt i.isLt]
+  rw [← hi]
+  exact h b j
+
 end Brent.PackedRank.RightInverse
