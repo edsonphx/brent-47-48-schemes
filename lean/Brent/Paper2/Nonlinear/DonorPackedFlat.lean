@@ -274,12 +274,12 @@ theorem packedForest_sound (bits : Nat) (ts : List Tree) :
 /-- Replay the already constructed flat topology with a different
 algebra. Values in the input graph are deliberately ignored. -/
 def replayGraph (alg : Algebra α) (g : Graph β) : Graph α :=
-  g.foldl (fun acc c => acc.push ⟨c.key,evalNode alg acc c.key⟩) #[]
+  g.toList.foldl (fun acc c => acc.push ⟨c.key,evalNode alg acc c.key⟩) #[]
 
 theorem replayGraph_push (alg : Algebra α) (g : Graph β) (c : Cell β) :
     replayGraph alg (g.push c) =
       (replayGraph alg g).push ⟨c.key,evalNode alg (replayGraph alg g) c.key⟩ := by
-  simp only [replayGraph, Array.foldl_push]
+  simp [replayGraph, List.foldl_append]
 
 private theorem fold_keys (alg : Algebra α) (ls : List (Cell β)) (acc : Graph α) :
     ((ls.foldl (fun a c => a.push ⟨c.key,evalNode alg a c.key⟩) acc).map
@@ -287,16 +287,12 @@ private theorem fold_keys (alg : Algebra α) (ls : List (Cell β)) (acc : Graph 
   induction ls generalizing acc with
   | nil => simp
   | cons c ls ih =>
-    simp only [List.foldl_cons, ih, Array.map_push, Array.toList_push,
-      List.map_cons, List.append_assoc, List.singleton_append]
+    simp [List.foldl_cons, ih, Array.map_push, List.append_assoc]
 
 theorem replayGraph_keys (alg : Algebra α) (g : Graph β) :
     (replayGraph alg g).map Cell.key = g.map Cell.key := by
   apply Array.toList_inj.mp
-  rw [Array.toList_map]
-  unfold replayGraph
-  rw [← Array.foldl_toList]
-  simpa using fold_keys alg g.toList (#[] : Graph α)
+  simpa [replayGraph] using fold_keys alg g.toList (#[] : Graph α)
 
 theorem replayGraph_size (alg : Algebra α) (g : Graph β) :
     (replayGraph alg g).size = g.size := by
