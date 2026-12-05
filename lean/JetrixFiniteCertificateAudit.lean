@@ -16,6 +16,7 @@ kernel receipts; execute on the frozen publication revision only. -/
 #print axioms Brent.Paper2.Jetrix.tightPacked_implies_original
 #print axioms Brent.Paper2.Jetrix.decodeChunkList_get
 #print axioms Brent.Paper2.Jetrix.archiveChunkFactorRow_getD
+#print axioms Brent.Paper2.Jetrix.decodeNonzeroChunk_getD
 #print axioms Brent.Paper2.Jetrix.archiveReplayRows_eq
 #print axioms Brent.Paper2.Jetrix.checkNode_sound
 #print axioms Brent.Paper2.Jetrix.allNodesChecked
