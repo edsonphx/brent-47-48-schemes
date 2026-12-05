@@ -9,6 +9,42 @@
     ]
   },
   {
+    "name": "atlas-ordered-symmetry",
+    "targets": [
+      "Brent.Atlas.ConnectedSymmetry"
+    ],
+    "audits": [
+      "AtlasOrderedSymmetryAudit"
+    ]
+  },
+  {
+    "name": "atlas-binary-tangent",
+    "targets": [
+      "Brent.Paper2.Atlas.OrbitTangent"
+    ],
+    "audits": [
+      "AtlasBinaryTangentAudit"
+    ]
+  },
+  {
+    "name": "atlas-integral-obstruction",
+    "targets": [
+      "Brent.Paper2.Atlas.IntegralLocalRing"
+    ],
+    "audits": [
+      "AtlasIntegralObstructionAudit"
+    ]
+  },
+  {
+    "name": "atlas-gamma-equivalence",
+    "targets": [
+      "Brent.Paper2.Atlas.GammaEquivalence"
+    ],
+    "audits": [
+      "AtlasGammaEquivalenceAudit"
+    ]
+  },
+  {
     "name": "even-source-pencils",
     "targets": [
       "Brent.Paper2.Nonlinear.SourceEvenDet"
