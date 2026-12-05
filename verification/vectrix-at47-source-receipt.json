@@ -1,0 +1,25 @@
+{
+  "source_url": "https://raw.githubusercontent.com/google-deepmind/alphatensor/1949163da3bef7e3eb268a3ac015fd1c2dbfc767/algorithms/factorizations_f2.npz",
+  "source_sha256": "70f09f349d8d2874ef0e0e089459c7320f5aa3eef277df5ffa67f573709db2da",
+  "source_git_blob": "74ca8d8d9db45e59d01a2db8cd974896b6497587",
+  "source_bytes": 16021,
+  "member": "4,4,4.npy",
+  "member_sha256": "dbb26eb19bc009a311bb69d9b10b5f33c2dd0e1f40e7e92301c9a47b2a602fd0",
+  "member_crc32": 125623480,
+  "member_bytes": 18176,
+  "shape": [
+    3,
+    16,
+    47
+  ],
+  "dtype": "<i8",
+  "lean_table_git_blob": "04e9be7663d2a3ccddbb4c83e6ac0e8ec675ace2",
+  "ordered_terms": 47,
+  "literal_masks": 141,
+  "coefficients": 2256,
+  "brent_equations": 4096,
+  "third_factor_transposed": true,
+  "term_permutation": "identity",
+  "replay": "independent exact JavaScript ZIP/DEFLATE/NPY decode, CRC-32, SHA-256 and arithmetic",
+  "lean_kernel_receipt": false
+}
