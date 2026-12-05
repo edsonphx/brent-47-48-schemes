@@ -2705,4 +2705,12 @@
   {"name":"caldrix-external-support-and-transverse-rank","targets":["Brent.Paper2.Caldrix.External.Certificate","Brent.Paper2.Caldrix.External.QuartetCover","Brent.Paper2.Caldrix.Transverse.KnownSpace"],"audits":["CaldrixExternalWitnessAudit"]},
   {"name":"caldrix-superposition","targets":["Brent.Paper2.Caldrix.Superposition"],"audits":["CaldrixSuperpositionAudit"]},
   {"name":"jetrix-linear-witness","targets":["Brent.Paper2.Jetrix.LinearData"],"audits":["JetrixLinearWitnessAudit"]}
+,
+  {"name":"boss-originix-direct-a","targets":["Brent.Paper2.Originix.DirectCatalogueA"],"audits":["BossOriginixDirectAAudit"]},
+  {"name":"boss-originix-direct-b","targets":["Brent.Paper2.Originix.DirectCatalogueB"],"audits":["BossOriginixDirectBAudit"]},
+  {"name":"boss-originix-direct-c","targets":["Brent.Paper2.Originix.DirectCatalogueC"],"audits":["BossOriginixDirectCAudit"]},
+  {"name":"boss-originix-composed-a","targets":["Brent.Paper2.Originix.ComposedCatalogueA"],"audits":["BossOriginixComposedAAudit"]},
+  {"name":"boss-dimetrix-saturation","targets":["Brent.Paper2.Dimetrix.Saturation.Publication"],"audits":["BossDimetrixSaturationAudit"]},
+  {"name":"boss-geometrix-regularity","targets":["Brent.Paper2.Caldrix.External.OpenRegular"],"audits":["BossGeometrixRegularityAudit"]},
+  {"name":"spectrix-publication","targets":["Brent.Paper2.Spectrix.OrderedRecovery"],"audits":["SpectrixPublicationAudit"]}
 ]
