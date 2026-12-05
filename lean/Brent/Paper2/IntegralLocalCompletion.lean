@@ -374,11 +374,16 @@ theorem originalToCentered_markIdeal :
     originalCoordinateMarkIdeal.map originalToCentered.toRingHom =
       coordinateMarkIdeal := by
   rw [originalCoordinateMarkIdeal_eq_map, coordinateMarkIdeal_eq_map,
-    Ideal.map_map, ← Ideal.map_map, originalMarkIdeal_map_centered]
-  congr 1
-  apply RingHom.ext
-  intro p
-  simp [originalToCentered_mk]
+    Ideal.map_map]
+  have hcomp :
+      originalToCentered.toRingHom.comp
+        (Ideal.Quotient.mk (Brent.brentIdeal Integral.R0 Vertex Term48)) =
+      (Ideal.Quotient.mk (centeredPolynomialIdeal Integral.dpsR0)).comp
+        (centeredPolynomialEval Integral.dpsR0) := by
+    apply RingHom.ext
+    intro p
+    simp [originalToCentered_mk]
+  rw [hcomp, ← Ideal.map_map, originalMarkIdeal_map_centered]
 
 theorem centeredPolynomialIdeal_map
     (q : Decomposition Integral.R0 Vertex Term48) :
