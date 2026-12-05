@@ -13,7 +13,7 @@ open DonorPackedTree (Tree)
 open DonorSparseInteger (Exponent Term)
 set_option Elab.async false
 
-private theorem formal_eq_denote (p : S) :
+theorem formal_eq_denote (p : S) :
     formal p = DonorSparseInteger.denote (MvPolynomial.X : Fin 6 → P) p := by
   have h : MvPolynomial.eval₂Hom (Int.castRingHom P)
       (MvPolynomial.X : Fin 6 → P) = RingHom.id P := by
@@ -25,7 +25,7 @@ private theorem formal_eq_denote (p : S) :
   simpa only [h, RingHom.id_apply] using
     eval_formal (MvPolynomial.X : Fin 6 → P) p
 
-private theorem formal_append (p q : S) :
+theorem formal_append (p q : S) :
     formal (p ++ q) = formal p + formal q := by
   simp only [formal_eq_denote, DonorSparseInteger.denote_append]
 
@@ -41,7 +41,7 @@ private theorem formal_mul (p q : S) :
     formal (DonorSparseInteger.mul p q) = formal p * formal q := by
   simp only [formal_eq_denote, DonorSparseInteger.denote_mul]
 
-private theorem formal_rawMul (p q : S) :
+theorem formal_rawMul (p q : S) :
     formal (DonorSparseInteger.rawMul p q) = formal p * formal q := by
   simp only [formal_eq_denote, DonorSparseInteger.denote_rawMul]
 
@@ -195,14 +195,14 @@ theorem coeff_le_peak (p : S) (d : E) :
     rw [hz, abs_zero]
     exact peakOn_nonneg p p
 
-private theorem formal_neg (p : S) :
+theorem formal_neg (p : S) :
     formal (DonorSparseInteger.neg p) = -formal p := by
   simp only [formal_eq_denote, DonorSparseInteger.denote_neg]
 
 /-- One factor's L1 bound times the other factor's uniform coefficient
 bound controls every coefficient of their product. This argument is
 about the original polynomial, not a sampled numerical value. -/
-private theorem coeff_product_bound (p : S) (q : P) (d : E) (M : ℤ)
+theorem coeff_product_bound (p : S) (q : P) (d : E) (M : ℤ)
     (hM : 0 ≤ M) (hq : ∀ e : E, |q.coeff e| ≤ M) :
     |(formal p * q).coeff d| ≤ l1 p * M := by
   classical
