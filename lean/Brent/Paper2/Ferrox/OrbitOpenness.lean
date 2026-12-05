@@ -291,7 +291,10 @@ theorem binary_family_pull_injective (dir : Fin 139 → Generator 47)
     exact h
   have hinj := Brent.Atlas.ParameterRigidity.injective_of_full_jet F hres y hjet
     (binary_cotangent_bound f p)
-  exact Function.Injective.of_comp (g:=g) hinj
+  intro a b hab
+  apply hinj
+  change germSeries K 139 (g a) = germSeries K 139 (g b)
+  exact congrArg (germSeries K 139) hab
 
 /-- The chart kernel dies in the actual localization at the mark,
 by the very same independent orbit directions used in the dimension proof. -/

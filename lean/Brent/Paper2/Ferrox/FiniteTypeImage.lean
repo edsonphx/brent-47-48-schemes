@@ -60,7 +60,7 @@ private theorem annihilate_finset (s : Finset A)
   | empty => exact ⟨1,by simp⟩
   | @insert a s ha ih =>
     obtain ⟨t,ht⟩ := ih (fun b hb => h b (Finset.mem_insert_of_mem hb))
-    obtain ⟨v,hv⟩ := (IsLocalization.map_eq_zero_iff P.primeCompl a).mp
+    obtain ⟨v,hv⟩ := (IsLocalization.map_eq_zero_iff P.primeCompl (Localization.AtPrime P) a).mp
       (h a (Finset.mem_insert_self _ _))
     refine ⟨t*v,?_⟩
     intro b hb
