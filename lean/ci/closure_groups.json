@@ -2693,4 +2693,8 @@
 ,
   {"name":"donor-packed-foundations","targets":["Brent.Paper2.Nonlinear.DonorPackedFrame","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedFoundationAudit"]},
   {"name":"donor-packed-original-residue","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventPacked"],"audits":["DonorPackedResidualAudit"]}
+,
+  {"name":"donor-packed-global-foundations","targets":["Brent.Paper2.Nonlinear.DonorPackedBatch","Brent.Paper2.Nonlinear.DonorPackedInventory"],"audits":["DonorPackedGlobalFoundationAudit"]},
+  {"name":"donor-packed-global-original-residue","targets":["Brent.Paper2.Nonlinear.DonorEvenResolventPackedGlobal"],"audits":["DonorPackedGlobalResidualAudit"]},
+  {"name":"donor-packed-global-performance","targets":["Brent.Paper2.Nonlinear.DonorPackedTactic","Brent.Paper2.Nonlinear.DonorEvenResolventFactoring"],"audits":["DonorPackedPerformanceAudit"]}
 ]
