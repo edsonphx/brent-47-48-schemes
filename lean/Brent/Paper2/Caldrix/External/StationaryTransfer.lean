@@ -151,10 +151,14 @@ set_option maxHeartbeats 0
 -- from the existing packed coefficient directions, not from a new minor.
 theorem quarter_core_pivots :
     (corePivotMatrix QuarterBasis.vector QuarterCore.directions).det ≠ 0 := by
+  rw [Matrix.det_succ_row_zero]
+  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,Matrix.det_fin_three]
   decide +kernel
 
 theorem two_core_pivots :
     (corePivotMatrix TwoBasis.vector TwoCore.directions).det ≠ 0 := by
+  rw [Matrix.det_succ_row_zero]
+  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,Matrix.det_fin_three]
   decide +kernel
 
 theorem quarter_modular_zero (i : Fin 4) (F : Finset (Fin 48))
