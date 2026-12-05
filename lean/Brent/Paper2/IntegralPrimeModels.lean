@@ -29,8 +29,8 @@ def toRat : Localization.AtPrime P →+* Rat :=
 
 @[simp] theorem toRat_intCast (a : Int) :
     toRat P (a : Localization.AtPrime P) = (a : Rat) := by
-  rw [← algebraMap_int_eq, toRat, IsLocalization.lift_eq]
-  <;> rfl
+  rw [← algebraMap_int_eq, toRat, IsLocalization.lift_eq] <;> rfl
+
 
 theorem toRat_injective : Function.Injective (toRat P) := by
   apply (IsLocalization.injective_iff_map_algebraMap_eq P.primeCompl (toRat P)).mpr
@@ -56,7 +56,7 @@ theorem normalized_map_rat (f : A →+* Rat) (s : Aˣ)
   rw [map_mul, map_one, h16] at hh
   have hi : f (↑s⁻¹ : A) = (16 : Rat)⁻¹ := by
     calc
-      f (↑s⁻¹ : A) = (16 : Rat)⁻¹ * (16 * f (↑s⁻¹ : A)) := by ring
+      f (↑s⁻¹ : A) = (16 : Rat)⁻¹ * (16 * f (↑s⁻¹ : A)) := by rw [← mul_assoc]; norm_num
       _ = (16 : Rat)⁻¹ := by rw [hh, mul_one]
   apply Decomposition.eq_of_components
   · funext t a
@@ -192,8 +192,8 @@ def residue : LocalIntegers p →+* ZMod p :=
 
 @[simp] theorem residue_intCast (a : Int) :
     residue p (a : LocalIntegers p) = (a : ZMod p) := by
-  rw [← algebraMap_int_eq, residue, IsLocalization.lift_eq]
-  <;> rfl
+  rw [← algebraMap_int_eq, residue, IsLocalization.lift_eq] <;> rfl
+
 
 theorem unit_of_residue_ne_zero (a : LocalIntegers p)
     (ha : residue p a ≠ 0) : IsUnit a := by
@@ -218,7 +218,7 @@ theorem int_unit (a : Int) (ha : ¬ (p : Int) ∣ a) :
 theorem not_dvd_sixteen (hodd : p ≠ 2) : ¬ (p : Int) ∣ (16 : Int) := by
   intro h
   have hn : p ∣ (16 : Nat) := by exact_mod_cast h
-  have hp : p ∣ 2 ^ 4 := by simpa using hn
+  have hp : p ∣ 2 ^ 4 := by change p ∣ 16; exact hn
   have h2 := (Fact.out : p.Prime).dvd_of_dvd_pow hp
   rcases (Nat.dvd_prime Nat.prime_two).mp h2 with h1 | h2
   · exact (Fact.out : p.Prime).ne_one h1
@@ -247,8 +247,8 @@ def toPadic : LocalIntegers p →+* PadicInt p :=
 
 @[simp] theorem toPadic_intCast (a : Int) :
     toPadic p (a : LocalIntegers p) = (a : PadicInt p) := by
-  rw [← algebraMap_int_eq, toPadic, IsLocalization.lift_eq]
-  <;> rfl
+  rw [← algebraMap_int_eq, toPadic, IsLocalization.lift_eq] <;> rfl
+
 
 /-- The precise odd-prime premise is a selected 2153-square minor of the
 actual integer-scaled Jacobian whose determinant is not divisible by p. -/
