@@ -475,7 +475,7 @@ noncomputable def maximalLevelEquiv
     (R ⧸ maximalIdeal R ^ n) ≃+* (T ⧸ maximalIdeal T ^ n) :=
   (quotientEquivOfRingEquiv e (maximalIdeal R ^ n)).trans
     (Ideal.quotEquivOfEq (by
-      rw [Ideal.map_pow, RingEquiv.map_ringEquiv_maximalIdeal]))
+      rw [Ideal.map_pow, IsLocalRing.map_ringEquiv_maximalIdeal]))
 
 theorem maximalLevelEquiv_compatible
     {R T : Type*} [CommRing R] [CommRing T]
