@@ -121,6 +121,23 @@ theorem canonical_tie_control :
       (DonorPackedCanonical.mul (0,right) (0,left)).2 := by
   decide +kernel
 
+/-- The distinct addition keys (0,0) and (4096,0) collide. Exact
+lookup checks the graph, not merely the bucket number. -/
+theorem index_collision_control :
+    DonorPackedIndex.bucket (.add 0 0) =
+      DonorPackedIndex.bucket (.add 4096 0) ∧
+    let a := DonorPackedIndex.build DonorPackedSourceDag.unitAlgebra
+      [left,right,.add left right,.add left right]
+    a.1 = [0,1,2,2] ∧ a.2.size = 3 := by
+  decide +kernel
+
+theorem index_false_hint_rejected :
+    let g : DonorPackedFlat.Graph Unit :=
+      #[⟨.leaf [],()⟩,⟨.add 0 0,()⟩,⟨.add 4096 0,()⟩]
+    DonorPackedIndex.scan g (.add 0 0) [2,100,1] = some 1 ∧
+      DonorPackedIndex.scan g (.add 0 0) [2,100] = none := by
+  decide +kernel
+
 end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 
 #print axioms Brent.Paper2.Nonlinear.DonorPackedFlat.intern_sound
@@ -162,3 +179,9 @@ end Brent.Paper2.Nonlinear.DonorPackedGlobalControls
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.source_complete_frame
 
 #print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.canonical_tie_control
+
+#print axioms Brent.Paper2.Nonlinear.DonorPackedIndex.intern_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedIndex.build_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedIndex.replayRoots_sound
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.index_collision_control
+#print axioms Brent.Paper2.Nonlinear.DonorPackedGlobalControls.index_false_hint_rejected
