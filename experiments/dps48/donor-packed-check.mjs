@@ -1,17 +1,50 @@
 // Independent exact experiment, NOT a Lean kernel receipt.
-// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored] [--cap=256]
+// Run: node experiments/dps48/donor-packed-check.mjs [--baseline|--unfactored|--matrix-only] [--cap=256]
 // Extracts audited source formulas; rejects unsupported syntax and structural drift.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 const names=["DonorResolventSourcePolynomial","ReducedEvenPencil","DonorPencilPolynomialData","PencilCoefficientData","EtaPolynomialFactorization","SourceGraphScalars","PhysicalSource","DonorDivisionResidueQuotient","DonorEvenResolventData"];
-function build(src,factored=true){
+function build(src,factored=true,compact=factored){
   const nodes=[],intern=new Map();
   function N(key,typ,a,b,deg,L){if(intern.has(key))return intern.get(key);const n={id:nodes.length,typ,a,b,deg,L};nodes.push(n);intern.set(key,n);return n}
   function c(x){x=BigInt(x);return N("c"+x,"c",x,null,[0,0,0,0],x<0n?-x:x)}
   const Z=c(0),O=c(1);
   function v(i){return N("v"+i,"v",i,null,[0,1,2,3].map(j=>+(i===j)),1n)}
-  function op(k,a,b){if(k==="+"){if(a===Z)return b;if(b===Z)return a}if(k==="-"){if(b===Z)return a;if(a===b)return Z}if(k==="*"){if(a===Z||b===Z)return Z;if(a===O)return b;if(b===O)return a}if(a.typ==="c"&&b.typ==="c")return c(k==="+"?a.a+b.a:k==="-"?a.a-b.a:a.a*b.a);if(k!=="-"&&a.id>b.id)[a,b]=[b,a];return N(k+a.id+","+b.id,k,a,b,a.deg.map((x,i)=>k==="*"?x+b.deg[i]:Math.max(x,b.deg[i])),k==="*"?a.L*b.L:a.L+b.L)}
+  function rawOp(k,a,b){if(k==="+"){if(a===Z)return b;if(b===Z)return a}if(k==="-"){if(b===Z)return a;if(a===b)return Z}if(k==="*"){if(a===Z||b===Z)return Z;if(a===O)return b;if(b===O)return a}if(a.typ==="c"&&b.typ==="c")return c(k==="+"?a.a+b.a:k==="-"?a.a-b.a:a.a*b.a);if(k!=="-"&&a.id>b.id)[a,b]=[b,a];return N(k+a.id+","+b.id,k,a,b,a.deg.map((x,i)=>k==="*"?x+b.deg[i]:Math.max(x,b.deg[i])),k==="*"?a.L*b.L:a.L+b.L)}
+  // Exact semantic interning is restricted to tiny polynomials. It never
+  // identifies expressions by a numerical fingerprint. Keys encode every
+  // exponent and signed integer coefficient; degree checks prevent collisions.
+  const polys=new Map(),canonical=new Map();
+  let internProducts=0,internHits=0;
+  function getPoly(n){
+    if(polys.has(n.id))return polys.get(n.id);
+    let p=null;
+    if(n.typ==="c")p=n.a===0n?new Map():new Map([[0,n.a]]);
+    else if(n.typ==="v")p=new Map([[32**n.a,1n]]);
+    else if(n.deg.every(d=>d<32)){
+      const a=getPoly(n.a),b=getPoly(n.b);
+      if(a&&b){
+        function put(k,v){const x=(p.get(k)||0n)+v;if(x)p.set(k,x);else p.delete(k)}
+        if(n.typ==="*"&&a.size*b.size<=64){p=new Map();for(const[i,x]of a)for(const[j,y]of b){put(i+j,x*y);internProducts++}}
+        else if(n.typ!=="*"&&a.size+b.size<=16){p=new Map(a);for(const[i,x]of b)put(i,n.typ==="+"?x:-x)}
+        if(p&&p.size>8)p=null;
+      }
+    }
+    polys.set(n.id,p);return p;
+  }
+  function op(k,a,b){
+    const n=rawOp(k,a,b);
+    if(!compact)return n;
+    const p=getPoly(n);
+    if(!p)return n;
+    if(!p.size)return Z;
+    if(p.size===1&&p.has(0))return c(p.get(0));
+    const key=[...p].sort((a,b)=>a[0]-b[0]).map(([k,v])=>k+":"+v).join(";");
+    const old=canonical.get(key);
+    if(old){if(old!==n)internHits++;return old}
+    canonical.set(key,n);return n;
+  }
   const P=a=>a===Z?new Map():new Map([[0,a]]),term=(s,r,a)=>new Map([[s*32+r,a]]);
   function comb(a,b,k){const out=new Map(a);for(const[i,x]of b){const q=op(k,out.get(i)||Z,x);if(q===Z)out.delete(i);else out.set(i,q)}return out}
   const add=(a,b)=>comb(a,b,"+"),sub=(a,b)=>comb(a,b,"-"),neg=a=>sub(new Map(),a);
@@ -46,12 +79,15 @@ function build(src,factored=true){
   // Distribute the common right factor P1 only once. I4 absorbs the
   // scalar eta contribution, so no extra matrix product is required.
   const I=P1.map((row,i)=>row.map((_,j)=>i===j?P(O):new Map()));
-  const R=factored
-    ? ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),mm(ma(ma(sm(parse("A*w*cgNum"),Q0),sm(parse("A*(w+z)*cgDen"),Q1)),sm(parse("reducedScale*eta"),I)),P1))
+  // Q is linear in the L coefficient array. Scale and add those arrays
+  // before the products with J, rather than scaling all output coefficients.
+  const R=compact
+    ? ms(mm(Q(L0.map(M=>sm(parse("A*w*cgDen"),M))),P0),mm(ma(Q(L0.map((M,i)=>ma(sm(parse("A*w*cgNum"),M),sm(parse("A*(w+z)*cgDen"),L1[i])))),sm(parse("reducedScale*eta"),I)),P1))
+    : factored ? ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),mm(ma(ma(sm(parse("A*w*cgNum"),Q0),sm(parse("A*(w+z)*cgDen"),Q1)),sm(parse("reducedScale*eta"),I)),P1))
     : ms(ms(ms(sm(parse("A*w*cgDen"),mm(Q0,P0)),sm(parse("A*w*cgNum"),mm(Q0,P1))),sm(parse("A*(w+z)*cgDen"),mm(Q1,P1))),sm(parse("reducedScale*eta"),P1));
   const outs=R.flat().flatMap((m,i)=>[...m].map(([k,n])=>({entry:i,s:Math.floor(k/32),r:k%32,n})));
   const reached=new Set();function visit(n){if(reached.has(n.id))return;reached.add(n.id);if(n.typ!=="c"&&n.typ!=="v"){visit(n.a);visit(n.b)}}outs.forEach(o=>visit(o.n));
-  return {nodes:nodes.filter(n=>reached.has(n.id)),outs};
+  return {nodes:nodes.filter(n=>reached.has(n.id)),outs,internProducts,internHits};
 }
 function exactPoint(model,coords){const values=new Map();for(const n of model.nodes){const a=values.get(n.a?.id),b=values.get(n.b?.id);values.set(n.id,n.typ==="c"?n.a:n.typ==="v"?coords[n.a]:n.typ==="+"?a+b:n.typ==="-"?a-b:a*b)}return model.outs.filter(o=>values.get(o.n.id)!==0n).length}
 function evaluate(model,cap=128){
@@ -138,7 +174,7 @@ function evaluate(model,cap=128){
     else{const a=values.get(n.a.id),b=values.get(n.b.id);values.set(n.id,n.typ==="+"?a+b:n.typ==="-"?a-b:a*b);if(n.typ==="*")mult++;for(const x of [n.a,n.b]){const left=references.get(x.id)-1;references.set(x.id,left);if(left===0)values.delete(x.id)}}
   }
   const failed=outs.filter(o=>values.get(o.n.id)!==0n).map(o=>[o.entry,o.s,o.r]),support=[...new Set(outs.map(o=>`${o.s},${o.r}`))].sort();
-  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,smallProducts,packedMultiplications:mult,setupMs,evaluationMs:Date.now()-t,failed};
+  return {cap,checks:outs.length,support,supportSize:support.length,graphDegrees:deg,bound:bound.toString(),l1Bound:l1Bound.toString(),oldLinfBound:oldLinfBound.toString(),unscaledBound:unscaledBound.toString(),sliceProducts:sb.ops,contentDivisors:[...new Set(contentDivisors.map(String))].sort(),bits,strides,variableOrder:order.map(i=>["A","T","z","w"][i]),encodedBitBound:bits*deg.reduce((a,d)=>a*(d+1),1),dagNodes:nodes.length,packedDagNodes:active.length,internProducts:model.internProducts,internHits:model.internHits,smallProducts,packedMultiplications:mult,setupMs,evaluationMs:Date.now()-t,failed};
 }
 const root=fileURLToPath(new URL("../../",import.meta.url));
 const src=Object.fromEntries(names.map(f=>[f,readFileSync(resolve(root,"lean/Brent/Paper2/Nonlinear/"+f+".lean"),"utf8")]));
@@ -147,10 +183,11 @@ const factored=!baseline&&!process.argv.includes("--unfactored");
 const capArg=process.argv.find(s=>s.startsWith("--cap="));
 const cap=baseline?0:capArg?Number(capArg.slice(6)):128;
 if(!Number.isSafeInteger(cap)||cap<0||cap>2048||(!baseline&&cap===0))throw Error("invalid cap");
-const model=build(src,factored);
+const compact=factored&&!process.argv.includes("--matrix-only");
+const model=build(src,factored,compact);
 const negative={...src,SourceGraphScalars:src.SourceGraphScalars.replace("-4*b.A*b.T*b.z","-3*b.A*b.T*b.z")};
-if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative,factored),[2n,3n,5n,7n])===0)throw Error("negative control failed");
+if(negative.SourceGraphScalars===src.SourceGraphScalars||exactPoint(build(negative,factored,compact),[2n,3n,5n,7n])===0)throw Error("negative control failed");
 const result=evaluate(model,cap);
-const negResult=evaluate(build(negative,factored),cap);
-console.log(JSON.stringify({...result,factored,negativeControlFailures:negResult.failed.length},null,2));
-if(result.failed.length||result.checks!==164||result.supportSize!==17||!negResult.failed.length||(!baseline&&cap>=128&&BigInt(result.bound)>=50000000n)||(factored&&cap>=128&&result.packedMultiplications>=2000))process.exitCode=1;
+const negResult=evaluate(build(negative,factored,compact),cap);
+console.log(JSON.stringify({...result,factored,compact,negativeControlFailures:negResult.failed.length},null,2));
+if(result.failed.length||result.checks!==164||result.supportSize!==17||!negResult.failed.length||(!baseline&&cap>=128&&BigInt(result.bound)>=50000000n)||(factored&&cap>=128&&result.packedMultiplications>=2000)||(compact&&result.dagNodes>=3000))process.exitCode=1;
