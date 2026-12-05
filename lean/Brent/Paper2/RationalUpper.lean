@@ -1,4 +1,4 @@
-import Brent.Paper2.Rank.DPSLower
+import Brent.Paper2.Rank.DPS
 import Brent.Paper2.TensorSlices.DPS
 import Brent.Paper2.OriginalJacobian
 import Brent.EmbeddingDimension
