@@ -4,14 +4,13 @@ import Brent.Paper2.Nonlinear.DonorPackedFlat
 coefficient-bound algebra. Then choose one common radix, replay all
 roots under the packed-integer algebra, and independently check every
 root's content, strict coefficient bound, support box and exact zero.
-Both passes use exact flat node keys; their soundness does not depend
-on the selected radix or on any particular interning order. -/
+The second pass traverses the very same topology, without re-interning.
+Soundness is independent of the chosen radix or interning order. -/
 
 namespace Brent.Paper2.Nonlinear.DonorPackedGlobal
 open Brent.Paper2.Archive
 open DonorPackedSoundness
 open DonorPackedTree (Tree Packed Box)
-open DonorPackedFlat (Algebra)
 set_option Elab.async false
 
 structure Summary where
@@ -42,7 +41,7 @@ def mul (a b : Summary) : Summary :=
     DonorSparseInteger.mul a.profile b.profile, a.content * b.content,
     DonorPackedTree.productBox a.box b.box⟩
 
-def summaries : Algebra Summary :=
+def summaries : DonorPackedFlat.Algebra Summary :=
   ⟨leaf,add,add,mul⟩
 
 theorem fold_summaries (t : Tree) :
@@ -59,16 +58,36 @@ theorem fold_summaries (t : Tree) :
     simp only [DonorPackedFlat.fold, ha, hb]
     rfl
 
+def topology (ts : List Tree) : List Nat × DonorPackedFlat.Graph Summary :=
+  DonorPackedFlat.compileRoots summaries ts #[]
+
 def summaryForest (ts : List Tree) : List Summary × DonorPackedFlat.Graph Summary :=
-  DonorPackedFlat.compileForest summaries ts #[]
+  let g := topology ts
+  (g.1.map (DonorPackedFlat.read summaries g.2),g.2)
 
 theorem summaryForest_sound (ts : List Tree) :
     (summaryForest ts).1 = ts.map ofTree := by
-  rw [summaryForest, (DonorPackedFlat.compileForest_sound _ _ _
-    (DonorPackedFlat.empty_valid _)).1]
+  change (DonorPackedFlat.compileRoots summaries ts #[]).1.map
+    (DonorPackedFlat.read summaries (DonorPackedFlat.compileRoots summaries ts #[]).2)
+      = _
+  rw [(DonorPackedFlat.compileRoots_sound _ _ _ (DonorPackedFlat.empty_valid _)).1]
   induction ts with
   | nil => rfl
   | cons t ts ih => simp only [List.map_cons, fold_summaries, ih]
+
+def sharedPacked (bits : Nat) (ts : List Tree) : List Packed :=
+  let g := topology ts
+  let p := DonorPackedFlat.replayGraph (DonorPackedFlat.packing bits) g.2
+  g.1.map (DonorPackedFlat.read (DonorPackedFlat.packing bits) p)
+
+theorem sharedPacked_sound (bits : Nat) (ts : List Tree) :
+    sharedPacked bits ts = ts.map (DonorPackedTree.packedBits bits) := by
+  unfold sharedPacked topology
+  dsimp only
+  rw [DonorPackedFlat.replayRoots_sound]
+  induction ts with
+  | nil => rfl
+  | cons t ts ih => simp only [List.map_cons, DonorPackedFlat.fold_packing, ih]
 
 def Summary.bound (s : Summary) : ℤ :=
   min s.peak (DonorPackedSlice.peak s.profile)
@@ -138,17 +157,19 @@ theorem checkList_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     · exact ih hh.2 u hmem
 
 def checkForest (ts : List Tree) : Bool :=
-  let ss := (summaryForest ts).1
+  let g := topology ts
+  let ss := g.1.map (DonorPackedFlat.read summaries g.2)
   let bits := commonBits ss
-  let vs := (DonorPackedFlat.packedForest bits ts).1
+  let p := DonorPackedFlat.replayGraph (DonorPackedFlat.packing bits) g.2
+  let vs := g.1.map (DonorPackedFlat.read (DonorPackedFlat.packing bits) p)
   checkList bits ss vs
 
 theorem checkForest_sound {R : Type*} [CommRing R] (x : Fin 6 → R)
     (ts : List Tree) (h : checkForest ts = true) :
     ∀ t ∈ ts, DonorPackedTree.evaluate x t = 0 := by
-  unfold checkForest at h
-  dsimp only at h
-  rw [summaryForest_sound, DonorPackedFlat.packedForest_sound] at h
+  change checkList (commonBits (summaryForest ts).1) (summaryForest ts).1
+    (sharedPacked (commonBits (summaryForest ts).1) ts) = true at h
+  rw [summaryForest_sound, sharedPacked_sound] at h
   exact checkList_sound x _ ts h
 
 structure Statistics where
@@ -162,10 +183,9 @@ structure Statistics where
 /-- Diagnostic counts, not proof assumptions. Every multiplication is
 counted once in the packed graph, even if it has many consumers. -/
 def statistics (ts : List Tree) : Statistics :=
-  let s := summaryForest ts
-  let bits := commonBits s.1
-  let p := DonorPackedFlat.packedForest bits ts
-  ⟨ts.length, s.2.size, p.2.size, bits,
-    p.2.foldl (fun n c => match c.key with | .mul _ _ => n+1 | _ => n) 0⟩
+  let g := topology ts
+  let bits := commonBits (g.1.map (DonorPackedFlat.read summaries g.2))
+  ⟨ts.length, g.2.size, g.2.size, bits,
+    g.2.foldl (fun n c => match c.key with | .mul _ _ => n+1 | _ => n) 0⟩
 
 end Brent.Paper2.Nonlinear.DonorPackedGlobal
