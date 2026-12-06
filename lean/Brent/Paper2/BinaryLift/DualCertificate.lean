@@ -33,15 +33,16 @@ def dualFunctional (mask : Nat) :
     intro j _
     split <;> simp
 
+set_option maxRecDepth 100000 in
 theorem dual_value (mask : Nat) (xs : SparseRow.Row) :
     dualFunctional mask (SparseRow.decode (K := ZMod 2)
       (fun e : EquationIndex Vertex => (equationNumber e).val) xs) =
       value 2 (applySparse 2 (dualRow mask) xs) 0 := by
   rw [applySparse_value (by decide : (2 : Nat) = 2 ∨ 2 = 3) _
     (dualRow_valid mask)]
-  change (∑ j : Fin 4096, if mask.testBit j.val then
-    (SparseRow.coefficient (equationNumber (equationNumber.symm j)).val xs : ZMod 2)
-    else 0) = _
+  -- Expose the summand through projection lemmas rather than a large
+  -- definitional-equality change across the entire Fin 4096 sum.
+  simp only [dualFunctional, LinearMap.coe_mk, AddHom.coe_mk, SparseRow.decode_apply]
   apply Finset.sum_congr rfl
   intro j _
   rw [Equiv.apply_symm_apply]
