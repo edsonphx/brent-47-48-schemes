@@ -20,13 +20,17 @@ theorem applySparse_two_eq {w : Nat} (B : Fin w → Row) (xs : SparseRow.Row) :
   | nil => rfl
   | cons a xs ih =>
     rcases a with ⟨j,c⟩
+    have htail : applySparse 2 (fun k => normalize 2 (B k)) xs =
+        ⟨applyBinary B xs, 0⟩ := ih
     by_cases hj : j < w
-    · have hlo := Int.emod_nonneg c (by decide : (2 : Int) ≠ 0)
+    · -- Rewrite the recursive result before simplifying normalize.
+      rw [applySparse, dif_pos hj, htail]
+      have hlo := Int.emod_nonneg c (by decide : (2 : Int) ≠ 0)
       have hhi := Int.emod_lt_of_pos c (by decide : (0 : Int) < 2)
       have hc : c % (2 : Int) = 0 ∨ c % (2 : Int) = 1 := by omega
       rcases hc with h | h <;>
-        simp [applySparse, applyBinary, hj, digit, h, normalize, add, scale, zero, ih]
-    · simp [applySparse, applyBinary, hj, ih]
+        simp [applyBinary, hj, digit, h, normalize, add, scale, zero]
+    · simpa only [applySparse, applyBinary, dif_neg hj] using htail
 
 def checkRowBinary {n w r : Nat} (source : Fin n → SparseRow.Row)
     (t : Witness n w r) (i : Fin r) : Bool :=
@@ -36,8 +40,12 @@ theorem checkRow_of_binary {n w r : Nat} (source : Fin n → SparseRow.Row)
     (t : Witness n w r) (i : Fin r)
     (h : checkRowBinary source t i = true) : checkRow 2 source t i = true := by
   unfold checkRowBinary at h
-  have he := of_decide_eq_true h
+  have he : applyBinary t.raw (source (t.select i)) = 2^i.val :=
+    of_decide_eq_true h
+  have hrow : applySparse 2 (fun j => normalize 2 (t.raw j))
+      (source (t.select i)) = singleton 2 i.val 1 := by
+    rw [applySparse_two_eq, he] <;> simp [singleton]
   unfold checkRow
-  rw [applySparse_two_eq, he] <;> simp [singleton]
+  exact decide_eq_true hrow
 
 end Brent.PackedRank.RightInverse
