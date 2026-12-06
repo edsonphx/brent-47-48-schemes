@@ -15,6 +15,10 @@ private theorem ordered : orderedWithin 2304 0 (block0 ++ block1 ++ block2 ++ bl
 
 private theorem expanded :
     (expandGaps 2304 0 (block0 ++ block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11)).toArray = Decoded.vector0 := by
+  -- The kernel's array equality uses indexed access to the underlying lists.
+  -- Compare the lists directly, then recover the same exact array equality.
+  apply Array.toList_inj.mp
+  change expandGaps 2304 0 (block0 ++ block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11) = Decoded.vector0.toList
   decide +kernel
 
 theorem checked : dense (0 : Fin 10) = Decoded.vector0 := by
