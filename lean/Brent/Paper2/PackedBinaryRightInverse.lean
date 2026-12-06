@@ -38,7 +38,6 @@ theorem checkRow_of_binary {n w r : Nat} (source : Fin n → SparseRow.Row)
   unfold checkRowBinary at h
   have he := of_decide_eq_true h
   unfold checkRow
-  rw [applySparse_two_eq, he]
-  simp [singleton]
+  rw [applySparse_two_eq, he] <;> simp [singleton]
 
 end Brent.PackedRank.RightInverse
