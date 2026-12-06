@@ -74,11 +74,11 @@ theorem remainder_regular (j : Fin 2) :
   · exact (powers_regular i.val).1
   · exact (powers_regular i.val).2
 
-def rulingMatrix {F : Type*} [Field F] (v : Receiving.GraphBase F)
+def rulingMatrix {F : Type*} [Field F] («b» : Receiving.GraphBase F)
     (G : Receiving.Gauge F) : Matrix (Fin 2) (Fin 2) F :=
   let p := G.tg 1 1
   let q := -G.tg 1 0
-  !![p,v.A*q;q,p-PhysicalSource.cg v.physical*q]
+  !![p,«b».A*q;q,p-PhysicalSource.cg «b».physical*q]
 
 theorem rulingMatrix_regular :
     MatAt ctx (rulingMatrix b g) (rulingMatrix b₀ g₀) := by

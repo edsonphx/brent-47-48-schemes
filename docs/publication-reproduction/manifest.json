@@ -1,0 +1,379 @@
+{
+  "schema": "dps48-publication-reproduction-source-archive/v1",
+  "source_revision": "9559236a6a288dde5d0177355fbd4475b98a1725",
+  "comparison_base": "62065d53d123d6bea1d389a2ffc6d66b82860d57",
+  "policy": "Supplementary historical source, not an executable input of the Lean build. Original paths in published receipts refer to the pinned source revision. Blob identities preserve exact source bytes.",
+  "entries": [
+    {
+      "source": "experiments/dps48/donor-packed-check.mjs",
+      "archive": "docs/publication-reproduction/source/experiments/dps48/donor-packed-check.mjs.txt",
+      "blob": "17542c80e1962a08b3e035c2b1ca19b702c8e9bf",
+      "bytes": 20908,
+      "original_mode": "100644"
+    },
+    {
+      "source": "lean/ci/normalize_publication_names.mjs",
+      "archive": "docs/publication-reproduction/source/lean/ci/normalize_publication_names.mjs.txt",
+      "blob": "5b4b5935780a2aa36a9badff769d1fb4495b3b65",
+      "bytes": 12778,
+      "original_mode": "100644"
+    },
+    {
+      "source": "lean/ci/replay_publication_minors.mjs",
+      "archive": "docs/publication-reproduction/source/lean/ci/replay_publication_minors.mjs.txt",
+      "blob": "2fd80953211a3c13d9a869be166f6cd3a611e666",
+      "bytes": 3821,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/binary_orbit_witness_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/binary_orbit_witness_binding.py.txt",
+      "blob": "7ae13d5d494f16857a7cb4137638a963803e963a",
+      "bytes": 886,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/binary_scheme_binary_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/binary_scheme_binary_binding.py.txt",
+      "blob": "59d54ae36e3a68bf3d0a7ebc4e9b07dcda997fe8",
+      "bytes": 4212,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/external_tangent_source_binding.mjs",
+      "archive": "docs/publication-reproduction/source/verification/external_tangent_source_binding.mjs.txt",
+      "blob": "c12640239ba387513fdfad73d89351dd8ada0dc7",
+      "bytes": 5295,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/finite_jet_independent_regeneration.cjs",
+      "archive": "docs/publication-reproduction/source/verification/finite_jet_independent_regeneration.cjs.txt",
+      "blob": "f3c7abcc580f0a2c127395bc2bd1c6b0718b1ad8",
+      "bytes": 8193,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/four_slot_correction_source_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/four_slot_correction_source_binding.py.txt",
+      "blob": "3a885467e29fe690bf75569f2551f6bd215d93d5",
+      "bytes": 8698,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/generate_packed_binary_duals.mjs",
+      "archive": "docs/publication-reproduction/source/verification/generate_packed_binary_duals.mjs.txt",
+      "blob": "46bf827cc022cd051301c2003be9412ef88b0723",
+      "bytes": 4480,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/generate_packed_jacobian_inverse.mjs",
+      "archive": "docs/publication-reproduction/source/verification/generate_packed_jacobian_inverse.mjs.txt",
+      "blob": "1af28cd2787496931bdf2434eeb892162606a4a3",
+      "bytes": 7256,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/independent_replay_audit.py",
+      "archive": "docs/publication-reproduction/source/verification/independent_replay_audit.py.txt",
+      "blob": "0fea6ed3075dac2ff0442579e96b6b4b9fdf8f50",
+      "bytes": 14852,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/jet_certificate_generate_lean.py",
+      "archive": "docs/publication-reproduction/source/verification/jet_certificate_generate_lean.py.txt",
+      "blob": "1416b34a31b1be1dcc66a4ea594eae7e4795a893",
+      "bytes": 8289,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/prepare_finite_jet_seed.py",
+      "archive": "docs/publication-reproduction/source/verification/prepare_finite_jet_seed.py.txt",
+      "blob": "00b6b1b02fd17544fd7907fd69adb3c5a149c18c",
+      "bytes": 2067,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/rational_families_transport.py",
+      "archive": "docs/publication-reproduction/source/verification/rational_families_transport.py.txt",
+      "blob": "daa61b338a01c7c8cb9cb10eb9692a2caeae30cd",
+      "bytes": 8141,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/rational_family_source_binding.mjs",
+      "archive": "docs/publication-reproduction/source/verification/rational_family_source_binding.mjs.txt",
+      "blob": "a6c8492c5230cd9df9eb89b541491dda017e27df",
+      "bytes": 5274,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/reconcile_publication_receipts.py",
+      "archive": "docs/publication-reproduction/source/verification/reconcile_publication_receipts.py.txt",
+      "blob": "f2054ce581864e656afa6b7bb0d0eece6fcf4898",
+      "bytes": 3472,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/regenerate_external_tangent.py",
+      "archive": "docs/publication-reproduction/source/verification/regenerate_external_tangent.py.txt",
+      "blob": "7da062e0b28cdaf35ee91f696cc22a1cdb4880b1",
+      "bytes": 7867,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/regenerate_finite_jets.cpp",
+      "archive": "docs/publication-reproduction/source/verification/regenerate_finite_jets.cpp.txt",
+      "blob": "bc93c7e5e6e9c2341c3e846838abfdc61f26d32e",
+      "bytes": 8362,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/regenerate_stationary_support.mjs",
+      "archive": "docs/publication-reproduction/source/verification/regenerate_stationary_support.mjs.txt",
+      "blob": "f6f11686e7d6bd05e0a3abbc84a20943af41586d",
+      "bytes": 7638,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/replay_binary_commutant_equivalence.mjs",
+      "archive": "docs/publication-reproduction/source/verification/replay_binary_commutant_equivalence.mjs.txt",
+      "blob": "e0f7f0104f9bec0c6c9bef35b58f89bfb711a598",
+      "bytes": 4578,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/replay_publication_trust_minors.mjs",
+      "archive": "docs/publication-reproduction/source/verification/replay_publication_trust_minors.mjs.txt",
+      "blob": "532a3ac9bee5b6b14c5290f7580117a8cfa6eafd",
+      "bytes": 10535,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/replay_restricted_chart_certificates.mjs",
+      "archive": "docs/publication-reproduction/source/verification/replay_restricted_chart_certificates.mjs.txt",
+      "blob": "e0da39409097127592da56ba12590c371a821df2",
+      "bytes": 9143,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/source_provenance_independent_source_replay.mjs",
+      "archive": "docs/publication-reproduction/source/verification/source_provenance_independent_source_replay.mjs.txt",
+      "blob": "25933a56a3667e14f668b2d16afdd1f3aa8af8f9",
+      "bytes": 6230,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_at47_source_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_at47_source_binding.py.txt",
+      "blob": "50581aeb7832304f463b5392dc0da3d2dca200c0",
+      "bytes": 3811,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_catalogue_codegen.mjs",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_catalogue_codegen.mjs.txt",
+      "blob": "19d2d618a2ab079e92b997fa4cd379fa605c469b",
+      "bytes": 9632,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_catalogue_generate.mjs",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_catalogue_generate.mjs.txt",
+      "blob": "e116b8eeda167ebbeae995406de301acef7c0ded",
+      "bytes": 1769,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_gamma47_source_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_gamma47_source_binding.py.txt",
+      "blob": "041e324f2df96b97ac150fd7d9d4db6d3043e35a",
+      "bytes": 3395,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_km47_source_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_km47_source_binding.py.txt",
+      "blob": "149193c5faff6ec71715450f00671ce172f13ea7",
+      "bytes": 3495,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_original_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_original_binding.py.txt",
+      "blob": "28414a4ad99d92cc9db3e7f0c5f181c921d22be7",
+      "bytes": 3592,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_rank_codegen.mjs",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_rank_codegen.mjs.txt",
+      "blob": "2dae8f3376ea8d7919291a3c818f872d8bdd89d3",
+      "bytes": 10361,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_rank_generate.mjs",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_rank_generate.mjs.txt",
+      "blob": "3f07fa4d4a0b001728a71e1c71f1747acbacc417",
+      "bytes": 1203,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/symmetry_classification_tomar_appendix_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/symmetry_classification_tomar_appendix_binding.py.txt",
+      "blob": "5a0c2173f679333fc2e428c9d5f5adc51532f7b5",
+      "bytes": 3885,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_agarwal_source.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_agarwal_source.py.txt",
+      "blob": "e3c9c9bd5505fa37569b6433dbb5ff4383e6e303",
+      "bytes": 7763,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_ambient_source.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_ambient_source.py.txt",
+      "blob": "56034ead5e28f0db5d3a95958d1210825f55e12a",
+      "bytes": 8271,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_catalogue_gauges.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_catalogue_gauges.py.txt",
+      "blob": "c54dee88472cb17a2ab52190068b20fa594551a5",
+      "bytes": 4091,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_eta_archive_chain.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_eta_archive_chain.py.txt",
+      "blob": "0422fad923547da4999d8f4c3e005ee3eac27f57",
+      "bytes": 2220,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_eta_coefficients.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_eta_coefficients.py.txt",
+      "blob": "6b37a0c3c034605a4e74b6186e453ff7c5038d48",
+      "bytes": 3936,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_finite_jet_seed_reproduction.mjs",
+      "archive": "docs/publication-reproduction/source/verification/verify_finite_jet_seed_reproduction.mjs.txt",
+      "blob": "4765c4c404de6c9a4c9032263442e8ddc74f0da7",
+      "bytes": 6786,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_four_slot_correction.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_four_slot_correction.py.txt",
+      "blob": "b2850527f2277f6b7612e14b070a3cf1dd74c431",
+      "bytes": 9533,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_historical_chain_receipt.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_historical_chain_receipt.py.txt",
+      "blob": "caad6cb9a593e7b7038ef235f2cba3c0d1b573cc",
+      "bytes": 3007,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_incidence_archive.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_incidence_archive.py.txt",
+      "blob": "85e75a55d3c5c68947dfc78dbf1fa72d491b9319",
+      "bytes": 8355,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_inverse_weights.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_inverse_weights.py.txt",
+      "blob": "b4ca9879aea8c965e5868bc2ef991d365ab641fd",
+      "bytes": 8805,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_jet_archive_binding.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_jet_archive_binding.py.txt",
+      "blob": "eb876f36dac4bd7e0c2d3e8c54c1c9c9d1d0d1e9",
+      "bytes": 13484,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_jet_seed_binding.mjs",
+      "archive": "docs/publication-reproduction/source/verification/verify_jet_seed_binding.mjs.txt",
+      "blob": "86d2c197682ddcec0dae37cec661bdb2b018961f",
+      "bytes": 15967,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_nonlinear_source_coefficients.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_nonlinear_source_coefficients.py.txt",
+      "blob": "7ecccddc302de9df84f7133da5de1759f2a026e8",
+      "bytes": 40120,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_publication_source_witnesses.mjs",
+      "archive": "docs/publication-reproduction/source/verification/verify_publication_source_witnesses.mjs.txt",
+      "blob": "a2a58157af1fecdbe95a54eb0e37629185a0de51",
+      "bytes": 7611,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_resolvent_numerators.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_resolvent_numerators.py.txt",
+      "blob": "a9487c8abaca08ab8435c201ea304d66279446ca",
+      "bytes": 4860,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_source_adjugates.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_source_adjugates.py.txt",
+      "blob": "1ffc434064495ab2bb3c3004a2063685d666d41c",
+      "bytes": 10480,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_tomar_source.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_tomar_source.py.txt",
+      "blob": "53d41e5abe72d2c0bfb5d15aa1915797bdaa7f86",
+      "bytes": 6424,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_trace_selector.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_trace_selector.py.txt",
+      "blob": "f5268a490abee94ead84caee900442594ee7a7d6",
+      "bytes": 8896,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_transport_archive.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_transport_archive.py.txt",
+      "blob": "91782e69b0df7d108e984961ee5cb9fdc4960457",
+      "bytes": 9743,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_upstream_graph_coefficients.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_upstream_graph_coefficients.py.txt",
+      "blob": "0360229a9f6b78e28f1e116b464e3773be237c32",
+      "bytes": 4208,
+      "original_mode": "100644"
+    },
+    {
+      "source": "verification/verify_weighted_source_coefficients.py",
+      "archive": "docs/publication-reproduction/source/verification/verify_weighted_source_coefficients.py.txt",
+      "blob": "d4ab8257c80bff9693ea252e85749159eb58420b",
+      "bytes": 8198,
+      "original_mode": "100644"
+    }
+  ]
+}

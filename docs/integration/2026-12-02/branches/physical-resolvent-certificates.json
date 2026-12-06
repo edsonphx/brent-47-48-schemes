@@ -1,0 +1,34 @@
+{
+  "branch": "lean/physical-resolvent-certificates",
+  "source_tip": "6dd9fb2a452d42c02d0cb8270a2fefc556a511e5",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "6dd9fb2a452d42c02d0cb8270a2fefc556a511e5",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 13,
+  "file_disposition_counts": {
+    "already_merged_exact": 12,
+    "already_merged_then_revised": 1
+  },
+  "evidence_ids": [
+    "034-19",
+    "034-20",
+    "034-21",
+    "034-22",
+    "034-23",
+    "034-24",
+    "034-25",
+    "034-26",
+    "034-27",
+    "034-28",
+    "034-29",
+    "034-30",
+    "034-31"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "6b56befaf1a823e3f8a9420e1e14beb6b78b040c"
+}

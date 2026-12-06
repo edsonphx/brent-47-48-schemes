@@ -1,0 +1,58 @@
+name: Normalize Lean development module names
+on:
+  push:
+    branches: ['lean/to-compile']
+    paths:
+      - 'lean/ci/normalize_lean_names.mjs'
+      - '.github/workflows/normalize-lean-names.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-development-naming-migration
+  cancel-in-progress: false
+jobs:
+  rename:
+    if: github.ref == 'refs/heads/lean/to-compile'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Verify current development head
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/lean/to-compile | cut -f1)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+      - name: Rename modules and check reversible source migration
+        run: |
+          set -euxo pipefail
+          node lean/ci/normalize_lean_names.mjs --self-test
+          node lean/ci/normalize_lean_names.mjs
+          git add -A
+          git diff --cached --check
+          test -z "$(git diff --name-only)"
+          python3 lean/ci/test_source_audit.py
+          python3 lean/ci/source_audit.py /tmp/renamed-source-audit.json --strict
+          git diff --cached --stat
+      - name: Publish atomic naming migration
+        run: |
+          set -euxo pipefail
+          test "$(git ls-remote origin refs/heads/lean/to-compile | cut -f1)" = "$GITHUB_SHA"
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Normalize Lean development modules to permanent mathematical names"
+            git push origin HEAD:refs/heads/lean/to-compile
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-naming-receipt
+          path: |
+            lean/LEAN_NAME_MAP.json
+            /tmp/renamed-source-audit.json

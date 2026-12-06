@@ -1,0 +1,37 @@
+import Brent.Paper2.Nonlinear.SourceAffineBinding
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.col_transpose
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.rec_transpose
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.recDen_ne
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.donDen_ne
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.recDen_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.donDen_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.col_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.gScale_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.zWeight_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.rec0
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.rec1
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.raw_pencil
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.raw_gram
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.raw_cross
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.raw_z_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.block_transpose
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.even_transpose
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.omega_even
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.omega_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.even_eq_of_blocks
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.omega_full_unit
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.reference_pairing_unit
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.reference_even
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.G_even
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.G_skew
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.G_blocks
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.weightedZ_clear
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.Z_even
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.Z_blocks
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.pf_col
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.mixed_col
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.pfG_common
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.pfZ_common
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.mixed_common
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAffineBinding.Z_block_skew

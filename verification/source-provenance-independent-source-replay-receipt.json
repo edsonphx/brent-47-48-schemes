@@ -1,0 +1,45 @@
+{
+  "scope": "Independent exact arithmetic on retrieved Git blobs only",
+  "source_revision": "fe80979362342047f3b2c2c440db902f3e0159cf",
+  "inputs": {
+    "lean/Brent/Paper2/Archive/Transport/Packed0.lean": "291851d269de5bf5c31fff2992c004f10c8694ee",
+    "lean/Brent/Paper2/Archive/Transport/Packed1.lean": "5ba1ae5ee46cc288655a660bd82fc4fc99232dca",
+    "lean/Brent/Paper2/Archive/Transport/Packed2.lean": "181bde063ebdc63469d511443b179d6c774ee380",
+    "lean/Brent/Paper2/Archive/Transport/Packed3.lean": "94eab8e5a3796e97a6659e6061b3648986803da9",
+    "lean/Brent/Paper2/Archive/Transport/Packed4.lean": "658960c89e1651f8e8b712a3a7559a6cc452e8ac",
+    "lean/Brent/Paper2/Archive/Transport/Packed5.lean": "762a2780895b9e759e115dfd75ce3f2108c4dc7d",
+    "lean/Brent/Paper2/Archive/Transport/Packed6.lean": "55c849f95e0f5821a3945f39cf76799f60ace9cb",
+    "lean/Brent/Paper2/Archive/Transport/Packed7.lean": "0333668a1fa5934c29359f0c695022d1a1ae79a0",
+    "lean/Brent/Paper2/Archive/Transport/TransportLineData.lean": "b8cf38dd835c8cdcddd0bf758e7e049dfe6bd37f",
+    "lean/Brent/Paper2/Originix/Kauers/Directory47_0.lean": "aa9389b73f266a8ff48946b8b59198eec1f54f21",
+    "lean/Brent/Paper2/Originix/Kauers/Directory47_1.lean": "031c99b84ae3962c0c341b79020cc3cb2f17e03d",
+    "lean/Brent/Paper2/Originix/Kauers/Directory47_2.lean": "e4550f77f3f1c2977300756001336841eb01a9da",
+    "lean/Brent/Paper2/Originix/Kauers/Directory47_3.lean": "adf3dda6f215ae24f04ac04e63d59afea092eefb",
+    "verification/vectrix-tomar-appendix-transcription.json": "518654b00d3d602e72f42cf5692221ebbb4d17b1"
+  },
+  "transport": {
+    "compressed_bytes": 12263,
+    "decoded_bytes": 32892,
+    "exact_lines": 981,
+    "polynomials": 266,
+    "monomials": 4756,
+    "tensor_fractions": 512,
+    "vector_fractions": 198,
+    "clearing_checks": 710
+  },
+  "directory47": {
+    "recovered_tables": 19,
+    "matrix_cross_identities": 2679,
+    "two_sided_inverse_checks": 114,
+    "permutations": 19,
+    "classes": {
+      "at47": 5,
+      "km47": 13,
+      "c3": 1
+    }
+  },
+  "external_original_directory47_authenticated": false,
+  "external_x47_coverage": false,
+  "external_transport_archive_binding": false,
+  "lean_kernel_receipt": false
+}

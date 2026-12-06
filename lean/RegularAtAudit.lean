@@ -1,0 +1,29 @@
+import Brent.Paper2.Nonlinear.RegularAt
+
+#print axioms Brent.Paper2.Nonlinear.RegularAt.ofRing
+#print axioms Brent.Paper2.Nonlinear.RegularAt.zero
+#print axioms Brent.Paper2.Nonlinear.RegularAt.one
+#print axioms Brent.Paper2.Nonlinear.RegularAt.nat
+#print axioms Brent.Paper2.Nonlinear.RegularAt.int
+#print axioms Brent.Paper2.Nonlinear.RegularAt.add
+#print axioms Brent.Paper2.Nonlinear.RegularAt.neg
+#print axioms Brent.Paper2.Nonlinear.RegularAt.sub
+#print axioms Brent.Paper2.Nonlinear.RegularAt.mul
+#print axioms Brent.Paper2.Nonlinear.RegularAt.pow
+#print axioms Brent.Paper2.Nonlinear.RegularAt.inv
+#print axioms Brent.Paper2.Nonlinear.RegularAt.div
+#print axioms Brent.Paper2.Nonlinear.RegularAt.sum
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_lift
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_of_lift
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_mul
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_smul
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_add
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_sub
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_one
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_zero
+#print axioms Brent.Paper2.Nonlinear.RegularAt.matrix_inv
+#print axioms Brent.Paper2.Nonlinear.RegularAt.cache
+#print axioms Brent.Paper2.Nonlinear.RegularAt.zero_lift
+#print axioms Brent.Paper2.Nonlinear.RegularAt.lift_emb
+#print axioms Brent.Paper2.Nonlinear.RegularAt.lift_mark
+#print axioms Brent.Paper2.Nonlinear.RegularAt.lift_unique

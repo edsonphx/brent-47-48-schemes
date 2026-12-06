@@ -1,0 +1,38 @@
+{
+  "branch": "lean/rational-normal-linear-production",
+  "source_tip": "d76d7ac6fadf54de192296ef768fbec214b88af4",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 17,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 13,
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "039-06",
+    "039-07",
+    "039-08",
+    "039-09",
+    "039-10",
+    "039-11",
+    "039-12",
+    "039-13",
+    "039-14",
+    "039-15",
+    "039-16",
+    "039-17",
+    "039-18",
+    "039-19",
+    "039-20",
+    "039-21",
+    "039-22"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

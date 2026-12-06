@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.SourceBoundaryReciprocity
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceBoundaryReciprocity.cg_trace
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceBoundaryReciprocity.trace_complement
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceBoundaryReciprocity.cleared_trace_complement
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceBoundaryReciprocity.projective_reciprocity

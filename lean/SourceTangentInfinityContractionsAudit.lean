@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.SourceTangentInfinityContractions
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtInfinity.polynomial_source_contraction
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtInfinity.diagonal_source_contraction

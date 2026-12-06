@@ -1,0 +1,193 @@
+import Brent.Paper2.Nonlinear.CrossCoefficientCore
+import Brent.Paper2.Nonlinear.CrossSpectralOperator
+import Mathlib.Algebra.MvPolynomial.Eval
+
+/-! The original polynomial cross operator, its matrix projectors and its
+ring-homomorphism identities, independent of archived rank certificates. -/
+namespace Brent.Paper2.Nonlinear.CrossPolynomialOperator
+open scoped BigOperators
+open MvPolynomial
+
+structure Ref (R : Type*) where
+  r : M R 8
+  u : M R 8
+  j0 : M R 8
+  j1 : M R 8
+  s : R
+  b : R
+
+structure Data (R : Type*) where
+  left : Ref R
+  right : Ref R
+  diagonalC : R
+  diagonalD : R
+
+variable {R S : Type*} [CommRing R] [CommRing S]
+
+def Ref.map (f : R →+* S) (a : Ref R) : Ref S :=
+  ⟨a.r.map f,a.u.map f,a.j0.map f,a.j1.map f,f a.s,f a.b⟩
+
+def Data.map (f : R →+* S) (a : Data R) : Data S :=
+  ⟨a.left.map f,a.right.map f,f a.diagonalC,f a.diagonalD⟩
+
+def H (a : Ref R) (c : R) : M R 8 := a.r+c • a.u
+def J (a : Ref R) (c : R) : M R 8 := a.j0+c • a.j1
+def q (a : Ref R) (c : R) : R := 1+a.s*c+a.b*c*c
+
+def sample (a : Data R) (g : Fin 2) (c d : R) : CrossCoefficient.Sample R :=
+  let h := H a.right d
+  let j := J a.left c
+  let hs := H a.left c
+  let js := J a.right d
+  ⟨kron (block (h*j) g) (block (j*h) (other g)).transpose,
+    projector h j g,projector hs js g,q a.left c*q a.right d,c,d⟩
+
+def coefficientData (a : Data R) (g : Fin 2) (c d : R) :
+    CrossCoefficient.Data R :=
+  ⟨fun _ => sample a g c d,SmallDet.det4 (block a.left.r g),
+    SmallDet.det4 (block a.right.r g),a.diagonalC,a.diagonalD⟩
+
+def row (a : Data R) (g : Fin 2) (c d : R) (i : Fin 96) (k : Fin 160) : R :=
+  if i.val<48 then CrossCoefficient.pointRow (sample a g c d) (Fin.ofNat 48 i.val) k
+  else if i.val<64 then CrossCoefficient.rulingRow (coefficientData a g c d)
+    (Fin.ofNat 16 (i.val-48)) k
+  else CrossCoefficient.diagonalRow (coefficientData a g c d)
+    (Fin.ofNat 32 (i.val-64)) k
+
+def cubic (a : Data R) (c d : R) : R :=
+  let v := H a.right d-H a.left c
+  SmallDet.det4 (block v 0)-SmallDet.det4 (block v 1)
+
+-- All mapping statements are proved over commutative rings, including
+-- the polynomial ring itself.
+@[simp] theorem map_block (f : R →+* S) (a : M R 8) (g : Fin 2) :
+    (block a g).map f=block (a.map f) g := rfl
+
+@[simp] theorem map_kron (f : R →+* S) (a b : M R 4) :
+    (kron a b).map f=kron (a.map f) (b.map f) := by
+  ext i j
+  simp [kron,Matrix.map_apply]
+
+@[simp] theorem map_H (f : R →+* S) (a : Ref R) (c : R) :
+    (H a c).map f=H (a.map f) (f c) := by
+  ext i j
+  simp [H,Ref.map,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,Matrix.map_apply]
+
+@[simp] theorem map_J (f : R →+* S) (a : Ref R) (c : R) :
+    (J a c).map f=J (a.map f) (f c) := by
+  ext i j
+  simp [J,Ref.map,Matrix.add_apply,Matrix.smul_apply,smul_eq_mul,Matrix.map_apply]
+
+@[simp] theorem map_q (f : R →+* S) (a : Ref R) (c : R) :
+    f (q a c)=q (a.map f) (f c) := by simp [q,Ref.map]
+
+@[simp] theorem map_det4 (f : R →+* S) (a : M R 4) :
+    f (SmallDet.det4 a)=SmallDet.det4 (a.map f) := by
+  simp [SmallDet.det4,SmallDet.det3,Matrix.submatrix_apply,Matrix.map_apply]
+
+@[simp] theorem map_coeff (f : R →+* S) (a : M R 4) (k : Nat) :
+    f (SmallDet.coeff a k)=SmallDet.coeff (a.map f) k := by
+  unfold SmallDet.coeff
+  split_ifs <;> simp [SmallDet.c1,SmallDet.c2,SmallDet.c3,SmallDet.principal2,
+    SmallDet.det3,Matrix.submatrix_apply,Matrix.map_apply]
+
+private theorem map_matrix_add (f : R →+* S) {n : Nat} (a b : M R n) :
+    (a+b).map f=a.map f+b.map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.add_apply]
+
+private theorem map_matrix_sub (f : R →+* S) {n : Nat} (a b : M R n) :
+    (a-b).map f=a.map f-b.map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.sub_apply]
+
+private theorem map_matrix_sum (f : R →+* S) {n : Nat} {ι : Type*}
+    [Fintype ι] (a : ι → M R n) :
+    (∑ i,a i).map f=∑ i,(a i).map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.sum_apply]
+
+private theorem map_matrix_smul (f : R →+* S) {n : Nat} (c : R) (a : M R n) :
+    (c • a).map f=f c • a.map f := by
+  ext i j
+  simp [Matrix.map_apply,Matrix.smul_apply,smul_eq_mul]
+
+private theorem map_matrix_transpose (f : R →+* S) {n : Nat} (a : M R n) :
+    a.transpose.map f=(a.map f).transpose := rfl
+
+private theorem map_matrix_one (f : R →+* S) {n : Nat} :
+    (1 : M R n).map f=1 := by
+  ext i j
+  by_cases h : i=j <;> simp [Matrix.map_apply,Matrix.one_apply,h]
+
+private theorem map_matrix_zero (f : R →+* S) {n : Nat} :
+    (0 : M R n).map f=0 := by
+  ext i j
+  simp [Matrix.map_apply]
+
+@[simp] theorem map_projector (f : R →+* S) (h j : M R 8) (g : Fin 2) :
+    (projector h j g).map f=projector (h.map f) (j.map f) g := by
+  -- Use the matrix ring homomorphism so powers and finite sums map
+  -- without expanding the 16-by-16 matrix products.
+  unfold projector
+  simp [Matrix.map_mul,Matrix.map_pow,
+    apply_ite (fun a : M R 16 => a.map f),
+    map_matrix_add, map_matrix_sum, map_matrix_smul, map_matrix_transpose,
+    map_matrix_one, map_matrix_zero]
+
+theorem sample_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R) :
+    CrossCoefficient.mapSample f (sample a g c d)=sample (a.map f) g (f c) (f d) := by
+  simp [CrossCoefficient.mapSample,sample,Data.map,Matrix.map_mul,map_matrix_transpose]
+
+theorem data_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R) :
+    CrossCoefficient.mapData f (coefficientData a g c d)=
+      coefficientData (a.map f) g (f c) (f d) := by
+  simp [CrossCoefficient.mapData,coefficientData,sample_map,Data.map,Ref.map]
+
+theorem row_map (f : R →+* S) (a : Data R) (g : Fin 2) (c d : R)
+    (i : Fin 96) (k : Fin 160) :
+    f (row a g c d i k)=row (a.map f) g (f c) (f d) i k := by
+  simp only [row,apply_ite (f : R → S),CrossCoefficient.map_pointRow,
+    CrossCoefficient.map_rulingRow,CrossCoefficient.map_diagonalRow,sample_map,data_map]
+
+theorem cubic_map (f : R →+* S) (a : Data R) (c d : R) :
+    f (cubic a c d)=cubic (a.map f) (f c) (f d) := by
+  simp [cubic,Data.map,map_matrix_sub]
+
+noncomputable def polyRow (a : Data R) (g : Fin 2) (i : Fin 96) (k : Fin 160) :
+    MvPolynomial (Fin 2) R := row (a.map C) g (X 0) (X 1) i k
+
+noncomputable def polyCubic (a : Data R) : MvPolynomial (Fin 2) R :=
+  cubic (a.map C) (X 0) (X 1)
+
+theorem map_map_data {T : Type*} [CommRing T] (f : R →+* S) (h : S →+* T)
+    (a : Data R) : (a.map f).map h=a.map (h.comp f) := by
+  cases a
+  rfl
+
+theorem eval_polyRow (f : R →+* S) (a : Data R) (g : Fin 2) (c d : S)
+    (i : Fin 96) (k : Fin 160) :
+    eval ![c,d] (MvPolynomial.map f (polyRow a g i k))=
+      row (a.map f) g c d i k := by
+  rw [eval_map]
+  change eval₂Hom f ![c,d] (polyRow a g i k)=_
+  rw [polyRow,row_map,map_map_data]
+  have hf : (eval₂Hom f (![c,d] : Fin 2 → S)).comp C=f := by
+    ext x
+    exact eval₂Hom_C f _ x
+  rw [hf]
+  simp
+
+theorem eval_polyCubic (f : R →+* S) (a : Data R) (c d : S) :
+    eval ![c,d] (MvPolynomial.map f (polyCubic a))=
+      cubic (a.map f) c d := by
+  rw [eval_map]
+  change eval₂Hom f ![c,d] (polyCubic a)=_
+  rw [polyCubic,cubic_map,map_map_data]
+  have hf : (eval₂Hom f (![c,d] : Fin 2 → S)).comp C=f := by
+    ext x
+    exact eval₂Hom_C f _ x
+  rw [hf]
+  simp
+
+end Brent.Paper2.Nonlinear.CrossPolynomialOperator

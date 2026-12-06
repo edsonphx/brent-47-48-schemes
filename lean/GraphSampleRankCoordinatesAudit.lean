@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.GraphSampleRankCoordinates
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.initial_sample_center_of_rank
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.central_coord_zero_of_rank
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.central_reference_det_ne_of_rank

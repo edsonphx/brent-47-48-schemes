@@ -1,0 +1,17 @@
+{
+  "format": "XZ-compressed UTF-8 JSON object keyed by original report filename; Python standard library lzma can decompress",
+  "archive": "history-evidence.json.xz",
+  "uncompressed_sha256": "18d7f7059aca25eabdf952dd8d2fb30966d0a9657a36eb166af49fd1e9b0644d",
+  "compressed_sha256": "af4b921319a88c0ed1ab563bbd0de8044f7b1802a1369f387e9e55c5e29c4f50",
+  "uncompressed_bytes": 9081924,
+  "compressed_bytes": 309524,
+  "members": [
+    "history-review.json",
+    "history-extra-paths.json",
+    "history-unique-commits.json",
+    "history-file-variants.json",
+    "intermediate-declaration-review.json",
+    "branch-source-approvals.json"
+  ],
+  "mode": "Git-object and source-only evidence; no builds or proof execution"
+}

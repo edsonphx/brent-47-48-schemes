@@ -1,0 +1,211 @@
+import Brent.Paper2.Nonlinear.GraphCertificateClosure
+import Brent.Paper2.Nonlinear.DerivativeRepair
+import Brent.Paper2.Nonlinear.DerivativeClosureRank
+import Brent.Paper2.Nonlinear.MarkedDefect1
+
+/-! development contributor, independent graph-to-generic route, pinned to 81751ee.
+This is an integration candidate, not a claim of a closed actual axis.
+The reduced mixed and diagonal tangents and archive binding are
+explicit local premises; the graph constants are not premises.
+No generic moving-root rank is substituted for weighted graph rank.
+-/
+namespace Brent.Paper2.Nonlinear.Receiving.GraphDerivative
+open PhysicalSource FirstJetPath CrossBoundary ActualCrossReduction
+open CrossComplement CrossRulingJet SingleAxisJet
+open DerivativeClosure
+open CrossPolynomialOperator
+open PhysicalReference (rulingRatio)
+open scoped BigOperators
+noncomputable section
+
+section Diagonal
+variable {K : Type*} [Field K] [CharZero K] [DecidableEq K]
+
+/-- The rank row needs only the reduced diagonal tangent. In particular
+it need not receive two separately established raw/cubic zeros. -/
+theorem diagonalRows_from_reduced_tangent (b : GraphBase K) (l m c d : K)
+    (h g : Fin 2)
+    (hDiag : ∀ s i j, (CubicReduction.eval
+      (movingReduced b (PhysicalReference.rulingRatio b) l m h s i j)
+      (diagonalChartJet b l m) (diagonalChartJet b m l)).snd=0)
+    (hGraph : ∀ s i j,
+      let n := movingReduced b (PhysicalReference.rulingRatio b) l m h s i j
+      n.c.fst=0 ∧ n.d.fst=0 ∧ n.cc.fst=0 ∧ n.cd.fst=0 ∧ n.dd.fst=0)
+    (hDegree : ∀ s i j,
+      let n := movingReduced b (PhysicalReference.rulingRatio b) l m h s i j
+      n.ccc=0 ∧ n.ccd=0 ∧ n.cdd=0 ∧ n.ddd=0)
+    (s : Fin 2) (i : Fin 16) :
+    (∑ j,CrossPolynomialOperator.row (CrossPolynomialOperator.physicalData b l m)
+      g c d (diagonalIndex s i) j*
+        actualDerivativeVector b (PhysicalReference.rulingRatio b) l m h g j)=0 :=
+  DerivativeClosure.oddSlice_diagonal_row_from_reduced_tangent b l m c d h g
+    hDiag hGraph hDegree s i
+end Diagonal
+
+section Graph
+open RankGraph GraphRankLocal
+open GraphRankPhysical (physicalBase graphA_binding graphCg_binding)
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
+variable (o : Fin 2)
+local instance : DecidableEq (L o) := Classical.decEq _
+
+theorem actual_constants (g : Fin 2) :
+    ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) 0 g=0 :=
+  GraphCertificate.actual_graph_vector_zero o 0 g
+
+theorem actual_reduced_constants (s : Fin 2) (i j : Fin 8) :
+    CubicReduction.mapCoeff jetFst
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j)=
+      DerivativeRepair.zeroCoeff (L o) :=
+  DerivativeRepair.graph_reduced_constant_zero o (actual_constants o) s i j
+
+theorem actual_packed_constants (g : Fin 2) (j : Fin 160) :
+    (firstPacked (physicalBase o) (rulingRatio (physicalBase o))
+      (graphRoot o) (graphOther o) g j).fst=0 :=
+  firstPacked_constant_zero (physicalBase o) (rulingRatio (physicalBase o))
+    (graphRoot o) (graphOther o) g
+    (GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹).Qunit
+    (actual_constants o g) j
+
+/-- Only the opposite mixed term remains, on the odd support. -/
+def MixedTangent : Prop :=
+  ∀ (s : Fin 2) (i j : Fin 8), i.val/4≠j.val/4 →
+    (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+      (graphRoot o) (graphOther o) 0 s i j).cdd.snd=0
+
+/-- Only the actual reduced evaluation is needed for the 32 diagonal
+rows in each parity block. Coordinates include their velocities. -/
+def ReducedDiagonalTangent : Prop :=
+  ∀ (s : Fin 2) (i j : Fin 8), i.val/4≠j.val/4 →
+    (CubicReduction.eval
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j)
+      (diagonalChartJet (physicalBase o) (graphRoot o) (graphOther o))
+      (diagonalChartJet (physicalBase o) (graphOther o) (graphRoot o))).snd=0
+
+theorem degree_of_mixed_tangent (hm : MixedTangent o) :
+    ∀ s i j,
+      let n := movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j
+      n.ccc=0 ∧ n.ccd=0 ∧ n.cdd=0 ∧ n.ddd=0 := by
+  apply DerivativeRepair.graph_degree_from_offblock_mixed o
+  intro s i j hij
+  dsimp only
+  have he := congrArg CubicReduction.Coeff.ccd
+    (movingCubic_fst (physicalBase o) (rulingRatio (physicalBase o))
+      (graphRoot o) (graphOther o))
+  change (movingCubic (physicalBase o) (rulingRatio (physicalBase o))
+    (graphRoot o) (graphOther o)).ccd.fst =
+      (ActualCubic.chartCoeff (physicalBase o) (graphRoot o) (graphOther o)).ccd at he
+  have hq : (movingCubic (physicalBase o) (rulingRatio (physicalBase o))
+      (graphRoot o) (graphOther o)).ccd.fst≠0 :=
+    he.symm ▸ GraphPivot.graph_ccd_nonzero o
+  apply (DerivativeDescent.reduceJet_cdd_iff _ _ hq).mp
+  change (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+    (graphRoot o) (graphOther o) 0 s i j).cdd=0
+  apply TrivSqZeroExt.ext
+  · have hz := congrArg CubicReduction.Coeff.cdd (actual_reduced_constants o s i j)
+    exact hz
+  · exact hm s i j hij
+
+theorem diagonal_tangent_all (hd : ReducedDiagonalTangent o) :
+    ∀ s i j, (CubicReduction.eval
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j)
+      (diagonalChartJet (physicalBase o) (graphRoot o) (graphOther o))
+      (diagonalChartJet (physicalBase o) (graphOther o) (graphRoot o))).snd=0 := by
+  intro s i j
+  by_cases hij : i.val/4=j.val/4
+  · rw [DerivativeRepair.graph_reduced_same_block o 0 s i j hij]
+    simp [CubicReduction.eval,DerivativeRepair.zeroCoeff]
+  · exact hd s i j hij
+
+/-- Keep the actual row identity separate from rank elimination. -/
+theorem graph_weighted_rows_of_reduced_tangent
+    (op : OpenChart (physicalBase o) (diagonalInput (physicalBase o))
+      (graphRoot o) (graphOther o))
+    (hR : (R (physicalBase o).physical 1).det≠0)
+    (hO : (Om (physicalBase o).physical).det≠0)
+    (hConst : ∀ g : Fin 2,ActualGenericCrossRows.actualVector (physicalBase o)
+      (diagonalInput (physicalBase o)) (graphRoot o) (graphOther o) 0 g=0)
+    (hDegree : ∀ s i j,
+      let n := movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j
+      n.ccc=0 ∧ n.ccd=0 ∧ n.cdd=0 ∧ n.ddd=0)
+    (hDiag : ∀ s i j, (CubicReduction.eval
+      (movingReduced (physicalBase o) (rulingRatio (physicalBase o))
+        (graphRoot o) (graphOther o) 0 s i j)
+      (diagonalChartJet (physicalBase o) (graphRoot o) (graphOther o))
+      (diagonalChartJet (physicalBase o) (graphOther o) (graphRoot o))).snd=0)
+    (hCommonL : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g
+      (other g)).map (Polynomial.evalRingHom (graphRoot o))=0)
+    (hCommonM : ∀ g : Fin 2, (actualCommonPoly (physicalBase o) 0 g
+      (other g)).map (Polynomial.evalRingHom (graphOther o))=0)
+    (hArchive : ∀ g : Fin 2,ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) 0 g)
+    (g : Fin 2) (i : Fin 96) :
+    polyCubic (physicalData (physicalBase o) (graphRoot o) (graphOther o)) ∣
+      ∑ j : Fin 160, GraphRankElimination.crossDerivative o 0 g j •
+        WeightedCrossRank.weightedRow
+          (physicalData (physicalBase o) (graphRoot o) (graphOther o)) g i j :=
+  DerivativeClosure.graph_oddSlice_weighted_rows o 0 op hR hO hConst hDegree hDiag
+    hCommonL hCommonM hArchive g i
+
+/-- The actual graph constants, chart, receiver and pairing are supplied
+by existing theorems. Only the three moving interfaces remain. -/
+theorem actual_weighted_rows
+    (hm : MixedTangent o) (hd : ReducedDiagonalTangent o)
+    (ha : ∀ g : Fin 2, ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) 0 g)
+    (g : Fin 2) (i : Fin 96) :
+    polyCubic (physicalData (physicalBase o) (graphRoot o) (graphOther o)) ∣
+      ∑ j : Fin 160, GraphRankElimination.crossDerivative o 0 g j •
+        WeightedCrossRank.weightedRow
+          (physicalData (physicalBase o) (graphRoot o) (graphOther o)) g i j :=
+  graph_weighted_rows_of_reduced_tangent o
+    (GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹)
+    (GraphAxis.physical_graph_receiver o)
+    (GraphAxis.physical_graph_omega o)
+    (actual_constants o) (degree_of_mixed_tangent o hm)
+    (diagonal_tangent_all o hd)
+    (fun g => (GraphCertificate.actual_graph_common_zeros o 0 g).1)
+    (fun g => (GraphCertificate.actual_graph_common_zeros o 0 g).2)
+    ha g i
+
+theorem actual_rank_of_tangents
+    (hm : MixedTangent o) (hd : ReducedDiagonalTangent o)
+    (ha : ∀ g : Fin 2, ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) 0 g)
+    (g : Fin 2) : GraphRankElimination.crossDerivative o 0 g=0 := by
+  apply GraphRankCross.graph_cross_weighted_kernel o g
+  rw [GraphRankPhysical.actual_cross_data]
+  exact actual_weighted_rows o hm hd ha g
+
+theorem first_axis_of_tangents
+    (hm : MixedTangent o) (hd : ReducedDiagonalTangent o)
+    (ha : ∀ g : Fin 2, ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) 0 g) : WeightedCyclicCompletion.SingleAxis :=
+  DerivativeClosure.singleAxis_of_graph_derivative_and_archive o
+    (GraphAxis.physical_graph_chart o 0 (physicalBase o).A⁻¹)
+    (GraphAxis.physical_graph_omega o)
+    (fun g => (GraphCertificate.actual_graph_common_zeros o 0 g).1)
+    (fun g => (GraphCertificate.actual_graph_common_zeros o 0 g).2)
+    ha (actual_rank_of_tangents o hm hd ha)
+
+theorem marked_cross_of_single_axis (ha : WeightedCyclicCompletion.SingleAxis) :
+    Commute MarkedDescentFinal.Z MarkedOdd.B :=
+  MarkedDefect1.cross_commutes_ZB
+    (FinalTheoremIdentities.one_cross (WeightedCyclicCompletion.one_axes_of_single ha))
+
+theorem marked_cross_of_tangents
+    (hm : MixedTangent o) (hd : ReducedDiagonalTangent o)
+    (ha : ∀ g : Fin 2, ArchiveAxisBinding (physicalBase o)
+      (graphRoot o) (graphOther o) 0 g) :
+    Commute MarkedDescentFinal.Z MarkedOdd.B :=
+  marked_cross_of_single_axis (first_axis_of_tangents o hm hd ha)
+
+end Graph
+end
+end Brent.Paper2.Nonlinear.Receiving.GraphDerivative

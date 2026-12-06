@@ -1,0 +1,56 @@
+{
+  "schema": "agarwal-publisher-provenance-v1",
+  "reviewed_commit": "bea068ed3d75ac5da5940726f60b60d58369305f",
+  "source_url": "https://zenodo.org/records/22684265/files/rigidity-jsc-revised-evidence.zip",
+  "publisher_sha256": "e3663c16a2fd2b17bd9df9eab295e63330b75c90ea8fab9bca4584bbac915e88",
+  "dependency_sha256": "f06217a4382e15e79c5f16f3f0dc21c4ac2c10a3cf905d8417fd7e631b20cebb",
+  "review_sha256": "f85a3d840f6c97c798ca5f63d601150ab15f11b02627ac3b981ec043fb4083c4",
+  "outer_manifest_entries": 78,
+  "inner_manifest_entries": 407,
+  "family_sha256": "535421192a0935ea16a0daa0f65844cd45d25eb41644503b5f0890566e3318ef",
+  "replacement_sha256": "c6a4a4546f3256b9c590c770403df551c52dfb2850b8dbdad76d176e32c01c36",
+  "support_1indexed": [
+    4,
+    9,
+    12,
+    17,
+    19,
+    22,
+    25,
+    28,
+    32,
+    34,
+    35,
+    40
+  ],
+  "source_terms": 48,
+  "replacement_terms_regenerated": 12,
+  "replacement_coefficients": 576,
+  "bottom_tensor_coordinates": 64,
+  "chart_tensor_coordinates": 512,
+  "ambient_replacement_coordinates": 4096,
+  "table_coefficients": 4608,
+  "full_table_tensor_coordinates": 8192,
+  "table_sha256_i64le": [
+    "b1e644bf69d1eb67d6e7a6b40cb8a2439196258991b5399aa395b6377ca435a4",
+    "2059e00738e93f043679e5b0be8a12cb61c09c07648d023c92309b953b31fcac"
+  ],
+  "byte_identical_export": true,
+  "lean_blob_pins": {
+    "lean/Brent/Paper2/SourceProvenance/ArchivedScan.lean": "a5f0d6821cd44be8bb6b3fa7ad407a0939863d53",
+    "lean/Brent/Paper2/Vectrix/Trace/AgarwalTwo.lean": "2d349abb81e3e46fe4886094013cab2e18309963",
+    "lean/Brent/Paper2/Vectrix/Trace/AgarwalReplacement.lean": "c4086a291056b50059d116c1fb250e072cc8aba6",
+    "lean/Brent/Paper2/Early/FamilyDegeneration/Agarwal.lean": "43560167bda0f5c4874d8a300313fd374c77f4ac",
+    "lean/Brent/Paper2/Vectrix/TraceCertificate.lean": "e9f3e53728a9eb15be068788c7d5dfd663fef25e"
+  },
+  "lean_packed_rows_directly_compared": 96,
+  "lean_family_degeneration_matching_tables": [
+    0,
+    1
+  ],
+  "script_sha256": "9a84301e6a3dff2574f187500560c43ab71676ec0bacc4e89a479bad773bb21b",
+  "script_git_blob": "e3c9c9bd5505fa37569b6433dbb5ff4383e6e303",
+  "execution": "Executed archive authentication and exact rational chart reconstruction in Python 3 against the owner-supplied public ZIP; independently decoded actual pinned production and provenance Lean tables in JavaScript. Archive-derived canonical i64le SHA-256 digests match both actual Lean copies. No archived executable, Lean, CI, or Cloud job executed.",
+  "lean_kernel_receipt": false,
+  "global_item_43_53_acceptance": false
+}

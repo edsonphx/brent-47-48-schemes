@@ -1,0 +1,12 @@
+import Brent.Paper2.Nonlinear.SourceAlternatingMixedScalars
+
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.reducedReceiverQuadric_factor
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.reducedReceiverQuadric_graph
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.receiverDiagonal_linear
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.mixed_graph_value
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.diagonalQuadric_receiver_linear
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.diagonal_mixed_flip_defect
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.diagonal_mixed_flip_receiver_linear
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.squareCorrection_mixed_flip
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.crossCorrection_mixed_flip
+#print axioms Brent.Paper2.Nonlinear.SourceAlternating.zero_pattern_mixed_flip

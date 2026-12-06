@@ -1,0 +1,66 @@
+{
+  "scope": "All 64 W numerator coefficient dictionaries regenerated from authenticated Z quotients and independently regenerated primitive weights; cancellation multiplicities specify denominator normalization. Not regeneration of Z itself.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "upstream_archive_sha256": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+  "script_sha256": "6833d1bf06286ed87a1162216fa8435e36d44e457e51bcbb275f750531a73ff0",
+  "required_inverse_weight_script_sha256": "6df13a30539f7ebd0338b80e7f2074f0bfc8f54cfefe8c7cdb8b87f188f6361f",
+  "canonical_json": "SHA-256 of json.dumps(value,sort_keys=True,separators=(',',':')).encode(); merge the member_sha256 dictionaries and concatenate entries ordered by entry.",
+  "member_manifest_count": 258,
+  "member_manifest_sha256": "e7a813fdf74ebead7b93a8271f072704e3603b6176cd830e1ebdfcf28cada82c",
+  "entry_manifest_sha256": "9df815c4632889ce9afc4f7b476438fffc1d2a7bac20190ad5b3062c81664804",
+  "batches": [
+    {
+      "range": [
+        0,
+        2
+      ],
+      "monomials": 99464,
+      "donor_slots": 25
+    },
+    {
+      "range": [
+        2,
+        16
+      ],
+      "monomials": 523478,
+      "donor_slots": 139
+    },
+    {
+      "range": [
+        16,
+        28
+      ],
+      "monomials": 489622,
+      "donor_slots": 123
+    },
+    {
+      "range": [
+        28,
+        40
+      ],
+      "monomials": 458574,
+      "donor_slots": 123
+    },
+    {
+      "range": [
+        40,
+        52
+      ],
+      "monomials": 478970,
+      "donor_slots": 123
+    },
+    {
+      "range": [
+        52,
+        64
+      ],
+      "monomials": 414962,
+      "donor_slots": 123
+    }
+  ],
+  "entries": 64,
+  "total_monomials": 2465070,
+  "total_donor_slots": 656,
+  "mismatches": 0,
+  "lean_kernel_receipt": false
+}

@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.MarkedEtaRegularity
+
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnits.eta_term_map
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnits.eta_eval_map
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnits.eta_eval_regular
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsMarkedEta.C
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsMarkedEta.marked_eta_f9_regular
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsMarkedEta.marked_eta_den_regular
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsMarkedEta.marked_eta_f9_unit
+#print axioms Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsMarkedEta.marked_eta_den_unit

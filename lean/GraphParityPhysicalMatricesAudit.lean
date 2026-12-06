@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.GraphParityPhysicalMatrices
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphParityPhysicalMatrices.graphC_transform
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphParityPhysicalMatrices.physicalY_transform
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphParityPhysicalMatrices.physicalY_odd_transform

@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.OddReferenceCorrection
+import Brent.Paper2.Residual.ActualOddReferenceCyclicity
+
+#print axioms Brent.Paper2.Residual.ActualOddReferenceCorrection.actual_cleared_transport
+#print axioms Brent.Paper2.Residual.ActualOddReferenceCorrection.actual_transport
+#print axioms Brent.Paper2.Residual.ActualOddReferenceCorrection.actual_original_ruling_transport
+#print axioms Brent.Paper2.Residual.ActualOddReferenceCyclicity.cyclic

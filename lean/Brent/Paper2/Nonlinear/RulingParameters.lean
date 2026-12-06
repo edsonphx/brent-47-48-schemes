@@ -1,5 +1,6 @@
 import Brent.Paper2.Nonlinear.GraphGauge
 import Brent.Paper2.Nonlinear.SmallDet
+import Mathlib.Tactic.LinearCombination
 namespace Brent.Paper2.Nonlinear.Receiving
 open PhysicalSource
 open scoped BigOperators

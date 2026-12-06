@@ -1,0 +1,14 @@
+import Brent.Paper2.Nonlinear.CrossRulingReferencePencils
+
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.mapped837_inverse
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.mapped849_inverse
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.mapped837_determinant
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.mapped849_determinant
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.freeQ_ne_zero
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.freeR_ne_zero
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.free837_inverse
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.free849_inverse
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.free837_determinant
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.free849_determinant
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.free837_inverse_determinant
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferencePencils.free849_inverse_determinant

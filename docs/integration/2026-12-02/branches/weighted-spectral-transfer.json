@@ -1,0 +1,38 @@
+{
+  "branch": "lean/weighted-spectral-transfer",
+  "source_tip": "9b335ef53b99a9859b72695b7040be8b1b91d201",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "0d80a9859b17efd93c4e4d209580ba2e93ec5ad8",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 17,
+  "file_disposition_counts": {
+    "source_integrated": 14,
+    "represented_by_retained_source": 1,
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "045-35",
+    "045-36",
+    "045-37",
+    "045-38",
+    "045-39",
+    "045-40",
+    "045-41",
+    "045-42",
+    "045-43",
+    "045-44",
+    "045-45",
+    "045-46",
+    "045-47",
+    "045-48",
+    "045-49",
+    "046-00",
+    "046-01"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

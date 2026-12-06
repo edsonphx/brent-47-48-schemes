@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.OddPairingGraphCoefficients
+
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.oddPairingGraphCoefficient2_zero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.oddPairingGraphCoefficient3_zero

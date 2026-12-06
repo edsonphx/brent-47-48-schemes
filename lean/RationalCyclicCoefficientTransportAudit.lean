@@ -1,0 +1,8 @@
+import Brent.Paper2.Residual.RationalCyclicCoefficientTransport
+import Brent.Paper2.Residual.RationalAnchorCoefficientReduction
+
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.coefficient_pivot_binding
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.coefficient_pivot_det_ne_zero
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.coefficient_inverse_binding
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.coefficient_binding
+#print axioms Brent.Paper2.Residual.RationalAnchor.coefficient_reduction

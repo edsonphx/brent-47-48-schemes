@@ -1,5 +1,5 @@
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Tactic.Abel
 
 /-! Common-total compensation in the relative chart. The slice
 matrices are rectangular: four first-mode slices, each flattened

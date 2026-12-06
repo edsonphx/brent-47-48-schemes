@@ -1,0 +1,7 @@
+# Gamma47-B primary source binding
+
+The original public JSON at pinned revision `5fd32f680acf2a7708ea6a2d40d10f7e7537957c` was retrieved and independently hashed. SHA-256 `9433454d1178fe0314bf623b127fc9dd3f1a31ffb093cc64f5edc324437d858b` matches the existing manifest. Its 47 source triples use cyclic factor order: transpose the third factor, just as for AT47 and KM47. After that transpose, all 2,256 coefficients match the ordered Lean table literally, and all 4,096 binary Brent equations pass. Without transposition, 180 coefficients disagree and 96 Brent equations fail. This is an explicit negative control and does not rely on the record's self-reported verification flag.
+
+The Gamma47-B entry in verification/inputs.json currently omits the explicit output_factor_transposed metadata present for other binary sources. The stored Lean data already have the correct convention; no certified table needs changing. The supplied replay records the convention explicitly, and the owner should reconcile that metadata after checking its downstream use. This candidate does not modify the existing input manifest or the cache.
+
+The literal `Gamma47BSource.table_binding` is an uncompiled Lean candidate. The separate Python replay is supplied for reproducibility and the JSON receipt records the independent exact JavaScript replay. This independently authenticates the Gamma side of BINARY_ORBIT's Gamma–C5 equivalence candidate, not the unavailable external C5 source.

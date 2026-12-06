@@ -1,0 +1,8 @@
+import Brent.Paper2.Nonlinear.ActualGraphOddClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphOddClosure.actual_constant_vector_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphOddClosure.actual_constant_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualOddGraphInterior.actual_quotient_rows
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualOddDiagonalJet.actual_full_diagonal
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphOddClosure.actual_derivative_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphOddClosure.actual_full_coefficients_zero

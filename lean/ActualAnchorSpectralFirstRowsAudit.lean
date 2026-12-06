@@ -1,0 +1,7 @@
+import Brent.Paper2.Residual.ActualAnchorSpectralStageShape
+import Brent.Paper2.Residual.ActualAnchorSpectralEliminationRowFirst
+
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.rowsOfPacked_size
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.rowsOfPacked_row_size
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.first_pivot_choice
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.first_rowResult_one

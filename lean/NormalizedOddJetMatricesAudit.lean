@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.NormalizedOddJetMatrices
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedOddJetMatrices.normalized_odd_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedOddJetMatrices.normalized_odd
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedOddJetMatrices.actual_even_spectrum
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedOddJetMatrices.actual_full_odd_derivative
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedOddJetMatrices.actual_normalized_odd

@@ -1,0 +1,26 @@
+{
+  "branch": "lean/nonlinear-shared-closure-descent",
+  "source_tip": "ed30e27c9f60396d1014f6576bc4fc3fe442887f",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 6,
+  "file_disposition_counts": {
+    "represented_by_retained_source": 3,
+    "source_integrated": 3
+  },
+  "evidence_ids": [
+    "026-06",
+    "026-07",
+    "026-08",
+    "026-09",
+    "026-10",
+    "026-11"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

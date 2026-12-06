@@ -1,0 +1,31 @@
+{
+  "branch": "lean/paired-pencil-kernel",
+  "source_tip": "e4d4b98278c33a1fca2c2ef217f4d27b89f9afec",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 10,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 6,
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "032-03",
+    "032-04",
+    "032-05",
+    "009-46",
+    "010-03",
+    "010-04",
+    "032-06",
+    "010-12",
+    "010-17",
+    "032-07"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

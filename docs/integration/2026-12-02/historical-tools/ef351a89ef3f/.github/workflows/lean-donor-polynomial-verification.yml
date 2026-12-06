@@ -1,0 +1,107 @@
+name: Donor polynomial verification
+
+on:
+  push:
+    branches: ['lean/donor-polynomial-verification']
+
+permissions:
+  contents: read
+
+env:
+  CANONICAL_SOURCE: 94a03b31b09ac6620a11f69667c7c4122141653c
+  CANONICAL_LEAN_TREE: 25e55d9cadbe3da6f390a5f004e8a438dfa30095
+
+jobs:
+  donor-polynomial:
+    name: Original donor polynomial words
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Record and verify the exact source and pinned toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          { git rev-parse HEAD; git rev-parse HEAD:lean; uname -a; free -h; df -h; } > receipts/environment.txt
+          test "$(git rev-parse HEAD:lean)" = "$CANONICAL_LEAN_TREE"
+          git diff --exit-code "$CANONICAL_SOURCE" HEAD -- lean
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.29.1
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          sha256sum /tmp/elan.tar.gz > receipts/elan-download.sha256
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.29.1 2>&1 | tee receipts/toolchain.log
+      - name: Verify Mathlib and obtain its cache
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          python3 -c 'from pathlib import Path; assert "version 4.29.1," in Path("../receipts/lean-version.txt").read_text()'
+          lake update 2>&1 | tee ../receipts/lake-update.log
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          python3 -c 'import json; p=[x for x in json.load(open("lake-manifest.json"))["packages"] if x["name"]=="mathlib"]; assert len(p)==1 and p[0]["rev"]=="5e932f97dd25535344f80f9dd8da3aab83df0fe6"'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          lake exe cache get 2>&1 | tee ../receipts/cache.log
+      - name: Require the complete unchanged donor prefix and audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess, sys
+          root = pathlib.Path.cwd()
+          sys.path.insert(0, str(root / 'lean/ci'))
+          from closure_matrix import Project
+          project = Project(root)
+          target = 'Brent.Paper2.Nonlinear.DonorPolynomial'
+          audit = 'DonorCofactorWordsAudit'
+          expected = [target + '.' + name for name in
+                      ['det_equal', 'word02', 'word03', 'word23',
+                       'det_next', 'word_reference', 'word_commutes']]
+          queries = re.findall(r'^#print axioms (\S+)\s*$',
+                               project.source(audit).read_text(), re.M)
+          assert queries == expected, 'The complete seven-query audit changed'
+          assert project.imports(audit) == [target], 'Unexpected audit imports'
+          closure = sorted(project.closure([target, audit]))
+          modules = [path for path in closure if path.startswith('lean/Brent/')]
+          assert len(modules) == 17, ('Unexpected project dependency count', len(modules))
+          assert len(closure) == 18, ('Unexpected complete audit closure', len(closure))
+          group = {'name': 'donor-polynomial', 'targets': [target], 'audits': [audit]}
+          matrix = project.matrix([group])
+          assert matrix == {'include': [{'name': 'donor-polynomial',
+                                         'targets': '+' + target, 'audits': audit}]}
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          manifest = {'checkout': git('rev-parse', 'HEAD'),
+                      'lean_tree': git('rev-parse', 'HEAD:lean'),
+                      'target': target, 'audit': audit, 'queries': queries,
+                      'project_modules': modules,
+                      'blobs': {path: git('rev-parse', 'HEAD:' + path) for path in closure}}
+          (root / 'receipts/source-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          print(json.dumps(manifest, indent=2))
+          PY
+      - name: Compile the original donor polynomial words
+        id: compile
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake build +Brent.Paper2.Nonlinear.DonorPolynomial 2>&1 | tee ../receipts/donor-polynomial-build.log
+      - name: Audit all seven donor declarations
+        if: ${{ !cancelled() && steps.compile.outcome != 'skipped' }}
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake env lean -s 65536 DonorCofactorWordsAudit.lean 2>&1 | tee ../receipts/DonorCofactorWordsAudit.log
+          python3 ci/check_axioms.py DonorCofactorWordsAudit.lean ../receipts/DonorCofactorWordsAudit.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: donor-polynomial-receipts
+          path: receipts/

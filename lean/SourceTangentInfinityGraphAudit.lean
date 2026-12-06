@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.SourceTangentInfinityGraph
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtInfinity.hn_reference
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtInfinity.bracket_graph_relation
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtInfinity.normalized_graph_relation
