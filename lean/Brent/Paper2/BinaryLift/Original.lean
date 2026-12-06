@@ -27,6 +27,7 @@ theorem residual_even (p : BinaryPoint) (e : EquationIndex Vertex) :
   have h := binary_solves p e.1 e.2.1 e.2.2
   change ((binaryInt p).map (Int.castRingHom (ZMod 2))).entry _ _ _ = _ at h
   rw [residual_entry_map] at h
+  change ((binaryInt p).entry e.1 e.2.1 e.2.2 : ZMod 2) = _ at h
   unfold residualInt
   push_cast
   rw [h]
