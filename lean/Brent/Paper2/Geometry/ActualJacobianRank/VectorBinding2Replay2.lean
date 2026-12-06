@@ -1,33 +1,4 @@
-import Brent.Paper2.Geometry.ActualJacobianRank.VectorBinding2Data
+import Brent.Paper2.Geometry.ActualJacobianRank.VectorBinding2
 
-/-! Independent exact checkpoint checks 8 through 11; only these decisions are elaborated in this module. -/
-namespace Brent.Paper2.ActualJacobianKernel
-
-set_option Elab.async false
-set_option maxRecDepth 1000000
-
-namespace Binding2
-
-set_option maxHeartbeats 0 in
-theorem step8 :
-    block8.foldl (fun a p => a.set! p.1 p.2) state7 = state8 := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-theorem step9 :
-    block9.foldl (fun a p => a.set! p.1 p.2) state8 = state9 := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-theorem step10 :
-    block10.foldl (fun a p => a.set! p.1 p.2) state9 = state10 := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-theorem step11 :
-    block11.foldl (fun a p => a.set! p.1 p.2) state10 = Decoded.vector2 := by
-  decide +kernel
-
-end Binding2
-
-end Brent.Paper2.ActualJacobianKernel
+/-! Compatibility import. The historical array-update replay is archived.
+The active binding checks the exact gap expansion instead. -/

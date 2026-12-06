@@ -1,21 +1,26 @@
 import Brent.Paper2.Geometry.ActualJacobianRank.VectorBinding2Decode
-import Brent.Paper2.Geometry.ActualJacobianRank.VectorBinding2Replay0
-import Brent.Paper2.Geometry.ActualJacobianRank.VectorBinding2Replay1
-import Brent.Paper2.Geometry.ActualJacobianRank.VectorBinding2Replay2
+import Brent.Paper2.Geometry.ActualJacobianRank.VectorLinearDecode
 
-/-! Assemble the original decoder equality from separately kernel-checked certificates. -/
+/-! The original sparse row, its strictly increasing indices, and the exact
+gap expansion are separately checked. The generic bridge retains the old
+array-fold semantics without evaluating the array writes. -/
 namespace Brent.Paper2.ActualJacobianKernel
-
+namespace Binding2
 set_option Elab.async false
 set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
 
-namespace Binding2
+private theorem ordered : orderedWithin 2304 0 (block0 ++ block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11) = true := by
+  decide +kernel
 
-set_option maxHeartbeats 0 in
+private theorem expanded :
+    (expandGaps 2304 0 (block0 ++ block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11)).toArray = Decoded.vector2 := by
+  decide +kernel
+
 theorem checked : dense (2 : Fin 10) = Decoded.vector2 := by
   unfold dense
   rw [original_rows]
-  simp only [List.foldl_append, step0, step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11]
+  exact (fold_eq_expand 2304 _ ordered).trans expanded
 
 end Binding2
 
