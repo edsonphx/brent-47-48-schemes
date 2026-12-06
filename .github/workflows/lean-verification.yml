@@ -12,23 +12,30 @@ permissions:
   statuses: read
   actions: read
 jobs:
-  local_kernel:
-    name: Local Lean verification
+  source_policy:
+    name: Source and receipt policy (no Lean compilation)
     if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/')) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    env:
-      ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Test change-scope policy
-        run: python3 .github/ci/test_classify_changes.py
+      - name: Test change scope and release receipt policies
+        run: |
+          python3 .github/ci/test_classify_changes.py
+          python3 .github/ci/test_release_routing.py
+          python3 .github/ci/test_main_release_receipt.py
       - name: Classify exact checkout
         id: scope
         run: python3 .github/ci/classify_changes.py
+      - name: Validate active Lean inventory (no compiler)
+        run: |
+          if [[ -f lean/ci/active_lean_targets.py ]]; then
+            python3 lean/ci/test_active_lean_targets.py
+            python3 lean/ci/active_lean_targets.py --check
+          fi
       - name: Production module naming
         run: |
           python3 - <<'PY'
@@ -47,53 +54,27 @@ jobs:
               raise SystemExit("Temporary development names in production:\n" + "\n".join(bad))
           print("Production names verified.")
           PY
+      - name: Check completed verification of an identical release merge
+        id: release_receipt
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/ci/main_release_receipt.py
       - name: Document-only integrity verification
         if: steps.scope.outputs.mode == 'docs-only'
         run: |
           set -euo pipefail
           sha256sum --strict --check SHA256SUMS.txt
           echo "Document-only check: production Lean inputs unchanged; kernel compilation not run."
-      - name: Install pinned Lean
-        if: steps.scope.outputs.mode != 'docs-only'
+      - name: Require cloud verification for non-document changes
+        if: steps.scope.outputs.mode != 'docs-only' && steps.release_receipt.outputs.verified != 'true'
         run: |
-          set -euxo pipefail
-          mkdir -p receipts
-          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
-          tar -xzf /tmp/elan.tar.gz -C /tmp
-          /tmp/elan-init -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
-      - name: Resolve pinned dependencies
-        if: steps.scope.outputs.mode != 'docs-only'
-        working-directory: lean
-        run: |
-          set -euxo pipefail
-          lean --version | tee ../receipts/lean-version.txt
-          lean --version | grep -E 'version 4\.29\.1([ ,]|$)'
-          lake update
-          cp lake-manifest.json ../receipts/lake-manifest.json
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
-          lake exe cache get
-      - name: Build production library
-        if: steps.scope.outputs.mode != 'docs-only'
-        working-directory: lean
-        run: |
-          set -euxo pipefail
-          lake build 2>&1 | tee ../receipts/build.log
-      - name: Verify transitive axiom receipts
-        if: steps.scope.outputs.mode != 'docs-only'
-        working-directory: lean
-        run: |
-          set -euxo pipefail
-          python3 -m unittest discover -s ci -p test_check_axioms.py
-          for audit in AffineReceivingNormalizationAudit RegularTransportAudit PhysicalSourceAudit ClosureSpectralAudit CertifiedInverseAudit DualNumberTransportAudit CofactorCommutationAudit RegularFractionTransportAudit SpectralDescentAxiomAudit OriginalFrameDataAudit PrimeImageSuccessorDimensionAudit LocalGeometryFoundationsAxiomAudit GermFamilyAudit LeftLinearRecurrenceAudit IdentityPrefixPivotAudit BorderedMatrixAudit ReducedSourcePairingAudit ReceivingGraphMatrixAudit PhysicalSourceNaturalityAudit DonorCompatibilityAudit EvenBlockAlgebraAudit GaussianEliminationBlocksAudit GaussianEliminationCompatibilityAudit GaussianEliminationInvariantAudit GaussianEliminationMatrixStepAudit GaussianEliminationPreparationAudit GaussianEliminationRowEntriesAudit GaussianEliminationRowsAudit GaussianEliminationShapeAudit GaussianEliminationStagesAudit GaussianInputOutputRowsAudit GaussianInverseCorrectnessAudit GaussianPivotAudit GaussianPivotNormalizationAudit InverseReplayKernelAudit MatrixRowOperationsAudit ActualAnchorSchurComplementAudit RelativeMovingRegularAudit RelativeReceivingRootAudit PackedNaturalDotAudit AdjugatePencilCoefficientsAudit AdjugatePencilGaugeAudit FrameContractionAudit GraphDenominatorUnitsAudit GraphFrameDeterminantsAudit GraphReferenceUnitsAudit PhysicalGraphGaugeAudit RulingGraphAlgebraAudit RulingGraphDirectionAudit RulingGraphNumeratorAudit RulingMatrixUnitsAudit GraphIntertwinerFoundationsAudit PhysicalAnchorBindingAudit RootFreeEvenAudit; do
-            lake env lean "$audit.lean" 2>&1 | tee "../receipts/$audit.log"
-            python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log" | tee "../receipts/$audit-check.txt"
-          done
+          echo "::error::Lean compilation is Google Cloud Batch only. Submit a release PR with an exact trusted cloud receipt."
+          exit 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: lean-production-receipts
+          name: lean-source-policy-receipts
           path: receipts/
 
   cloud_wait1:
@@ -163,13 +144,13 @@ jobs:
 
   kernel:
     name: kernel
-    needs: [local_kernel, cloud_wait1, cloud_wait2, cloud_wait3]
+    needs: [source_policy, cloud_wait1, cloud_wait2, cloud_wait3]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:
       RELEASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.event.pull_request.head.ref, 'release/') }}
-      LOCAL: ${{ needs.local_kernel.result }}
+      SOURCE_POLICY: ${{ needs.source_policy.result }}
       WAIT1: ${{ needs.cloud_wait1.result }}
       STATE1: ${{ needs.cloud_wait1.outputs.state }}
       WAIT2: ${{ needs.cloud_wait2.result }}
@@ -192,4 +173,4 @@ jobs:
             echo "Cloud release not verified" >&2
             exit 1
           fi
-          test "$LOCAL" = success
+          test "$SOURCE_POLICY" = success
