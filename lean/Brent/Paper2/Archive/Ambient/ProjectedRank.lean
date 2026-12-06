@@ -1,3 +1,4 @@
+import Brent.Paper2.MinorRank
 import Brent.Paper2.Archive.Ambient.ProjectedInverse.Checked
 
 /-! A lower bound from the actual selected 1805-square minor. The matching
@@ -19,11 +20,10 @@ theorem normal_mod3_ge :
       (fun k : Fin 1805 => ((Equiv.refl (Fin 1805)) k).val) (normalMinorRow i)) =
       A.row := by
     funext i k
-    rw [Brent.SparseRow.decode,normalMinorRow_entry]
-    rfl
+    rw [Brent.SparseRow.decode,normalMinorRow_entry] <;> rfl
   rw [he, ← Matrix.rank_eq_finrank_span_row] at h
   have hm : 1805 ≤ M.rank :=
-    h.trans (Matrix.rank_submatrix_le normalInverseRows normalInverseCols M)
+    h.trans (rank_submatrix_le_of_maps M normalInverseRows normalInverseCols)
   have he' : (fun i : Fin 2304 => Brent.SparseRow.decode (K:=ZMod 3)
       (fun k : Fin 4096 => k.val) (normalRow i)) = M.row := by
     funext i k

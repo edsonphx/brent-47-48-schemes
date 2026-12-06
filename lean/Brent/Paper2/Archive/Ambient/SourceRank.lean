@@ -1,3 +1,4 @@
+import Brent.Paper2.MinorRank
 import Brent.Paper2.Archive.Ambient.SourceInverse.Checked
 import Brent.Paper2.Archive.Ambient.SourceInverse.IntegralMarks
 import Brent.Paper2.Archive.Ambient.SourceInverse.IntegralLine0
@@ -38,10 +39,9 @@ theorem source_mod3 :
   have he : (fun i : Fin 499 => Brent.SparseRow.decode (K:=ZMod 3)
       (fun k : Fin 499 => ((Equiv.refl (Fin 499)) k).val) (sourceMinorRow i)) = A.row := by
     funext i k
-    rw [Brent.SparseRow.decode,sourceMinorRow_entry]
-    rfl
+    rw [Brent.SparseRow.decode,sourceMinorRow_entry] <;> rfl
   rw [he, ← Matrix.rank_eq_finrank_span_row] at h
-  have hm : 499 ≤ M.rank := h.trans (Matrix.rank_submatrix_le id sourceInverseCol M)
+  have hm : 499 ≤ M.rank := h.trans (rank_submatrix_le_of_maps M id sourceInverseCol)
   change Module.finrank (ZMod 3) (Submodule.span (ZMod 3) (Set.range M.row)) = 499
   rw [← Matrix.rank_eq_finrank_span_row]
   exact le_antisymm (by simpa using Matrix.rank_le_card_height M) hm
