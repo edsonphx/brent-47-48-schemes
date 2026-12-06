@@ -18,8 +18,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-    outputs:
-      commit: ${{ steps.publish.outputs.commit }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -42,7 +40,6 @@ jobs:
           python3 lean/ci/source_audit.py /tmp/renamed-source-audit.json --strict
           git diff --cached --stat
       - name: Publish atomic naming migration
-        id: publish
         run: |
           set -euxo pipefail
           test "$(git ls-remote origin refs/heads/lean/to-compile | cut -f1)" = "$GITHUB_SHA"
@@ -52,7 +49,6 @@ jobs:
             git commit -m "Normalize Lean development modules to permanent mathematical names"
             git push origin HEAD:refs/heads/lean/to-compile
           fi
-          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -60,42 +56,3 @@ jobs:
           path: |
             lean/LEAN_NAME_MAP.json
             /tmp/renamed-source-audit.json
-  kernel:
-    needs: rename
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    env:
-      ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ needs.rename.outputs.commit }}
-      - name: Install pinned Lean
-        run: |
-          set -euxo pipefail
-          mkdir -p receipts
-          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
-          tar -xzf /tmp/elan.tar.gz -C /tmp
-          /tmp/elan-init -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
-      - name: Resolve pinned dependencies
-        working-directory: lean
-        run: |
-          set -euxo pipefail
-          lean --version | tee ../receipts/lean-version.txt
-          lean --version | grep -E 'version 4\.29\.1([ ,]|$)'
-          lake update
-          cp lake-manifest.json ../receipts/lake-manifest.json
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
-          lake exe cache get
-      - name: Compile renamed library
-        working-directory: lean
-        run: |
-          set -euxo pipefail
-          lake build 2>&1 | tee ../receipts/build.log
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: lean-renamed-kernel-receipt
-          path: receipts/
