@@ -1,4 +1,19 @@
-import Brent.Paper2.Rank.InverseCertificates.C3.Witness
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part00
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part01
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part02
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part03
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part04
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part05
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part06
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part07
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part08
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part09
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part10
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part11
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part12
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part13
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part14
+import Brent.Paper2.Rank.InverseCertificates.C3.Check15Part15
 
 namespace Brent.Paper2.Rank.InverseCertificates.C3
 open Brent.PackedRank Brent.PackedRank.RightInverse
@@ -6,106 +21,26 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 set_option Elab.async false
 
-private theorem check0 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (0+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check1 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (8+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check2 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (16+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check3 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (24+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check4 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (32+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check5 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (40+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check6 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (48+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check7 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (56+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check8 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (64+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check9 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (72+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check10 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (80+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check11 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (88+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check12 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (96+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check13 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (104+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check14 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (112+i.val)).val)) = true := by
-  decide +kernel
-
-private theorem check15 : ∀ i : Fin 8,
-    checkRow 2 (binaryOriginal .c3) witness
-      (Fin.ofNat 2117 (1920+(Fin.ofNat 128 (120+i.val)).val)) = true := by
-  decide +kernel
-
 theorem checkedBlock15 : ∀ j : Fin 128,
     checkRow 2 (binaryOriginal .c3) witness (Fin.ofNat 2117 (1920+j.val)) = true := by
   apply RightInverse.all_of_blocks8 _ 16 (by decide)
   intro k
   fin_cases k
-  · exact check0
-  · exact check1
-  · exact check2
-  · exact check3
-  · exact check4
-  · exact check5
-  · exact check6
-  · exact check7
-  · exact check8
-  · exact check9
-  · exact check10
-  · exact check11
-  · exact check12
-  · exact check13
-  · exact check14
-  · exact check15
+  · exact checkedBlock15Part00
+  · exact checkedBlock15Part01
+  · exact checkedBlock15Part02
+  · exact checkedBlock15Part03
+  · exact checkedBlock15Part04
+  · exact checkedBlock15Part05
+  · exact checkedBlock15Part06
+  · exact checkedBlock15Part07
+  · exact checkedBlock15Part08
+  · exact checkedBlock15Part09
+  · exact checkedBlock15Part10
+  · exact checkedBlock15Part11
+  · exact checkedBlock15Part12
+  · exact checkedBlock15Part13
+  · exact checkedBlock15Part14
+  · exact checkedBlock15Part15
 
 end Brent.Paper2.Rank.InverseCertificates.C3
