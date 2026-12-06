@@ -61,8 +61,12 @@ private theorem toList_foldSet (xs : SparseRow.Row) (a : Array Int) :
   induction xs generalizing a with
   | nil => rfl
   | cons p xs ih =>
-    simp only [List.foldl_cons, ih, Array.set!_eq_setIfInBounds,
-      Array.toList_setIfInBounds]
+    simp only [List.foldl_cons]
+    calc
+      _ = xs.foldl (fun a q => a.set q.1 q.2) (a.set! p.1 p.2).toList :=
+        ih (a.set! p.1 p.2)
+      _ = _ := by
+        simp only [Array.set!_eq_setIfInBounds, Array.toList_setIfInBounds]
 
 /-- Prove equality to the original array-update semantics without replaying
 any of its array writes in the kernel. -/
