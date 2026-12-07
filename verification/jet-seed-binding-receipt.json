@@ -1,0 +1,135 @@
+{
+  "scope": "Independent exact retrieval and comparison of finite-jet seed literals (degrees 0, 1, 2)",
+  "source_revision": "9c3b34faef23a20a515bafffd0e9da1ac144bb09",
+  "source_files": {
+    "verification/inputs.npz": {
+      "bytes": 7202,
+      "git_blob": "b00224274744026baf7c77c0269a24f91e623108",
+      "sha256": "3d7c3806d7b25d5896e4a8b66362c0a6992fef239fe9520ed102c8188c0bcf01"
+    },
+    "verification/rational-DPS48.npz": {
+      "bytes": 184033,
+      "git_blob": "4da1db440451524e82192d77f0eaf3348f9c8ec4",
+      "sha256": "eed3e564f10315e6f685eda281646c8ac7b62cc085d4be9261407e563cf964df"
+    },
+    "lean/Brent/Paper2/Data/DPS48.lean": {
+      "bytes": 7576,
+      "git_blob": "211fc73b00a3b21140962657e68ce1d72df1ae97",
+      "sha256": "eedcf724fd3366cecfc64d5ac8775da355b1a1e83012d88837d93c1ed04503a9"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearData.lean": {
+      "bytes": 5898,
+      "git_blob": "b0d86d2bd8e5fb94b8f063283cd7f7d8a166841f",
+      "sha256": "63d37212f1b536b4bc231c88413542a70370619ddafbcd79690d1723f1f452e2"
+    },
+    "lean/Brent/Paper2/Jetrix/ArchiveData.lean": {
+      "bytes": 5708,
+      "git_blob": "778d430078d820e95954890b20ec1b2bc33a0a3d",
+      "sha256": "64eea1a6e36a497e16e1bd35ff080ec935310ee009d814e14097395ea5a4861a"
+    },
+    "lean/Brent/Paper2/Jetrix/Data/BlockD02B000.lean": {
+      "bytes": 372545,
+      "git_blob": "4433102389ff4ca6c4c4593eacccc081197eccba",
+      "sha256": "fadf157c0a2f18d3092179edb1b668e050fbff15d0c435be898e75b3dee0bafc"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row0.lean": {
+      "bytes": 10967,
+      "git_blob": "b39d7269622237bdb71740e0a465d32f22df111d",
+      "sha256": "c65cd70f7ce1803a864906e91d04a26164e3515a817cfb1570468e7bf43935d3"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row1.lean": {
+      "bytes": 15376,
+      "git_blob": "a6840f260ffeb1cfcd33d3ffdc0f95d25c034e1e",
+      "sha256": "53caf07120d1d8d22e4ff84032ae3660c50c2d228d5418e829f7e99e67663d36"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row2.lean": {
+      "bytes": 18390,
+      "git_blob": "29bad2da3038d9d71b615576d7c714b89d237d12",
+      "sha256": "84e536b28d6f7e93fe95934c018d2e14472478e650ce018f4752bcccb3500757"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row3.lean": {
+      "bytes": 14297,
+      "git_blob": "0cc727b56200eda8e4ddbde682279de44e3f47b8",
+      "sha256": "a1a12bc61d784b0fd9ff291b79e224d07812e367346b0463a0097a39ee107a9a"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row4.lean": {
+      "bytes": 12719,
+      "git_blob": "60aa1db308d7803873ab8ff80f8093c05e5816f4",
+      "sha256": "c00d004ec396bd675e35f6eb1023768efbec0234ded6da415474a4a57b2a149d"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row5.lean": {
+      "bytes": 16710,
+      "git_blob": "4823ba2999141b38ee0509c8905d2b4c6b172706",
+      "sha256": "99ca158c83ede99da09733fef32bcee2ad770519ee6d6108c8618b439e09b994"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row6.lean": {
+      "bytes": 12925,
+      "git_blob": "bcf89972a859d891ce30fb6d9b4a2a64de59355c",
+      "sha256": "d5b3b4683dc717ad2b6b16afbbf0f1d131688d86b0f80ca09ef1e0fad3c68108"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row7.lean": {
+      "bytes": 19499,
+      "git_blob": "c77c4c636b05af74282904cfdafa90ea939d70d5",
+      "sha256": "cfc9519f807aca74bb4f879a4c91a9e139cc0f898929d13e36b7be3f46e32810"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row8.lean": {
+      "bytes": 17988,
+      "git_blob": "45443256ce866def089747f58a00489c1f9a017c",
+      "sha256": "21b395b777716661cc7b89cff00b494e57cfca0e8eef1ea660ed16eee83634fa"
+    },
+    "lean/Brent/Paper2/Jetrix/LinearChunks/Row9.lean": {
+      "bytes": 18784,
+      "git_blob": "2da167d2ec4661b3cc0c0c555c1efc81d13eeab0",
+      "sha256": "c766acf4ef4d942defc47c391f9b64615c8d78dd8c041c0007f1aef0997f5de3"
+    }
+  },
+  "original_point": {
+    "shape": [
+      48,
+      3,
+      16
+    ],
+    "dtype": "<i8",
+    "fortran_order": false
+  },
+  "original_kernel": {
+    "shape": [
+      151,
+      2304
+    ],
+    "dtype": "<i8",
+    "fortran_order": true
+  },
+  "original_quadratic_preimages": {
+    "shape": [
+      55,
+      2304
+    ],
+    "dtype": "<i8",
+    "fortran_order": true
+  },
+  "mod3_orbit_rank": 141,
+  "mod3_combined_rank": 151,
+  "selected_linear_rows": [
+    67,
+    77,
+    103,
+    104,
+    109,
+    110,
+    112,
+    113,
+    115,
+    117
+  ],
+  "compared_coordinates_by_degree": {
+    "0": 2304,
+    "1": 23040,
+    "2": 126720
+  },
+  "compared_coordinates": 152064,
+  "quadratic_denominators_all_one": true,
+  "higher_degrees_checked": false,
+  "independent_higher_regeneration": false,
+  "lean_kernel_receipt": false
+}

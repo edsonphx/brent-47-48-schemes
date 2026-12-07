@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.QuadraticCompanionPencil
+
+#print axioms Brent.Paper2.Nonlinear.QuadraticCompanionPencil.affine_companion_det
+#print axioms Brent.Paper2.Nonlinear.QuadraticCompanionPencil.affine_det_of_similarity
+#print axioms Brent.Paper2.Nonlinear.QuadraticCompanionPencil.affine_mul_of_coefficients
+#print axioms Brent.Paper2.Nonlinear.QuadraticCompanionPencil.inverse_det_of_scalar_product

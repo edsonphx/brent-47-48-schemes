@@ -1,0 +1,71 @@
+{
+  "status": "Independent exact JavaScript replay in session. Not a Lean kernel receipt. Python reproduction script staged but not executed in this environment.",
+  "base": "ef87f28ed67c57fe95963bf2e674ba0c54dfc39f",
+  "inputs_blob": "b00224274744026baf7c77c0269a24f91e623108",
+  "scan_blob": "9544b6952936710bf113afbd3f52f2d3d64c10fb",
+  "original_equivalence_blob": "cbd7fd577521491bbaee4668451b2f4f03bce0c5",
+  "original_source_bindings": [
+    {
+      "name": "DPS48",
+      "scale": 16,
+      "sha256_files": [
+        {
+          "url": "https://raw.githubusercontent.com/jgdumas/Fast-Matrix-Multiplication/8d3f4339cd01c78fb1e939777453395b7c935281/FMM-plinopt-codegen/data/4x4x4_48_rational_L.sms",
+          "expected": "8eba3256d1012fe794b90c2a1fcead5ccc0db966cc388c2a51609845406b8617",
+          "actual": "8eba3256d1012fe794b90c2a1fcead5ccc0db966cc388c2a51609845406b8617"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jgdumas/Fast-Matrix-Multiplication/8d3f4339cd01c78fb1e939777453395b7c935281/FMM-plinopt-codegen/data/4x4x4_48_rational_R.sms",
+          "expected": "4bc68b6dd3c8125aa59ebb7de706a54520876cfabcc83a4f5dc84ebfd60c1fe5",
+          "actual": "4bc68b6dd3c8125aa59ebb7de706a54520876cfabcc83a4f5dc84ebfd60c1fe5"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jgdumas/Fast-Matrix-Multiplication/8d3f4339cd01c78fb1e939777453395b7c935281/FMM-plinopt-codegen/data/4x4x4_48_rational_P.sms",
+          "expected": "f67faa68030d6ac4e625e800800f60fe74722188b7189b86b34b34d8a4833f1d",
+          "actual": "f67faa68030d6ac4e625e800800f60fe74722188b7189b86b34b34d8a4833f1d"
+        }
+      ],
+      "matches": 2304,
+      "lean_blob": "211fc73b00a3b21140962657e68ce1d72df1ae97"
+    },
+    {
+      "name": "DPS48-accurate",
+      "scale": 16,
+      "sha256_files": [
+        {
+          "url": "https://raw.githubusercontent.com/jgdumas/Fast-Matrix-Multiplication/8d3f4339cd01c78fb1e939777453395b7c935281/FMM-plinopt-codegen/data/4x4x4_48-accurate_L.sms",
+          "expected": "65328684b25b23395b96c8979340083fc9d5ab7e1423ba6d75cb21e47a8bacae",
+          "actual": "65328684b25b23395b96c8979340083fc9d5ab7e1423ba6d75cb21e47a8bacae"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jgdumas/Fast-Matrix-Multiplication/8d3f4339cd01c78fb1e939777453395b7c935281/FMM-plinopt-codegen/data/4x4x4_48-accurate_R.sms",
+          "expected": "4537935ee71daa5d3c43b315f06c9674b88ae8241206156b91d5435f838e0646",
+          "actual": "4537935ee71daa5d3c43b315f06c9674b88ae8241206156b91d5435f838e0646"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/jgdumas/Fast-Matrix-Multiplication/8d3f4339cd01c78fb1e939777453395b7c935281/FMM-plinopt-codegen/data/4x4x4_48-accurate_P.sms",
+          "expected": "e45461f1f32025ad5d289a8720c6aced5509a62ef14e6e2b4a8f49a90a0cd28b",
+          "actual": "e45461f1f32025ad5d289a8720c6aced5509a62ef14e6e2b4a8f49a90a0cd28b"
+        }
+      ],
+      "matches": 2304,
+      "lean_blob": "57ed4bd41da06f374386e59446d6c6bf70d29717"
+    }
+  ],
+  "exact_tensor_identities": 21,
+  "exact_mod3_jacobian_ranks": {
+    "checked": 21,
+    "rank": 2153
+  },
+  "exact_mod3_orbit_ranks": {
+    "checked": 21,
+    "rank": 141
+  },
+  "factor_equalities_checked": 43776,
+  "equivalence_class_sizes": [
+    18,
+    1,
+    1,
+    1
+  ]
+}

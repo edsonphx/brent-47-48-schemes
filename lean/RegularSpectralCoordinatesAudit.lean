@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.RegularSpectralCoordinates
+
+#print axioms Brent.Paper2.Residual.RelativeSpectralCoordinates.matrix_pow_regular
+#print axioms Brent.Paper2.Residual.RelativeSpectralCoordinates.krylov_regular
+#print axioms Brent.Paper2.Residual.RelativeSpectralCoordinates.rowBasis_regular
+#print axioms Brent.Paper2.Residual.RelativeSpectralCoordinates.det_unit_of_regular

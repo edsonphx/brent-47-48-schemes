@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorPhysicalWitnessPacked
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.minor_entries_eq_packed
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.left_inverse_entries_eq_packed

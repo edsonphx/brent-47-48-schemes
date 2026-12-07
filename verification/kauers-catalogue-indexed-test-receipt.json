@@ -1,0 +1,76 @@
+{
+  "reviewed_head": "ac28dd81ce94336a183721b4fe7a643187586bfe",
+  "scope": "Exact amended arithmetic functions executed against retrieved source blobs. Synthetic indexed lookups, not actual x47 inventory.",
+  "source_blobs": [
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_0.lean",
+      "git_blob": "d7f9dfb1799a3525dfba4580c3819997f9950bb7"
+    },
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_1.lean",
+      "git_blob": "2a8cda39d1b2130b3e88a8c485c41fcfaef0d7f8"
+    },
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_2.lean",
+      "git_blob": "862ce19604387e27bf4d4c9c3c47d4b7844fadba"
+    },
+    {
+      "path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_3.lean",
+      "git_blob": "33eb38c579ff13b29e6933e440e2faba119896f4"
+    },
+    {
+      "path": "verification/symmetry-classification-tomar-appendix-transcription.json",
+      "git_blob": "518654b00d3d602e72f42cf5692221ebbb4d17b1"
+    },
+    {
+      "path": "lean/Brent/Paper2/Data/AT47.lean",
+      "git_blob": "04e9be7663d2a3ccddbb4c83e6ac0e8ec675ace2"
+    },
+    {
+      "path": "lean/Brent/Paper2/Data/KM47.lean",
+      "git_blob": "20055198a985a458a202bb617d70accef92b7cc3"
+    },
+    {
+      "path": "lean/Brent/Paper2/Data/C3.lean",
+      "git_blob": "e2d8d37db394dc67832732a3f5e0e621a9dccdea"
+    }
+  ],
+  "baseline": {
+    "recovered_tables": 19,
+    "stored_cross_equalities": 2679,
+    "stored_inverse_equalities": 114,
+    "tensor_entries": 77824,
+    "parser_roundtrips": 19,
+    "reversed_order_tests": 19,
+    "fresh_matches": [
+      {
+        "rep": "at47",
+        "position": 2
+      },
+      {
+        "rep": "km47",
+        "position": 3
+      },
+      {
+        "rep": "c3",
+        "position": 2
+      }
+    ],
+    "negative_gauge": true,
+    "negative_expression": true,
+    "synthetic_reordered_entries": 10000,
+    "synthetic_unique_tables": 1,
+    "original_catalogues_authenticated": false,
+    "lean_kernel_receipt": false
+  },
+  "indexed": {
+    "synthetic_files": 99101,
+    "synthetic_canonical_tables": 4,
+    "exact_term_bindings": 4657747,
+    "duplicate_multiplicity_checked": true,
+    "wrong_multiplicity_rejected": true,
+    "embedded_whitespace_rejected": true
+  },
+  "representative_coefficients_bound": 6768,
+  "script_body_syntax_checked": true
+}

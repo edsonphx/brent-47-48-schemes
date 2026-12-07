@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.SmallDet
+import Brent.Paper2.Nonlinear.SmallDetCore
 
 /-! The original receiving matrix pencil and its cubic, independently of
 formal-source lifts. -/

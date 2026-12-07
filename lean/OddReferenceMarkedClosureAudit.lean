@@ -1,0 +1,13 @@
+import Brent.Paper2.Nonlinear.OddReferenceMarkedClosure
+
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.inverseFirstOdd_left
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.inverseFirstOdd_right
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.normalized_change
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.generator_binding
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.odd_commutation_of_reference_cross
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.four_rows_of_reference_cross
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.receiving_of_reference_cross
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.exchange_parity_reference
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.odd_commutation_of_parity_cross
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.four_rows_of_parity_cross
+#print axioms Brent.Paper2.Nonlinear.OddReferenceMarkedClosure.receiving_of_parity_cross

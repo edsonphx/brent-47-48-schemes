@@ -1,0 +1,14 @@
+import Brent.Paper2.BinaryLift.DualCertificates.C4.PackedChecks
+
+namespace Brent.Paper2.BinaryLift.DualCertificates.C4
+open Brent.PackedRank Brent.PackedRank.RightInverse Brent.Paper2.BinaryLift.Packed
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+set_option Elab.async false
+
+theorem checkedBlock9 : ∀ j : Fin 128,
+    dualCheck .c4 mask (Fin.ofNat 2256 (1152+j.val)) = true := by
+  intro j
+  exact packedChecked _
+
+end Brent.Paper2.BinaryLift.DualCertificates.C4

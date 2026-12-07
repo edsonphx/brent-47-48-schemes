@@ -1,4 +1,4 @@
-import Brent.Paper2.Nonlinear.EtaArchive
+import Brent.Paper2.Nonlinear.ReceivingMap
 import Brent.Paper2.Nonlinear.DonorInverse
 
 /-! Root-free even receiving pencil = two-root resolvent pencil.

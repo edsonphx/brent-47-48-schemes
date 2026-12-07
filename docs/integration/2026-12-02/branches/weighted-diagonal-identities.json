@@ -1,0 +1,28 @@
+{
+  "branch": "lean/weighted-diagonal-identities",
+  "source_tip": "30abc98597a384a7efc32413ebb1a4bd58cd07c9",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "668481efd157c963a65f35e23632dcaf3eec1d46",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 7,
+  "file_disposition_counts": {
+    "registrations_reconciled": 2,
+    "already_represented_exact": 3,
+    "source_integrated": 2
+  },
+  "evidence_ids": [
+    "045-18",
+    "014-24",
+    "014-25",
+    "014-26",
+    "014-27",
+    "014-28",
+    "045-19"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "branch": "lean/verify-natural-witness-border",
+  "source_tip": "b95051ba8d318cd9fd7e295356a18c6c94dbcc92",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "b95051ba8d318cd9fd7e295356a18c6c94dbcc92",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 9,
+  "file_disposition_counts": {
+    "already_merged_then_revised": 3,
+    "already_merged_exact": 6
+  },
+  "evidence_ids": [
+    "044-30",
+    "044-31",
+    "044-32",
+    "044-33",
+    "044-34",
+    "044-35",
+    "044-36",
+    "044-37",
+    "044-38"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "202729a0811e9661685994b02b7b75724ccd7e66"
+}

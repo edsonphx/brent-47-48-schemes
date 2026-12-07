@@ -1,0 +1,27 @@
+{
+  "branch": "lean/first-jet-compact-source-factors",
+  "source_tip": "f684511adc2be68d5d87e43c275468803128927a",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "f684511adc2be68d5d87e43c275468803128927a",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 6,
+  "file_disposition_counts": {
+    "already_merged_exact": 5,
+    "already_merged_then_revised": 1
+  },
+  "evidence_ids": [
+    "018-18",
+    "018-19",
+    "018-20",
+    "018-21",
+    "018-22",
+    "018-23"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "59db013ae99a6c6905f1371c910a24174a5ab970"
+}

@@ -1,0 +1,669 @@
+{
+  "branch": "lean/physical-witness-partition",
+  "source_tip": "027cc8cbb5f606e3cf8263810eccc7d93069813e",
+  "literal_array_count": 345,
+  "literal_arrays_equal": true,
+  "provider_fields_equal": [
+    "minorCols",
+    "leftRows",
+    "borderValues"
+  ],
+  "leaf_count": 44,
+  "changed_paths": [
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns000To007.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns008To015.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns016To023.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns024To031.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns032To039.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns040To047.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns048To055.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns056To063.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns064To071.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns072To079.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns080To087.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns088To095.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns096To103.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns104To111.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns112To119.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns120To127.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns128To135.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns136To143.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns144To151.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns152To159.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns160To167.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns168To172.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows000To007.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows008To015.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows016To023.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows024To031.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows032To039.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows040To047.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows048To055.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows056To063.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows064To071.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows072To079.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows080To087.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows088To095.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows096To103.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows104To111.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows112To119.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows120To127.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows128To135.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows136To143.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows144To151.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows152To159.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows160To167.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows168To171.lean",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean"
+  ],
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "representatives": [
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns000To007.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "464a4375d05ba8a7be4568dc4ba19cc8a22b719c"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns008To015.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "9c620b857c010a6ff4f37e561eaacb201feae126"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns016To023.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "f268cb29876a4bb6c620aadbe4641d271549f0be"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns024To031.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "56aa32a21eb98cd448a48b70700c6cfd672420fa"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns032To039.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "32da1ecf32daf0cdf7496cafd944cb86aa7cb324"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns040To047.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "96b3aaee8b90001d583ef741b7be59e9fd6f7b3c"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns048To055.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "1428a9b15c16573aa7e0462524606735dcb6bdfd"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns056To063.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "ec17919cefc8a4ceff5ce42e23762308eca3c038"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns064To071.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "297f17f280a0a4636df101eda764c00fc5211ed3"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns072To079.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "3e62bc0a58c346ca57b66dcf066566049fba08bb"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns080To087.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "d8810ccfc543f6ddfafd4df05ec794bca098a05b"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns088To095.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "2ad0755af6df6c9decc14abc03900507dd3a1c29"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns096To103.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "8d2782a6c31e3ae3c2d1be30663e2e2836eabb5b"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns104To111.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "cebd15d732b8f3ad17c6e94e5c6ecfe40cb34f78"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns112To119.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "e9a3ca056a4707d9de3710e73f798780be63fcb5"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns120To127.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "61e206b2f11d07586a8a348425fb839fa282b4a8"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns128To135.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "272a5bc5176139d23db3ab73dbbb322a7793e351"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns136To143.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "82f5e266485a1b20386c1aa82a7fdf7176784d0e"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns144To151.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "09c2fce2e022af33f3268109935bb91b32506d5f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns152To159.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "6450564237121a8b7447e1501bd505abea1a5e40"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns160To167.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "3b73bbd7f8c548c9119eec41f1be9c3fecbe419c"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns168To172.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "3124eff7a0e2aa8477f115b3a5cfe29cf5787917"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows000To007.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "141272fbac670eeab697e50ee00c9d50a5c8f530"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows008To015.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "f7753c8fae9fdaf5da7609c91fb5c1857164497f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows016To023.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "60ad7ac13283c22193bdd246ee8bba80122059d1"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows024To031.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "bf64b7d039fc3373d42e102954b6d31a90e03a15"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows032To039.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "d24edffe8aff71197e7143c7b5014416aaee2087"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows040To047.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "24e8892be079f853bc103f91f9e301a125856e69"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows048To055.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "13ea534fe72ff198355c0bc4b24373a61e50c5f0"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows056To063.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "54e8031f10f668f6996b7206b66b5bc0da664ce2"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows064To071.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "111627d3eaead82a864e854eeb730f49d1c3d870"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows072To079.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "9f00a1c37340fffe183ec9e45f54b1d682cff2b3"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows080To087.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "52613bb67b2205bafd191addc41e43f7d0bfddd9"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows088To095.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "3342f55ac98badcc639a43c62163b35a671c85a8"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows096To103.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "9d2e64e5ad1995a06b42a953dd717f7b8b13f99f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows104To111.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "eb111f7dbc5b37847f5f206ad8e6073a140055ae"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows112To119.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "c5dcc30b856c50ad15dbfeca7d89568d211ff34e"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows120To127.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "f334958f8ed0333563e5b5112b2244e329cb4a41"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows128To135.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "e35d2fe4447687b66a8f1e614b6d1050f24840dc"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows136To143.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "a7a4d56a5049ed6ab9cf78aca739417aa822a176"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows144To151.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "daf9445710efc2860f283bc6734f30df3757ad3c"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows152To159.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "6cb11faaca21503f78d0a2b68cd4eb93d7c8cc9f"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows160To167.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "0a9f3fcac8137277512a6a7a4b66454b0fa5aa4a"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows168To171.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "8a2457699124b0f078635d95b194506ee766a961"
+    },
+    {
+      "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean",
+      "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+      "blob": "309222a8e5844f47969d9896d83b91e8b8bc4e65"
+    }
+  ],
+  "kernel_verified": false,
+  "helper": {
+    "source_tip": "ab481748b4904ba772253ee05848f16176b14402",
+    "source_file_commit": "3b51b90c304a3e926e371d50fd7e7793086e466c",
+    "candidate_sha256": "7f93139da0c40c9187dbeb529ade20a0bf9a84da5f709af2ae7ce1410f0fe5e7",
+    "pure_core_byte_identical": true,
+    "pure_core_sha256": "a7b5d80832e5cd6d0dbf14b9a23df22a57bc1741fb0e2020f6a8fda2a15bbb85",
+    "current_input_count": 47,
+    "current_inputs": [
+      {
+        "kind": "packedFacade",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProduct.lean",
+        "sha256": "163ff8862f8b0bc85a98d21c9f7f8f2c83a789d281655e2f4aad997efb93d707"
+      },
+      {
+        "kind": "packedRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalMinorPackedRows.lean",
+        "sha256": "060646b9e2978441efe9e19ebd3ea67f19b4f8423cf14afe975b377edb01cb97"
+      },
+      {
+        "kind": "literalFacade",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean",
+        "sha256": "7094444218f1f6d6a879a51e4822dc77be36a91fc3538f000dbfd4e567583394"
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns000To007.lean",
+        "sha256": "c11ce1808c18404f27a8410629872bf5e8e514738c832a1c0211b55bc1d6c28c",
+        "prefix": "minorCol",
+        "first": 0,
+        "last": 7
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns008To015.lean",
+        "sha256": "63021545209c0faa19f96713cb63ba3bcf0df0aa7dbe03e5f0bef48d82feff2d",
+        "prefix": "minorCol",
+        "first": 8,
+        "last": 15
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns016To023.lean",
+        "sha256": "848c0859f41cd41cefa49918650183f0f7a1b69205918aac7a5788f816ca6b6b",
+        "prefix": "minorCol",
+        "first": 16,
+        "last": 23
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns024To031.lean",
+        "sha256": "a63177d2248436ec443898d09c4b7ef3d7adc65aa0a48932cf057a0bc43bda56",
+        "prefix": "minorCol",
+        "first": 24,
+        "last": 31
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns032To039.lean",
+        "sha256": "e4c68174eefc4c66deab6eca0349c03508f7bc722b71431f023f68c67b4a6f95",
+        "prefix": "minorCol",
+        "first": 32,
+        "last": 39
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns040To047.lean",
+        "sha256": "b39ea616eb17dbb20f8acedd11ea55e1383bd5d1831c9dad83485178a3df16a0",
+        "prefix": "minorCol",
+        "first": 40,
+        "last": 47
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns048To055.lean",
+        "sha256": "e9179676238c82c6109459036cbcdd695c0d0e06484d25d7a26d9c56bef103d0",
+        "prefix": "minorCol",
+        "first": 48,
+        "last": 55
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns056To063.lean",
+        "sha256": "3fd60d8857fa304645e92fa8f1acfbe82b8365e797e989beaa0c9e2530a64f93",
+        "prefix": "minorCol",
+        "first": 56,
+        "last": 63
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns064To071.lean",
+        "sha256": "12b85e3300e36b8b9a17d16003c14cd60be2f49f58c28e7b7676dfc17e3bb805",
+        "prefix": "minorCol",
+        "first": 64,
+        "last": 71
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns072To079.lean",
+        "sha256": "8e5f58dda4fd984532a3d1477cd81e50d88828cc37aa2f6d0ec5f4e66557e32e",
+        "prefix": "minorCol",
+        "first": 72,
+        "last": 79
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns080To087.lean",
+        "sha256": "2daced4af4901a51ad66b3be28e8de1f516006f0f5330bea10a55f503ae2f7c9",
+        "prefix": "minorCol",
+        "first": 80,
+        "last": 87
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns088To095.lean",
+        "sha256": "65a282514288c8b91604e2c1de854ae7643fbf5d36460ca9ad6d379b4a977c87",
+        "prefix": "minorCol",
+        "first": 88,
+        "last": 95
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns096To103.lean",
+        "sha256": "4ebddc67cc9764fce39a5d5edbf469b651f367872be8d0b0c6222f3900bea940",
+        "prefix": "minorCol",
+        "first": 96,
+        "last": 103
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns104To111.lean",
+        "sha256": "f668c454b44a18cd7afc8b34ad86bff1790d662cd8a71aff11f999499a7d8bc9",
+        "prefix": "minorCol",
+        "first": 104,
+        "last": 111
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns112To119.lean",
+        "sha256": "fb5140650ab9102e61ca1a4f8fd074bcba0b50fd24c63bb9ab31349db6d40eea",
+        "prefix": "minorCol",
+        "first": 112,
+        "last": 119
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns120To127.lean",
+        "sha256": "816f762f0a703e7c23a4fcf09bab8e87d9c1187107ae69caf93f6169fe1a4bc3",
+        "prefix": "minorCol",
+        "first": 120,
+        "last": 127
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns128To135.lean",
+        "sha256": "660a81c57010dce3631f6e6108cfb80519d2c37c62ec7d7ae8ed1777f6bb13f6",
+        "prefix": "minorCol",
+        "first": 128,
+        "last": 135
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns136To143.lean",
+        "sha256": "fa460db5451f45c3bf55cbf64fa670e68da0baf35e416db3a744989857f4e4dd",
+        "prefix": "minorCol",
+        "first": 136,
+        "last": 143
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns144To151.lean",
+        "sha256": "b7c24c0bdd2947d1043cbe2ec8226330f70a6b03f3e421aebf648d5268b02a1e",
+        "prefix": "minorCol",
+        "first": 144,
+        "last": 151
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns152To159.lean",
+        "sha256": "cfd75dad1524cc733872f0228700a898b2164d6bb2e76850f2a62f0447de1ad3",
+        "prefix": "minorCol",
+        "first": 152,
+        "last": 159
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns160To167.lean",
+        "sha256": "a2295f5d61d724e6ecd8ca085707f0aecef8484e0dced27f3eaa682bf55744b7",
+        "prefix": "minorCol",
+        "first": 160,
+        "last": 167
+      },
+      {
+        "kind": "columns",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns168To172.lean",
+        "sha256": "68e3c21c7f115cc4091825fd00cbfa1ea1a47b9c2d8e9e4c2b3897dead3f5484",
+        "prefix": "minorCol",
+        "first": 168,
+        "last": 172
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows000To007.lean",
+        "sha256": "0b794fa164ae55dc19b0249d1c20323be4800fbbfe21a8dc79766e3d28e56bde",
+        "prefix": "leftRow",
+        "first": 0,
+        "last": 7
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows008To015.lean",
+        "sha256": "be97eee0d23b57f2109428d866fb46165314bf782ac7c5a3e0d9133b8de14053",
+        "prefix": "leftRow",
+        "first": 8,
+        "last": 15
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows016To023.lean",
+        "sha256": "595e4aa45dfe785e23234fbfce2b67ba78421261e69d2f1befa2811247ba1ee7",
+        "prefix": "leftRow",
+        "first": 16,
+        "last": 23
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows024To031.lean",
+        "sha256": "a0348075a58b1a7f8a8d049241af1e05787241c70b548a17682494709bb34cd5",
+        "prefix": "leftRow",
+        "first": 24,
+        "last": 31
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows032To039.lean",
+        "sha256": "bbf6c0671b76beb578a8e0d56379e5899f0268616f46b6cca33c5eb71900366b",
+        "prefix": "leftRow",
+        "first": 32,
+        "last": 39
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows040To047.lean",
+        "sha256": "5b779128f46c258b9d23577ec40a88145f4bbe077dfb4ffeb3940e761e4c54ac",
+        "prefix": "leftRow",
+        "first": 40,
+        "last": 47
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows048To055.lean",
+        "sha256": "35608816000dd0297cdf65fbd00accaaf1009ed8a2b12333b6d3431c8c2ecea1",
+        "prefix": "leftRow",
+        "first": 48,
+        "last": 55
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows056To063.lean",
+        "sha256": "22b3f3dc07b27035b024155ab27ea8d9de823d48638e7cec9075d9d3ed5022e2",
+        "prefix": "leftRow",
+        "first": 56,
+        "last": 63
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows064To071.lean",
+        "sha256": "114c1dfbd8d69bd5aabbfe927801172188c7c7706ab505d6ec58c4588d597fac",
+        "prefix": "leftRow",
+        "first": 64,
+        "last": 71
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows072To079.lean",
+        "sha256": "d06ad46bbd00b6e2bef1ebd8a367ecf014d91bfde8d49e781656e0ba5e080690",
+        "prefix": "leftRow",
+        "first": 72,
+        "last": 79
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows080To087.lean",
+        "sha256": "5a731ee38a1d8e608a394063b47a552fd99bf5ac25f6083fbd625843d00e0d76",
+        "prefix": "leftRow",
+        "first": 80,
+        "last": 87
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows088To095.lean",
+        "sha256": "ffb260dedef6b3414ee1e99ea1e3af62412312a1bb7f277cb6b9912b62d70ef6",
+        "prefix": "leftRow",
+        "first": 88,
+        "last": 95
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows096To103.lean",
+        "sha256": "b2cbddc586e401f0e7df4b227b89f459d32e6ce5e862fb552cbf1dff7d014641",
+        "prefix": "leftRow",
+        "first": 96,
+        "last": 103
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows104To111.lean",
+        "sha256": "31e0673d719ab06d30f754db79ca3fbbbfc2f9246e39b704a97c214972c4efea",
+        "prefix": "leftRow",
+        "first": 104,
+        "last": 111
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows112To119.lean",
+        "sha256": "040f88491d63003fbc1fe77eee852e5df4cf2311689bf0fa7e331c53c3e2b93c",
+        "prefix": "leftRow",
+        "first": 112,
+        "last": 119
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows120To127.lean",
+        "sha256": "c24e9689794a9116051f43ce436321209967c50b7b6d99d3031d9557a2cba550",
+        "prefix": "leftRow",
+        "first": 120,
+        "last": 127
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows128To135.lean",
+        "sha256": "72d2cc118f80d69e988c874145905188312a03a53aeefeded309d195e31d0309",
+        "prefix": "leftRow",
+        "first": 128,
+        "last": 135
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows136To143.lean",
+        "sha256": "b7bd8cc9a48a2abc74df5ab682296ef662a2998079dcbca7138c05febd1c7e2a",
+        "prefix": "leftRow",
+        "first": 136,
+        "last": 143
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows144To151.lean",
+        "sha256": "1442a9cfd00762ab0ef19c393c20ab6d47eb3729997fe5727ee960ebe177fb9e",
+        "prefix": "leftRow",
+        "first": 144,
+        "last": 151
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows152To159.lean",
+        "sha256": "024d4c238e547997200a6fd1b5883a8aeb81a700892038ce58d18f3acb2a4f30",
+        "prefix": "leftRow",
+        "first": 152,
+        "last": 159
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows160To167.lean",
+        "sha256": "26e8f4788aae8dd6277f0f3cb54eddd2478160f1a3bfbc042a6a63d83276567f",
+        "prefix": "leftRow",
+        "first": 160,
+        "last": 167
+      },
+      {
+        "kind": "inverseRows",
+        "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows168To171.lean",
+        "sha256": "3802aaaee91a040b4c179974e64bb0a01ad8d8b6a63e11e00b34cd70af48bc68",
+        "prefix": "leftRow",
+        "first": 168,
+        "last": 171
+      }
+    ],
+    "file": "lean/ci/check_physical_witness.mjs",
+    "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+    "executed": false,
+    "historical_literal_representation_sha256": "a680e39ba72db172ba2f8fbdb04e367232f957b6d44a6269befd80d69488f5d5"
+  }
+}

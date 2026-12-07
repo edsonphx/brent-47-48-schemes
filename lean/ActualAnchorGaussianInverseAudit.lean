@@ -1,0 +1,5 @@
+import Brent.Paper2.Residual.ActualAnchorGaussianInverse
+
+#print axioms Brent.Paper2.Residual.ActualAnchorGaussianInverse.original_inverse_binding
+#print axioms Brent.Paper2.Residual.ActualAnchorGaussianInverse.original_inverse_product
+#print axioms Brent.Paper2.Residual.ActualAnchorGaussianInverse.original_inverse_entries

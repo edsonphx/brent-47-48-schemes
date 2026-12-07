@@ -1,0 +1,45 @@
+import Brent.Formal.MixedAdicCoefficientComparison
+import Brent.Formal.MixedAdicCompleteness
+import Brent.Formal.PolynomialCoefficientComparison
+import Brent.Formal.CofinalCompletion
+import Brent.Formal.PrimePowerCoefficientComparison
+import Brent.Formal.TruncatedPolynomialComparison
+import Brent.Formal.FiniteLocalizationComparison
+
+#print axioms Brent.Formal.TruncatedPolynomialComparison.map_ideal
+#print axioms Brent.Formal.TruncatedPolynomialComparison.kernel
+#print axioms Brent.Formal.TruncatedPolynomialComparison.finiteEquiv
+#print axioms Brent.Formal.TruncatedPolynomialComparison.compatible
+#print axioms Brent.Formal.rectangular_cofinal
+#print axioms Brent.Formal.FiniteLocalizationComparison.localizedMap_kernel
+#print axioms Brent.Formal.FiniteLocalizationComparison.quotient_unit
+#print axioms Brent.Formal.FiniteLocalizationComparison.quotientEquiv
+#print axioms Brent.Formal.FiniteLocalizationComparison.localizedMap_compatible
+#print axioms Brent.Formal.FiniteLocalizationComparison.quotientEquiv_compatible
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.int_kernel
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.localReduction_kernel
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.padicReduction_kernel
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.coefficientEquiv
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.coefficientEquiv_compatible
+#print axioms Brent.Formal.PrimePowerCoefficientComparison.completionEquiv
+#print axioms Brent.Formal.CofinalFiltration.rectangular
+#print axioms Brent.Formal.CofinalFiltration.proj_compatible
+#print axioms Brent.Formal.CofinalFiltration.proj_separates
+#print axioms Brent.Formal.CofinalFiltration.transfer_proj
+#print axioms Brent.Formal.CofinalFiltration.completionEquiv
+#print axioms Brent.Formal.PolynomialCoefficientComparison.kernel_map
+#print axioms Brent.Formal.PolynomialCoefficientComparison.reduce_kernel
+#print axioms Brent.Formal.PolynomialCoefficientComparison.finiteEquiv
+#print axioms Brent.Formal.PolynomialCoefficientComparison.map_relation_and_variables
+#print axioms Brent.Formal.PolynomialCoefficientComparison.finiteEquiv_compatible
+#print axioms Brent.Formal.PolynomialCoefficientComparison.compareThrough_mk
+#print axioms Brent.Formal.MixedAdicCompleteness.rectangle_mem_iff
+#print axioms Brent.Formal.MixedAdicCompleteness.maximalIdeal_eq
+#print axioms Brent.Formal.MixedAdicCompleteness.complete_of_coefficient
+#print axioms Brent.Formal.MixedAdicCompleteness.padic_complete
+#print axioms Brent.Formal.MixedAdicCompleteness.padicCompletionEquiv
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.map_kernel
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.reduce_kernel
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.local_maximal
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.compareLevel_compatible
+#print axioms Brent.Formal.MixedAdicCoefficientComparison.completionEquiv

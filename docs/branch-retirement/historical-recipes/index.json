@@ -1,0 +1,138 @@
+{
+  "scope": "Exact historical verification recipes and superseded helper; no execution or production registration",
+  "source_review_snapshot": "7021cf048d64955ccf24b5e29a2284e7b4a548ae",
+  "records": [
+    {
+      "original_path": ".github/workflows/natural-witness-border-verification.yml",
+      "blob": "687bb8008207be90f81ad220f1079c22e186a50e",
+      "source_commits": [
+        "8e47075fdd719c253c4cded16207aa964c84f0e6"
+      ],
+      "source_branches": [
+        "lean/verify-natural-witness-border",
+        "lean/verify-natural-witness-field"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/687bb8008207/.github/workflows/natural-witness-border-verification.yml",
+      "sha256": "fb55deacc1ef5f70166730103006c311e439ca5f84cb1e4145417ad471b33445",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/natural_witness_border_manifest.json",
+      "blob": "8d1d0e42b6fa1c369940cec58f80cb9f82be1fcc",
+      "source_commits": [
+        "b95051ba8d318cd9fd7e295356a18c6c94dbcc92"
+      ],
+      "source_branches": [
+        "lean/verify-natural-witness-border",
+        "lean/verify-natural-witness-field"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/8d1d0e42b6fa/lean/ci/natural_witness_border_manifest.json",
+      "sha256": "1c5785a0db7a16c0d95fecda050b8150488429f7e6a84490133024a47f2c8680",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/verify_core_natural_border.py",
+      "blob": "b2651c5ae6b2e81ed06f0c066d5bc159754645c5",
+      "source_commits": [
+        "b95051ba8d318cd9fd7e295356a18c6c94dbcc92"
+      ],
+      "source_branches": [
+        "lean/verify-natural-witness-border",
+        "lean/verify-natural-witness-field"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/b2651c5ae6b2/lean/ci/verify_core_natural_border.py",
+      "sha256": "3be8579170570c989c2e6a6aa0402f5b71c908a288e8238f630758375caf3a35",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": ".github/workflows/natural-witness-field-verification.yml",
+      "blob": "47bafb349ed657995d159afb0cde0294998d38f3",
+      "source_commits": [
+        "c88eb529baa24bf7fa15199b5b177673d938c7dc"
+      ],
+      "source_branches": [
+        "lean/verify-natural-witness-field"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/47bafb349ed6/.github/workflows/natural-witness-field-verification.yml",
+      "sha256": "16f093ea82e56627de0898d56595ee173235c4315045b02e61226a24beade1af",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/natural_witness_field_manifest.json",
+      "blob": "3dda6c89d543691766c1d3e4c353e3f41d7e441c",
+      "source_commits": [
+        "4dd7773f46886c3ff94d0f179972732f2da33c14",
+        "8e5cee1d7f29f123a9814e29483c319af49aded9"
+      ],
+      "source_branches": [
+        "lean/verify-natural-witness-field"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/3dda6c89d543/lean/ci/natural_witness_field_manifest.json",
+      "sha256": "db54e4a6e25505f2515a94315b7266cce5dffee79c36a7aba6fe6604c909e056",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/verify_natural_witness_field.py",
+      "blob": "cda20286a4a00180ca40ac0aa129d3188ba65945",
+      "source_commits": [
+        "6c0a882332b043279b9fa7235e5aa77954990b94"
+      ],
+      "source_branches": [
+        "lean/verify-natural-witness-field"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/cda20286a4a0/lean/ci/verify_natural_witness_field.py",
+      "sha256": "7c093b13e28cc902d6f16b4ea7ebaa8a26d8c32445526df8fbdcf43be61a3282",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/oddjet_witness.py",
+      "blob": "d7d54d3e55908d3ac55f369570df4dfe4d79d2b2",
+      "source_commits": [
+        "3685931e8bf1337dc3f6bbb953ce0ded6749ac35"
+      ],
+      "source_branches": [
+        "lean/weighted-spectral-transfer"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/d7d54d3e5590/lean/ci/oddjet_witness.py",
+      "sha256": "03d315cc9d66919c74d4182b0e50a99a68ad121604333ba1354c19f75b4df8af",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/natural_witness_field_manifest.json",
+      "blob": "0c773a50c9a1b47cac5dd1d8d78ae9de1fd6bbaa",
+      "source_commits": [
+        "2b344dc7b2ac5219e94648121d293c98691c8f61",
+        "97654de797e3b440f66a117a7e83789a04b3c999"
+      ],
+      "source_branches": [
+        "lean/packed-witness-determinants",
+        "lean/verify-packed-witness-determinants"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/0c773a50c9a1/lean/ci/natural_witness_field_manifest.json",
+      "sha256": "a76526a3cd6a5c1066b6f25e1c4979d62646f991366d8528f832c26c7ed120fa",
+      "git_blob_verified": true
+    },
+    {
+      "original_path": "lean/ci/natural_witness_field_manifest.json",
+      "blob": "2f11f81a3dde4fd2f3a9af74d0d0b783300fe874",
+      "source_commits": [
+        "402398d36d2ce6368fe8763c463eb007ed2b67ec",
+        "a57b9d3961cf1ecf8c7e890341dc8e402ac79df4",
+        "8cabbfbd3e7c2d7ba2bbadf5feb438d50adc1765",
+        "f07862dd1ac90bad8fa12e52cff2f765b8c2e29e",
+        "a0f2ef54e710f3dd05b0d162b3638cf23dd836f9",
+        "6c0a882332b043279b9fa7235e5aa77954990b94"
+      ],
+      "source_branches": [
+        "lean/packed-witness-determinants",
+        "lean/verify-packed-witness-determinants"
+      ],
+      "archive_path": "docs/branch-retirement/historical-recipes/2f11f81a3dde/lean/ci/natural_witness_field_manifest.json",
+      "sha256": "ff9a9287576b46efac9e8c46e0a3acc89834fc50acd9b12a0df03de3b41f1e05",
+      "git_blob_verified": true
+    }
+  ],
+  "archive_blob_count": 9,
+  "compiled_or_executed": false,
+  "active_workflows_changed": false
+}

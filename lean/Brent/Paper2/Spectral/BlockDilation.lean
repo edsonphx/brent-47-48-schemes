@@ -1,6 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NoncommRing
 
 /-! Universal block-dilation identities used in the nine spectral reference
 groups. Entries may themselves be matrices over a local ring. There is no

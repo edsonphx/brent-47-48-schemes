@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.SourceTangentPencilProducts
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate_pencil_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate_pencil_product
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate_row_coefficient_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate_row_coefficient_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate_row_coefficient_three
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate2_row1_polynomial
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate1_row1_polynomial
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate0_row1_polynomial
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.row_operator_quartic

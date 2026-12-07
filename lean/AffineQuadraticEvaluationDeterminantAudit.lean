@@ -1,0 +1,8 @@
+import Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant
+
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.affineChange_det
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.root_coordinate_determinant
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.sixPointEvaluation_affine
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.sixPointEvaluation_affine_det
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.center_cofactor
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.fivePointEvaluation_affine_det

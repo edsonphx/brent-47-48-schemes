@@ -2,6 +2,8 @@ import Brent.Paper2.Archive.SparseRat
 import Brent.FamilyTangents
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.Data.Finsupp.Antidiagonal
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 
 /-! First coefficients in an arbitrary finite multivariate formal ring.
 These are exact identities, also when the coefficient ring is nonreduced. -/

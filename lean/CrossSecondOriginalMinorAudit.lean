@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.CrossSecondOriginalMinorCertificate
+
+#print axioms Brent.Paper2.Nonlinear.CrossProjectorEvaluation.cachedProjector_eq
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.sampleK_binding
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.sampleP_binding
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.sample_scalar_binding
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.minor_normalization
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.witness_product
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.minor_eq_table
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.witness_original_product
+#print axioms Brent.Paper2.Nonlinear.CrossSecondPackedWitness.original_minor_nonzero

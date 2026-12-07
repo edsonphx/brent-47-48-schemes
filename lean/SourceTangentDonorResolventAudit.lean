@@ -1,0 +1,8 @@
+import Brent.Paper2.Nonlinear.SourceTangentDonorResolvent
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.row_donor_reference
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate2_row1_donor
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate1_row1_donor
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate0_row1_donor
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.donor_operator_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.weighted_donor_resolvent

@@ -1,0 +1,21 @@
+{
+  "branch": "lean/natural-minor-residues",
+  "source_tip": "e13998a00347f500c96a37d4bc0b521e97b22df9",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "866609462b7d5d4c2a1b4e00a713d9a3aa853257",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 2,
+  "file_disposition_counts": {
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "026-04",
+    "026-05"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

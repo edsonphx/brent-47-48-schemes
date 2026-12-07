@@ -1,0 +1,21 @@
+{
+  "branch": "lean/rational-reduction-arithmetic",
+  "source_tip": "903241094f744a26d72d20fa2a5b03ecfccfbdc9",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "062499b68a8f8356fb034455df5348dfecadc688",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 2,
+  "file_disposition_counts": {
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "010-39",
+    "011-02"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.TangentBezoutCertificate
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentBezoutCertificate.gram_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentBezoutCertificate.pfaffian_expansion
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentBezoutCertificate.weighted_difference
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentBezoutCertificate.cleared_factor
+#print axioms Brent.Paper2.Nonlinear.TangentBezoutCertificate.marked_weighted_difference

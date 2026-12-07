@@ -1,0 +1,32 @@
+name: Lean development source audit
+on:
+  push:
+    branches: ['lean/to-compile']
+  pull_request:
+    branches: ['lean/to-compile']
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # New automatic candidates supersede older diagnostics on the same branch/PR.
+  # Each push checks source policy only; kernel verification uses Google Cloud Batch.
+  group: lean-development-auto-${{ github.event_name == 'pull_request' && github.run_attempt == 1 && format('pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && github.run_attempt == 1 && github.ref || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && github.run_attempt == 1 }}
+jobs:
+  source-audit:
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 lean/ci/test_source_audit.py
+      - run: python3 lean/ci/source_audit.py receipts/source-audit.json --strict
+      - name: Advisory proof-risk inventory
+        run: |
+          python3 lean/ci/test_proof_risks.py
+          python3 lean/ci/proof_risks.py receipts/proof-risks.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-source-audit
+          path: receipts/

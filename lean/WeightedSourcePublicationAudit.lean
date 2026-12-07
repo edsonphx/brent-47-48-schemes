@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.WeightedSourcePublication
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.weighted_denominator_normalization
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.actual_weighted_graph_denominator
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.actual_weighted_xN
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.publication_weighted_source

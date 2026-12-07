@@ -1,0 +1,79 @@
+name: Focused receiving graph matrix verification
+
+on:
+  push:
+    branches: ['lean/graph-matrix-verification']
+
+permissions:
+  contents: read
+
+env:
+  CANONICAL_SOURCE: d8a8453ff0db2be9b01accc11fad34c72aa334ee
+  CANONICAL_LEAN_TREE: 0f2bad8bbad7eef42d692dfe5f2e7a6e191cd9f7
+
+jobs:
+  graph-matrix:
+    name: Graph matrix identities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Record and verify the exact source and pinned toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          { git rev-parse HEAD; git rev-parse HEAD:lean; uname -a; free -h; df -h; } > receipts/environment.txt
+          test "$(git rev-parse HEAD:lean)" = "$CANONICAL_LEAN_TREE"
+          git diff --exit-code "$CANONICAL_SOURCE" HEAD -- lean
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.29.1
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          sha256sum /tmp/elan.tar.gz > receipts/elan-download.sha256
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.29.1 2>&1 | tee receipts/toolchain.log
+      - name: Verify Mathlib and obtain its cache
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          python3 -c 'from pathlib import Path; assert "version 4.29.1," in Path("../receipts/lean-version.txt").read_text()'
+          lake update 2>&1 | tee ../receipts/lake-update.log
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          python3 -c 'import json; p=[x for x in json.load(open("lake-manifest.json"))["packages"] if x["name"]=="mathlib"]; assert len(p)==1 and p[0]["rev"]=="5e932f97dd25535344f80f9dd8da3aab83df0fe6"'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          lake exe cache get 2>&1 | tee ../receipts/cache.log
+      - name: Compile every project import required by the selected audits
+        id: compile
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake build +Brent.Paper2.Nonlinear.GraphMatrixIdentities 2>&1 | tee ../receipts/focused-build.log
+      - name: Check each complete transitive axiom receipt
+        if: ${{ !cancelled() && steps.compile.outcome != 'skipped' }}
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          failures=0
+          for audit in ReceivingGraphMatrixAudit; do
+            if lake env lean -s 65536 "$audit.lean" 2>&1 | tee "../receipts/$audit.log"; then
+              if ! python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"; then
+                failures=$((failures + 1))
+              fi
+            else
+              failures=$((failures + 1))
+            fi
+          done
+          test "$failures" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: receiving-graph-matrix-receipts
+          path: receipts/

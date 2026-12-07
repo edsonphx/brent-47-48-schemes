@@ -1,0 +1,6 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorPowerCertificatesZero
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.ReferenceZero.power_zero
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.ReferenceZero.power_step
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.ReferenceZero.basis_zero
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.ReferenceZero.basis_step

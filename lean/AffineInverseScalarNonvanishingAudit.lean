@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing
+
+#check Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing.scalar_nonzero_of_partial_trace
+#print axioms Brent.Paper2.Nonlinear.AffineInverseScalarNonvanishing.scalar_nonzero_of_partial_trace

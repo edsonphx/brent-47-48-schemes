@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.OddReceivingParameterTransport
+
+#print axioms Brent.Paper2.Nonlinear.OddReceivingParameterTransport.even_coefficient
+#print axioms Brent.Paper2.Nonlinear.OddReceivingParameterTransport.multiplier_transport
+#print axioms Brent.Paper2.Nonlinear.OddReceivingParameterTransport.odd_row_transport

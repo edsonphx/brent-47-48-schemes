@@ -1,0 +1,18 @@
+import Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates
+
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceData.evaluation_sum
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceData.evaluation_mul
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceData.map_evaluation
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceData.map_coefficients
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.mixing_square_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.diagonal_zero_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.diagonal_one_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.diagonal_two_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.diagonal_three_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.minor_zero_one_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.minor_zero_two_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.minor_zero_three_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.minor_one_two_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.minor_one_three_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.minor_two_three_expansion
+#print axioms Brent.Paper2.Nonlinear.DonorDeterminantSourceCoordinates.features_expansion

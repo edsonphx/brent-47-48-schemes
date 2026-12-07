@@ -1,0 +1,49 @@
+{
+  "mode": "source-only; no compiler, Lake, CI, Cloud Batch or repository script execution",
+  "revision": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "source_files": 2771,
+  "missing_project_imports": [],
+  "cycles": [],
+  "forbidden_proof_tokens": [],
+  "late_imports": [],
+  "duplicate_audit_queries": [],
+  "duplicate_lake_libraries": [],
+  "missing_lake_library_modules": [],
+  "unregistered_default_targets": [],
+  "missing_closure_modules": [],
+  "duplicate_closure_groups": [],
+  "audit_modules_not_registered_in_lake": [],
+  "audit_modules_not_registered_in_closure": [],
+  "source_tree": "9589f3779d4d3be079146da5d9edbba6bef2583c",
+  "interpretation": "Lexical/source and configuration checks only. No Lean elaboration, kernel acceptance, CI or runtime proof execution is claimed.",
+  "source_change_counts": {
+    "files": 292,
+    "added": 159,
+    "modified": 133,
+    "lean_files_changed": 264,
+    "lean_files_added": 137,
+    "new_root_audits": 39
+  },
+  "trust_gates": {
+    "production_trust_and_naming_gate_body_byte_identical": true,
+    "axiom_receipt_checker_byte_identical": true,
+    "lean_toolchain_byte_identical": true,
+    "dependency_manifest_byte_identical": true,
+    "active_workflows_byte_identical": true,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_audit_change": "Only the exact state.axioms collector-field token exemption for lean/AnchorGeometryAxiomAudit.lean was added. No file-wide exemption."
+  },
+  "registrations": {
+    "lake_libraries": 583,
+    "default_targets": 175,
+    "closure_groups": 150,
+    "new_libraries": 474,
+    "new_default_targets": 94,
+    "new_Brent_imports": 162,
+    "new_BrentAxiomAudit_imports": 97
+  }
+}

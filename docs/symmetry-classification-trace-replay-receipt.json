@@ -1,0 +1,54 @@
+{
+  "status": "exact independent integer replay; NOT a Lean kernel receipt",
+  "revision": "ef87f28ed67c57fe95963bf2e674ba0c54dfc39f",
+  "representatives": {
+    "Dps": {
+      "scale": 16,
+      "B": 2,
+      "bound": 512,
+      "attaining_zero_based": [
+        3,
+        16,
+        0
+      ],
+      "max_loop_abs": 16,
+      "raw_source": "b00224274744026baf7c77c0269a24f91e623108"
+    },
+    "LwhOne": {
+      "scale": 512,
+      "B": 4,
+      "bound": 1048576,
+      "attaining_zero_based": [
+        2,
+        5,
+        2
+      ],
+      "max_loop_abs": 8192,
+      "raw_source": "d8684b12334e95bba5ff2958c3bd6223e7ade258"
+    },
+    "AgarwalTwo": {
+      "scale": 128,
+      "B": 8,
+      "bound": 131072,
+      "attaining_zero_based": [
+        2,
+        5,
+        2
+      ],
+      "max_loop_abs": 8192,
+      "raw_source": "9544b6952936710bf113afbd3f52f2d3d64c10fb"
+    },
+    "AgarwalReplacement": {
+      "scale": 1024,
+      "B": 17,
+      "bound": 17825792,
+      "attaining_zero_based": [
+        36,
+        39,
+        2
+      ],
+      "max_loop_abs": 74752,
+      "raw_source": "9544b6952936710bf113afbd3f52f2d3d64c10fb"
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "scope": "18 original catalogue term permutations and scalar tables independently reconstructed at fixed original vertex gauges and cyclic orders; 10 direct Lean gauge literals match, 8 composed alias source paths checked, corrected ambient sparse gauge matches. Vertex matrices are normalization inputs, not independently discovered. No Lean kernel acceptance.",
+  "source_revision": "cf5b0fe8a7c1507cdd1021f4d728fbc704b23171",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "original_map_member_sha256": "f86a16bec82904ee36c0e9299093ee375d0ad115787f6aeec6ef990ce9d8fe26",
+  "scan_npz_sha256": "830f6d9b4306522263b8ad4d7dfefec5ff6cddc3720e79162f06709c889c88de",
+  "executed_script": {
+    "path": "verification/verify_catalogue_gauges.py",
+    "git_blob": "c54dee88472cb17a2ab52190068b20fa594551a5",
+    "sha256": "aff7cdd19b0892f6993b45a29293f3fa043a59859ad218e8a0b07379737de11f"
+  },
+  "execution_receipt_sha256": "921be04c1a9ee60d24e3b474dbbea767585900224b90e6da37f181f435961d4d",
+  "direct": [
+    {
+      "name": "201-balanced",
+      "mod": "T201_balanced",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/T201_balanced/Data.lean",
+      "git_blob": "54a3b58835ad56f033f9270242d63a8ce2aea7bf",
+      "expected": "ef5845787d440e09bcf567cc0a10f1b2a190422474a28cb3dc99c77da09ebdcb",
+      "actual": "ef5845787d440e09bcf567cc0a10f1b2a190422474a28cb3dc99c77da09ebdcb",
+      "match": true
+    },
+    {
+      "name": "201",
+      "mod": "T201",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/T201/Data.lean",
+      "git_blob": "bb159cb83170a48d8ced88ec60f44b00236696ce",
+      "expected": "94137a8e5b3364ff08e511e9b39441bbb5b4ec432ee7bd803048a6ff3b3026de",
+      "actual": "94137a8e5b3364ff08e511e9b39441bbb5b4ec432ee7bd803048a6ff3b3026de",
+      "match": true
+    },
+    {
+      "name": "202",
+      "mod": "T202",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/T202/Data.lean",
+      "git_blob": "7cb93a2a2e5ac442c73e1c6b3ec2fb70fae35235",
+      "expected": "45be729758141e1ed9ee2e0656c7dd25ab3369e0832f8e1b8d67d76596249804",
+      "actual": "45be729758141e1ed9ee2e0656c7dd25ab3369e0832f8e1b8d67d76596249804",
+      "match": true
+    },
+    {
+      "name": "204",
+      "mod": "T204",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/T204/Data.lean",
+      "git_blob": "1db45f1164dca492fb6127d048d27bdd7e47ae1a",
+      "expected": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "actual": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "match": true
+    },
+    {
+      "name": "accurate_262",
+      "mod": "accurate_262",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/accurate_262/Data.lean",
+      "git_blob": "652cb8cba56e06f6f1ddcc05bc0b75c70e9604c1",
+      "expected": "d8f61606fcf608e3e9eeaf24ba5539fa39b9f9f9b9edc68d2b80b6d95c5b6bc3",
+      "actual": "d8f61606fcf608e3e9eeaf24ba5539fa39b9f9f9b9edc68d2b80b6d95c5b6bc3",
+      "match": true
+    },
+    {
+      "name": "accurate",
+      "mod": "accurate",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/accurate/Data.lean",
+      "git_blob": "57ed4bd41da06f374386e59446d6c6bf70d29717",
+      "expected": "2a55b6c6730665e58737d9a10743a8c3a8f02ea4db77a8a658978c8899302690",
+      "actual": "2a55b6c6730665e58737d9a10743a8c3a8f02ea4db77a8a658978c8899302690",
+      "match": true
+    },
+    {
+      "name": "canonical",
+      "mod": "canonical",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/canonical/Data.lean",
+      "git_blob": "4a421a0d274dfcf903a053874f2caaa0aaf34772",
+      "expected": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "actual": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "match": true
+    },
+    {
+      "name": "rational",
+      "mod": "rational",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/rational/Data.lean",
+      "git_blob": "fa551f221307f4f109418753cf71b54138c99de2",
+      "expected": "09da0ba109b9b26540e1d4522ac9e72e8f1fd99e34c691dd238deb545866ab69",
+      "actual": "09da0ba109b9b26540e1d4522ac9e72e8f1fd99e34c691dd238deb545866ab69",
+      "match": true
+    },
+    {
+      "name": "sparse",
+      "mod": "sparse",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/sparse/Data.lean",
+      "git_blob": "390c8aefbf61ff623d7310bdbc04ad0aa5864cb5",
+      "expected": "bb7935692e23ab856cccff5cb192a6bfbb5b9508103ef328d376e555918233bf",
+      "actual": "bb7935692e23ab856cccff5cb192a6bfbb5b9508103ef328d376e555918233bf",
+      "match": true
+    },
+    {
+      "name": "Moran-Schwartz-Yuan",
+      "mod": "Moran_Schwartz_Yuan",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/Moran_Schwartz_Yuan/Data.lean",
+      "git_blob": "e938f37410ca45c92a9de8dbee670ad602965dbd",
+      "expected": "2cf77bd307f8d1ee3e8c43f06fbbf1b090040f2b624ec61522f7f62836ef3439",
+      "actual": "2cf77bd307f8d1ee3e8c43f06fbbf1b090040f2b624ec61522f7f62836ef3439",
+      "match": true
+    }
+  ],
+  "composed": [
+    {
+      "name": "204-16ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/T204_16ALT_composed.lean",
+      "parent": "T204",
+      "git_blob": "6434c6388add68079f9ef550e36ac20cdd2d7963",
+      "map_sha256": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "204-24ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/T204_24ALT_composed.lean",
+      "parent": "T204",
+      "git_blob": "98efe061ca4a18e696750512df7fb47e72e042c9",
+      "map_sha256": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "accurate-ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/accurate_ALT_composed.lean",
+      "parent": "accurate",
+      "git_blob": "8348dcfc4367ea87554c362a192a96219b3e5963",
+      "map_sha256": "2a55b6c6730665e58737d9a10743a8c3a8f02ea4db77a8a658978c8899302690",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "accurate_262-16ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/accurate_262_16ALT_composed.lean",
+      "parent": "accurate_262",
+      "git_blob": "61a0bebea59d11f869504bf59f6d45d9797b1617",
+      "map_sha256": "d8f61606fcf608e3e9eeaf24ba5539fa39b9f9f9b9edc68d2b80b6d95c5b6bc3",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "accurate_262-47ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/accurate_262_47ALT_composed.lean",
+      "parent": "accurate_262",
+      "git_blob": "c3a006a4ec0c9ebe86f5f160a00f0e1d2b079eff",
+      "map_sha256": "d8f61606fcf608e3e9eeaf24ba5539fa39b9f9f9b9edc68d2b80b6d95c5b6bc3",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "canonical-ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/canonical_ALT_composed.lean",
+      "parent": "canonical",
+      "git_blob": "80456ba4d184a8017045b0aca98871b38bf0a7f1",
+      "map_sha256": "428eb52b59ddd046dc7a6ac645bf95481548ca4efe1dad653a2a0b0512f5f2c6",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "rational-ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/rational_ALT_composed.lean",
+      "parent": "rational",
+      "git_blob": "8c0fcf971f37eb2bb91c148cd282d38d0f5a9212",
+      "map_sha256": "09da0ba109b9b26540e1d4522ac9e72e8f1fd99e34c691dd238deb545866ab69",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    },
+    {
+      "name": "sparse-ALT-composed",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/sparse_ALT_composed.lean",
+      "parent": "sparse",
+      "git_blob": "ed33da343a9531a4f83af346e4798a010135",
+      "map_sha256": "bb7935692e23ab856cccff5cb192a6bfbb5b9508103ef328d376e555918233bf",
+      "source_binding": "parent definitional alias or explicit rfl equality; kernel pending"
+    }
+  ],
+  "ambient": {
+    "path": "lean/Brent/Paper2/Archive/Ambient/CatalogueBinding.lean",
+    "git_blob": "521ac8c57f70cb38e9bf0abee3f5ed24341aa3f4",
+    "sha256": "bb7935692e23ab856cccff5cb192a6bfbb5b9508103ef328d376e555918233bf",
+    "corrected_term": 38,
+    "old": [
+      "-1",
+      "-1/4",
+      "1"
+    ],
+    "corrected": [
+      "1",
+      "-1/4",
+      "-1"
+    ],
+    "fix_commit": "bac4a14f15f7fad20d41822d1bc477c07df8ba7d"
+  },
+  "matrix_equalities": 2592,
+  "matrix_coordinates": 41472,
+  "mismatches_after_fix": 0,
+  "lean_kernel_receipt": false
+}

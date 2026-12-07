@@ -1,0 +1,34 @@
+{
+  "branch": "lean/physical-graph-derived-units",
+  "source_tip": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "325a352582a66ce42d444533d8f2314fbc6d5adf",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 14,
+  "file_disposition_counts": {
+    "already_represented_exact": 11,
+    "source_integrated": 3
+  },
+  "evidence_ids": [
+    "014-36",
+    "015-22",
+    "015-23",
+    "015-24",
+    "015-25",
+    "015-26",
+    "015-28",
+    "015-30",
+    "015-32",
+    "016-01",
+    "016-03",
+    "016-16",
+    "016-17",
+    "016-18"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

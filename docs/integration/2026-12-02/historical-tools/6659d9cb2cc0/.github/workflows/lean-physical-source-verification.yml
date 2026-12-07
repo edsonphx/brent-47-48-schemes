@@ -1,0 +1,156 @@
+name: Focused factored graph reflection verification
+
+on:
+  push:
+    branches: ['lean/graph-reflection-verification']
+
+permissions:
+  contents: read
+
+env:
+  CANONICAL_SOURCE: 7407011dced82f324d04754b044752108da56a37
+  CANONICAL_LEAN_TREE: 6867ed4919ccc9c288dc0daaf39013be06c43cea
+
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.groups.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Require the exact canonical Lean sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:lean)" = "$CANONICAL_LEAN_TREE"
+          git diff --exit-code "$CANONICAL_SOURCE" HEAD -- lean
+      - name: Select the factored physical graph reflection
+        id: groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, re, sys
+          root = pathlib.Path.cwd()
+          sys.path.insert(0, str(root / 'lean/ci'))
+          from closure_matrix import Project
+          groups = json.loads((root / 'lean/ci/closure_groups.json').read_text())
+          by_name = {group['name']: group for group in groups}
+          assert len(by_name) == len(groups), 'Duplicate group names'
+          names = ['graph-reflection']
+          selected = [by_name[name] for name in names]
+          expected_queries = [3]
+          expected_unique_queries = [3]
+          expected_modules = [26]
+          project = Project(root)
+          for group, count, unique_count, module_count in zip(selected, expected_queries, expected_unique_queries, expected_modules):
+              assert all(re.fullmatch(r'Brent(?:\.[A-Za-z_][A-Za-z0-9_]*)+', name)
+                         for name in group['targets'])
+              assert all(re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*Audit', name)
+                         for name in group['audits'])
+              assert len(project.closure(group['targets'])) == module_count, (group['name'], module_count)
+              queries = [query for audit in group['audits'] for query in
+                         re.findall(r'^#print axioms (\S+)\s*$',
+                                    project.source(audit).read_text(), re.M)]
+              assert len(queries) == count, (group['name'], len(queries), count)
+              assert len(set(queries)) == unique_count, 'Unexpected unique query count'
+              repeated = {name for name in queries if queries.count(name) > 1}
+              assert not repeated
+          matrix = project.matrix(selected)
+          assert [group['name'] for group in matrix['include']] == names
+          for group in matrix['include']:
+              assert all(re.fullmatch(r'\+Brent(?:\.[A-Za-z_][A-Za-z0-9_]*)+', token)
+                         for token in group['targets'].split())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('matrix=' + json.dumps(matrix, separators=(',', ':')) + '\n')
+          print(json.dumps(matrix, indent=2))
+          PY
+
+  focused:
+    needs: select
+    name: Focused ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Record and verify the exact source and pinned toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p receipts
+          { git rev-parse HEAD; git rev-parse HEAD:lean; uname -a; free -h; df -h; } > receipts/environment.txt
+          test "$(git rev-parse HEAD:lean)" = "$CANONICAL_LEAN_TREE"
+          git diff --exit-code "$CANONICAL_SOURCE" HEAD -- lean
+          test "$(cat lean/lean-toolchain)" = leanprover/lean4:v4.29.1
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/elan.tar.gz
+          sha256sum /tmp/elan.tar.gz > receipts/elan-download.sha256
+          tar -xzf /tmp/elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.29.1 2>&1 | tee receipts/toolchain.log
+      - name: Verify Mathlib and obtain its cache
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version | tee ../receipts/lean-version.txt
+          python3 -c 'from pathlib import Path; assert "version 4.29.1," in Path("../receipts/lean-version.txt").read_text()'
+          lake update 2>&1 | tee ../receipts/lake-update.log
+          cp lake-manifest.json ../receipts/lake-manifest.json
+          python3 -c 'import json; p=[x for x in json.load(open("lake-manifest.json"))["packages"] if x["name"]=="mathlib"]; assert len(p)==1 and p[0]["rev"]=="5e932f97dd25535344f80f9dd8da3aab83df0fe6"'
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          lake exe cache get 2>&1 | tee ../receipts/cache.log
+      - name: Compile every project import required by the selected audits
+        id: compile
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lake build ${{ matrix.targets }} 2>&1 | tee ../receipts/focused-build.log
+      - name: Check each complete transitive axiom receipt
+        if: ${{ !cancelled() && steps.compile.outcome != 'skipped' }}
+        working-directory: lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          failures=0
+          for audit in ${{ matrix.audits }}; do
+            if lake env lean -s 65536 "$audit.lean" 2>&1 | tee "../receipts/$audit.log"; then
+              if ! python3 ci/check_axioms.py "$audit.lean" "../receipts/$audit.log"; then
+                failures=$((failures + 1))
+              fi
+            else
+              failures=$((failures + 1))
+            fi
+          done
+          test "$failures" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: focused-${{ matrix.name }}-receipts
+          path: receipts/
+
+  focused-complete:
+    name: Factored graph reflection verification complete
+    needs: [select, focused]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require success of the selection and every focused group
+        env:
+          SELECTION: ${{ needs.select.result }}
+          FOCUSED: ${{ needs.focused.result }}
+        run: |
+          set -eu
+          test "$SELECTION" = success
+          test "$FOCUSED" = success
+          echo 'The factored graph reflection group passed at this exact checkout.'

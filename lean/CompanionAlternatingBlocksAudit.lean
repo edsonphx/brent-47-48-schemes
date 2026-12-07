@@ -1,0 +1,17 @@
+import Brent.Paper2.Nonlinear.CompanionAlternatingBlocks
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.blockAt_mul_even_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.block_mul_even_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.blockAt_transpose
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.normalizedOdd_diagonal
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.lower_contraction_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.upper_contraction_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.rightForm_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.leftForm_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.weightedForm_even
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.weightedForm_congruence
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.weightedForm_block_skew
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.shift_even
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.shift_block
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.inverse_shift_block_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.CompanionAlternatingBlocks.inverse_shift_block_right

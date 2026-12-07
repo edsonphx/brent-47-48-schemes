@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.ParityEtaCoefficients
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityEtaCoefficients.numerator_diagonal_transform
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityEtaCoefficients.numerator_lower_certificate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityEtaCoefficients.trace_numerator_certificate
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityEtaCoefficients.parityTrace_involution
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityEtaCoefficients.column_transport

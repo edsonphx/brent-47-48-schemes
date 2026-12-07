@@ -1,0 +1,3 @@
+import Brent.Paper2.Archive.Transport.ParserDictionaryCertificate
+#print axioms Brent.Paper2.Archive.ActualTransport.TransportTokenCertificate.polynomial_token_count
+#print axioms Brent.Paper2.Archive.ActualTransport.ParserDictionaryCertificate.dictionary_term_count

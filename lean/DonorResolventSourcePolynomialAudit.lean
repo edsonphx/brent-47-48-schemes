@@ -1,0 +1,12 @@
+import Brent.Paper2.Nonlinear.DonorResolventSourcePolynomial
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.quadratic_product
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.j_evaluation
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.l0_evaluation
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.l1_evaluation
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.l_evaluation
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.constant_product_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.leading_product_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.product_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.weighted_product_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorResolventSourcePolynomial.weighted_word_factor

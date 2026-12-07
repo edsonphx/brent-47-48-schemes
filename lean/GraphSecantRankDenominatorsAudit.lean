@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.GraphSecantRankDenominators
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.second_chord_leading_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.third_chord_leading_ne_of_sample_det_ne_zero

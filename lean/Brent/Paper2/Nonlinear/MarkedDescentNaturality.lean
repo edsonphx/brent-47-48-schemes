@@ -54,6 +54,17 @@ theorem inv_singular {n : Nat} (A : Matrix (Fin n) (Fin n) F)
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
+private theorem matrix4_map
+    (a00 a01 a02 a03 a10 a11 a12 a13
+      a20 a21 a22 a23 a30 a31 a32 a33 : F) :
+    (!![a00,a01,a02,a03; a10,a11,a12,a13;
+        a20,a21,a22,a23; a30,a31,a32,a33] :
+      Matrix (Fin 4) (Fin 4) F).map f =
+      !![f a00,f a01,f a02,f a03; f a10,f a11,f a12,f a13;
+         f a20,f a21,f a22,f a23; f a30,f a31,f a32,f a33] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> rfl
+
 def mapGraph (b : GraphBase F) : GraphBase G :=
   ⟨f b.A,f b.T,f b.s,f b.r,f b.z,f b.y⟩
 
@@ -86,15 +97,19 @@ open PhysicalSource in
 set_option maxHeartbeats 1000000 in
 @[simp] theorem H0_map (b : Base F) :
     (H0 b).map f=H0 (mapPhysical f b) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [H0,mapPhysical,map_ofNat]
+  dsimp only [H0, mapPhysical]
+  rw [matrix4_map]
+  simp only [map_add, map_sub, map_mul, map_neg, map_pow, map_div₀,
+    map_ofNat, map_zero, map_one]
 
 open PhysicalSource in
 set_option maxHeartbeats 1000000 in
 @[simp] theorem H1_map (b : Base F) :
     (H1 b).map f=H1 (mapPhysical f b) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [H1,mapPhysical,map_ofNat]
+  dsimp only [H1, mapPhysical]
+  rw [matrix4_map]
+  simp only [map_add, map_sub, map_mul, map_neg, map_pow, map_div₀,
+    map_ofNat, map_zero, map_one]
 
 open PhysicalSource in
 @[simp] theorem Hpoly_map (b : Base F) (h : Fin 4) :

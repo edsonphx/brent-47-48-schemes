@@ -1,0 +1,15 @@
+import Brent.Paper2.Nonlinear.TangentReferenceNormalization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.normalizedMix_eq
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.normalizedOdd_commute
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.inverse_shift_commute
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.reference_units
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.receiving_shift_unit
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.reference_inverse_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.receiver_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.middle_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.receiver_middle
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.middle_receiver
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.coefficientWord_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.resolved_normalized
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentReferenceNormalization.resolved_coefficient

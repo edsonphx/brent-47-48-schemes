@@ -1,0 +1,3 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorRows.Rows001To008
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalProduct.rows_1_8

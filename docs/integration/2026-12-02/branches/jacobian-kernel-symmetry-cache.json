@@ -1,0 +1,23 @@
+{
+  "branch": "lean/jacobian-kernel-symmetry-cache",
+  "source_tip": "b9b52d62c3dbd15bc9235bb1d968dc9e004e1702",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 3,
+  "file_disposition_counts": {
+    "represented_by_retained_source": 2,
+    "already_represented_exact": 1
+  },
+  "evidence_ids": [
+    "025-28",
+    "025-29",
+    "025-30"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

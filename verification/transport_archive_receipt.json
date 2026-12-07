@@ -1,0 +1,100 @@
+{
+  "scope": "Fresh independent transport regeneration and archive-to-Lean packed payload comparison. Mathematical source candidate; no Lean kernel acceptance.",
+  "input_source_revision": "3419e84d50f84015e403ad15d21d81ea1401aeec",
+  "archive_chain": [
+    {
+      "member": "characteristic-zero/archives/DPS48_ambient_marked_reduction.zip",
+      "sha256": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50"
+    },
+    {
+      "member": "DPS48_ambient_marked_reduction/inputs/ambient-source.zip",
+      "sha256": "a59da6cf61e5e4d5d9feda5395cf30d18a4ae88848fb6fb291299251351915e8"
+    },
+    {
+      "member": "agent_5_cycle_001_ambient_germ_equivalence/cycle120/transport_inputs/core-358-Q.json",
+      "sha256": "9e153f7891fe5bf3f8e61b6b5fe2b7e1d6e08f7cf47150175f68901f2c4d4b19"
+    },
+    {
+      "member": "agent_5_cycle_001_ambient_germ_equivalence/cycle120/transport_inputs/core-transport-pade.json",
+      "sha256": "e4c2fc8807d6266d9c97a92429c7c9ca530492defa3cb47176fc08794d48827c"
+    }
+  ],
+  "lean_packed_blobs": [
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed0.lean",
+      "git_blob_sha": "291851d269de5bf5c31fff2992c004f10c8694ee"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed1.lean",
+      "git_blob_sha": "5ba1ae5ee46cc288655a660bd82fc4fc99232dca"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed2.lean",
+      "git_blob_sha": "181bde063ebdc63469d511443b179d6c774ee380"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed3.lean",
+      "git_blob_sha": "94eab8e5a3796e97a6659e6061b3648986803da9"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed4.lean",
+      "git_blob_sha": "658960c89e1651f8e8b712a3a7559a6cc452e8ac"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed5.lean",
+      "git_blob_sha": "762a2780895b9e759e115dfd75ce3f2108c4dc7d"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed6.lean",
+      "git_blob_sha": "55c849f95e0f5821a3945f39cf76799f60ace9cb"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Packed7.lean",
+      "git_blob_sha": "0333668a1fa5934c29359f0c695022d1a1ae79a0"
+    }
+  ],
+  "decoded_payload": {
+    "bytes": 32892,
+    "lines": 981,
+    "sha256": "34b5dd139af107e3061981a0d5899ba70ebf25d47fecdc5bf53cf0414d668998"
+  },
+  "comparison": [
+    {
+      "group": "scale",
+      "polynomials": 1,
+      "monomials": 27,
+      "sha256": "cd14a5c7d7abd3eb1f80e06a755d0f6cd7317865eed6adbfd7562deeb3b258f1",
+      "digests_agree": true
+    },
+    {
+      "group": "common_denominator",
+      "polynomials": 1,
+      "monomials": 18,
+      "sha256": "d135e8f05292cb8ff47f9c46d7680de57ca2f31c93e7ed941b7eaae3dd0df40d",
+      "digests_agree": true
+    },
+    {
+      "group": "scaled_tensor",
+      "polynomials": 512,
+      "monomials": 13665,
+      "sha256": "0605f3f3f25ae09b85f799478324e80ffce108b245f26cafe7c09ac4e589924a",
+      "digests_agree": true
+    },
+    {
+      "group": "cleared_coefficients",
+      "polynomials": 198,
+      "monomials": 3103,
+      "sha256": "c6664b08b5fb6e6dcc4ab9d855f859c26a6fe293bbca5318ced6187542e8cbc2",
+      "digests_agree": true
+    }
+  ],
+  "fresh_exact_differential_identities": 512,
+  "marked_scale": 1,
+  "marked_common_denominator": -8,
+  "method": "Original ZIP members extracted and evaluated using fresh SymPy QQ sparse polynomial arithmetic. Independently decoded retrieved Lean Git blobs using JavaScript BigInt sparse polynomial arithmetic and compared canonical SHA-256 digests. The independent original-input calculation regenerated all 512 differential identities without executing archived verifier code.",
+  "reproducibility_script": "verification/verify_transport_archive.py",
+  "script_execution_scope": "The original archive and Lean expansion phases were executed separately; the newly consolidated script, including additional direct cross-multiplication checks, has not yet been executed as a single invocation.",
+  "lean_source": "lean/Brent/Paper2/Archive/Transport/PublishedSource.lean",
+  "lean_audit": "lean/PublicationProvenanceAudit.lean",
+  "lean_kernel_receipt": false
+}

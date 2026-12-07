@@ -1,0 +1,6 @@
+import Brent.Paper2.SymmetryClassification.Classification
+#print axioms Brent.Paper2.SymmetryClassification.rawEquivalent_traceValues
+#print axioms Brent.Paper2.SymmetryClassification.reverse_traceValues
+#print axioms Brent.Paper2.SymmetryClassification.hasB_of_packed
+#print axioms Brent.Paper2.SymmetryClassification.four_class_classification
+#print axioms Brent.Paper2.SymmetryClassification.class_sizes

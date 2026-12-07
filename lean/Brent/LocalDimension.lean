@@ -12,6 +12,21 @@ theorem quotient_dimension_of_le_nilradical {A : Type*} [CommRing A]
       map_rel_iff' := Ideal.comap_le_comap_iff_of_surjective _ Ideal.Quotient.mk_surjective .. }
   exact Order.krullDim_eq_of_orderIso e
 
+/-- Nakayama upgrades containment modulo the next power of the maximal ideal. -/
+theorem maximalIdeal_pow_le_of_le_sup_pow_succ
+    {A : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    (I : Ideal A) (d : ℕ)
+    (h : (IsLocalRing.maximalIdeal A) ^ d ≤
+      I ⊔ (IsLocalRing.maximalIdeal A) ^ (d + 1)) :
+    (IsLocalRing.maximalIdeal A) ^ d ≤ I := by
+  let m := IsLocalRing.maximalIdeal A
+  apply Submodule.le_of_le_smul_of_le_jacobson_bot
+    (IsNoetherian.noetherian (m ^ d : Ideal A))
+    (I := m) (N := I) (N' := (m ^ d : Ideal A))
+  · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+  · rw [Ideal.smul_eq_mul, ← pow_succ']
+    exact h
+
 /-- A finite-order certificate for a system of parameters. If generators in the
 maximal ideal kill one full order modulo the following order, Nakayama upgrades
 the finite check to containment of a power, and the height theorem bounds the
@@ -26,13 +41,7 @@ theorem localDimension_le_of_power_le_span_sup_pow
   let m := IsLocalRing.maximalIdeal A
   let I := Ideal.span (Set.range f)
   have hI : I ≤ m := Ideal.span_le.mpr (Set.range_subset_iff.mpr hf)
-  have hpow : m ^ d ≤ I := by
-    apply Submodule.le_of_le_smul_of_le_jacobson_bot
-      (IsNoetherian.noetherian (m ^ d : Ideal A))
-      (I := m) (N := I) (N' := (m ^ d : Ideal A))
-    · rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-    · rw [Ideal.smul_eq_mul, ← pow_succ']
-      exact h
+  have hpow : m ^ d ≤ I := maximalIdeal_pow_le_of_le_sup_pow_succ I d h
   have hrad : I.radical = m := by
     apply le_antisymm
     · exact (Ideal.radical_mono hI).trans_eq (Ideal.IsPrime.radical (inferInstance : m.IsPrime))

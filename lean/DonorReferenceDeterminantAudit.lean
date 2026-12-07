@@ -1,0 +1,20 @@
+import Brent.Paper2.Nonlinear.DonorReferenceDeterminant
+
+#print axioms Brent.Paper2.Nonlinear.WeightedDiagonalDeterminant.det_shifted
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.diagonal_sum
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_pair_zero_one
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_pair_zero_two
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_pair_zero_three
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_pair_one_two
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_pair_one_three
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_pair_two_three
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_triple_omit_zero
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_triple_omit_one
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_triple_omit_two
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.minor_triple_omit_three
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceMinors.reference_det_zero
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceDeterminant.shifted_difference
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceDeterminant.linear_coefficient_actual
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceDeterminant.constant_coefficient_actual
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceDeterminant.reference_factor
+#print axioms Brent.Paper2.Nonlinear.DonorReferenceDeterminant.reference_det_flip

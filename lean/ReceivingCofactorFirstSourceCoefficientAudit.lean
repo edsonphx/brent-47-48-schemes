@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorFirstSourceCoefficient
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePolynomial.cofactor03_source_coefficient_5_6

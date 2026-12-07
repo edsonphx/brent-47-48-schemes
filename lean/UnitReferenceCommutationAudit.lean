@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.UnitReferenceCommutation
+
+#print axioms Brent.Paper2.Nonlinear.UnitReferenceCommutation.rebase_weighted_triple

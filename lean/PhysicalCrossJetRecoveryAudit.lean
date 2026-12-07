@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.PhysicalCrossJetRecovery
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalCrossJetRecovery.actual_physical_cross
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalCrossJetRecovery.actual_pencil_cross
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalCrossJetRecovery.actual_pencils_commute

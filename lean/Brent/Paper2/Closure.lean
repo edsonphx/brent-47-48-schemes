@@ -1,6 +1,7 @@
+import Brent.Paper2.UnitDeterminantCancellation
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.RingTheory.Ideal.BigOperators
 import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Tactic
 
 /-! Exact ideal elimination and divided residual closure.
 These lemmas are all-orders statements in the given ring. A Jacobian rank
@@ -21,16 +22,6 @@ theorem matrix_combination_mem {ι κ : Type*} [Fintype κ]
     (hv : ∀ k, v k ∈ I) (i : ι) : M.mulVec v i ∈ I := by
   simp only [Matrix.mulVec,dotProduct]
   exact Ideal.sum_mem _ fun j _ => Ideal.mul_mem_left _ _ (hv j)
-
-theorem mulVec_zero_of_unit_det {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (M : Matrix ι ι R) (hdet : IsUnit M.det) (v : ι → R)
-    (h : M.mulVec v = 0) : v = 0 := by
-  obtain ⟨u,hu⟩ := (Matrix.isUnit_iff_isUnit_det M).mpr hdet
-  have hleft : (↑u⁻¹ : Matrix ι ι R)*M = 1 := by rw [← hu]; simp
-  have h' := congrArg (fun w : ι → R => (↑u⁻¹ : Matrix ι ι R).mulVec w) h
-  dsimp only at h'
-  rw [Matrix.mulVec_mulVec,hleft,Matrix.one_mulVec,Matrix.mulVec_zero] at h'
-  exact h'
 
 /-- A unit projected normal matrix eliminates the normal variables in the
 actual residual ideal, over a ring rather than merely its residue field. -/

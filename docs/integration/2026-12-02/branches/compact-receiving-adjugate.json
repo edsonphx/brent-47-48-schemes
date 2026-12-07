@@ -1,0 +1,39 @@
+{
+  "branch": "lean/compact-receiving-adjugate",
+  "source_tip": "a9403d05c4a13badb33ecf628eca2cdff2afc030",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 18,
+  "file_disposition_counts": {
+    "already_represented_exact": 16,
+    "represented_by_retained_source": 1,
+    "source_integrated": 1
+  },
+  "evidence_ids": [
+    "013-06",
+    "013-07",
+    "013-08",
+    "013-09",
+    "013-10",
+    "013-11",
+    "013-12",
+    "013-13",
+    "013-14",
+    "013-15",
+    "013-16",
+    "013-17",
+    "013-18",
+    "013-19",
+    "013-20",
+    "013-21",
+    "013-22",
+    "013-23"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

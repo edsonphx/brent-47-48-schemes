@@ -1,0 +1,16 @@
+import Brent.Paper2.Nonlinear.ActualGraphCrossClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.CrossJetWeightedRows.interior_weighted_divisibility
+#print axioms Brent.Paper2.Nonlinear.Receiving.CrossJetWeightedRows.weighted_derivative_divisibility
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphCrossClosure.actual_rank_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphCrossClosure.actual_cross_zeros
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphCrossClosure.actual_square_second
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DerivativeClosure.graph_oddSlice_weighted_rows
+#print axioms Brent.Paper2.Nonlinear.Receiving.DerivativeClosure.graph_archive_normalization
+#print axioms Brent.Paper2.Nonlinear.Receiving.CrossRigidity.commonPoly_zero_of_graph_rank_and_binding
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentFinal.cross_normalization
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentFinal.normalized_pencil_identities
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentFinal.normalized_triple_binding
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentFinal.original_cross_of_normalized
+#print axioms Brent.Paper2.Nonlinear.MarkedDescentFinal.original_cross_of_reduced

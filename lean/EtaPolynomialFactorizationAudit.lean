@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.EtaPolynomialFactorization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaPolynomialFactorization.f10_factorization
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaPolynomialFactorization.f16_factorization
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaPolynomialFactorization.f17_factorization
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaPolynomialFactorization.f18_factorization
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaPolynomialFactorization.etaDen_factorization

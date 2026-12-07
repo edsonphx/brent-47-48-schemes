@@ -1,0 +1,1240 @@
+{
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "records": [
+    {
+      "id": "005-00",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/CertifiedInverse.lean",
+        "commit": "1989e73d1346fbb24e86f546fe1327984349b81f",
+        "blob": "59f73049d3e7344d5d046f786e4d08ec16a5239a"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/CertifiedInverse.lean",
+          "commit": "1989e73d1346fbb24e86f546fe1327984349b81f",
+          "blob": "59f73049d3e7344d5d046f786e4d08ec16a5239a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/CertifiedInverse.lean",
+        "commit": "1989e73d1346fbb24e86f546fe1327984349b81f",
+        "blob": "59f73049d3e7344d5d046f786e4d08ec16a5239a"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-01",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/CoefficientMatrix.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "d5a6603cdb4517f6e99ccfc7da87f114b3a1ac5b"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/CoefficientMatrix.lean",
+          "commit": "40318d8c160ece23a11dfc3b479fb72f8da339b1",
+          "blob": "d5a6603cdb4517f6e99ccfc7da87f114b3a1ac5b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/CoefficientMatrix.lean",
+        "commit": "40318d8c160ece23a11dfc3b479fb72f8da339b1",
+        "blob": "d5a6603cdb4517f6e99ccfc7da87f114b3a1ac5b"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-02",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/CommutatorVariation.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "e3432acec13c61ada5841e58ec7bd7bab091fd42"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/CommutatorVariation.lean",
+          "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+          "blob": "e3432acec13c61ada5841e58ec7bd7bab091fd42",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/CommutatorVariation.lean",
+        "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+        "blob": "e3432acec13c61ada5841e58ec7bd7bab091fd42"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-03",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationBlocks.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "936bd0d8ae1a2d1b26cedad8bf2a7d6eb16d102a"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationBlocks.lean",
+          "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+          "blob": "936bd0d8ae1a2d1b26cedad8bf2a7d6eb16d102a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationBlocks.lean",
+        "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+        "blob": "936bd0d8ae1a2d1b26cedad8bf2a7d6eb16d102a"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-04",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationInvariant.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "b47efc072c27e68e0c296b7fd92ea146c116c427"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationInvariant.lean",
+          "commit": "a07994c808a6a9959d8a89060efc52b0bb92b567",
+          "blob": "b47efc072c27e68e0c296b7fd92ea146c116c427",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationInvariant.lean",
+        "commit": "a07994c808a6a9959d8a89060efc52b0bb92b567",
+        "blob": "b47efc072c27e68e0c296b7fd92ea146c116c427"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-05",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationMatrixStep.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "5d31338beca18b9bc1f49636d4e4370742fbe9d8"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationMatrixStep.lean",
+          "commit": "0d80a9859b17efd93c4e4d209580ba2e93ec5ad8",
+          "blob": "5d31338beca18b9bc1f49636d4e4370742fbe9d8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationMatrixStep.lean",
+        "commit": "0d80a9859b17efd93c4e4d209580ba2e93ec5ad8",
+        "blob": "5d31338beca18b9bc1f49636d4e4370742fbe9d8"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-06",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationPreparation.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "a22df87112ab2a90b3ae6247d10c166b53d14519"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationPreparation.lean",
+          "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+          "blob": "a22df87112ab2a90b3ae6247d10c166b53d14519",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationPreparation.lean",
+        "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+        "blob": "a22df87112ab2a90b3ae6247d10c166b53d14519"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-07",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationRowEntries.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "67ba106a5db3756d90048831ba76a89d08f892a1"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationRowEntries.lean",
+          "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+          "blob": "67ba106a5db3756d90048831ba76a89d08f892a1",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationRowEntries.lean",
+        "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+        "blob": "67ba106a5db3756d90048831ba76a89d08f892a1"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-08",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationRows.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "3afa568f0c65fbc83139a7040ba5c7f2f9ae681e"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationRows.lean",
+          "commit": "8de28b703ffcf68a97701705a2713c1020344bce",
+          "blob": "3afa568f0c65fbc83139a7040ba5c7f2f9ae681e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationRows.lean",
+        "commit": "8de28b703ffcf68a97701705a2713c1020344bce",
+        "blob": "3afa568f0c65fbc83139a7040ba5c7f2f9ae681e"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-09",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationShape.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "f696f01254405d0f29ecdb6eb85dbe101b75e2f0"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationShape.lean",
+          "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+          "blob": "f696f01254405d0f29ecdb6eb85dbe101b75e2f0",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationShape.lean",
+        "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+        "blob": "f696f01254405d0f29ecdb6eb85dbe101b75e2f0"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-10",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationStages.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "2f0cc9bf1a1b2de05c63a41c62ee8905c7357b2a"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianEliminationStages.lean",
+          "commit": "fc0da56de981668bd8f1373d689c44f8ddd1dccc",
+          "blob": "2f0cc9bf1a1b2de05c63a41c62ee8905c7357b2a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianEliminationStages.lean",
+        "commit": "fc0da56de981668bd8f1373d689c44f8ddd1dccc",
+        "blob": "2f0cc9bf1a1b2de05c63a41c62ee8905c7357b2a"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-11",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianInputOutputRows.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "cbec37542e782b2f41a39a577a994dbc45c13bd2"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianInputOutputRows.lean",
+          "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+          "blob": "cbec37542e782b2f41a39a577a994dbc45c13bd2",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianInputOutputRows.lean",
+        "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+        "blob": "cbec37542e782b2f41a39a577a994dbc45c13bd2"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-12",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianInverseCorrectness.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "e37e94bbd1542e36416f8e45f8f31008c39df643"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianInverseCorrectness.lean",
+          "commit": "0d80a9859b17efd93c4e4d209580ba2e93ec5ad8",
+          "blob": "e37e94bbd1542e36416f8e45f8f31008c39df643",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianInverseCorrectness.lean",
+        "commit": "0d80a9859b17efd93c4e4d209580ba2e93ec5ad8",
+        "blob": "e37e94bbd1542e36416f8e45f8f31008c39df643"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-13",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianInverseProgram.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "1f950f1df0f5522df5fd36272b3f60887d0873a2"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianInverseProgram.lean",
+          "commit": "fc0da56de981668bd8f1373d689c44f8ddd1dccc",
+          "blob": "1f950f1df0f5522df5fd36272b3f60887d0873a2",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianInverseProgram.lean",
+        "commit": "fc0da56de981668bd8f1373d689c44f8ddd1dccc",
+        "blob": "1f950f1df0f5522df5fd36272b3f60887d0873a2"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-14",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GaussianPivotNormalization.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "f990ac6a0723974d5d94f1f703165875ce415f5c"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GaussianPivotNormalization.lean",
+          "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+          "blob": "f990ac6a0723974d5d94f1f703165875ce415f5c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GaussianPivotNormalization.lean",
+        "commit": "64ef98d6548cb195a168330754be9f9f3b042c72",
+        "blob": "f990ac6a0723974d5d94f1f703165875ce415f5c"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-15",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/GroupBinding.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "e47f91f4c32955077b2969b1c75f3faae3d998a7"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/GroupBinding.lean",
+          "commit": "f77dd7686680544fc1fe9908b7c236ba5d7da27f",
+          "blob": "e47f91f4c32955077b2969b1c75f3faae3d998a7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/GroupBinding.lean",
+        "commit": "f77dd7686680544fc1fe9908b7c236ba5d7da27f",
+        "blob": "e47f91f4c32955077b2969b1c75f3faae3d998a7"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-16",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/InverseReplay.lean",
+        "commit": "c673efc8802fdea9dd7fe12babfaeb595bc3ee5d",
+        "blob": "e79dfc70ce7429e03e018813fe33d8edb52cfc49"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/InverseReplay.lean",
+          "commit": "fc0da56de981668bd8f1373d689c44f8ddd1dccc",
+          "blob": "e79dfc70ce7429e03e018813fe33d8edb52cfc49",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/InverseReplay.lean",
+        "commit": "fc0da56de981668bd8f1373d689c44f8ddd1dccc",
+        "blob": "e79dfc70ce7429e03e018813fe33d8edb52cfc49"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-17",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/LinearOperators.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "bff67aa01508465ae6d180c8ad884c500d43c1ba"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/LinearOperators.lean",
+          "commit": "7dd1344bfb5d47c7d06d460e5a9f3cde9edc0d4a",
+          "blob": "bff67aa01508465ae6d180c8ad884c500d43c1ba",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/LinearOperators.lean",
+        "commit": "7dd1344bfb5d47c7d06d460e5a9f3cde9edc0d4a",
+        "blob": "bff67aa01508465ae6d180c8ad884c500d43c1ba"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-18",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/MixedStack.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "6a58477cec820c29509e24d3d7c669193163494d"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/MixedStack.lean",
+          "commit": "14493dccae6e0d3c4d9a4bdd17518a1a56136c0b",
+          "blob": "6a58477cec820c29509e24d3d7c669193163494d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/MixedStack.lean",
+        "commit": "14493dccae6e0d3c4d9a4bdd17518a1a56136c0b",
+        "blob": "6a58477cec820c29509e24d3d7c669193163494d"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-19",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ModularMinor.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "d26abd815e82fb3a2af75b4080ccdebbc36fd033"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ModularMinor.lean",
+          "commit": "8c6b11dcfa47240d19c1423d19e38efe4499c54a",
+          "blob": "d26abd815e82fb3a2af75b4080ccdebbc36fd033",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/ModularMinor.lean",
+        "commit": "8c6b11dcfa47240d19c1423d19e38efe4499c54a",
+        "blob": "d26abd815e82fb3a2af75b4080ccdebbc36fd033"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-20",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/NormalizedTotal.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "6be050bcd8b5a0321eaa9dc0cb4abb3e1fb103c9"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/NormalizedTotal.lean",
+          "commit": "4425bda80efcc250bd01daa7e607fecd1b80b9ba",
+          "blob": "6be050bcd8b5a0321eaa9dc0cb4abb3e1fb103c9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/NormalizedTotal.lean",
+        "commit": "4425bda80efcc250bd01daa7e607fecd1b80b9ba",
+        "blob": "6be050bcd8b5a0321eaa9dc0cb4abb3e1fb103c9"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-21",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/OmissionClosure.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "122449e67f95c8e06664eede53236b3a9ea83729"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/OmissionClosure.lean",
+          "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+          "blob": "122449e67f95c8e06664eede53236b3a9ea83729",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/OmissionClosure.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "122449e67f95c8e06664eede53236b3a9ea83729"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-22",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/Pullback.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "ca9bb49f1763488ccc380fdaaebf7ed6cbc2ee76"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/Pullback.lean",
+          "commit": "e96791421ee517a83b5e3991ee44ed812adea1ab",
+          "blob": "ca9bb49f1763488ccc380fdaaebf7ed6cbc2ee76",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/Pullback.lean",
+        "commit": "e96791421ee517a83b5e3991ee44ed812adea1ab",
+        "blob": "ca9bb49f1763488ccc380fdaaebf7ed6cbc2ee76"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-23",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/RationalReduction.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "f45cda80cf24003a350b22dd51d627c687443593"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/RationalReduction.lean",
+          "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+          "blob": "f45cda80cf24003a350b22dd51d627c687443593",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/RationalReduction.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "f45cda80cf24003a350b22dd51d627c687443593"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-24",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/UnitMinor.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "aa4d92018d22a84618afe41adf79d3a4265a75bc"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/UnitMinor.lean",
+          "commit": "db2336c403faa73176013377b4005a42e88bec31",
+          "blob": "aa4d92018d22a84618afe41adf79d3a4265a75bc",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Residual/UnitMinor.lean",
+        "commit": "db2336c403faa73176013377b4005a42e88bec31",
+        "blob": "aa4d92018d22a84618afe41adf79d3a4265a75bc"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-25",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/AdicNewton.lean",
+        "commit": "b4a8bda0dd8f22f72fe2480e0a73b7f7d19b2fb3",
+        "blob": "88a1c1e1a83eb498d251b901cb1ffc4577b58c48"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/AdicNewton.lean",
+          "commit": "d73617dac5dce34e3a07f84c2aa245aeee39551a",
+          "blob": "88a1c1e1a83eb498d251b901cb1ffc4577b58c48",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/AdicNewton.lean",
+        "commit": "d73617dac5dce34e3a07f84c2aa245aeee39551a",
+        "blob": "88a1c1e1a83eb498d251b901cb1ffc4577b58c48"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-26",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/AdicRoot.lean",
+        "commit": "b4a8bda0dd8f22f72fe2480e0a73b7f7d19b2fb3",
+        "blob": "6fb251eae064aa96944855a36039c4bfd7d4a0fa"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/AdicRoot.lean",
+          "commit": "d73617dac5dce34e3a07f84c2aa245aeee39551a",
+          "blob": "6fb251eae064aa96944855a36039c4bfd7d4a0fa",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/AdicRoot.lean",
+        "commit": "d73617dac5dce34e3a07f84c2aa245aeee39551a",
+        "blob": "6fb251eae064aa96944855a36039c4bfd7d4a0fa"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-27",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/BlockDilation.lean",
+        "commit": "111081c45b74ed68758d0d0089e539e581080cb6",
+        "blob": "108ce21d5cc245a1943e5119fb2cdbae788187b9"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/BlockDilation.lean",
+          "commit": "50b3c09825778a0130be53c62e49b4c4156f93b9",
+          "blob": "d01d83a359197e305cce95d147436bf72ddb5442",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-28",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/CharpolyLift.lean",
+        "commit": "34ef39c9ae8ac26adf5988987c23c21140a1e64e",
+        "blob": "89054b031b304868680fc775b355c83a3b0a9f90"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/CharpolyLift.lean",
+          "commit": "67e5aa8780c48ca419b4e6b79751b06bf39c24b4",
+          "blob": "89054b031b304868680fc775b355c83a3b0a9f90",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/CharpolyLift.lean",
+        "commit": "67e5aa8780c48ca419b4e6b79751b06bf39c24b4",
+        "blob": "89054b031b304868680fc775b355c83a3b0a9f90"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-29",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/CoefficientDescent.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "a5b78f373ea756e41534f486889275394c311b65"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/CoefficientDescent.lean",
+          "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+          "blob": "a5b78f373ea756e41534f486889275394c311b65",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/CoefficientDescent.lean",
+        "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+        "blob": "a5b78f373ea756e41534f486889275394c311b65"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-30",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/CompleteEigenframe.lean",
+        "commit": "34ef39c9ae8ac26adf5988987c23c21140a1e64e",
+        "blob": "3e104aa34ae8b8c470fb3fa68c0722b74e92d152"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/CompleteEigenframe.lean",
+          "commit": "044664abd5f96e5cba4e4f1431f4e45da333402d",
+          "blob": "3e104aa34ae8b8c470fb3fa68c0722b74e92d152",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/CompleteEigenframe.lean",
+        "commit": "044664abd5f96e5cba4e4f1431f4e45da333402d",
+        "blob": "3e104aa34ae8b8c470fb3fa68c0722b74e92d152"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-31",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/Eigenframe.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "2544b8ea8251826ced9e1d50a7698ccba82b6f46"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/Eigenframe.lean",
+          "commit": "c95472257d7be745342520500fbc35fa098f1bb2",
+          "blob": "2544b8ea8251826ced9e1d50a7698ccba82b6f46",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/Eigenframe.lean",
+        "commit": "c95472257d7be745342520500fbc35fa098f1bb2",
+        "blob": "2544b8ea8251826ced9e1d50a7698ccba82b6f46"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-32",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/GraphComplement.lean",
+        "commit": "8fef149e62ada90b4baf74b9539ceefa5bb09354",
+        "blob": "81c363b44029c3f4d7fa77061205b6438cb8db62"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/GraphComplement.lean",
+          "commit": "5e54cb0b65ce96f679e2e30ec07387c35c9ff3ab",
+          "blob": "81c363b44029c3f4d7fa77061205b6438cb8db62",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/GraphComplement.lean",
+        "commit": "5e54cb0b65ce96f679e2e30ec07387c35c9ff3ab",
+        "blob": "81c363b44029c3f4d7fa77061205b6438cb8db62"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-33",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/GraphOperators.lean",
+        "commit": "164d068a79634161b5348254fd2630a1fb50c168",
+        "blob": "f72e20d790025e42ec3081b9f763457e219ab787"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/GraphOperators.lean",
+          "commit": "a0b88dcaffc672420aab8d1b5c9172d186d41a15",
+          "blob": "f72e20d790025e42ec3081b9f763457e219ab787",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/GraphOperators.lean",
+        "commit": "a0b88dcaffc672420aab8d1b5c9172d186d41a15",
+        "blob": "f72e20d790025e42ec3081b9f763457e219ab787"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-34",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/GraphTransport.lean",
+        "commit": "164d068a79634161b5348254fd2630a1fb50c168",
+        "blob": "18e786da8eb860b31e5dec9212f1a2c0a9065257"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/GraphTransport.lean",
+          "commit": "b28527a4e6a2e33e7a73e30ba5bcfd4ba9501cb8",
+          "blob": "18e786da8eb860b31e5dec9212f1a2c0a9065257",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/GraphTransport.lean",
+        "commit": "b28527a4e6a2e33e7a73e30ba5bcfd4ba9501cb8",
+        "blob": "18e786da8eb860b31e5dec9212f1a2c0a9065257"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-35",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/HenselStep.lean",
+        "commit": "b4a8bda0dd8f22f72fe2480e0a73b7f7d19b2fb3",
+        "blob": "df8c39933e4762650ec7a5bd97d1ac81b2505899"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/HenselStep.lean",
+          "commit": "cde0c030094aee32a7813c3adba933b4f1323375",
+          "blob": "df8c39933e4762650ec7a5bd97d1ac81b2505899",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/HenselStep.lean",
+        "commit": "cde0c030094aee32a7813c3adba933b4f1323375",
+        "blob": "df8c39933e4762650ec7a5bd97d1ac81b2505899"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-36",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/InvariantGraph.lean",
+        "commit": "164d068a79634161b5348254fd2630a1fb50c168",
+        "blob": "989d789b83b46680c03ca712ef6d387aee707834"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/InvariantGraph.lean",
+          "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+          "blob": "989d789b83b46680c03ca712ef6d387aee707834",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/InvariantGraph.lean",
+        "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+        "blob": "989d789b83b46680c03ca712ef6d387aee707834"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-37",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/JointProjectors.lean",
+        "commit": "b4a8bda0dd8f22f72fe2480e0a73b7f7d19b2fb3",
+        "blob": "73b5421c5cf9789bd82db55be890548efc229165"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/JointProjectors.lean",
+          "commit": "d73617dac5dce34e3a07f84c2aa245aeee39551a",
+          "blob": "73b5421c5cf9789bd82db55be890548efc229165",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/JointProjectors.lean",
+        "commit": "d73617dac5dce34e3a07f84c2aa245aeee39551a",
+        "blob": "73b5421c5cf9789bd82db55be890548efc229165"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-38",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/MatrixPolynomial.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "74d4e08d24dce2373899f00a11fe5a5bb0cf2278"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/MatrixPolynomial.lean",
+          "commit": "c95472257d7be745342520500fbc35fa098f1bb2",
+          "blob": "74d4e08d24dce2373899f00a11fe5a5bb0cf2278",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/MatrixPolynomial.lean",
+        "commit": "c95472257d7be745342520500fbc35fa098f1bb2",
+        "blob": "74d4e08d24dce2373899f00a11fe5a5bb0cf2278"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-39",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/OrderedRootLift.lean",
+        "commit": "34ef39c9ae8ac26adf5988987c23c21140a1e64e",
+        "blob": "da34ef3b837b6907e3e8a396523321aa77b2b024"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/OrderedRootLift.lean",
+          "commit": "67e5aa8780c48ca419b4e6b79751b06bf39c24b4",
+          "blob": "da34ef3b837b6907e3e8a396523321aa77b2b024",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/OrderedRootLift.lean",
+        "commit": "67e5aa8780c48ca419b4e6b79751b06bf39c24b4",
+        "blob": "da34ef3b837b6907e3e8a396523321aa77b2b024"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-40",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/PairedFrames.lean",
+        "commit": "20f352b588fcd09bd7880c1bde4be321eb5a39c6",
+        "blob": "cd83fa9d200cf1859bc021939e1df7228aabe97f"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/PairedFrames.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ccb88d6468884d4c163795a90d811a4739cc7e36",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/PairedFrames.lean",
+        "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+        "blob": "cd83fa9d200cf1859bc021939e1df7228aabe97f"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-41",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/PolynomialCongruence.lean",
+        "commit": "b4a8bda0dd8f22f72fe2480e0a73b7f7d19b2fb3",
+        "blob": "e8f6bfaced8b9baaa9e7589e3c0496368241e3b0"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/PolynomialCongruence.lean",
+          "commit": "8fe97b7d70995014f86f4b401d05fa9dbf0d56b8",
+          "blob": "e8f6bfaced8b9baaa9e7589e3c0496368241e3b0",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/PolynomialCongruence.lean",
+        "commit": "8fe97b7d70995014f86f4b401d05fa9dbf0d56b8",
+        "blob": "e8f6bfaced8b9baaa9e7589e3c0496368241e3b0"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-42",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/ProjectorReduction.lean",
+        "commit": "d8b0993a2c27a9f45d9662b14a24a0297f944a8f",
+        "blob": "32b6ca3ef13e00f33f4ca44dbe7f8c492419615d"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/ProjectorReduction.lean",
+          "commit": "b28527a4e6a2e33e7a73e30ba5bcfd4ba9501cb8",
+          "blob": "32b6ca3ef13e00f33f4ca44dbe7f8c492419615d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/ProjectorReduction.lean",
+        "commit": "b28527a4e6a2e33e7a73e30ba5bcfd4ba9501cb8",
+        "blob": "32b6ca3ef13e00f33f4ca44dbe7f8c492419615d"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-43",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/ProjectorTransport.lean",
+        "commit": "7af2ad2c11e6476c64b6f4cf0ee0c0b3f595d0f2",
+        "blob": "84bd31eebd2090e78c59c7845b4cfaee7dbcce6a"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/ProjectorTransport.lean",
+          "commit": "8b7f93040e90170392dc94509adba592e1774b17",
+          "blob": "84bd31eebd2090e78c59c7845b4cfaee7dbcce6a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/ProjectorTransport.lean",
+        "commit": "8b7f93040e90170392dc94509adba592e1774b17",
+        "blob": "84bd31eebd2090e78c59c7845b4cfaee7dbcce6a"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-44",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/Projectors.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "e5fc07a1e0e51f414d1d29e7678681ccdc28fd92"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/Projectors.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "10aae511b8e0f72b303206c8682b4be9a475f4b4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/Projectors.lean",
+        "commit": "e92f0ae64bda63f3505ec03390e019c77d9a39b0",
+        "blob": "e5fc07a1e0e51f414d1d29e7678681ccdc28fd92"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-45",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/Recovery.lean",
+        "commit": "111081c45b74ed68758d0d0089e539e581080cb6",
+        "blob": "59b3b5c358cfa655c6c6de2ad6692131e02658f4"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/Recovery.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "b7130f065481eb0c5b097fb9551373fab958b39b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/Recovery.lean",
+        "commit": "058dff424e1604a6d8f079323372907492a7a9ce",
+        "blob": "59b3b5c358cfa655c6c6de2ad6692131e02658f4"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-46",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/ReferenceFrame.lean",
+        "commit": "8e65e1379eef3664944918f28ad2bdacb890d0c3",
+        "blob": "f9702b0339e73e11a952c79f906e91d44357c706"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/ReferenceFrame.lean",
+          "commit": "4388bb5ded478a3b0da24d979c6d52f964638f98",
+          "blob": "a46d3edf2239187f97d16a6c880d6ace9c273dea",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-47",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/Riccati.lean",
+        "commit": "e008cfe7bcc4040d3d884f293705f85b07618896",
+        "blob": "14d687ff02f30cfb98bdbf7f69018f72480833dd"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/Riccati.lean",
+          "commit": "a9ce9ab1def7ef09297fb5ce4f066178b29b849f",
+          "blob": "4f5e7a57f60040401cec7e191c445e5f944a6e51",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-48",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/RiccatiExact.lean",
+        "commit": "164d068a79634161b5348254fd2630a1fb50c168",
+        "blob": "584739f9ad5306567cea6630f6c15b614ff0e24d"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/RiccatiExact.lean",
+          "commit": "b28527a4e6a2e33e7a73e30ba5bcfd4ba9501cb8",
+          "blob": "584739f9ad5306567cea6630f6c15b614ff0e24d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/RiccatiExact.lean",
+        "commit": "b28527a4e6a2e33e7a73e30ba5bcfd4ba9501cb8",
+        "blob": "584739f9ad5306567cea6630f6c15b614ff0e24d"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "005-49",
+      "source": {
+        "file": "lean/Brent/Paper2/Spectral/RootPolynomial.lean",
+        "commit": "111081c45b74ed68758d0d0089e539e581080cb6",
+        "blob": "dd14b3576c1974232c379e3449eee00e525de0dc"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Spectral/RootPolynomial.lean",
+          "commit": "8c6b11dcfa47240d19c1423d19e38efe4499c54a",
+          "blob": "dd14b3576c1974232c379e3449eee00e525de0dc",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Spectral/RootPolynomial.lean",
+        "commit": "8c6b11dcfa47240d19c1423d19e38efe4499c54a",
+        "blob": "dd14b3576c1974232c379e3449eee00e525de0dc"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    }
+  ]
+}

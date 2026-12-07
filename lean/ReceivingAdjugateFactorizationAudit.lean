@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.ReceivingAdjugateFactorization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingAdjugateFactorization.graph_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingAdjugateFactorization.constant_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingAdjugateFactorization.linear_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingAdjugateFactorization.unshifted_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingAdjugateFactorization.coefficient_factor

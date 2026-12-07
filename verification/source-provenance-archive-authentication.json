@@ -1,0 +1,98 @@
+{
+  "scope": "Fresh offline SHA-256 verification of original archive bytes from the recovered definitive publication bundle; prior staged execution logs authenticated but not rerun; no Lean kernel acceptance.",
+  "bundle": {
+    "filename": "Brent_47_48_publication_definitive.zip",
+    "sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+    "manifest_entries_verified": 240
+  },
+  "pinned_manifest": {
+    "git_blob": "1aa987a1142119097e8329511cbf40f8e424d379",
+    "sha256": "b3161d568c5f5b81939800fdc803ba031777863f95912e00b24be6b654f43605"
+  },
+  "archives": [
+    {
+      "name": "DPS48_actual_anchor_relative_closure.zip",
+      "sha256": "671eda94983d5fb0743337c570ed269f556c6c65cd2f5888e1a7457b548f8764",
+      "verified": true,
+      "internal_manifest_entries_verified": 59
+    },
+    {
+      "name": "DPS48_aggregate_image_transfer.zip",
+      "sha256": "c00964a9ee26c02ad84af9ba1494a0e991e604037ead7b3247fa8a969599e5a6",
+      "verified": true,
+      "internal_manifest_entries_verified": 11
+    },
+    {
+      "name": "DPS48_ambient_marked_reduction.zip",
+      "sha256": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50",
+      "verified": true,
+      "internal_manifest_entries_verified": 39
+    },
+    {
+      "name": "DPS48_boundary_transfer_certificate.zip",
+      "sha256": "b789c45a7713e5f0f1a74abbe71df946fca5a34f02183b7e95a719e303ebb3d6",
+      "verified": true,
+      "internal_manifest_entries_verified": 14
+    },
+    {
+      "name": "DPS48_direct_boundary_closure.zip",
+      "sha256": "abdcab1a137240977aecd7eef9670138c1e4b490a4831164157aef80579c3834",
+      "verified": true,
+      "internal_manifest_entries_verified": 29
+    },
+    {
+      "name": "DPS48_donor_division_and_odd_jet_certificate.zip",
+      "sha256": "ec33b87e124c5e0805f35ed65888768504677b1e85a6b835cf7911c2e319a1a2",
+      "verified": true,
+      "internal_manifest_entries_verified": 132
+    },
+    {
+      "name": "DPS48_exact_verification_supplement.zip",
+      "sha256": "ed7eb46709eb15af93da8bfa8a0c2a771ea8d5d83088e9bc50b9dc8cfbf4fbde",
+      "verified": true,
+      "internal_manifest_entries_verified": 85
+    },
+    {
+      "name": "DPS48_four_slot_provenance_audit.zip",
+      "sha256": "3291e51e191407a074c78f1258c9ceca58ae75a3d5dd1845b3d9ce725bd234d8",
+      "verified": true,
+      "internal_manifest_entries_verified": 135
+    },
+    {
+      "name": "DPS48_nonlinear_compatibility_certificate.zip",
+      "sha256": "1835c65948d54fe36d6c9d8ae2d17c2b7e4f191dc4393c172e0f09c096aa4ea7",
+      "verified": true,
+      "internal_manifest_entries_verified": 85
+    },
+    {
+      "name": "DPS48_reference_binding_audit.zip",
+      "sha256": "e0b76a13a21b6f28e5973fc7262b5b04b21e3942496538f437db9708484fb887",
+      "verified": true,
+      "internal_manifest_entries_verified": 13
+    },
+    {
+      "name": "DPS48_residual_closure_audit.zip",
+      "sha256": "a10b2249409ca41237fc181078aafb46620928aee2d4492ec8c391a27da202f9",
+      "verified": true,
+      "internal_manifest_entries_verified": 19
+    },
+    {
+      "name": "DPS48_source_composition_audit.zip",
+      "sha256": "1450775de4dd693b6f392be27d5e1c17dc17663013ce6cc33b22deb699210965",
+      "verified": true,
+      "internal_manifest_entries_verified": 41
+    }
+  ],
+  "internal_manifest_entries_verified": 662,
+  "arithmetic_receipt_manifest_entries_verified": 63,
+  "arithmetic_stages_recorded_success": 20,
+  "upstream_receipt_manifest_entries_verified": 114,
+  "original_upstream": {
+    "filename": "agent_5_cycle_195_four_slot_correction.zip",
+    "sha256": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+    "verified": true,
+    "recorded_source_bindings": 135,
+    "recorded_execution_mode": "fresh extraction, independent stages; full new convenience driver not rerun as a single invocation"
+  },
+  "method": "Read each archive member byte-for-byte from recovered bundle with Python zipfile, compute SHA-256 and compare against checked-in expected digests; resolve every member pathname relative to its internal SHA256SUMS manifest and hash actual decompressed bytes; verify all entries of definitive, arithmetic and upstream receipt manifests. No archived script executed."
+}

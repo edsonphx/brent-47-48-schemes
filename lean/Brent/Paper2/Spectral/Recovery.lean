@@ -1,5 +1,7 @@
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Tactic
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Ring
 
 /-! Ordered recovery of commuting pencils once a simple spectral basis has
 been constructed. The existence of that basis on the actual etale marked

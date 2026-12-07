@@ -1,0 +1,25 @@
+{
+  "branch": "lean/marked-eta-unit-regularity",
+  "source_tip": "a92c9501395e62bfa3c55c4f3dba887b91d57c69",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "already_represented_exact": 1,
+    "source_integrated": 4
+  },
+  "evidence_ids": [
+    "025-35",
+    "025-36",
+    "025-37",
+    "025-38",
+    "025-39"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

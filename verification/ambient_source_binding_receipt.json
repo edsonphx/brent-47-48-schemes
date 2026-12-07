@@ -1,0 +1,33 @@
+{
+  "scope": "Literal generic ambient embedding and weights, original sparse mark and exterior factor normalizations; source incidence independently regenerated first; not independent derivation of archived generic core-subspace/weight choice.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "script_sha256": "5a20ea3225fc55f41206179be815316258d0e7c42731ee4963a264f7364dc730",
+  "script_git_blob": "56034ead5e28f0db5d3a95958d1210825f55e12a",
+  "incidence_script_sha256": "704fc2c6b3cc09bf8b1ffb2e43cfb9f05261bcc081bc3f180ef80051fb09d74c",
+  "archive_sha256": {
+    "characteristic-zero/archives/DPS48_ambient_marked_reduction.zip": "4b7e89022fa2dfbfbae6cd9c0b390e02d9dfd9fea60e0e510a2b6e5fae5fbb50",
+    "DPS48_ambient_marked_reduction/inputs/ambient-source.zip": "a59da6cf61e5e4d5d9feda5395cf30d18a4ae88848fb6fb291299251351915e8"
+  },
+  "member_sha256": {
+    "agent_5_cycle_001_ambient_germ_equivalence/cycle120/full_lift_inputs/external-certificate.json": "3030e15f19e33b04b1faec3fe6e4b819b19a170e209049a840fd260420df8999",
+    "agent_5_cycle_001_ambient_germ_equivalence/cycle120/transport_inputs/core-358-Q.json": "9e153f7891fe5bf3f8e61b6b5fe2b7e1d6e08f7cf47150175f68901f2c4d4b19",
+    "agent_5_cycle_001_ambient_germ_equivalence/cycle120/full_lift_inputs/scan-inputs.json": "4ab63c5efc772888f443c598a5cbb7b9354b2440bde85643e73d569d1af1375c",
+    "agent_5_cycle_001_ambient_germ_equivalence/cycle120/full_lift_inputs/scan-inputs.npz": "830f6d9b4306522263b8ad4d7dfefec5ff6cddc3720e79162f06709c889c88de"
+  },
+  "lean_blobs": {
+    "Lines.lean": "d500a92978266c63e906f27927b8eaf6efc1f900",
+    "Outer.lean": "c63d80c8a25a68df67b5e7a444f61f8c5ec081e7",
+    "Embedding0.lean": "39f0464f69456ed9c0d474276482fd22eef653e4",
+    "Embedding1.lean": "79a0fc76cfe6090d5bdad67858d8d2b19ab81549",
+    "Embedding2.lean": "8e8dd3526aa92beb4a69d684109b6e0e890474c6"
+  },
+  "generic_embedding_entries": 384,
+  "pivots": 24,
+  "generic_external_weights": 32,
+  "exterior_normalizations": 96,
+  "exterior_marked_coordinates": 1536,
+  "core_marked_coordinates": 768,
+  "mismatches": 0,
+  "lean_kernel_receipt": false,
+  "log_sha256": "94a1d67d9a41ba703f9f76c57bda8151263312e8e64a32ec2178613d9398f9ba"
+}

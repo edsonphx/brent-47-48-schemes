@@ -1,0 +1,15 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorSourcePattern
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.product00_reconstruction
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.product01_reconstruction
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.product11_reconstruction
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.original_product00
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.original_product01
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.original_product11
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.data00_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.data01_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.data11_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.numerator03_pattern
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.numerator13_pattern
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.numerator02_pattern
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorSourcePattern.difference03_expansion

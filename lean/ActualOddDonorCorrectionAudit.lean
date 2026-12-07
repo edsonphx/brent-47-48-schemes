@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.ActualOddDonorCorrection
+
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.inverse_correction
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.odd_normal_exact
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.odd_constant_coefficient
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.odd_linear_coefficient
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.mixing_actual
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.donor_normalized_commute
+#print axioms Brent.Paper2.Nonlinear.ActualOddDonorCorrection.donor_commutator_zero

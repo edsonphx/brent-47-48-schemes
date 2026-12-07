@@ -1,0 +1,178 @@
+{
+  "status": "independent arithmetic and data comparison only; no Lean compilation or CI",
+  "archive_npz_sha256": "830f6d9b4306522263b8ad4d7dfefec5ff6cddc3720e79162f06709c889c88de",
+  "archive_npy_sha256": "fdee742ba934b1cb9b2666821c12f50f569ded3a5aeaad937720abb40fea8ddb",
+  "method": "Decode literal packed Lean source rows in original ordered term/mode/coordinate layout; compare SHA-256 of signed little-endian int64 entries to independently extracted arrays; regenerate every tensor entry by summing 48 triple products. LwhOne uses sum of three Laurent slices at t=1. The 8 composed SMS archive entries are identical to the named direct parent table, and their actual compositions are separately checked in Lean. Not fresh retrieval of non-SMS publishers.",
+  "presentations": [
+    {
+      "archive_key": "201-balanced",
+      "presentation": "T201_balanced",
+      "scale": 4,
+      "sha256_i64le": "e21e753c4bb11ee58d05f34cd9b9b1b50eb6fe4427d581a8175969b1db937602",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "201",
+      "presentation": "T201",
+      "scale": 4,
+      "sha256_i64le": "702ebef6185d9f479aff0ac3107b2ac31727c159e5ec5869e84be6b7ffe6af36",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "202",
+      "presentation": "T202",
+      "scale": 4,
+      "sha256_i64le": "e2500f34c856cef7792b8dde1339ab3b91ce5d711ca801542c4cd938c9a44b2b",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "204",
+      "presentation": "T204",
+      "scale": 4,
+      "sha256_i64le": "fecd8ea4d93a45dda111edbab6ae096d2d97827e81eccfbf581cd31f0d1c6fe8",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "accurate_262",
+      "presentation": "accurate_262",
+      "scale": 8,
+      "sha256_i64le": "005a8d9d12cb6e104995ede8bf159a3ae76bb4229876d352c8d20591756720f5",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "accurate",
+      "presentation": "accurate",
+      "scale": 16,
+      "sha256_i64le": "0218fd2dc092b43209c1ed4ac70630ae2171a88e0c5b1fe0b11bc4dd0e37b457",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "canonical",
+      "presentation": "canonical",
+      "scale": 4,
+      "sha256_i64le": "fecd8ea4d93a45dda111edbab6ae096d2d97827e81eccfbf581cd31f0d1c6fe8",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "rational",
+      "presentation": "rational",
+      "scale": 16,
+      "sha256_i64le": "081b5bf44d9aad587ad07c7392a15fb9476e4700b17c1d03e7bf30a1046e1478",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "sparse",
+      "presentation": "sparse",
+      "scale": 4,
+      "sha256_i64le": "3fb0ed76c4871f0a53ac316a26bc109071562e125e9485c2df8234f6a9fe6b94",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "204-16ALT-composed",
+      "presentation": "T204_16ALT_composed",
+      "scale": 4,
+      "sha256_i64le": "fecd8ea4d93a45dda111edbab6ae096d2d97827e81eccfbf581cd31f0d1c6fe8",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "204-24ALT-composed",
+      "presentation": "T204_24ALT_composed",
+      "scale": 4,
+      "sha256_i64le": "fecd8ea4d93a45dda111edbab6ae096d2d97827e81eccfbf581cd31f0d1c6fe8",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "accurate-ALT-composed",
+      "presentation": "accurate_ALT_composed",
+      "scale": 16,
+      "sha256_i64le": "0218fd2dc092b43209c1ed4ac70630ae2171a88e0c5b1fe0b11bc4dd0e37b457",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "accurate_262-16ALT-composed",
+      "presentation": "accurate_262_16ALT_composed",
+      "scale": 8,
+      "sha256_i64le": "005a8d9d12cb6e104995ede8bf159a3ae76bb4229876d352c8d20591756720f5",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "accurate_262-47ALT-composed",
+      "presentation": "accurate_262_47ALT_composed",
+      "scale": 8,
+      "sha256_i64le": "005a8d9d12cb6e104995ede8bf159a3ae76bb4229876d352c8d20591756720f5",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "canonical-ALT-composed",
+      "presentation": "canonical_ALT_composed",
+      "scale": 4,
+      "sha256_i64le": "fecd8ea4d93a45dda111edbab6ae096d2d97827e81eccfbf581cd31f0d1c6fe8",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "rational-ALT-composed",
+      "presentation": "rational_ALT_composed",
+      "scale": 16,
+      "sha256_i64le": "081b5bf44d9aad587ad07c7392a15fb9476e4700b17c1d03e7bf30a1046e1478",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "sparse-ALT-composed",
+      "presentation": "sparse_ALT_composed",
+      "scale": 4,
+      "sha256_i64le": "3fb0ed76c4871f0a53ac316a26bc109071562e125e9485c2df8234f6a9fe6b94",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "Moran-Schwartz-Yuan",
+      "presentation": "Moran_Schwartz_Yuan",
+      "scale": 32,
+      "sha256_i64le": "da95a24f5b02952800d57db23c6be862d1af9d8608fae16bad3348f90103abcd",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "LwhOne",
+      "presentation": "LwhOne",
+      "scale": 512,
+      "sha256_i64le": "2c1c5f839c57fe4433b1939f7f1269a943aae976925ad4a406ea6cff41b6b5ca",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "Agarwal-D2",
+      "presentation": "AgarwalTwo",
+      "scale": 128,
+      "sha256_i64le": "b1e644bf69d1eb67d6e7a6b40cb8a2439196258991b5399aa395b6377ca435a4",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    },
+    {
+      "archive_key": "Agarwal-replacement",
+      "presentation": "AgarwalReplacement",
+      "scale": 1024,
+      "sha256_i64le": "2059e00738e93f043679e5b0be8a12cb61c09c07648d023c92309b953b31fcac",
+      "coefficient_count": 2304,
+      "tensor_entries_checked": 4096
+    }
+  ],
+  "total_coefficients": 48384,
+  "total_tensor_entries": 86016
+}

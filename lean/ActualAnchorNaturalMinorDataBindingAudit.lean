@@ -1,0 +1,5 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorDataBinding
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.coefficient_cast_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.selected_row_eq
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.parity_eq

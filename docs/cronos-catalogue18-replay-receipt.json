@@ -1,0 +1,57 @@
+{
+  "base": "7d85331044c390d9f273f7ddccea3a23c8c925e9",
+  "status": "external exact replay, not Lean verification",
+  "tableEntriesMatched": 27648,
+  "scalarGaugeChecks": 25344,
+  "scaleProducts": 528,
+  "independentSummands": 240,
+  "aliases": 6,
+  "groups": [
+    {
+      "parent": "accurate",
+      "members": [
+        "accurate",
+        "accurate_ALT_composed"
+      ],
+      "denominator": 4,
+      "rotation": 1
+    },
+    {
+      "parent": "accurate_262",
+      "members": [
+        "accurate_262",
+        "accurate_262_16ALT_composed",
+        "accurate_262_47ALT_composed"
+      ],
+      "denominator": 4,
+      "rotation": 1
+    },
+    {
+      "parent": "canonical",
+      "members": [
+        "canonical",
+        "canonical_ALT_composed"
+      ],
+      "denominator": 4,
+      "rotation": 1
+    },
+    {
+      "parent": "rational",
+      "members": [
+        "rational",
+        "rational_ALT_composed"
+      ],
+      "denominator": 1,
+      "rotation": 0
+    },
+    {
+      "parent": "sparse",
+      "members": [
+        "sparse",
+        "sparse_ALT_composed"
+      ],
+      "denominator": 4,
+      "rotation": 1
+    }
+  ]
+}

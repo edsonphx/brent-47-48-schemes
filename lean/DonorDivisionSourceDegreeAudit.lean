@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.DonorDivisionSourceDegree
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.pencil_first
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.eta_first
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.quotient_first_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.residue_first_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.pencil_second
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.eta_second
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.quotient_second_quadratic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.residue_second_quartic
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceDegree.quotient_zero_of_grid

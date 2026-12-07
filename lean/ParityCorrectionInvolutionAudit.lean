@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.ParityCorrectionInvolution
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityCorrectionInvolution.parityPair_transport
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityCorrectionInvolution.parityPair_transform
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityCorrectionInvolution.parameterScale_transform
+#print axioms Brent.Paper2.Nonlinear.Receiving.ParityCorrectionInvolution.transformedParameter_twice

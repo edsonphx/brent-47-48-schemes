@@ -1,3 +1,4 @@
+import Brent.Paper2.Residual.CertifiedInverseSingular
 import Brent.Paper2.Nonlinear.ReceivingMap
 import Brent.Paper2.Nonlinear.CommutatorIdentities
 import Mathlib.Tactic.FinCases
@@ -173,5 +174,50 @@ theorem complementary_commute (s : Source K) (v : Input K)
   have h1 := (hB i j).sub_right (hBP i j)
   have h2 := (hBP j i).symm.sub_right (hPP i j)
   exact (h1.symm.sub_right h2.symm).symm
+
+/-- Commutation with the original total inverse needs no determinant
+premise; its singular value is the proved zero matrix. -/
+theorem commute_inverse_total (A B : M (K:=K)) (h : Commute A B) :
+    Commute A (inv B) := by
+  by_cases hB : B.det=0
+  · have hi : inv B=0 := by
+      rw [inv,cache_eq]
+      exact Residual.InverseReplay.certified_eq_zero_of_det_eq_zero B hB
+    rw [hi]
+    exact commute_zero A
+  · exact commute_inverse A B hB h
+
+/-- The original rational multiplier has its total inverse value zero
+on a singular receiving pencil. -/
+theorem L_eq_zero_of_singular (s : Source K) (v : Input K)
+    (hS : (S s v).det=0) : L s v=0 := by
+  have hi : inv (S s v)=0 := by
+    rw [inv,cache_eq]
+    exact Residual.InverseReplay.certified_eq_zero_of_det_eq_zero (S s v) hS
+  rw [L,cache_eq,hi,mul_zero]
+
+/-- The total multiplier centralizes the original even operator's
+commutant, including at a singular receiving pencil. -/
+theorem commute_L_total (s : Source K) (v : Input K) (A : M (K:=K))
+    (hX : Commute A (X s.base)) : Commute A (L s v) := by
+  by_cases hS : (S s v).det=0
+  · rw [L_eq_zero_of_singular s v hS]
+    exact commute_zero A
+  · exact commute_L s v A hS hX
+
+/-- The source baseline is the only commutation premise for the
+original complementary aggregate with its total multiplier. -/
+theorem complementary_commute_total (s : Source K) (v : Input K)
+    (hB : ∀ i j : Fin 8,Commute (baseline s i) (baseline s j))
+    (i j : Fin 8) :
+    Commute (aggregate s v 1 i*inv (D s.base.physical 1))
+      (aggregate s v 1 j*inv (D s.base.physical 1)) := by
+  by_cases hS : (S s v).det=0
+  · have hL := L_eq_zero_of_singular s v hS
+    have hp (k : Fin 8) : perturb s v k=0 := by
+      simp [perturb,hL]
+    rw [norm_aggregate,norm_aggregate,hp i,hp j,sub_zero,sub_zero]
+    exact hB i j
+  · exact complementary_commute s v hS hB i j
 
 end Brent.Paper2.Nonlinear.Receiving.DonorCompatibility

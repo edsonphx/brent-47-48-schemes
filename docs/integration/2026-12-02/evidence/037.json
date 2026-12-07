@@ -1,0 +1,1018 @@
+{
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "records": [
+    {
+      "id": "037-00",
+      "source": {
+        "file": "lean/GaussianInputOutputRowsAudit.lean",
+        "commit": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+        "blob": "f30d7fbcd5ab2aa8c14ef091fce1f2749360e5a7"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/GaussianInputOutputRowsAudit.lean",
+          "commit": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+          "blob": "f30d7fbcd5ab2aa8c14ef091fce1f2749360e5a7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/GaussianInputOutputRowsAudit.lean",
+        "commit": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+        "blob": "f30d7fbcd5ab2aa8c14ef091fce1f2749360e5a7"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-01",
+      "source": {
+        "file": "lean/GraphAxisCertificateAudit.lean",
+        "commit": "c3a0beb1a2d0e2c09251d583859240e1eead6630",
+        "blob": "98acbae57532b85b2dd3c687a24429a5195e8fcc"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/GraphAxisCertificateAudit.lean",
+          "commit": "c3a0beb1a2d0e2c09251d583859240e1eead6630",
+          "blob": "98acbae57532b85b2dd3c687a24429a5195e8fcc",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/GraphAxisCertificateAudit.lean",
+        "commit": "c3a0beb1a2d0e2c09251d583859240e1eead6630",
+        "blob": "98acbae57532b85b2dd3c687a24429a5195e8fcc"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-02",
+      "source": {
+        "file": "lean/RelativeAggregateRegularAudit.lean",
+        "commit": "0498701018417397aacb6f807531dd41d0d6f979",
+        "blob": "7448b44402f9a63f667eb3e982739fc912aae85e"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/RelativeAggregateRegularAudit.lean",
+          "commit": "0498701018417397aacb6f807531dd41d0d6f979",
+          "blob": "7448b44402f9a63f667eb3e982739fc912aae85e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/RelativeAggregateRegularAudit.lean",
+        "commit": "0498701018417397aacb6f807531dd41d0d6f979",
+        "blob": "7448b44402f9a63f667eb3e982739fc912aae85e"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-03",
+      "source": {
+        "file": "lean/RelativeMovingRegularAudit.lean",
+        "commit": "6e33ea55ed29c77d6728871f75211fe18d34c265",
+        "blob": "ee61e40fe74ec41b7751aa8f12cdbad2e4be09b0"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/RelativeMovingRegularAudit.lean",
+          "commit": "6e33ea55ed29c77d6728871f75211fe18d34c265",
+          "blob": "ee61e40fe74ec41b7751aa8f12cdbad2e4be09b0",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/RelativeMovingRegularAudit.lean",
+        "commit": "6e33ea55ed29c77d6728871f75211fe18d34c265",
+        "blob": "ee61e40fe74ec41b7751aa8f12cdbad2e4be09b0"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-04",
+      "source": {
+        "file": "lean/RelativeReceivingRootAudit.lean",
+        "commit": "6e33ea55ed29c77d6728871f75211fe18d34c265",
+        "blob": "bb2c0acec89987b8be62bf470c4ccfb6832b4961"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/RelativeReceivingRootAudit.lean",
+          "commit": "6e33ea55ed29c77d6728871f75211fe18d34c265",
+          "blob": "bb2c0acec89987b8be62bf470c4ccfb6832b4961",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/RelativeReceivingRootAudit.lean",
+        "commit": "6e33ea55ed29c77d6728871f75211fe18d34c265",
+        "blob": "bb2c0acec89987b8be62bf470c4ccfb6832b4961"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-05",
+      "source": {
+        "file": "lean/SparseExpressionCertificatesAudit.lean",
+        "commit": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+        "blob": "68cfa4360d16ebc7814e988d9255544961dc5083"
+      },
+      "disposition": "already_merged_exact",
+      "reason": "Source tip is an ancestor of the baseline, with byte-identical file content at the baseline.",
+      "representatives": [
+        {
+          "file": "lean/SparseExpressionCertificatesAudit.lean",
+          "commit": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+          "blob": "68cfa4360d16ebc7814e988d9255544961dc5083",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/SparseExpressionCertificatesAudit.lean",
+        "commit": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+        "blob": "68cfa4360d16ebc7814e988d9255544961dc5083"
+      },
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-06",
+      "source": {
+        "file": "lean/ci/closure_groups.json",
+        "commit": "adce04c98a7224f9f7a8464ec7c1ab3e8539a4ef",
+        "blob": "f389d459c9040f27b53cbd0c60a012c1cbdfa71a"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-07",
+      "source": {
+        "file": "lean/ci/source_audit.py",
+        "commit": "415c4a8bbb3cd5c7e87a052b9f3e1d76debdfeb7",
+        "blob": "e12f5657f39296aa80c6098db991fea3a2593c96"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/ci/source_audit.py",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "4b4236f3f09d05706ac89e8d900b7c8a75ecf065",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-08",
+      "source": {
+        "file": "lean/ci/test_source_audit.py",
+        "commit": "415c4a8bbb3cd5c7e87a052b9f3e1d76debdfeb7",
+        "blob": "1c00ca92ba31f24502483bdcf811d720066dd260"
+      },
+      "disposition": "already_merged_then_revised",
+      "reason": "Source tip is an ancestor of the baseline. This records the exact historical source and current file fate after later commits; it does not assert byte or semantic equality of old and current implementations.",
+      "representatives": [
+        {
+          "file": "lean/ci/test_source_audit.py",
+          "commit": "868c024669ad98e34e7c7ba5e20ffb25465deb17",
+          "blob": "75c21156ac9549d0496e5290bb7764ada80e1c47",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "evidence_kind": "verified_ancestry_and_historical_path_fate"
+    },
+    {
+      "id": "037-09",
+      "source": {
+        "file": ".github/workflows/partitioned-physical-witness-verification.yml",
+        "commit": "144cf40cb7e9c345884f5bf09fd0807e6a325452",
+        "blob": "7fa660e9a7a77d204f3f7e46164e7407d3612df6"
+      },
+      "disposition": "historical_recipe_archived",
+      "reason": "Historical branch-specific verification source preserved byte-for-byte. Current build/audit coverage uses the central closure registry and unchanged trust gates. Original source pins are intentionally not relabeled as verification of this integration.",
+      "representatives": [
+        {
+          "file": "docs/integration/2026-12-02/historical-tools/7fa660e9a7a7/.github/workflows/partitioned-physical-witness-verification.yml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "7fa660e9a7a77d204f3f7e46164e7407d3612df6",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e52795589ce46fe7a046919f709124915d346a00",
+          "exists": true
+        },
+        {
+          "file": "lean/BrentAxiomAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "0e1294f3b9c79965864c68891f197030fe58644f",
+          "exists": true
+        },
+        {
+          "file": "lean/lakefile.toml",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1b3592839f1207e704584e1f39333f15959b7d8d",
+          "exists": true
+        },
+        {
+          "file": "lean/ci/closure_groups.json",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "5ad7fbee1e81466cc28db08165a34b4fe98c8b68",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-10",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "309222a8e5844f47969d9896d83b91e8b8bc4e65"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "309222a8e5844f47969d9896d83b91e8b8bc4e65",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-11",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns000To007.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "464a4375d05ba8a7be4568dc4ba19cc8a22b719c"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns000To007.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "464a4375d05ba8a7be4568dc4ba19cc8a22b719c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-12",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns008To015.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "9c620b857c010a6ff4f37e561eaacb201feae126"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns008To015.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "9c620b857c010a6ff4f37e561eaacb201feae126",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-13",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns016To023.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "f268cb29876a4bb6c620aadbe4641d271549f0be"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns016To023.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "f268cb29876a4bb6c620aadbe4641d271549f0be",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-14",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns024To031.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "56aa32a21eb98cd448a48b70700c6cfd672420fa"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns024To031.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "56aa32a21eb98cd448a48b70700c6cfd672420fa",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-15",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns032To039.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "32da1ecf32daf0cdf7496cafd944cb86aa7cb324"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns032To039.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "32da1ecf32daf0cdf7496cafd944cb86aa7cb324",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-16",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns040To047.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "96b3aaee8b90001d583ef741b7be59e9fd6f7b3c"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns040To047.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "96b3aaee8b90001d583ef741b7be59e9fd6f7b3c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-17",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns048To055.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "1428a9b15c16573aa7e0462524606735dcb6bdfd"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns048To055.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "1428a9b15c16573aa7e0462524606735dcb6bdfd",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-18",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns056To063.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "ec17919cefc8a4ceff5ce42e23762308eca3c038"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns056To063.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ec17919cefc8a4ceff5ce42e23762308eca3c038",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-19",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns064To071.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "297f17f280a0a4636df101eda764c00fc5211ed3"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns064To071.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "297f17f280a0a4636df101eda764c00fc5211ed3",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-20",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns072To079.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "3e62bc0a58c346ca57b66dcf066566049fba08bb"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns072To079.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3e62bc0a58c346ca57b66dcf066566049fba08bb",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-21",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns080To087.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "d8810ccfc543f6ddfafd4df05ec794bca098a05b"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns080To087.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "d8810ccfc543f6ddfafd4df05ec794bca098a05b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-22",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns088To095.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "2ad0755af6df6c9decc14abc03900507dd3a1c29"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns088To095.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "2ad0755af6df6c9decc14abc03900507dd3a1c29",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-23",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns096To103.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "8d2782a6c31e3ae3c2d1be30663e2e2836eabb5b"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns096To103.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "8d2782a6c31e3ae3c2d1be30663e2e2836eabb5b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-24",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns104To111.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "cebd15d732b8f3ad17c6e94e5c6ecfe40cb34f78"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns104To111.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "cebd15d732b8f3ad17c6e94e5c6ecfe40cb34f78",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-25",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns112To119.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "e9a3ca056a4707d9de3710e73f798780be63fcb5"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns112To119.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e9a3ca056a4707d9de3710e73f798780be63fcb5",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-26",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns120To127.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "61e206b2f11d07586a8a348425fb839fa282b4a8"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns120To127.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "61e206b2f11d07586a8a348425fb839fa282b4a8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-27",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns128To135.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "272a5bc5176139d23db3ab73dbbb322a7793e351"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns128To135.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "272a5bc5176139d23db3ab73dbbb322a7793e351",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-28",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns136To143.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "82f5e266485a1b20386c1aa82a7fdf7176784d0e"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns136To143.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "82f5e266485a1b20386c1aa82a7fdf7176784d0e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-29",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns144To151.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "09c2fce2e022af33f3268109935bb91b32506d5f"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns144To151.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "09c2fce2e022af33f3268109935bb91b32506d5f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-30",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns152To159.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "6450564237121a8b7447e1501bd505abea1a5e40"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns152To159.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "6450564237121a8b7447e1501bd505abea1a5e40",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-31",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns160To167.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "3b73bbd7f8c548c9119eec41f1be9c3fecbe419c"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns160To167.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3b73bbd7f8c548c9119eec41f1be9c3fecbe419c",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-32",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns168To172.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "3124eff7a0e2aa8477f115b3a5cfe29cf5787917"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessColumns/Columns168To172.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3124eff7a0e2aa8477f115b3a5cfe29cf5787917",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-33",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows000To007.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "141272fbac670eeab697e50ee00c9d50a5c8f530"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows000To007.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "141272fbac670eeab697e50ee00c9d50a5c8f530",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-34",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows008To015.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "f7753c8fae9fdaf5da7609c91fb5c1857164497f"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows008To015.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "f7753c8fae9fdaf5da7609c91fb5c1857164497f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-35",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows016To023.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "60ad7ac13283c22193bdd246ee8bba80122059d1"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows016To023.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "60ad7ac13283c22193bdd246ee8bba80122059d1",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-36",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows024To031.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "bf64b7d039fc3373d42e102954b6d31a90e03a15"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows024To031.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "bf64b7d039fc3373d42e102954b6d31a90e03a15",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-37",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows032To039.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "d24edffe8aff71197e7143c7b5014416aaee2087"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows032To039.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "d24edffe8aff71197e7143c7b5014416aaee2087",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-38",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows040To047.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "24e8892be079f853bc103f91f9e301a125856e69"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows040To047.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "24e8892be079f853bc103f91f9e301a125856e69",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-39",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows048To055.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "13ea534fe72ff198355c0bc4b24373a61e50c5f0"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows048To055.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "13ea534fe72ff198355c0bc4b24373a61e50c5f0",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-40",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows056To063.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "54e8031f10f668f6996b7206b66b5bc0da664ce2"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows056To063.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "54e8031f10f668f6996b7206b66b5bc0da664ce2",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-41",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows064To071.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "111627d3eaead82a864e854eeb730f49d1c3d870"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows064To071.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "111627d3eaead82a864e854eeb730f49d1c3d870",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-42",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows072To079.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "9f00a1c37340fffe183ec9e45f54b1d682cff2b3"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows072To079.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "9f00a1c37340fffe183ec9e45f54b1d682cff2b3",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-43",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows080To087.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "52613bb67b2205bafd191addc41e43f7d0bfddd9"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows080To087.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "52613bb67b2205bafd191addc41e43f7d0bfddd9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-44",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows088To095.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "3342f55ac98badcc639a43c62163b35a671c85a8"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows088To095.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3342f55ac98badcc639a43c62163b35a671c85a8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-45",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows096To103.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "9d2e64e5ad1995a06b42a953dd717f7b8b13f99f"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows096To103.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "9d2e64e5ad1995a06b42a953dd717f7b8b13f99f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-46",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows104To111.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "eb111f7dbc5b37847f5f206ad8e6073a140055ae"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows104To111.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "eb111f7dbc5b37847f5f206ad8e6073a140055ae",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-47",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows112To119.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "c5dcc30b856c50ad15dbfeca7d89568d211ff34e"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows112To119.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "c5dcc30b856c50ad15dbfeca7d89568d211ff34e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-48",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows120To127.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "f334958f8ed0333563e5b5112b2244e329cb4a41"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows120To127.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "f334958f8ed0333563e5b5112b2244e329cb4a41",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "037-49",
+      "source": {
+        "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows128To135.lean",
+        "commit": "1a0f08f267eddf270c3cff5549f7f0b0c293c88d",
+        "blob": "e35d2fe4447687b66a8f1e614b6d1050f24840dc"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessInverseRows/Rows128To135.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "e35d2fe4447687b66a8f1e614b6d1050f24840dc",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.SourceAdjugateFactorization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAdjugateFactorization.factor_first_row
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAdjugateFactorization.factor_second_row
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAdjugateFactorization.factor_third_row
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAdjugateFactorization.factor_fourth_row
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceAdjugateFactorization.coefficient_factor

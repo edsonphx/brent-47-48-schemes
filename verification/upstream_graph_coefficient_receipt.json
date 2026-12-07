@@ -1,0 +1,23 @@
+{
+  "scope": "fresh graph prototype and linear coefficient regeneration; bulk inverse weights, W, and trace not regenerated",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "upstream_archive_sha256": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+  "member_sha256": {
+    "upstream/inputs/graph193.json": "693b2f564d0c0f6d13e34f3fdfb210a61b8a95d69ec47034efcf2c936fa87899",
+    "upstream/normalization.json": "6c0178a79e3a8b8b6111893ea741a2f68571892425fe3ccbbb8765971546bc79",
+    "upstream/inputs/boundary-f189.json": "c4d4ed231a4f21aa8a210ae443cb1bd6ba90751460014043f8cea9fd8023f989",
+    "upstream/inputs/square193.json": "7bc9d138719998a7a11b35912101ff2e7ffa33097cbbb144606c92e047155ac7",
+    "weights.json": "7100b21b8d46391797ccc0bac3fdc19959bba6fd9e342f1023318ab931725f17",
+    "lin-graph.txt": "2712b7af8f0d367212d371ebf21936551d75063b1a553c7bb7e0c21f46a2f7e5"
+  },
+  "prototype_coefficients": 2,
+  "linear_graph_fractions": 21,
+  "linear_graph_polynomials": 43,
+  "linear_graph_monomials": 3492,
+  "byte_identical_outputs": [
+    "lin-graph.txt"
+  ],
+  "mismatches": 0,
+  "lean_kernel_receipt": false,
+  "script_sha256": "d99b20f53cfde1623af12e7b4c2d76bf3a9b3194dd47f72baa427ce314360c54"
+}

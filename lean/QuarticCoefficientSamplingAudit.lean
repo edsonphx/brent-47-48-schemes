@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.QuarticCoefficientSampling
+
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.cleared_evaluation
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.linear_coefficient
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.linear_sample_add
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.linear_sample_sub
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.linear_sample_mul
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.cleared_mul
+#print axioms Brent.Paper2.Nonlinear.QuarticCoefficientSampling.cleared_add

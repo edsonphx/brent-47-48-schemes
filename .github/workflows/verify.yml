@@ -52,8 +52,11 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Test change-scope policy
-        run: python3 .github/ci/test_classify_changes.py
+      - name: Test change scope and release receipt policies
+        run: |
+          python3 .github/ci/test_classify_changes.py
+          python3 .github/ci/test_release_routing.py
+          python3 .github/ci/test_main_release_receipt.py
       - name: Classify exact checkout
         id: scope
         run: python3 .github/ci/classify_changes.py

@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.GraphCentralSampleUnits
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.chordA_p1_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.central_graphD_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.center_graphDt_eq
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.central_graphDt_ne_of_sample_det_ne_zero

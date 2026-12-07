@@ -1,0 +1,48 @@
+{
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "records": [
+    {
+      "id": "046-00",
+      "source": {
+        "file": "lean/MatrixPencilSpectralTransferAudit.lean",
+        "commit": "6e97a4d33807631ef6059695156fe8d857699651",
+        "blob": "4e75b53e0d6a56c33aeaba0d00af9278f7c574e1"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/MatrixPencilSpectralTransferAudit.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "4e75b53e0d6a56c33aeaba0d00af9278f7c574e1",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/MatrixPencilSpectralTransferAudit.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "4e75b53e0d6a56c33aeaba0d00af9278f7c574e1"
+      }
+    },
+    {
+      "id": "046-01",
+      "source": {
+        "file": "lean/WeightedSpectralQuarticAudit.lean",
+        "commit": "6e97a4d33807631ef6059695156fe8d857699651",
+        "blob": "6a12970b4aeb98e1e3b568d71ab53749d55281c9"
+      },
+      "disposition": "source_integrated",
+      "reason": "Restored exact source file bytes into the integrated tree.",
+      "representatives": [
+        {
+          "file": "lean/WeightedSpectralQuarticAudit.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "6a12970b4aeb98e1e3b568d71ab53749d55281c9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    }
+  ]
+}

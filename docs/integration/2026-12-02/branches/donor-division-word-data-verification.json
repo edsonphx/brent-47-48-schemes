@@ -1,0 +1,20 @@
+{
+  "branch": "lean/donor-division-word-data-verification",
+  "source_tip": "4ae817eea796717a09922780e83c0ffd2d49dbd6",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "bb8ee0fa5869d16e89dec71b780a76847257e6bb",
+  "disposition": "historical_verification_superseded",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 1,
+  "file_disposition_counts": {
+    "historical_recipe_archived": 1
+  },
+  "evidence_ids": [
+    "017-11"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

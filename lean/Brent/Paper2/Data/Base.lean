@@ -1,4 +1,4 @@
-import Brent.CoordinateRing
+import Brent.Coordinates
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Rat.Defs
 

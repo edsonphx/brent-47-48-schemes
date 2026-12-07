@@ -1,0 +1,162 @@
+{
+  "reviewed_revision": "44d29098a0ee9a78e8f58f998d0ae4d5d559441b",
+  "scope": "Executed independent six-variable coefficient-dictionary comparison; exact archive hashes and Git blob pins inspected separately. No Lean kernel receipt.",
+  "archives": {
+    "DPS48_four_slot_provenance_audit.zip": "3291e51e191407a074c78f1258c9ceca58ae75a3d5dd1845b3d9ce725bd234d8",
+    "DPS48_nonlinear_compatibility_certificate.zip": "1835c65948d54fe36d6c9d8ae2d17c2b7e4f191dc4393c172e0f09c096aa4ea7"
+  },
+  "members": {
+    "source160.json": "371d088246abf58592aac8082aad7fa96651bdad7d11c0bba5b94bb69053cfdd",
+    "weighted-skew189.json": "e39bc938d3fdc011c83a871a833700c8d4c720944886cbdc503d890a3ca5dce0",
+    "inputs/c195/upstream/adj_input.txt": "b757bb3d060371665b4ecdab37c5bb36974e8ac5a492dab63da64f324ceee76e",
+    "odd-graph-factors.json": "bb2922075b79cc1c25977f9de5fdafa0da78d8633f2becc94c6636796ed86198"
+  },
+  "reviewed_lean_blobs": {
+    "PhysicalSource": "9934dd77124b72a48de5ca0563696af0f1ae2899",
+    "SourceTangentAtZero": "a4c09c70feeacc2f5c47be87e7de8f620fc9d16b",
+    "SourceTangentWeightedData": "684a1dd03df296073acfc79205bea8005951dc4d",
+    "SourceTangentWeightedBinding": "78a0090da7105c479fba796783f8e8e67cd5365f",
+    "SourceGraphScalars": "40d206e47abfce0049e3a6f7a272e1d961e5cd1a",
+    "EtaEncodedData": "8537f50597a9d790e63f7baf597f2ce8ca6ea5af",
+    "EtaPolynomialData": "1339d85f26145283a218d0da46b34c7a093aa477",
+    "SkewProduct": "955fda800850366818106e38159203b88ddf4613",
+    "EtaDivisionData": "4c08b5a63e743ad34c0c0c2253d084fa394307e3",
+    "EtaCorrectionData": "1f4376a15560f3f06fc02807dbcf3c99f7ec809f",
+    "ArchiveCoordinateGauge": "2120cf2e400419faee3c8ab1ba539935cf25a8e7"
+  },
+  "entries": [
+    {
+      "i": 0,
+      "j": 0,
+      "source_slots": 12,
+      "common_graph_denominator_terms": 1,
+      "lhs_terms": 0,
+      "rhs_terms": 0
+    },
+    {
+      "i": 0,
+      "j": 1,
+      "source_slots": 9,
+      "common_graph_denominator_terms": 2,
+      "lhs_terms": 5032,
+      "rhs_terms": 3970
+    },
+    {
+      "i": 0,
+      "j": 2,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 2,
+      "lhs_terms": 6464,
+      "rhs_terms": 4796
+    },
+    {
+      "i": 0,
+      "j": 3,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 2,
+      "lhs_terms": 6464,
+      "rhs_terms": 4796
+    },
+    {
+      "i": 1,
+      "j": 0,
+      "source_slots": 9,
+      "common_graph_denominator_terms": 26,
+      "lhs_terms": 13148,
+      "rhs_terms": 3970
+    },
+    {
+      "i": 1,
+      "j": 1,
+      "source_slots": 12,
+      "common_graph_denominator_terms": 1,
+      "lhs_terms": 0,
+      "rhs_terms": 0
+    },
+    {
+      "i": 1,
+      "j": 2,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 37,
+      "lhs_terms": 26296,
+      "rhs_terms": 6008
+    },
+    {
+      "i": 1,
+      "j": 3,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 44,
+      "lhs_terms": 26296,
+      "rhs_terms": 6464
+    },
+    {
+      "i": 2,
+      "j": 0,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 26,
+      "lhs_terms": 18208,
+      "rhs_terms": 4796
+    },
+    {
+      "i": 2,
+      "j": 1,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 3,
+      "lhs_terms": 10064,
+      "rhs_terms": 6008
+    },
+    {
+      "i": 2,
+      "j": 2,
+      "source_slots": 12,
+      "common_graph_denominator_terms": 1,
+      "lhs_terms": 0,
+      "rhs_terms": 0
+    },
+    {
+      "i": 2,
+      "j": 3,
+      "source_slots": 9,
+      "common_graph_denominator_terms": 4,
+      "lhs_terms": 5032,
+      "rhs_terms": 3232
+    },
+    {
+      "i": 3,
+      "j": 0,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 26,
+      "lhs_terms": 18208,
+      "rhs_terms": 4796
+    },
+    {
+      "i": 3,
+      "j": 1,
+      "source_slots": 18,
+      "common_graph_denominator_terms": 4,
+      "lhs_terms": 10064,
+      "rhs_terms": 6464
+    },
+    {
+      "i": 3,
+      "j": 2,
+      "source_slots": 9,
+      "common_graph_denominator_terms": 4,
+      "lhs_terms": 5032,
+      "rhs_terms": 3232
+    },
+    {
+      "i": 3,
+      "j": 3,
+      "source_slots": 12,
+      "common_graph_denominator_terms": 1,
+      "lhs_terms": 0,
+      "rhs_terms": 0
+    }
+  ],
+  "total_entries": 16,
+  "total_source_slots": 228,
+  "mismatches": 0,
+  "method": "Bilinear expansion of actual even donor/receiver source, exact graph fraction denominators, grouping by (s,r), direct QQ[A,T,z,w] coefficient equality. All 16 entries, including diagonals and both orientations. No archived program executed.",
+  "lean_kernel_receipt": false
+}

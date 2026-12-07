@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Generate untrusted residual candidates and all 512 kernel certificates.
+
+Inputs are the inventories emitted by the source/basis generators. This script
+does not parse the archive or replace any Lean checker. Generated residuals are
+bound to the certified basis by exact sparse-list kernel equalities, and each
+projected identity has a separate closed kernel check over those bound values.
+The Fraction cross-product comparison here is an early generation check only.
+"""
+
+from __future__ import annotations
+
+import argparse
+from fractions import Fraction
+import hashlib
+import itertools
+import json
+from pathlib import Path
+import sys
+
+Exponent = tuple[int, ...]
+Polynomial = dict[Exponent, Fraction]
+PREFIX = "Brent.Paper2.Archive.Ambient"
+NAMESPACE = f"{PREFIX}Chart.ProjectedCertificates"
+
+
+def read_polynomial(terms: list[dict]) -> Polynomial:
+    result: Polynomial = {}
+    for term in terms:
+        exponents = tuple(term["exponents"] if "exponents" in term else term["exp"])
+        if len(exponents) != 6 or any(not isinstance(x, int) or x < 0 for x in exponents):
+            raise ValueError(f"invalid exponent vector: {exponents}")
+        coefficient = Fraction(
+            term["numerator"] if "numerator" in term else term["num"],
+            term["denominator"] if "denominator" in term else term["den"],
+        )
+        if exponents in result:
+            raise ValueError(f"duplicate exponent in a literal input: {exponents}")
+        if coefficient:
+            result[exponents] = coefficient
+    return result
+
+
+def add(left: Polynomial, right: Polynomial) -> Polynomial:
+    result = dict(left)
+    for exponent, coefficient in right.items():
+        result[exponent] = result.get(exponent, Fraction(0)) + coefficient
+        if not result[exponent]:
+            del result[exponent]
+    return result
+
+
+def negate(poly: Polynomial) -> Polynomial:
+    return {exponent: -coefficient for exponent, coefficient in poly.items()}
+
+
+def multiply(left: Polynomial, right: Polynomial) -> Polynomial:
+    result: Polynomial = {}
+    for exponent_left, coefficient_left in left.items():
+        for exponent_right, coefficient_right in right.items():
+            exponent = tuple(a + b for a, b in zip(exponent_left, exponent_right))
+            result[exponent] = (
+                result.get(exponent, Fraction(0)) + coefficient_left * coefficient_right
+            )
+    return {exponent: coefficient for exponent, coefficient in result.items() if coefficient}
+
+
+def sparse_key(exponent: Exponent) -> int:
+    # Generated lists must have exactly SparseRat.normal's ordering. These
+    # concrete inputs stay below base 64; reject a new out-of-range inventory
+    # rather than silently assuming key injectivity beyond that checked range.
+    if any(component >= 64 for component in exponent):
+        raise ValueError(f"generator ordering requires exponents below 64: {exponent}")
+    return sum(component * 64**index for index, component in enumerate(exponent))
+
+
+def canonical_terms(poly: Polynomial) -> list[dict]:
+    return [
+        {
+            "exponents": list(exponent),
+            "numerator": poly[exponent].numerator,
+            "denominator": poly[exponent].denominator,
+        }
+        for exponent in sorted(poly, key=sparse_key)
+    ]
+
+
+def digest(value: object) -> str:
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def polynomial_literal(poly: Polynomial) -> str:
+    terms = canonical_terms(poly)
+    if not terms:
+        return "[]"
+    rows = []
+    for term in terms:
+        vector = ",".join(str(x) for x in term["exponents"])
+        number = str(term["numerator"])
+        if term["denominator"] != 1:
+            number += "/" + str(term["denominator"])
+        rows.append(
+            f"    (fun i => ([{vector}] : List Nat).getD i.val 0, ({number} : Rat))"
+        )
+    return "[\n" + ",\n".join(rows) + "]"
+
+
+def coordinate_text(a: int, b: int, c: int, residual: Polynomial) -> str:
+    name = f"{a}{b}{c}"
+    return f"""private def residual{name} : S :=
+  {polynomial_literal(residual)}
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem residual{name}_binding :
+    basisResidual {a} {b} {c} = residual{name} := by
+  apply SparseRat.eq_of_tableExponents
+  kernel_rfl
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 0 in
+private theorem values_check{name} :
+    ProjectedEval.checkValues
+      (ProjectedSource.targetNumValue {a} {b} {c})
+      (ProjectedSource.targetDenValue {a} {b} {c})
+      ProjectedBasis.denominatorValue residual{name} = true := by
+  kernel_rfl
+
+theorem coordinate{name} : projectedCheck {a} {b} {c} = true :=
+  projected_of_values {a} {b} {c} residual{name}
+    residual{name}_binding values_check{name}
+"""
+
+
+def coordinate_module(a: int, b: int, residuals: list[Polynomial]) -> str:
+    header = f"""import {PREFIX}.ProjectedCertificates
+
+/-! Generated by lean/ci/generate_projected_coordinates.py.
+Eight exact coordinate certificates, using the previously bound shared basis
+and archive values. Candidate literals are not trusted without their bindings.
+-/
+namespace {NAMESPACE}
+
+set_option Elab.async false
+
+"""
+    coordinates = "\n".join(
+        coordinate_text(a, b, c, residuals[64 * a + 8 * b + c]) for c in range(8)
+    )
+    leaves = " ".join(f"coordinate{a}{b}{c}" for c in range(8))
+    footer = f"""
+/-- Eight opaque leaf proofs, with no decision-procedure reconstruction. -/
+theorem row{a}{b} (c : Fin 8) : projectedCheck {a} {b} c = true :=
+  allFin8 (P := fun c => projectedCheck {a} {b} c = true) {leaves} c
+
+end {NAMESPACE}
+"""
+    return header + coordinates + footer
+
+
+def projected_module() -> str:
+    imports = "\n".join(
+        f"import {PREFIX}.Projected.Coordinates{a}{b}"
+        for a, b in itertools.product(range(8), repeat=2)
+    )
+    slices = []
+    for a in range(8):
+        rows = " ".join(f"row{a}{b}" for b in range(8))
+        slices.append(
+            f"private theorem projected{a} (b c : Fin 8) : "
+            f"projectedCheck {a} b c = true :=\n"
+            f"  allFin8 (P := fun b => ∀ c, projectedCheck {a} b c = true) {rows} b c\n"
+        )
+    cases = "\n".join(f"  · exact projected{a} b c" for a in range(8))
+    slice_proofs = "\n".join(slices)
+    return f"""{imports}
+
+namespace Brent.Paper2.Archive.AmbientChart
+open ProjectedCertificates
+
+/-! All 512 projected entries are compared with the original six-parameter
+target. Each coordinate uses an opaque kernel certificate over shared,
+source-bound literal polynomials. This final module only assembles the
+8 × 8 × 8 finite coverage; it does not evaluate the polynomial checker. -/
+
+{slice_proofs}
+theorem projected_checks (a b c : Fin 8) : projectedCheck a b c=true := by
+  fin_cases a
+{cases}
+
+end Brent.Paper2.Archive.AmbientChart
+"""
+
+
+def make_outputs(basis: dict, target: dict) -> tuple[dict[Path, str], dict]:
+    denominator = read_polynomial(basis["denominator"])
+    pivots = basis["pivots"]
+    if len(pivots) != 3 or any(len(row) != 8 for row in pivots):
+        raise ValueError("expected three original eight-entry pivot rows")
+    outer_json = basis["outer"]
+    if len(outer_json) != 32 or any(
+        len(row) != 3 or any(len(mode) != 8 for mode in row) for row in outer_json
+    ):
+        raise ValueError("outer inventory must have dimensions 32 × 3 × 8")
+    outer = [
+        [[read_polynomial(value) for value in mode] for mode in row]
+        for row in outer_json
+    ]
+    numerator_values = [read_polynomial(poly) for poly in target["numerators"]]
+    denominator_values = [read_polynomial(poly) for poly in target["denominators"]]
+    if any(len(target[key]) != 512 for key in ("numerator_indices", "denominator_indices")):
+        raise ValueError("target inventory must cover exactly 512 equations")
+
+    residuals: list[Polynomial] = []
+    coordinates = []
+    for a, b, c in itertools.product(range(8), repeat=3):
+        index = 64 * a + 8 * b + c
+        i, j, k = pivots[0][a], pivots[1][b], pivots[2][c]
+        tensor_entry = 4 if i % 4 == j // 4 and i // 4 == k // 4 and j % 4 == k % 4 else 0
+        total: Polynomial = {}
+        for q in range(32):
+            total = add(total, multiply(multiply(outer[q][0][a], outer[q][1][b]), outer[q][2][c]))
+        scaled_tensor = {exponent: coefficient * tensor_entry for exponent, coefficient in denominator.items()} if tensor_entry else {}
+        residual = add(scaled_tensor, negate(total))
+        numerator = numerator_values[target["numerator_indices"][index]]
+        target_denominator = denominator_values[target["denominator_indices"][index]]
+        if multiply(target_denominator, residual) != multiply(denominator, numerator):
+            raise ValueError(f"candidate exact rational cross-product failed at {(a, b, c)}")
+        residuals.append(residual)
+        coordinates.append(
+            {
+                "coordinate": [a, b, c],
+                "index": index,
+                "theorem": f"{NAMESPACE}.coordinate{a}{b}{c}",
+                "residual_terms": len(residual),
+                "residual_sha256": digest(canonical_terms(residual)),
+            }
+        )
+
+    expected = list(itertools.product(range(8), repeat=3))
+    if [tuple(item["coordinate"]) for item in coordinates] != expected:
+        raise ValueError("coordinate coverage/order mismatch")
+    modules = []
+    outputs: dict[Path, str] = {}
+    for a, b in itertools.product(range(8), repeat=2):
+        module = f"{PREFIX}.Projected.Coordinates{a}{b}"
+        path = Path("lean/Brent/Paper2/Archive/Ambient/Projected") / f"Coordinates{a}{b}.lean"
+        outputs[path] = coordinate_module(a, b, residuals)
+        modules.append({"module": module, "coordinates": list(range(64 * a + 8 * b, 64 * a + 8 * b + 8))})
+    outputs[Path("lean/Brent/Paper2/Archive/Ambient/Projected.lean")] = projected_module()
+    manifest = {
+        "format_version": 1,
+        "equation_order": "64*a + 8*b + c, with a,b,c in Fin 8",
+        "coordinate_count": 512,
+        "coordinate_modules": modules,
+        "coordinates": coordinates,
+        "generation_check": "512 exact Fraction cross-products passed; this is not a Lean compilation claim",
+        "kernel_obligations": "Every coordinate has both an exact residual-list binding and a closed checkValues = true proof",
+    }
+    outputs[Path("lean/ci/projected_coordinates.json")] = json.dumps(manifest, indent=2) + "\n"
+    return outputs, manifest
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--basis-json", type=Path, required=True)
+    parser.add_argument("--target-json", type=Path, required=True)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--check", action="store_true", help="check deterministic regeneration without writing")
+    parser.add_argument("--probe", type=Path, help="also write a temporary one-coordinate benchmark module")
+    parser.add_argument("--probe-coordinate", nargs=3, type=int, choices=range(8), default=(0, 0, 0),
+                        metavar=("A", "B", "C"))
+    arguments = parser.parse_args()
+    basis = json.loads(arguments.basis_json.read_text())
+    target = json.loads(arguments.target_json.read_text())
+    outputs, manifest = make_outputs(basis, target)
+    mismatches = []
+    for relative, expected in outputs.items():
+        path = arguments.root / relative
+        if arguments.check:
+            if not path.exists() or path.read_text() != expected:
+                mismatches.append(str(relative))
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(expected)
+    if mismatches:
+        print("generated outputs differ: " + ", ".join(mismatches), file=sys.stderr)
+        return 1
+    if arguments.probe:
+        a, b, c = arguments.probe_coordinate
+        block = outputs[Path(f"lean/Brent/Paper2/Archive/Ambient/Projected/Coordinates{a}{b}.lean")]
+        header = block.split("private def residual", 1)[0]
+        start = block.index(f"private def residual{a}{b}{c}")
+        end = block.index(f"private def residual{a}{b}{c+1}") if c < 7 else block.index("/-- Eight opaque leaf proofs")
+        arguments.probe.write_text(header + block[start:end] + f"\nend {NAMESPACE}\n")
+    print(json.dumps({"coordinates": manifest["coordinate_count"], "modules": len(manifest["coordinate_modules"]), "mode": "check" if arguments.check else "write"}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

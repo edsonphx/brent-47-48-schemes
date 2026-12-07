@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension
+
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.atA_self
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.atT_self
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.next_atA
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.next_atT
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.coefficient_atA
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.coefficient_atT
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.word_atA
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.word_atT
+#print axioms Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere

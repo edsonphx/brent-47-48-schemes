@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.GraphSecantDeterminant
+
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.three_collinear_evaluation_det
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.line_coordinates_det
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.normalized_chord_evaluation_det
+#print axioms Brent.Paper2.Nonlinear.AffineQuadraticEvaluationDeterminant.chord_chain_evaluation_det
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.sampleMatrix_det_chord_factors

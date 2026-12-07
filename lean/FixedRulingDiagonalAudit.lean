@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.FixedRulingPolarization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization.diagonal_certificate
+#print axioms Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization.raw_polarization
+#print axioms Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization.cleared_physical_polarization
+#print axioms Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization.actual_fixed_polarization
+#print axioms Brent.Paper2.Nonlinear.Receiving.FixedRulingPolarization.actual_fixed_trace

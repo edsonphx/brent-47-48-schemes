@@ -1,0 +1,78 @@
+import Brent.Paper2.Nonlinear.DonorCofactorPolynomialExtension
+import Brent.Paper2.Nonlinear.DonorCofactorGrid
+import Brent.Paper2.Nonlinear.DonorPolynomialBinding
+import Brent.Paper2.Nonlinear.DonorCofactorData
+import Brent.Paper2.Nonlinear.DonorReferenceDeterminant
+import Brent.Paper2.Spectral.CanonicalTargets
+
+/-! Exact donor cofactor words over the independently checked reduced
+physical binding. The original word identities and reference remain unchanged. -/
+namespace Brent.Paper2.Nonlinear.DonorPolynomial
+open PhysicalSource
+open scoped BigOperators
+open Spectral.CanonicalTargets (adj4 adj4_eq)
+variable {K : Type*} [Field K] [CharZero K]
+set_option Elab.async false
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+/-- The two even reference determinant polynomials are identical.
+The cleared identities below therefore use the same determinant,
+rather than multiplying by an additional quartic in each chart. -/
+theorem det_equal (b : Base K) : (P b 1).det=(P (flip b) 1).det :=
+  DonorReferenceDeterminant.reference_det_flip b
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+/-- Independent exact mixed-parity adjugate word (0,2). -/
+theorem word02 (b : Base K) : word b 0 2=word b 2 0 :=
+  DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere 0 2
+    DonorCofactorGrid.reduced_word02 b
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+/-- Independent exact mixed-parity adjugate word (0,3). -/
+theorem word03 (b : Base K) : word b 0 3=word b 3 0 :=
+  DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere 0 3
+    DonorCofactorGrid.reduced_word03 b
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+/-- Independent exact odd--odd adjugate word (2,3). -/
+theorem word23 (b : Base K) : word b 2 3=word b 3 2 :=
+  DonorCofactorPolynomialExtension.word_eq_of_reduced_everywhere 2 3
+    DonorCofactorGrid.reduced_word23 b
+
+theorem det_next (b : Base K) (h : Fin 4) :
+    (P (next b h) 1).det=(P b 1).det := by
+  unfold next
+  split
+  · rfl
+  · exact (det_equal b).symm
+
+theorem word_reference (b : Base K) (h : Fin 4) :
+    word b 1 h=word b h 1 := by
+  change P b 1*adj4 (P b 1)*P b h=
+    P b h*adj4 (P (next b h) 1)*P (next b h) 1
+  calc
+    _ = (P b 1).det • P b h := by
+      rw [adj4_eq,Matrix.mul_adjugate,Matrix.smul_mul,Matrix.one_mul]
+    _ = _ := by
+      rw [mul_assoc,adj4_eq,Matrix.adjugate_mul,Matrix.mul_smul,
+        Matrix.mul_one,det_next]
+
+theorem word_commutes (b : Base K) (h k : Fin 4) :
+    word b h k=word b k h := by
+  fin_cases h <;> fin_cases k <;>
+    first
+    | rfl
+    | exact word_reference b _
+    | exact (word_reference b _).symm
+    | exact word02 b
+    | exact (word02 b).symm
+    | exact word03 b
+    | exact (word03 b).symm
+    | exact word23 b
+    | exact (word23 b).symm
+
+end Brent.Paper2.Nonlinear.DonorPolynomial

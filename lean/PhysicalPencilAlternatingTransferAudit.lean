@@ -1,0 +1,13 @@
+import Brent.Paper2.Nonlinear.PhysicalPencilAlternatingTransfer
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.tiny_entries
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.tiny_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.rr_row_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.source_left
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.source_right
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.combination_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.left_transfer
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.right_transfer
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.rr_pf
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.tiny_pf
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalPencilAlternatingTransfer.tiny_transpose

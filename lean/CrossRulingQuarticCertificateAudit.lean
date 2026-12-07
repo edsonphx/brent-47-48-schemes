@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate
+
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.original_reference_quartics
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.original_point_quartics

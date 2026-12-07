@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.GradedKrylovReconstruction
+
+#print axioms Brent.Paper2.Residual.GradedKrylovReconstruction.product_isUnit_of_rowBasis
+#print axioms Brent.Paper2.Residual.GradedKrylovReconstruction.factors_isUnit_of_rowBasis

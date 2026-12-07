@@ -1,0 +1,26 @@
+{
+  "branch": "lean/first-jet-eta-coefficients",
+  "source_tip": "e9fb593ac2a647e54dfafb79285043f46020d981",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "e9fb593ac2a647e54dfafb79285043f46020d981",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 6,
+  "file_disposition_counts": {
+    "already_merged_then_revised": 6
+  },
+  "evidence_ids": [
+    "018-26",
+    "018-27",
+    "018-28",
+    "018-29",
+    "018-30",
+    "018-31"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "a7cce5ffa943f18fb31f83cdfbb6a8e856d7572f"
+}

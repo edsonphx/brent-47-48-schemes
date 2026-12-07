@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.RationalCyclicPairTransport
+
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.pair_pivot_binding
+#print axioms Brent.Paper2.Residual.RationalAnchorReduction.pair_pivot_det_ne_zero

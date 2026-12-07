@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.ActualParityEtaCorrection
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.EtaArchivePolynomialBinding.correction_matrix
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.trace_nonzero
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.dual_denominator_nonzero
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.dual_eta_matrix
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.actual_column_transport
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.eta_zero_transport
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.eta_one_transport
+#print axioms Brent.Paper2.Residual.ActualParityEtaCorrection.eta_two_transport

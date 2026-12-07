@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.SourceCofactorPolarization
+
+#print axioms Brent.Paper2.Nonlinear.SourceCofactorPolarization.first_expansion
+#print axioms Brent.Paper2.Nonlinear.SourceCofactorPolarization.second_expansion

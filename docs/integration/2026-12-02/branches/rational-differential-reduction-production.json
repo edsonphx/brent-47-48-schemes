@@ -1,0 +1,34 @@
+{
+  "branch": "lean/rational-differential-reduction-production",
+  "source_tip": "65632aad9353327d5b833b3d41f385a1ba1a74a9",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "e845c3c044e7cf1e56732e87bd07717d62487867",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 13,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 9,
+    "source_integrated": 1
+  },
+  "evidence_ids": [
+    "038-31",
+    "009-32",
+    "009-33",
+    "038-32",
+    "038-33",
+    "038-34",
+    "038-35",
+    "009-36",
+    "009-37",
+    "038-36",
+    "038-37",
+    "038-38",
+    "038-39"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

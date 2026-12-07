@@ -1,0 +1,28 @@
+{
+  "branch": "lean/small-determinant-dependency-core",
+  "source_tip": "a6ab1afc5827e26d35da209fa07cee66569545b0",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "58b1ee78a520932a8cefd6c4732e2b8ed9843247",
+  "disposition": "already_represented",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 9,
+  "file_disposition_counts": {
+    "already_represented_exact": 9
+  },
+  "evidence_ids": [
+    "043-35",
+    "043-36",
+    "043-37",
+    "043-38",
+    "043-39",
+    "043-40",
+    "043-41",
+    "043-42",
+    "043-43"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

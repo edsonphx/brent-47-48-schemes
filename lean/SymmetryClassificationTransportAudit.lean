@@ -1,0 +1,15 @@
+import Brent.Paper2.SymmetryClassification.OriginalCertificate
+import Brent.Paper2.SymmetryClassification.ScalarKernel
+
+#print axioms Brent.BinaryScheme.ConnectedAction.schemeIso
+#print axioms Brent.BinaryScheme.ConnectedAction.pointLocalEquiv
+#print axioms Brent.Paper2.SymmetryClassification.rawEquivalent_marked
+#print axioms Brent.Paper2.SymmetryClassification.catalogue_marked
+#print axioms Brent.Paper2.SymmetryClassification.accurate_marked
+#print axioms Brent.Paper2.SymmetryClassification.gaugeVec_mem_ker
+#print axioms Brent.Paper2.SymmetryClassification.gaugeVec_independent
+#print axioms Brent.Paper2.SymmetryClassification.dps48_orbit_rank
+#print axioms Brent.Paper2.SymmetryClassification.dps48_orbit_kernel_dimension
+
+#print axioms Brent.Paper2.SymmetryClassification.OriginalCertificate.original_factor_equalities
+#print axioms Brent.Paper2.SymmetryClassification.OriginalCertificate.original_marked_local_equivalence

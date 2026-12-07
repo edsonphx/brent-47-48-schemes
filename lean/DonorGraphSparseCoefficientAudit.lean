@@ -1,0 +1,3 @@
+import Brent.Paper2.Nonlinear.DonorGraphSparseCoefficient
+
+#print axioms Brent.Paper2.Nonlinear.DonorGraphPolynomial.word02_sparse_coefficient_1_2_2_6

@@ -1,0 +1,5 @@
+import Brent.Paper2.Residual.ActualAnchorWitnessProduct
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.minor_matrix_eq_packed
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.left_inverse_matrix_eq_packed
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.literal_left_inverse_product

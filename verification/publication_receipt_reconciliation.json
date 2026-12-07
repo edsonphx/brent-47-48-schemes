@@ -1,0 +1,374 @@
+{
+  "schema": "publication-receipt-reconciliation-v1",
+  "reviewed_commit": "a5aff5d269351be2dc141d289d6a8899fcaf9148",
+  "scope": "All top-level verification JSON files whose names contain receipt or authentication, and all top-level docs JSON files whose names contain receipt or replay, at the reviewed revision. Counts are occurrences of 40-hex strings found as blob identities in the tree, not distinct blobs or mathematical proof counts. Commit references are excluded from absent blob counts. No universal historical certificate inventory is asserted.",
+  "receipt_count": 39,
+  "matching_git_blob_occurrences": 188,
+  "receipts": [
+    {
+      "path": "verification/agarwal_publisher_regeneration_receipt.json",
+      "git_blob": "206cc140dbc955ddf493784c781773c3b3bf07ff",
+      "matching_blob_occurrences": 6
+    },
+    {
+      "path": "verification/ambient_source_binding_receipt.json",
+      "git_blob": "44a20db2e0d6ccc8e04fbbacf576499816b3a84a",
+      "matching_blob_occurrences": 6
+    },
+    {
+      "path": "verification/catalogue_gauge_regeneration_receipt.json",
+      "git_blob": "907148d7b4b49ad74e3369c6b8a72a5f576c9c4f",
+      "matching_blob_occurrences": 19
+    },
+    {
+      "path": "verification/eta_archive_chain_receipt.json",
+      "git_blob": "f60c958847df33c7766d171aaaf62a13a1e27bb6",
+      "matching_blob_occurrences": 1
+    },
+    {
+      "path": "verification/eta_regeneration_receipt.json",
+      "git_blob": "07e77e3551a134011f48e2785036af96facf2702",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/external-tangent-regeneration-receipt.json",
+      "git_blob": "db4fa64e6d8a91382dcb20da8d7afb9e42140769",
+      "matching_blob_occurrences": 3
+    },
+    {
+      "path": "verification/finite_jet_degree_six_regeneration_receipt.json",
+      "git_blob": "33e731b2809b34aa2436fb17c44ca69f1c046ee7",
+      "matching_blob_occurrences": 10
+    },
+    {
+      "path": "verification/finite_jet_seed_reproduction_receipt.json",
+      "git_blob": "d34024bbd963790f0337711f7047ce552a88960a",
+      "matching_blob_occurrences": 4
+    },
+    {
+      "path": "verification/higher_jet_degree_3_4_binding_receipt.json",
+      "git_blob": "665305dc80e626075518847a8f2a1552bb3f2834",
+      "matching_blob_occurrences": 9
+    },
+    {
+      "path": "verification/higher_jet_degree_5_binding_receipt.json",
+      "git_blob": "eb4a5a48a1545951794d22fa8755404228be3730",
+      "matching_blob_occurrences": 16
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_00_09_receipt.json",
+      "git_blob": "eff8add998d4fcaae5cf214a244b74ba0f2815ec",
+      "matching_blob_occurrences": 10
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_10_19_receipt.json",
+      "git_blob": "a67b5812ef5f6033077a257985861cdd0f946f3c",
+      "matching_blob_occurrences": 10
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_20_29_receipt.json",
+      "git_blob": "0807d855c413d3848e65d92fca9f0116e6851f46",
+      "matching_blob_occurrences": 10
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_30_39_receipt.json",
+      "git_blob": "758e01f052600636f48be77cf75ef4c6fe84b509",
+      "matching_blob_occurrences": 10
+    },
+    {
+      "path": "verification/incidence_regeneration_receipt.json",
+      "git_blob": "ba664193a23ed3c639faea2814436e3861f4185d",
+      "matching_blob_occurrences": 2
+    },
+    {
+      "path": "verification/inverse_weight_regeneration_receipt.json",
+      "git_blob": "72d4d177ad6bd84c4e57cda2ed66d78e432fb0ac",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/jet-seed-binding-receipt.json",
+      "git_blob": "6ab079580317ea71e83343860598cc5ee781ac34",
+      "matching_blob_occurrences": 16
+    },
+    {
+      "path": "verification/kauers-catalogue-indexed-test-receipt.json",
+      "git_blob": "b72a15f9a23fa72b611aea49b72166a0baab883a",
+      "matching_blob_occurrences": 4
+    },
+    {
+      "path": "verification/kauers-catalogue-recovered-test-receipt.json",
+      "git_blob": "7ac9127834de8677c34b645b51a1b25c56731c69",
+      "matching_blob_occurrences": 1
+    },
+    {
+      "path": "verification/publication_source_witness_replay_receipt.json",
+      "git_blob": "b31f251c94e8098e884043a978c9831a8c3fb605",
+      "matching_blob_occurrences": 9
+    },
+    {
+      "path": "verification/resolvent_numerator_regeneration_receipt.json",
+      "git_blob": "c6454623b4a4cbeb24a075c2a8e64c1b4e3814b9",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/selected_correction_regeneration_receipt.json",
+      "git_blob": "72117bef8376687aeb7e5c49c04eeb9a5e47530b",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/source-provenance-archive-authentication.json",
+      "git_blob": "f00b2ec377fde5066f868eb0291930ddcea1ef43",
+      "matching_blob_occurrences": 1
+    },
+    {
+      "path": "verification/source-provenance-independent-source-replay-receipt.json",
+      "git_blob": "1623fe043bf2566301acebfe698d44d6778a644c",
+      "matching_blob_occurrences": 10
+    },
+    {
+      "path": "verification/source-provenance-rational-scan-authentication.json",
+      "git_blob": "08c4be13533530f329238c76fbaad19adc2201d7",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/source_adjugate_regeneration_receipt.json",
+      "git_blob": "07a57bb6b961ed8c7859e6350c4d8a5a9e8d621d",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/symmetry-classification-at47-source-receipt.json",
+      "git_blob": "2abea5a296485f639d58ea0dc7b37ee16e5d3195",
+      "matching_blob_occurrences": 1
+    },
+    {
+      "path": "verification/symmetry-classification-gamma47-source-receipt.json",
+      "git_blob": "225c2589de8feb1545e5456fab011c60ac85c889",
+      "matching_blob_occurrences": 1
+    },
+    {
+      "path": "verification/symmetry-classification-km47-source-receipt.json",
+      "git_blob": "e187cf906476be2816c3421c018aa635151eba00",
+      "matching_blob_occurrences": 1
+    },
+    {
+      "path": "verification/trace_selector_regeneration_receipt.json",
+      "git_blob": "405ee292f2e1d9adc3cc9c49831305d6445801ba",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/transport_archive_receipt.json",
+      "git_blob": "565048508c5ec521358088065a0b413e4bfcae3a",
+      "matching_blob_occurrences": 8
+    },
+    {
+      "path": "verification/upstream_graph_coefficient_receipt.json",
+      "git_blob": "b277830dc1825ca8ddb6a78d6d08ee8044291041",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "verification/weighted_source_coefficient_receipt.json",
+      "git_blob": "12106da5790136121cb24ab514e3e755b0428f88",
+      "matching_blob_occurrences": 11
+    },
+    {
+      "path": "docs/cronos-catalogue18-replay-receipt.json",
+      "git_blob": "c0aec72b5eb0f1cfed199104a4d25cad44a00e98",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "docs/symmetry-classification-catalogue-replay-1.json",
+      "git_blob": "2179e94e046888b917319185d1193ad2f7699acb",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "docs/symmetry-classification-catalogue-replay-2.json",
+      "git_blob": "f32e2f13889e71aef2fdda9fc272790578229f5c",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "docs/symmetry-classification-catalogue-replay-3.json",
+      "git_blob": "ae1409781aaca1749704f5110ec7527f33689c74",
+      "matching_blob_occurrences": 0
+    },
+    {
+      "path": "docs/symmetry-classification-original-replay-receipt.json",
+      "git_blob": "f151ab5983d1a8e5c2147c9f0c31b9c3f9c74f26",
+      "matching_blob_occurrences": 5
+    },
+    {
+      "path": "docs/symmetry-classification-trace-replay-receipt.json",
+      "git_blob": "4c8d1f2fdca30b3edf93d9da391d8a5ceb5df946",
+      "matching_blob_occurrences": 4
+    }
+  ],
+  "absent_blob_occurrences": {
+    "historical_finite_jet_preparer": 2,
+    "historical_kauers_files": 12,
+    "external_source_repository_blobs": 3
+  },
+  "historical_finite_jet_preparer": {
+    "old": "fe19e339d0e02fa1d9bf08de17bed5f8f628460e",
+    "current": "00b6b1b02fd17544fd7907fd69adb3c5a149c18c",
+    "path": "verification/prepare_finite_jet_seed.py",
+    "successor_receipt": "verification/finite_jet_seed_reproduction_receipt.json",
+    "scope": "Fresh independent exact seed reproduction; not a current-preparer or higher-degree rerun"
+  },
+  "kauers_namespace_only_comparisons": [
+    {
+      "old_revision": "fe80979362342047f3b2c2c440db902f3e0159cf",
+      "old_path": "lean/Brent/Paper2/Originix/Kauers/Directory47_0.lean",
+      "old_blob": "aa9389b73f266a8ff48946b8b59198eec1f54f21",
+      "intermediate_revision": "ac28dd81ce94336a183721b4fe7a643187586bfe",
+      "intermediate_blob": "d7f9dfb1799a3525dfba4580c3819997f9950bb7",
+      "current_path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_0.lean",
+      "current_blob": "96a241dad21822f29aee60c10be1c43f123f9de2",
+      "line_count": 245,
+      "old_changed_lines": [
+        1,
+        4
+      ],
+      "intermediate_changed_lines": [
+        4
+      ],
+      "numeric_literals_identical": true
+    },
+    {
+      "old_revision": "fe80979362342047f3b2c2c440db902f3e0159cf",
+      "old_path": "lean/Brent/Paper2/Originix/Kauers/Directory47_1.lean",
+      "old_blob": "031c99b84ae3962c0c341b79020cc3cb2f17e03d",
+      "intermediate_revision": "ac28dd81ce94336a183721b4fe7a643187586bfe",
+      "intermediate_blob": "2a8cda39d1b2130b3e88a8c485c41fcfaef0d7f8",
+      "current_path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_1.lean",
+      "current_blob": "2e5193517e23c443026df16359895708cb679804",
+      "line_count": 245,
+      "old_changed_lines": [
+        1,
+        4
+      ],
+      "intermediate_changed_lines": [
+        4
+      ],
+      "numeric_literals_identical": true
+    },
+    {
+      "old_revision": "fe80979362342047f3b2c2c440db902f3e0159cf",
+      "old_path": "lean/Brent/Paper2/Originix/Kauers/Directory47_2.lean",
+      "old_blob": "e4550f77f3f1c2977300756001336841eb01a9da",
+      "intermediate_revision": "ac28dd81ce94336a183721b4fe7a643187586bfe",
+      "intermediate_blob": "862ce19604387e27bf4d4c9c3c47d4b7844fadba",
+      "current_path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_2.lean",
+      "current_blob": "e261e14144caee5aff73ee53f1a8439466e91975",
+      "line_count": 245,
+      "old_changed_lines": [
+        1,
+        4
+      ],
+      "intermediate_changed_lines": [
+        4
+      ],
+      "numeric_literals_identical": true
+    },
+    {
+      "old_revision": "fe80979362342047f3b2c2c440db902f3e0159cf",
+      "old_path": "lean/Brent/Paper2/Originix/Kauers/Directory47_3.lean",
+      "old_blob": "adf3dda6f215ae24f04ac04e63d59afea092eefb",
+      "intermediate_revision": "ac28dd81ce94336a183721b4fe7a643187586bfe",
+      "intermediate_blob": "33eb38c579ff13b29e6933e440e2faba119896f4",
+      "current_path": "lean/Brent/Paper2/SourceProvenance/Kauers/Directory47_3.lean",
+      "current_blob": "c8acc69931ff858da4d46d685f39ab418de57161",
+      "line_count": 198,
+      "old_changed_lines": [
+        1,
+        4
+      ],
+      "intermediate_changed_lines": [
+        4
+      ],
+      "numeric_literals_identical": true
+    }
+  ],
+  "external_source_blob_pins": [
+    {
+      "repo": "google-deepmind/alphatensor",
+      "commit": "1949163da3bef7e3eb268a3ac015fd1c2dbfc767",
+      "path": "algorithms/factorizations_f2.npz",
+      "blob": "74ca8d8d9db45e59d01a2db8cd974896b6497587"
+    },
+    {
+      "repo": "jakobmoosbauer/flips",
+      "commit": "e31a0a0f0d2577cee5da047ca7dcae0c61992e40",
+      "path": "solutions/444-47-mod2.exp",
+      "blob": "71d7ebf63d609ff8d441ca313a5ad83e889206ac"
+    },
+    {
+      "repo": "big-brain-zaru/FastMatrixF2",
+      "commit": "5fd32f680acf2a7708ea6a2d40d10f7e7537957c",
+      "path": "results/records/gamma47_B_rank47.json",
+      "blob": "6f9766cf4780347deca618bbbbd52be70c31f682"
+    }
+  ],
+  "external_source_blob_scope": "These are external Git repositories, not absent internal Lean coefficients; no new external retrieval in this reconciliation.",
+  "upstream_script_changes": [
+    {
+      "path": "verification/verify_inverse_weights.py",
+      "checkpoint": "1f0559fe7e765935d1969df3d0413d26ae98c2a5",
+      "old": "fcdf3402e5942df755166fecc3c4dc9f03966902",
+      "current": "b4ca9879aea8c965e5868bc2ef991d365ab641fd",
+      "change": "memoized exact degrees and L1 norms, sign guard, skip zero products",
+      "current_full_archive_replay": false
+    },
+    {
+      "path": "verification/verify_source_adjugates.py",
+      "checkpoint": "1f0559fe7e765935d1969df3d0413d26ae98c2a5",
+      "old": "1e0914c529305007a08ac594a845f0b5e3c3a924",
+      "current": "1ffc434064495ab2bb3c3004a2063685d666d41c",
+      "change": "shared memoized bounds, strict zip lengths and unique archive members",
+      "current_full_archive_replay": false
+    },
+    {
+      "path": "verification/verify_resolvent_numerators.py",
+      "checkpoint": "1f0559fe7e765935d1969df3d0413d26ae98c2a5",
+      "old": "b3f6d2220ae0d9aca3d667e01d00bae4ca445f9e",
+      "current": "a9487c8abaca08ab8435c201ea304d66279446ca",
+      "change": "cached denominator degrees and bounds, strict zip lengths and unique archive members",
+      "current_full_archive_replay": false
+    },
+    {
+      "path": "verification/verify_trace_selector.py",
+      "checkpoint": "1f0559fe7e765935d1969df3d0413d26ae98c2a5",
+      "old": "4b2c421b943e1b481f6ea1c908bd7a36ed419055",
+      "current": "f5268a490abee94ead84caee900442594ee7a7d6",
+      "change": "unique archive members, nine-weight inventory and truncated or negative-length record rejection",
+      "current_full_archive_replay": false
+    }
+  ],
+  "agarwal_committed_script_replay": {
+    "path": "verification/verify_agarwal_source.py",
+    "git_blob": "e3c9c9bd5505fa37569b6433dbb5ff4383e6e303",
+    "sha256": "9a84301e6a3dff2574f187500560c43ab71676ec0bacc4e89a479bad773bb21b",
+    "outer_manifest_entries": 78,
+    "inner_manifest_entries": 407,
+    "table_coefficients": 4608,
+    "full_table_tensor_coordinates": 8192,
+    "replacement_terms": 12,
+    "byte_identical_export": true,
+    "executed_again": true
+  },
+  "weighted_skew": {
+    "receipt": "verification/weighted_source_coefficient_receipt.json",
+    "all_11_lean_blobs_present": true,
+    "entries": 16,
+    "grouped_obligations": 228,
+    "mismatches": 0,
+    "scope": "Existing executed coefficient receipt remains bound to actual source blobs; no fresh weighted arithmetic replay."
+  },
+  "remaining": [
+    "Authenticate Tomar publisher ZIP and four manifest members",
+    "Complete paper-to-certificate inventory beyond receipt filename census",
+    "Re-run changed upstream script versions if claiming current-version end-to-end replay",
+    "Complete original Kauers catalogue (item 3, separate)",
+    "Frozen-head Lean kernel and axiom acceptance, release traceability"
+  ],
+  "lean_kernel_receipt": false,
+  "global_items_43_53_closed": false
+}

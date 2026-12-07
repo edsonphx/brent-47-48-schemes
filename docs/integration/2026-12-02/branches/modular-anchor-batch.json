@@ -1,0 +1,30 @@
+{
+  "branch": "lean/modular-anchor-batch",
+  "source_tip": "e44fbf84511a06172c209250f061ac098777ae0b",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "270883e96ac60889d3cee761651429afab68dfac",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 10,
+  "file_disposition_counts": {
+    "source_integrated": 8,
+    "registrations_reconciled": 2
+  },
+  "evidence_ids": [
+    "025-45",
+    "009-14",
+    "025-46",
+    "025-47",
+    "009-16",
+    "025-48",
+    "025-49",
+    "026-00",
+    "026-01",
+    "026-02"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

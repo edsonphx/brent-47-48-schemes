@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorSpectralNormalizedRowFirst
+
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.first_pivot_normalization
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.first_shared_row_one

@@ -1,0 +1,43 @@
+{
+  "branch": "lean/original-ruling-matrix-unit",
+  "source_tip": "0867baa2b354dc6ef05aa31358e7afad7e432420",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "e6de03647a8ab960e21d1dfa7d3c56a18e78810f",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 22,
+  "file_disposition_counts": {
+    "already_represented_exact": 17,
+    "represented_by_retained_source": 1,
+    "source_integrated": 4
+  },
+  "evidence_ids": [
+    "014-36",
+    "014-38",
+    "015-13",
+    "015-22",
+    "015-23",
+    "015-24",
+    "015-25",
+    "015-26",
+    "015-27",
+    "015-28",
+    "015-30",
+    "015-32",
+    "021-24",
+    "015-46",
+    "015-47",
+    "016-01",
+    "016-03",
+    "016-16",
+    "016-17",
+    "016-18",
+    "016-25",
+    "016-26"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

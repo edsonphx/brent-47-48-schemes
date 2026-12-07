@@ -1,0 +1,16 @@
+import Brent.Paper2.Residual.PublicationNormalRegeneration
+import Brent.Paper2.Residual.RationalNormalSolve
+
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_normalCols
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_freeCols
+#print axioms Brent.Paper2.Residual.RationalAnchor.normal_coordinates_ext
+#print axioms Brent.Paper2.Residual.RationalAnchor.selected_residual_split
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalPivot_mulVec_of_selected_residuals
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_eq_of_selected_residuals
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_eq_of_residuals
+#print axioms Brent.Paper2.Residual.RationalAnchor.normal_jacobian_zero_of_certificate
+#print axioms Brent.Paper2.Residual.RationalAnchor.normal_residuals_zero_of_certificate
+#print axioms Brent.Paper2.Residual.RationalAnchor.normal_total_zero_of_certificate
+
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalVector_unique_normalized
+#print axioms Brent.Paper2.Residual.RationalAnchor.normalized_solution_regenerates

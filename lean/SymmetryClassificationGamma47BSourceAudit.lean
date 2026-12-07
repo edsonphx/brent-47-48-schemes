@@ -1,0 +1,2 @@
+import Brent.Paper2.SymmetryClassification.Gamma47BSource
+#print axioms Brent.Paper2.SymmetryClassification.Gamma47BSource.table_binding

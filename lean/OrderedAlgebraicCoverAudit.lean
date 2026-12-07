@@ -1,0 +1,29 @@
+import Brent.Paper2.Geometry.LocalSpectralRecovery
+
+#print axioms Brent.Paper2.Geometry.AffinePrimeImage.mark
+#print axioms Brent.Paper2.Geometry.AffinePrimeImage.mark_prime
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.contraction_strict
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.height_eq
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.local_dimension_eq
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.rootMark
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.rootMark_base
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.rootMark_root
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.under_rootMark
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.root_local_dimension
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.standardPair
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.standardMark
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.derivative_unit_at_root
+#print axioms Brent.Paper2.Geometry.OrderedEtaleCover.exists_tower
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.residue
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.residue_base
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.unit_of_residue
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.base
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.roots
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.root_mark
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.base_mark
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.root_eval
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.separation
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.split_charpoly
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.strict_base_comap
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.frame_of_split
+#print axioms Brent.Paper2.Geometry.LocalSpectralRecovery.exists_matrix_cover

@@ -1,0 +1,808 @@
+{
+  "version": 1,
+  "family": "packed-witness-determinants",
+  "toolchain": "leanprover/lean4:v4.29.1",
+  "compiler_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+  "inputs": {
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean": "a680e39ba72db172ba2f8fbdb04e367232f957b6d44a6269befd80d69488f5d5",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProduct.lean": "298980e1c0d6212d8ba2767b2bc095f0749b09036211188e0fd209a7f4fd0b89",
+    "lean/Brent/Arithmetic/RangeSumSupport.lean": "0114bc73de3b2fc74fc87000ec5fc349908831f97648327ccc7f476cecb130d0",
+    "lean/RangeSumSupportAudit.lean": "3880a492aefd07e929ac6b00615f46eb94b9acb6ba6a24a45780b1c3c12028da",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorder.lean": "b485c95f184e5fa17971ab90cc8a07c291d725742de8f3e72fe574c3c71092dd",
+    "lean/ActualAnchorNaturalWitnessBorderAudit.lean": "90fe36b25f7cf65aa8ca5afddd632e734b49f815b1bf62633cfeee124856634e",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderSum.lean": "0b56b841db3eddb5a218d7a87df8b88cedf5249db230907089c10ed72ee6ca6e",
+    "lean/ActualAnchorNaturalWitnessBorderSumAudit.lean": "7ecd70a9d5ea3ad70142d32b07f0b9594f5b8d59adabd6e1ce298d1285aeef86",
+    "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorData.lean": "dbf45ec19c78cd5cbbdb6cd465bc94993eb06d8a0b0cefa9cf466d6325cdbb2c",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderCast.lean": "176c5ae1f908f17dabe1fa6934f79c5dc5d16e606e44dbd3bf4da87c352cdd9e",
+    "lean/ActualAnchorNaturalWitnessBorderCastAudit.lean": "d5a20bd508923d591c57f0d043c77a6cba9bb0386a8cf58e9f1cee098c27be05",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean": "2c1b8be221ad9ddc002c1058cc52638e0831b542f5d9fcb9d2b707b84056ac6f",
+    "lean/ActualAnchorNaturalWitnessSchurAudit.lean": "85b14e79dabb77accc090770d592ec02f16baa8cebe59320c9855f14d9b0ac46",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block000To007.lean": "671ebfdb1864c9244c73959171ea1c7319eca51544664a71eaaa0bcf37f60de4",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block008To015.lean": "9f01763e4c4e3760e438318f39e6e85a7f2edd9160cda71603929d1672a5509e",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block016To023.lean": "b56108222d6a576e3df12c0e861e2e49e319a14724ea51adefdfb277f1f5ec48",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block024To031.lean": "d3ff014fc1b7f2513c04f400fa666fe901cc21dfb7ac1b04a6da7d4a7ac6d13f",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block032To039.lean": "4fdaa75715c0e56e2fe978c4acb379bfa8d14c21cab518972081390d3f8bec87",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block040To047.lean": "4cc255fec7b5c1e528dd38f5385095235568baa902eb581d779c3547407c3463",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block048To055.lean": "44587ddabd24d495c2d9625acd6eee582cba4bada177777af2f221a0cb6b2a1f",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block056To063.lean": "4bb8088b355a39a5a672bea11355cee2af6dcc90e09bd44e292281413d4a8850",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block064To071.lean": "8efcde6b53651ee63801173f9dba2420c5a50b7bdc14e4dcf833402c80689b2f",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block072To079.lean": "db7986a0f9b7d502fe3e3109a2dcf4327274ca472a2e146f4fe17905d2658054",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block080To087.lean": "9af30c37f985ae53a94d78ae858c185476078b9feef35bcba427cb53a0054eed",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block088To095.lean": "29c34ec68c427bcea5d42680002d934d18aa287edb1a5e7fd7267f37b0c4f0f7",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block096To103.lean": "d34584eb5d1f93eb82db5e738e924dc85f2489cbd10b5cf627f0b02dfe07ad47",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block104To111.lean": "6364046cb169d8c4f1e26a1a0e296648de26f13e8863c8b1f322193957c7f990",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block112To119.lean": "62fd86267f11f7aff7b398d754cfcb4703bba760991fb133316848f316f361db",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block120To127.lean": "ba63853dae78c07b680e3e6faf37603fb5458a254599f6ee21f586c4c44f630b",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block128To135.lean": "333ac14d4b622bc293471b0695e3056007c43a382e72bf9f09479d34e9196547",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block136To143.lean": "6e1be900db8fad466983a480d526bbd816338071cb9169bd647457617d8b928e",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block144To151.lean": "3a3258781bd08df75007ddc1e93a42281c7b10023a929f6b8286e4e58bfde7d9",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block152To159.lean": "5101fac48eaaf6e2a856f6447994f3c79b86101b005e176d62d1e63c5ebcc6a0",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block160To167.lean": "be5d54c6101c03de3c0c5bd4e4f129eedeca964276a1c2e09e1fe85660e4c7a6",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block168To171.lean": "d50b7eb297cdbf3541485016d2e388bce0e3c7bb0045b824c750b57920f1a1a2",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPacked.lean": "c570840f500612071336b35a6238d142cb623925502ab8a9c72fa1ccc04b4531",
+    "lean/ActualAnchorPhysicalWitnessPackedBlocksAudit.lean": "939ab6a5c9ddd3cf9b6f2b7a911216e41d62258fae31e361f0823df937c16d06",
+    "lean/ActualAnchorPhysicalWitnessPackedAudit.lean": "789e8a3579f2cc13a0984e0e1d2e815bee881948070cab8ac5492973b3d38d66",
+    "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedCast.lean": "945d67ac4a9dd6a9d10e480dd6975ca8c8487b1ca48114824f977a9e921f31bf",
+    "lean/ActualAnchorPhysicalWitnessPackedCastAudit.lean": "023ebb91236a668043ea2750dedda60a6e644ee95ec5a7b714fdc3a1082e8a5a",
+    "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorProduct.lean": "fa9cc3d22fbfcbc233ea55de435247e506f6435fd6d8f5e4cf727e8c8519b5c0",
+    "lean/ActualAnchorPackedMinorProductAudit.lean": "7da77c41ba61c412db8e9711bb6f172467aea738caf13cc3b683c9360f99fe94",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProductBinding.lean": "27ae4234f1d0cec5341e0a49ca5100c2ad4d75a28b407c84845789882d122347",
+    "lean/ActualAnchorNaturalMinorProductBindingAudit.lean": "5f06171d83f614f338335d82f740a77ed20e3f0ec58626a4f767436b4a36907f",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows001To008.lean": "3cf680eba7863e61e6a9ca4b4f57768843ad685fe3597214dd0971ffdfe83990",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows009To016.lean": "be33d2c1f54ee53cd191052ea75038272bd6318a0f1bd686afbc4265f6073d2d",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows017To024.lean": "95ce84f86a03c41e0ce8534d3d069c309508fe1696fe3cf332b70c12a2d49c6f",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows025To032.lean": "919a4a9d5b0f7dbac80792333d5494480e38a5a0040561abf1f335601bce7f1c",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows033To040.lean": "5c33ab23a5ab8857636d0f6a3b7bd52a16e999d17f80710b4157bd22d5ffb1b1",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows041To048.lean": "91246a962749b86f7d03ef57d688005ff76dd99860c4cabdc20f92f0c4579711",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows049To056.lean": "b8bcade3348cb39c28003cc2f1b8fdb78232f2eb9884300848958a1d7cb9bb89",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows057To064.lean": "a58015267063c7e82067868f29a4e34aef7decf4c651507a498eded35a0bdf95",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows065To072.lean": "714bc58db83484bf31a1848348babdd194963670056ccd91f090de102bb04537",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows073To080.lean": "3fee335fb0606dd5c2ac3762af93b3d619f0a70aebdc1eb91ccf16aa04a15699",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows081To088.lean": "6efb3cadd91f69fc738727397f1d62f1f11177002f3badc64dbb6481ca15a3ae",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows089To096.lean": "7ed6648b059d1bda4a5da35c3aad4a1d8d44ecf927a561a81a8ebbdb0545bec7",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows097To104.lean": "4f1e98d1500d2bbccdc787a60d28503ec80f77888648d5f896a31945d1371dfe",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows105To112.lean": "6d86ee8fce1c1d927efcc9c6a188c3e4972f5d8a5300b48175ff23ef84854a23",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows113To120.lean": "c5682f439b0db58b77cf7ee437d3f0c3dff931023ff81d67ec5c5664436b234b",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows121To128.lean": "5a72b1183115ee40167144ca864963882d40bd9f9ce0ab9103584710b247a8f1",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows129To136.lean": "066a7a63f3ed9ad8a6c853b4241738b42291343114da71faa5d84c8e52cae52f",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows137To144.lean": "91101a7cfb9d13a87540488f026b74e564daa2e68acaf08fdd46eb683ca777b6",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows145To152.lean": "6b5d06e9f56e3f3a6ba358903e01e97e69163e55dd2b41874403251d61e063d0",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows153To160.lean": "105b3b63b08daf0dd4db90faccf34b3553cde08585b3bb9f1d51260bd05e4eff",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows161To168.lean": "e2ff4f26d961571bf429c9940f193c1b2b4fddd2b44bc7f69763dfb4e3898a48",
+    "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows169To171.lean": "02bde8b9db5e8b8ca7d8a6c715244cd0e105665a45f658e8b3d97565da24b068",
+    "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorCertificate.lean": "5af8c84cc783dfecf69ad76808bfb142620a34687ab783f13d9ef5c9b49b1e65",
+    "lean/ActualAnchorPackedMinorCertificateAudit.lean": "c934a484bbccdbdfb5c3b0850cca11deb2270bb0149945057df45045cb45dd56",
+    "lean/ActualAnchorNaturalMinorFirstRowsAudit.lean": "f09cb8f9d15bc62f13adbdd1fb41f479b5ff05eaa8127d2fab55e0069b17573b",
+    "lean/Brent/LinearAlgebra/BorderedMatrix.lean": "8dea03446fd02c3c32d84bce31a5fefc12c3d6cc5081e630e686e7d348f5d1a3",
+    "lean/BorderedMatrixAudit.lean": "e61f9cbbdbf54f8440e24015181c48048e6da63ac5c619dd09f0ca44e1c3c8f9",
+    "lean/Brent/LinearAlgebra/BorderedMatrixNonzero.lean": "5cd606ceff9762fa95fef8b42dba84050eb920abdeab8fa08e1eae3e1628c3e7",
+    "lean/BorderedMatrixNonzeroAudit.lean": "ec8716224bd95e4a00744c4f4d3e3d5fe70ae19cefb8622c290bae12d5477bef",
+    "lean/Brent/Paper2/Residual/ActualAnchorPackedBorderDeterminant.lean": "1df7bb4b442019a2d0af29d365fb00f339fdc0aeab685fa84760c5fc84580e3d",
+    "lean/ActualAnchorPackedBorderDeterminantAudit.lean": "19a0d611a22689647df85ab0d3de40f49fe6a158806cda4388128bc14142fe22",
+    "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorRows/Rows001To008.lean": "fca639e0116a16dcc2162476d72a87f01a256b5476df2112df65db294cbe50d9",
+    "lean/ActualAnchorPackedMinorFirstRowsAudit.lean": "f25a9c841160a0d1b2819866d6a12ed6aa57109b0195078b33c5ba2a8b63d888",
+    "lean/lean-toolchain": "7dc000621e0046d1aada809e2b7177e64454645cf4c741e9daaf79c99ec2e7a2",
+    "lean/ci/check_axioms.py": "6cf9f56f8432a03721e6836341df2f8b91bd7333c499742a1149745b34de41b6",
+    "lean/ci/test_check_axioms.py": "76c4660db47f95737b4d4bc5bd1e8aeea32152b28ecada28d0bbc79b51585c29",
+    "lean/ci/verify_packed_witness_determinants.py": "fc4424031a5852ef1d6eb99dab98a9d72439ef4406c0e7ea19c5a38831f929b9",
+    ".github/workflows/packed-witness-determinants-verification.yml": "089da3845af3333109b13c81ac4f2877a107d89602b0282973d4dbed047de8cf"
+  },
+  "external": {
+    "mathlib_revision": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+    "mathlib_manifest_sha256": "60cd1d888fafd19c2c540a15172501079680fbe89da977818b549e5473e9fed4",
+    "packages": [
+      {
+        "name": "mathlib",
+        "url": "https://github.com/leanprover-community/mathlib4",
+        "rev": "5e932f97dd25535344f80f9dd8da3aab83df0fe6",
+        "directory": "mathlib",
+        "module_roots": [
+          "Mathlib",
+          "Cache"
+        ],
+        "configFile": "lakefile.lean",
+        "config_sha256": "7acb933343be79d747829395b618b24eb99fc80dd8f2d0677c042841e2231119"
+      },
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "rev": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+        "directory": "mathlib/.lake/packages/plausible",
+        "module_roots": [
+          "Plausible"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "7d7ea4683f70f5a5473a887e5a06df1cd3dbc25e4d351e35c2583edd9d5e2e57"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+        "directory": "mathlib/.lake/packages/LeanSearchClient",
+        "module_roots": [
+          "LeanSearchClient"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "cb5d6c80c4ffd4b3be99294a911ebf2f6a2fee4eb9f840d96f0f813bd484c05d"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "rev": "48d5698bc464786347c1b0d859b18f938420f060",
+        "directory": "mathlib/.lake/packages/importGraph",
+        "module_roots": [
+          "ImportGraph"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "a8f20d6026dad5882d8beb4ca739edabde9d43c9529224c90f712a6f2d5e89a2"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "rev": "4dd0959c44d1af0462bd604d0f87c5781307d709",
+        "directory": "mathlib/.lake/packages/proofwidgets",
+        "module_roots": [
+          "ProofWidgets"
+        ],
+        "configFile": "lakefile.lean",
+        "config_sha256": "001fa1dd08298e91883e99c5bd4742d4c7450aaf7c890eb0d21a3f2070bcb4ec"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "rev": "7152850e7b216a0d409701617721b6e469d34bf6",
+        "directory": "mathlib/.lake/packages/aesop",
+        "module_roots": [
+          "Aesop"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "34ec67c692c14a663520fff8b3dfbcf116b0307bb20d039bca6373765c3f45c4"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "rev": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+        "directory": "mathlib/.lake/packages/Qq",
+        "module_roots": [
+          "Qq"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "42826e4e06221f41fcd863e19d937a0a68be7d54df90abd7800a3c09f4557a15"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "rev": "756e3321fd3b02a85ffda19fef789916223e578c",
+        "directory": "mathlib/.lake/packages/batteries",
+        "module_roots": [
+          "Batteries"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "fb3b985a0fd025a75f96372f983e9614af482bf27ac8e869fcc84b64a28a488f"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "rev": "7802da01beb530bf051ab657443f9cd9bc3e1a29",
+        "directory": "mathlib/.lake/packages/Cli",
+        "module_roots": [
+          "Cli"
+        ],
+        "configFile": "lakefile.toml",
+        "config_sha256": "188aaec6ddb57f411c11b95c3ece85ff26ab9ae8085371fee47e1dc855c4e186"
+      }
+    ],
+    "entry_imports": [
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Tactic.SplitIfs",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.LinearAlgebra.Matrix.SchurComplement"
+    ],
+    "cache": {
+      "source_sha256": {
+        "Cache/Main.lean": "ce319d52efdf43bb7d71c42d22cbbd96f211dee6946eab10e20bb00466e7c26e",
+        "Cache/IO.lean": "dc2d1b8e0d2555c5cd31ec8c7165d059107c59be35cd604ba13dbb959a5282c1",
+        "Cache/Hashing.lean": "ff055315fdd39801121892aea6eb1b52e44c47aebbaadbc3a668e9ea4da8006e",
+        "Cache/Requests.lean": "691e37f7da33000af35c0ecc1389197a4d3100179c0791747f55a9c27f73941e",
+        "Cache/Lean.lean": "c89aa848e695a7cad04ae66f517f5c1ccc6f1035062efa376115ce1b8eb46e8d",
+        "Cache/Init.lean": "9514d72513c02aca9667e89bd8fe6310bb9efd19cd11dc685db47a543cd06314"
+      },
+      "repository": "leanprover-community/mathlib4",
+      "download_url": "https://lakecache.blob.core.windows.net/mathlib4",
+      "leantar": {
+        "version": "0.1.17",
+        "asset_id": 343278048,
+        "url": "https://github.com/digama0/leangz/releases/download/v0.1.17/leantar-v0.1.17-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "46564c5a15b0a5919dee06b246ac1297399968c828269f675212104d7d1ac445"
+      }
+    },
+    "trust_boundary": "Every project unit is freshly kernel-compiled and every explicit audit is rerun. Mathlib and package artifacts come from the pinned official dependency cache, as in production CI; they are not freshly compiled Mathlib proofs or independently attested cache production. Exact package source identities, import ownership and SHA256 source/artifact snapshots are verified and retained.",
+    "setup_timeout_s": 1200
+  },
+  "units": [
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitness.lean",
+      "sha256": "a680e39ba72db172ba2f8fbdb04e367232f957b6d44a6269befd80d69488f5d5",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProduct.lean",
+      "sha256": "298980e1c0d6212d8ba2767b2bc095f0749b09036211188e0fd209a7f4fd0b89",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Arithmetic/RangeSumSupport.lean",
+      "sha256": "0114bc73de3b2fc74fc87000ec5fc349908831f97648327ccc7f476cecb130d0",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/RangeSumSupportAudit.lean",
+      "sha256": "3880a492aefd07e929ac6b00615f46eb94b9acb6ba6a24a45780b1c3c12028da",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Arithmetic.RangeSumSupport.sum_range_eq_zero",
+        "Brent.Arithmetic.RangeSumSupport.sum_range_eq_tail"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorder.lean",
+      "sha256": "b485c95f184e5fa17971ab90cc8a07c291d725742de8f3e72fe574c3c71092dd",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessBorderAudit.lean",
+      "sha256": "90fe36b25f7cf65aa8ca5afddd632e734b49f815b1bf62633cfeee124856634e",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_support",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.solution_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.row_support",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.row_product_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.corner_zero"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderSum.lean",
+      "sha256": "0b56b841db3eddb5a218d7a87df8b88cedf5249db230907089c10ed72ee6ca6e",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessBorderSumAudit.lean",
+      "sha256": "7ecd70a9d5ea3ad70142d32b07f0b9594f5b8d59adabd6e1ce298d1285aeef86",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_product_eq_sparse",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.NaturalBorder.column_product_residue"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorData.lean",
+      "sha256": "dbf45ec19c78cd5cbbdb6cd465bc94993eb06d8a0b0cefa9cf466d6325cdbb2c",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessBorderCast.lean",
+      "sha256": "176c5ae1f908f17dabe1fa6934f79c5dc5d16e606e44dbd3bf4da87c352cdd9e",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessBorderCastAudit.lean",
+      "sha256": "d5a20bd508923d591c57f0d043c77a6cba9bb0386a8cf58e9f1cee098c27be05",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_border_column_sum",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_column_product_eq_cast",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_column_solution",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_solution"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalWitnessSchur.lean",
+      "sha256": "2c1b8be221ad9ddc002c1058cc52638e0831b542f5d9fcb9d2b707b84056ac6f",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorNaturalWitnessSchurAudit.lean",
+      "sha256": "85b14e79dabb77accc090770d592ec02f16baa8cebe59320c9855f14d9b0ac46",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_border_row_sum",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_row_pairing_eq_cast",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_row_pairing_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_corner_zero",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.border_schur_value",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_schur_value",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_border_schur_ne_zero"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block000To007.lean",
+      "sha256": "671ebfdb1864c9244c73959171ea1c7319eca51544664a71eaaa0bcf37f60de4",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block008To015.lean",
+      "sha256": "9f01763e4c4e3760e438318f39e6e85a7f2edd9160cda71603929d1672a5509e",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block016To023.lean",
+      "sha256": "b56108222d6a576e3df12c0e861e2e49e319a14724ea51adefdfb277f1f5ec48",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block024To031.lean",
+      "sha256": "d3ff014fc1b7f2513c04f400fa666fe901cc21dfb7ac1b04a6da7d4a7ac6d13f",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block032To039.lean",
+      "sha256": "4fdaa75715c0e56e2fe978c4acb379bfa8d14c21cab518972081390d3f8bec87",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block040To047.lean",
+      "sha256": "4cc255fec7b5c1e528dd38f5385095235568baa902eb581d779c3547407c3463",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block048To055.lean",
+      "sha256": "44587ddabd24d495c2d9625acd6eee582cba4bada177777af2f221a0cb6b2a1f",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block056To063.lean",
+      "sha256": "4bb8088b355a39a5a672bea11355cee2af6dcc90e09bd44e292281413d4a8850",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block064To071.lean",
+      "sha256": "8efcde6b53651ee63801173f9dba2420c5a50b7bdc14e4dcf833402c80689b2f",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block072To079.lean",
+      "sha256": "db7986a0f9b7d502fe3e3109a2dcf4327274ca472a2e146f4fe17905d2658054",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block080To087.lean",
+      "sha256": "9af30c37f985ae53a94d78ae858c185476078b9feef35bcba427cb53a0054eed",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block088To095.lean",
+      "sha256": "29c34ec68c427bcea5d42680002d934d18aa287edb1a5e7fd7267f37b0c4f0f7",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block096To103.lean",
+      "sha256": "d34584eb5d1f93eb82db5e738e924dc85f2489cbd10b5cf627f0b02dfe07ad47",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block104To111.lean",
+      "sha256": "6364046cb169d8c4f1e26a1a0e296648de26f13e8863c8b1f322193957c7f990",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block112To119.lean",
+      "sha256": "62fd86267f11f7aff7b398d754cfcb4703bba760991fb133316848f316f361db",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block120To127.lean",
+      "sha256": "ba63853dae78c07b680e3e6faf37603fb5458a254599f6ee21f586c4c44f630b",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block128To135.lean",
+      "sha256": "333ac14d4b622bc293471b0695e3056007c43a382e72bf9f09479d34e9196547",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block136To143.lean",
+      "sha256": "6e1be900db8fad466983a480d526bbd816338071cb9169bd647457617d8b928e",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block144To151.lean",
+      "sha256": "3a3258781bd08df75007ddc1e93a42281c7b10023a929f6b8286e4e58bfde7d9",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block152To159.lean",
+      "sha256": "5101fac48eaaf6e2a856f6447994f3c79b86101b005e176d62d1e63c5ebcc6a0",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block160To167.lean",
+      "sha256": "be5d54c6101c03de3c0c5bd4e4f129eedeca964276a1c2e09e1fe85660e4c7a6",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedBlocks/Block168To171.lean",
+      "sha256": "d50b7eb297cdbf3541485016d2e388bce0e3c7bb0045b824c750b57920f1a1a2",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPacked.lean",
+      "sha256": "c570840f500612071336b35a6238d142cb623925502ab8a9c72fa1ccc04b4531",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorPhysicalWitnessPackedBlocksAudit.lean",
+      "sha256": "939ab6a5c9ddd3cf9b6f2b7a911216e41d62258fae31e361f0823df937c16d06",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_0_7",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_0_7",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_8_15",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_8_15",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_16_23",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_16_23",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_24_31",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_24_31",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_32_39",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_32_39",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_40_47",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_40_47",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_48_55",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_48_55",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_56_63",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_56_63",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_64_71",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_64_71",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_72_79",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_72_79",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_80_87",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_80_87",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_88_95",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_88_95",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_96_103",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_96_103",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_104_111",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_104_111",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_112_119",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_112_119",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_120_127",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_120_127",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_128_135",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_128_135",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_136_143",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_136_143",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_144_151",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_144_151",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_152_159",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_152_159",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_160_167",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_160_167",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.minor_columns_168_171",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.PackedCompatibility.inverse_rows_168_171"
+      ]
+    },
+    {
+      "path": "lean/ActualAnchorPhysicalWitnessPackedAudit.lean",
+      "sha256": "789e8a3579f2cc13a0984e0e1d2e815bee881948070cab8ac5492973b3d38d66",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.minor_entries_eq_packed",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.left_inverse_entries_eq_packed"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPhysicalWitnessPackedCast.lean",
+      "sha256": "945d67ac4a9dd6a9d10e480dd6975ca8c8487b1ca48114824f977a9e921f31bf",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorPhysicalWitnessPackedCastAudit.lean",
+      "sha256": "023ebb91236a668043ea2750dedda60a6e644ee95ec5a7b714fdc3a1082e8a5a",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.minor_entries_cast_eq_packed",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalWitness.left_inverse_entries_cast_eq_packed"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorProduct.lean",
+      "sha256": "fa9cc3d22fbfcbc233ea55de435247e506f6435fd6d8f5e4cf727e8c8519b5c0",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorPackedMinorProductAudit.lean",
+      "sha256": "7da77c41ba61c412db8e9711bb6f172467aea738caf13cc3b683c9360f99fe94",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.product_eq_cast",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.row_of_natural_residue",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_row_zero",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.witness_row_zero"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProductBinding.lean",
+      "sha256": "27ae4234f1d0cec5341e0a49ca5100c2ad4d75a28b407c84845789882d122347",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorNaturalMinorProductBindingAudit.lean",
+      "sha256": "5f06171d83f614f338335d82f740a77ed20e3f0ec58626a4f767436b4a36907f",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_minor_rows_binding",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_inverse_rows_binding",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_product_value_eq",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_row_of_core"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows001To008.lean",
+      "sha256": "3cf680eba7863e61e6a9ca4b4f57768843ad685fe3597214dd0971ffdfe83990",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows009To016.lean",
+      "sha256": "be33d2c1f54ee53cd191052ea75038272bd6318a0f1bd686afbc4265f6073d2d",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows017To024.lean",
+      "sha256": "95ce84f86a03c41e0ce8534d3d069c309508fe1696fe3cf332b70c12a2d49c6f",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows025To032.lean",
+      "sha256": "919a4a9d5b0f7dbac80792333d5494480e38a5a0040561abf1f335601bce7f1c",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows033To040.lean",
+      "sha256": "5c33ab23a5ab8857636d0f6a3b7bd52a16e999d17f80710b4157bd22d5ffb1b1",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows041To048.lean",
+      "sha256": "91246a962749b86f7d03ef57d688005ff76dd99860c4cabdc20f92f0c4579711",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows049To056.lean",
+      "sha256": "b8bcade3348cb39c28003cc2f1b8fdb78232f2eb9884300848958a1d7cb9bb89",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows057To064.lean",
+      "sha256": "a58015267063c7e82067868f29a4e34aef7decf4c651507a498eded35a0bdf95",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows065To072.lean",
+      "sha256": "714bc58db83484bf31a1848348babdd194963670056ccd91f090de102bb04537",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows073To080.lean",
+      "sha256": "3fee335fb0606dd5c2ac3762af93b3d619f0a70aebdc1eb91ccf16aa04a15699",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows081To088.lean",
+      "sha256": "6efb3cadd91f69fc738727397f1d62f1f11177002f3badc64dbb6481ca15a3ae",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows089To096.lean",
+      "sha256": "7ed6648b059d1bda4a5da35c3aad4a1d8d44ecf927a561a81a8ebbdb0545bec7",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows097To104.lean",
+      "sha256": "4f1e98d1500d2bbccdc787a60d28503ec80f77888648d5f896a31945d1371dfe",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows105To112.lean",
+      "sha256": "6d86ee8fce1c1d927efcc9c6a188c3e4972f5d8a5300b48175ff23ef84854a23",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows113To120.lean",
+      "sha256": "c5682f439b0db58b77cf7ee437d3f0c3dff931023ff81d67ec5c5664436b234b",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows121To128.lean",
+      "sha256": "5a72b1183115ee40167144ca864963882d40bd9f9ce0ab9103584710b247a8f1",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows129To136.lean",
+      "sha256": "066a7a63f3ed9ad8a6c853b4241738b42291343114da71faa5d84c8e52cae52f",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows137To144.lean",
+      "sha256": "91101a7cfb9d13a87540488f026b74e564daa2e68acaf08fdd46eb683ca777b6",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows145To152.lean",
+      "sha256": "6b5d06e9f56e3f3a6ba358903e01e97e69163e55dd2b41874403251d61e063d0",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows153To160.lean",
+      "sha256": "105b3b63b08daf0dd4db90faccf34b3553cde08585b3bb9f1d51260bd05e4eff",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows161To168.lean",
+      "sha256": "e2ff4f26d961571bf429c9940f193c1b2b4fddd2b44bc7f69763dfb4e3898a48",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorRows/Rows169To171.lean",
+      "sha256": "02bde8b9db5e8b8ca7d8a6c715244cd0e105665a45f658e8b3d97565da24b068",
+      "memory_mb": 2000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorCertificate.lean",
+      "sha256": "5af8c84cc783dfecf69ad76808bfb142620a34687ab783f13d9ef5c9b49b1e65",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorPackedMinorCertificateAudit.lean",
+      "sha256": "c934a484bbccdbdfb5c3b0850cca11deb2270bb0149945057df45045cb45dd56",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_rows",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.witness_product"
+      ]
+    },
+    {
+      "path": "lean/ActualAnchorNaturalMinorFirstRowsAudit.lean",
+      "sha256": "f09cb8f9d15bc62f13adbdd1fb41f479b5ff05eaa8127d2fab55e0069b17573b",
+      "memory_mb": 2000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalProduct.rows_1_8"
+      ]
+    },
+    {
+      "path": "lean/Brent/LinearAlgebra/BorderedMatrix.lean",
+      "sha256": "8dea03446fd02c3c32d84bce31a5fefc12c3d6cc5081e630e686e7d348f5d1a3",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/BorderedMatrixAudit.lean",
+      "sha256": "e61f9cbbdbf54f8440e24015181c48048e6da63ac5c619dd09f0ca44e1c3c8f9",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.LinearAlgebra.BorderedMatrix.determinant_of_left_inverse",
+        "Brent.LinearAlgebra.BorderedMatrix.determinant_reindex_of_left_inverse",
+        "Brent.LinearAlgebra.BorderedMatrix.pairing_eq_sum_of_support",
+        "Brent.LinearAlgebra.BorderedMatrix.determinant_ne_zero_of_left_inverse"
+      ]
+    },
+    {
+      "path": "lean/Brent/LinearAlgebra/BorderedMatrixNonzero.lean",
+      "sha256": "5cd606ceff9762fa95fef8b42dba84050eb920abdeab8fa08e1eae3e1628c3e7",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/BorderedMatrixNonzeroAudit.lean",
+      "sha256": "ec8716224bd95e4a00744c4f4d3e3d5fe70ae19cefb8622c290bae12d5477bef",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.LinearAlgebra.BorderedMatrix.determinant_ne_zero_of_schur_ne_zero"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedBorderDeterminant.lean",
+      "sha256": "1df7bb4b442019a2d0af29d365fb00f339fdc0aeab685fa84760c5fc84580e3d",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorPackedBorderDeterminantAudit.lean",
+      "sha256": "19a0d611a22689647df85ab0d3de40f49fe6a158806cda4388128bc14142fe22",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_minor_det_ne_zero",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_bordered_minor_det",
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.packed_bordered_minor_det_ne_zero"
+      ]
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorRows/Rows001To008.lean",
+      "sha256": "fca639e0116a16dcc2162476d72a87f01a256b5476df2112df65db294cbe50d9",
+      "memory_mb": 4000,
+      "timeout_s": 240
+    },
+    {
+      "path": "lean/ActualAnchorPackedMinorFirstRowsAudit.lean",
+      "sha256": "f25a9c841160a0d1b2819866d6a12ed6aa57109b0195078b33c5ba2a8b63d888",
+      "memory_mb": 4000,
+      "timeout_s": 120,
+      "audit_queries": [
+        "Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_rows_1_8"
+      ]
+    }
+  ]
+}

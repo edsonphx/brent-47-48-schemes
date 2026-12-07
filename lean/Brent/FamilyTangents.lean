@@ -1,6 +1,5 @@
 import Brent.DeformationJets
-import Mathlib.Data.Matrix.Basis
-import Brent.CoordinateRing
+import Brent.VertexCoefficients
 
 open TrivSqZeroExt
 open scoped BigOperators
@@ -119,20 +118,6 @@ namespace Brent
 namespace Decomposition
 
 variable {R α ι : Type} [CommRing R] [Fintype α] [DecidableEq α]
-
-/-- The coordinate derivative of a single matrix-unit change of basis. -/
-def vertexUnitCoefficient (d : Decomposition R α ι) (g : Fin 3) (i j : α)
-    (s : ι) (m : Mode) (a b : α) : R :=
-  match m with
-  | .u => if g = 0 then (if a = j then d.u s (i, b) else 0)
-          else if g = 1 then (if b = i then -d.u s (a, j) else 0) else 0
-  | .v => if g = 1 then (if a = j then d.v s (i, b) else 0)
-          else if g = 2 then (if b = i then -d.v s (a, j) else 0) else 0
-  | .w => if g = 0 then (if a = i then -d.w s (j, b) else 0)
-          else if g = 2 then (if b = j then d.w s (a, i) else 0) else 0
-
-def vertexUnit (g h : Fin 3) (i j : α) : Matrix α α R :=
-  if g = h then Matrix.single i j 1 else 0
 
 private theorem mul_single_coordinate (A : Matrix α α R) (i j a b : α) :
     (A * Matrix.single i j (1 : R)) a b = if b = j then A a i else 0 := by

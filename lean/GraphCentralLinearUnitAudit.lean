@@ -1,0 +1,13 @@
+import Brent.Paper2.Nonlinear.GraphCentralLinearUnit
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.chordC_p1_formula
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.center_graphD_value
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.center_second_chord_leading
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.center_second_chord_linear
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.middle_chord_den_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.determinant_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.coordinate_z_ne_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.p5_coordinates_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.third_chord_linear_sub_leading
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.third_chord_linear_ne_leading_of_sample_det_ne_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.central_graphLg_ne_of_sample_det_ne_zero

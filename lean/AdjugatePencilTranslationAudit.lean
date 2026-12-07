@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.AdjugatePencilTranslation
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.SpectralCofactorSource.adj4_add_smul_remainder
+#print axioms Brent.Paper2.Nonlinear.Receiving.SpectralCofactorSource.adjCoeff_add_smul_remainder

@@ -1,0 +1,243 @@
+import Brent.Paper2.Residual.RationalAnchorCoefficientData
+import Brent.Paper2.Residual.RationalResidualMatrixReduction
+import Brent.Paper2.Residual.RationalAnchorGroups
+
+/-! The same coefficient operations as the modular rank certificate,
+now on rational reference matrices. No finite-field matrix is
+used as a characteristic-zero zero test. -/
+namespace Brent.Paper2.Residual.RationalAnchor
+open Brent.Paper2.Spectral
+open Brent.Paper2.Nonlinear.Receiving (cache)
+open scoped BigOperators
+local instance : Fact (Nat.Prime 3943) := ⟨by norm_num⟩
+
+/- Each rational pivot is reduced and compared with the kernel-checked modular
+table `ActualAnchor.pivotTable`, one reference group per theorem. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_0 : ∀ g : Fin 9, g.val = 0 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_1 : ∀ g : Fin 9, g.val = 1 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_2 : ∀ g : Fin 9, g.val = 2 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_3 : ∀ g : Fin 9, g.val = 3 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_4 : ∀ g : Fin 9, g.val = 4 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_5 : ∀ g : Fin 9, g.val = 5 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_6 : ∀ g : Fin 9, g.val = 6 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_7 : ∀ g : Fin 9, g.val = 7 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem pivot_binding_8 : ∀ g : Fin 9, g.val = 8 → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j := by
+  intro g _ i j
+  have h := RationalAnchorReduction.spectral_pivot_binding g i j
+  rwa [ActualAnchor.pivot_eq_table] at h
+
+theorem pivot_bindings : ∀ k, k < 9 → ∀ g : Fin 9, g.val = k → ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=ActualAnchor.pivotTable g.val i j
+  | 0, _ => pivot_binding_0
+  | 1, _ => pivot_binding_1
+  | 2, _ => pivot_binding_2
+  | 3, _ => pivot_binding_3
+  | 4, _ => pivot_binding_4
+  | 5, _ => pivot_binding_5
+  | 6, _ => pivot_binding_6
+  | 7, _ => pivot_binding_7
+  | 8, _ => pivot_binding_8
+  | k+9, h => absurd h (by omega)
+
+theorem pivot_binding : ∀ g : Fin 9, ∀ i j : Fin 46,
+    RationalReduction.good (p:=3943) (pivot (group g) i j) ∧
+      RationalReduction.red (p:=3943) (pivot (group g) i j)=
+        ActualAnchor.pivot (ActualAnchor.group g) i j := by
+  intro g i j
+  rw [ActualAnchor.pivot_eq_table]
+  exact pivot_bindings g.val g.isLt g rfl i j
+
+theorem pivot_nonzero (g : Fin 9) : (pivot (group g)).det≠0 := by
+  apply RationalReduction.det_nonzero_of_binding _ (ActualAnchor.pivot (ActualAnchor.group g))
+    (pivot_binding g)
+  apply InverseReplay.det_nonzero
+  rw [← ActualAnchor.inverse_eq]
+  exact Matrix.ext (ActualAnchor.spectral_pivot_inverse g)
+
+/- The rational residual minor is compared with the kernel-checked modular
+table `ActualAnchor.residualTable`, one reference group of rows per theorem. -/
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_0 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 0 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_1 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 1 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_2 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 2 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_3 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 3 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_4 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 4 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_5 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 5 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_6 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 6 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_7 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 7 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+set_option maxRecDepth 1000000 in
+set_option maxHeartbeats 0 in
+theorem minor_binding_8 : ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = 8 → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j := by
+  intro i _ j
+  have h := RationalAnchorReduction.residual_minor_binding i j
+  rwa [ActualAnchor.residual_eq_table] at h
+
+theorem minor_bindings : ∀ k, k < 9 → ∀ i : Fin 84, (ActualAnchor.minorRows i).val / 64 = k → ∀ j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=ActualAnchor.residualTable i j
+  | 0, _ => minor_binding_0
+  | 1, _ => minor_binding_1
+  | 2, _ => minor_binding_2
+  | 3, _ => minor_binding_3
+  | 4, _ => minor_binding_4
+  | 5, _ => minor_binding_5
+  | 6, _ => minor_binding_6
+  | 7, _ => minor_binding_7
+  | 8, _ => minor_binding_8
+  | k+9, h => absurd h (by omega)
+
+theorem minor_binding : ∀ i j : Fin 84,
+    RationalReduction.good (p:=3943) (residualMinor i j) ∧
+      RationalReduction.red (p:=3943) (residualMinor i j)=
+        ActualAnchor.residualMinor i j := by
+  intro i j
+  rw [ActualAnchor.residual_eq_table]
+  exact minor_bindings ((ActualAnchor.minorRows i).val / 64)
+    (by have := (ActualAnchor.minorRows i).isLt; omega) i rfl j
+
+theorem residual_minor_ne_zero : residualMinor.det≠0 :=
+  RationalReduction.det_nonzero_of_binding _ _ minor_binding ActualAnchor.residual_minor_ne_zero
+
+theorem rank84 : Q.rank=84 := by
+  apply le_antisymm
+  · simpa using Matrix.rank_le_card_width Q
+  · by_contra hn
+    apply residual_minor_ne_zero
+    rw [residualMinor,Nonlinear.Receiving.cache_eq]
+    exact Census.Minors.det_submatrix_eq_zero Q minorRows id (by omega)
+
+end Brent.Paper2.Residual.RationalAnchor

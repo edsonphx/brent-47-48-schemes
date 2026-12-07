@@ -1,4 +1,4 @@
-import Brent.CoordinateRing
+import Brent.Coordinates
 
 open scoped BigOperators
 

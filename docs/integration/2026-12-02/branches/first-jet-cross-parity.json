@@ -1,0 +1,23 @@
+{
+  "branch": "lean/first-jet-cross-parity",
+  "source_tip": "1b7b62b9ded33cfe38d1912777391e2b799d2fc4",
+  "dependency_group": "geometry",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "1b7b62b9ded33cfe38d1912777391e2b799d2fc4",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 2,
+  "file_disposition_counts": {
+    "already_merged_then_revised": 1,
+    "already_merged_exact": 1
+  },
+  "evidence_ids": [
+    "018-24",
+    "018-25"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "ce70f3c21291825eb6d32a2cc43099ce0b25ab6e"
+}

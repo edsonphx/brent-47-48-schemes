@@ -1,0 +1,3 @@
+import Brent.Paper2.Residual.ActualAnchorNaturalMinorResidues
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.NaturalMinor.entries_residue

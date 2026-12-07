@@ -1,0 +1,31 @@
+{
+  "branch": "lean/packed-witness-determinants",
+  "source_tip": "82c9fff978d8615cb718b716bca67633e6fdc172",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "54423595a225d6ed70bdfd2083cfe47f0564fb17",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 10,
+  "file_disposition_counts": {
+    "historical_recipe_archived": 3,
+    "source_integrated": 5,
+    "already_represented_exact": 2
+  },
+  "evidence_ids": [
+    "031-30",
+    "031-31",
+    "031-32",
+    "031-33",
+    "031-34",
+    "031-35",
+    "031-36",
+    "031-37",
+    "031-38",
+    "031-39"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

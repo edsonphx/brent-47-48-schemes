@@ -1,0 +1,25 @@
+{
+  "branch": "lean/cross-rank-inverse-reuse",
+  "source_tip": "6859dfdbe688a92536aefbdb3ba6426c8f0b193a",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7312d67acc2046844adb05c10077afd6354e55ad",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "source_integrated": 4,
+    "registrations_reconciled": 1
+  },
+  "evidence_ids": [
+    "013-24",
+    "013-25",
+    "013-26",
+    "013-27",
+    "013-28"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

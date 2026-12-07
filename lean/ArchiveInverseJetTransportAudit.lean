@@ -1,0 +1,11 @@
+import Brent.Paper2.Nonlinear.ArchiveInverseJetTransport
+
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.gramPf_map
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.gramPf_dj
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.Ljet_binding
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.gram_jet_binding
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.gram_adjugate_binding
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.weighted_adjugate_binding
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.inverse_coefficients_transport
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.actual_inverse_pairs
+#print axioms Brent.Paper2.Nonlinear.ArchiveInverseJetTransport.actual_inverse_affine

@@ -1,0 +1,231 @@
+{
+  "schema": "restricted-chart-independent-replay-v1",
+  "reviewed_commit": "0d1fa98b011ed1d53f661c40aa8e41ec3437bea1",
+  "manuscript_blob": "30fcf2f7595c13571d9ebb1dfef263cc47f74bbd",
+  "input_blobs": {
+    "verification/lwh-laurent.npy": "d8684b12334e95bba5ff2958c3bd6223e7ade258",
+    "verification/rational12.json": "ef917ac53b7467e4c215a70b36a6904bb8ca4579",
+    "verification/rational-chart2.json": "5161a7142aaa535e2ffbbda27ec59bffc16601b8",
+    "verification/rational-chart3.json": "0637d5c94fd2abe3a43e221d234012fb3b18ae33",
+    "verification/rational-chart4.json": "3f59da5a47be7a3c743e4e81f220f0801f895ed8",
+    "verification/dps48-external-curve-Q.json": "369900b9f6fb1a47892e5a563f595eeb119628ef",
+    "verification/dps48-external-Q.json": "8eed5389d1b444dfcf056663260374146beb02b4",
+    "verification/dps48-external-quarter-Q.json": "3fb8d2fd7d2bb7a928ef834f52d77377c53946a2",
+    "verification/results.jsonl": "3a5fc5da1ebd73ebcddb509cd36d24ac8fd6a944"
+  },
+  "script_git_blob": "e0da39409097127592da56ba12590c371a821df2",
+  "execution": "Independent JavaScript BigInt contractions, NPY decoding, exact sparse modular elimination and direct coefficient multiplication executed on retrieved pinned Git blobs. The committed Node CLI wrapper itself was not separately executed.",
+  "base_tensor_coordinates": 8192,
+  "charts": [
+    {
+      "chart": 1,
+      "polynomial_degree": 5,
+      "interpolation_nodes": 16,
+      "tensor_coordinates": 65536,
+      "anchor_coordinates": 2304
+    },
+    {
+      "chart": 2,
+      "polynomial_degree": 13,
+      "interpolation_nodes": 40,
+      "tensor_coordinates": 163840,
+      "anchor_coordinates": 2304
+    },
+    {
+      "chart": 3,
+      "polynomial_degree": 11,
+      "interpolation_nodes": 34,
+      "tensor_coordinates": 139264,
+      "anchor_coordinates": 2304
+    },
+    {
+      "chart": 4,
+      "polynomial_degree": 5,
+      "interpolation_nodes": 16,
+      "tensor_coordinates": 65536,
+      "anchor_coordinates": 2304
+    }
+  ],
+  "total_chart_tensor_coordinates": 434176,
+  "superposition_failures": [
+    {
+      "charts": [
+        1,
+        2
+      ],
+      "nonzero_brent_coordinates": 4096,
+      "first_nonzero_coordinate_0_based": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "charts": [
+        1,
+        3
+      ],
+      "nonzero_brent_coordinates": 4096,
+      "first_nonzero_coordinate_0_based": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "charts": [
+        1,
+        4
+      ],
+      "nonzero_brent_coordinates": 3992,
+      "first_nonzero_coordinate_0_based": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "charts": [
+        2,
+        3
+      ],
+      "nonzero_brent_coordinates": 4096,
+      "first_nonzero_coordinate_0_based": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "charts": [
+        2,
+        4
+      ],
+      "nonzero_brent_coordinates": 3960,
+      "first_nonzero_coordinate_0_based": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "charts": [
+        3,
+        4
+      ],
+      "nonzero_brent_coordinates": 3360,
+      "first_nonzero_coordinate_0_based": [
+        0,
+        0,
+        2
+      ]
+    }
+  ],
+  "marked_restricted_ranks_mod3": {
+    "2": [
+      551,
+      551,
+      551,
+      551
+    ],
+    "1/4": [
+      551,
+      551,
+      551,
+      551
+    ]
+  },
+  "off_diagonal_ranks_mod101": [
+    [
+      2,
+      1,
+      552
+    ],
+    [
+      3,
+      1,
+      552
+    ],
+    [
+      4,
+      1,
+      552
+    ],
+    [
+      1,
+      2,
+      552
+    ],
+    [
+      3,
+      2,
+      552
+    ],
+    [
+      4,
+      2,
+      552
+    ],
+    [
+      1,
+      3,
+      552
+    ],
+    [
+      2,
+      3,
+      552
+    ],
+    [
+      4,
+      3,
+      552
+    ],
+    [
+      1,
+      4,
+      552
+    ],
+    [
+      2,
+      4,
+      552
+    ],
+    [
+      3,
+      4,
+      552
+    ]
+  ],
+  "external_witness": {
+    "affine_nonzero_coordinate_pairs": 442,
+    "external_terms": [
+      5,
+      6,
+      8,
+      10,
+      11,
+      13,
+      16,
+      18,
+      20,
+      23,
+      24,
+      26,
+      36,
+      37,
+      41,
+      46
+    ],
+    "exact_polynomial_coefficient_identities": 24576,
+    "marked_differential_identities": 8192,
+    "marked_specializations_exact": true
+  },
+  "historical_superposition_and_rank_results_match": true,
+  "scope_limits": [
+    "Does not regenerate the choices of chart coefficients or external tangent from scratch; the latter has a separate determination receipt",
+    "Does not regenerate the stationary-quartet covers, full-field orbit-independence or closure arguments",
+    "Does not authenticate a new external archive or certify Lean kernel acceptance"
+  ],
+  "lean_kernel_receipt": false
+}

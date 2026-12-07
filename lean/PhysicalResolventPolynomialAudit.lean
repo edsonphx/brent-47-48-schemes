@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.PhysicalResolventPolynomial
+
+#print axioms Brent.Paper2.Nonlinear.PhysicalResolventPolynomial.fullResolvent_eq
+#print axioms Brent.Paper2.Nonlinear.PhysicalResolventPolynomial.fullResolvent_zero

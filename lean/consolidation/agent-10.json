@@ -1,0 +1,751 @@
+{
+  "agent": 10,
+  "source_branch": "lean/receiving-cofactor-transfer",
+  "source_head": "f068c0c9c7250537065bf3bb143ae859b995d544",
+  "baseline": "29a2b1cbbc4307713c4e784f9ee7e868638dfec5",
+  "merge_base": "acdf72fb0fbdd35173ffc3819d86b99b1122f131",
+  "kernel_verified": false,
+  "history_preserved": false,
+  "stage": "Initial exact-blob recovery; divergent implementations and dependency review pending",
+  "files": [
+    {
+      "path": "lean/AdjugateCoefficientTraceAudit.lean",
+      "source_blob": "908cbb047d2e722ce3648c58844158618720442e",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/AdjugateCoefficientTraceAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/AdjugateCubicPolarizationAudit.lean",
+      "source_blob": "4dce12b22468ea28744668c15a4fc5a1703a51b0",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/AdjugateCubicPolarizationAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AdjugateCoefficientTrace.lean",
+      "source_blob": "73809215f7178573bfc55dc9f53d29b2d6c4e92c",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AdjugateCoefficientTrace.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AdjugateCubicPolarization.lean",
+      "source_blob": "0ecc38aece86addee49706eb51818b602f05a3df",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AdjugateCubicPolarization.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AlternatingPencilForms.lean",
+      "source_blob": "3968d049e5da0b112460e75ed1bd6289365144bb",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AlternatingPencilForms.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MatrixAdjugateCoefficientTransfer.lean",
+      "source_blob": "2200ecf836b2ded85421a0788eada04e595c873a",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/MatrixAdjugateCoefficientTransfer.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PairedPencilAlternatingTransfer.lean",
+      "source_blob": "659e39de75918c8b13663040cf77580f1108256f",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/PairedPencilAlternatingTransfer.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PfaffianAdjugateIdentity.lean",
+      "source_blob": "bcb6625cc2b88313af34f15d74fd6d309f131c0d",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/PfaffianAdjugateIdentity.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalCofactorClosure.lean",
+      "source_blob": "77ee12bc7e59a62bbc2cef3157cec3019e7267d9",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/PhysicalCofactorClosure.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalPencilAlternatingTransfer.lean",
+      "source_blob": "62d2b4d7d34df59624f4a376bb63cf17c3cc704c",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/PhysicalPencilAlternatingTransfer.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorFirstSourceCoefficient.lean",
+      "source_blob": "04febbca66f4a11e4631eae4c4db63feb5b9746a",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorFirstSourceCoefficient.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorFrame.lean",
+      "source_blob": "c032df0e6a18e34d1086e6dba36e8d3f7fb259c1",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorFrame.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorGraphData.lean",
+      "source_blob": "0d5385b08d7365da52004e54082ec22c8b295c71",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorGraphData.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorLeadingSamples.lean",
+      "source_blob": "54bbd22538bf0ae8b6b868531ebef96d18936922",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorLeadingSamples.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorMixedLinearSamples.lean",
+      "source_blob": "99bd60966534d99f3ae2a5130bbfedb22eb12bcb",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorMixedLinearSamples.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorMixedQuadraticSamples.lean",
+      "source_blob": "2640552fd0998fede6f4ee915c43a97ac910f306",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorMixedQuadraticSamples.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorProportionality.lean",
+      "source_blob": "d1857c8471b5552cad9832debcba28afaca73dae",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorProportionality.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorSourceExpansion.lean",
+      "source_blob": "3519aa40346fc6e48dbbdfb2af25bf6af5647842",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorSourceExpansion.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorSourcePattern.lean",
+      "source_blob": "3482ed69fc17e7b0b782cab48ca1ebfe7dd48eca",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorSourcePattern.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorSourcePolynomial.lean",
+      "source_blob": "f2ad7890b16c55cfe87730f2d75845ed8e40ea28",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingCofactorSourcePolynomial.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+      "source_blob": "7a0fa941351236854082cd95c4e68fa2cd43dcc1",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceCofactorPattern.lean",
+      "source_blob": "e187b8a9d28eb600e93c074ad64e1414bebb9d25",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SourceCofactorPattern.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceCofactorPolarization.lean",
+      "source_blob": "dcb2569d63c8722217d68c0350cecf9397dd6fe2",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SourceCofactorPolarization.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceParityInterpolation.lean",
+      "source_blob": "c1d94d68b02c00b01f9bb54b393c2e6fb9995d65",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SourceParityInterpolation.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactorForms.lean",
+      "source_blob": "c6e5b1455de0788f616cc2ac620fdc9675cd0af0",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SpectralCofactorForms.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactorFrameBinding.lean",
+      "source_blob": "46b882ac27c8f410ca9a5ede96339ea2f92d5f49",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SpectralCofactorFrameBinding.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactorRawData.lean",
+      "source_blob": "59a16db5f4c6d0bb307ccacfac5e38159e502d26",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SpectralCofactorRawData.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactorUnitRelations.lean",
+      "source_blob": "50b23bbe07c0911e88f9be04c2a43c663c0e0450",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SpectralCofactorUnitRelations.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/MatrixAdjugateCoefficientTransferAudit.lean",
+      "source_blob": "374bdf69bffbf77e600317c11dac80973cda8eef",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/MatrixAdjugateCoefficientTransferAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/PairedPencilAlternatingTransferAudit.lean",
+      "source_blob": "974059451165708ccd2dc881ca382a778d79e258",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/PairedPencilAlternatingTransferAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/PfaffianAdjugateIdentityAudit.lean",
+      "source_blob": "13de30094bb57f1b0b102704a71381e935dd6b0d",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/PfaffianAdjugateIdentityAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/PhysicalCofactorClosureAudit.lean",
+      "source_blob": "b8a737390c9ddda7abf4b41fb44edad8f4e6345d",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/PhysicalCofactorClosureAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/PhysicalPencilAlternatingTransferAudit.lean",
+      "source_blob": "4d787880f4ed34ffe297bcb400532ff683fa6ec1",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/PhysicalPencilAlternatingTransferAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorFirstSourceCoefficientAudit.lean",
+      "source_blob": "dcc6e201cb5a2d060a81c12f417b92de2ead2389",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorFirstSourceCoefficientAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorFrameAudit.lean",
+      "source_blob": "a42e2f4dbdda18fa778022ca450708e3b01cdcfd",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorFrameAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorGraphDataAudit.lean",
+      "source_blob": "0a8fd17de049aebda11532166ab2103f00daa36f",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorGraphDataAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorLeadingSamplesAudit.lean",
+      "source_blob": "98eab2c5573750f9aec800ad37af11777f202517",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorLeadingSamplesAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorMixedLinearSamplesAudit.lean",
+      "source_blob": "2a533af634e58d2ac5dc70306149ce6c63d2fc0b",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorMixedLinearSamplesAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorMixedQuadraticSamplesAudit.lean",
+      "source_blob": "24c9ffc67742806789f7249db9fd8e87213f7e79",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorMixedQuadraticSamplesAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorProportionalityAudit.lean",
+      "source_blob": "191e7d7de59ac72a49d9ddf132422d72b10295e1",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorProportionalityAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorSourceExpansionAudit.lean",
+      "source_blob": "7db1de2182d9268417e2795523a9635feafb49b4",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorSourceExpansionAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorSourcePatternAudit.lean",
+      "source_blob": "709a9078c3fab2549b23cb29081a56bcdb4e0084",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorSourcePatternAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/ReceivingCofactorSourcePolynomialAudit.lean",
+      "source_blob": "9bb37736d22c700a666ecc79ff49a83f6e7aeae6",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingCofactorSourcePolynomialAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/RulingSourceSquareDataAudit.lean",
+      "source_blob": "100f2192382bc2c811f4e2f1eb44f753eb72ffde",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/RulingSourceSquareDataAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SourceCofactorPatternAudit.lean",
+      "source_blob": "9deae07ede540839b2d6eede948ff07a5c22a798",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SourceCofactorPatternAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SourceCofactorPolarizationAudit.lean",
+      "source_blob": "77069e19840b78603acddd98dd581e5843e45253",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SourceCofactorPolarizationAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SourceParityInterpolationAudit.lean",
+      "source_blob": "0ed7f5b92ef8b946eacc1b1001910e8485a273cf",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SourceParityInterpolationAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SpectralCofactorDataAudit.lean",
+      "source_blob": "d99eab431cdb3ed8300ca3a13d7664031e2c7200",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SpectralCofactorDataAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SpectralCofactorFrameBindingAudit.lean",
+      "source_blob": "f08e7201f279af078e819b415fdda0844b549d70",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SpectralCofactorFrameBindingAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SpectralCofactorUnitRelationsAudit.lean",
+      "source_blob": "201a155cf13231826e9ac4e7741e3ffe7ddaf029",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SpectralCofactorUnitRelationsAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/SpectralGaugeCoefficientAudit.lean",
+      "source_blob": "3e20e843967e1019e9bba51d8e15d1aef178f080",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SpectralGaugeCoefficientAudit.lean",
+      "disposition": "RECOVERED",
+      "evidence": "Exact original blob; absent at same path in central baseline",
+      "other_identical_path": null
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ParityBoundaryCoefficients.lean",
+      "source_blob": "3849f7b5c6e5835502996cac20f8430849c13715",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "ded9578a32ba96148f7b95641a5fa4dcd15f2492",
+      "merge_base_blob": "6aeaffd8e64a65db0bfb2d0dd600a66ed086b0c1",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingDeterminant.lean",
+      "source_blob": "d22b2b07f69dda358665200461bb42822fea44fa",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "d21284ec87792d75b9ced230a6221bce41140b12",
+      "merge_base_blob": "d21284ec87792d75b9ced230a6221bce41140b12",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNumerator.lean",
+      "source_blob": "9a0cd1485bb75d0bee869909b7ed7217511bcea9",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "220413a1e342ce93aa38ae9773feddce1bd3418f",
+      "merge_base_blob": "ddf57384b4e15a611544ae22162a54dcc168209d",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceAlternatingCore.lean",
+      "source_blob": "27b0b485a124d3c3b77c64c9f23f60557219dd4e",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "76f954ad4bd1e1cb4fd3e8627f509586c50fe5b4",
+      "merge_base_blob": "f3a982385692b757cee4940335832b3ccd592694",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactor.lean",
+      "source_blob": "fe1169f2c7a383aabb05a31f0b548f019c6f5144",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "f82bbce566406d22d1c2b7c12ea75de63b66a31a",
+      "merge_base_blob": "f82bbce566406d22d1c2b7c12ea75de63b66a31a",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactorSource.lean",
+      "source_blob": "2a228972f6a1667bb89f35a2cfbefbb9af545a9b",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "841f3c56b834bf5673d1c7fa66e27816c5c9abbc",
+      "merge_base_blob": "353f23f768d228df3df5f599263370edae7a458a",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralGauge.lean",
+      "source_blob": "dcb1bff00fad8c62dfb127912c2b6aa776697266",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "e9c811ea66d8c97ab4f4b62bb867a4218914c395",
+      "merge_base_blob": "7b7971b0b2b22865dc3bcda2a95947be9bc61786",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralTrace.lean",
+      "source_blob": "92e4d91b971b2d58419f1d540be9250b6a727740",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "baseline_blob": "8322b70725954b0bae1db9bafe4a5bd4211ef568",
+      "merge_base_blob": "8322b70725954b0bae1db9bafe4a5bd4211ef568",
+      "disposition": "UNRESOLVED",
+      "evidence": "Central copy retained pending three-way review"
+    },
+    {
+      "path": "lean/AdjugatePencilCoefficientsAudit.lean",
+      "source_blob": "6576772a5ccba0495410f719eea711d40674b812",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/AdjugatePencilCoefficientsAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/AdjugatePencilGaugeAudit.lean",
+      "source_blob": "47200fef6632764358d42343047f0d53e4e8996f",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/AdjugatePencilGaugeAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/AdjugatePencilTranslationAudit.lean",
+      "source_blob": "41c1775e433a7216f4e9573802ca1af83f4433ea",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/AdjugatePencilTranslationAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AdjugatePencilCoefficients.lean",
+      "source_blob": "c9308412ed81e4a47dbbd25564c2b60fc6002c91",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AdjugatePencilCoefficients.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AdjugatePencilGauge.lean",
+      "source_blob": "e5da861e55dfd73981239580a7127e2d3812afd5",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AdjugatePencilGauge.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AdjugatePencilTranslation.lean",
+      "source_blob": "5b0003237c6feeebab67cfb0810f34bef8f72166",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AdjugatePencilTranslation.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/AlternatingScalarForms.lean",
+      "source_blob": "1c8a175278b63925c6c38adb039f59e94ca8ec90",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/AlternatingScalarForms.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+      "source_blob": "19300ed9608e5e585355364d9cc97512ec3be47c",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphFrameDeterminants.lean",
+      "source_blob": "11895b65b7d0d1bc6a4ec3c31da3f5a1d2c574fd",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/GraphFrameDeterminants.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+      "source_blob": "41226e71562d9fc95aaff8a43ae754d1ddfa7d7e",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+      "source_blob": "724b190b7d26eb37ec997e99626aacddefa38e5a",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+      "source_blob": "a5d71e04fc5f24e64ccad903a9051a09aa87ac51",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingAdjugateFrame.lean",
+      "source_blob": "be8afebee7b045db1963fcd9f30cc0104f31fe29",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReceivingAdjugateFrame.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+      "source_blob": "b200d7ad382b4206c468e4e7d1bdb973cdf85e0f",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingGraphAlgebra.lean",
+      "source_blob": "1e36a79d4d58028ebb6fca4a8b11e2cf86bd3aee",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/RulingGraphAlgebra.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingGraphCoefficientData.lean",
+      "source_blob": "67c484064fbd9983cdc3a5c133055a23ad9d24d7",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/RulingGraphCoefficientData.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingGraphDirection.lean",
+      "source_blob": "f4e6d3f11fed0d2172e5cc2e429fd07bebf3df5b",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/RulingGraphDirection.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceAdjugateFrame.lean",
+      "source_blob": "8aad5d0e81aef0563bec910aaef988edadfdbed9",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SourceAdjugateFrame.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceGraphScalars.lean",
+      "source_blob": "40d206e47abfce0049e3a6f7a272e1d961e5cd1a",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/Brent/Paper2/Nonlinear/SourceGraphScalars.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/GraphFrameDeterminantsAudit.lean",
+      "source_blob": "ace0a76717264fe555b4f6f70be3eea4a132aabe",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/GraphFrameDeterminantsAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/PairedPencilFactorizationAudit.lean",
+      "source_blob": "cfa293ccf1dcaaf96bed4e82de5360dab792f0a6",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/PairedPencilFactorizationAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/ReceivingAdjugateFrameAudit.lean",
+      "source_blob": "55abd14ee9a7f31d5d3cc7f00a601989a38a0c16",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReceivingAdjugateFrameAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/ReducedEvenPencilFactorizationAudit.lean",
+      "source_blob": "dcdae0ea4a90643305b847b090a97a692a3c848e",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/ReducedEvenPencilFactorizationAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/RulingGraphAlgebraAudit.lean",
+      "source_blob": "a60f5ea70685ab62e8df50c27a72a5ac8f8b631c",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/RulingGraphAlgebraAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/RulingGraphDirectionAudit.lean",
+      "source_blob": "225f63a795855b4bab163a2852cc392090490c6a",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/RulingGraphDirectionAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    },
+    {
+      "path": "lean/SourceAdjugateFrameAudit.lean",
+      "source_blob": "0240e3faa9dc03e9123420fd85f95176e0efbc5f",
+      "source_commit": "f068c0c9c7250537065bf3bb143ae859b995d544",
+      "destination": "lean/SourceAdjugateFrameAudit.lean",
+      "disposition": "ALREADY_PRESENT",
+      "evidence": "Identical Git blob at baseline"
+    }
+  ]
+}

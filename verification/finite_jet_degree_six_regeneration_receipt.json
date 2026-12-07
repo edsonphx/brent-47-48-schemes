@@ -1,0 +1,130 @@
+{
+  "scope": "Independent normalized finite jet regeneration through degree six; all original higher archive blocks and literal Lean data matched by canonical SHA-256. Original marked point and ten tangent normalization seeds are authenticated inputs, not reconstructed free choices. No kernel receipt.",
+  "reviewed_source_revision": "ead5c7593f5087c47ae1719518d7ef9360543883",
+  "original_archive": {
+    "path": "verification/dps48-jets-Q.npz",
+    "git_blob": "c34765cbf8e266d30bd6c290db640836831e4dec",
+    "sha256": "650427e55d653b3d1cd0f8998484628ea61c8147d66a3f554ae0f7259fdad6ba",
+    "bytes": 36276619
+  },
+  "original_manifest_commit": "808e7ba28820c19f8fb01a9262391e4927f80a78",
+  "block_binding_receipts": [
+    {
+      "path": "verification/higher_jet_degree_3_4_binding_receipt.json",
+      "git_blob": "665305dc80e626075518847a8f2a1552bb3f2834"
+    },
+    {
+      "path": "verification/higher_jet_degree_5_binding_receipt.json",
+      "git_blob": "eb4a5a48a1545951794d22fa8755404228be3730"
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_00_09_receipt.json",
+      "git_blob": "eff8add998d4fcaae5cf214a244b74ba0f2815ec"
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_10_19_receipt.json",
+      "git_blob": "a67b5812ef5f6033077a257985861cdd0f946f3c"
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_20_29_receipt.json",
+      "git_blob": "0807d855c413d3848e65d92fca9f0116e6851f46"
+    },
+    {
+      "path": "verification/higher_jet_degree_6_blocks_30_39_receipt.json",
+      "git_blob": "758e01f052600636f48be77cf75ef4c6fe84b509"
+    }
+  ],
+  "seed_binding_receipt": "verification/jet-seed-binding-receipt.json",
+  "seed_inputs": {
+    "inputs.npz": "b00224274744026baf7c77c0269a24f91e623108",
+    "rational-DPS48.npz": "4da1db440451524e82192d77f0eaf3348f9c8ec4"
+  },
+  "seed_sha256": "c4e148dea61dfa413cc89cb5061189a7ec21768d942307539572c6b94e8625ef",
+  "selected_linear_rows": [
+    67,
+    77,
+    103,
+    104,
+    109,
+    110,
+    112,
+    113,
+    115,
+    117
+  ],
+  "script_pins": [
+    {
+      "path": "verification/prepare_finite_jet_seed.py",
+      "git_blob": "fe19e339d0e02fa1d9bf08de17bed5f8f628460e",
+      "sha256": "79aaa1aa723ab55f6c9c298cbde8edc7d7daadb666886d3ac6df3cecfdba3676"
+    },
+    {
+      "path": "verification/regenerate_finite_jets.cpp",
+      "git_blob": "bc93c7e5e6e9c2341c3e846838abfdc61f26d32e",
+      "sha256": "31c77749a17edcd3155519bbf1ebf4744e4b2f401b01902311375a9670ee615c"
+    }
+  ],
+  "normalization": "Jacobian columns ordered by nonzero count then coordinate index, select independent columns over F3 and corresponding equations; set other 151 coordinates to zero at each degree >=2. Solve fixed minor modulo 998244353, center residue, verify all 4096 integer equations. All pair and triple contractions have checked absolute sum bounds <2^52; no floating rounding in these integer operations. Higher archive values not provided to solver.",
+  "jacobian_rank_mod3": 2153,
+  "prime": 998244353,
+  "elimination_steps": 239430,
+  "back_substitution_steps": 355291,
+  "canonical_block_encoding": "ordered rows, 2304 signed int32 little-endian coefficients; SHA256 of concatenated raw per-block SHA256 digests in degree and block order",
+  "original_higher_block_digest_sha256": "4855a912185652ba4781585651586726cc83f9e46d36a3a9e7e856b57f1f2086",
+  "regenerated_higher_block_digest_sha256": "4855a912185652ba4781585651586726cc83f9e46d36a3a9e7e856b57f1f2086",
+  "lean_higher_block_digest_sha256": "4855a912185652ba4781585651586726cc83f9e46d36a3a9e7e856b57f1f2086",
+  "original_quadratic_comparison": "direct NumPy equality to negated original preimages",
+  "degrees": [
+    {
+      "degree": 2,
+      "rows": 55,
+      "height": 528,
+      "bound": 10321920,
+      "block_digest_sha256": "a415117e0b118e60f3864133dc0e3211c89fe5d5fc40ab56fafc9b7df74a32d1",
+      "data_sha256": "5f1437a19ac4427e42d4a0105ea9990375091a79975ce7b1fdeaa4d57287b825"
+    },
+    {
+      "degree": 3,
+      "rows": 220,
+      "height": 8728,
+      "bound": 244039680,
+      "block_digest_sha256": "adcfd7b82d48795a227dae44d2dfa8b671e1226c4f7af255aabcbc0a6b07d638",
+      "data_sha256": "994627426f646de5f91710e9726c3dce9502828bddd0c0606e8690e35c9dcfc9"
+    },
+    {
+      "degree": 4,
+      "rows": 715,
+      "height": 106296,
+      "bound": 6184599552,
+      "block_digest_sha256": "dec47b6068b68bdc41c0a9956959b1c3d7e6cb2bd21f1278ae83cf29287886c5",
+      "data_sha256": "2b4d4dd8c962000aa516f4101c9c5c0711ffdd966176c533848db9964a0b6ff1"
+    },
+    {
+      "degree": 5,
+      "rows": 2002,
+      "height": 3290464,
+      "bound": 164295770112,
+      "block_digest_sha256": "070518ee485ca3ba0587905be00bb2b40906fbf83cd2144fbf9aeb11d2aeeb6e",
+      "data_sha256": "919560d6becab2c6106cfff38710e07d7faf45994c8d23c06517025bc9e3938a"
+    },
+    {
+      "degree": 6,
+      "rows": 5005,
+      "height": 59573888,
+      "bound": 4429282148352,
+      "block_digest_sha256": "4f465cc2ba713ed15c3dd641ea1a3c47f7d3d641cc8f9f2ca6a66e094edfa606",
+      "data_sha256": "d43128e01a2c2aa69b199bb743f57825f1ede1312b0b6a13420a15a1c65c82c3"
+    }
+  ],
+  "nonlinear_rows": 7997,
+  "regenerated_coefficients": 18425088,
+  "exact_nonlinear_equations": 32755712,
+  "total_checked_equations_including_seed_and_constant": 32800768,
+  "total_source_coordinates_including_seed": 18450432,
+  "higher_blocks_matched": 64,
+  "total_archive_blocks_with_seed": 65,
+  "coefficient_digest_mismatches": 0,
+  "tensor_residual_mismatches": 0,
+  "log_sha256": "c0e4c174802fa3289d1d912ca8faea10b7ec1c8190e26ee5e791fe17b3958d36",
+  "lean_kernel_receipt": false
+}

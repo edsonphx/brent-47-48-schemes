@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.FirstJetTraceNormalization
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetTraceNormalization.denominator_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.FirstJetTraceNormalization.coefficient_quotient

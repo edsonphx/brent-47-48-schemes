@@ -1,0 +1,70 @@
+{
+  "scope": "Fresh canonical SHA-256 comparison of the recovered original eight NPZ arrays against the eight current Lean source literal tables; no arithmetic or kernel replay. Accurate table chunk assembly order verified.",
+  "reviewed_revision": "6563adb613ee83946e0981a7462ee69f78288fbc",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "input_sha256": "3d7c3806d7b25d5896e4a8b66362c0a6992fef239fe9520ed102c8188c0bcf01",
+  "input_git_blob": "b00224274744026baf7c77c0269a24f91e623108",
+  "canonical_encoding": "signed int64 little-endian, C-order term/mode/entry",
+  "tables": [
+    {
+      "name": "AT47",
+      "path": "lean/Brent/Paper2/Data/AT47.lean",
+      "git_blob": "04e9be7663d2a3ccddbb4c83e6ac0e8ec675ace2",
+      "coordinates": 2256,
+      "canonical_i64le_sha256": "5d94d20730189bb3fdc0ace82c658988f987ff4056044c9ea35e070ef9ff9a27"
+    },
+    {
+      "name": "KM47",
+      "path": "lean/Brent/Paper2/Data/KM47.lean",
+      "git_blob": "20055198a985a458a202bb617d70accef92b7cc3",
+      "coordinates": 2256,
+      "canonical_i64le_sha256": "9fceb8b56a3651c466ea96ababecfa5dd1c5f564d2776997937227c661cdc75e"
+    },
+    {
+      "name": "C3",
+      "path": "lean/Brent/Paper2/Data/C3.lean",
+      "git_blob": "e2d8d37db394dc67832732a3f5e0e621a9dccdea",
+      "coordinates": 2256,
+      "canonical_i64le_sha256": "402f09e68888dfe047a11a357d856ee1e7aae1a093bc18f7533bd500e970ef57"
+    },
+    {
+      "name": "C4",
+      "path": "lean/Brent/Paper2/Data/C4.lean",
+      "git_blob": "f7dc1ff711dec7030cf4f0f2c532273ef16b1400",
+      "coordinates": 2256,
+      "canonical_i64le_sha256": "cbc98f6d622f5f5caf1f2979b152eac33bb83cbbd01f029697be93d10d61592b"
+    },
+    {
+      "name": "C5",
+      "path": "lean/Brent/Paper2/Data/C5.lean",
+      "git_blob": "121637a1eb4844985a694d4f3056ac1d56c8816e",
+      "coordinates": 2256,
+      "canonical_i64le_sha256": "5e06f2bdbc379a103bf7ec8f07da6b41d694cce27feb98f205aefb0913f0fca9"
+    },
+    {
+      "name": "DPS48",
+      "path": "lean/Brent/Paper2/Data/DPS48.lean",
+      "git_blob": "211fc73b00a3b21140962657e68ce1d72df1ae97",
+      "coordinates": 2304,
+      "canonical_i64le_sha256": "081b5bf44d9aad587ad07c7392a15fb9476e4700b17c1d03e7bf30a1046e1478"
+    },
+    {
+      "name": "DPS48-accurate",
+      "path": "lean/Brent/Paper2/Early/Catalogue18/accurate/Data.lean",
+      "git_blob": "57ed4bd41da06f374386e59446d6c6bf70d29717",
+      "coordinates": 2304,
+      "canonical_i64le_sha256": "0218fd2dc092b43209c1ed4ac70630ae2171a88e0c5b1fe0b11bc4dd0e37b457"
+    },
+    {
+      "name": "Gamma47-B",
+      "path": "lean/Brent/Paper2/Data/Gamma47B.lean",
+      "git_blob": "bc1acf4ea9a80fe9823483cc7b4611d685d96e68",
+      "coordinates": 2256,
+      "canonical_i64le_sha256": "06b6102e85202c5ffba9d4be3a808b806b56926fcde022b662191baf0b00f1b5"
+    }
+  ],
+  "coordinates": 18144,
+  "mismatches": 0,
+  "lean_kernel_receipt": false,
+  "execution": "Original array digests computed from recovered NPZ; independently parsed GitHub Lean source literals and recomputed digests. The new Python wrapper is supplied for Cloud replay and has not been executed."
+}

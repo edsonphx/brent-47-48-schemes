@@ -1,0 +1,1233 @@
+{
+  "source_integration_commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+  "records": [
+    {
+      "id": "015-00",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridTactic.lean",
+        "commit": "0192e546ea64a3a2d78969f23922198876010352",
+        "blob": "c19890b225f52501d3f396c5e825adf187b19775"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridTactic.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "c19890b225f52501d3f396c5e825adf187b19775",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridTactic.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "c19890b225f52501d3f396c5e825adf187b19775"
+      }
+    },
+    {
+      "id": "015-01",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorPolynomialExtension.lean",
+        "commit": "57570e8e1a2e7631ed6f8f98c0d72f42d962ec86",
+        "blob": "8fa60f5f37300627eafdbfe903d55fc9f8e65072"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorPolynomialExtension.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "8fa60f5f37300627eafdbfe903d55fc9f8e65072",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorPolynomialExtension.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "8fa60f5f37300627eafdbfe903d55fc9f8e65072"
+      }
+    },
+    {
+      "id": "015-02",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorSourceDegree.lean",
+        "commit": "d206b62bcd7632f9636230b02a33daaa088490a6",
+        "blob": "2f0f7144e9d52dbc8b0de0fe3da74906d9397c92"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorSourceDegree.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "2f0f7144e9d52dbc8b0de0fe3da74906d9397c92",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCofactorSourceDegree.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "2f0f7144e9d52dbc8b0de0fe3da74906d9397c92"
+      }
+    },
+    {
+      "id": "015-03",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCompatibility.lean",
+        "commit": "bf5456f4ac3eff329adbe896123387f977939b7c",
+        "blob": "8beb32c4d11e94e741adfd065612237ea6b71302"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorCompatibility.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "8beb32c4d11e94e741adfd065612237ea6b71302",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorCompatibility.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "8beb32c4d11e94e741adfd065612237ea6b71302"
+      }
+    },
+    {
+      "id": "015-04",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantPolynomial.lean",
+        "commit": "c6ec7f9d71db7ac1f80892cc7d845403dbd1b181",
+        "blob": "ef39f8c4c79705aab2b4dda60efb49464c429f77"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantPolynomial.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "ef39f8c4c79705aab2b4dda60efb49464c429f77",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantPolynomial.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "ef39f8c4c79705aab2b4dda60efb49464c429f77"
+      }
+    },
+    {
+      "id": "015-05",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantQuotientData.lean",
+        "commit": "c6ec7f9d71db7ac1f80892cc7d845403dbd1b181",
+        "blob": "c8d40a145dce5774c344727ccb2ea4cfd901630e"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantQuotientData.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "c8d40a145dce5774c344727ccb2ea4cfd901630e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantQuotientData.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "c8d40a145dce5774c344727ccb2ea4cfd901630e"
+      }
+    },
+    {
+      "id": "015-06",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantRemainderData.lean",
+        "commit": "039cc3c087c80bf6cd24c01ed2cf9a84b65a8609",
+        "blob": "2a8e2920bc3db7d9bd5b9daae7d3e9ae0504e7b6"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantRemainderData.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "2a8e2920bc3db7d9bd5b9daae7d3e9ae0504e7b6",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantRemainderData.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "2a8e2920bc3db7d9bd5b9daae7d3e9ae0504e7b6"
+      }
+    },
+    {
+      "id": "015-07",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantRemainderRows.lean",
+        "commit": "039cc3c087c80bf6cd24c01ed2cf9a84b65a8609",
+        "blob": "85c1daef014444f71e90e4df21337f6cd55f5310"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantRemainderRows.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "85c1daef014444f71e90e4df21337f6cd55f5310",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantRemainderRows.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "85c1daef014444f71e90e4df21337f6cd55f5310"
+      }
+    },
+    {
+      "id": "015-08",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceBridge.lean",
+        "commit": "c6ec7f9d71db7ac1f80892cc7d845403dbd1b181",
+        "blob": "1e197a18e7bf0de4d07899c08319cff42ee46519"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceBridge.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "1e197a18e7bf0de4d07899c08319cff42ee46519",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceBridge.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "1e197a18e7bf0de4d07899c08319cff42ee46519"
+      }
+    },
+    {
+      "id": "015-09",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceCoordinates.lean",
+        "commit": "c6ec7f9d71db7ac1f80892cc7d845403dbd1b181",
+        "blob": "25acac4e63493239b1f1227e2ed839489d0ec2a3"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceCoordinates.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "25acac4e63493239b1f1227e2ed839489d0ec2a3",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceCoordinates.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "25acac4e63493239b1f1227e2ed839489d0ec2a3"
+      }
+    },
+    {
+      "id": "015-10",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceData.lean",
+        "commit": "bada2ad0cb6302a452e4a68ecd8e956c3bc25c0f",
+        "blob": "c9e119da60de2501b5773bdb84c9be189bacb7b7"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceData.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "c9e119da60de2501b5773bdb84c9be189bacb7b7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceData.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "c9e119da60de2501b5773bdb84c9be189bacb7b7"
+      }
+    },
+    {
+      "id": "015-11",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceFactor.lean",
+        "commit": "c6ec7f9d71db7ac1f80892cc7d845403dbd1b181",
+        "blob": "f31cd010acd9cb2b8ba78e8fe15007440f3511e7"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceFactor.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "f31cd010acd9cb2b8ba78e8fe15007440f3511e7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceFactor.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "f31cd010acd9cb2b8ba78e8fe15007440f3511e7"
+      }
+    },
+    {
+      "id": "015-12",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceParity.lean",
+        "commit": "039cc3c087c80bf6cd24c01ed2cf9a84b65a8609",
+        "blob": "ac32c38f87099e9dd1bbb4cd4fa3f5769e7879d4"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceParity.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "ac32c38f87099e9dd1bbb4cd4fa3f5769e7879d4",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDeterminantSourceParity.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "ac32c38f87099e9dd1bbb4cd4fa3f5769e7879d4"
+      }
+    },
+    {
+      "id": "015-13",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDivisionBoundary.lean",
+        "commit": "8c6977407b1b2173c770192c25d79ec5d7da15ec",
+        "blob": "0aa43df66f158ce7fd5919d9552a3a66b1c83ae9"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorDivisionBoundary.lean",
+          "commit": "212d281f834f47368f9496c558a5d0ba307714c9",
+          "blob": "0aa43df66f158ce7fd5919d9552a3a66b1c83ae9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorDivisionBoundary.lean",
+        "commit": "212d281f834f47368f9496c558a5d0ba307714c9",
+        "blob": "0aa43df66f158ce7fd5919d9552a3a66b1c83ae9"
+      }
+    },
+    {
+      "id": "015-14",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorEvenPencilDeterminant.lean",
+        "commit": "08e9507392692529d1bc19982fb47852f4dd4d45",
+        "blob": "04e94f5770f017943cafcdfa5bb1d42be48e931b"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorEvenPencilDeterminant.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "04e94f5770f017943cafcdfa5bb1d42be48e931b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorEvenPencilDeterminant.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "04e94f5770f017943cafcdfa5bb1d42be48e931b"
+      }
+    },
+    {
+      "id": "015-15",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorPencilPolynomialData.lean",
+        "commit": "08e9507392692529d1bc19982fb47852f4dd4d45",
+        "blob": "2d923ca3148c68279a0ba4f8016b9bac86b28a76"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorPencilPolynomialData.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "2d923ca3148c68279a0ba4f8016b9bac86b28a76",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorPencilPolynomialData.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "2d923ca3148c68279a0ba4f8016b9bac86b28a76"
+      }
+    },
+    {
+      "id": "015-16",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorPolynomial.lean",
+        "commit": "57570e8e1a2e7631ed6f8f98c0d72f42d962ec86",
+        "blob": "2da2de1fac164907c5e8e3c3d7d997a83b5ebd94"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorPolynomial.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "2da2de1fac164907c5e8e3c3d7d997a83b5ebd94",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorPolynomial.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "2da2de1fac164907c5e8e3c3d7d997a83b5ebd94"
+      }
+    },
+    {
+      "id": "015-17",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+        "commit": "08e9507392692529d1bc19982fb47852f4dd4d45",
+        "blob": "8a0d7056c8a3a5ee218face8bbf42a6c0b76b728"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Source definitions have already been extracted into DonorPencilPolynomialData and PencilCoefficientData; retained the current thin provider and omitted redundant duplicate declarations.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+          "commit": "0111207b609815f038a99508871765d389ef4b65",
+          "blob": "fb8a7db88c4aa4a314fe101b00ec01ab78bbf468",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorPencilPolynomialData.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "2d923ca3148c68279a0ba4f8016b9bac86b28a76",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+          "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+          "blob": "724b190b7d26eb37ec997e99626aacddefa38e5a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-18",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceDeterminant.lean",
+        "commit": "08e9507392692529d1bc19982fb47852f4dd4d45",
+        "blob": "1af3881f0aff9d802f9060f9c0b05e7966d3b10d"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceDeterminant.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "1af3881f0aff9d802f9060f9c0b05e7966d3b10d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceDeterminant.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "1af3881f0aff9d802f9060f9c0b05e7966d3b10d"
+      }
+    },
+    {
+      "id": "015-19",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceRegularity.lean",
+        "commit": "76f06405beadb5d0296675a29170dab61a47d188",
+        "blob": "d5c37bc77a6ba0a26e361f108fea8ea0e951877f"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceRegularity.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "d5c37bc77a6ba0a26e361f108fea8ea0e951877f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorReferenceRegularity.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "d5c37bc77a6ba0a26e361f108fea8ea0e951877f"
+      }
+    },
+    {
+      "id": "015-20",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/DonorSourceFrame.lean",
+        "commit": "f76b40335bd938186fd8be62d3ed73e3f7b61484",
+        "blob": "d4114f84250e44d5616847f250819e75b9c7dc04"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained newer scalar annotations, qualified PhysicalSource.flip, repaired coefficient_matrix proof, and corrected mul_smul rewrite; source API retained.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorSourceFrame.lean",
+          "commit": "ae41535845ed68b5817fd005cee3a5e7966833ea",
+          "blob": "d9ac3054216d35895f3cc99e4b07f3c22a2370ca",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-21",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+        "commit": "d8549a71f987607efd695f2e3a50c26d4c6b3447",
+        "blob": "6ffe0348849cffdf9162b60d9889c3faf3bc62dc"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Source blockAt definition is already supplied by DonorIntertwinerData; current implementation avoids redeclaration.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "588575c788c43b80d0c05fb5ef1e13340bf5e70a",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-22",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "5b0e08c6370112a05ed7ee201a8b1bfe3b8bc8f8"
+      },
+      "disposition": "source_integrated",
+      "reason": "Retained current constructors for the stronger nine-field OpenChart and five-field GraphOpen with derived units; older explicit unit hypotheses are superseded.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7aa481313b7abeda41e85b4d42e179f45c6d3e18",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossChart.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ee4d23fe9b47ce41e9cef3c65298bc230c9e877d",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-23",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6"
+      }
+    },
+    {
+      "id": "015-24",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphDenominatorUnits.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "1f13025bacebc735a41bbadf82770d3ddf771b62"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphDenominatorUnits.lean",
+          "commit": "aa49a79dfd76abf4ced09dee215b51a5cc7d6634",
+          "blob": "1f13025bacebc735a41bbadf82770d3ddf771b62",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphDenominatorUnits.lean",
+        "commit": "aa49a79dfd76abf4ced09dee215b51a5cc7d6634",
+        "blob": "1f13025bacebc735a41bbadf82770d3ddf771b62"
+      }
+    },
+    {
+      "id": "015-25",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphFrameDeterminants.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "11895b65b7d0d1bc6a4ec3c31da3f5a1d2c574fd"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphFrameDeterminants.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "11895b65b7d0d1bc6a4ec3c31da3f5a1d2c574fd",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphFrameDeterminants.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "11895b65b7d0d1bc6a4ec3c31da3f5a1d2c574fd"
+      }
+    },
+    {
+      "id": "015-26",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+        "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+        "blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88"
+      }
+    },
+    {
+      "id": "015-27",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphQuarterTurn.lean",
+        "commit": "8c6977407b1b2173c770192c25d79ec5d7da15ec",
+        "blob": "b7106f8aa47bd85b725a2dcfd520b3330837d079"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphQuarterTurn.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "b7106f8aa47bd85b725a2dcfd520b3330837d079",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/GraphQuarterTurn.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "b7106f8aa47bd85b725a2dcfd520b3330837d079"
+      }
+    },
+    {
+      "id": "015-28",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "fb50cb2420ca6d30dad4402c9f9f5be6f3e223f4"
+      },
+      "disposition": "source_integrated",
+      "reason": "Retained current constructors for the stronger nine-field OpenChart and five-field GraphOpen with derived units; older explicit unit hypotheses are superseded.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+          "commit": "d5da90fbd2b17edf32192d38f8071d817aba0f78",
+          "blob": "0016426d7518b15439381dc61f98294fa6142391",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalCrossChart.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "ee4d23fe9b47ce41e9cef3c65298bc230c9e877d",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-29",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "commit": "f76b40335bd938186fd8be62d3ed73e3f7b61484",
+        "blob": "41226e71562d9fc95aaff8a43ae754d1ddfa7d7e"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+          "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+          "blob": "41226e71562d9fc95aaff8a43ae754d1ddfa7d7e",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/PairedPencilFactorization.lean",
+        "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+        "blob": "41226e71562d9fc95aaff8a43ae754d1ddfa7d7e"
+      }
+    },
+    {
+      "id": "015-30",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/ParityBoundaryCoefficients.lean",
+        "commit": "44a20397273af16401125e5d73f41b8ba26f3423",
+        "blob": "ded9578a32ba96148f7b95641a5fa4dcd15f2492"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/ParityBoundaryCoefficients.lean",
+          "commit": "212d281f834f47368f9496c558a5d0ba307714c9",
+          "blob": "ded9578a32ba96148f7b95641a5fa4dcd15f2492",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/ParityBoundaryCoefficients.lean",
+        "commit": "212d281f834f47368f9496c558a5d0ba307714c9",
+        "blob": "ded9578a32ba96148f7b95641a5fa4dcd15f2492"
+      }
+    },
+    {
+      "id": "015-31",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+        "commit": "08e9507392692529d1bc19982fb47852f4dd4d45",
+        "blob": "724b190b7d26eb37ec997e99626aacddefa38e5a"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+          "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+          "blob": "724b190b7d26eb37ec997e99626aacddefa38e5a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/PencilCoefficientData.lean",
+        "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+        "blob": "724b190b7d26eb37ec997e99626aacddefa38e5a"
+      }
+    },
+    {
+      "id": "015-32",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+        "commit": "5b864a28cdcabac8641f8b8499045af4d259c4dc",
+        "blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f"
+      },
+      "disposition": "source_integrated",
+      "reason": "Integrated five independent GraphOpen fields and derived plus/g1, graph, and frame unit theorems; preserved the public projection API.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphDenominatorUnits.lean",
+          "commit": "aa49a79dfd76abf4ced09dee215b51a5cc7d6634",
+          "blob": "1f13025bacebc735a41bbadf82770d3ddf771b62",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphReferenceUnits.lean",
+          "commit": "857a448dab46bf57995ffa4e030a25b7fcfa0349",
+          "blob": "c9690a326f57ffd703c31a4a23c5d15186096f0b",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/GraphFrameDeterminants.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "11895b65b7d0d1bc6a4ec3c31da3f5a1d2c574fd",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-33",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/PolynomialMatrixExtension.lean",
+        "commit": "57570e8e1a2e7631ed6f8f98c0d72f42d962ec86",
+        "blob": "b6cdcd45622d54f6cb1e75e613fc9f2f0b4652a1"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/PolynomialMatrixExtension.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "b6cdcd45622d54f6cb1e75e613fc9f2f0b4652a1",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/PolynomialMatrixExtension.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "b6cdcd45622d54f6cb1e75e613fc9f2f0b4652a1"
+      }
+    },
+    {
+      "id": "015-34",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuarticCoefficientSampling.lean",
+        "commit": "30844761c1a1b968e6d4590544426953037d791e",
+        "blob": "f2f865ba070db47fd381db3efbf961d318b5746d"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/QuarticCoefficientSampling.lean",
+          "commit": "3666ad45fed3601803f3e25ebb3a8f22133347bd",
+          "blob": "f2f865ba070db47fd381db3efbf961d318b5746d",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuarticCoefficientSampling.lean",
+        "commit": "3666ad45fed3601803f3e25ebb3a8f22133347bd",
+        "blob": "f2f865ba070db47fd381db3efbf961d318b5746d"
+      }
+    },
+    {
+      "id": "015-35",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuarticQuadraticRemainder.lean",
+        "commit": "c6ec7f9d71db7ac1f80892cc7d845403dbd1b181",
+        "blob": "6c85fdd28b3238f788ffc5963b68f36c066cab71"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained current stronger polynomial and matrix Cayley-Hamilton division results in addition to source interfaces.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/QuarticQuadraticRemainder.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "d529c55ae19adad021e9da01190418772fdfdca5",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-36",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuinticCoefficientSampling.lean",
+        "commit": "c744c2e47845aa00303556f61849e940f7a3675c",
+        "blob": "9f19a38bce726b138e944ec682a28c9091acf77b"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/QuinticCoefficientSampling.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "9f19a38bce726b138e944ec682a28c9091acf77b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuinticCoefficientSampling.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "9f19a38bce726b138e944ec682a28c9091acf77b"
+      }
+    },
+    {
+      "id": "015-37",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/QuinticCofactorPencil.lean",
+        "commit": "d206b62bcd7632f9636230b02a33daaa088490a6",
+        "blob": "442f3ae1b83ffc1ba5076bf3b25b4515c718caae"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained explicit Polynomial.X type annotations; polynomial identities are unchanged.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/QuinticCofactorPencil.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "46bb4e284c455cded8f69c5cad7d223b48df2fed",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-38",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+        "commit": "08e9507392692529d1bc19982fb47852f4dd4d45",
+        "blob": "a5d71e04fc5f24e64ccad903a9051a09aa87ac51"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+          "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+          "blob": "a5d71e04fc5f24e64ccad903a9051a09aa87ac51",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/ReceiverEvenPencilData.lean",
+        "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+        "blob": "a5d71e04fc5f24e64ccad903a9051a09aa87ac51"
+      }
+    },
+    {
+      "id": "015-39",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "commit": "f76b40335bd938186fd8be62d3ed73e3f7b61484",
+        "blob": "b200d7ad382b4206c468e4e7d1bdb973cdf85e0f"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+          "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+          "blob": "b200d7ad382b4206c468e4e7d1bdb973cdf85e0f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/ReducedEvenPencilFactorization.lean",
+        "commit": "2f5f6946edd1055ec23f67a48d7ac44a2c3c74d4",
+        "blob": "b200d7ad382b4206c468e4e7d1bdb973cdf85e0f"
+      }
+    },
+    {
+      "id": "015-40",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingDeterminant.lean",
+        "commit": "039cc3c087c80bf6cd24c01ed2cf9a84b65a8609",
+        "blob": "10f219b0180aeab4fcfc3e4b0e6f690abfc78346"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingDeterminant.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "10f219b0180aeab4fcfc3e4b0e6f690abfc78346",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingDeterminant.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "10f219b0180aeab4fcfc3e4b0e6f690abfc78346"
+      }
+    },
+    {
+      "id": "015-41",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingDeterminantRemainders.lean",
+        "commit": "039cc3c087c80bf6cd24c01ed2cf9a84b65a8609",
+        "blob": "aac43eaa0c15aa2f2cedb623c7b4a5e6a97d111f"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingDeterminantRemainders.lean",
+          "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+          "blob": "aac43eaa0c15aa2f2cedb623c7b4a5e6a97d111f",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingDeterminantRemainders.lean",
+        "commit": "3daeed870f92daf81c6d46dd9ea3c73f7f369fb4",
+        "blob": "aac43eaa0c15aa2f2cedb623c7b4a5e6a97d111f"
+      }
+    },
+    {
+      "id": "015-42",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphAlgebra.lean",
+        "commit": "ea61344849f2af8d0064a0f3dff429fa9bdaeb40",
+        "blob": "1e36a79d4d58028ebb6fca4a8b11e2cf86bd3aee"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingGraphAlgebra.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "1e36a79d4d58028ebb6fca4a8b11e2cf86bd3aee",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphAlgebra.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "1e36a79d4d58028ebb6fca4a8b11e2cf86bd3aee"
+      }
+    },
+    {
+      "id": "015-43",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphCoefficientData.lean",
+        "commit": "82c08f123641be47c503b855938cb94b253f95bb",
+        "blob": "67c484064fbd9983cdc3a5c133055a23ad9d24d7"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingGraphCoefficientData.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "67c484064fbd9983cdc3a5c133055a23ad9d24d7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphCoefficientData.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "67c484064fbd9983cdc3a5c133055a23ad9d24d7"
+      }
+    },
+    {
+      "id": "015-44",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphDirection.lean",
+        "commit": "82c08f123641be47c503b855938cb94b253f95bb",
+        "blob": "f4e6d3f11fed0d2172e5cc2e429fd07bebf3df5b"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingGraphDirection.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "f4e6d3f11fed0d2172e5cc2e429fd07bebf3df5b",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphDirection.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "f4e6d3f11fed0d2172e5cc2e429fd07bebf3df5b"
+      }
+    },
+    {
+      "id": "015-45",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingGraphNumerator.lean",
+        "commit": "82c08f123641be47c503b855938cb94b253f95bb",
+        "blob": "b4ef1a8018c4b27d14ef420da172583bdefb4866"
+      },
+      "disposition": "source_integrated",
+      "reason": "Integrated the narrow GraphQuarterTurn and LinearCombination imports, while retaining the RulingGraphCoefficientData extraction and current proofs.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingGraphNumerator.lean",
+          "commit": "d634b7fc7df74dc5d24ad2c17f7d6c4f884bd1f3",
+          "blob": "b4ef1a8018c4b27d14ef420da172583bdefb4866",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingGraphCoefficientData.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "67c484064fbd9983cdc3a5c133055a23ad9d24d7",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    },
+    {
+      "id": "015-46",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingMatrixData.lean",
+        "commit": "8c6977407b1b2173c770192c25d79ec5d7da15ec",
+        "blob": "b72591f53f615e7b2e63dee9696cbb747aefc9b9"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingMatrixData.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "b72591f53f615e7b2e63dee9696cbb747aefc9b9",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingMatrixData.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "b72591f53f615e7b2e63dee9696cbb747aefc9b9"
+      }
+    },
+    {
+      "id": "015-47",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingMatrixUnits.lean",
+        "commit": "0867baa2b354dc6ef05aa31358e7afad7e432420",
+        "blob": "c5331832abe50768e8310ffa15305e5f76860af8"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingMatrixUnits.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "c5331832abe50768e8310ffa15305e5f76860af8",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingMatrixUnits.lean",
+        "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+        "blob": "c5331832abe50768e8310ffa15305e5f76860af8"
+      }
+    },
+    {
+      "id": "015-48",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+        "commit": "2629cc047621e4c398b8a4cd50daa108ac77cabc",
+        "blob": "7a0fa941351236854082cd95c4e68fa2cd43dcc1"
+      },
+      "disposition": "already_represented_exact",
+      "reason": "Source and baseline file blobs are byte-for-byte identical.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+          "commit": "1dbe5711d1173499f8b790f6aa8aa105c4399e9a",
+          "blob": "7a0fa941351236854082cd95c4e68fa2cd43dcc1",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false,
+      "already_represented_at_baseline": {
+        "file": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+        "commit": "1dbe5711d1173499f8b790f6aa8aa105c4399e9a",
+        "blob": "7a0fa941351236854082cd95c4e68fa2cd43dcc1"
+      }
+    },
+    {
+      "id": "015-49",
+      "source": {
+        "file": "lean/Brent/Paper2/Nonlinear/SourceAlternatingCore.lean",
+        "commit": "82c08f123641be47c503b855938cb94b253f95bb",
+        "blob": "c32d0c3a0481746ccc77969194ff8ef6894f1f55"
+      },
+      "disposition": "represented_by_retained_source",
+      "reason": "Retained the existing AlternatingScalarForms and SourceGraphScalars extraction; old inlined definitions are supplied by those providers.",
+      "representatives": [
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/SourceAlternatingCore.lean",
+          "commit": "ed827468ba640b3505b98861cfbba6f55e6989c8",
+          "blob": "76f954ad4bd1e1cb4fd3e8627f509586c50fe5b4",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/AlternatingScalarForms.lean",
+          "commit": "ed827468ba640b3505b98861cfbba6f55e6989c8",
+          "blob": "1c8a175278b63925c6c38adb039f59e94ca8ec90",
+          "exists": true
+        },
+        {
+          "file": "lean/Brent/Paper2/Nonlinear/SourceGraphScalars.lean",
+          "commit": "29ce59b26a8ebe701d83d05e86a0784a0d4f401d",
+          "blob": "40d206e47abfce0049e3a6f7a272e1d961e5cd1a",
+          "exists": true
+        }
+      ],
+      "kernel_verified_in_this_integration": false
+    }
+  ]
+}

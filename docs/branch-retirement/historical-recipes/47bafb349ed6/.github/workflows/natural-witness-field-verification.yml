@@ -1,0 +1,62 @@
+name: Natural witness field verification
+
+on:
+  push:
+    branches: ['lean/verify-natural-witness-field']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: natural-witness-field-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Exact field border and Schur axiom receipts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.29.1
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check the isolated verifier's fail-closed guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p natural-field-toolchain-setup
+          python3 lean/ci/verify_natural_witness_field.py --self-test 2>&1 | tee natural-field-toolchain-setup/verifier-self-test.log
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p natural-field-toolchain-setup
+          { git rev-parse HEAD; git rev-parse HEAD:lean; uname -a; free -h; df -h; } > natural-field-toolchain-setup/environment.txt
+          test "$(cat lean/lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          curl -fSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o /tmp/natural-field-elan.tar.gz
+          sha256sum /tmp/natural-field-elan.tar.gz > natural-field-toolchain-setup/elan-download.sha256
+          tar -xzf /tmp/natural-field-elan.tar.gz -C /tmp
+          /tmp/elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN" 2>&1 | tee natural-field-toolchain-setup/toolchain.log
+      - name: Verify the isolated field cohort with pinned official dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 lean/ci/verify_natural_witness_field.py \
+            --manifest lean/ci/natural_witness_field_manifest.json \
+            --output natural-field-verification 2>&1 | tee natural-field-toolchain-setup/verification-runner.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: natural-witness-field-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            natural-field-verification/
+            natural-field-toolchain-setup/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

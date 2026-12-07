@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorPackedMinorCertificate
+
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.natural_rows
+#print axioms Brent.Paper2.Residual.ActualAnchor.PhysicalMinorCertificate.witness_product

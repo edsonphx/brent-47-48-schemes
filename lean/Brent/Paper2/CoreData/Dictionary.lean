@@ -1,5 +1,7 @@
 import Brent.Paper2.Core
-import Mathlib.Tactic
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 /-! Exact polynomial dictionary for the original raw five-base section.
 Source: DPS48_ambient_marked_reduction.zip / inputs/ambient-source.zip /

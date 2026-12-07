@@ -1,0 +1,26 @@
+{
+  "branch": "lean/donor-determinant-source-coordinates",
+  "source_tip": "69486d63e753580e90a96b66299d417b66670699",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "7197a54df389dce0e1a37b20cded72ba8a20d1ac",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 6,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 3
+  },
+  "evidence_ids": [
+    "016-30",
+    "009-41",
+    "009-42",
+    "016-31",
+    "010-09",
+    "016-32"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

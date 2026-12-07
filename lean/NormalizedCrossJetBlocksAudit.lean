@@ -1,0 +1,4 @@
+import Brent.Paper2.Nonlinear.NormalizedCrossJetBlocks
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedCrossJetBlocks.actual_normalized_cross
+#print axioms Brent.Paper2.Nonlinear.Receiving.NormalizedCrossJetBlocks.reference_inverse_left

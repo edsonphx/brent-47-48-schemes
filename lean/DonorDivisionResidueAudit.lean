@@ -1,0 +1,31 @@
+import Brent.Paper2.Nonlinear.DonorDivisionResidue
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_zero_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_zero_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_zero_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_zero_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_zero_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_one_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_one_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_one_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_one_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_one_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_one_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_one_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_one_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_one_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_one_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_two_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_two_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_two_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_two_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_two_neg_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_two_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_two_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_two_neg_one
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_two_two
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionSourceSamples.sample_neg_two_neg_two
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionResidue.source_grid
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionResidue.quotient_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionResidue.residue_vanishes

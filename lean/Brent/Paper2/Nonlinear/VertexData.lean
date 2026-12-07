@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.Tactic.Ring
 
 /-! The exact eight graph entries of graph162.json used by the
 vertex relation, in their original column-strided order (4*j+i).

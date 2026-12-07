@@ -1,0 +1,4 @@
+import Brent.Paper2.Residual.ActualAnchorSpectralEliminationFirst
+
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.first_rows
+#print axioms Brent.Paper2.Residual.ActualAnchorSpectralElimination.first_transition

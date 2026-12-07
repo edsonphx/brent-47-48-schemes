@@ -1,0 +1,29 @@
+{
+  "branch": "lean/donor-reference-unit-production",
+  "source_tip": "0683b0ca2e6584583ef281f3cb8ba1317991f4a9",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "3a3e2c9a557439c06c21ac57c10d3335042ad7bf",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 8,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 3,
+    "represented_by_retained_source": 2
+  },
+  "evidence_ids": [
+    "017-25",
+    "017-26",
+    "017-27",
+    "017-28",
+    "017-29",
+    "017-30",
+    "017-31",
+    "017-32"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

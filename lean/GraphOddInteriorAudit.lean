@@ -1,0 +1,12 @@
+import Brent.Paper2.Nonlinear.GraphOddInteriorClosure
+
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_odd_affine_odd
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_inverse_affine_even
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_cubic_pure_zero
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_baseline_products
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_point_rows
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_interior_divisibility
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_cubic_value
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_poly_row_value
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_constant_interior
+#print axioms Brent.Paper2.Nonlinear.GraphOddInteriorClosure.actual_derivative_interior

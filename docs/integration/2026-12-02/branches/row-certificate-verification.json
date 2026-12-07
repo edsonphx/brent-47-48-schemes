@@ -1,0 +1,32 @@
+{
+  "branch": "lean/row-certificate-verification",
+  "source_tip": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": true,
+  "source_merge_base": "841f42078e76ea9e29fa6af5f35d2e6dfe50a17f",
+  "disposition": "already_merged",
+  "review_scope": "Every first-parent touched path, including merge diffs, plus the no-rename net delta from the shared historical boundary; source tip ancestry verified. Historical fate is distinguished from semantic equality.",
+  "file_count": 11,
+  "file_disposition_counts": {
+    "already_merged_exact": 10,
+    "already_merged_then_revised": 1
+  },
+  "evidence_ids": [
+    "035-30",
+    "035-31",
+    "035-34",
+    "035-38",
+    "036-27",
+    "036-31",
+    "036-33",
+    "036-49",
+    "037-00",
+    "037-05",
+    "042-31"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false,
+  "historical_boundary": "848e7d5dd3f6c6eeca61a276520bd3549da43221"
+}

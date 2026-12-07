@@ -1,0 +1,35 @@
+{
+  "branch": "lean/normalized-physical-pairings",
+  "source_tip": "d9aeca92cd855d2e67ae9ed3b7e4414b45037f54",
+  "dependency_group": "algebra",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "e4f61590d2805ab79b5edbbdad2df7845edf77f9",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 14,
+  "file_disposition_counts": {
+    "registrations_reconciled": 3,
+    "already_represented_exact": 10,
+    "represented_by_retained_source": 1
+  },
+  "evidence_ids": [
+    "026-12",
+    "026-13",
+    "026-14",
+    "026-15",
+    "026-16",
+    "026-17",
+    "026-18",
+    "026-19",
+    "026-20",
+    "026-21",
+    "026-22",
+    "026-23",
+    "026-24",
+    "026-25"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

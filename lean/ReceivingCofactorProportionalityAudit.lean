@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.ReceivingCofactorProportionality
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorProportionality.numerator03_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorProportionality.numerator13_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.ReceivingCofactorProportionality.numerator02_factor

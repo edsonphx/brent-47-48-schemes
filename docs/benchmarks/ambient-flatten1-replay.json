@@ -1,0 +1,216 @@
+{
+  "scope": "exact rational replay of literal witnesses; no source-binding or Lean kernel claim",
+  "witness_sha256": "6bad3a61f1b599410a54e377f05ef0fcb3309eb1a9a494cf28b9d20735210ab7",
+  "mode": 1,
+  "identities_checked": 4096,
+  "identities_passed": 4096,
+  "coefficient_ring": "rational polynomial ring in six indeterminates",
+  "sampling_used": false,
+  "maximum_exponent_exclusive_bound": 64,
+  "maxima": {
+    "lhs_cartesian": {
+      "terms": 287,
+      "coordinate": [
+        4,
+        14,
+        15
+      ]
+    },
+    "rhs_product_cartesian": {
+      "terms": 1162,
+      "coordinate": [
+        4,
+        14,
+        15,
+        5
+      ]
+    },
+    "rhs_product_normalized": {
+      "terms": 604,
+      "coordinate": [
+        4,
+        14,
+        15,
+        5
+      ]
+    },
+    "rhs_concatenated": {
+      "terms": 2169,
+      "coordinate": [
+        4,
+        14,
+        15
+      ]
+    },
+    "rhs_normalized": {
+      "terms": 287,
+      "coordinate": [
+        4,
+        14,
+        15
+      ]
+    },
+    "subtraction_concatenated": {
+      "terms": 574,
+      "coordinate": [
+        4,
+        14,
+        15
+      ]
+    }
+  },
+  "rhs_nonzero_products": 9244,
+  "zero_embedding_products_skipped": 18432,
+  "row_statistics": [
+    {
+      "j": 0,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 101,
+      "maximum_rhs_cartesian_terms": 101,
+      "maximum_rhs_concatenated_terms": 101
+    },
+    {
+      "j": 1,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 114,
+      "maximum_rhs_cartesian_terms": 114,
+      "maximum_rhs_concatenated_terms": 114
+    },
+    {
+      "j": 2,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 8,
+      "embedding_monomials": 23,
+      "maximum_residual_terms": 225,
+      "maximum_rhs_cartesian_terms": 830,
+      "maximum_rhs_concatenated_terms": 1893
+    },
+    {
+      "j": 3,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 138,
+      "maximum_rhs_cartesian_terms": 138,
+      "maximum_rhs_concatenated_terms": 138
+    },
+    {
+      "j": 4,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 6,
+      "embedding_monomials": 10,
+      "maximum_residual_terms": 109,
+      "maximum_rhs_cartesian_terms": 498,
+      "maximum_rhs_concatenated_terms": 1019
+    },
+    {
+      "j": 5,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 90,
+      "maximum_rhs_cartesian_terms": 90,
+      "maximum_rhs_concatenated_terms": 90
+    },
+    {
+      "j": 6,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 7,
+      "embedding_monomials": 12,
+      "maximum_residual_terms": 178,
+      "maximum_rhs_cartesian_terms": 332,
+      "maximum_rhs_concatenated_terms": 1101
+    },
+    {
+      "j": 7,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 166,
+      "maximum_rhs_cartesian_terms": 166,
+      "maximum_rhs_concatenated_terms": 166
+    },
+    {
+      "j": 8,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 6,
+      "embedding_monomials": 19,
+      "maximum_residual_terms": 130,
+      "maximum_rhs_cartesian_terms": 830,
+      "maximum_rhs_concatenated_terms": 1458
+    },
+    {
+      "j": 9,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 3,
+      "embedding_monomials": 6,
+      "maximum_residual_terms": 99,
+      "maximum_rhs_cartesian_terms": 272,
+      "maximum_rhs_concatenated_terms": 480
+    },
+    {
+      "j": 10,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 7,
+      "embedding_monomials": 17,
+      "maximum_residual_terms": 178,
+      "maximum_rhs_cartesian_terms": 544,
+      "maximum_rhs_concatenated_terms": 1315
+    },
+    {
+      "j": 11,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 151,
+      "maximum_rhs_cartesian_terms": 151,
+      "maximum_rhs_concatenated_terms": 151
+    },
+    {
+      "j": 12,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 130,
+      "maximum_rhs_cartesian_terms": 130,
+      "maximum_rhs_concatenated_terms": 130
+    },
+    {
+      "j": 13,
+      "is_pivot": true,
+      "embedding_nonzero_entries": 1,
+      "embedding_monomials": 1,
+      "maximum_residual_terms": 136,
+      "maximum_rhs_cartesian_terms": 136,
+      "maximum_rhs_concatenated_terms": 136
+    },
+    {
+      "j": 14,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 8,
+      "embedding_monomials": 28,
+      "maximum_residual_terms": 287,
+      "maximum_rhs_cartesian_terms": 1162,
+      "maximum_rhs_concatenated_terms": 2169
+    },
+    {
+      "j": 15,
+      "is_pivot": false,
+      "embedding_nonzero_entries": 3,
+      "embedding_monomials": 6,
+      "maximum_residual_terms": 199,
+      "maximum_rhs_cartesian_terms": 332,
+      "maximum_rhs_concatenated_terms": 722
+    }
+  ],
+  "measurement": {
+    "python": "3.12.16",
+    "wall_seconds": 3.382808,
+    "cpu_seconds": 3.370479,
+    "peak_rss_kib_linux": 69916
+  }
+}

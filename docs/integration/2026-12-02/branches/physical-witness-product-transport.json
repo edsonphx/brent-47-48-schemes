@@ -1,0 +1,23 @@
+{
+  "branch": "lean/physical-witness-product-transport",
+  "source_tip": "5fe1229b2d42da14181db601c462651a834937be",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "202729a0811e9661685994b02b7b75724ccd7e66",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 3,
+  "file_disposition_counts": {
+    "already_represented_exact": 2,
+    "source_integrated": 1
+  },
+  "evidence_ids": [
+    "029-45",
+    "038-08",
+    "033-16"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

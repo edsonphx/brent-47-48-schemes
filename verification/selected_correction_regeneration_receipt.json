@@ -1,0 +1,79 @@
+{
+  "scope": "Both selected rows reconstructed from original graph/source coefficients and independently regenerated W, D and trace inputs; all four forcing polynomials reconstructed, all 28 archived selected coefficient files compared; all 16 Y numerators regenerated at original denominator normalization; both exact triangular equations per row checked over the full graph field.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "upstream_archive_sha256": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+  "script_sha256": "33c06aeff2c6bb45a04d7b6b916d4e546ad4af57fca80c38ebd659985620f843",
+  "inverse_weight_helper_sha256": "d6d70b6468df7562b032b282d4b3d5afdd96420f293319451ef040dde031846d",
+  "required_resolvent_helper_sha256": "6833d1bf06286ed87a1162216fa8435e36d44e457e51bcbb275f750531a73ff0",
+  "required_trace_helper_sha256": "0303a4453d4cac7434aefe775ef1e632d602852209bdc40023afd36c6c2e4547",
+  "canonical_json": "SHA-256 of json.dumps(member_sha256,sort_keys=True,separators=(',',':')).encode()",
+  "rows": [
+    {
+      "row": 0,
+      "member_manifest_count": 33,
+      "member_manifest_sha256": "1636f67c23373e883ab90b6c230d19371d5f94f1a2d45fa55c022e9b6982e605",
+      "graph_checks": 22,
+      "forcing": [
+        {
+          "column": 1,
+          "donor_slots": 12,
+          "monomials": 715402,
+          "archive_coefficient_files": 5
+        },
+        {
+          "column": 2,
+          "donor_slots": 8,
+          "monomials": 474632,
+          "archive_coefficient_files": 9
+        }
+      ],
+      "Y_numerator_monomials": [
+        1074,
+        1086,
+        1086,
+        1074,
+        990,
+        1138,
+        1138,
+        990
+      ],
+      "exact_triangular_equations": 2,
+      "log_sha256": "052771632daa7300792446e196d2e7a90c51ceaa30855ee41b304358c0fef0e3"
+    },
+    {
+      "row": 1,
+      "member_manifest_count": 33,
+      "member_manifest_sha256": "abc68c5c29f1bba135dda59e44077ebca25ccf906a754142c99b859e560172b0",
+      "graph_checks": 22,
+      "forcing": [
+        {
+          "column": 1,
+          "donor_slots": 12,
+          "monomials": 757422,
+          "archive_coefficient_files": 5
+        },
+        {
+          "column": 2,
+          "donor_slots": 8,
+          "monomials": 432840,
+          "archive_coefficient_files": 9
+        }
+      ],
+      "Y_numerator_monomials": [
+        814,
+        922,
+        922,
+        814,
+        1478,
+        1600,
+        1600,
+        1478
+      ],
+      "exact_triangular_equations": 2,
+      "log_sha256": "3c8c6eabb207c10c75ca6b2d8f771e65e0564018321aec2546b52da8f0833fbc"
+    }
+  ],
+  "forcing_monomials": 2380296,
+  "mismatches": 0,
+  "lean_kernel_receipt": false
+}

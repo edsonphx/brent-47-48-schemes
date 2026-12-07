@@ -1,0 +1,282 @@
+{
+  "schema": "binary-commutant-equivalence-independent-replay-v1",
+  "reviewed_commit": "bdfe4eee8741134ac533dabaff4e087f98ee32a4",
+  "input_blobs": {
+    "lean/Brent/Paper2/Data/AT47.lean": "04e9be7663d2a3ccddbb4c83e6ac0e8ec675ace2",
+    "lean/Brent/Paper2/Data/KM47.lean": "20055198a985a458a202bb617d70accef92b7cc3",
+    "lean/Brent/Paper2/Data/C3.lean": "e2d8d37db394dc67832732a3f5e0e621a9dccdea",
+    "lean/Brent/Paper2/Data/C4.lean": "f7dc1ff711dec7030cf4f0f2c532273ef16b1400",
+    "lean/Brent/Paper2/Data/C5.lean": "121637a1eb4844985a694d4f3056ac1d56c8816e",
+    "lean/Brent/Paper2/Data/Gamma47B.lean": "bc1acf4ea9a80fe9823483cc7b4611d685d96e68",
+    "verification/gamma-equivalence.json": "5ca0192e18c2080ff99a09afe4d6295cbb02c5c5"
+  },
+  "script_git_blob": "e0f7f0104f9bec0c6c9bef35b58f89bfb711a598",
+  "execution": "Fresh GF(2) arithmetic from actual literal Lean tables. The manuscript's three vertex matrices are prescribed inputs; their inverses and the entire term permutation were independently found before comparison with historical permutation. CLI wrapper not separately executed.",
+  "representatives": [
+    {
+      "name": "AT47",
+      "rank_triple_signature": [
+        3,
+        7,
+        0
+      ],
+      "full_rank_fingerprint": {
+        "1,1,2": 3,
+        "2,2,2": 6,
+        "1,1,3": 7,
+        "1,2,3": 12,
+        "2,2,3": 6,
+        "1,3,3": 6,
+        "2,3,3": 3,
+        "1,1,4": 1,
+        "1,1,1": 3
+      },
+      "commutant_terms": [
+        [
+          2,
+          15,
+          12
+        ],
+        [
+          2,
+          3,
+          4,
+          14
+        ],
+        [
+          2,
+          15,
+          6
+        ]
+      ],
+      "commutant_ranks": [
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "name": "KM47",
+      "rank_triple_signature": [
+        2,
+        8,
+        2
+      ],
+      "full_rank_fingerprint": {
+        "1,2,3": 10,
+        "2,3,3": 2,
+        "1,1,2": 4,
+        "1,2,2": 2,
+        "3,3,3": 1,
+        "1,1,3": 8,
+        "1,3,3": 7,
+        "2,2,2": 8,
+        "1,1,1": 2,
+        "2,2,3": 2,
+        "1,3,4": 1
+      },
+      "commutant_terms": [
+        [
+          2,
+          10,
+          8
+        ],
+        [
+          18,
+          6,
+          1
+        ],
+        [
+          2,
+          10,
+          4
+        ]
+      ],
+      "commutant_ranks": [
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "name": "C3",
+      "rank_triple_signature": [
+        2,
+        6,
+        5
+      ],
+      "full_rank_fingerprint": {
+        "1,2,3": 16,
+        "3,3,3": 2,
+        "1,1,2": 4,
+        "1,1,3": 6,
+        "1,1,1": 2,
+        "2,2,3": 1,
+        "1,3,3": 4,
+        "2,3,3": 2,
+        "1,2,2": 5,
+        "2,2,2": 5
+      },
+      "commutant_terms": [
+        [
+          2,
+          11,
+          1
+        ],
+        [
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          8,
+          1
+        ]
+      ],
+      "commutant_ranks": [
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "name": "C4",
+      "rank_triple_signature": [
+        1,
+        9,
+        0
+      ],
+      "full_rank_fingerprint": {
+        "1,2,3": 12,
+        "1,1,2": 3,
+        "2,2,2": 6,
+        "1,1,3": 9,
+        "2,2,3": 6,
+        "1,3,3": 9,
+        "3,3,3": 1,
+        "1,1,1": 1
+      },
+      "commutant_terms": [
+        [
+          4,
+          1,
+          9
+        ],
+        [
+          4,
+          6,
+          1
+        ],
+        [
+          4,
+          1,
+          2
+        ]
+      ],
+      "commutant_ranks": [
+        15,
+        15,
+        15
+      ]
+    },
+    {
+      "name": "C5",
+      "rank_triple_signature": [
+        1,
+        9,
+        6
+      ],
+      "full_rank_fingerprint": {
+        "1,1,1": 1,
+        "1,2,2": 6,
+        "1,2,3": 12,
+        "1,3,3": 6,
+        "3,3,4": 1,
+        "1,1,3": 9,
+        "2,2,2": 6,
+        "1,1,2": 3,
+        "2,3,3": 3
+      },
+      "commutant_terms": [
+        [
+          11,
+          47
+        ],
+        [
+          11,
+          47
+        ],
+        [
+          11,
+          6,
+          3
+        ]
+      ],
+      "commutant_ranks": [
+        15,
+        15,
+        15
+      ]
+    }
+  ],
+  "commutant_rank_tests": 15,
+  "gamma_permutation": [
+    30,
+    18,
+    39,
+    11,
+    10,
+    31,
+    1,
+    37,
+    26,
+    36,
+    19,
+    24,
+    21,
+    16,
+    23,
+    17,
+    25,
+    20,
+    22,
+    8,
+    38,
+    33,
+    5,
+    41,
+    15,
+    4,
+    35,
+    42,
+    27,
+    34,
+    0,
+    45,
+    43,
+    12,
+    44,
+    28,
+    46,
+    7,
+    3,
+    2,
+    13,
+    29,
+    14,
+    6,
+    40,
+    32,
+    9
+  ],
+  "gamma_vertex_inverses": [
+    33839,
+    38193,
+    59325
+  ],
+  "gamma_matrix_equalities": 141,
+  "gamma_scalar_equalities": 2256,
+  "original_permutation_regenerated_exactly": true,
+  "lean_kernel_receipt": false
+}

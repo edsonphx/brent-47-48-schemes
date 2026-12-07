@@ -1,0 +1,17 @@
+import Brent.Paper2.Nonlinear.CrossRulingQuarticPolynomial
+
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_charpoly_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_charpoly_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_det4_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_c1_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_c2_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_c3_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_coefficient_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_det4_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_c1_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_c2_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_c3_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_coefficient_difference
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.right_middle_denominator_cleared
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.left_middle_denominator_cleared
+#print axioms Brent.Paper2.Nonlinear.CrossRulingQuarticCertificate.parity_quartics_of_cubic

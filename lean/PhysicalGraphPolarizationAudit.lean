@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.PhysicalGraphPolarization
+
+#print axioms Brent.Paper2.Nonlinear.ShiftedEvenPencilPolarization.cofactor_difference
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalGraphPolarization.boundary_numerator_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalGraphPolarization.boundary_denominator_binding
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalGraphPolarization.matrix_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalGraphPolarization.correction_factor
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalGraphPolarization.normalized_cofactor_flip
+#print axioms Brent.Paper2.Nonlinear.Receiving.PhysicalGraphPolarization.physical_cofactor_flip

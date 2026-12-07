@@ -1,0 +1,10 @@
+import Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion
+
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.basis837_eq
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.basis849_eq
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.basis837_inverse
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.basis849_inverse
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.basis837_det
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.basis849_det
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.operator837_companion
+#print axioms Brent.Paper2.Nonlinear.CrossRulingReferenceCompanion.operator849_companion

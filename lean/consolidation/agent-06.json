@@ -1,0 +1,2957 @@
+{
+  "source": "6665c3953fe264947fd6cb8a5ba2bd4a95703ef3",
+  "baseline": "29a2b1cbbc4307713c4e784f9ee7e868638dfec5",
+  "merge_base": "a9abc3c66372ac4ba146f199ed0364faef4b2269",
+  "kernel_verified": false,
+  "notes": "Exact source blobs recovered for additions and source-only edits. Central-only edits retained by three-way comparison; two-sided differences remain unresolved. No claim of dependency or declaration equivalence.",
+  "files": [
+    {
+      "path": "lean/ActualCyclicBasisAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "766fd506cf29274b1707b4e1339893785ce04d2d"
+    },
+    {
+      "path": "lean/ActualCyclicPairAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "8819996f18970a83a3926c8ee3dcdae82a4be4de"
+    },
+    {
+      "path": "lean/ActualCyclicReferenceAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "148d3cf8155228cf5aea57150ac202ba76928e04"
+    },
+    {
+      "path": "lean/BoundaryScalarNormAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "05d8a53cfd6f81e11e254d3c6a85715f9f7abdfd"
+    },
+    {
+      "path": "lean/Brent/Formal/DualPowerProduct.lean",
+      "status": "RECOVERED",
+      "source_blob": "826bdc61dba559bf834f90bd9a0ae188e044f5bd"
+    },
+    {
+      "path": "lean/Brent/MatrixEntryWedgeContraction.lean",
+      "status": "RECOVERED",
+      "source_blob": "46d310fd681438c1625c0c45a203e7b1598f5c41"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/CyclicReceiverMinor.lean",
+      "status": "RECOVERED",
+      "source_blob": "78f6a4b85ad997a16f10ca9564fbd1412547f287"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/BoundaryScalarNorm.lean",
+      "status": "RECOVERED",
+      "source_blob": "612364cfcd26185af75f57fe264713d8a070b577"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicChartData.lean",
+      "status": "RECOVERED",
+      "source_blob": "7f361b4d660e41c8c71166e552996078da2f1e19"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorData.lean",
+      "status": "RECOVERED",
+      "source_blob": "e42c399371a768b833c4236471b7b8db81c77769"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorFrame.lean",
+      "status": "RECOVERED",
+      "source_blob": "66489debfde1997243ba8af45f0d4abe5be5d892"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGrid.lean",
+      "status": "RECOVERED",
+      "source_blob": "875ef836deef73cb7746c868e7ce52cf4f4d45b6"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtNegativeOne.lean",
+      "status": "RECOVERED",
+      "source_blob": "35e65445dec592c94a0e799fbbf76e866c02c122"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtNegativeTwo.lean",
+      "status": "RECOVERED",
+      "source_blob": "453c1504cec93a1ba98e5a85be0e739b63b97cb9"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtOne.lean",
+      "status": "RECOVERED",
+      "source_blob": "49f881ef374f32c803ed5f8ac09c7df65d462438"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtThree.lean",
+      "status": "RECOVERED",
+      "source_blob": "96a74e6ca5cffeed3794e7643a4bee314b2b2601"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtTwo.lean",
+      "status": "RECOVERED",
+      "source_blob": "6bd15897b4e57eb87e50d46d388c4ffeaa9291ac"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridAtZero.lean",
+      "status": "RECOVERED",
+      "source_blob": "0c89b4dea310b9d30df64f17231619f095dd88d8"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorGridTactic.lean",
+      "status": "RECOVERED",
+      "source_blob": "c19890b225f52501d3f396c5e825adf187b19775"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorPolynomialExtension.lean",
+      "status": "RECOVERED",
+      "source_blob": "8fa60f5f37300627eafdbfe903d55fc9f8e65072"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCofactorSourceDegree.lean",
+      "status": "RECOVERED",
+      "source_blob": "2f0f7144e9d52dbc8b0de0fe3da74906d9397c92"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCyclicBasis.lean",
+      "status": "RECOVERED",
+      "source_blob": "c9b5d0b04b9c091677ccbecdd8306d04f991070d"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCyclicNaturality.lean",
+      "status": "RECOVERED",
+      "source_blob": "7e53c67e4e58bef0216827a8354722f16a0697b6"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorGradedAssembly.lean",
+      "status": "RECOVERED",
+      "source_blob": "6fa73201688e2baa6e6658d30f34ed0109c7c844"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerData.lean",
+      "status": "RECOVERED",
+      "source_blob": "7d99abafe64fe629e4bcaebe4c72aa5da4fcd145"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerReference.lean",
+      "status": "RECOVERED",
+      "source_blob": "41d1c7d045f3b139dd4f4cc81a049f5f4f0d83b8"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorIntertwinerUnits.lean",
+      "status": "RECOVERED",
+      "source_blob": "159b1eee3551ba77d25c0f4a9a14edf735d05d12"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorPencilPolynomialData.lean",
+      "status": "RECOVERED",
+      "source_blob": "2d923ca3148c68279a0ba4f8016b9bac86b28a76"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceRegularity.lean",
+      "status": "RECOVERED",
+      "source_blob": "d5c37bc77a6ba0a26e361f108fea8ea0e951877f"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorResolventWordData.lean",
+      "status": "RECOVERED",
+      "source_blob": "2df96646e8e9745abdc9639a0f165900f5b6e62f"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorSourceFrame.lean",
+      "status": "RECOVERED",
+      "source_blob": "d4114f84250e44d5616847f250819e75b9c7dc04"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossData.lean",
+      "status": "RECOVERED",
+      "source_blob": "cac96325cd0761f89a9b15a9964b6a9c13b955e8"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossParity.lean",
+      "status": "RECOVERED",
+      "source_blob": "b28d1bb4819fc16c19add2eb7f14bae9cec4a1fa"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossQuotient.lean",
+      "status": "RECOVERED",
+      "source_blob": "dc2f418d3a72c42fa3a835d4d0114557e88e7eed"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossSourceDegree.lean",
+      "status": "RECOVERED",
+      "source_blob": "eafac048b34f1a94733d00a3fb41b17fe10761d7"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossTrace.lean",
+      "status": "RECOVERED",
+      "source_blob": "ed85bdf92f31e44f4bcfb2c3d5727ae76c158f28"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetTraceEta.lean",
+      "status": "RECOVERED",
+      "source_blob": "ef90484ed8826c825904a074d0770914ca5c9f62"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetTraceFactors.lean",
+      "status": "RECOVERED",
+      "source_blob": "410b5ed10c0c46c9b8aa7d45f7e2e321f56bfe1e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetTraceNormalization.lean",
+      "status": "RECOVERED",
+      "source_blob": "52ff56d0917935dc6cf2bac456916a25b700617e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDonorCyclicBasis.lean",
+      "status": "RECOVERED",
+      "source_blob": "3855319156f1a178fca89b355b0b90b2b53fb832"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedTangentPolarReduction.lean",
+      "status": "RECOVERED",
+      "source_blob": "648747f84e8bc17e6ebb2f34b67f1cee7aca2500"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/NormalizedDonorQuotient.lean",
+      "status": "RECOVERED",
+      "source_blob": "03ced05140c8d2c98514c8003830fb85366e50fc"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddPolarizationData.lean",
+      "status": "RECOVERED",
+      "source_blob": "fc94a83f76d8776306701915a61a34be4126b095"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PfaffianCofactorSandwich.lean",
+      "status": "RECOVERED",
+      "source_blob": "995ad16bbf60869841bc9934ffd98bd1995f6ef9"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalCrossRatio.lean",
+      "status": "RECOVERED",
+      "source_blob": "e55d55ee81ca75c9a84b947473f8a33dcb4c316f"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalCubicChart.lean",
+      "status": "RECOVERED",
+      "source_blob": "484833fb00dd0cb2d8458af7b38c511dbb6979d5"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalEtaUnits.lean",
+      "status": "RECOVERED",
+      "source_blob": "f94d0b2ef6bd3d470ad594383a22ec74056cfff5"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalFormRegularity.lean",
+      "status": "RECOVERED",
+      "source_blob": "766d81a3db94c2bed3364833aeabf6a0c75a6d65"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceFactorization.lean",
+      "status": "RECOVERED",
+      "source_blob": "deb85255aac81a36d2678aae6758f5f84d0d34c0"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceFormData.lean",
+      "status": "RECOVERED",
+      "source_blob": "e8b3631401030893ec1a2f8b5d50628175e900b6"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferencePolynomialProduct.lean",
+      "status": "RECOVERED",
+      "source_blob": "82252e405eabd1c0d43d4ed438b0b3f4b601f84e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalReferenceUnits.lean",
+      "status": "RECOVERED",
+      "source_blob": "8fbfdab3d1a22d7a2996a1241042e8eb5d8a0f4c"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalResolventBalance.lean",
+      "status": "RECOVERED",
+      "source_blob": "0f158069dd8a37bac7200f846cc5ce4b3bf46e81"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalResolventUnits.lean",
+      "status": "RECOVERED",
+      "source_blob": "7641bddf843b4e02e1ec5431e636db903465035b"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalTangentSandwich.lean",
+      "status": "RECOVERED",
+      "source_blob": "b6e936c72fdab3dbd331efeb878508ed12ac0d3e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNorm.lean",
+      "status": "RECOVERED",
+      "source_blob": "e3100bca1c7230d260aad960c5057900f54d1fde"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingSourceEta.lean",
+      "status": "RECOVERED",
+      "source_blob": "2dd4e09943fd9a9ff3c645b7d917782fff027f02"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingSourceSquareData.lean",
+      "status": "RECOVERED",
+      "source_blob": "7a0fa941351236854082cd95c4e68fa2cd43dcc1"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SingularPhysicalResolvent.lean",
+      "status": "RECOVERED",
+      "source_blob": "892365dc656905eb15ba8d1b32bae2f2c13ae918"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SingularPhysicalSource.lean",
+      "status": "RECOVERED",
+      "source_blob": "79437e615292e685fe007a58fb4e74dcc3622da4"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SingularReferenceBlocks.lean",
+      "status": "RECOVERED",
+      "source_blob": "8b3d7aac4e42453f3eb32feba735b85d5478b717"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SingularReferenceCubic.lean",
+      "status": "RECOVERED",
+      "source_blob": "ed49bf5a4b9c8c81c103f942a743931522f1db32"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceAlternatingEtaScale.lean",
+      "status": "RECOVERED",
+      "source_blob": "2b7be2396a3b7f0700b43950b4b8df5437dd815f"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceEtaParity.lean",
+      "status": "RECOVERED",
+      "source_blob": "a981c60bc199204eef3f2d87e0337a2069151399"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceTangentBoundaryWedge.lean",
+      "status": "RECOVERED",
+      "source_blob": "1b77c56f4f07d4b2ccb64cca2b504b9538148ccf"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceTangentBracketContraction.lean",
+      "status": "RECOVERED",
+      "source_blob": "ab15c388c31c2ac99ce464394b7a7f74ad6462cd"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceTangentDonorResolvent.lean",
+      "status": "RECOVERED",
+      "source_blob": "347311cfc85708a747a454cf6e6b04b6fd27706d"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceTangentPencilProducts.lean",
+      "status": "RECOVERED",
+      "source_blob": "52f89b38338b5d352150441ddf62888da7527a72"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceTangentWeightedBinding.lean",
+      "status": "RECOVERED",
+      "source_blob": "78a0090da7105c479fba796783f8e8e67cd5365f"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/TangentGramCoefficients.lean",
+      "status": "RECOVERED",
+      "source_blob": "ef07bf213ce2c28b725e7be0ae48d89cb53d6593"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/TangentPolarReduction.lean",
+      "status": "RECOVERED",
+      "source_blob": "25749e118accece864665ab941b1a179fef0d2c2"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/TangentPolynomialData.lean",
+      "status": "RECOVERED",
+      "source_blob": "fc6a5ef74a87cf05706ba10aca7bf75907003565"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualCyclicBasis.lean",
+      "status": "RECOVERED",
+      "source_blob": "df468082e02da360846b794f8bf0fc8cf9e9d3ff"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualCyclicPair.lean",
+      "status": "RECOVERED",
+      "source_blob": "495b4d852528ff1b4913f05fad7159520e2a508b"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualCyclicReference.lean",
+      "status": "RECOVERED",
+      "source_blob": "385a56a10c7b0cf0d9ab58c247cc2a6742ab4e99"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/CertifiedInverseSingular.lean",
+      "status": "RECOVERED",
+      "source_blob": "d5b4cb13336217bfc8292db6f4a33c820f9d319c"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorCoefficientReduction.lean",
+      "status": "RECOVERED",
+      "source_blob": "643831a22191318274ca09d91e4037c23912e078"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorCyclicData.lean",
+      "status": "RECOVERED",
+      "source_blob": "5b639dd885237fbd9f9447736daf45f5b1265fba"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorPowerJets.lean",
+      "status": "RECOVERED",
+      "source_blob": "22fa71b3d9207b0857f6cdeff0b2fe25c5290715"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorPowerReduction.lean",
+      "status": "RECOVERED",
+      "source_blob": "d3cd72922ab2aac183124a52f4671dee784bcd46"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorSliceBinding.lean",
+      "status": "RECOVERED",
+      "source_blob": "6d697309fcafa6c20306736000a01144ed983fa0"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorSlices.lean",
+      "status": "RECOVERED",
+      "source_blob": "21e8ca554b5b5a5a69a6ab182d0aafc5993dac34"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorTypes.lean",
+      "status": "RECOVERED",
+      "source_blob": "840c682a862aad2fe6c6b112b85bcde1759c6741"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorUnits.lean",
+      "status": "RECOVERED",
+      "source_blob": "7f359aab37dc97415e4e0616f3873da98e58d2a2"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalCyclicCoefficientTransport.lean",
+      "status": "RECOVERED",
+      "source_blob": "66778c53ef308d92da22ccc446f13d37f63582b4"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalCyclicPairTransport.lean",
+      "status": "RECOVERED",
+      "source_blob": "4e7795e846557072828e3ba82e21e14507d020ea"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalNormalData.lean",
+      "status": "RECOVERED",
+      "source_blob": "af88302ceee563508155cbc168ca80efd236b658"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalNormalJacobian.lean",
+      "status": "RECOVERED",
+      "source_blob": "fd7c84cc289c1c2a017c3f8f19434ffc15a43514"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalPhysicalJacobianData.lean",
+      "status": "RECOVERED",
+      "source_blob": "12e66609913dd55afc024e2f851bf1c7e8571f0e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalPhysicalJacobianReduction.lean",
+      "status": "RECOVERED",
+      "source_blob": "6656804b7a9d320748796a852f6321c3f53543b7"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalReductionArithmetic.lean",
+      "status": "RECOVERED",
+      "source_blob": "136ddffc167d6f27515753a228be084949274235"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalReductionDualNumbers.lean",
+      "status": "RECOVERED",
+      "source_blob": "40e44f05a405098c2829b192ecac5ce3fc0bdec0"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalReductionInverse.lean",
+      "status": "RECOVERED",
+      "source_blob": "e4680d351e7a9122ee0ffb4c69ffdf506cc740ab"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalReductionMatrixBinding.lean",
+      "status": "RECOVERED",
+      "source_blob": "156b4a78b93804e0ba0f06fe1d183a68b82585a5"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RelativePairJets.lean",
+      "status": "RECOVERED",
+      "source_blob": "28fc930d0ed57a95d138487619c036605d158397"
+    },
+    {
+      "path": "lean/CertifiedInverseSingularAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "a6a4e0d210fd6433a191414885ed8a5ae581ef1a"
+    },
+    {
+      "path": "lean/CubicIdentityChartEtaAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "30cfaa202599b0ebdc8b6cedb2acc7aed545f900"
+    },
+    {
+      "path": "lean/CyclicReceiverMinorAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "c5ef64286c91837fca5b9ec45aa71984603f6374"
+    },
+    {
+      "path": "lean/DonorCofactorFrameAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "ec2139bd29680957132f5474c20e7d8db28f2c75"
+    },
+    {
+      "path": "lean/DonorCofactorGridAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "54be8e4100dccf2667691984d5c383b156275705"
+    },
+    {
+      "path": "lean/DonorCofactorPolynomialExtensionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "fb737d600ae79ddaa9cadb97d0f71a7644e1dcfc"
+    },
+    {
+      "path": "lean/DonorCofactorSourceDegreeAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "a9c295ffdc366a4b3c7382c6317e3f56ecda1b9e"
+    },
+    {
+      "path": "lean/DonorCofactorWordAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "c679aa544cc4dee89cc60eaa8c8c5569623c7185"
+    },
+    {
+      "path": "lean/DonorCyclicBasisAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "78e9a7f24c374bb05ab316347c8c3d5cb65e6448"
+    },
+    {
+      "path": "lean/DonorCyclicNaturalityAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "80af532a31988c1e6447ceeba1f6249afe4959a0"
+    },
+    {
+      "path": "lean/DonorDivisionResidueAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "3ebc66d6d71d58a35d3c51cad82ff7c96c3d0fd2"
+    },
+    {
+      "path": "lean/DonorDivisionResidueQuotientAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "8683b4930d74eb769219455bcaac4aca69320afe"
+    },
+    {
+      "path": "lean/DonorDivisionSourceDegreeAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "493a698033999ae5876a57defee2f51e74275141"
+    },
+    {
+      "path": "lean/DonorGradedAssemblyAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6d262af6ae9c0a21cd31cfd8dc2f025fe868df54"
+    },
+    {
+      "path": "lean/DonorIntertwinerReferenceAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "e915181129eb9ddbf3bd726d32cc54696ee6222a"
+    },
+    {
+      "path": "lean/DonorIntertwinerUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "473a86d1632c3ad4b4b8ab004ca37383e0ead8e4"
+    },
+    {
+      "path": "lean/DonorResolventSourceDegreeAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "c26d14b61b357a2f9a8b6191a1b9dd55f8b86c61"
+    },
+    {
+      "path": "lean/DonorResolventSourcePolynomialAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6042b9d58d8b94484841b459d49647b248058d4e"
+    },
+    {
+      "path": "lean/DonorTotalCommutationAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "772eca9c4bcdc6ac6af30f5e7d5307431aef6653"
+    },
+    {
+      "path": "lean/DualPowerProductAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6fd70a0615fca73eaee6f1b0d3c098be8e15f7f1"
+    },
+    {
+      "path": "lean/FirstJetCrossParityAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "d86448cbfcbf819ec10af5511d06d583395e1b44"
+    },
+    {
+      "path": "lean/FirstJetCrossQuotientAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "eef73c5794ea7d34dabe49696139e4e8505b1ce0"
+    },
+    {
+      "path": "lean/FirstJetCrossSourceDegreeAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "d0162d742552f735d82ad5ab68eae0b72d2ee43a"
+    },
+    {
+      "path": "lean/FirstJetTraceEtaAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1207bcf6e3316bbe325bec4a6753bf45af892597"
+    },
+    {
+      "path": "lean/FirstJetTraceFactorsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "9d4abd7aa5ab03fd8155312c43f84e18e253febb"
+    },
+    {
+      "path": "lean/FirstJetTraceNormalizationAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6eae761815e353e338c799220c9cdf999e0092dc"
+    },
+    {
+      "path": "lean/MarkedDonorCyclicBasisAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6ab1a84af0425c7b713c68fbc7dafacda32c16ee"
+    },
+    {
+      "path": "lean/MarkedTangentPolarReductionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "e8a9f75068bd7dc61bb19bad7b72ce538dc11c52"
+    },
+    {
+      "path": "lean/MatrixEntryWedgeContractionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1a49eddebf9cf0877769cacd350ffaadb8a87f9b"
+    },
+    {
+      "path": "lean/PfaffianCofactorSandwichAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "423d093f5086683f7bfad2fbc3aeea57649be776"
+    },
+    {
+      "path": "lean/PhysicalCrossChartUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "feb78c8c66a890cd58980ccf795fdbeb8ec707b2"
+    },
+    {
+      "path": "lean/PhysicalCrossRatioAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "8ae569d2f13c6920fde580fe8079ffce552132d4"
+    },
+    {
+      "path": "lean/PhysicalCrossScalarUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1420c66aac145184fedaa2a218f3965384dc7434"
+    },
+    {
+      "path": "lean/PhysicalEtaUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "a136e94916e422cd0b04d7e4496c8ec161116184"
+    },
+    {
+      "path": "lean/PhysicalReferencePolynomialProductAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "21973e974b7c0b12a586a83c09eb153e75c0e634"
+    },
+    {
+      "path": "lean/PhysicalReferenceUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "b2aba0b0385fd56c0a31d952029a573c037ca48c"
+    },
+    {
+      "path": "lean/PhysicalResolventBalanceAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "9c68e33b7f6fa9a9dfea3d0369ecb03ed5e33484"
+    },
+    {
+      "path": "lean/PhysicalResolventUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "9405878e14c32108c8c2ff6b8b6decba11675e5e"
+    },
+    {
+      "path": "lean/PhysicalTangentSandwichAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1cd26c4a851ad98ce4334c18dc0cbde484a7b4c5"
+    },
+    {
+      "path": "lean/QuarticCoefficientSamplingAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1011d779e8c679ed14867d2adb26455e517c0e50"
+    },
+    {
+      "path": "lean/QuarticMatrixSamplingAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "436aadbcacf1e3cfec098a202e4af06345d1d366"
+    },
+    {
+      "path": "lean/RationalAnchorPowerReductionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "f2b55f8c2033662786a1c30104f33c6b833e0db3"
+    },
+    {
+      "path": "lean/RationalAnchorSliceBindingAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1f5f237cb1afc60e4fb830ddeac88c7f0fc2ffb2"
+    },
+    {
+      "path": "lean/RationalAnchorUnitsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "7de917ca8c3a22fd2ba226f6b5a8e9fcf2a23b23"
+    },
+    {
+      "path": "lean/RationalCyclicCoefficientTransportAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "c706bc0e10eed8752c8c220dff711d6badbddd1e"
+    },
+    {
+      "path": "lean/RationalCyclicPairTransportAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "c89c79efb188c38acb1ba8468921a03ff65f65cc"
+    },
+    {
+      "path": "lean/RationalNormalJacobianAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "b95672460556525e4958a7f5bf79ae1e5db84b10"
+    },
+    {
+      "path": "lean/RationalPhysicalJacobianReductionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "7a06d1d9cb6c1d8142b45d7d2ce0054c783d7f3d"
+    },
+    {
+      "path": "lean/RationalReductionArithmeticAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "3084db743fa0af89efea0c9e395c8b1cb2dbafb7"
+    },
+    {
+      "path": "lean/RationalReductionDualNumbersAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1ac67fc1021b236c649e34c89ffbc9cf60704568"
+    },
+    {
+      "path": "lean/RationalReductionInverseAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "afbd4b545118f748f848ac6417be870ae07e98a4"
+    },
+    {
+      "path": "lean/RationalReductionMatrixBindingAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "b9c0dcc407f0bba5c8b8eb163c3f7a191dbbdd74"
+    },
+    {
+      "path": "lean/RelativeAugmentedChartJetsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "60a711bb24c38f724d3676c1f3fa3745f3125db6"
+    },
+    {
+      "path": "lean/RelativePairChartJetsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "b49538a060ea9e5b38c5a631601262673cd2bf3f"
+    },
+    {
+      "path": "lean/RulingGraphNormAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "3fa979892c1928e64e01bdbe5ea18f82cc44f3ac"
+    },
+    {
+      "path": "lean/RulingSourceEtaAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "b2d1f68a984ac2452c9cb8e43cc8162573514bc7"
+    },
+    {
+      "path": "lean/RulingSourceSquareDataAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "100f2192382bc2c811f4e2f1eb44f753eb72ffde"
+    },
+    {
+      "path": "lean/SingularCubicDirectionsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1295365f7fcf480f0f29da585bd377996a632f61"
+    },
+    {
+      "path": "lean/SingularPhysicalResolventAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "1cc343ea1804ced802ac0675c35db5b5e66eb645"
+    },
+    {
+      "path": "lean/SingularPhysicalSourceAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "baf8f345b71ef54960d5d5a34a9d1459c55c9037"
+    },
+    {
+      "path": "lean/SourceAlternatingEtaScaleAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "5084f37552b89f836bf087c92086d88a70ff77ca"
+    },
+    {
+      "path": "lean/SourceEtaParityAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6024e9d5bad6bd828ee34249953c47437468e9a8"
+    },
+    {
+      "path": "lean/SourceTangentBoundaryWedgeAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "7e7181f0de11993beaf79407a8e78be16903cbba"
+    },
+    {
+      "path": "lean/SourceTangentBracketContractionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "4fe266b9645ffcdf4520edb7f936614a01f7b5df"
+    },
+    {
+      "path": "lean/SourceTangentDonorResolventAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "d5b99a737a48ba470ec0c0600e253411718d8f4f"
+    },
+    {
+      "path": "lean/SourceTangentPencilProductsAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "11a53a7e57e486553ac715a40d2d43fbf18ccc42"
+    },
+    {
+      "path": "lean/SourceTangentWeightedBindingAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "eb7ad1edc5f5d19de90aa472056cc8657a5243fc"
+    },
+    {
+      "path": "lean/TangentPolarReductionAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "4c7d392dc639e457290d5fd4ce3c171d52f9ed77"
+    },
+    {
+      "path": "lean/TangentPolynomialDataAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "e70cf82d2754412994c2de6039f8333c81b64f14"
+    },
+    {
+      "path": "lean/TotalDonorBalanceAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "8ed7dab323bf32a182ba42891331186968c0dd97"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/GenericZeroSection.lean",
+      "status": "RECOVERED",
+      "source_blob": "aff0152d779c166c9b78fa6ab729cf8bfaebec09",
+      "baseline_blob": "b2d3ae07eebffd805ee351817617aa4e9bd8b4b9",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualAffineInverse.lean",
+      "status": "RECOVERED",
+      "source_blob": "d0c63fa5f978618e6b9926199f240bc074663b07",
+      "baseline_blob": "9fad70dcb101bf1a192f6efae45c13834812d92b",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualCrossReduction.lean",
+      "status": "RECOVERED",
+      "source_blob": "b51695ff00e718f22bd4ca1fcbb0b1d49410431c",
+      "baseline_blob": "a2fd4cf76607e73c35074cba1e0ebba045c6f8a8",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualCubicClosure.lean",
+      "status": "RECOVERED",
+      "source_blob": "f10336aca227884e13efd3ed202e339cb569bde6",
+      "baseline_blob": "ed9b1fad5ae38d8c80ffb78932ce69fb5879a312",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualDonorUnits.lean",
+      "status": "RECOVERED",
+      "source_blob": "7b0b2b70bf17230a2044430ceb33d12fc0a75321",
+      "baseline_blob": "06509f9de446bd3103f55e520752f37eb9befd37",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualRulingRatio.lean",
+      "status": "RECOVERED",
+      "source_blob": "e4e373e908a24e0ff0bc5db7bbb67c2c2b1a2cfa",
+      "baseline_blob": "f0e342b9e8a58f7b753f12dd7ada71ed077a6bad",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ComplementBindingClosed.lean",
+      "status": "RECOVERED",
+      "source_blob": "00c43f4ee12d312e143d745d038d2183de9a7e59",
+      "baseline_blob": "7264308a095355267d211b03fe4ee173d0416516",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossComplementDonor.lean",
+      "status": "RECOVERED",
+      "source_blob": "1d82d71133478af06d35fc0b1a101a96e60b8fd1",
+      "baseline_blob": "6902f9037ec53cb5a23064595745946fac46c63f",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossComplementPhysical.lean",
+      "status": "RECOVERED",
+      "source_blob": "49176cd06175bf0fcd7ab61fbe422785eeacbfee",
+      "baseline_blob": "d2bbe3d89133e8348ed51d3a43174f3ce471e4b6",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicBalance.lean",
+      "status": "RECOVERED",
+      "source_blob": "4e717d8ae86d9aa34e166880489a65e3790997a2",
+      "baseline_blob": "1fe1bbe174213dd0f857f262bc86b14be1cf64c1",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicIdentityClosure.lean",
+      "status": "RECOVERED",
+      "source_blob": "bc550d4b5081eb08dffa1b0917d95a6fd7a41907",
+      "baseline_blob": "362b76bb9f7130985fcb947cd52d67d95ea8e24a",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorAlgebra.lean",
+      "status": "RECOVERED",
+      "source_blob": "4328114e736dfb4a26d12ae3218eceb03d2d1394",
+      "baseline_blob": "caff866102690310fd36152012f4a230b4cd90ce",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorCompatibility.lean",
+      "status": "RECOVERED",
+      "source_blob": "8beb32c4d11e94e741adfd065612237ea6b71302",
+      "baseline_blob": "d51ea8105ba5219d8e42de342cd4deb59286a329",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionWordData.lean",
+      "status": "RECOVERED",
+      "source_blob": "75af8b18cf733d5b5e55f1e7546091f45fa71e2d",
+      "baseline_blob": "6180ffbb137002aaf8bd935422c2a3ceb49c39db",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorEvenPencilDeterminant.lean",
+      "status": "RECOVERED",
+      "source_blob": "04e94f5770f017943cafcdfa5bb1d42be48e931b",
+      "baseline_blob": "e025271b2538abf5adb9d48c5d100f0883bda5cc",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorPolynomial.lean",
+      "status": "RECOVERED",
+      "source_blob": "2da2de1fac164907c5e8e3c3d7d997a83b5ebd94",
+      "baseline_blob": "5b13cc951472a5335a3c9326f1fc00e6cbb39fdf",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceAlgebra.lean",
+      "status": "RECOVERED",
+      "source_blob": "a29397754e50b823053fe90f7c532365d072314c",
+      "baseline_blob": "aab00ac573caaaa4a61fbea1600c64ffee4cdf11",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorReferenceDeterminant.lean",
+      "status": "RECOVERED",
+      "source_blob": "1af3881f0aff9d802f9060f9c0b05e7966d3b10d",
+      "baseline_blob": "51d29326368a136c3041176e5e462bb255cdc171",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/EvenBlockAlgebra.lean",
+      "status": "RECOVERED",
+      "source_blob": "588575c788c43b80d0c05fb5ef1e13340bf5e70a",
+      "baseline_blob": "34abfe0996e6c6260844dc3c4943fe32bca368b2",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossPhysical.lean",
+      "status": "RECOVERED",
+      "source_blob": "0a7e373e6296ffdfcccaf47a4ebf0987bd48d566",
+      "baseline_blob": "42a08a1d16a1b3ea7f8d79c747e24b7afbd1354d",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetNormalizedDiagonal.lean",
+      "status": "RECOVERED",
+      "source_blob": "4659830ff3dd7a5712bb0d6cf2072d3103be929f",
+      "baseline_blob": "6c722ef471ae48bafe5fd5d87710be9a72dfb9bd",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetPhysical.lean",
+      "status": "RECOVERED",
+      "source_blob": "159d3fc8395725b8b408cefdfd7393fa087fa3dc",
+      "baseline_blob": "da3b6c79cecaccf50dc9e5b061c2c23c953600af",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphAxisOpen.lean",
+      "status": "RECOVERED",
+      "source_blob": "7aa481313b7abeda41e85b4d42e179f45c6d3e18",
+      "baseline_blob": "1f4908cc4014e294393f96cd00badcf52e9eca0f",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphAxisSymmetry.lean",
+      "status": "RECOVERED",
+      "source_blob": "f4f1824b14d5e92f68174dfd4076ef92b2cca522",
+      "baseline_blob": "0e4f73ff0d5c9b90a53d8a6c2361376ab20611bd",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphCertificateMovedRegular.lean",
+      "status": "RECOVERED",
+      "source_blob": "7f2b1c1027a08b0ec2a1a9d19bf3c64efaef14a6",
+      "baseline_blob": "411d7a15d4b9fb8d84d82ff322bc06221d02a9c8",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphMixingObstruction.lean",
+      "status": "RECOVERED",
+      "source_blob": "e80c4e901c7a8a6336cb4d448fae7e0a2eaa18d8",
+      "baseline_blob": "ebb03ef23ac819e39ab09f151f9f72ddd17d87dc",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphParityOpen.lean",
+      "status": "RECOVERED",
+      "source_blob": "2172d5a8d9514a2c28980b7dde5f61346c4fcd88",
+      "baseline_blob": "7ec48e806b5a72e1246edc9cb1e8987edce7e7f6",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphPhysicalFirstJet.lean",
+      "status": "RECOVERED",
+      "source_blob": "c7748695896af91cad9ff7e2d85e269cb9f5492f",
+      "baseline_blob": "58e2acd7d253bb2d52c9270a67d185f257a17756",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphSymmetryDefect.lean",
+      "status": "RECOVERED",
+      "source_blob": "9ed3f4e9ed38c70e7b5b848dade88481dfcf3c11",
+      "baseline_blob": "4b9761bdbf91deed0591ceaace21ae9e44d00eed",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/LeftScalar3Donor.lean",
+      "status": "RECOVERED",
+      "source_blob": "01e68d763f79c0f70a051ff5fdddbbbc9f3bab74",
+      "baseline_blob": "2442dd4db541ea32959b72c050b40b552de415c4",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsGraph.lean",
+      "status": "RECOVERED",
+      "source_blob": "0016426d7518b15439381dc61f98294fa6142391",
+      "baseline_blob": "4df1368f1397b238b7e96ea3aa62b9248beecf00",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingDeterminant.lean",
+      "status": "RECOVERED",
+      "source_blob": "adae0e2922d6c4d2a8c6173552df5ffdd2838e84",
+      "baseline_blob": "d21284ec87792d75b9ced230a6221bce41140b12",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceResolvent.lean",
+      "status": "RECOVERED",
+      "source_blob": "f54bc7d71e65c07ed966078341048f21c0740f60",
+      "baseline_blob": "f5adea84c38da6e45e93eb97c75789ec7d8e608b",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceTangentGraphFactors.lean",
+      "status": "RECOVERED",
+      "source_blob": "d5b9c534360ece3037ca13f04b1de6051029198a",
+      "baseline_blob": "1abf7b8bac0562911a616ffcbecab0c80b443dbe",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/TangentBezoutCertificate.lean",
+      "status": "RECOVERED",
+      "source_blob": "60b8590a4e7af78ef92ca352a02f3f54cdfe40af",
+      "baseline_blob": "f9778c245bb8d797306c29878b5801cf60dc06ae",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/TangentPolynomialCertificate.lean",
+      "status": "RECOVERED",
+      "source_blob": "1e753a70e5740d8f2a4396e475f9fc82812ac8c6",
+      "baseline_blob": "d12f6ab83ac1c7c7bb11c3c6527234801a889897",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualFirstJet.lean",
+      "status": "RECOVERED",
+      "source_blob": "f95cfb306e080c690a385743089fb3a6499de993",
+      "baseline_blob": "188345e0b2f02a1fa5c40d43e250a1d3a7ee8efb",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualReflectedTarget.lean",
+      "status": "RECOVERED",
+      "source_blob": "4c5ba32f3fc16accc5744cd699cb9e71f4fdc09d",
+      "baseline_blob": "94a9d36755e7d35322ab4075ab21e65ce32fc741",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/GradedSpectralCoordinates.lean",
+      "status": "RECOVERED",
+      "source_blob": "161e6ff4903230cc25bddb7c635f778aaa68ff3a",
+      "baseline_blob": "f97d73ff63a43e2bd15f40f490175f1cff2fec44",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorBasis.lean",
+      "status": "RECOVERED",
+      "source_blob": "582bdda6ea1cf811ca6656f9fff4e25781918837",
+      "baseline_blob": "4d254e32d920b43e82f47340feac0bade94fa359",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorData.lean",
+      "status": "RECOVERED",
+      "source_blob": "4d9ea6fe246045fb75c9f8e15575065c3b9e967f",
+      "baseline_blob": "824e1b40f87d0fb176fd7f3319c9c0a92e3c45f9",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalAnchorPhysical.lean",
+      "status": "RECOVERED",
+      "source_blob": "8d983dcd9cca82c3ad6ba0dc30ec58590b0d8adc",
+      "baseline_blob": "1fd768cce26138e23da45f4ea64062b56b073b21",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RationalNormal.lean",
+      "status": "RECOVERED",
+      "source_blob": "2c932a3f31cfa0e1443ae6b184c548a0bec22bcb",
+      "baseline_blob": "3ecced75e930790e0c43b134ab5202a0aad6cc59",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RelativeAugmentedChart.lean",
+      "status": "RECOVERED",
+      "source_blob": "616d53717a2d0196bd274898236dac81a68870f9",
+      "baseline_blob": "d945927098820be19c4ff8f6d3ca06a9e5573570",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RelativePairChart.lean",
+      "status": "RECOVERED",
+      "source_blob": "a8f0f423258e59020a93dfbbdb9a1fa04d743ed7",
+      "baseline_blob": "29c22b97bf21a377883bc4e06c774ce05d3f4109",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": "lean/PhysicalGraphGaugeAudit.lean",
+      "status": "RECOVERED",
+      "source_blob": "6dc0e8a3016aa8a471a51ec3e3a2b696f2b14f46",
+      "baseline_blob": "63b2365ae26e32e5bbe1e4ef9a34328c90001c54",
+      "evidence": "Central blob equals merge-base blob"
+    },
+    {
+      "path": ".github/workflows/lean-verification.yml",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e7f674fa5fa00669a3e50a99bfd7bafb7e49d1e8",
+      "baseline_blob": "aab11d0ca49837d4b3c72bab737ed225d54b9d1d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "c76fe4a9d4b5107d36287007fa18a02e53ace63b",
+      "baseline_blob": "ba9cf70f77567d023a411e618c8b5218ddc9f653",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "README.md",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f25294c9aa7b873bd8f9edfcf2f61734f7c8eca9",
+      "baseline_blob": "44b7f5f6353301b5eda7e15a50172a16d8c9d690",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7d674bcf9cdd0fce80c7d658dade56955bc09b58",
+      "baseline_blob": "50ecf4bbd02cc30c8e95e9631a28d256fa6791a7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/ActualDonorDivisionAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "bb23c510c3036fd7ae5fd9fcb4fb3592ab13d337",
+      "baseline_blob": "f6ab0df424178b6edb3aa1f8b0f7932c8adec28a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/ActualGraphCrossClosureAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d8c8882102103ed3acff6b0a8461742faeaf470e",
+      "baseline_blob": "2cbe7c7c629667d1ec675fcfb88da67a4ade6f72",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Ambient/MarkedLabels.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "bbbdf057e229989c239788e7d4ac5e50ed73dfbd",
+      "baseline_blob": "bce3b37bf4b082aab855a11cf33a70f609ab4110",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/CatalogueBinding.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a0d4e95c9dfb2b1e6533f1bfbbe4abc31d9405bd",
+      "baseline_blob": "f4ad3813c84507efb47fa145767ff13dd92c5ccb",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/CatalogueGauge.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "55676e39263b00f49e8751fa2044f3d6bb722a52",
+      "baseline_blob": "0dbc73469da7940c0aeac6320d87bab1543a84e7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/Flatten0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "edd2edcd753180ead667ef41731883b1dcfd4622",
+      "baseline_blob": "3549b6f7c36b35228bf5fcfafc43e3f1c1772f1d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/Flatten1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "bd3f9bb1504febd0d032e2fe427b594c8ea8e335",
+      "baseline_blob": "f8e6bb524bb4d23fca9b983a9c9f979bcdf04f23",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/Flatten2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e6ac8c985b3c5655b5d12e09c0238fa8147abee9",
+      "baseline_blob": "6a8b754524ad39396a91651c163cfdd4b760ca94",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/MarkedChart.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a58fa83efe225727922d1703fc4355b71e8c58fb",
+      "baseline_blob": "ccb4dee705a2363aecc398baa6ec7df33d557331",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/Projected.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a2a2fb4423351d2bbf051bfe0bc2607d952abc04",
+      "baseline_blob": "a372c4d70e61ee23e72d50afb8990a79eda5bf51",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/ProjectedRank.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "77e718980f0798e79b2c478d72a9f68ff97cd363",
+      "baseline_blob": "c45244269c0ed7fb1e75ed2457bc6d5fa55acef1",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Ambient/SourceRank.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f7ee6dc2319880caba487a9b974d2f2e9a93fcaf",
+      "baseline_blob": "f6880be22b78a9a118b7e957b2e26127b10a4888",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/NormalizedBaseMap.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2514fc692daf6974a3af4292f81307c98f148045",
+      "baseline_blob": "32a35ce60e4f3044ba41faf7684ebe8c1085f733",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/NormalizedSection.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "276f36af5ba8597736bdeab20bb62cf824a009db",
+      "baseline_blob": "b780882807c06ef299d5c095108996562814d05f",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/NormalizedSectionAlgebra.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f6dc83c05a76b9db44e055570efc8899deebb49b",
+      "baseline_blob": "b1896814d7fb50caa133df5863f9c7048e51baf2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/SectionBinding/Certified.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e6a7d7148fc8af92b84cbf0e8c8a1372f5810516",
+      "baseline_blob": "25553633b82bf6b181945d418207a26f647eeb29",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/SectionBinding/Data.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "dba3b6f214483fa269a5bd7070eb683422564587",
+      "baseline_blob": "7d14060adc872d36698c99542bb0ed1425eb8051",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/SparseExpression.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6f1c1879fe4e5e1880c46ef18d4b0ea72263cd5b",
+      "baseline_blob": "c3d86a1b28aa0136568798c8588ee0e950866ad2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient01.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "bc539ab7f74e495ae6fa1ec99695d7a1050e8454",
+      "baseline_blob": "5bfa5321ec7cbf248007e55d53b979c4355adfb5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient02.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1351b4700405159fb69cc6a6d259b190a87e6807",
+      "baseline_blob": "fc664fc8a3bd6385d673dc502e538fa5a29d7120",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient03.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "33c1456043ed79f7af4a417197d06c7b5e93a695",
+      "baseline_blob": "fc3798e188c4e377cc8200f129750ec61d74290b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient04.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b31b1847efb58827ec0a65965a03e4f2c024fce6",
+      "baseline_blob": "4160efd29dcb712a9d409c3f6d5a8438f425071d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient05.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "76da40ee9d7e58357a99325de237de913d196eee",
+      "baseline_blob": "f609786fa30bc1500e91137b1eb342a22e0c4865",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient06.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "aae6e61d0f948e4664cfddf629ecebb4dff69d57",
+      "baseline_blob": "fc5bc69ee7d3a9777921e88ac404319c9de6a4c0",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient07.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "57aa3f532f9f8a2860a32d99430735d12776aee8",
+      "baseline_blob": "6596370af4b92e7392ca3f0d34658d4be8141468",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient08.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ba4047303c801ce4b3bf43050def40f441a18aa9",
+      "baseline_blob": "71cd9e8eb29e4f457b450dc6f6dfc1cbe4b3fb6c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient09.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d6bcac28aececb04f342d6b6eae46caf8b42e59d",
+      "baseline_blob": "70a6bfef1a855b6b561fa86a5607308294da3c9e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/Coefficient10.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3f544d0e98fdd81c3ce68dde041bc2bcc607aca5",
+      "baseline_blob": "036f2291029b3e2fea7ea2d2cf9b42ccfd4e805a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Archive/Transport/ParserMarkEvaluation.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a99b0a8b09f50baa1b0baa300d201adea1c96a76",
+      "baseline_blob": "0696b4fe64b5b9b8bddaf1e8170b52578c8143e7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/AT47/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0007ecc3e2f9e658f91f0f0461a18acf796348a5",
+      "baseline_blob": "00ad31356ee93ad54b87eabdb4fbd33cde14f50b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/AT47/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b1c8f29e5bbf71291ab6480d6cff76422c42b774",
+      "baseline_blob": "8f98ecebb144e61bbb62a1b21db3db81d7ab1a70",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/AT47/Pivot.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "059a8b7c562c230a469a2e224a648b7945897fa7",
+      "baseline_blob": "65ccad6caa8ae27dd855ef49bf89c31e593ac0c0",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/AT47/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "054394d80b249b0e379dbb3bf7a038291203f00b",
+      "baseline_blob": "19b5d244e8ada2ffefc1fa36909081d747b103bd",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C3/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d755ec46999ea58f94e5ec2034b9f4bac561903a",
+      "baseline_blob": "a759b237a371bbd9ae37dec94101c124c5b78a24",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C3/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "16a1864551e0933086e1c98a6c1a394e57ebf1f5",
+      "baseline_blob": "89286b6696c149c7439972af3025b62f0ef1032b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C3/Pivot.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "94d7722ef56d1d3ff4a611a3089ee4d47ebeebab",
+      "baseline_blob": "d1cb212ad06295436a5545e6beb84d601cf8df40",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C3/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "70629d2afe3ac071e067d3f459bb77c5782864d8",
+      "baseline_blob": "83ad3fadecf27a24bf6c5403404a1c082731a9e9",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C4/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2fd6b96bcba7f594a7097a0bfc2f779a55bb7379",
+      "baseline_blob": "77ca73e4f78533d254de5472cb080ec39cdd4dd9",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C4/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b7936cd4e043bc5282cfe3ddff26151b9d7fd22d",
+      "baseline_blob": "65961b4ed9f1c61abbf0fbe979edefdf2eabe398",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C4/Pivot.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "8c4fa9c8cd62becbc70c0ff39d242547aada64aa",
+      "baseline_blob": "cce01cbbdbb08d70293eb8fa190c1a3932f6afdd",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C4/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1dd11b36b05586dfe51547211e1dce126f2536e4",
+      "baseline_blob": "3a274dfe4850938bd60be31dd789352a4c32920f",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C5/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "570bf10867532f296ba0a515c3bb4c5c3172d029",
+      "baseline_blob": "64c0b86e05e769f512c9d721a0cd323528b522fd",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C5/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "35f1af5137224984a27d533f0ac88cb51a468a5f",
+      "baseline_blob": "1ef9028cc95051fb337d4b5978b7fa6d58ffd1b7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C5/Pivot.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "9ee88e8d1bff49d3439c0b0b5b61870453ae862a",
+      "baseline_blob": "ceac3fe2cffe31487552a8b10e94ebd2eea72eb7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/C5/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "28af69e87a03b494cb5bfccee9de2c46baa3990b",
+      "baseline_blob": "d00c8e03a42fe58d1ecf95efd76ffbaa9e86dd7a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/Gamma47B/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6ba22b2b200327ebf211b841fb3cddabb0277494",
+      "baseline_blob": "6aa3ce98e42320ad4962eff25fb9ad572b1a3e8d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/Gamma47B/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "088317ebbfe0fd1a3692c3067aa7a5338d0e75c8",
+      "baseline_blob": "446f75c4fb6e6d42805288efa70d03d352d021c6",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/Gamma47B/Pivot.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2044a747ecf6b76c635d9e2c4889ff851e2699d9",
+      "baseline_blob": "7c0b57b4b661770661afe9f993b53e3ae3e28a2b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/Gamma47B/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "674f196e228d2166012f85258923904358080f45",
+      "baseline_blob": "f203dc6338d5825c13ee87f0f6656d5623fdc4f2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/KM47/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7353817101d6bc9780d6b3bc5587eece17b6ca0d",
+      "baseline_blob": "1e0845593ce4cf3d5e093d8a2029f10f6f6658b6",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/KM47/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4ac939eb85ba69d8087496c8f8e859708f0c210c",
+      "baseline_blob": "48c7e17fe1b603ad5371bcf2caff07df0c19cae1",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/KM47/Pivot.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4646e0fb8a0f6fd435470976be28a6bd305e75a3",
+      "baseline_blob": "68fdfff10dd8ff930c7d34ef548a9acbafd5926c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/BinaryLift/KM47/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "34f66f4cf1179dd17240859f49aa5d9eb9f9d5cf",
+      "baseline_blob": "849b9e4e011721812de6e27a3a1abb123508721e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/AnchoredTangentChecks.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3ee4ff62bb4a2d87f4799928f2e3c4a39381ed57",
+      "baseline_blob": "1d0447284c895ec7280c524ca492a1008dcea5b4",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RankAuditCandidate.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1f00fdf7b8514b105b81c0dd4a6b7a170ed8bdaf",
+      "baseline_blob": "5c875a3273eeb7cdd2b84d17b93755b5bc4c5f1a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RankAuditRaw.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6418e8db95e3cbb4e5965fff2d13589b789bfd85",
+      "baseline_blob": "6a6c1e199188c9ad8cee488620d65d5caf20da7a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeGrade0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "22cafcfab3e3f9ad0e46dcc7de734163fdb2c0ae",
+      "baseline_blob": "da7ce435cbacc65de22444429eefb63e42d462f5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeGrade1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "da9d2ef7b9b2d199097762ad284eaa7ee58d72e9",
+      "baseline_blob": "b04fc1ac8af209a13511f0cdcc25661f51378af8",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeGrade2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "8668945fb1978ab0275165cb8edf878008b45a7d",
+      "baseline_blob": "56eb097a632fe1684d1a11d91488abd4b5807c66",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeRankNormal.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d8e1f32c0876bf480f99f2a5294369c784d3c9cf",
+      "baseline_blob": "36164fae9c199e54bbf47f0538ff585dab90dcc4",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeTangent0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4e285a5e09fac496cf6a252c6392c506964a2123",
+      "baseline_blob": "161dfb3340e0cba33c9eb9c890f798884cc8d52d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeTangent1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4568666e8a51682d07fae46731fa4a142da84380",
+      "baseline_blob": "c7f906f5409d1b1ebd51ceb9d890e3561a871dfb",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeTangent2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7a864f1b507bbad12b11bc282cd5d4c0830302bc",
+      "baseline_blob": "12eea7e7d1bf4b31e824941b561958d57f2bac39",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeTangent3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "997392b1cf8815c578965b26090540003617140b",
+      "baseline_blob": "9e2c6071ac710165fa5d2707741d9c950d1cfec6",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/RelativeTangentRank.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7fe7a7b05a60c6af6465626fbb2eaad29b54ad4c",
+      "baseline_blob": "0e8b04459c69b9d31124facfabf459dc38cb4879",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/TangentVector0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5206aec56238c98521b5737f5b06367ea10c7a7d",
+      "baseline_blob": "f7c634caf73e207dd7bb217c483c3083807917d1",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/TangentVector1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3301b8924a4465b28d24dff143a6a2d3f9bb42fb",
+      "baseline_blob": "3e3544f109fcad2dc64874516855449bc243faec",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/TangentVector2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "bbb2c22b9b62f25ba6efdf87a4401a15b4f26f2d",
+      "baseline_blob": "3503d232be23d80c93e907e4ea0da4ab89e94a8a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/CoreData/TangentVector3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "77ebe1405d7fa46394b4c9d58531ed1fc881c259",
+      "baseline_blob": "ddf97c2eb8cc5cd8a3613fdd37234deb714edf7d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/DPS48Closure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "eecfccd0e7cf107be2189c692009dd676f3f7070",
+      "baseline_blob": "967236027529012ae006f4666c6505ac84e66ad1",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/AbsoluteCoreRecovery.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "41f00d62e29612e04e73898e0c18041813aa057c",
+      "baseline_blob": "8b747fc2404b02804e3fa52ab0c3ce536631367e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/ActualJacobianRank.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1db90177654a331249518497e829145f198bf2c4",
+      "baseline_blob": "019a59a1056b99e6f6e0ea1678ca16654233eccc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/CatalogueSparseEquiv.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b8946270b6b759463c54501ff3875ad8ca78a44c",
+      "baseline_blob": "a5cf5c9f1ae4ca7d2f232d9ee0632464fe884554",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/GaugeSignAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1402ab2baf16d3f3a36e3488ee7b6a4d690603b0",
+      "baseline_blob": "99677f79fc4c336aec081b797a3a615c36257a44",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/MarkedCoreFrameBridge.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "94eb21a0047d8520ef9e3a7575488afd0b6ecf7c",
+      "baseline_blob": "81b94cde6faa1bb0f5fb381a73c7c91790544268",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/MovingCoreBase.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "18284303764dd1e594f51c01bc398515b04dcc30",
+      "baseline_blob": "e7acedb4e6a06f1b5a1ac26173cbe9e841d7e411",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/MovingCoreDimensionTransfer.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "315fdbfd9e8c137fef7f6fc83d47f1569de9fdae",
+      "baseline_blob": "c727c04c4ce607b8f8cdcf5137ca8c951b872717",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Geometry/MovingCoreSlice.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "56d7e99156bd1c09d57269fb88d97d7826331758",
+      "baseline_blob": "de0e735742ffc3122890cec53fc7a32fa8c6e1ef",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualGenericCrossClosure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "be9e9dd063ccd9c8a89b9297d5139bfe3e85cd5d",
+      "baseline_blob": "d59788e3ae521fd1f24c491f0d9f3efc1aa69fc7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualGenericCrossRows.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "db9825c095dd7e032fa542523a5ad69b7d41751a",
+      "baseline_blob": "39b0d4abf795e68b9f390e54c812ee968c80d7c4",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualGraphCrossClosure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "fa6a92ba27c4ced4f568d0146ce1f4908b2a9d36",
+      "baseline_blob": "093a367c8cb45e5bfee412a5da03ee7aaab6e15c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualParityEtaCorrection.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b911138d0032d026d85e07ab62ca76d4940ce29a",
+      "baseline_blob": "7d7680f6b43562d797e403152e392756e1b6c2fe",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CentralizerClosure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "54fc2e9e0459562c87df430e835e57ea13a6c69b",
+      "baseline_blob": "2718165530a8a6352d8fed1a5244113a13234d0d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ClosureRepair.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "409d576bb51d4bda018dad7b8a25d627d970c5d9",
+      "baseline_blob": "f5621f3bada32c9cb53792da88c6ab44b1bac338",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CofactorPencilEntries.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6a99d87563c5913b8bbb9e7dd8e98b8abbe50eb6",
+      "baseline_blob": "246a4d69328c9a19c42e6c65a36b92be58c252e5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/Cross128Certificate0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "8d64283b3212c7f359a80775a573c1b2df9195e1",
+      "baseline_blob": "98a11529b9be9fdfbdfa663afdb9fc675822255b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/Cross128Certificate1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "abca86206eac0fc8a08347042d23f6d46dbddf91",
+      "baseline_blob": "c22e22eaede8b00c3543c0d63e157fe62a331bf0",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossBoundaryRows.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2fe2bca9b369c979211279963309b474bf5fdbf5",
+      "baseline_blob": "3fe4b12c1c54e5c5961fd99718d3d7e46607c4bb",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossCoefficient.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1705adc735aeab55cc95fc509d1913cb696552f9",
+      "baseline_blob": "0d768c8cf169404ee427ff8086c073a745124ae6",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossJetWeightedRows.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2158587c21132c4a3226b57f62e240c9b626e502",
+      "baseline_blob": "07e426ed16c8fe08bddb4f473972369abb8474dc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossPolynomialOperator.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e3a36469695f9ea40d374c151dad0f322a16de58",
+      "baseline_blob": "2aa69372137a522dc0ac1b590133406ba7e3cf9b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossProjectorBinding.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ba476dc3915ccfc3baf087b21af3a5860b496859",
+      "baseline_blob": "3e77ee59ab8f48920011f48214edbe4158d93374",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossRigidityClosure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5e36e5e223217436c284daad8f1119fc1627edab",
+      "baseline_blob": "f318b787d6c08fc38060e09e0239a0d04aad1302",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossRulingCubicPolynomial.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f043adbb89dfa72aa2f223b326a4afc726bf7f2f",
+      "baseline_blob": "99a708f2e1ca4455263a54948fd030430de45f95",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CrossRulingReferenceCompanion.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "387efb1789ee9aac9f674ebee562788968ea8d7c",
+      "baseline_blob": "85407b4d4132aaf709cdd753d9e861a7a967b550",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicObstructionEndpointUnits.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "01c2ab436a36fa2637f6db9f146f852375347b1c",
+      "baseline_blob": "3355fbad47886eada90504bdb9820b40af6a31fc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DerivativeClosureDescent.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "fd8b8b7fff9581bc9b176fb5e7138a7fdde0c889",
+      "baseline_blob": "a02825ab34838652f09a422a4060de146c126b59",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DerivativeClosureRank.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "885cc080d55be120957d1f5f3dbcab8ada0ac14d",
+      "baseline_blob": "5cb34fa39a5662a0a0896bfe1665ee707602ea19",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DiagonalDeterminantJet.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6b7f9bed691c25358dde9f9dd3a12e8897402404",
+      "baseline_blob": "d03c4aa20da47e358ed51ee5e012d0cebe403c57",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DirectMarkedRawColumns.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a7a5e120898978207c039f9bbcf87dd82a21d696",
+      "baseline_blob": "7a78a8bdf6870d425cc7b8ed172c47721d30d765",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionWords.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "60b06d756c76968ad8b3825abc2433cd7fbc3651",
+      "baseline_blob": "6ebb3a335d26862493848002664970d8cdda7d6f",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCertificate0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4aa18f36aaaba8ef027ab7b55a0ca043472be23f",
+      "baseline_blob": "69b5f4bfd0d1100ecfac640099f47ef0e1efc6ed",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCertificate1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "964523c827195b24d7794347a1b85793aee2ced8",
+      "baseline_blob": "17d60d30360daff83bddd209fa4336d30a4e5ddb",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCertificate2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2de747c173d76a75268e83aeac4a6ca9a465f389",
+      "baseline_blob": "94d642596963c6dd9f2976ba7e46ff84f2ea583c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCertificate3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "af7cdfebf50f670956daf121203e1891fb56fb19",
+      "baseline_blob": "d75a6e44b5cf98ec371b19a4360e906f9234895f",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetSlots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0a0f2fc54198628716d2d8765968312aee12799c",
+      "baseline_blob": "6095dcf724f2b6e9852d0dc1651286d795b368a7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ForwardPivotCertificate.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4a01780b7a63c3cc06d12065766153b84c763a8b",
+      "baseline_blob": "53aa10bb12b67cdc00bb8d399f95e0b56a283a66",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ForwardPivotCertificateOddJet.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2a8c4b29092177b6e6707359541e1d0a77459b9d",
+      "baseline_blob": "9ded17baa224595f77f2adb0acf5f205ddf6a349",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FourScalarReplay.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "77b7a6db3dcee58c3204c2e064d05b1ec466e86e",
+      "baseline_blob": "1f52ebd144dd9a5f6c79496f511744f93d16681b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GenericCrossRank128.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b36bf2b3f78f5bc54b5a0f2d6d3eb74878e2d128",
+      "baseline_blob": "27f3bed86cf94c96f2cac05f29b11afe7b29bef2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphBoundaryAlgebra.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "42ddc5edb1103f589da7e8218ebe79bf857b7193",
+      "baseline_blob": "6fa2e1c3c3de123f688ea38ee989086be6246014",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphBoundaryDonor.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "23575486a5d12f7b97a4a373d051c3e986f9b36e",
+      "baseline_blob": "77d9a3c38c0c355f440ed7f016fb1340051ffb51",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphBoundaryMixing.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "905bcf7b5a382709063c229dbdd5492fb72fe2d4",
+      "baseline_blob": "227fc80197c64be1b92dedd4c468a10fc45308ff",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphBoundaryUnits.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "343e42e1f6d7f95389ccab17a529b77957f52c5a",
+      "baseline_blob": "685a20ecdc3e174e44827bfe7e509069a0519b68",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphDerivativeObligations.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "aec35e5322143b6c686604c1f7e11b8b2c4560bc",
+      "baseline_blob": "1100bfbc03d868e86c2c14205ed384ca6e058df0",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphRankBoundary.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a7e275f2fc47603a784ed8d5a4f7ba99addc311b",
+      "baseline_blob": "7f1e93df8515cce4293a119ff84eb9e0c78b1245",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/GraphRankOddOperator.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5f8b23c3d0a6610156d3e9bad3189c8de04f1d72",
+      "baseline_blob": "45daeeb35ed8298cd4be4306419b495cb9efd7e6",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDefect0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7d6262332477173d0fa56e4de29b6c7698101079",
+      "baseline_blob": "4a676cc70e9f636324bc2f9c292e400d288bb2be",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDefect1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4356243acce95407be55d346a5f418bf1b7f4e80",
+      "baseline_blob": "85c83f5fc0ae066602b732619227c7297a125846",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDefectClosure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "de004f8fc0f447a408270309d6d333a07e66ec03",
+      "baseline_blob": "1cecbf06f5b71a6fec17ddf88691f1176a63d23a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDescentChart.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "44eb00861aba7376c3812d37672d5b9186efe33f",
+      "baseline_blob": "d52174491069be83dd9845fe571e58076fd174ab",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDescentFinal.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0dc331d74a48bcd6db28907297a131ce32b50fde",
+      "baseline_blob": "b03a8336db149bf19e8ecd44575dd02179213c92",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedDescentRoots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f3a86de2230e196de4854e195aec3f2304e5130c",
+      "baseline_blob": "f38c80389ebaa55df2986c76af91054fb27b80b1",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/MarkedEvenCentralizer.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6315180c1e720b082401d1b005d6ffd86b638bef",
+      "baseline_blob": "eb10f38774c7a8b81cc0eb2198d3fdf0edf6a85e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddFunctionalKernel.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "9803ff0b049fd9c4e0502028e277eeb972e2afc4",
+      "baseline_blob": "12e6e7f3402320cc9864608b94ac2f51429ca194",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddJetProduct0_0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "751f6952952e338709a58323a86b7a947f1b17c4",
+      "baseline_blob": "8d361b2aa012f9b9d744d3dcba3299d75840b72c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddJetProduct0_1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "605ab3922c82e0fa75ec30f7279f6714ed923365",
+      "baseline_blob": "b6414e261282dac7d5f2bc0e1c4b3dceac6a6aca",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddJetProduct0_2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "fa1986e7ae1b8e0e333f51e90028cd146bdbc487",
+      "baseline_blob": "6abf9840052dcf8c9d06fdea0e290a2c9e94455b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddJetProduct0_3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1c8d0378e7d2243ac36059226c7b67d51e227891",
+      "baseline_blob": "b627e6c9d12aeeb4eff0799fd6db0425e8e0ee1d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddJetRank0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f643a9a972475cef2da386a81544d13ff63776ef",
+      "baseline_blob": "36b9e50ca9511aa3c8651a758825880ec2b8aa8e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddJetRank1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ab8029c3215551ac32a28a652b8903d3a739e8ae",
+      "baseline_blob": "7c9e0993268515d1e446777de982b5a98547ea8b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRankCentralizer.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d00ce3d5fad8099208b4310e498244ccbdbf5027",
+      "baseline_blob": "e2ad4f408c50ec192fa27a9c7a14a16ea005ade9",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRankInterfaces.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "8072fb0c628069370031f8dab5c51237482a43ba",
+      "baseline_blob": "7bb57763652f9a3daca7c30ab4affa5a091dde6c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRankMixing.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f77a287d1d926702981c588d2b9c7eb3a0bceb5b",
+      "baseline_blob": "bcb0c261477bac919d7380820e5e091c7baaed09",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRankReference.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5172c8dfbdb66af27958429067c48325b01b8751",
+      "baseline_blob": "6675e6f4d0c91dd5423576df03754e8880ab6b55",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRankWitness.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d32542d06df53d984cb306e6c659a67506d53d6c",
+      "baseline_blob": "31eed59fe1dba0e725a02054a19474ba08c0d854",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddReferenceCorrection.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e5d3b6605e92138e4f4fd6b54b701176279b995f",
+      "baseline_blob": "07266668bf8bf7ec45478441a0cce0667392cdbc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRulingAlternativeCertificate.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b0030b407e2fc8da126e9dbd61793f6b008d4af2",
+      "baseline_blob": "0a9d947b06be3adcc298b7e889a73b09ae6b3bbc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRulingCertificate.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "985ee29a4d225c542b83413b75fd7808963d733c",
+      "baseline_blob": "1180d278d796dff187815d2bb78484b630bb98ef",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OddRulingCubicPolynomial.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0bd5886f5022e1c2334650c23fbb5926c89deccc",
+      "baseline_blob": "3e14f748f9f0fb5163a707c3a7a23d21e729f89b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsCubic.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2d835d712dbb2ff3b6223ff73e3e65b51ed96be0",
+      "baseline_blob": "c64c8429dd0e167c51cab09709a54162abfd8225",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/OrderedCoverPhysicalUnitsEta.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "bb38c6e962e7448b4f8a4499c22b9a5de10810ac",
+      "baseline_blob": "96ca3f3e550056a636dc44d4da2df6ef783464ed",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PfaffianCongruenceWords.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4f6aaa69c97d703c1e8f6155391395b92c05c400",
+      "baseline_blob": "8ace7b31072b0605e33466609d7313bd2a6e2642",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PolynomialRankTransfer.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "379ee5b81535996b41c6e19472d4983d48ed43a6",
+      "baseline_blob": "472529d72a503282085d82f93f1f0a3c98f6bd8b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RankReference.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7c5902e318c0d7228a335705ce6e9b4b12ec5709",
+      "baseline_blob": "aa868757d6c53bec4b81576a227b3c628b812144",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReceivingMap.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5390dbc333e844f4b90ee26f1d7faa54fbab22d5",
+      "baseline_blob": "4f7adb4cb08f55d86af66500e69d88a872e7559f",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ReducedOddRank.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ee61fda2d466968a1fc70bc22d2bb98a846fcaf3",
+      "baseline_blob": "30d5a34e67a3dccc51e540805096385655ae0952",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RootFreeOdd.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f0201c1d9f37c7a3bde0fbb5073273780be17abe",
+      "baseline_blob": "0f8fb8314988b59191defaee8a4c15b40af7485c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingParameters.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e74ecbe6831900d971e31a5f4a652622c2a1990f",
+      "baseline_blob": "78aa6393aecf4a1969ea21f238e1b3cbfae36abe",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SampleTransversality.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "8899af88ba860e7ef73821c60d9c383e57bee8f3",
+      "baseline_blob": "b3e283de1f7c34c2811d99a2b9fb7bc1a30fc420",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ScalarClosureTangent.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "acbba4067c07f15f98500311c78ec545f3b00689",
+      "baseline_blob": "97e93a1008c2ba774e0351accca3c473434a8a33",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SingleAxisJetClosure.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b0c8e404160a9d5eb15ce545ad64519c1db36504",
+      "baseline_blob": "46e5ae0944351f65fff2f203bf97a0c6b12d1cea",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SmallDet.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5d0e7c77985ad8660555048fefb11949d5910180",
+      "baseline_blob": "2eb07b67b113d7aaa2f3bb8348a9330b5ce3264c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceAlternatingProductAssembly.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "90048c45671d3b786dcc1f933ff00803e70d8d9c",
+      "baseline_blob": "96a3c8da747bf2927eadf7f4f99a1861ee0ca328",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralCofactorSource.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "353f23f768d228df3df5f599263370edae7a458a",
+      "baseline_blob": "841f3c56b834bf5673d1c7fa66e27816c5c9abbc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SpectralGauge.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7b7971b0b2b22865dc3bcda2a95947be9bc61786",
+      "baseline_blob": "e9c811ea66d8c97ab4f4b62bb867a4218914c395",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SquareCommute.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d65d5ee396314f8a56acfee7aa2c4d92494c577c",
+      "baseline_blob": "458a1d778886fb3ef92bd45029b49bfc223cc0f3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SquareRows.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "22a04921bcf7da8e57f03ec5f14945ee088fed91",
+      "baseline_blob": "ea4cf2bf5f19487073eb08853cc4a92d981c5bee",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/StaticRepairEvenCentralizer.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "94499a4e6873910d606f81d3e3d4a48861c460b9",
+      "baseline_blob": "f00f907a721c843585355143bd9d35922eb534c7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/TwoCrossGraphSymmetry.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "264541c81d0bf0ad2da86c1c3e2f4e3c2874ea32",
+      "baseline_blob": "eb3ab819a14fd4039d36a57898cb610a853c8bda",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/WeightedCyclicity.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "019487899289ff8dce9fd7a826f98e347f6ef4b8",
+      "baseline_blob": "a0810d07d83525f5b320b0982ae28d37c976b8f3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/WeightedCyclicityResidue.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "41513b8e182201e9c49077097d5e777a2887cc47",
+      "baseline_blob": "d50081fee162f735b2e09a8c6072f7eac8284078",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Orbit/Checks/AT47.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f7680cf69b9b9556025f4082e49122f8eff89e9d",
+      "baseline_blob": "3bed8cac49210133d353d9e0e666afb57180976c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Orbit/Checks/C3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "caf0f21aabe22ffa5a8f2fc7d04ab07f8b5203bc",
+      "baseline_blob": "8e3185a2524eafe9c51baf4cff32a14172884cf2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Orbit/Checks/C4.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5b010d572d59623f64d6c4e84d059beeddfbd4d1",
+      "baseline_blob": "59d8c20a8689f114c835e34c026fe272b0a95263",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Orbit/Checks/C5.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "93db6197ebeb7f6cd82f6a2f9898bd0984a19673",
+      "baseline_blob": "67f900bbeaa15d754fb3bba49a8927a95baf3840",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Orbit/Checks/Gamma47B.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3da2b6c290d6c3c79a6160b25c608fb969d886ba",
+      "baseline_blob": "b487e5717d9c5732c937e07ad53603ace64f3a47",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Orbit/Checks/KM47.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "90f003647fbe4fda58c3ea1bfe9221eb4a41d8e5",
+      "baseline_blob": "96aa82cf6b582ff0c6dee601f65a98d5fcf64ce8",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/AT47/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4700698feda60dd59f05c36ed8056f69bf932374",
+      "baseline_blob": "323b1bde177319f300ac83feae647617679e5648",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/AT47/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f932fd49a1ea85f6d99228bf52d40c92e7277479",
+      "baseline_blob": "80fce1e8c4b3f29019153f9d8f22a0a4a3083e29",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/AT47/Pivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0219b1a659ca83b3dd9fce764afd03c362326a0c",
+      "baseline_blob": "709e4ebe5947d4b03baee00544e816de4694b131",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/AT47/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "20281ea0d9e2e72df9a3d24784a6d5409521fa06",
+      "baseline_blob": "b1f8c1af2053b1d9afb47ae65606da6a7a1394a1",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C3/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "cd638d0d3b9d9d7b40113ebbf6ef4e62bcfd2190",
+      "baseline_blob": "f821588fcb0313aaf383a0b863a52076b3d8c396",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C3/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "245fd12fd0f9e66b86a26d81ca41b592a621f85f",
+      "baseline_blob": "ded0ce37d80e56e9fb67aa8a08dda305cf914df6",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C3/Pivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "58a33c7b19789c60cdfdca800b18c27e4e3fbe8b",
+      "baseline_blob": "4f1347ebf04673a33b8f9b2b33c90e50f5eb1635",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C3/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a24b113b81002afb40e518f4ca54e81c638e4c5e",
+      "baseline_blob": "4e4f12924a829b175b40ab21d51ff7758db90ade",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C4/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "a7520cfdf69203f87d46788d253880f211a309fe",
+      "baseline_blob": "52a760e5719ee028605fa803e344fb434b9d29b2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C4/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "9c1b619dafb98fed7fc9421f4072955baf725b7e",
+      "baseline_blob": "cd2d805fe03e4ade79364aa4804611a4f47bd1f5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C4/Pivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7b3811d5dd95f3adf16dcd1b959610aa2e55d279",
+      "baseline_blob": "8e7ac9db6e2d3032e09b4d080ca962cbde2d02e2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C4/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e08e614f87b68b9ec9da5f2cf6af8c82fec98596",
+      "baseline_blob": "78e426ab42c03bcd0a033fc31873e14943fd6352",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C5/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5f53ec0477e7fb92731834125524b036a65e45bc",
+      "baseline_blob": "8813fec2f3e5f21c31c093c52d28e9f948347355",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C5/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "96448d3ff485b7682c4150a1fdb38540aef95d9e",
+      "baseline_blob": "bfaf7a920da2d3fc8aadb7447cdf9df81f711164",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C5/Pivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b4a84779e8deedc5efde32a164742200358c42d7",
+      "baseline_blob": "295b69230f2d365526809a1de78fec2e917a7b2f",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/C5/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "77d63a7e6fa96ea354e315841a7096c65905cdca",
+      "baseline_blob": "9bf25ecd7dbeb616852443b7b20ceb978ca78604",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/Gamma47B/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "fce60aa28cfe7578497bc5c76ce361a6a6f1d15f",
+      "baseline_blob": "85e2fa9adda25ae1a6ff5e350e5cc0579d1e77c3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/Gamma47B/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7afb54e7d6d0ff5f93a45df86428a19edc726fd3",
+      "baseline_blob": "55e1685c254cc1e9a0f12355f3a04bd69a877a53",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/Gamma47B/Pivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "da50e68c3bc04ac69056ccbeef7d9593c27bd6cc",
+      "baseline_blob": "c57fa20b7ec77aa7bbd0a54d129f4495539aba67",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/Gamma47B/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ba20d19c2b84c8c4bc61c7648a1568e861c7be52",
+      "baseline_blob": "b994477d7b44a2916a45e3b526b01e54b4b848dc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/KM47/Cover.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3c9574bdb9c385c440a1ac358ad7b0504daa43c6",
+      "baseline_blob": "e40ce776534a52d93707acf327a0d7275b6b5d5c",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/KM47/Order.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0e7fe578832fd534f22c7c4e1f7557dc2b98d008",
+      "baseline_blob": "e7dfe521bdf39be19f1a3ee123ddcc59857bd38e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/KM47/Pivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "43593ba6cd22aedffa9cab99d2e1c1218aac16ce",
+      "baseline_blob": "895825314ac05ec24548f9b9b45815e833078cc5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Rank/KM47/Steps.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6d1890f7fded9d3790927f981278c0f09b9234e1",
+      "baseline_blob": "8fc1113a76bbc9d414ff3bb71f98a9cf5ffc78b3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProduct.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "fc9c2e8dc0964bc6b48ddd5d9c3d5a0a384f474b",
+      "baseline_blob": "967e0d22d01993ddefbd8618b03dddc18062aaf5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorNaturalMinorProductBinding.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "c311e0e0079820f05846c2c7f7c0a7c11fb016ca",
+      "baseline_blob": "eac1c15ebf75b18021dc379ec23aca86197769ff",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPackedMinorData.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5158a3cebba62e30c65a292643861f279ab2bc6e",
+      "baseline_blob": "74cbbc4aba661f355875581e1778af881b603fec",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorRank84.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "43a55817c0801da9fea1a680f831bdcea279bc87",
+      "baseline_blob": "762399ff34deb868189fa3a7ff6ab007f05d2bf5",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorSpectralData.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5837a09ea0c0b6c85655d0c9e20d4fc3f6d263c1",
+      "baseline_blob": "706b2c89c0d99ca9db9ac01edda500db657650ee",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorSpectralProduct.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5552a0cf9ea1dd77c0a422808143ab0a137a1c90",
+      "baseline_blob": "7534d294f7371c7030f3d4d9d48255e937486944",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualOddReferenceCyclicity.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "d006069962b1d208cd236878c2af7cd937094570",
+      "baseline_blob": "fad39b6ddc51321f211a5407b4773864013ed1a2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualReceiverRemainder.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "90c60583d4f07da2be44311c5b99331f1851e79c",
+      "baseline_blob": "093847bb54b043c57f1817724f92b0d36f955e54",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ReceivingPencilPolynomial.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2edcc54d9696cfd054bdb7778e9747be1476c347",
+      "baseline_blob": "540bfaee5f6d6da633be7d020635bf179b25b0e8",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RelativeAggregateRegular.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "fc2bb4073f86069409a2a3c6507f26e7b0036bb3",
+      "baseline_blob": "82b00c5e174f03a1803a1a9021186b0926ada54d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RelativeBaseCoordinates.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "97b7508d4022231fb186c40883f12dbed7421371",
+      "baseline_blob": "36e3feb5bca2b374a91db03c1d17eeb5cefdd887",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/RelativeCommuteTransport.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2714f52f777b8eda23985ce0048592dc71ab1f5b",
+      "baseline_blob": "d3d8ff181dcaac7182bee8685f7b69912c911ce4",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/CanonicalTargets.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "85198ed57c2ee96387dc2a26c6a314e17dafe46d",
+      "baseline_blob": "85dcf987cfa964decf7103a86ff3699baec9f465",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/Marked/PhysicalMinor.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6952fc62606a39fb366b797a3b6eb83d033f02fe",
+      "baseline_blob": "91cf76bf90658b871f2b51abc61fbcb677cebe68",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/Marked/PhysicalMinorRational.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "6f5a3237c5aac50b9a13e70ddabea85f83cedd71",
+      "baseline_blob": "25a0bd1468d83ca27e96a11a0fa39d70d1ae4e29",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/Marked/PhysicalPivots.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b3348b96ebfb1ca70ca563e618c02d3d993521d0",
+      "baseline_blob": "588bfd4604ea0c7d1e1f733c464adf21eb6a0a77",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/Marked/PhysicalPoint.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7e0117db3ebe0b560e97d9fcbd7cd8502bab1060",
+      "baseline_blob": "073f9cf3689b62d20724f87a42bdc3a9df6fd899",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/Marked/Rank0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "4218e15ac4aa2293e9336fb33b94e0446e061d04",
+      "baseline_blob": "cc80bbd4d0b6b1aa6eba42b451558e56d64ad0e2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/Marked/Rank1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3bb5bbf0806aa2770eb1cb6689f89ee54decbe7f",
+      "baseline_blob": "68ce5caff3d63e17b3eb9f4378f08e90558a816a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/RelativeMoving101.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ee4ac22e9b1b78216a7c051385c89449c2b32f0c",
+      "baseline_blob": "aed0291a1b09183110ac160832b46e63dbaf9045",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/RelativeMovingRank101.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "1d6c61fc2ec3822825ae9580a42b25c72b115d69",
+      "baseline_blob": "764c877023dfa0ffde1997083b132859f0f833e3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/Spectral/RelativeReference101.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "741f76d3e665e1c9c4286a20327b25fae4af20c6",
+      "baseline_blob": "a7667a2cee685d1b478c769ac365198575cdb8e8",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/Binary0.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "7665e6e1917881aaabb1fb09b0ad9cb5c2ff662e",
+      "baseline_blob": "e162d00c6403db5859f4dad113e0e005e424873b",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/Binary1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ddad453e30f65b1b22b3a39bc619c854c02a24db",
+      "baseline_blob": "bef98b65f7eade64b26ef1b6e6765d6cb7dcebb2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/Binary2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0f8b4f42045b8813afbd6c679f43a7883a2e43ea",
+      "baseline_blob": "e073656178f8119112612b0520692250194f5698",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/Binary3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "212eab7091fae70323dac2231c8d15e6f4598e00",
+      "baseline_blob": "5d22c9b567287d1c2282fabda7e9237f86a8f39d",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/DPS1.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "224809029dc3f71f0d3405d01b38a00a27d93ee6",
+      "baseline_blob": "64b0a4a0ed626fcf29545ba16afb48d85d92b9cf",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/DPS2.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "631cb9c0d6480a39d5a277d5337d5efb1a384eae",
+      "baseline_blob": "fc8b400a02daef357463fdc9dd1198c9bf3a3bb3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent/Paper2/TensorSlices/DPS3.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "5f31257ade23a976541df26ca991e69f71a6bc6b",
+      "baseline_blob": "add87efd6a2a55f56952add6b6ff76f526ec6642",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/BrentAxiomAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "746feeb5c75b127ec97fee118d490a20bac24040",
+      "baseline_blob": "e8017a06828e03510d0ce25c8939899b91841113",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/DonorDivisionWordsAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "b7686bcaa50cd99a888ab9a19d40fe6440070df1",
+      "baseline_blob": "dfb254e628270a166bb850563c16397919f1d6b9",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/FormalCoordinateFoundationsAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "aaa410ff48cc44defa742ed1b438890ab9bf2a94",
+      "baseline_blob": "6cd3e595c3c2c932462ed6cba1f0296dcc5cb750",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/FormalDimensionRankAxiomAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "3f948a5a208e9f42f7ff4d7662fa5d56ffba3fd4",
+      "baseline_blob": "ca1cb01fd392cf9c1fbcf5261b825771166007d4",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/GermFamilyAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "cf55186dd52c8d8d6fd8ca92df5b9ede25de20f0",
+      "baseline_blob": "e3f21e664cb907ab4bffc456a0706e64a5c69daa",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/GraphPhysicalFirstJetAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "15d927cbb312698b1cb70c916d0ce1b22277c188",
+      "baseline_blob": "a03363fe713617423b8c6cd2c0c6850dcd640646",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/MarkedInverseScalarAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "9ade013451b8d31f6d77b64e8e6a8d86aef63688",
+      "baseline_blob": "8aceb7ef34af3e16b67e27cbb1bd0b77a3f0bbf4",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/PhysicalAnchorBindingAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "ea9abf7086a573dbbb49b475432dc195ce451e31",
+      "baseline_blob": "8ecdb71964eb6da31785afee898d77a31aaeefd3",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/PhysicalSourceAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "2ebfee483f24584119b88684827671d5e526f5cb",
+      "baseline_blob": "45d614e9cf356e01f4e94cd1faf1f2d80e1e70d9",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/RegularTransportAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "f654561652ca19950829400f5773009038055bc4",
+      "baseline_blob": "328c3d2989fd5033c2d69b2d013c7c2b250fdf9a",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/RootFreeEvenAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "328026e2e57063fd04c949032c1f1da0c5c05798",
+      "baseline_blob": "5fc67b99f45646ee6903e06ef57a5b080a929412",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/SparseExpressionAudit.lean",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "e785d3c786ec6ce65969f033369837a86e3a9f55",
+      "baseline_blob": "72b9454f7251562296b7eecea64efec4d46f12fc",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/ci/cross128_model.py",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "0a706bad9ee39c3bc3c22857ff78ad88a056d007",
+      "baseline_blob": "7bc171d890cd6ad52d6e33e777d3651e30e17d5e",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/ci/odd_witness.py",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "09db813326cb82d84dbbf8694dd96936ea050288",
+      "baseline_blob": "08823ae7258b3ec7aaffceb6a0f4ef07f808d6b0",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/ci/oddruling_model.py",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "197233e3d4bc3c41ae970d0890b4f2dc98d9108c",
+      "baseline_blob": "461d1dc608ad8ceb4646116b043549d96c4b93c2",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/ci/test_check_axioms.py",
+      "status": "ALREADY_PRESENT",
+      "source_blob": "8cd776aea015672449496f24f10a2b87cebdd6e8",
+      "baseline_blob": "4433afb50da2c5ded7ffbe429af285381d29abe7",
+      "evidence": "Source blob equals merge-base blob; retained central edit, declaration equivalence not audited"
+    },
+    {
+      "path": "lean/Brent.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "214b061966674601a1981b6c53aca8d7fa8e8a92",
+      "baseline_blob": "4b756f1e568e0925456219b6f24575c0d8646d83"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualCubic.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "ad1b309be26cee0a62dbb90e46d344f47f68cc68",
+      "baseline_blob": "75b9c030318c9eff6c56dcab99908ac65fa7094a"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/ActualPureCubic.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "595b8ce869f15696714e3973b414769d19542cbc",
+      "baseline_blob": "2b7e8ba73af12834d0889863c511c0c84ab74ba7"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicDeterminantCoefficients.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "878e65567bcb76dd455606c0ec58bb92f3a3c592",
+      "baseline_blob": "e1625fd9474966517e9e5d7483ec5850ca3dcff3"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicHomogeneousPolarization.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "586c1c435550206543084d64bb26b7f801f91cee",
+      "baseline_blob": "189ab33d937674d44b8e7bd11ddd01bbc740f55e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/CubicReduction.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "2faa6c57feed6825d4a5c20f7b9016c63a212dc9",
+      "baseline_blob": "7591367f3a56d503193ef6d09f05743ebabe1b1a"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionPolynomial.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "dd1969ecfaa216007de07062a493b4b17dd7b2d8",
+      "baseline_blob": "25652f3e875930c5a289a0b8dd567ecdd9570cc4"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorDivisionResidueData.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "2d9638a1993f610ab8cd9a9655015dfd52cf42fd",
+      "baseline_blob": "d8504f77aab9943e6a6625fdd63216a042237955"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorPolynomialData.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "8a0d7056c8a3a5ee218face8bbf42a6c0b76b728",
+      "baseline_blob": "19300ed9608e5e585355364d9cc97512ec3be47c"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/DonorResolventSourcePolynomial.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "253d20ba668a9a7be3348b696d3bdc1fc0f2aec3",
+      "baseline_blob": "121740779eab6ee4df4911c52fff1798df220d1e"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/FirstJetCrossPolynomial.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "8f68f8b6dbb00bbc7a475df86bfb769256bc2bee",
+      "baseline_blob": "8517e2832e643a67052910bad415bdc0868b4486"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/PhysicalGraphGauge.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "3b4fa9a026dd34529026c155a32e50143ced3f3f",
+      "baseline_blob": "b42ddcafed351d7d3511c94e090609e5c05542fb"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/RulingGraphNumerator.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "ee1c8acf8b62d5fad534a3bf6280549127db3c9a",
+      "baseline_blob": "220413a1e342ce93aa38ae9773feddce1bd3418f"
+    },
+    {
+      "path": "lean/Brent/Paper2/Nonlinear/SourceAlternatingCore.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "886b587e952fb4e48858cc29c0a60086671f7b47",
+      "baseline_blob": "76f954ad4bd1e1cb4fd3e8627f509586c50fe5b4"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorPowerTableBinding.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "919c3e77e440635f9942d89af1ee01eec11ce956",
+      "baseline_blob": "b563f9d1056e6a29f96f362964e26cb1ecfad318"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorSchurData.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "11934f4b4df123b24d86e02e19152eb5337852a3",
+      "baseline_blob": "b54dbccb166dd4ff29623bbb625eee7c07db96c1"
+    },
+    {
+      "path": "lean/Brent/Paper2/Residual/ActualAnchorWitnessBorder.lean",
+      "status": "UNRESOLVED",
+      "source_blob": "0262b0a681add1e24aced14d3eaecbb61a2d4114",
+      "baseline_blob": "6c0507c9c993968bdc6a73762b0c0e913a11c5fc"
+    },
+    {
+      "path": "lean/ci/closure_groups.json",
+      "status": "UNRESOLVED",
+      "source_blob": "2ecf45cbb25ed9c1416c7bb7f0538004ad29db6a",
+      "baseline_blob": "82cd75de9619c5df9abbb99cc1f01e3c4db8cb48"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "status": "UNRESOLVED",
+      "source_blob": "de46a4bcedc9c54ffaf377d9973c891378ecb555",
+      "baseline_blob": "1866a9e4e7bd1d04150fb04a36bc58b3a7611899"
+    }
+  ]
+}

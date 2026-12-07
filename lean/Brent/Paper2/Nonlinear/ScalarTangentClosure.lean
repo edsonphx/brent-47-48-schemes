@@ -1,0 +1,243 @@
+import Brent.Paper2.Nonlinear.OddScalarBinding
+import Brent.Paper2.Nonlinear.OddPivotClosure
+import Brent.Paper2.Nonlinear.OddTangentKernel
+
+/-! The original selected odd rank certificate with its tangent functional.
+The supplied inverse determines the remaining direction. The physical
+first-order identity remains an explicit premise of the generic bridge. -/
+namespace Brent.Paper2.Nonlinear.ScalarClosure
+open scoped BigOperators
+open MvPolynomial OddRankPolynomial
+open OddRankSource
+noncomputable section
+local instance : Fact (Nat.Prime 1013) := ⟨by norm_num⟩
+local instance : DecidableEq K := Classical.decEq K
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+
+def qc {R : Type*} [CommRing R] (a : Data R) : R :=
+  equation a 1 0 0
+
+def qd {R : Type*} [CommRing R] (a : Data R) : R :=
+  equation a 0 1 0
+
+theorem qc_map {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (a : Data R) : f (qc a)=qc (a.map f) := by
+  simp [qc,equation_map]
+
+theorem qd_map {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (a : Data R) : f (qd a)=qd (a.map f) := by
+  simp [qd,equation_map]
+
+def weight {R : Type*} [CommRing R] (a : Data R) (k : Fin 448) : R :=
+  (if k=0 then qd a else 0)-(if k=16 then qc a else 0)
+
+theorem weight_map {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (a : Data R) (k : Fin 448) :
+    f (weight a k)=weight (a.map f) k := by
+  simp [weight,apply_ite,qc_map,qd_map]
+
+theorem witness_slopes :
+    qc OddRankWitness.witness=906 ∧
+    qd OddRankWitness.witness=257 := by decide +kernel
+
+def P {R : Type*} [CommRing R] (a : Data R)
+    (i k : Fin 448) : MvPolynomial (Fin 2) R :=
+  if i.val<447 then polyRow a (OddRankAlternative.selectedRow i) k
+  else C (weight a k)
+
+def minor : OddRuling.M 448 :=
+  OddRuling.cache (fun i k =>
+    if i.val<447 then OddRuling.minor i k
+    else weight OddRankWitness.witness k)
+
+/-- Reuse the coordinate-augmented inverse and its single needed
+column entry; no complete retained-row replay is required. -/
+theorem minor_kernel (v : Fin 448 → OddRuling.F)
+    (hv : minor.mulVec v = 0) : v = 0 := by
+  apply OddTangentKernel.selected_tangent_kernel v
+  · intro i hi
+    have h := congrFun hv i
+    change (∑ j : Fin 448,minor i j*v j)=0 at h
+    simpa only [minor,OddRankWitness.cache_eq,hi,if_true] using h
+  · have h := congrFun hv (447 : Fin 448)
+    change (∑ j : Fin 448,minor 447 j*v j)=0 at h
+    have hi : ¬(447 : Fin 448).val<447 := by decide +kernel
+    simp only [minor,OddRankWitness.cache_eq,hi,if_false] at h
+    have hs : (∑ j : Fin 448,weight OddRankWitness.witness j*v j)=
+        qd OddRankWitness.witness*v 0-qc OddRankWitness.witness*v 16 := by
+      simp [weight,sub_mul,Finset.sum_sub_distrib]
+    rw [hs,witness_slopes.1,witness_slopes.2] at h
+    exact h
+
+theorem minor_nonzero : minor.det ≠ 0 := by
+  have hi : Function.Injective minor.mulVec := by
+    intro x y h
+    apply sub_eq_zero.mp
+    apply minor_kernel
+    rw [Matrix.mulVec_sub, h, sub_self]
+  exact ((Matrix.isUnit_iff_isUnit_det _).mp
+    (Matrix.mulVec_injective_iff_isUnit.mp hi)).ne_zero
+
+/-- Preserve the historical inverse interface algebraically. The
+inverse is not evaluated; its defining identity follows from the
+same certified kernel. -/
+noncomputable def leftInverse : OddRuling.M 448 := minor⁻¹
+
+theorem inverse_entries : ∀ i k : Fin 448,
+    (leftInverse*minor) i k=(1 : OddRuling.M 448) i k := by
+  intro i k
+  exact congrFun (congrFun
+    (Matrix.nonsing_inv_mul minor (Ne.isUnit minor_nonzero)) i) k
+
+theorem eval_P {R : Type*} [CommRing R] (s : R →+* OddRuling.F)
+    (a : Data R) (ha : a.map s=OddRankWitness.witness)
+    (i k : Fin 448) :
+    eval (OddRankAlternative.point i) (MvPolynomial.map s (P a i k))=
+      minor i k := by
+  rw [minor,OddRankWitness.cache_eq]
+  by_cases hi : i.val<447
+  · simp only [P,OddRankAlternative.point,OddRankAlternative.coords,
+      hi,if_true,eval_row,ha,OddRankAlternative.selectedRow]
+    rw [OddRankWitness.witness_row,OddRulingCoefficient.witness_operator]
+    rfl
+  · simp [P,hi,weight_map,ha]
+
+theorem tangent_sum {R L : Type*} [CommRing R] [Field L]
+    (j : R →+* L) (a : Data R) (v : Fin 448 → L)
+    (i : Fin 448) (hi : ¬i.val<447) :
+    (∑ k : Fin 448,v k • MvPolynomial.map j (P a i k)) =
+      C (v 0*qd (a.map j)-v 16*qc (a.map j)) := by
+  simp only [P,hi,if_false,MvPolynomial.map_C,weight_map,
+    MvPolynomial.smul_eq_C_mul,← map_mul]
+  rw [← map_sum]
+  congr 1
+  simp [weight,mul_sub,mul_ite,Finset.sum_sub_distrib]
+
+/-- Full generic rank from the original first 447 rows and the
+first-order tangent equation. No pure quadratic ruling is required. -/
+theorem kernel {R L : Type*} [CommRing R] [Field L]
+    (s : R →+* OddRuling.F) (j : R →+* L) (hj : Function.Injective j)
+    (a : Data R) (ha : a.map s=OddRankWitness.witness)
+    (v : Fin 448 → L)
+    (hrows : ∀ i : Fin 296, i.val<264 →
+      MvPolynomial.map j (polyEquation a i) ∣
+        ∑ k : Fin 448,v k • MvPolynomial.map j (polyRow a i k))
+    (ht : v 0*qd (a.map j)=v 16*qc (a.map j)) : v=0 := by
+  apply PolynomialRankTransfer.kernel_mod_equations s j hj (P a)
+    (OddRankAlternative.Q a)
+    (OddRankAlternative.Q_nonzero s a ha) id
+    OddRankAlternative.point (OddRankAlternative.eval_Q s a ha) _ v
+  · intro w hw
+    apply minor_kernel w
+    funext i
+    have h := hw i
+    change (∑ k : Fin 448,minor i k*w k)=0
+    simpa only [id_eq,eval_P s a ha] using h
+  · intro i
+    by_cases hi : i.val<447
+    · simpa only [P,OddRankAlternative.Q,hi,if_true] using
+        hrows (OddRankAlternative.selectedRow i)
+          (OddRankAlternative.selected_no_quadratic i hi)
+    · rw [tangent_sum j a v i hi,ht,sub_self,map_zero]
+      exact dvd_zero _
+
+theorem physical_kernel (v : Fin 448 → K)
+    (hrows : ∀ i : Fin 296, i.val<264 →
+      polyEquation OddRankActual.physical i ∣
+        ∑ k : Fin 448,v k • polyRow OddRankActual.physical i k)
+    (ht : v 0*qd OddRankActual.physical=
+      v 16*qc OddRankActual.physical) : v=0 := by
+  obtain ⟨a,he,hm⟩ := OddRankActual.lift_data ()
+  apply kernel (mark ()) (emb ()) (emb_inj ()) a hm v
+  · intro i hi
+    simp only [map_polyEquation,map_polyRow,he]
+    exact hrows i hi
+  · rw [he]
+    exact ht
+
+section Physical
+open Receiving PhysicalSource
+open OddClosure (vector vector_entry)
+open OddRankAlternative (rawZero cubic coordinate_formula)
+
+theorem physical_cubic_eval (c d : K) :
+    equation OddRankActual.physical c d 0 =
+      CubicReduction.eval cubic c d := by
+  have h := OddClosure.polynomial_equation_binding 0 (by decide)
+  have h' := congrArg (MvPolynomial.eval (![c,d] : Fin 2 → K)) h
+  have hl : MvPolynomial.eval (![c,d] : Fin 2 → K)
+      (polyEquation OddRankActual.physical 0) =
+        equation OddRankActual.physical c d 0 := by
+    have hm : OddRankActual.physical.map (RingHom.id K) =
+        OddRankActual.physical := by
+      simp [Data.map,CrossPolynomialOperator.Ref.map]
+    simpa [hm] using (eval_equation (RingHom.id K)
+      OddRankActual.physical c d 0)
+  rw [hl] at h'
+  simpa [Receiving.ActualCrossQuotient.cubicPoly,CubicReduction.eval,
+    CubicReduction.mapCoeff,cubic] using h'
+
+theorem physical_slopes :
+    qc OddRankActual.physical=cubic.c ∧
+    qd OddRankActual.physical=cubic.d := by
+  have hq := OddPivot.actual_chart_quadratics
+  have h := OrderedCoverPhysicalUnits.actual_openChart 0 0
+  have hp := Receiving.ActualCrossReduction.cubic_coeffs h
+  constructor
+  · rw [qc,physical_cubic_eval]
+    simp [CubicReduction.eval,cubic,hq.1,hp.1]
+  · rw [qd,physical_cubic_eval]
+    simp [CubicReduction.eval,cubic,hq.2,hp.2.1]
+
+theorem coordinate_d_formula :
+    vector 16=rawZero.d-(rawZero.ccd/cubic.ccd)*cubic.d := by
+  have h := vector_entry 0 0 1 0
+  change vector 16=(CubicReduction.reduce rawZero cubic).d at h
+  exact h
+
+/-- The first-order tangent functional is unchanged by subtracting
+ANY multiple of the determinant cubic, even before dividing by its
+mixed coefficient. -/
+theorem tangent_subtract {R : Type*} [CommRing R]
+    (n q : CubicReduction.Coeff R) (k : R) :
+    (CubicReduction.subtractMultiple n q k).c*q.d -
+      (CubicReduction.subtractMultiple n q k).d*q.c =
+      n.c*q.d-n.d*q.c := by
+  simp only [CubicReduction.subtractMultiple]
+  ring
+
+theorem physical_tangent_iff :
+    vector 0*qd OddRankActual.physical =
+      vector 16*qc OddRankActual.physical ↔
+    rawZero.c*cubic.d=rawZero.d*cubic.c := by
+  rw [physical_slopes.1,physical_slopes.2,coordinate_formula,coordinate_d_formula]
+  constructor <;> intro h <;> linear_combination h
+
+theorem marked_odd_of_tangent
+    (hx : MarkedDescentChart.CrossZeros)
+    (hB : OddClosure.BoundaryClosure)
+    (h3 : OddClosure.CubicRulingClosure)
+    (ht : rawZero.c*cubic.d=rawZero.d*cubic.c) :
+    MarkedDescentChart.OddZeros := by
+  apply OddClosure.vector_is_marked.mpr
+  apply physical_kernel vector _ (physical_tangent_iff.mpr ht)
+  intro i hi
+  by_cases h : i.val<104
+  · exact OddClosure.interior_rows hx i h
+  · by_cases hb : i.val<168
+    · apply OddRankElimination.boundary_divisibility vector i (by omega) hb
+      rw [← OddClosure.evalIndex_decode (Fin.ofNat 64 (i.val-104)),
+        OddClosure.boundary_physical_binding]
+      rw [hB _] <;> rfl
+    · apply OddRankElimination.constant_divisibility vector i (by omega)
+      by_cases hin : i.val<232
+      · exact OddClosure.infinity_rows i (by omega) hin
+      · have h104 : ¬i.val<104 := by omega
+        have h168 : ¬i.val<168 := by omega
+        simp only [row,if_neg h104,if_neg h168,if_neg hin,if_pos hi]
+        rw [OddClosure.cubic_row_exact,h3 _] <;> rfl
+
+end Physical
+end
+end Brent.Paper2.Nonlinear.ScalarClosure

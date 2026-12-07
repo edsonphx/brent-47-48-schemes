@@ -1,0 +1,25 @@
+{
+  "branch": "lean/anchor-rank-kernel-validation",
+  "source_tip": "4cb12331afa7fe77f6e79ecfdac55fe0af706642",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "41ac9128ae774bb24b1af8ca2664332baeba420c",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 5,
+  "file_disposition_counts": {
+    "source_integrated": 2,
+    "registrations_reconciled": 3
+  },
+  "evidence_ids": [
+    "009-14",
+    "009-15",
+    "009-16",
+    "009-17",
+    "009-18"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

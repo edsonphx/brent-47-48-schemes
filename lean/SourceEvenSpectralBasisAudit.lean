@@ -1,0 +1,13 @@
+import Brent.Paper2.Nonlinear.SourceEvenSpectralBasis
+
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSpectralCoordinates_det_cleared
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSpectralCoordinates_det
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSpectralCoordinates_det_nonzero_iff
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSpectralCoordinates_isUnit
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSourceKrylov_vandermonde
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSourceKrylov_det_nonzero
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSourceKrylov_isUnit
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSpectralCoordinates_det_krylov
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSourceCoefficients_recover
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSourceDiagonal_polynomial
+#print axioms Brent.Paper2.Nonlinear.PhysicalSource.evenSourceCentralizer_polynomial

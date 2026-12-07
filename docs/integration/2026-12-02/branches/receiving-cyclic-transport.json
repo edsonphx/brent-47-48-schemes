@@ -1,0 +1,40 @@
+{
+  "branch": "lean/receiving-cyclic-transport",
+  "source_tip": "389bbf62f4e3a6b300689f1c2cf68f262e64b189",
+  "dependency_group": "residual",
+  "baseline": "2b4e9b1efbb4a52618c759116468ed4ced324686",
+  "source_tip_ancestor_of_baseline": false,
+  "source_merge_base": "1f485bc875ba80502b835ccfee01fbc51df84b53",
+  "disposition": "integrated_and_reconciled",
+  "review_scope": "Every changed path from source merge-base through source tip.",
+  "file_count": 19,
+  "file_disposition_counts": {
+    "source_integrated": 10,
+    "represented_by_retained_source": 3,
+    "already_represented_exact": 6
+  },
+  "evidence_ids": [
+    "041-29",
+    "041-30",
+    "041-31",
+    "041-32",
+    "041-33",
+    "041-34",
+    "041-35",
+    "041-36",
+    "041-37",
+    "041-38",
+    "041-39",
+    "041-40",
+    "041-41",
+    "041-42",
+    "041-43",
+    "041-44",
+    "041-45",
+    "041-46",
+    "041-47"
+  ],
+  "evidence_lookup": "../evidence/<first-three-id-digits>.json",
+  "unresolved_integration_items": [],
+  "kernel_verified": false
+}

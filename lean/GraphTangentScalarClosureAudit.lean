@@ -1,0 +1,9 @@
+import Brent.Paper2.Nonlinear.GraphTangentScalarClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.graph_cyclic_unit
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.graph_residuals_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.generic_residuals_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.actual_cleared_tangent_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.actual_tangent_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.actual_odd_zeros
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphTangentScalarClosure.actual_odd_commute

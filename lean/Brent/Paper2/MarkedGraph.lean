@@ -1,6 +1,5 @@
 import Brent.Paper2.GraphMatrixCoordinates
 import Brent.Paper2.ActualGraph
-import Mathlib
 
 /-! The reciprocal marked graph matrix, with cancellation of the
 factors A-T and T+1 before specializing. These are the explicit

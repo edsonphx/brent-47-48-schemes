@@ -1,0 +1,6 @@
+import Brent.Paper2.Nonlinear.GraphSecantSampleRank
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.third_preserves_horizontal_axis
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.samples_second_zero_of_trace_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.sample_det_zero_of_trace_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.GraphCertificate.trace_ne_zero_of_sample_det_ne_zero

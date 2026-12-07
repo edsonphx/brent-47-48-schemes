@@ -1,0 +1,5 @@
+import Brent.Paper2.Nonlinear.ActualGraphDerivativeClosure
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphDerivativeClosure.actual_reduced_diagonal_tangent
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphDerivativeClosure.actual_single_axis
+#print axioms Brent.Paper2.Nonlinear.Receiving.ActualGraphDerivativeClosure.actual_marked_cross

@@ -1,0 +1,7 @@
+import Brent.Paper2.Nonlinear.BoundaryScalarNorm
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionBoundary.cleared_boundary_norm
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionBoundary.boundary_numerator_norm
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionBoundary.boundary_scalar_norm
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionBoundary.boundary_scalar_norm_nonzero
+#print axioms Brent.Paper2.Nonlinear.Receiving.DonorDivisionBoundary.boundary_scalar_units

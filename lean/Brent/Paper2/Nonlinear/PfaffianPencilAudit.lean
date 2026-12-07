@@ -1,0 +1,15 @@
+import Brent.Paper2.Nonlinear.CofactorPencilEntries
+import Brent.Paper2.Nonlinear.SourceTangentPencilAdjugates
+import Brent.Paper2.Nonlinear.SourceTangentPencilWords
+
+#print axioms Brent.Paper2.Nonlinear.PfaffianPencilCoefficients.middle_linear_pull
+#print axioms Brent.Paper2.Nonlinear.PfaffianPencilCoefficients.middle_quadratic_pull
+#print axioms Brent.Paper2.Nonlinear.PfaffianPencilCoefficients.left_linear_pull
+#print axioms Brent.Paper2.Nonlinear.PfaffianPencilCoefficients.left_quadratic_pull
+#print axioms Brent.Paper2.Nonlinear.PfaffianPencilCoefficients.cofactorLinear_apply
+#print axioms Brent.Paper2.Nonlinear.PfaffianPencilCoefficients.cofactorQuadratic_apply
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.middleCoefficient_two_pull
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate1_pull
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentRemainder.adjugate2_pull
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.receiver_adjugate_row
+#print axioms Brent.Paper2.Nonlinear.Receiving.SourceTangentAtZero.quadratic_donor_word

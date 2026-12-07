@@ -1,0 +1,97 @@
+{
+  "scope": "Byte identity of four independently regenerated eta matrices and all three downstream copies; existing literal Lean binding uses eta-original.",
+  "bundle_sha256": "ae3efdd034d3ead6f5f632f2a5f6ced05bc2a12670dba865385fac7b91a41992",
+  "script_sha256": "137c8882313756837ed0a9ce809573359f54938583b2f58fa9f244bdb8582f5b",
+  "script_git_blob": "0422fad923547da4999d8f4c3e005ee3eac27f57",
+  "archive_sha256": {
+    "characteristic-zero/archives/agent_5_cycle_195_four_slot_correction.zip": "997af26e1dcb009b7d0c6d579b729057b4910285756127b640456f4e5586096d",
+    "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip": "3291e51e191407a074c78f1258c9ceca58ae75a3d5dd1845b3d9ce725bd234d8",
+    "characteristic-zero/archives/DPS48_donor_division_and_odd_jet_certificate.zip": "ec33b87e124c5e0805f35ed65888768504677b1e85a6b835cf7911c2e319a1a2"
+  },
+  "slots": [
+    {
+      "slot": 0,
+      "sha256": "d9e3ae53c92cf2eaf72739b9e41e197b32b3e4f8135c60f07306e6f0e60e6244",
+      "bytes": 118410,
+      "source_member": "agent5_cycle195_delivery/eta/0.txt",
+      "copies": [
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/eta-original/0.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/receiving_source/c195/eta/0.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_donor_division_and_odd_jet_certificate.zip",
+          "member": "dps48-division-odd-certificate/division/eta/0.txt"
+        }
+      ]
+    },
+    {
+      "slot": 1,
+      "sha256": "aad2db38caa2276424a3ac5c1717298e7b2056283f84e0213f62c6834ca680a8",
+      "bytes": 124472,
+      "source_member": "agent5_cycle195_delivery/eta/1.txt",
+      "copies": [
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/eta-original/1.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/receiving_source/c195/eta/1.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_donor_division_and_odd_jet_certificate.zip",
+          "member": "dps48-division-odd-certificate/division/eta/1.txt"
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "sha256": "53a4b164994283456d2e3176d764fb02d0ff2006304aa876f873660d40a8b1d2",
+      "bytes": 124472,
+      "source_member": "agent5_cycle195_delivery/eta/2.txt",
+      "copies": [
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/eta-original/2.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/receiving_source/c195/eta/2.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_donor_division_and_odd_jet_certificate.zip",
+          "member": "dps48-division-odd-certificate/division/eta/2.txt"
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "sha256": "372a161f00805c0869cf5e3881edb2e9a3017084ea0a53a3b8e7d4e919c6aa1e",
+      "bytes": 118392,
+      "source_member": "agent5_cycle195_delivery/eta/3.txt",
+      "copies": [
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/eta-original/3.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_four_slot_provenance_audit.zip",
+          "member": "DPS48_four_slot_provenance_audit/inputs/receiving_source/c195/eta/3.txt"
+        },
+        {
+          "archive": "characteristic-zero/archives/DPS48_donor_division_and_odd_jet_certificate.zip",
+          "member": "dps48-division-odd-certificate/division/eta/3.txt"
+        }
+      ]
+    }
+  ],
+  "exact_byte_comparisons": 12,
+  "mismatches": 0,
+  "lean_kernel_receipt": false,
+  "log_sha256": "f9fcb2cb1186530fab4bd31200cb940b8b6a5fd4a707629c54a335b70d8f51f3"
+}

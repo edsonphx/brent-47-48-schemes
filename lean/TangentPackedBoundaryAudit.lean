@@ -1,0 +1,8 @@
+import Brent.Paper2.Nonlinear.TangentPackedBoundary
+
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPackedBoundary.linear_zero_of_reduced
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPackedBoundary.packed_linear_zero
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPackedBoundary.unreduced_swap_linear
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPackedBoundary.certificates_zero_of_packed
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPackedBoundary.cleared_zero_of_packed
+#print axioms Brent.Paper2.Nonlinear.Receiving.TangentPackedBoundary.residuals_zero_of_packed

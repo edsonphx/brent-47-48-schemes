@@ -1,0 +1,16 @@
+import Brent.Paper2.Nonlinear.TracefreeQuadraticDivision
+
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.rightForm_skew
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.leftForm_skew
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.rightForm_division
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.leftForm_division
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.quadratic_transpose
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.rightDefect_skew
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.transpose_division
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.rightDefect_intertwines
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.right_linear
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.left_linear
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.right_shift_factor
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.left_shift_factor
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.right_quadratic_factor
+#print axioms Brent.Paper2.Nonlinear.TracefreeQuadraticDivision.left_quadratic_factor

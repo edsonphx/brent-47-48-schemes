@@ -1,0 +1,204 @@
+import Brent.Paper2.Nonlinear.GraphAxisBoundary
+import Brent.Paper2.Nonlinear.GraphPivot
+import Brent.Paper2.Nonlinear.OrderedCoverPhysicalUnitsGraphPivot
+import Brent.Paper2.Nonlinear.MarkedDescentPencils
+
+/-! Fixed-source units descend into the actual two graph components.
+The root-specific determinants use their own modular certificates;
+there is no specialization of a fraction-field identity in the moving root. -/
+namespace Brent.Paper2.Nonlinear.Receiving.GraphAxis
+open PhysicalSource ActualCrossReduction ActualDonorCancellation
+open GraphReflection
+open MarkedDescentNaturality MarkedDescentPencils
+open PhysicalReference (refR rulingRatio)
+noncomputable section
+
+section Transport
+variable {F G : Type*} [Field F] [Field G] [CharZero F] [CharZero G]
+    [DecidableEq F] [DecidableEq G]
+variable (f : F →+* G)
+
+theorem mapped_ne (x : F) (hx : x≠0) : f x≠0 := by
+  intro hz
+  apply hx
+  apply f.injective
+  simpa only [map_zero] using hz
+
+theorem mapped_det_ne {n : Nat} (M : Matrix (Fin n) (Fin n) F)
+    (h : M.det≠0) : (M.map f).det≠0 := by
+  rw [← determinant_map]
+  exact mapped_ne f _ h
+
+theorem physical_open_map (b : PhysicalSource.Base F) (u : UnitOpen b) :
+    UnitOpen (mapPhysical f b) := by
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · exact mapped_ne f _ u.A
+  · exact mapped_ne f _ u.T
+  · simpa [mapPhysical] using mapped_ne f _ u.A1
+  · simpa [mapPhysical] using mapped_ne f _ u.k
+  · simpa [mapPhysical] using mapped_ne f _ u.sr
+  · simpa [mapPhysical] using mapped_ne f _ u.sr1
+  · exact mapped_ne f _ u.z
+  · simpa [mapPhysical] using mapped_ne f _ u.z1
+  · simpa [mapPhysical] using mapped_ne f _ u.z2
+  · exact mapped_ne f _ u.w
+  · simpa [mapPhysical] using mapped_ne f _ u.wz
+  · simpa [PhysicalSource.G,PhysicalSource.G0,PhysicalSource.k,mapPhysical] using
+      mapped_ne f _ u.G
+
+theorem graphY_map (b : GraphBase F) :
+    (graphY b.A b.T b.z b.y b.c).map f=
+      graphY (mapGraph f b).A (mapGraph f b).T (mapGraph f b).z
+        (mapGraph f b).y (mapGraph f b).c := by
+  simp only [graphY,add_map,smul_map,rawP_map,rawQ_map,cgraph_map] <;> rfl
+
+theorem reflected_had_map (b : PhysicalSource.Base F) (M : M2 (K:=F)) :
+    (GraphReflection.had b M).map f=
+      GraphReflection.had (mapPhysical f b) (M.map f) := by
+  unfold GraphReflection.had
+  rw [hadamard_map,had_map]
+  rfl
+
+theorem BN_map (b : PhysicalSource.Base F) :
+    (BN b).map f=BN (mapPhysical f b) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [BN,PhysicalSource.L,mapPhysical,Matrix.map_apply]
+
+theorem reflection_map (b : PhysicalSource.Base F) :
+    f (GraphReflection.F b)=GraphReflection.F (mapPhysical f b) := by
+  simp [GraphReflection.F,hn,dn,BN_map,mapPhysical]
+
+theorem odd_scalar_map (b : PhysicalSource.Base F) :
+    f (lvN b)=lvN (mapPhysical f b) := by
+  simp [lvN,reflection_map,hn,dn,BN_map,mapPhysical]
+
+theorem graph_open_map (b : GraphBase F) (u : GraphOpen b) :
+    GraphOpen (mapGraph f b) := by
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · rw [← physical_map]
+    exact physical_open_map f _ u.physical
+  · simpa [mapGraph] using mapped_ne f _ u.minus
+  · simpa [mapGraph] using mapped_ne f _ u.Tp
+  · rw [← physical_map,← reflection_map]
+    exact mapped_ne f _ u.refl
+  · rw [← physical_map,← odd_scalar_map]
+    exact mapped_ne f _ u.oddScalar
+
+theorem rulingMatrix_map (b : GraphBase F) :
+    (ActualRulingRatio.rulingMatrix b).map f=
+      ActualRulingRatio.rulingMatrix (mapGraph f b) := by
+  have hg := congrArg Gauge.tg (gauge_map f b)
+  change (gauge b).tg.map f=(gauge (mapGraph f b)).tg at hg
+  have he (i j : Fin 2) : f ((gauge b).tg i j)=
+      (gauge (mapGraph f b)).tg i j := congrFun (congrFun hg i) j
+  have hc := cg_map f b.physical
+  rw [physical_map] at hc
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [ActualRulingRatio.rulingMatrix,he,hc,mapGraph,Matrix.map_apply]
+
+theorem Ec_map (b : GraphBase F) : f (Ec b)=Ec (mapGraph f b) := by
+  unfold Ec
+  rw [boundaryRow_map,gauge_map]
+
+theorem fixedPencil_map (b : GraphBase F) :
+    (ActualMixedCubic.fixedPencil b (rulingRatio b)).map f=
+      ActualMixedCubic.fixedPencil (mapGraph f b) (rulingRatio (mapGraph f b)) := by
+  simp [ActualMixedCubic.fixedPencil,Matrix.map_sub,ratio_map]
+
+theorem intertwiner_block_map (b : GraphBase F) :
+    (CubicBalance.blockAt (CubicBalance.intertwiner b) 0 1).map f=
+      CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f b)) 0 1 := by
+  have h : (CubicBalance.intertwiner b).map f=
+      CubicBalance.intertwiner (mapGraph f b) := by
+    simp [CubicBalance.intertwiner,Matrix.map_mul]
+  change CubicBalance.blockAt ((CubicBalance.intertwiner b).map f) 0 1=_
+  rw [h]
+end Transport
+
+section Graph
+open RankSource (K base)
+open RankGraph (baseFieldMap graphRoot graphOther graph_sum graph_product)
+open GraphRankPhysical (physicalBase graphA_binding graphCg_binding)
+local instance : Fact (Nat.Prime 1021) := ⟨by norm_num⟩
+local instance : DecidableEq K := Classical.decEq _
+variable (o : Fin 2)
+local instance : DecidableEq (GraphRankLocal.L o) := Classical.decEq _
+
+theorem physical_graph_open :
+    GraphOpen (physicalBase o) :=
+  graph_open_map (baseFieldMap o) base (OrderedCoverPhysicalUnits.graph_open o)
+
+theorem physical_graph_donor :
+    (D (physicalBase o).physical 1).det≠0 := by
+  change (D (mapGraph (baseFieldMap o) base).physical 1).det≠0
+  rw [← physical_map,← D_map]
+  exact mapped_det_ne (baseFieldMap o) _ (OrderedCoverPhysicalUnits.donor_reference o)
+
+theorem physical_graph_receiver :
+    (R (physicalBase o).physical 1).det≠0 := by
+  change (R (mapGraph (baseFieldMap o) base).physical 1).det≠0
+  rw [← physical_map,← R_map]
+  exact mapped_det_ne (baseFieldMap o) _ (OrderedCoverPhysicalUnits.receiver_reference o)
+
+theorem physical_graph_omega :
+    (Om (physicalBase o).physical).det≠0 := by
+  rw [← GraphRankPhysical.sourceOm_binding]
+  exact OrderedCoverPhysicalUnitsGraphPivot.graph_omega_ne o
+
+theorem physical_graph_Q :
+    (Q (physicalBase o)).det≠0 := by
+  change (Q (mapGraph (baseFieldMap o) base)).det≠0
+  rw [← Q_map]
+  exact mapped_det_ne (baseFieldMap o) _ (OrderedCoverPhysicalUnits.Q_nonzero o)
+
+theorem physical_graph_sum :
+    graphRoot o+graphOther o= -cg (physicalBase o).physical := by
+  rw [← graphCg_binding o]
+  exact graph_sum o
+
+theorem physical_graph_prod :
+    graphRoot o*graphOther o= -(physicalBase o).A := by
+  change _= -(physicalBase o).physical.A
+  rw [← graphA_binding o]
+  exact graph_product o
+
+/-- All independent chart fields, with independently transferred fixed
+units and the reference determinants in the actual graph fields. -/
+theorem physical_graph_chart (a d : GraphRankLocal.L o) :
+    OpenChart (physicalBase o) ⟨0,a,d⟩ (graphRoot o) (graphOther o) := by
+  let b := physicalBase o
+  let f := baseFieldMap o
+  let l := graphRoot o
+  let m := graphOther o
+  have hu := physical_graph_open o
+  have hD := physical_graph_donor o
+  have hO := physical_graph_omega o
+  have hL := GraphPivot.graph_ref_left_nonzero o
+  have hM := GraphPivot.graph_ref_right_nonzero o
+  have hs := physical_graph_sum o
+  have hp := physical_graph_prod o
+  refine ⟨hu,?_,?_,?_,GraphRankLocal.distinct o,?_,?_,?_,?_⟩
+  · change (CubicBalance.blockAt (CubicBalance.intertwiner (mapGraph f base)) 0 1).det≠0
+    rw [← intertwiner_block_map]
+    exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.intertwiner_nonzero o)
+  · change ruling (mapGraph f base) (gauge (mapGraph f base)) 0≠0
+    rw [← actual_ruling_map]
+    exact mapped_ne f _ (OrderedCoverPhysicalUnits.ruling_zero_nonzero o)
+  · change (ActualMixedCubic.fixedPencil (mapGraph f base)
+      (rulingRatio (mapGraph f base))).det≠0
+    rw [← fixedPencil_map]
+    exact mapped_det_ne f _ (OrderedCoverPhysicalUnits.fixed_pencil_nonzero o)
+  · simpa only [Input.u,zero_mul,sub_zero] using hs
+  · simpa only [Input.u,zero_mul,zero_sub] using hp
+  · unfold ActualAffineInverse.Lfull
+    rw [Matrix.det_mul,Matrix.det_transpose]
+    exact mul_ne_zero hL hO
+  · unfold ActualAffineInverse.Lfull
+    rw [Matrix.det_mul,Matrix.det_transpose]
+    exact mul_ne_zero hM hO
+
+end Graph
+end
+end Brent.Paper2.Nonlinear.Receiving.GraphAxis
