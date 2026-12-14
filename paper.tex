@@ -42,6 +42,59 @@ Proposition~\ref{prop:jets} certifies the unrestricted Hilbert function through 
 
 Our companion paper proves an exact local dimension at the recursive \(49\)-term Strassen-square point~\cite{strassensquare}. That point has a tangent space larger than its local dimension, so quadratic obstructions are essential to the dimension proof. Here the 47-term local dimension follows from the orbit in characteristic two. At DPS48 the local dimension equals the tangent dimension by the all-orders argument below; the rational families, support restrictions and sixth-order jet give additional, separate information.
 
+\subsection*{Reading guide: from the equations to the local dimension}
+\addcontentsline{toc}{subsection}{Reading guide: from the equations to the local dimension}
+\label{sec:reading-guide}
+This roadmap introduces the proof before the technical details. It separates
+the local geometry, its exact arithmetic certificates, and the scope of the
+recorded verification. It incorporates the December 5 reading guide, with
+the notation and verification status aligned to this manuscript.
+
+\paragraph{1. Two different local problems.}
+The Brent equations impose \(4096\) scalar tensor equalities in \(48r\) coordinates. At each of the five marked binary points with \(r=47\), the Jacobian rank is \(2117\), so the tangent dimension is \(139\). The connected action supplies \(139\) independent tangent directions. Its orbit gives a lower bound and the tangent space an upper bound for local dimension. Equality proves smoothness. The modulo-four cokernel functional supplies a further independent cotangent equation in the integral local ring. Regularity and equality of its dimension with that of its special fiber force \(2=0\) there. This rules out ramified and unramified mixed-characteristic specializations at those points, not every possible rational \(47\)-term scheme (Theorems~\ref{thm:rigid} and~\ref{thm:ramified}).
+
+\paragraph{2. The rational DPS48 point.}
+At \(r=48\) there are \(2304\) coordinates and Jacobian rank \(2153\), giving \(151\) tangent directions, of which \(141\) come from symmetries. Ten transverse tangent directions alone do not prove that ten independent parameters extend to all orders. The ambient reduction, compatible aggregate image and intrinsic relative chart supply the missing lower bound. The reduction eliminates \(1805\) normal coordinates from the ambient space, leaving a \(499\)-coordinate source, splits off \(141\) symmetry parameters, then integrates the sixth base direction to obtain the \(357\)-coordinate normalized core \(\mathcal W_{\rm core}\), with tangent dimension nine. This is an equivalence of completed equation rings. The absolute compatible image closure \(\mathcal I_{\rm abs}\) has dimension eight; the relative construction gives an irreducible image closure \(\mathcal I_{\rm rel}\) strictly containing it, through the marked core point. Thus the core dimension is at least nine and, by the matching tangent bound, exactly nine. Ordered finite etale recovery and the \(142\) free formal parameters give
+\[
+ \dim_p\Brent_{48,\Q}=142+9=151.
+\]
+Theorem~\ref{thm:exact-dps48} proves regularity and smoothness at the marked point.
+
+\paragraph{3. Restricted versus unrestricted geometry.}
+The four rational two-parameter surfaces give concrete deformations and exclude zero summands and two-factor collisions on their symmetry-saturated closures. Their dimensions 143 and the restricted local dimensions 25 are not the unrestricted dimension 151. The generic restricted dimension is 24. The five transverse directions and the support bound of 16 describe specific tangent restrictions; the failure of additive superposition prevents simply adding the curve parametrizations. The 21 scanned rational presentations fall into four equivalence classes. The surface boundary exclusions do not assert the same exclusions for the entire unrestricted component.
+
+\paragraph{4. What follows, and what does not.}
+The characteristic-zero argument determines the local dimension, not merely a rank or a finite-order approximation. The rational and special-fiber completions have \(151\) formal variables. The integral completion at three is \(\Z_3[[x_1,\ldots,x_{151}]]\), with maximal ideal \((3,x_1,\ldots,x_{151})\), and dimension \(152\). Its associated graded ring for that ideal has \(152\) polynomial generators over \(\F_3\), and Hilbert series \((1-t)^{-152}\); the rational and special-fiber series are \((1-t)^{-151}\). The odd-prime extension requires a unit Jacobian minor of order \(2153\) of the stored representative (Corollary~\ref{cor:dps48-integral}), not an unconditional assertion at every odd prime.
+
+\paragraph{5. Why the nine residual systems prove an all-orders statement.}
+The selected physical equations cut out a regular relative local ring of dimension ten. The full compatible source identifies the divisor \(\varrho=0\) locally. The \(84\) omitted physical errors admit the common factor \(\varrho\): write \(g=\varrho e\), where the divided errors also vanish at the marked anchor. The nine spectral charts retain the actual physical references. Riccati identities and invertible spectral minors of order \(46\) give ideal membership, not merely equality of marked values. The exact expansions \(f_j=s_jH^{\rm err}_je\) use one error column in the same completed ring \(\mathcal A_{\rm rel}\), with \(s_j=1\) in the two moving groups and \(s_j=\varrho\) in the other seven. Cancellation and the unit residual minor force \(e=0\). This is the all-orders step; the marked rank certificate alone does not suffice.
+
+\paragraph{6. The residual certificate in explicit coordinates.}
+For each group \(j\), \(H^{\rm err}_j\) is a \(64\)-by-\(84\) error coefficient matrix and \(J_{{\rm sp},j}\) is the \(64\)-by-\(64\) spectral Jacobian. With selected rows \(S_j\) and columns \(I_j\) of size \(46\), the marked pivot and residual block are
+\[
+\begin{aligned}
+ P_{{\rm sp},j}&=J_{{\rm sp},j}[S_j,I_j],\\
+ Q_{{\rm res},j}&=H^{\rm err}_j(q)
+ -J_{{\rm sp},j}[:,I_j]P_{{\rm sp},j}^{-1}H^{\rm err}_j(q)[S_j,:].
+\end{aligned}
+\]
+Stack the nine blocks to obtain a \(576\)-by-\(84\) matrix. Its selected minor of order \(84\) has determinant \(1785\) modulo \(3943\). All \(48384\) marked residues are checked in the independent reconstruction. In the historical Lean binding, \(84\) selected rows reuse the literal witness, \(414\) pivot rows vanish by the inverse identity, and the remaining \(78\) rows are compared with archived values. This source binding is not a claim of a new kernel run. The modular minor certifies a unit, not a full-field zero identity.
+
+\paragraph{7. Degree-six jets and exact regeneration.}
+Write the ordered formal point as homogeneous terms \(x_d\) in ten transverse variables. In degree \(d\) the coefficient equation is \(J_p x_d=-F_d\), where \(F_d\) depends on lower-degree terms. The selected minor of order \(2153\) solves the pivot coordinates over \(\Q\). The historical Lean candidate certifies its nonvanishing by a right inverse modulo three; this unit test is distinct from the reconstruction modulo \(1{,}000{,}000{,}007\) in Proposition~\ref{prop:jets}, which is followed by exact integer verification. In the historical normalized regeneration, the complementary \(151\) coordinates are fixed to zero in degrees two through six. Its packed-mask certificate covers \(7997\) higher-degree monomials times \(151\) free coordinates, and the original index certificate identifies the pivot complement. This describes the normalized source regeneration, not a new replay. The actual degree-six local-ring isomorphism in Proposition~\ref{prop:jets} follows from the certified jet and cotangent-space argument; monomial counts alone would not establish it. This is a separate finite-order check, not a substitute for paragraph~5.
+
+\paragraph{8. Three distinct layers of verification.}
+A literal binding identifies the stored ordered coefficients with the intended mathematical object, including scales, denominator conventions, and index order. An arithmetic certificate checks a stated equality or a matrix inverse: for example, AB = I over a finite field proves that a selected integral minor has nonzero determinant over Q. An exact characteristic-zero polynomial identity instead requires exact rational or integer arithmetic, or a proved faithful packing bound. Finally, a Lean theorem connects these checked facts to a structural mathematical implication. A source declaration is not an executed kernel receipt.
+
+\paragraph{9. Where the proof and evidence are presented.}
+The proof is contained in Section~6, including its certificate dependency table, and Appendices~\ref{app:nonlinear-proof} and~\ref{app:arithmetic}. The evidence inventory in Section~\ref{sec:evidence-inventory} below identifies the source bindings, actual arithmetic checks, structural implications and limitations for each certificate family. In particular it separates the original arithmetic replay, independent coefficient and residual checks, and the historical proof-assistant source bindings. The inventory is part of this manuscript: no supplementary exposition or branch-specific document is required to understand the argument.
+
+\paragraph{10. Reading the source archives and receipts.}
+Use a single Git revision and the original archives pinned by \path{ARCHIVES.sha256}. Compare the ordered input data before interpreting a certificate. The preserved historical receipts establish only their own input, program and output hashes. They are not receipts for a later version of a verifier. The 21 rational presentations and the finite Kauers snapshot have explicit source-mapping routes; the snapshot is not an exhaustive classification of every possible binary decomposition. Independent regeneration uses specified source data, free coordinates and gauge choices; it does not assert that every auxiliary historical witness or alternative pivot was independently rediscovered.
+
+\paragraph{11. Release boundary.}
+The exact mathematical theorems and the recorded arithmetic replays are distinct from final proof-assistant kernel acceptance, a transitive axiom audit of a formal release, or external peer review. The present manuscript incorporates the overview of the December 5 intermediate revision without claiming any new full-chain replay or kernel acceptance. The mathematical argument and historical arithmetic evidence remain in the following sections and appendices.
+
 \section{Brent equations and group action}
 Let \(k\) be a field and let \(E=\operatorname{Mat}_{4\times4}(k)\). We use two equivalent conventions. In direct output coordinates the matrix multiplication tensor is
 \[
@@ -367,43 +420,43 @@ This applies also to the denominator-cleared witnesses below.
 It is not an inference of a polynomial identity from a modular zero.
 
 \begin{residuallemma}
-Let \(R\) be a local ring, \(h\in R\) a nonzerodivisor,
-and \(g\in R^n\) a column with entries in \((h)\). Write \(g=he\).
+Let \(\mathcal A\) be a local ring, \({\varrho}\in \mathcal A\) a nonzerodivisor,
+and \(g\in \mathcal A^n\) a column with entries in \(({\varrho})\). Write \(g={\varrho}e\).
 Suppose that for finitely many groups there are columns
-\(f_j\in R^{m_j}\), matrices \(H_j\in R^{m_j\times n}\),
+\(f_j\in \mathcal A^{m_j}\), matrices \(H^{\rm err}_j\in \mathcal A^{m_j\times n}\),
 row selections \(S_j\), and matrices \(L_j\) such that
 \[
- f_j=s_j H_j e,\qquad f_j=L_j f_j[S_j],
- \qquad s_j\in\{1,h\}.
+ f_j=s_j H^{\rm err}_j e,\qquad f_j=L_j f_j[S_j],
+ \qquad s_j\in\{1,{\varrho}\}.
 \]
 Define
 \[
  Q_{\rm res}=\begin{pmatrix}
- H_1-L_1H_1[S_1,:]\\ \vdots\\ H_N-L_NH_N[S_N,:]
+ H^{\rm err}_1-L_1H^{\rm err}_1[S_1,:]\\ \vdots\\ H^{\rm err}_N-L_NH^{\rm err}_N[S_N,:]
  \end{pmatrix}.
 \]
 If the residue of \(Q_{\rm res}\) has column rank \(n\), then
-\(e=g=0\) in \(R^n\).
+\(e=g=0\) in \(\mathcal A^n\).
 \end{residuallemma}
 \begin{proof}
 Substitution gives
-\(s_j(H_j-L_jH_j[S_j,:])e=0\).
+\(s_j(H^{\rm err}_j-L_jH^{\rm err}_j[S_j,:])e=0\).
 Cancel \(s_j\), a nonzerodivisor, and stack the equations.
 Select \(n\) rows with nonzero residue determinant. Their square
-submatrix has unit determinant over \(R\); multiplication by its
+submatrix has unit determinant over \(\mathcal A\); multiplication by its
 inverse gives \(e=0\), hence \(g=0\). No truncation is involved.
-Regularity is needed in our application to construct \(R,h\)
+Regularity is needed in our application to construct \(\mathcal A,{\varrho}\)
 and the divisibility, not for the linear algebra of this lemma.
 \end{proof}
 
 \paragraph{Reduction to the normalized core.}
-Let \(W\) denote the five-base normalized ordered sixteen-term core scheme,
-with two marked factor anchors per term, and let \(w\) be its marked point.
+Let \(\mathcal W_{\rm core}\) denote the five-base normalized ordered sixteen-term core scheme,
+with two marked factor anchors per term, and let \(w_{\rm core}\) be its marked point.
 We use the following exact reduction from the ambient certificate:
 \[
  \widehat{\mathcal O}_{\Brent_{48,\Q},p}
- \simeq \widehat{\mathcal O}_{W,w}[[t_1,\ldots,t_{142}]],
- \qquad \dim_\Q T_w W=9.                         \tag{A}
+ \simeq \widehat{\mathcal O}_{\mathcal W_{\rm core},w_{\rm core}}[[t_1,\ldots,t_{142}]],
+ \qquad \dim_\Q T_{w_{\rm core}}\mathcal W_{\rm core}=9.                         \tag{A}
 \]
 Here is the argument for the reduction. The six-base source with 352
 free anchored core-factor coordinates and 141 symmetry coordinates
@@ -445,11 +498,11 @@ not a tangent-space dimension subtraction.
  \Big\downarrow\ {\scriptstyle \text{split off }141\text{ symmetry parameters}}\\
  \text{six-base anchored core }(358\text{ coordinates})\\
  \Big\downarrow\ {\scriptstyle \text{split off the sixth base direction}}\\
- W\ (357\text{ coordinates},\ \text{tangent dimension }9)\\
+ \mathcal W_{\rm core}\ (357\text{ coordinates},\ \text{tangent dimension }9)\\
  \Big\downarrow\ {\scriptstyle \text{combine the two ordered octets}}\\
  \text{two graded eight-term aggregates}\\
  \Big\downarrow\ {\scriptstyle \text{relative pivot ring and divisor}}\\
- B\subsetneq C,\qquad \dim B=8,\quad \dim C\geq9 .
+ \mathcal I_{\rm abs}\subsetneq \mathcal I_{\rm rel},\qquad \dim \mathcal I_{\rm abs}=8,\quad \dim \mathcal I_{\rm rel}\geq9 .
 \end{gathered}
 \]
 The last two arrows describe the image construction, not
@@ -552,8 +605,8 @@ source is part of the \texttt{direct} and
 \(E=YT_1\) (matrix multiplication on the four slice labels),
 and \(M=H-E\). The polynomial tables, rather than numerical
 samples of the slices, are the inputs to the compatibility
-certificate. Write \(J=\left(\begin{smallmatrix}0&-A\\1&0\end{smallmatrix}\right)\),
-\(V_f=\operatorname{diag}(V_eJ,V_oJ)\). More explicitly, let
+certificate. Write \(J_{\rm flip}=\left(\begin{smallmatrix}0&-A\\1&0\end{smallmatrix}\right)\),
+\(V_f=\operatorname{diag}(V_eJ_{\rm flip},V_oJ_{\rm flip})\). More explicitly, let
 \[
  B_g=Q_0Y_e^{-1},\quad
  B_o=(Q_0\circ D_0)(Y_e\circ D_0)^{-1},
@@ -576,19 +629,19 @@ The reflected graph point has coordinates
  z'=-z-2,\qquad y'=-(z+2)(\delta y-\tau)/(\delta z).
 \]
 If \(E_{\rm refl}=Y(z',y')T_1\), the reflected physical
-reference \(R\) is obtained by applying \(J^{-1}\) separately
+reference \(\mathsf{R}\) (in sans-serif type) is obtained by applying \(J_{\rm flip}^{-1}\) separately
 to the even and odd slice pairs of \(H-E_{\rm refl}\).
 The certified vertex relation is
-\(V_f R=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
+\(V_f \mathsf{R}=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
 operator is \(X=M_0 M_1^{-1}\), with common separable quartic in the two
 parity blocks. Put \(Q(x)=x^2+c_g x-A\), \(P(x)=p_0+p_1x\), and
 \(L_u=Q(-X)(Q+uP)(-X)^{-1}\). The root-free receiving slices are
 \[
- H_{\rm rec,e}=R_e+L_u A_eM_e,\qquad
- H_{\rm rec,o}=R_o+L_u A_oM_o/q_o .                \tag{B}
+ H_{\rm rec,e}=\mathsf{R}_e+L_u A_eM_e,\qquad
+ H_{\rm rec,o}=\mathsf{R}_o+L_u A_oM_o/q_o .                \tag{B}
 \]
 In (B) the ruling parameter \(u\) indexes the quadratic
-\(Q+uP\); it is not the divisor parameter \(h\) introduced later.
+\(Q+uP\); it is not the divisor parameter \({\varrho}\) introduced later.
 Use the trace-free even coefficient matrix
 \(A_e=\left(\begin{smallmatrix}a&m\\ b&-a\end{smallmatrix}\right)\),
 where
@@ -599,10 +652,10 @@ where
 For clarity the four receiving slices in (B) are
 \[
 \begin{aligned}
- H_0'&=R_0+L_u(aM_0+mM_1),\\
- H_1'&=R_1+L_u(bM_0-aM_1),\\
- H_2'&=R_2+L_u(w_1M_2+w_2M_3)/q_o,\\
- H_3'&=R_3+L_u(w_3M_2-w_1M_3)/q_o .
+ H_0'&=\mathsf{R}_0+L_u(aM_0+mM_1),\\
+ H_1'&=\mathsf{R}_1+L_u(bM_0-aM_1),\\
+ H_2'&=\mathsf{R}_2+L_u(w_1M_2+w_2M_3)/q_o,\\
+ H_3'&=\mathsf{R}_3+L_u(w_3M_2-w_1M_3)/q_o .
 \end{aligned}
 \]
 Here \((w_0,w_1,w_2,w_3)=(a,m,b)\mathcal M\),
@@ -616,7 +669,7 @@ by the even-to-odd reflected frame; the three \(\eta_i\) are the
 rational four-slot correction specified by the archived weighted
 skew and adjugate polynomials. Thus the correction is multiplied
 by \(c_ga+m+Ab=u(p_0b-p_1a)\).
-Write \(D_u=S_uR_1+Q(-X)(bM_0-aM_1)\). The determinant cubic is
+Write \(D_u=S_u\mathsf{R}_1+Q(-X)(bM_0-aM_1)\). The determinant cubic is
 \[
  \det (D_u)_+-\det (D_u)_-=0,
 \]
@@ -647,7 +700,7 @@ operations. The coefficient data and the division tests are
 described in Appendix~\ref{app:arithmetic}; the programs are
 implementations of these operations. The receiver and complementary donor in the physical
 chart are respectively \((0,H')\) and \((M,E'-H')\), where
-\(E'=\operatorname{diag}(V_eJ,V_oJ)^{-1}E\). Their total is
+\(E'=\operatorname{diag}(V_eJ_{\rm flip},V_oJ_{\rm flip})^{-1}E\). Their total is
 \((M,E')\), independent of \((u,a,b)\).
 
 The nonlinear compatibility statement used below is the
@@ -668,7 +721,7 @@ in the two latter steps. Appendix~\ref{app:arithmetic}
 states the exact arithmetic claims separately from their
 mathematical consequences.
 
-Let \(B\) be the irreducible closure of the absolute compatible image,
+Let \(\mathcal I_{\rm abs}\) be the irreducible closure of the absolute compatible image,
 including the five common moduli as output coordinates. The source has
 dimension eight (six graph-base parameters, one ruling parameter and
 one point on the geometrically integral cubic). At the actual rational
@@ -679,19 +732,19 @@ modulo 3943. The common-total frame is unique, since the original total
 first-mode flattening has row rank eight (marked minor \(-1/65536\)).
 Undoing the reference frame is a constant invertible output change on
 these vertical columns. Together with the base outputs this gives the
-block-triangular rank-eight minor 3794 modulo 3943. Thus \(\dim B=8\).
-The receiver first-mode rank is at most four throughout \(B\).
+block-triangular rank-eight minor 3794 modulo 3943. Thus \(\dim \mathcal I_{\rm abs}=8\).
+The receiver first-mode rank is at most four throughout \(\mathcal I_{\rm abs}\).
 
-We check directly that \(w\) belongs to \(B\). At \(u=0\) take
-\(A_e=J^{-1}(V_e^{-1}-I)\). The two identities for the graph matrix
+We check directly that \(w_{\rm core}\) belongs to \(\mathcal I_{\rm abs}\). At \(u=0\) take
+\(A_e=J_{\rm flip}^{-1}(V_e^{-1}-I)\). The two identities for the graph matrix
 \(B_g\), namely \((B_g)_{01}=A(B_g)_{10}\) and
 \((B_g)_{00}-(B_g)_{11}=c_g(B_g)_{10}\), give zero trace and
 \(c_g a+m+Ab=0\), so the four-slot correction disappears. The even
-mixing satisfies \(V_eJA_e=I-V_e\). Write
+mixing satisfies \(V_eJ_{\rm flip}A_e=I-V_e\). Write
 \(V_o=\operatorname{adj}(N_v)/\ell_v\); the odd displacement has
 \(\delta N=I-N_v\), \(q_o=1/\ell_v\), and
 \[
- V_oJA_o=\operatorname{adj}(I-N_v)/\ell_v-(q_o-1)V_o
+ V_oJ_{\rm flip}A_o=\operatorname{adj}(I-N_v)/\ell_v-(q_o-1)V_o
          =q_o(I-V_o).
 \]
 Thus \(V_fH_{\rm rec}=H\) in both grades. The even-pencil determinants
@@ -706,7 +759,7 @@ Undoing the physical frame gives the original common-gauged aggregates
 The marked reciprocal graph has \(L=vY\) regular with determinant one
 at \(v=0\); hence \(Y^{-1}=vL^{-1}\) is regular and zero there. After
 undoing the other mode gauges this specializes to the original marked
-pair. This proves \(w\in B\) without requiring the singular generic
+pair. This proves \(w_{\rm core}\in \mathcal I_{\rm abs}\) without requiring the singular generic
 frame itself to extend to the mark. The \texttt{direct} stage checks all
 256 boundary entries and the full-field original-source and marked
 chart bindings.
@@ -730,18 +783,18 @@ flattening of the receiver. Use zero-based indices
   -D_{\rm rec}[:,J_*]D_{\rm rec}[I,J_*]^{-1}D_{\rm rec}[I,:].
 \]
 The rank-four reference minor is 1629 modulo 3943, so its
-determinant is a unit. Let \(h\) be \(S_{\rm rec}[0,2]\) divided
+determinant is a unit. Let \({\varrho}\) be \(S_{\rm rec}[0,2]\) divided
 by its exact nonzero derivative on the supplied rational normal
 (the derivative before rescaling is 2831 modulo 3943).
-Thus \(h\) is a regular parameter of the completion of
+Thus \({\varrho}\) is a regular parameter of the completion of
 \(R_{\rm rel}\). It vanishes on the compatible receiver and
 is not identically zero on the pivot germ. The
 compatible source has nine independent derivatives into the divisor
-\(h=0\) at this same anchor: six base derivatives and the three vertical
+\({\varrho}=0\) at this same anchor: six base derivatives and the three vertical
 columns above. Its graph and cubic partials are units. The formal inverse
 theorem identifies the completed source and divisor local rings. Since
 the full nonlinear compatible source solves all total equations, the
-84 omitted residuals satisfy \(g=he\); the exact normal, with zero
+84 omitted residuals satisfy \(g={\varrho}e\); the exact normal, with zero
 derivative of all 512 total entries, gives \(e(q)=0\).
 Appendix~\ref{app:arithmetic} describes the local chart,
 the common-total compensation, and the dimension-nine
@@ -754,21 +807,21 @@ choices in each of the other two tensor modes. Their order and construction are 
 Appendix~\ref{app:arithmetic}. Each consists
 of four slice combinations, the first an invertible reference.
 Normalize the other three by right multiplication by its inverse
-and call the resulting matrices \(a,b,c\) in this subsection.
-These letters are local pencil variables, not the receiving
+and call the resulting matrices \(\mathsf{a},\mathsf{b},\mathsf{c}\) in this subsection.
+The sans-serif letters denote spectral pencil variables, not the receiving
 parameters of (B). The grade involution is
 \(\Gamma=\operatorname{diag}(I_4,-I_4)\);
-\(a\) is even and \(b,c\) are odd. The full-field target identities
-state that \(a,b,c\) commute, \(\operatorname{tr}(a\Gamma)=0\), and
+\(\mathsf{a}\) is even and \(\mathsf{b},\mathsf{c}\) are odd. The full-field target identities
+state that \(\mathsf{a},\mathsf{b},\mathsf{c}\) commute, \(\operatorname{tr}(\mathsf{a}\Gamma)=0\), and
 \[
- \dim\operatorname{span}(I,a,c^2,bc,b^2,a^2)=3,
+ \dim\operatorname{span}(I,\mathsf{a},\mathsf{c}^2,\mathsf{b}\mathsf{c},\mathsf{b}^2,\mathsf{a}^2)=3,
 \]
-with a unit rank-three pivot at the mark. For an odd \(X\) and
-even \(Z\), the spectral column \(f\) consists of the 32 allowed
+with a unit rank-three pivot at the mark. For an odd \(\mathsf{X}\) and
+even \(\mathsf{Z}\), the spectral column \(f\) consists of the 32 allowed
 entries of each of
 \[
- f_1=[X,Z],\qquad
- f_2=[a,Z]+[X,c]+ZbX-XbZ.
+ f_1=[\mathsf{X},\mathsf{Z}],\qquad
+ f_2=[\mathsf{a},\mathsf{Z}]+[\mathsf{X},\mathsf{c}]+\mathsf{Z}\mathsf{b}\mathsf{X}-\mathsf{X}\mathsf{b}\mathsf{Z}.
 \]
 These have 64 independent transfer coordinates before imposing
 the equations.
@@ -776,8 +829,8 @@ the equations.
 The normalized common quadric at the mark is
 \[
 \begin{aligned}
- a^2+\alpha_1a+\alpha_0I+\eta c^2+\xi bc+\zeta b^2&=0,\\
- X^2+\eta Z^2+\xi Z+\zeta I&=0.
+ \mathsf{a}^2+\alpha_1\mathsf{a}+\alpha_0I+\eta \mathsf{c}^2+\xi \mathsf{b}\mathsf{c}+\zeta \mathsf{b}^2&=0,\\
+ \mathsf{X}^2+\eta \mathsf{Z}^2+\xi \mathsf{Z}+\zeta I&=0.
 \end{aligned}
 \]
 The target-only coefficient system has rank three in the five
@@ -788,18 +841,18 @@ Put \(d=\xi/(2\eta)\), \(\kappa=\eta d^2-\zeta\),
 \(\chi=\alpha_1^2/4-\alpha_0\), and adjoin
 \(\epsilon^2=-\eta\). Set
 \[
- U_\pm=a+\alpha_1I/2\pm\epsilon(c+db),\qquad
- S_0=\begin{pmatrix}-b&U_-/\kappa\\-U_+&b\end{pmatrix},
+ U_\pm=\mathsf{a}+\alpha_1I/2\pm\epsilon(\mathsf{c}+d\mathsf{b}),\qquad
+ S_0=\begin{pmatrix}-\mathsf{b}&U_-/\kappa\\-U_+&\mathsf{b}\end{pmatrix},
  \quad J_0=\begin{pmatrix}0&\Gamma\\-\kappa\Gamma&0\end{pmatrix}.
 \]
-The target quadric gives \(U_-U_+=\chi I+\kappa b^2\).
+The target quadric gives \(U_-U_+=\chi I+\kappa \mathsf{b}^2\).
 Direct block multiplication gives
 \(S_0^2=-(\chi/\kappa)I,\ J_0^2=-\kappa I\) and
 \([S_0,J_0]=0\). The traces of \(S_0,J_0,S_0J_0\) vanish
 by the target parity and grade-trace identity. Over the etale
 extension adjoining the indicated nonzero roots, the four
 joint projectors therefore have trace and rank four.
-At the mark the graph of \(T_g=X+\epsilon(Z+dI)\)
+At the mark the graph of \(T_g=\mathsf{X}+\epsilon(\mathsf{Z}+dI)\)
 is invariant under both operators. The exact graph-restriction
 trace checks give rank two in each joint eigenspace.
 The open set of graphs in the product of four
@@ -810,28 +863,28 @@ Here is the all-orders implication, including the Riccati
 identity. Invariance of a graph \(T_g\) gives
 \[
  T_g\Gamma T_g=-\kappa\Gamma,\qquad
- T_g U_-T_g-\kappa(T_g b+bT_g)+\kappa U_+=0 .
+ T_g U_-T_g-\kappa(T_g \mathsf{b}+\mathsf{b}T_g)+\kappa U_+=0 .
 \]
 Set \(W_g=\kappa T_g^{-1}\),
-\(X=(T_g+W_g)/2\),
-\(Z=(T_g-W_g)/(2\epsilon)-dI\).
+\(\mathsf{X}=(T_g+W_g)/2\),
+\(\mathsf{Z}=(T_g-W_g)/(2\epsilon)-dI\).
 The first equation gives \(W_g=-\Gamma T_g\Gamma\),
 hence the required parity. Since \(T_gW_g=W_gT_g=\kappa I\),
 we have \(f_1=0\) and the transfer quadric. For a central
-indeterminate \(t_*\), put \(H_*=b+t_*I\) and
-\(\mathcal L_*=U_-T_g-\kappa b-W_g bT_g+W_gU_+\).
+indeterminate \(t_*\), put \(H_*=\mathsf{b}+t_*I\) and
+\(\mathcal L_*=U_-T_g-\kappa \mathsf{b}-W_g \mathsf{b}T_g+W_gU_+\).
 The second graph identity implies \(\mathcal L_*=0\).
 Direct free-word expansion gives
 \[
 \begin{aligned}
  &(U_--W_gH_*)(U_+-T_gH_*)-(\chi+\kappa t_*^2)I\\
- &\quad=U_-U_+-\kappa b^2-\chi I+W_g[U_+,b]\\
+ &\quad=U_-U_+-\kappa \mathsf{b}^2-\chi I+W_g[U_+,\mathsf{b}]\\
  &\qquad-\mathcal L_* H_*+t_*(W_gT_g-\kappa I)H_*=0 .
 \end{aligned}
 \]
 Both factors have unit leading matrices in the Laurent ring
 at infinity, so the reverse product is the same scalar.
-Writing \(P_*=a-XH_*,\,Q_*=c-ZH_*\), the factors are
+Writing \(P_*=\mathsf{a}-\mathsf{X}H_*,\,Q_*=\mathsf{c}-\mathsf{Z}H_*\), the factors are
 \(P_*+\alpha_1I/2\pm\epsilon(Q_*-dt_*I)\).
 They commute, hence \([P_*,Q_*]=0\). Expansion using the
 target commutations and \(f_1=0\) gives
@@ -841,7 +894,7 @@ target commutations and \(f_1=0\) gives
 
 The five-row coefficient solve recovers the two free quadric
 parameters regularly from the transfer variables; the graph
-itself is recovered by \(T_g=X+\epsilon(Z+dI)\) on the
+itself is recovered by \(T_g=\mathsf{X}+\epsilon(\mathsf{Z}+dI)\) on the
 chosen etale branch. Here is the recovery of the sixteen
 remaining coordinates, also for moving target parameters.
 Work over the completed parameter ring after the finite
@@ -891,8 +944,8 @@ mark; existence of a regular \(L_{\rm sp}\) comes from
 the graph argument, not the numerical formula.
 
 \subsection{The exact residual system}
-Write \(R=\widehat R_{\rm rel}\), using the same \(h\) and
-the same column \(e=g/h\in R^{84}\) in every group.
+Write \(\mathcal A_{\rm rel}=\widehat R_{\rm rel}\), using the same \({\varrho}\) and
+the same column \(e=g/{\varrho}\in \mathcal A_{\rm rel}^{84}\) in every group.
 Here is the construction of the divided references in this ring.
 Let \(\beta\) be the reference graph point and \(\gamma\) the
 moving graph point over the same five moduli. In the notation of
@@ -917,27 +970,27 @@ frames (see the \texttt{source-bridge} and \texttt{relative-source}
 stages). This is the compensation that keeps the total fixed.
 
 The source/divisor formal isomorphism identifies the moving graph
-coordinate in \(R/(h)\). Choose its first lift to have normal
-derivative zero, subtracting a suitable scalar times \(h\);
-the second lift is the first plus \(h\). The other graph coordinate
+coordinate in \(\mathcal A_{\rm rel}/({\varrho})\). Choose its first lift to have normal
+derivative zero, subtracting a suitable scalar times \({\varrho}\);
+the second lift is the first plus \({\varrho}\). The other graph coordinate
 is solved by the unit graph partial derivative, keeping the five
 moduli fixed. The two lifted frames have donor target pencils
 and annihilate the receiver on the divisor. Thus their four
-receiver slices are divisible by \(h\). After division, the
+receiver slices are divisible by \({\varrho}\). After division, the
 reference matrices have exactly the two marked normal inputs
 in \texttt{moving\_exact\_input.txt}; they are units by the
 marked tests. In an alternate mode the same four-row annihilator
-is a column kernel. If it is written \([I,J_*]\), multiply the
+is a column kernel. If it is written \([I,J_{\rm ker}]\), multiply the
 slices on the right by
-\(\left(\begin{smallmatrix}I&0\\J_*^{\mathsf T}&I\end{smallmatrix}\right)\)
-and divide the four vanishing columns by \(h\). The regularized
+\(\left(\begin{smallmatrix}I&0\\J_{\rm ker}^{\mathsf T}&I\end{smallmatrix}\right)\)
+and divide the four vanishing columns by \({\varrho}\). The regularized
 reference has unit determinant at the mark. This common right
 normalization cancels in the ratios over the fraction field and
 leaves the target ratios unchanged. The following lemma gives
 commutation in the alternate modes on the relative pivot scheme.
 
 \begin{pencillemma}
-Let \(K=\operatorname{Frac}(R)\). For either individual aggregate
+Let \(K=\operatorname{Frac}(\mathcal A_{\rm rel})\). For either individual aggregate
 in chart \textup{(F2)}, permute the tensor modes and take any four
 linear combinations of the resulting slices over \(K\). If the
 reference slice is invertible over \(K\), the three right-normalized
@@ -946,11 +999,11 @@ leaves these ratios unchanged.
 \end{pencillemma}
 \begin{proof}
 In \textup{(F2)} the original slices, after the fixed shear, have the
-form \(T_i=p_i(G)T_4\). The discriminant of \(G\) is a unit at the
+form \(T_i=p_i(G_{\rm cyc})T_4\). The discriminant of \(G_{\rm cyc}\) is a unit at the
 anchor, so its eight eigenvalues \(\lambda_j\) are distinct over a
-splitting field \(L/K\). Choose an eigenbasis \(P\). With \(v_j\)
-the \(j\)-th column of \(P\) and \(w_j^{\mathsf T}\) the \(j\)-th
-row of \(P^{-1}T_4\), one has
+splitting field \(L/K\). Choose an eigenbasis \(P_{\rm eig}\). With \(v_j\)
+the \(j\)-th column of \(P_{\rm eig}\) and \(w_j^{\mathsf T}\) the \(j\)-th
+row of \(P_{\rm eig}^{-1}T_4\), one has
 \[
  T_i=\sum_{j=1}^8 p_i(\lambda_j)v_j w_j^{\mathsf T}.
 \]
@@ -960,13 +1013,13 @@ the invertible slice \(T_4\) cannot be a sum of fewer than eight
 rank-one matrices. Undoing the shear applies
 an invertible linear map to these factors. After any mode permutation
 and any linear combinations of slices, the resulting four matrices
-have the form \(Y_i=A D_i B^{\mathsf T}\) over \(L\), where \(A,B\)
+have the form \(Y_i=U_{\rm fac} D_i V_{\rm fac}^{\mathsf T}\) over \(L\), where \(U_{\rm fac},V_{\rm fac}\)
 are the common \(8\times8\) factor matrices of the two matrix modes
 and \(D_i\) is diagonal. Invertibility of \(Y_0\) implies invertibility
-of \(A,B^{\mathsf T}\) and \(D_0\), by multiplicativity of the
+of \(U_{\rm fac},V_{\rm fac}^{\mathsf T}\) and \(D_0\), by multiplicativity of the
 determinant. Hence
 \[
- Y_iY_0^{-1}=A D_iD_0^{-1}A^{-1},
+ Y_iY_0^{-1}=U_{\rm fac} D_iD_0^{-1}U_{\rm fac}^{-1},
 \]
 and the ratios commute over \(L\) and therefore over \(K\). For a
 common right factor \(S\in\mathrm{GL}_8(K)\),
@@ -974,33 +1027,33 @@ common right factor \(S\in\mathrm{GL}_8(K)\),
 and reference conditions were used.
 \end{proof}
 
-The column transformation and division by \(h\) above constitute
+The column transformation and division by \({\varrho}\) above constitute
 such a common right factor over \(K\). A unit determinant of the
 regularized reference implies invertibility of the original reference
 over \(K\). The regular extensions of the ratios then commute over
-\(R\), since \(R\) embeds into \(K\). The exact anchor values and
+\(\mathcal A_{\rm rel}\), since \(\mathcal A_{\rm rel}\) embeds into \(K\). The exact anchor values and
 normal derivatives for these constructions are checked by \texttt{verify\_frame.py},
 \texttt{verify\_normal.py} and the nine-group reference replay.
 
 We now derive the regular linear system rather than assume it.
 For a group let \(Y_i\) be the four prescribed target slices and
-\(Y_i+hE_i(e)\) the actual total slices; \(E_i\) is the linear
+\(Y_i+{\varrho}E_i(e)\) the actual total slices; \(E_i\) is the linear
 map inserting the 84 omitted entries, applying the mode
 permutation and taking the four reference combinations.
-The actual reference is \(\widetilde Y_0=Y_0+hE_0(e)\).
-If \(a_1=a,a_2=b,a_3=c\), exact normalization gives
+The actual reference is \(\widetilde Y_0=Y_0+{\varrho}E_0(e)\).
+If \(\mathsf{a}_1=\mathsf{a},\mathsf{a}_2=\mathsf{b},\mathsf{a}_3=\mathsf{c}\), exact normalization gives
 \[
- \widetilde a_i=a_i+h\delta_i(e),\qquad
- \delta_i(v)=(E_i(v)-a_iE_0(v))\widetilde Y_0^{-1}.
+ \widetilde{\mathsf{a}}_i=\mathsf{a}_i+{\varrho}\delta_i(e),\qquad
+ \delta_i(v)=(E_i(v)-\mathsf{a}_iE_0(v))\widetilde Y_0^{-1}.
 \]
 In particular, the perturbation formula contains the actual
 inverse, not its first-order approximation.
 
 Write \(F_i,G_i\) for the commuting normalized ratios of the
 individual aggregates, \(B_i=F_i-G_i\),
-\(X=B_1B_2^{-1}\), \(Z=B_3B_2^{-1}\).
-With the original receiver reference \(R_0\), put
-\(U=R_0\widetilde Y_0^{-1}\), \(V=I-U\).
+\(\mathsf{X}=B_1B_2^{-1}\), \(\mathsf{Z}=B_3B_2^{-1}\).
+With the original receiver reference \(R_{{\rm rec},0}\), put
+\(U=R_{{\rm rec},0}\widetilde Y_0^{-1}\), \(V=I-U\).
 Conjugate the two diagonal commuting pencils using
 \(\left(\begin{smallmatrix}U&I\\V&-I\end{smallmatrix}\right)\),
 whose inverse is
@@ -1015,10 +1068,10 @@ After normalizing the complementary block by \(B_2\), put
 The relevant blocks of the vanishing commutators give
 \begin{equation}\tag{C}
 \begin{aligned}
- [\widetilde a,\widetilde c]+[X,Z]C_*
-   -X[\widetilde b,\widetilde c]+Z[\widetilde b,\widetilde a]&=0,\\
- [\widetilde a,Z]+[X,\widetilde c]+[X,Z]D_*
-   +Z\widetilde bX-X\widetilde bZ&=0.
+ [\widetilde{\mathsf{a}},\widetilde{\mathsf{c}}]+[\mathsf{X},\mathsf{Z}]C_*
+   -\mathsf{X}[\widetilde{\mathsf{b}},\widetilde{\mathsf{c}}]+\mathsf{Z}[\widetilde{\mathsf{b}},\widetilde{\mathsf{a}}]&=0,\\
+ [\widetilde{\mathsf{a}},\mathsf{Z}]+[\mathsf{X},\widetilde{\mathsf{c}}]+[\mathsf{X},\mathsf{Z}]D_*
+   +\mathsf{Z}\widetilde{\mathsf{b}}\mathsf{X}-\mathsf{X}\widetilde{\mathsf{b}}\mathsf{Z}&=0.
 \end{aligned}
 \end{equation}
 The conjugation and elimination formulas are free associative
@@ -1028,41 +1081,41 @@ commutations in \textup{(F2)} and the off-shell pencil lemma
 for the alternate modes.
 
 To see the full dependence on \(e\), define linear maps in
-a test column \(v\in R^{84}\), with
+a test column \(v\in \mathcal A_{\rm rel}^{84}\), with
 \(u_v=\delta_1(v),\,v_b=\delta_2(v),\,w_v=\delta_3(v)\)
 (and \(u_e,w_e\) denoting the corresponding values at \(e\)):
 \[
 \begin{aligned}
- N_e(v)={}&-[u_v,c+h w_e]-[a,w_v]\\
- &+X\big([v_b,c+h w_e]+[b,w_v]\big)\\
- &-Z\big([v_b,a+h u_e]+[b,u_v]\big),\\
- D_e(v)={}&[u_v,Z]+[X,w_v]+Zv_bX-Xv_bZ .
+ N_e(v)={}&-[u_v,\mathsf{c}+{\varrho} w_e]-[\mathsf{a},w_v]\\
+ &+\mathsf{X}\big([v_b,\mathsf{c}+{\varrho} w_e]+[\mathsf{b},w_v]\big)\\
+ &-\mathsf{Z}\big([v_b,\mathsf{a}+{\varrho} u_e]+[\mathsf{b},u_v]\big),\\
+ D_e(v)={}&[u_v,\mathsf{Z}]+[\mathsf{X},w_v]+\mathsf{Z}v_b\mathsf{X}-\mathsf{X}v_b\mathsf{Z} .
 \end{aligned}
 \]
 The coefficients of \(N_e\) may depend on the actual
 column \(e\). Expanding (C), and using the prescribed
 target commutations, gives the exact equalities
 \[
- f_1 C_*=hN_e(e),\qquad
- f_2+f_1D_*=-hD_e(e).
+ f_1 C_*={\varrho}N_e(e),\qquad
+ f_2+f_1D_*=-{\varrho}D_e(e).
 \]
-The quadratic terms in \(h\) are included in \(N_e\).
+The quadratic terms in \({\varrho}\) are included in \(N_e\).
 For an ordinary or alternate-mode group \(C_*\) is a unit;
 set \(K(v)=N_e(v)C_*^{-1}\). Then
 \[
- (f_1,f_2)=h\big(K(e),-K(e)D_*-D_e(e)\big).
+ (f_1,f_2)={\varrho}\big(K(e),-K(e)D_*-D_e(e)\big).
 \]
-For either moving donor group \(U\) is divisible by \(h\),
-so \(C_*=h\overline C\) with \(\overline C\) regular.
+For either moving donor group \(U\) is divisible by \({\varrho}\),
+so \(C_*={\varrho}\overline C\) with \(\overline C\) regular.
 Its residue is the divided anchor coefficient and is a unit.
 Set \(K(v)=N_e(v)\overline C^{-1}\).
-Cancel the nonzerodivisor \(h\) to obtain
+Cancel the nonzerodivisor \({\varrho}\) to obtain
 \[
- (f_1,f_2)=\big(K(e),-K(e)D_*-hD_e(e)\big).
+ (f_1,f_2)=\big(K(e),-K(e)D_*-{\varrho}D_e(e)\big).
 \]
 Packing the indicated 32 entries in each grade defines
-\(H_j\in R^{64\times84}\) from these linear maps and gives
-\(f_j=s_j H_j e\), with \(s_j=h\) in the seven ordinary
+\(H^{\rm err}_j\in \mathcal A_{\rm rel}^{64\times84}\) from these linear maps and gives
+\(f_j=s_j H^{\rm err}_j e\), with \(s_j={\varrho}\) in the seven ordinary
 or alternate groups and \(s_j=1\) in the two moving groups.
 All inverted matrices are units in the same completed ring,
 as established by the divided-reference construction.
@@ -1074,26 +1127,26 @@ by substitution of its regular target and transfer variables.
 Substitution and cancellation, as in the residual closure lemma, give
 the identity
 \begin{equation}\tag{D}
- \boxed{Q_{\rm res}e=0\quad\text{in }R^{576}},
+ \boxed{Q_{\rm res}e=0\quad\text{in }\mathcal A_{\rm rel}^{576}},
  \qquad
  Q_{\rm res}=
- \begin{pmatrix}H_1-L_1H_1[S_1,:]\\ \vdots\\H_9-L_9H_9[S_9,:]\end{pmatrix}.
+ \begin{pmatrix}H^{\rm err}_1-L_1H^{\rm err}_1[S_1,:]\\ \vdots\\H^{\rm err}_9-L_9H^{\rm err}_9[S_9,:]\end{pmatrix}.
 \end{equation}
 In particular (D) is a symbolic identity in the completed
 physical ring. It is not an equality tested at the anchor.
 Its marked coefficient map, computed only after the identity
 has been established, is the stack of
 \[
- H_j(q)-J_j[:,I_j]J_j[S_j,I_j]^{-1}H_j(q)[S_j,:],
+ H^{\rm err}_j(q)-J_{{\rm sp},j}[:,I_j]J_{{\rm sp},j}[S_j,I_j]^{-1}H^{\rm err}_j(q)[S_j,:],
 \]
-where \(S_j,I_j\) are the 46 spectral pivots.
+where \(S_j,I_j\) are the 46 spectral pivots; the archive denotes \(H^{\rm err}_j,J_{{\rm sp},j}\) by \(H_j,J_j\).
 The reconstruction in \texttt{audit9.py} checks all
 \(576\cdot84=48,384\) entries against the stored matrix modulo
 3943. The selected 84-square minor is 1785 modulo 3943.
 It is therefore a unit by the local-ring unit criterion,
-and the residual closure lemma yields \(e=g=0\) over \(R\).
+and the residual closure lemma yields \(e=g=0\) over \(\mathcal A_{\rm rel}\).
 Faithful flatness gives \(g=0\) in \(R_{\rm rel}\);
-the parameter \(h\) remains nonzero.
+the parameter \({\varrho}\) remains nonzero.
 
 For an additional arithmetic check, the separate
 \texttt{independent\_residual\_rebuild.py} reconstructs the nine
@@ -1136,7 +1189,7 @@ Compatible nonlinear source &
 \texttt{division}, \texttt{provenance}, \texttt{source-bridge},
 \texttt{source-donor}, \texttt{reference}: full-field
 coefficient identities and nonvanishing tests, used in (B).\\
-Regular \(R\), parameter \(h\), \(g=he\) &
+Regular \(\mathcal A_{\rm rel}\), parameter \({\varrho}\), \(g={\varrho}e\) &
 \texttt{relative-source}, \texttt{relative-anchor},
 \texttt{relative-spectral}: regenerated source, actual
 pencil and normal checks, pivot 2776, vertical minor 2206,
@@ -1145,14 +1198,14 @@ by formal inverse from compatible source dominance.\\
 Regular divided references &
 \texttt{relative-spectral}: \texttt{verify\_frame.py},
 \texttt{verify\_normal.py}, exact divided anchor values;
-the construction by lifts and division in \(R\) is above.\\
+the construction by lifts and division in \(\mathcal A_{\rm rel}\) is above.\\
 Relative ideal membership &
 \texttt{generic-targets}, \texttt{donor-words},
 \texttt{residual}, \texttt{relative-anchor},
 \texttt{relative-spectral}: target identities, Riccati
 identity, common-quadric and graph trace checks, unit
 46-minors. The graph/formal inverse argument proves membership.\\
-Exact \(f_j=s_jH_je\) &
+Exact \(f_j=s_jH^{\rm err}_je\) &
 \texttt{relative-anchor}: \texttt{verify\_universal.py}
 checks the free-word block elimination and full error expansion
 in (C); the regular reference construction permits the
@@ -1181,7 +1234,7 @@ through the anchor. Choose an irreducible open neighbourhood \(U\) of
 that point in this component, where the full omitted equations vanish
 and the frame denominators are units. Undo the physical frame and retain
 the five moduli to obtain a morphism \(\phi\) to the absolute aggregate
-space. Its image closure \(C=\overline{\phi(U)}\) is irreducible.
+space. Its image closure \(\mathcal I_{\rm rel}=\overline{\phi(U)}\) is irreducible.
 Let \(\mathcal P_\gamma\) denote the physical compatible pair at the
 moving graph point \(\gamma\). In the relative \(\beta\) frame the
 source maps to \(K_\beta^{-1}K_\gamma\mathcal P_\gamma\), with the
@@ -1192,13 +1245,13 @@ absolute compatible source at the same five moduli. Both frames send
 their prescribed totals to \((H,N)\). The total flattening has row
 rank eight, so it determines the common-total slice change uniquely.
 Transport from this common frame to the absolute aggregate coordinates
-therefore gives the pair used to define \(B\).
-The compatible source maps dominantly to the divisor \(h=0\) by the
+therefore gives the pair used to define \(\mathcal I_{\rm abs}\).
+The compatible source maps dominantly to the divisor \({\varrho}=0\) by the
 formal isomorphism at the anchor. It also projects dominantly to the
 absolute compatible source, by smoothness of that projection at the
 anchor and generic geometric integrality of the graph and cubic.
-Consequently the divisor image under \(\phi\) has closure \(B\), giving
-\(B\subset C\).
+Consequently the divisor image under \(\phi\) has closure \(\mathcal I_{\rm abs}\), giving
+\(\mathcal I_{\rm abs}\subset \mathcal I_{\rm rel}\).
 
 In the relative frame, append row \(0\) and column \(2\) to the
 ordered pivot lists \(I\) and \(J_*\) of \(D_{\rm rec}\). The resulting
@@ -1208,20 +1261,20 @@ determinant factors as
  = \det D_{\rm rec}[I,J_*]\, S_{\rm rec}[0,2].
 \]
 The first factor is a unit at the anchor, and the second is a nonzero
-rational multiple of the regular parameter \(h\). The receiver
+rational multiple of the regular parameter \({\varrho}\). The receiver
 therefore has first-mode rank at least five on a nonempty open of
 \(U\). The invertible slice and mode changes in \(\phi\) preserve that
-rank. All order-five receiver minors vanish on \(B\), so
-\(B\subsetneq C\). Since \(B\) and \(C\) are irreducible and
-\(\dim B=8\), the strict inclusion gives \(\dim C\geq9\).
-The boundary specialization proved above gives \(w\in B\subset C\).
+rank. All order-five receiver minors vanish on \(\mathcal I_{\rm abs}\), so
+\(\mathcal I_{\rm abs}\subsetneq \mathcal I_{\rm rel}\). Since \(\mathcal I_{\rm abs}\) and \(\mathcal I_{\rm rel}\) are irreducible and
+\(\dim \mathcal I_{\rm abs}=8\), the strict inclusion gives \(\dim \mathcal I_{\rm rel}\geq9\).
+The boundary specialization proved above gives \(w_{\rm core}\in \mathcal I_{\rm abs}\subset \mathcal I_{\rm rel}\).
 
 \paragraph{Ordered recovery and conclusion.}
-The aggregate commutator numerators vanish on \(C\). At \(w\) the two
+The aggregate commutator numerators vanish on \(\mathcal I_{\rm rel}\). At \(w_{\rm core}\) the two
 references and simple-spectrum discriminants are units. On the ordered
 finite etale root cover, the rank-one projectors are
 \[
- \Pi_i=\prod_{j\ne i}\frac{G-\lambda_j I}{\lambda_i-\lambda_j}.
+ \Pi_i=\prod_{j\ne i}\frac{G_{\rm cyc}-\lambda_j I}{\lambda_i-\lambda_j}.
 \]
 Multiplication by the reference gives the paired rank-one matrices;
 the two unit anchors per term recover the ordered factors regularly.
@@ -1335,8 +1388,6 @@ are maintained at
 \begin{center}
 \url{https://github.com/edsonphx/brent-47-48-schemes}
 \end{center}
-An earlier version is archived at
-\url{https://doi.org/10.5281/zenodo.24458306}.
 Use the source and coefficient data from the same Git revision.
 The source is a single standalone \texttt{paper.tex}, with inline
 bibliography. Compile it twice with pdfLaTeX or use \texttt{make paper}.
@@ -1434,6 +1485,99 @@ respective certificate stages. This manuscript makes no claim of
 completed Lean formalization or external peer review. Historical
 notes are preserved in the repository's Git history.
 
+\subsection*{Certificate evidence inventory}
+\label{sec:evidence-inventory}
+
+For clarity, the evidence supporting the mathematical argument is
+summarized here. The counts refer to the recorded checks of the indicated
+data and normalizations, not to a new execution of the present typeset
+revision. The executable code and original coefficient arrays are
+reproduction inputs; the mathematical exposition and its scope are in
+the present manuscript.
+
+\paragraph{Binary points and integral obstruction.}
+The source-binding checks authenticate the five ordered binary tables
+and their relation to the original catalogue data. The arithmetic
+checks include the five Jacobian and orbit ranks, fifteen rank-15
+centralizer calculations, the five rank-triple fingerprints, all 47
+term matches in the Gamma47-B--C5 identification, and six exact
+modulo-four dual/projection witnesses. The structural use of these
+certificates is the dimension equality and the integral
+cotangent-space argument in Theorems~\ref{thm:rigid} and~\ref{thm:ramified}.
+The catalogue statement concerns the explicitly matched tables, not
+all possible binary decompositions.
+
+\paragraph{Rational tables, families and finite jets.}
+The recorded source comparisons match all 21 rational tables and
+include 18 catalogue gauge maps, four representative invariants and
+the coefficients and complements of the four family charts. The
+boundary and restricted-dimension arguments are specific to the
+loci stated in the corresponding theorems. The historical independent
+jet regeneration matches the 65 source jet blocks, regenerates all
+\(7997\) higher-degree coefficient vectors, and checks
+\(32{,}755{,}712=4096\cdot7997\) nonlinear scalar equations. The
+coefficient reconstruction prime in Proposition~\ref{prop:jets} is
+\(1{,}000{,}000{,}007\); the historical independent regeneration
+implementation uses \(998244353\). These are reconstruction tools,
+not substitutes for the exact integer identities. The separate
+right-inverse certificate modulo three concerns a unit pivot and
+its rational nonvanishing, rather than the reconstruction modulus.
+The finite jet is evidence for the truncated local-ring statement,
+not for the all-orders dimension by itself. Further recorded checks
+cover the 560 quartet ranks, 448 five-set covers, six failed additive
+superpositions and twelve off-diagonal ranks used for the tangent
+support and superposition conclusions.
+
+\paragraph{Ambient and compatible-source reductions.}
+The original arithmetic chain supplies the 96 incidence identities,
+the 4096-coordinate tensor identity, the source and normal ranks
+\(499\) and \(1805\), the 384 section factors, the 512 core tensor
+coordinates and the 512 sixth-line transport identities. The
+recorded source and upstream comparisons include the weighted-skew
+relations, four selected correction polynomials, sixteen rational
+eta coefficients, the adjugates, inverse weights, resolvent
+numerators and trace selector. The separate upstream replay counts
+are given above. The full-field cross and odd identities, including
+the 160- and 448-column maps, rely on the indicated original
+certificate stages. Their role is to certify the regular
+eliminations, compatible divisor and physical source identities,
+not merely a rank at the marked point.
+
+\paragraph{Nine residual systems and the integral transfer.}
+The independent marked calculation reconstructs all nine blocks of
+the \(576\)-by-\(84\) residual matrix and checks the 48,384 entries
+modulo 3943, followed by an independent integer Bareiss computation
+of the selected minor. The selected 84 rows, 414 zero pivot rows
+and 78 other rows account for the entire marked array. The historical
+proof-assistant source binding reuses the 7056 entries of the
+selected minor, derives the pivot-row zeros from the inverse
+identity and supplies checks for the remaining rows. This source
+binding is distinct from an executed kernel proof. The completed
+local-ring argument in Section~6 uses the unit minor only after
+the principal-ideal factorization, spectral ideal memberships
+and cancellation have been proved. The ordered recovery and
+integral chart arguments then transfer the dimension; the
+characteristic-zero theorem and the integral corollary retain
+their separate hypotheses.
+
+\paragraph{Execution and acceptance boundary.}
+The preserved original arithmetic receipt records twenty successful
+stages and their input hashes, commands and output logs. A later
+historical receipt-authentication check compared 63 receipt-file
+hashes and the original runner and manifest bytes. This is not a
+new run of the twenty stages. The historical source-level
+certificate-family inventory mapped 45 proof-assistant audit
+entrypoints to the binary, family, jet, ambient, residual and
+integral obligations. It records source coverage, not final
+elaboration or kernel acceptance. In particular, implementation
+of additional source-level normal and residual bindings does
+not by itself assert their execution; neither does an independent
+marked residual rebuild independently regenerate every upstream
+coefficient. The expanded proof in this manuscript and its recorded
+arithmetic evidence must be distinguished from any assertion of
+complete independent regeneration, final formal verification or
+external peer review.
+
 \subsection*{AI-assisted research statement}
 An OpenAI model assisted with the literature search, the design and implementation of the certificate calculations, and the drafting and revision of this manuscript. The accompanying archive contains the input data, exact witnesses and verification scripts for the certified computations, with the scope of the all-orders construction stated separately.
 
@@ -1470,7 +1614,7 @@ can be checked using a different implementation.
 
 Write \(F=\Q(A,T,s,r,z,y)\), with \(c\) determined by the linear
 graph equation. The reciprocal coordinates in Section 6 give the
-same field. The graph-dependent matrices \(B_g,V_e,V_o,J\) are as
+same field. The graph-dependent matrices \(B_g,V_e,V_o,J_{\rm flip}\) are as
 defined there. The tangent matrix needed for the ruling coefficients
 has an explicit formula. Set \(a_v=\alpha_v,b_v=\beta_v\),
 \[
@@ -1481,7 +1625,7 @@ has an explicit formula. Set \(a_v=\alpha_v,b_v=\beta_v\),
  f_a=z((1+e_a)l_v'+2(a_v+e_v))
        +2(l_v'+e_v)+2a_v(2+e_a),\\
  f_b=z(e_b l_v'+\tau(a_v+e_v))+2a_v(\tau+e_b),\\
- G=(V_eJ)^{-1}(f_b I-f_a B_g).
+ G=(V_eJ_{\rm flip})^{-1}(f_b I-f_a B_g).
  \end{gathered}
 \]
 This is the matrix called \(G\) in the ruling remainder solve.
@@ -1495,12 +1639,12 @@ For \(U\) equal to either
  U_a=\begin{pmatrix}1&-c_g\\0&-1\end{pmatrix},
  \qquad U_b=\begin{pmatrix}0&-A\\1&0\end{pmatrix},
 \]
-put \(D=V_eJU\), \(\beta=D_{01}/(B_g)_{01}\),
+put \(D=V_eJ_{\rm flip}U\), \(\beta=D_{01}/(B_g)_{01}\),
 \(\alpha=D_{00}-\beta(B_g)_{00}\), and set
 \[
  \begin{aligned}
  L(U)&=(2\alpha+z\tau\beta/(z+1))/\ell_v,\\
- B(U)&=(V_oJ)^{-1}
+ B(U)&=(V_oJ_{\rm flip})^{-1}
  \left(\frac{\operatorname{adj}((\alpha+\tau\beta)I
                -(z+1)\beta B_o)}{\ell_v}-L(U)V_o\right).
  \end{aligned}
@@ -1555,10 +1699,10 @@ Over the splitting field of \(S\), write its roots
  \begin{gathered}
  c_1=a+\lambda b,\quad c_2=a+\mu b,\qquad
  m=(\lambda+\mu)a+\lambda\mu b,\\
- D_x=X+xI,\quad R_x=R_0+xR_1,\quad
+ D_x=X+xI,\quad \mathsf{R}_x=\mathsf{R}_0+x\mathsf{R}_1,\quad
  U_x=D_x^{-1}Q(-X)M_1,\\
- H_\lambda=R_\lambda+c_1U_\lambda,\qquad
- H_\mu=R_\mu+c_2U_\mu .
+ H_\lambda=\mathsf{R}_\lambda+c_1U_\lambda,\qquad
+ H_\mu=\mathsf{R}_\mu+c_2U_\mu .
  \end{gathered}
 \]
 Indeed \(m-\lambda a=\mu c_1\) and
@@ -1567,7 +1711,7 @@ This proves directly that (B) has the displayed two-root form.
 The inverse linear change of \(a,b\) exists because \(\Delta\ne0\).
 The two odd numerators are
 \[
- N_h=q_oR_h+c_1B_{1h}+c_2B_{2h},\qquad
+ N_h=q_o\mathsf{R}_h+c_1B_{1h}+c_2B_{2h},\qquad
  q_o=1+l_1c_1+l_2c_2,\quad
  l_1=(\mu E_a-E_b)/\Delta,\quad
  l_2=(E_b-\lambda E_a)/\Delta .
@@ -1607,17 +1751,17 @@ common gauge. The Pfaffian is
 \(-Tr(A+1)(s+r)(sr+1)\), so the form is generically nonsingular.
 The full-field pairing identities are
 \[
- M_0^{\mathsf T}\Omega R_1=M_1^{\mathsf T}\Omega R_0,\qquad
- Q(-X)M_1R_1^{-1}\Omega^{-1}=K_0,\qquad K_0^{\mathsf T}=-K_0 .
+ M_0^{\mathsf T}\Omega \mathsf{R}_1=M_1^{\mathsf T}\Omega \mathsf{R}_0,\qquad
+ Q(-X)M_1\mathsf{R}_1^{-1}\Omega^{-1}=K_0,\qquad K_0^{\mathsf T}=-K_0 .
  \tag{E5}
 \]
 For the odd slices the full graded pairing is
-\(R_hR_1^{-1}=\Omega^{-1}Y_h^{\mathsf T}\Omega\), where
+\(\mathsf{R}_h\mathsf{R}_1^{-1}=\Omega^{-1}Y_h^{\mathsf T}\Omega\), where
 the block form and odd column gauge are the ones in (B).
 The second skew identity is equivalently the skewness of
 \[
- M_0^{\mathsf T}\Omega R_0
- -c_g M_0^{\mathsf T}\Omega R_1-A M_1^{\mathsf T}\Omega R_1 .
+ M_0^{\mathsf T}\Omega \mathsf{R}_0
+ -c_g M_0^{\mathsf T}\Omega \mathsf{R}_1-A M_1^{\mathsf T}\Omega \mathsf{R}_1 .
 \]
 These are finite rational-function equalities, with coefficient
 checks specified in the arithmetic appendix. The full pairing
@@ -1628,24 +1772,24 @@ Let \(f_{\rm raw}(m)=\det(M_0+mM_1)_g\), independent of the grade
 Write \(\Delta_g\) for upper grade minus lower grade and define
 \[
  \mathcal B(l,m)=\Delta_g\operatorname{tr}
- \big(\operatorname{adj}(R_0+lR_1)M_1
+ \big(\operatorname{adj}(\mathsf{R}_0+l\mathsf{R}_1)M_1
              \operatorname{adj}(M_0+mM_1)M_1\big).
 \]
 For each simple root \(m_i\) of \(f\), the pairing makes
-\(v_i^{\mathsf T}\Omega\) a left null vector of \(R_{m_i}\),
+\(v_i^{\mathsf T}\Omega\) a left null vector of \(\mathsf{R}_{m_i}\),
 where \(v_i\) is a right eigenvector of \(X\) at \(-m_i\).
-Since \(v_i^{\mathsf T}\Omega v_i=0\), the adjugate of \(R_{m_i}\)
+Since \(v_i^{\mathsf T}\Omega v_i=0\), the adjugate of \(\mathsf{R}_{m_i}\)
 kills \(v_i\). The simple-eigenvalue adjugate formula gives
 \(f(m)\mid\mathcal B(m,m)\). This is only a first-root argument.
 
 To prove the repeated root, put
 \[
  \begin{aligned}
- U(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(R_l)M_1),\\
- V(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(R_l)M_0),\\
+ U(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(\mathsf{R}_l)M_1),\\
+ V(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(\mathsf{R}_l)M_0),\\
  \widehat{\mathcal B}(l,m)&=
  Q(m)\mathcal B(l,m)-f_{\rm raw}(m)((m+c_g)U(l)-V(l)),\\
- S_*&=(V_eJ)^{-1}\left(I-\frac{2(z+1)}{\tau z} B_g\right),
+ S_*&=(V_eJ_{\rm flip})^{-1}\left(I-\frac{2(z+1)}{\tau z} B_g\right),
  \quad D_*(l,m)=(1,l)S_*(-m,1)^{\mathsf T}.
  \end{aligned}
 \]
@@ -1695,7 +1839,7 @@ simple-factor direction. Alternating pairing alone would not prove it.
 
 The common scalar
 \(p=\operatorname{Pf}(K_{0,g})\operatorname{Pf}(\Omega_g)\)
-satisfies \(p^2=\det Q(-X)_g\,\det M_{1,g}/\det R_{1,g}\).
+satisfies \(p^2=\det Q(-X)_g\,\det M_{1,g}/\det \mathsf{R}_{1,g}\).
 The signs of the two square roots agree: the rational witness
 \((A,T,t,r,v,k)=(2,3,1,2,1,-2)\) gives the same nonzero value
 \(26305697324225/9856749168\) in both grades. Since the function
@@ -1709,7 +1853,7 @@ In the quartic algebra write
  f=(m^2-j_1m-j_0)Q+PT_1,\qquad
  U=((m-j_1)Q+p_1T_1,Q),\quad Z=T+uU.
 \]
-Set \(B_0=-J^{-1}G^{-1}\),
+Set \(B_0=-J_{\rm flip}^{-1}G^{-1}\),
 \(\beta=- (B_0)_{10}\) and
 \(B_1=\left(\begin{smallmatrix}-\beta p_1&\beta p_0\\0&0\end{smallmatrix}\right)\).
 For \(W=(B_0+uB_1)Z\), use the convention
@@ -1743,7 +1887,7 @@ The plane comparison is a calculation with the actual root
 values, not an identification of unrelated deformations.
 
 For a donor polynomial \(V_*(m)\) the signed first determinant
-derivative at \(R_l\) in direction \(V_*(-X)M_1\) is, by (E7),
+derivative at \(\mathsf{R}_l\) in direction \(V_*(-X)M_1\) is, by (E7),
 \[
  d_l(V_*)=\gamma'\sum_i
  \frac{(l-m_i)^2D_*(l,m_i)V_*(m_i)}
@@ -1769,7 +1913,7 @@ forms by the corresponding congruences. Put
 \(C_l=D_l^{-1}K_0D_l^{-1}\Omega\). Cyclic permutation in
 \(\det(I+AB)\) gives
 \[
- \det(R_l+V_*(-X)M_1)=\det R_l
+ \det(\mathsf{R}_l+V_*(-X)M_1)=\det \mathsf{R}_l
  \det\!\left(I+\operatorname{diag}
      ((l-m_i)V_*(m_i)/Q(m_i))C_l\right).
 \]
@@ -1808,11 +1952,11 @@ cubic proves generic geometric integrality (the singular locus
 projects closed from projective space); the precise singularity
 test is given in the arithmetic appendix.
 
-On \(S(\lambda)=S(\mu)=0\), the reference \(H_x=R_x+c_i U_x\)
+On \(S(\lambda)=S(\mu)=0\), the reference \(H_x=\mathsf{R}_x+c_i U_x\)
 has an affine scalar inverse numerator. Indeed
-\(L_x=R_x^{\mathsf T}\Omega\) satisfies
-\(L_xU_x=Z_* =R_1^{\mathsf T}\Omega Q(-X)M_1\) independent of \(x\)
-and \(G_x=L_xR_x\), \(Z_*\) are alternating. If \(\operatorname{pa}\)
+\(L_x=\mathsf{R}_x^{\mathsf T}\Omega\) satisfies
+\(L_xU_x=Z_* =\mathsf{R}_1^{\mathsf T}\Omega Q(-X)M_1\) independent of \(x\)
+and \(G_x=L_x\mathsf{R}_x\), \(Z_*\) are alternating. If \(\operatorname{pa}\)
 denotes the linear Pfaffian adjugate of an alternating four-matrix,
 \[
  J_xL_x^{-1}
@@ -1823,7 +1967,7 @@ denotes the linear Pfaffian adjugate of an alternating four-matrix,
 Indeed multiplication by \(L_xH_x=G_x+c_i Z_*\) gives the
 Pfaffian scalar. The Pfaffians are common in both grades, and
 \(H_xJ_x=J_xH_x=q_xI\). In particular
-\(J_x=R_x^{-1}+c_i(p/f(x))U_x^{-1}\).
+\(J_x=\mathsf{R}_x^{-1}+c_i(p/f(x))U_x^{-1}\).
 This makes the cross and odd numerators polynomials of degree at
 most three in \(c_1,c_2\). Equation (E9) gives common even
 characteristic polynomials after either reference normalization.
@@ -1856,7 +2000,7 @@ The coefficient identities
 imply that their cubic terms are constant matrix multiples of
 the cubic part of \(\mathscr C\). For example the mixed cubic
 coefficients are \(l_1T_*,l_2T_*\) where
-\(T_*=U_\mu J_{\lambda,1}R_h-R_hJ_{\lambda,1}U_\mu\);
+\(T_*=U_\mu J_{\lambda,1}\mathsf{R}_h-\mathsf{R}_hJ_{\lambda,1}U_\mu\);
 all pure cubic terms cancel by donor commutativity. Subtract
 \((l_1/h_c)T_*\mathscr C\).
 The residuals \(E_\lambda,E_\mu\) therefore have support
@@ -1865,7 +2009,7 @@ Their constant terms vanish by the vertex pairing.
 
 For clarity, (E11) follows by comparing the cofactor derivative
 (E7) in a donor eigenbasis. With \(w_{ij}=(K_0)_{ij}\Omega_{ji}\)
-and \(r_1=\det R_{1,g}\), comparison at \(l=m_j\) gives
+and \(r_1=\det \mathsf{R}_{1,g}\), comparison at \(l=m_j\) gives
 \[
  \Delta_g w_{ij}=\frac{\gamma'}{r_1}
  \frac{(m_i-m_j)^2D_*(m_i,m_j)}{f'(m_i)f'(m_j)}.
@@ -1916,7 +2060,7 @@ a finite-field computation only establishes rank of this linear map.
 The restriction of (E12) obtained by deleting the 16 entries
 of \([c_1]E_\lambda\) and the 16 entries of \([c_2]E_\mu\)
 has full column rank 128. Hence it remains to prove one
-coefficient matrix zero. Set \(G'=R_1^{-1}\Omega^{-1}\) and
+coefficient matrix zero. Set \(G'=\mathsf{R}_1^{-1}\Omega^{-1}\) and
 \(L_h=f(\lambda)\Omega[c_1]E_\lambda G'\).
 Expansion using (E3), (E4), (E10), (E11) gives
 \[
@@ -2011,14 +2155,14 @@ multiple of \(U_x^{-1}\), so their cubic commutator vanishes.
 Two additional matrix coefficient relations complete the map.
 Let \(D(x)=P(x)\), \(n(x)=-(x+c_g+Ap_1)\),
 \(e(x)=n(x)-xD(x)\), \(x'=n(x)/D(x)\).
-Put \(G_h(x)=L_xR_h\) and
+Put \(G_h(x)=L_x\mathsf{R}_h\) and
 \(F_h(x)=e(x)L_x[c_i]N_h\), with \(c_i\) the coordinate
 belonging to root \(x\). Substitution of (E3),(E4) gives
 \[
 \begin{aligned}
  F_h(x)={}&(n E_a-D E_b)G_h(x)\\
- &+R_0^{\mathsf T}\Omega((n B_a-D B_b)Y)_h M_1\\
- &+R_1^{\mathsf T}\Omega(((n+c_gD)B_b-AD B_a)Y)_h M_1 .
+ &+\mathsf{R}_0^{\mathsf T}\Omega((n B_a-D B_b)Y)_h M_1\\
+ &+\mathsf{R}_1^{\mathsf T}\Omega(((n+c_gD)B_b-AD B_a)Y)_h M_1 .
 \end{aligned}
 \]
 Since \(E_a+p_1E_b=0\), \(F_h,G_h\) are affine in \(x\).
@@ -2033,8 +2177,8 @@ It has degree at most two and vanishes at the two roots of
 Using \(Q(x)=-uD(x)\), \(e(x)^2=D(x)^2\Delta^2\)
 gives the first additional relation
 \[
- D(\lambda)\det(R_\lambda)_g L_\lambda[c_1^3]E_\lambda
- =D(\mu)\det(R_\mu)_g L_\mu[c_2^3]E_\mu.             \tag{E15}
+ D(\lambda)\det(\mathsf{R}_\lambda)_g L_\lambda[c_1^3]E_\lambda
+ =D(\mu)\det(\mathsf{R}_\mu)_g L_\mu[c_2^3]E_\mu.             \tag{E15}
 \]
 
 At the same actual diagonal jet, the four independent diagonal
@@ -2077,8 +2221,8 @@ and the vanishing first jet gives their multiplicity two, since
 \(dx/du=-P(x)/Q'(x)\ne0\). Thus \(K_2=Q^2K_{20}\).
 Canceling common factors as before gives
 \[
- \det(R_\lambda)_g L_\lambda[c_1^2]E_\lambda
- =\det(R_\mu)_g L_\mu[c_2^2]E_\mu.                  \tag{E17}
+ \det(\mathsf{R}_\lambda)_g L_\lambda[c_1^2]E_\lambda
+ =\det(\mathsf{R}_\mu)_g L_\mu[c_2^2]E_\mu.                  \tag{E17}
 \]
 Append (E15), (E17) to (E14) and the finite-boundary and infinity
 equations. The resulting 448-column coefficient map is injective,
@@ -2091,7 +2235,7 @@ the proof of any of the homogeneous equations.
 Finally, all complementary donor perturbations are linear
 combinations of \(I,X,Y_2,Y_3\) multiplied by a common rational
 function of \(X\) and the common right reference \(M_1\).
-The vertex identity gives \(E'-R=-J^{-1}M\); therefore its
+The vertex identity gives \(E'-\mathsf{R}=-J_{\rm flip}^{-1}M\); therefore its
 remaining slices have the same property. As these normalized
 operators commute, normalization by any invertible one preserves
 commutation. This proves compatibility of the complementary
@@ -2239,7 +2383,7 @@ identities of the original surface certificate. They have
 characteristic-zero coefficient tests, not just point tests.
 
 \item \emph{Pairing and cofactor.}
-Form \(M_h,R_h,\Omega\) and \(K_0\) from the formulas of the
+Form \(M_h,\mathsf{R}_h,\Omega\) and \(K_0\) from the formulas of the
 nonlinear appendix. Test all entries of (E5), the full odd
 pairing, and the donor and vertex commutators. For the common
 quartic and determinant equality, expand each determinant
@@ -2295,7 +2439,7 @@ rather than forming the full inverse. The direct equality
 
 For the first jet in the normalized ruling \(P=1+p_1x\),
 take the even mixing
-\(A_0=-J^{-1}\) and
+\(A_0=-J_{\rm flip}^{-1}\) and
 \(\dot A_e=E_{01}/A+\ell' A_0\), where \(E_{01}\) is the
 two-by-two matrix unit. Put \(u=t_*\), \(A_e=A_0+t_*\dot A_e\)
 in the ring \(F[t_*]/(t_*^2)\); the moving plane equation is
@@ -2407,22 +2551,22 @@ without constructing a numerical approximation.
 
 For an aggregate \(T=(T_i)_{0\leq i<8}\) apply the shear
 \(T_6\leftarrow T_6+3T_7\). Put
-\(R=T_4,\ G=T_6R^{-1}\) after the shear.
+\(R_{\rm cyc}=T_4,\ G_{\rm cyc}=T_6R_{\rm cyc}^{-1}\) after the shear.
 Let \(\epsilon_i=\lfloor i/2\rfloor\bmod2\).
 On the marked simple-spectrum open, every aggregate in
 the intrinsic chart is
 \[
- T_i=\sum_{j=0}^3 a_{ij} G^{2j+\epsilon_i}R,\qquad
+ T_i=\sum_{j=0}^3 a_{ij} G_{\rm cyc}^{2j+\epsilon_i}R_{\rm cyc},\qquad
  (a_{4j})=(1,0,0,0)=(a_{6j}).
  \tag{F2}
 \]
-The reference \(R\) is even (32 entries) and \(G\) odd
+The reference \(R_{\rm cyc}\) is even (32 entries) and \(G_{\rm cyc}\) odd
 (32 entries). There are 24 independent coefficients for
 \(i=0,1,2,3,5,7\). Indeed the centralizer of a cyclic
 eight-matrix is its polynomial algebra: evaluation on a
 cyclic vector determines a commuting matrix, and its value
 is attained by a polynomial of degree less than eight.
-Since \(\Gamma G\Gamma=-G\), its even and odd parts have
+Since \(\Gamma G_{\rm cyc}\Gamma=-G_{\rm cyc}\), its even and odd parts have
 the four power bases indicated in (F2). In particular this
 is a regular 88-coordinate chart for each of the two
 aggregates. No total equation is needed for their individual
@@ -2440,8 +2584,8 @@ The selected 172 coordinates are the complement in
 \(\{0,\ldots,255\}\). The chart differential is obtained by
 differentiating (F2), with
 \[
- \dot B_0=\dot R,\quad
- \dot B_{k+1}=\dot G\,B_k+G\dot B_k,\quad B_k=G^kR,
+ \dot B_0=\dot R_{\rm cyc},\quad
+ \dot B_{k+1}=\dot G_{\rm cyc}\,B_k+G_{\rm cyc}\dot B_k,\quad B_k=G_{\rm cyc}^kR_{\rm cyc},
  \quad
  \dot T_i=\sum_j(\dot a_{ij} B_{2j+\epsilon_i}
                          +a_{ij}\dot B_{2j+\epsilon_i}).
@@ -2489,7 +2633,7 @@ by compatibility, lands in its rank-four divisor.
 
 Here is the complete local algebra argument for divisibility.
 In a regular local ring of dimension ten with a parameter
-\(h\), the quotient by \(h\) is regular of dimension nine.
+\({\varrho}\), the quotient by \({\varrho}\) is regular of dimension nine.
 Write its completed ring as \(\Q[[x_1,\ldots,x_9]]\) and
 the smooth source completion as \(\Q[[t_1,\ldots,t_9]]\).
 The above morphism substitutes series with zero constants
@@ -2499,10 +2643,10 @@ solving recursively in each homogeneous degree. It is
 therefore an isomorphism of completions. Each omitted total
 equation restricts to zero on the compatible source by
 the full nonlinear compatibility and common-total identity.
-Consequently its class in \(\widehat R/(h)\) is zero.
-Equivalently \(g_i=h e_i\) in the single completed pivot
+Consequently its class in \(\widehat R_{\rm rel}/(\varrho)\) is zero.
+Equivalently \(g_i={\varrho} e_i\) in the single completed pivot
 ring, for each of the 84 omissions. The normal vector with
-\(D(h)=1\) and \(D(g_i)=0\) gives \(e_i(q)=0\) by the product
+\(D({\varrho})=1\) and \(D(g_i)=0\) gives \(e_i(q)=0\) by the product
 rule. This proves the principal-ideal assertion without
 using the desired residual closure or the minor of order 84.
 
@@ -2511,9 +2655,9 @@ using the desired residual closure or the minor of order 84.
 Use the ordered aggregate values of (F2) at the above rational
 anchor. For the normal witness, the 64 rational entries in
 \texttt{spectral/normal\_solution.txt} are the 32 even entries
-of \(\dot R\) and 32 odd entries of \(\dot U\) for
-\(U=GR\). Use their negatives for the complementary aggregate.
-Compute \(\dot G=(\dot U-G\dot R)R^{-1}\) and the power
+of \(\dot R_{\rm cyc}\) and 32 odd entries of \(\dot U\) for
+\(U=G_{\rm cyc}R_{\rm cyc}\). Use their negatives for the complementary aggregate.
+Compute \(\dot G_{\rm cyc}=(\dot U-G_{\rm cyc}\dot R_{\rm cyc})R_{\rm cyc}^{-1}\) and the power
 derivatives in (F2). For every remaining slice of each grade,
 choose the eight coefficient derivatives of the two aggregates
 by solving the eight-row system whose columns are their four
@@ -2522,7 +2666,7 @@ the determinant is a unit at the anchor. Check the remaining
 24 rows exactly. All 512 total derivative entries must be zero.
 This specifies a rational normal witness, not a tangent
 defined by modular lifting alone. The Schur derivative is
-nonzero, with residue 2831 modulo 3943, so normalize \(h\)
+nonzero, with residue 2831 modulo 3943, so normalize \({\varrho}\)
 by that exact derivative as in Section 6.
 
 The first moving frame is \(W_0=[I_4,0]\) at the anchor.
@@ -2591,9 +2735,9 @@ formulas.
 
 The three-word rank and commutation tests use the normalized
 targets of these groups. For generic targets check all
-three pairwise commutators, \(\operatorname{tr}(a\Gamma)=0\),
+three pairwise commutators, \(\operatorname{tr}(\mathsf{a}\Gamma)=0\),
 and solve the three-row system for the other word columns
-in \((I,a,c^2,bc,b^2,a^2)\); check every remaining row by (F1).
+in \((I,\mathsf{a},\mathsf{c}^2,\mathsf{b}\mathsf{c},\mathsf{b}^2,\mathsf{a}^2)\); check every remaining row by (F1).
 For the two moving and the reflected donor target the
 same word identities are checked over the full graph field.
 For alternate modes one may first reduce \(E\) to the two
@@ -2603,9 +2747,9 @@ No assertion of generic word rank is deduced from a rank
 calculation at the anchor.
 
 For the marked combined quadric stack the 64-entry columns
-\((a,I,c^2,bc,b^2)\) with
-\((0,0,Z^2,Z,I)\), and right-hand side
-\((-a^2,-X^2)\). Solve on the first five independent rows.
+\((\mathsf{a},I,\mathsf{c}^2,\mathsf{b}\mathsf{c},\mathsf{b}^2)\) with
+\((0,0,\mathsf{Z}^2,\mathsf{Z},I)\), and right-hand side
+\((-\mathsf{a}^2,-\mathsf{X}^2)\). Solve on the first five independent rows.
 Check the whole system, all three root nonvanishings, and
 the marked graph equations using arithmetic in
 \(\Q[\epsilon]/(\epsilon^2+\eta)\). In particular the trace
@@ -2636,26 +2780,26 @@ Here the last column is the determinant of \(C_*\), or
 \(\overline C\) for the moving groups.
 
 To construct the spectral Jacobian, take the 32 odd matrix
-units for \(\dot X\), followed by the 32 even units for
-\(\dot Z\). The column is the packing of
+units for \(\dot{\mathsf{X}}\), followed by the 32 even units for
+\(\dot{\mathsf{Z}}\). The column is the packing of
 \[
  \begin{aligned}
- &[ \dot X,Z]+[X,\dot Z],\\
- &[a,\dot Z]+[\dot X,c]+\dot Z bX+Zb\dot X
-              -\dot X bZ-Xb\dot Z .
+ &[ \dot{\mathsf{X}},\mathsf{Z}]+[\mathsf{X},\dot{\mathsf{Z}}],\\
+ &[\mathsf{a},\dot{\mathsf{Z}}]+[\dot{\mathsf{X}},\mathsf{c}]+\dot{\mathsf{Z}} \mathsf{b}\mathsf{X}+\mathsf{Z}\mathsf{b}\dot{\mathsf{X}}
+              -\dot{\mathsf{X}} \mathsf{b}\mathsf{Z}-\mathsf{X}\mathsf{b}\dot{\mathsf{Z}} .
  \end{aligned}
 \]
 Let \(S_j,I_j\) be the first independent rows and columns
-selected as above. For the 84 columns of \(H_j(q)\), insert
+selected as above. For the 84 columns of \(H^{\rm err}_j(q)\), insert
 one matrix unit at each omitted packed coordinate in increasing
 order, apply the corresponding mode permutation and slice
-combination, and evaluate \(N_e,D_e\) at \(h=0\).
-For the first component use \(N_0(v)C^{-1}\), and for the
-second use \(-N_0(v)C^{-1}D_*-D_0(v)\) in the ordinary
-groups, omitting \(D_0(v)\) in the two moving groups.
+combination, and evaluate \(N_e,D_e\) at \({\varrho}=0\).
+For the first component use \(N_0(v)C_*^{-1}\) (or \(\overline C^{-1}\) in a moving group), and for the
+second use \(-N_0(v)C_*^{-1}D_*-D_0(v)\) in the ordinary
+groups (including alternate modes); in the two moving groups use \(-N_0(v)\overline C^{-1}D_*\).
 Thus the marked stack is defined entrywise by
 \[
- Q_j=H_j(q)-J_j[:,I_j]J_j[S_j,I_j]^{-1}H_j(q)[S_j,:].
+ Q_j=H^{\rm err}_j(q)-J_{{\rm sp},j}[:,I_j]J_{{\rm sp},j}[S_j,I_j]^{-1}H^{\rm err}_j(q)[S_j,:].
 \]
 Stack the groups in increasing order; use all 84 columns.
 The determinant uses the following row indices:
