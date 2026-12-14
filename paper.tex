@@ -86,8 +86,8 @@ Write the ordered formal point as homogeneous terms \(x_d\) in ten transverse va
 \paragraph{8. Three distinct layers of verification.}
 A literal binding identifies the stored ordered coefficients with the intended mathematical object, including scales, denominator conventions, and index order. An arithmetic certificate checks a stated equality or a matrix inverse: for example, AB = I over a finite field proves that a selected integral minor has nonzero determinant over Q. An exact characteristic-zero polynomial identity instead requires exact rational or integer arithmetic, or a proved faithful packing bound. Finally, a Lean theorem connects these checked facts to a structural mathematical implication. A source declaration is not an executed kernel receipt.
 
-\paragraph{9. Where to start in the repository.}
-For the geometry start with Section~6 and its certificate dependency table, then Appendices~\ref{app:nonlinear-proof} and~\ref{app:arithmetic}. Section~8 describes the full-chain reproduction. For the historical Lean evidence, see the pinned \href{https://github.com/edsonphx/brent-47-48-schemes/tree/bb0d50c4ea8bf8418f34c6c181feb98a33c5345a/lean}{December 5 Lean source tree}: the publication closure, original-source provenance, archived residual binding and finite-jet audits. The historical evidence inventory \href{https://github.com/edsonphx/brent-47-48-schemes/blob/bb0d50c4ea8bf8418f34c6c181feb98a33c5345a/docs/manuscript-certificate-evidence-inventory.md}{\nolinkurl{docs/manuscript-certificate-evidence-inventory.md}} maps the manuscript to the audit entrypoints. These are references to the branch-era candidate sources, not claims that those files are present in the current publication checkout.
+\paragraph{9. Where the proof and evidence are presented.}
+The proof is contained in Section~6, including its certificate dependency table, and Appendices~\ref{app:nonlinear-proof} and~\ref{app:arithmetic}. The evidence inventory in Section~\ref{sec:evidence-inventory} below identifies the source bindings, actual arithmetic checks, structural implications and limitations for each certificate family. In particular it separates the original arithmetic replay, independent coefficient and residual checks, and the historical proof-assistant source bindings. The inventory is part of this manuscript: no supplementary exposition or branch-specific document is required to understand the argument.
 
 \paragraph{10. Reading the source archives and receipts.}
 Use a single Git revision and the original archives pinned by \path{ARCHIVES.sha256}. Compare the ordered input data before interpreting a certificate. The preserved historical receipts establish only their own input, program and output hashes. They are not receipts for a later version of a verifier. The 21 rational presentations and the finite Kauers snapshot have explicit source-mapping routes; the snapshot is not an exhaustive classification of every possible binary decomposition. Independent regeneration uses specified source data, free coordinates and gauge choices; it does not assert that every auxiliary historical witness or alternative pivot was independently rediscovered.
@@ -1388,8 +1388,6 @@ are maintained at
 \begin{center}
 \url{https://github.com/edsonphx/brent-47-48-schemes}
 \end{center}
-An earlier version is archived at
-\url{https://doi.org/10.5281/zenodo.24458306}.
 Use the source and coefficient data from the same Git revision.
 The source is a single standalone \texttt{paper.tex}, with inline
 bibliography. Compile it twice with pdfLaTeX or use \texttt{make paper}.
@@ -1486,6 +1484,99 @@ the full-field checks of \textup{(A)} and \textup{(B)} to their
 respective certificate stages. This manuscript makes no claim of
 completed Lean formalization or external peer review. Historical
 notes are preserved in the repository's Git history.
+
+\subsection*{Certificate evidence inventory}
+\label{sec:evidence-inventory}
+
+For clarity, the evidence supporting the mathematical argument is
+summarized here. The counts refer to the recorded checks of the indicated
+data and normalizations, not to a new execution of the present typeset
+revision. The executable code and original coefficient arrays are
+reproduction inputs; the mathematical exposition and its scope are in
+the present manuscript.
+
+\paragraph{Binary points and integral obstruction.}
+The source-binding checks authenticate the five ordered binary tables
+and their relation to the original catalogue data. The arithmetic
+checks include the five Jacobian and orbit ranks, fifteen rank-15
+centralizer calculations, the five rank-triple fingerprints, all 47
+term matches in the Gamma47-B--C5 identification, and six exact
+modulo-four dual/projection witnesses. The structural use of these
+certificates is the dimension equality and the integral
+cotangent-space argument in Theorems~\ref{thm:rigid} and~\ref{thm:ramified}.
+The catalogue statement concerns the explicitly matched tables, not
+all possible binary decompositions.
+
+\paragraph{Rational tables, families and finite jets.}
+The recorded source comparisons match all 21 rational tables and
+include 18 catalogue gauge maps, four representative invariants and
+the coefficients and complements of the four family charts. The
+boundary and restricted-dimension arguments are specific to the
+loci stated in the corresponding theorems. The historical independent
+jet regeneration matches the 65 source jet blocks, regenerates all
+\(7997\) higher-degree coefficient vectors, and checks
+\(32{,}755{,}712=4096\cdot7997\) nonlinear scalar equations. The
+coefficient reconstruction prime in Proposition~\ref{prop:jets} is
+\(1{,}000{,}000{,}007\); the historical independent regeneration
+implementation uses \(998244353\). These are reconstruction tools,
+not substitutes for the exact integer identities. The separate
+right-inverse certificate modulo three concerns a unit pivot and
+its rational nonvanishing, rather than the reconstruction modulus.
+The finite jet is evidence for the truncated local-ring statement,
+not for the all-orders dimension by itself. Further recorded checks
+cover the 560 quartet ranks, 448 five-set covers, six failed additive
+superpositions and twelve off-diagonal ranks used for the tangent
+support and superposition conclusions.
+
+\paragraph{Ambient and compatible-source reductions.}
+The original arithmetic chain supplies the 96 incidence identities,
+the 4096-coordinate tensor identity, the source and normal ranks
+\(499\) and \(1805\), the 384 section factors, the 512 core tensor
+coordinates and the 512 sixth-line transport identities. The
+recorded source and upstream comparisons include the weighted-skew
+relations, four selected correction polynomials, sixteen rational
+eta coefficients, the adjugates, inverse weights, resolvent
+numerators and trace selector. The separate upstream replay counts
+are given above. The full-field cross and odd identities, including
+the 160- and 448-column maps, rely on the indicated original
+certificate stages. Their role is to certify the regular
+eliminations, compatible divisor and physical source identities,
+not merely a rank at the marked point.
+
+\paragraph{Nine residual systems and the integral transfer.}
+The independent marked calculation reconstructs all nine blocks of
+the \(576\)-by-\(84\) residual matrix and checks the 48,384 entries
+modulo 3943, followed by an independent integer Bareiss computation
+of the selected minor. The selected 84 rows, 414 zero pivot rows
+and 78 other rows account for the entire marked array. The historical
+proof-assistant source binding reuses the 7056 entries of the
+selected minor, derives the pivot-row zeros from the inverse
+identity and supplies checks for the remaining rows. This source
+binding is distinct from an executed kernel proof. The completed
+local-ring argument in Section~6 uses the unit minor only after
+the principal-ideal factorization, spectral ideal memberships
+and cancellation have been proved. The ordered recovery and
+integral chart arguments then transfer the dimension; the
+characteristic-zero theorem and the integral corollary retain
+their separate hypotheses.
+
+\paragraph{Execution and acceptance boundary.}
+The preserved original arithmetic receipt records twenty successful
+stages and their input hashes, commands and output logs. A later
+historical receipt-authentication check compared 63 receipt-file
+hashes and the original runner and manifest bytes. This is not a
+new run of the twenty stages. The historical source-level
+certificate-family inventory mapped 45 proof-assistant audit
+entrypoints to the binary, family, jet, ambient, residual and
+integral obligations. It records source coverage, not final
+elaboration or kernel acceptance. In particular, implementation
+of additional source-level normal and residual bindings does
+not by itself assert their execution; neither does an independent
+marked residual rebuild independently regenerate every upstream
+coefficient. The expanded proof in this manuscript and its recorded
+arithmetic evidence must be distinguished from any assertion of
+complete independent regeneration, final formal verification or
+external peer review.
 
 \subsection*{AI-assisted research statement}
 An OpenAI model assisted with the literature search, the design and implementation of the certificate calculations, and the drafting and revision of this manuscript. The accompanying archive contains the input data, exact witnesses and verification scripts for the certified computations, with the scope of the all-orders construction stated separately.
