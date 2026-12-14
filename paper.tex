@@ -455,8 +455,8 @@ with two marked factor anchors per term, and let \(w_{\rm core}\) be its marked 
 We use the following exact reduction from the ambient certificate:
 \[
  \widehat{\mathcal O}_{\Brent_{48,\Q},p}
- \simeq \widehat{\mathcal O}_{W,w}[[t_1,\ldots,t_{142}]],
- \qquad \dim_\Q T_w W=9.                         \tag{A}
+ \simeq \widehat{\mathcal O}_{\mathcal W_{\rm core},w_{\rm core}}[[t_1,\ldots,t_{142}]],
+ \qquad \dim_\Q T_{w_{\rm core}}\mathcal W_{\rm core}=9.                         \tag{A}
 \]
 Here is the argument for the reduction. The six-base source with 352
 free anchored core-factor coordinates and 141 symmetry coordinates
@@ -629,16 +629,16 @@ The reflected graph point has coordinates
  z'=-z-2,\qquad y'=-(z+2)(\delta y-\tau)/(\delta z).
 \]
 If \(E_{\rm refl}=Y(z',y')T_1\), the reflected physical
-reference \(R^{\rm refl}\) is obtained by applying \(J_{\rm flip}^{-1}\) separately
+reference \(\mathsf{R}\) (in sans-serif type) is obtained by applying \(J_{\rm flip}^{-1}\) separately
 to the even and odd slice pairs of \(H-E_{\rm refl}\).
 The certified vertex relation is
-\(V_f R^{\rm refl}=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
+\(V_f \mathsf{R}=E+\operatorname{diag}(V_e,V_o)M\). The even normalized donor
 operator is \(X=M_0 M_1^{-1}\), with common separable quartic in the two
 parity blocks. Put \(Q(x)=x^2+c_g x-A\), \(P(x)=p_0+p_1x\), and
 \(L_u=Q(-X)(Q+uP)(-X)^{-1}\). The root-free receiving slices are
 \[
- H_{\rm rec,e}=R^{\rm refl}_e+L_u A_eM_e,\qquad
- H_{\rm rec,o}=R^{\rm refl}_o+L_u A_oM_o/q_o .                \tag{B}
+ H_{\rm rec,e}=\mathsf{R}_e+L_u A_eM_e,\qquad
+ H_{\rm rec,o}=\mathsf{R}_o+L_u A_oM_o/q_o .                \tag{B}
 \]
 In (B) the ruling parameter \(u\) indexes the quadratic
 \(Q+uP\); it is not the divisor parameter \({\varrho}\) introduced later.
@@ -652,10 +652,10 @@ where
 For clarity the four receiving slices in (B) are
 \[
 \begin{aligned}
- H_0'&=R^{\rm refl}_0+L_u(aM_0+mM_1),\\
- H_1'&=R^{\rm refl}_1+L_u(bM_0-aM_1),\\
- H_2'&=R^{\rm refl}_2+L_u(w_1M_2+w_2M_3)/q_o,\\
- H_3'&=R^{\rm refl}_3+L_u(w_3M_2-w_1M_3)/q_o .
+ H_0'&=\mathsf{R}_0+L_u(aM_0+mM_1),\\
+ H_1'&=\mathsf{R}_1+L_u(bM_0-aM_1),\\
+ H_2'&=\mathsf{R}_2+L_u(w_1M_2+w_2M_3)/q_o,\\
+ H_3'&=\mathsf{R}_3+L_u(w_3M_2-w_1M_3)/q_o .
 \end{aligned}
 \]
 Here \((w_0,w_1,w_2,w_3)=(a,m,b)\mathcal M\),
@@ -669,7 +669,7 @@ by the even-to-odd reflected frame; the three \(\eta_i\) are the
 rational four-slot correction specified by the archived weighted
 skew and adjugate polynomials. Thus the correction is multiplied
 by \(c_ga+m+Ab=u(p_0b-p_1a)\).
-Write \(D_u=S_uR^{\rm refl}_1+Q(-X)(bM_0-aM_1)\). The determinant cubic is
+Write \(D_u=S_u\mathsf{R}_1+Q(-X)(bM_0-aM_1)\). The determinant cubic is
 \[
  \det (D_u)_+-\det (D_u)_-=0,
 \]
@@ -1082,14 +1082,14 @@ for the alternate modes.
 
 To see the full dependence on \(e\), define linear maps in
 a test column \(v\in \mathcal A_{\rm rel}^{84}\), with
-\(u_v=\delta_1(v),\,v_\mathsf{b}=\delta_2(v),\,w_v=\delta_3(v)\)
+\(u_v=\delta_1(v),\,v_b=\delta_2(v),\,w_v=\delta_3(v)\)
 (and \(u_e,w_e\) denoting the corresponding values at \(e\)):
 \[
 \begin{aligned}
  N_e(v)={}&-[u_v,\mathsf{c}+{\varrho} w_e]-[\mathsf{a},w_v]\\
- &+\mathsf{X}\big([v_\mathsf{b},\mathsf{c}+{\varrho} w_e]+[\mathsf{b},w_v]\big)\\
- &-\mathsf{Z}\big([v_\mathsf{b},\mathsf{a}+{\varrho} u_e]+[\mathsf{b},u_v]\big),\\
- D_e(v)={}&[u_v,\mathsf{Z}]+[\mathsf{X},w_v]+\mathsf{Z}v_\mathsf{b}\mathsf{X}-\mathsf{X}v_\mathsf{b}\mathsf{Z} .
+ &+\mathsf{X}\big([v_b,\mathsf{c}+{\varrho} w_e]+[\mathsf{b},w_v]\big)\\
+ &-\mathsf{Z}\big([v_b,\mathsf{a}+{\varrho} u_e]+[\mathsf{b},u_v]\big),\\
+ D_e(v)={}&[u_v,\mathsf{Z}]+[\mathsf{X},w_v]+\mathsf{Z}v_b\mathsf{X}-\mathsf{X}v_b\mathsf{Z} .
 \end{aligned}
 \]
 The coefficients of \(N_e\) may depend on the actual
@@ -1205,7 +1205,7 @@ Relative ideal membership &
 \texttt{relative-spectral}: target identities, Riccati
 identity, common-quadric and graph trace checks, unit
 46-minors. The graph/formal inverse argument proves membership.\\
-Exact \(f_j=s_jH_je\) &
+Exact \(f_j=s_jH^{\rm err}_je\) &
 \texttt{relative-anchor}: \texttt{verify\_universal.py}
 checks the free-word block elimination and full error expansion
 in (C); the regular reference construction permits the
@@ -1608,10 +1608,10 @@ Over the splitting field of \(S\), write its roots
  \begin{gathered}
  c_1=a+\lambda b,\quad c_2=a+\mu b,\qquad
  m=(\lambda+\mu)a+\lambda\mu b,\\
- D_x=X+xI,\quad R^{\rm refl}_x=R^{\rm refl}_0+xR^{\rm refl}_1,\quad
+ D_x=X+xI,\quad \mathsf{R}_x=\mathsf{R}_0+x\mathsf{R}_1,\quad
  U_x=D_x^{-1}Q(-X)M_1,\\
- H_\lambda=R^{\rm refl}_\lambda+c_1U_\lambda,\qquad
- H_\mu=R^{\rm refl}_\mu+c_2U_\mu .
+ H_\lambda=\mathsf{R}_\lambda+c_1U_\lambda,\qquad
+ H_\mu=\mathsf{R}_\mu+c_2U_\mu .
  \end{gathered}
 \]
 Indeed \(m-\lambda a=\mu c_1\) and
@@ -1620,7 +1620,7 @@ This proves directly that (B) has the displayed two-root form.
 The inverse linear change of \(a,b\) exists because \(\Delta\ne0\).
 The two odd numerators are
 \[
- N_h=q_oR^{\rm refl}_h+c_1B_{1h}+c_2B_{2h},\qquad
+ N_h=q_o\mathsf{R}_h+c_1B_{1h}+c_2B_{2h},\qquad
  q_o=1+l_1c_1+l_2c_2,\quad
  l_1=(\mu E_a-E_b)/\Delta,\quad
  l_2=(E_b-\lambda E_a)/\Delta .
@@ -1660,17 +1660,17 @@ common gauge. The Pfaffian is
 \(-Tr(A+1)(s+r)(sr+1)\), so the form is generically nonsingular.
 The full-field pairing identities are
 \[
- M_0^{\mathsf T}\Omega R^{\rm refl}_1=M_1^{\mathsf T}\Omega R^{\rm refl}_0,\qquad
- Q(-X)M_1R^{\rm refl}_1^{-1}\Omega^{-1}=K_0,\qquad K_0^{\mathsf T}=-K_0 .
+ M_0^{\mathsf T}\Omega \mathsf{R}_1=M_1^{\mathsf T}\Omega \mathsf{R}_0,\qquad
+ Q(-X)M_1\mathsf{R}_1^{-1}\Omega^{-1}=K_0,\qquad K_0^{\mathsf T}=-K_0 .
  \tag{E5}
 \]
 For the odd slices the full graded pairing is
-\(R^{\rm refl}_hR^{\rm refl}_1^{-1}=\Omega^{-1}Y_h^{\mathsf T}\Omega\), where
+\(\mathsf{R}_h\mathsf{R}_1^{-1}=\Omega^{-1}Y_h^{\mathsf T}\Omega\), where
 the block form and odd column gauge are the ones in (B).
 The second skew identity is equivalently the skewness of
 \[
- M_0^{\mathsf T}\Omega R^{\rm refl}_0
- -c_g M_0^{\mathsf T}\Omega R^{\rm refl}_1-A M_1^{\mathsf T}\Omega R^{\rm refl}_1 .
+ M_0^{\mathsf T}\Omega \mathsf{R}_0
+ -c_g M_0^{\mathsf T}\Omega \mathsf{R}_1-A M_1^{\mathsf T}\Omega \mathsf{R}_1 .
 \]
 These are finite rational-function equalities, with coefficient
 checks specified in the arithmetic appendix. The full pairing
@@ -1681,21 +1681,21 @@ Let \(f_{\rm raw}(m)=\det(M_0+mM_1)_g\), independent of the grade
 Write \(\Delta_g\) for upper grade minus lower grade and define
 \[
  \mathcal B(l,m)=\Delta_g\operatorname{tr}
- \big(\operatorname{adj}(R^{\rm refl}_0+lR^{\rm refl}_1)M_1
+ \big(\operatorname{adj}(\mathsf{R}_0+l\mathsf{R}_1)M_1
              \operatorname{adj}(M_0+mM_1)M_1\big).
 \]
 For each simple root \(m_i\) of \(f\), the pairing makes
-\(v_i^{\mathsf T}\Omega\) a left null vector of \(R^{\rm refl}_{m_i}\),
+\(v_i^{\mathsf T}\Omega\) a left null vector of \(\mathsf{R}_{m_i}\),
 where \(v_i\) is a right eigenvector of \(X\) at \(-m_i\).
-Since \(v_i^{\mathsf T}\Omega v_i=0\), the adjugate of \(R^{\rm refl}_{m_i}\)
+Since \(v_i^{\mathsf T}\Omega v_i=0\), the adjugate of \(\mathsf{R}_{m_i}\)
 kills \(v_i\). The simple-eigenvalue adjugate formula gives
 \(f(m)\mid\mathcal B(m,m)\). This is only a first-root argument.
 
 To prove the repeated root, put
 \[
  \begin{aligned}
- U(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(R^{\rm refl}_l)M_1),\\
- V(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(R^{\rm refl}_l)M_0),\\
+ U(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(\mathsf{R}_l)M_1),\\
+ V(l)&=\Delta_g\operatorname{tr}(\operatorname{adj}(\mathsf{R}_l)M_0),\\
  \widehat{\mathcal B}(l,m)&=
  Q(m)\mathcal B(l,m)-f_{\rm raw}(m)((m+c_g)U(l)-V(l)),\\
  S_*&=(V_eJ_{\rm flip})^{-1}\left(I-\frac{2(z+1)}{\tau z} B_g\right),
@@ -1748,7 +1748,7 @@ simple-factor direction. Alternating pairing alone would not prove it.
 
 The common scalar
 \(p=\operatorname{Pf}(K_{0,g})\operatorname{Pf}(\Omega_g)\)
-satisfies \(p^2=\det Q(-X)_g\,\det M_{1,g}/\det R^{\rm refl}_{1,g}\).
+satisfies \(p^2=\det Q(-X)_g\,\det M_{1,g}/\det \mathsf{R}_{1,g}\).
 The signs of the two square roots agree: the rational witness
 \((A,T,t,r,v,k)=(2,3,1,2,1,-2)\) gives the same nonzero value
 \(26305697324225/9856749168\) in both grades. Since the function
@@ -1796,7 +1796,7 @@ The plane comparison is a calculation with the actual root
 values, not an identification of unrelated deformations.
 
 For a donor polynomial \(V_*(m)\) the signed first determinant
-derivative at \(R^{\rm refl}_l\) in direction \(V_*(-X)M_1\) is, by (E7),
+derivative at \(\mathsf{R}_l\) in direction \(V_*(-X)M_1\) is, by (E7),
 \[
  d_l(V_*)=\gamma'\sum_i
  \frac{(l-m_i)^2D_*(l,m_i)V_*(m_i)}
@@ -1822,7 +1822,7 @@ forms by the corresponding congruences. Put
 \(C_l=D_l^{-1}K_0D_l^{-1}\Omega\). Cyclic permutation in
 \(\det(I+AB)\) gives
 \[
- \det(R^{\rm refl}_l+V_*(-X)M_1)=\det R^{\rm refl}_l
+ \det(\mathsf{R}_l+V_*(-X)M_1)=\det \mathsf{R}_l
  \det\!\left(I+\operatorname{diag}
      ((l-m_i)V_*(m_i)/Q(m_i))C_l\right).
 \]
@@ -1861,11 +1861,11 @@ cubic proves generic geometric integrality (the singular locus
 projects closed from projective space); the precise singularity
 test is given in the arithmetic appendix.
 
-On \(S(\lambda)=S(\mu)=0\), the reference \(H_x=R^{\rm refl}_x+c_i U_x\)
+On \(S(\lambda)=S(\mu)=0\), the reference \(H_x=\mathsf{R}_x+c_i U_x\)
 has an affine scalar inverse numerator. Indeed
-\(L_x=R^{\rm refl}_x^{\mathsf T}\Omega\) satisfies
-\(L_xU_x=Z_* =R^{\rm refl}_1^{\mathsf T}\Omega Q(-X)M_1\) independent of \(x\)
-and \(G_x=L_xR^{\rm refl}_x\), \(Z_*\) are alternating. If \(\operatorname{pa}\)
+\(L_x=\mathsf{R}_x^{\mathsf T}\Omega\) satisfies
+\(L_xU_x=Z_* =\mathsf{R}_1^{\mathsf T}\Omega Q(-X)M_1\) independent of \(x\)
+and \(G_x=L_x\mathsf{R}_x\), \(Z_*\) are alternating. If \(\operatorname{pa}\)
 denotes the linear Pfaffian adjugate of an alternating four-matrix,
 \[
  J_xL_x^{-1}
@@ -1876,7 +1876,7 @@ denotes the linear Pfaffian adjugate of an alternating four-matrix,
 Indeed multiplication by \(L_xH_x=G_x+c_i Z_*\) gives the
 Pfaffian scalar. The Pfaffians are common in both grades, and
 \(H_xJ_x=J_xH_x=q_xI\). In particular
-\(J_x=R^{\rm refl}_x^{-1}+c_i(p/f(x))U_x^{-1}\).
+\(J_x=\mathsf{R}_x^{-1}+c_i(p/f(x))U_x^{-1}\).
 This makes the cross and odd numerators polynomials of degree at
 most three in \(c_1,c_2\). Equation (E9) gives common even
 characteristic polynomials after either reference normalization.
@@ -1909,7 +1909,7 @@ The coefficient identities
 imply that their cubic terms are constant matrix multiples of
 the cubic part of \(\mathscr C\). For example the mixed cubic
 coefficients are \(l_1T_*,l_2T_*\) where
-\(T_*=U_\mu J_{\lambda,1}R^{\rm refl}_h-R^{\rm refl}_hJ_{\lambda,1}U_\mu\);
+\(T_*=U_\mu J_{\lambda,1}\mathsf{R}_h-\mathsf{R}_hJ_{\lambda,1}U_\mu\);
 all pure cubic terms cancel by donor commutativity. Subtract
 \((l_1/h_c)T_*\mathscr C\).
 The residuals \(E_\lambda,E_\mu\) therefore have support
@@ -1918,7 +1918,7 @@ Their constant terms vanish by the vertex pairing.
 
 For clarity, (E11) follows by comparing the cofactor derivative
 (E7) in a donor eigenbasis. With \(w_{ij}=(K_0)_{ij}\Omega_{ji}\)
-and \(r_1=\det R^{\rm refl}_{1,g}\), comparison at \(l=m_j\) gives
+and \(r_1=\det \mathsf{R}_{1,g}\), comparison at \(l=m_j\) gives
 \[
  \Delta_g w_{ij}=\frac{\gamma'}{r_1}
  \frac{(m_i-m_j)^2D_*(m_i,m_j)}{f'(m_i)f'(m_j)}.
@@ -1969,7 +1969,7 @@ a finite-field computation only establishes rank of this linear map.
 The restriction of (E12) obtained by deleting the 16 entries
 of \([c_1]E_\lambda\) and the 16 entries of \([c_2]E_\mu\)
 has full column rank 128. Hence it remains to prove one
-coefficient matrix zero. Set \(G'=R^{\rm refl}_1^{-1}\Omega^{-1}\) and
+coefficient matrix zero. Set \(G'=\mathsf{R}_1^{-1}\Omega^{-1}\) and
 \(L_h=f(\lambda)\Omega[c_1]E_\lambda G'\).
 Expansion using (E3), (E4), (E10), (E11) gives
 \[
@@ -2064,14 +2064,14 @@ multiple of \(U_x^{-1}\), so their cubic commutator vanishes.
 Two additional matrix coefficient relations complete the map.
 Let \(D(x)=P(x)\), \(n(x)=-(x+c_g+Ap_1)\),
 \(e(x)=n(x)-xD(x)\), \(x'=n(x)/D(x)\).
-Put \(G_h(x)=L_xR^{\rm refl}_h\) and
+Put \(G_h(x)=L_x\mathsf{R}_h\) and
 \(F_h(x)=e(x)L_x[c_i]N_h\), with \(c_i\) the coordinate
 belonging to root \(x\). Substitution of (E3),(E4) gives
 \[
 \begin{aligned}
  F_h(x)={}&(n E_a-D E_b)G_h(x)\\
- &+R^{\rm refl}_0^{\mathsf T}\Omega((n B_a-D B_b)Y)_h M_1\\
- &+R^{\rm refl}_1^{\mathsf T}\Omega(((n+c_gD)B_b-AD B_a)Y)_h M_1 .
+ &+\mathsf{R}_0^{\mathsf T}\Omega((n B_a-D B_b)Y)_h M_1\\
+ &+\mathsf{R}_1^{\mathsf T}\Omega(((n+c_gD)B_b-AD B_a)Y)_h M_1 .
 \end{aligned}
 \]
 Since \(E_a+p_1E_b=0\), \(F_h,G_h\) are affine in \(x\).
@@ -2086,8 +2086,8 @@ It has degree at most two and vanishes at the two roots of
 Using \(Q(x)=-uD(x)\), \(e(x)^2=D(x)^2\Delta^2\)
 gives the first additional relation
 \[
- D(\lambda)\det(R^{\rm refl}_\lambda)_g L_\lambda[c_1^3]E_\lambda
- =D(\mu)\det(R^{\rm refl}_\mu)_g L_\mu[c_2^3]E_\mu.             \tag{E15}
+ D(\lambda)\det(\mathsf{R}_\lambda)_g L_\lambda[c_1^3]E_\lambda
+ =D(\mu)\det(\mathsf{R}_\mu)_g L_\mu[c_2^3]E_\mu.             \tag{E15}
 \]
 
 At the same actual diagonal jet, the four independent diagonal
@@ -2130,8 +2130,8 @@ and the vanishing first jet gives their multiplicity two, since
 \(dx/du=-P(x)/Q'(x)\ne0\). Thus \(K_2=Q^2K_{20}\).
 Canceling common factors as before gives
 \[
- \det(R^{\rm refl}_\lambda)_g L_\lambda[c_1^2]E_\lambda
- =\det(R^{\rm refl}_\mu)_g L_\mu[c_2^2]E_\mu.                  \tag{E17}
+ \det(\mathsf{R}_\lambda)_g L_\lambda[c_1^2]E_\lambda
+ =\det(\mathsf{R}_\mu)_g L_\mu[c_2^2]E_\mu.                  \tag{E17}
 \]
 Append (E15), (E17) to (E14) and the finite-boundary and infinity
 equations. The resulting 448-column coefficient map is injective,
@@ -2144,7 +2144,7 @@ the proof of any of the homogeneous equations.
 Finally, all complementary donor perturbations are linear
 combinations of \(I,X,Y_2,Y_3\) multiplied by a common rational
 function of \(X\) and the common right reference \(M_1\).
-The vertex identity gives \(E'-R^{\rm refl}=-J_{\rm flip}^{-1}M\); therefore its
+The vertex identity gives \(E'-\mathsf{R}=-J_{\rm flip}^{-1}M\); therefore its
 remaining slices have the same property. As these normalized
 operators commute, normalization by any invertible one preserves
 commutation. This proves compatibility of the complementary
@@ -2292,7 +2292,7 @@ identities of the original surface certificate. They have
 characteristic-zero coefficient tests, not just point tests.
 
 \item \emph{Pairing and cofactor.}
-Form \(M_h,R^{\rm refl}_h,\Omega\) and \(K_0\) from the formulas of the
+Form \(M_h,\mathsf{R}_h,\Omega\) and \(K_0\) from the formulas of the
 nonlinear appendix. Test all entries of (E5), the full odd
 pairing, and the donor and vertex commutators. For the common
 quartic and determinant equality, expand each determinant
@@ -2703,9 +2703,9 @@ selected as above. For the 84 columns of \(H^{\rm err}_j(q)\), insert
 one matrix unit at each omitted packed coordinate in increasing
 order, apply the corresponding mode permutation and slice
 combination, and evaluate \(N_e,D_e\) at \({\varrho}=0\).
-For the first component use \(N_0(v)C^{-1}\), and for the
-second use \(-N_0(v)C^{-1}D_*-D_0(v)\) in the ordinary
-groups, omitting \(D_0(v)\) in the two moving groups.
+For the first component use \(N_0(v)C_*^{-1}\) (or \(\overline C^{-1}\) in a moving group), and for the
+second use \(-N_0(v)C_*^{-1}D_*-D_0(v)\) in the ordinary
+groups (including alternate modes); in the two moving groups use \(-N_0(v)\overline C^{-1}D_*\).
 Thus the marked stack is defined entrywise by
 \[
  Q_j=H^{\rm err}_j(q)-J_{{\rm sp},j}[:,I_j]J_{{\rm sp},j}[S_j,I_j]^{-1}H^{\rm err}_j(q)[S_j,:].
