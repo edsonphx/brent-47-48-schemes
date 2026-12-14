@@ -81,13 +81,13 @@ For each group \(j\), \(H^{\rm err}_j\) is a \(64\)-by-\(84\) error coefficient 
 Stack the nine blocks to obtain a \(576\)-by-\(84\) matrix. Its selected minor of order \(84\) has determinant \(1785\) modulo \(3943\). All \(48384\) marked residues are checked in the independent reconstruction. In the historical Lean binding, \(84\) selected rows reuse the literal witness, \(414\) pivot rows vanish by the inverse identity, and the remaining \(78\) rows are compared with archived values. This source binding is not a claim of a new kernel run. The modular minor certifies a unit, not a full-field zero identity.
 
 \paragraph{7. Degree-six jets and exact regeneration.}
-Write the ordered formal point as homogeneous terms \(x_d\) in ten transverse variables. In degree \(d\) the coefficient equation is \(J_p x_d=-F_d\), where \(F_d\) depends on lower-degree terms. The selected minor of order \(2153\), certified by a right inverse modulo three, solves the pivot coordinates over \(\Q\). In the historical normalized regeneration, the complementary \(151\) coordinates are fixed to zero in degrees two through six. Its packed-mask certificate covers \(7997\) higher-degree monomials times \(151\) free coordinates, and the original index certificate identifies the pivot complement. This describes the normalized source regeneration, not a new replay. The actual degree-six local-ring isomorphism in Proposition~\ref{prop:jets} follows from the certified jet and cotangent-space argument; monomial counts alone would not establish it. This is a separate finite-order check, not a substitute for paragraph~5.
+Write the ordered formal point as homogeneous terms \(x_d\) in ten transverse variables. In degree \(d\) the coefficient equation is \(J_p x_d=-F_d\), where \(F_d\) depends on lower-degree terms. The selected minor of order \(2153\) solves the pivot coordinates over \(\Q\). The historical Lean candidate certifies its nonvanishing by a right inverse modulo three; this unit test is distinct from the reconstruction modulo \(1{,}000{,}000{,}007\) in Proposition~\ref{prop:jets}, which is followed by exact integer verification. In the historical normalized regeneration, the complementary \(151\) coordinates are fixed to zero in degrees two through six. Its packed-mask certificate covers \(7997\) higher-degree monomials times \(151\) free coordinates, and the original index certificate identifies the pivot complement. This describes the normalized source regeneration, not a new replay. The actual degree-six local-ring isomorphism in Proposition~\ref{prop:jets} follows from the certified jet and cotangent-space argument; monomial counts alone would not establish it. This is a separate finite-order check, not a substitute for paragraph~5.
 
 \paragraph{8. Three distinct layers of verification.}
 A literal binding identifies the stored ordered coefficients with the intended mathematical object, including scales, denominator conventions, and index order. An arithmetic certificate checks a stated equality or a matrix inverse: for example, AB = I over a finite field proves that a selected integral minor has nonzero determinant over Q. An exact characteristic-zero polynomial identity instead requires exact rational or integer arithmetic, or a proved faithful packing bound. Finally, a Lean theorem connects these checked facts to a structural mathematical implication. A source declaration is not an executed kernel receipt.
 
 \paragraph{9. Where to start in the repository.}
-For the geometry start with Section~6 and its certificate dependency table, then Appendices~\ref{app:nonlinear-proof} and~\ref{app:arithmetic}. Section~8 describes the full-chain reproduction. For the historical Lean evidence, see the pinned \href{https://github.com/edsonphx/brent-47-48-schemes/tree/bb0d50c4ea8bf8418f34c6c181feb98a33c5345a/lean}{December 5 Lean source tree}: the publication closure, original-source provenance, archived residual binding and finite-jet audits. The historical evidence inventory \path{manuscript-certificate-evidence-inventory.md} maps the manuscript to the audit entrypoints. These are references to the branch-era candidate sources, not claims that those files are present in the current publication checkout.
+For the geometry start with Section~6 and its certificate dependency table, then Appendices~\ref{app:nonlinear-proof} and~\ref{app:arithmetic}. Section~8 describes the full-chain reproduction. For the historical Lean evidence, see the pinned \href{https://github.com/edsonphx/brent-47-48-schemes/tree/bb0d50c4ea8bf8418f34c6c181feb98a33c5345a/lean}{December 5 Lean source tree}: the publication closure, original-source provenance, archived residual binding and finite-jet audits. The historical evidence inventory \href{https://github.com/edsonphx/brent-47-48-schemes/blob/bb0d50c4ea8bf8418f34c6c181feb98a33c5345a/docs/manuscript-certificate-evidence-inventory.md}{\nolinkurl{docs/manuscript-certificate-evidence-inventory.md}} maps the manuscript to the audit entrypoints. These are references to the branch-era candidate sources, not claims that those files are present in the current publication checkout.
 
 \paragraph{10. Reading the source archives and receipts.}
 Use a single Git revision and the original archives pinned by \path{ARCHIVES.sha256}. Compare the ordered input data before interpreting a certificate. The preserved historical receipts establish only their own input, program and output hashes. They are not receipts for a later version of a verifier. The 21 rational presentations and the finite Kauers snapshot have explicit source-mapping routes; the snapshot is not an exhaustive classification of every possible binary decomposition. Independent regeneration uses specified source data, free coordinates and gauge choices; it does not assert that every auxiliary historical witness or alternative pivot was independently rediscovered.
@@ -2493,8 +2493,8 @@ The selected 172 coordinates are the complement in
 \(\{0,\ldots,255\}\). The chart differential is obtained by
 differentiating (F2), with
 \[
- \dot B_0=\dot{R_{\rm cyc}},\quad
- \dot B_{k+1}=\dot{G_{\rm cyc}}\,B_k+G_{\rm cyc}\dot B_k,\quad B_k=G_{\rm cyc}^kR_{\rm cyc},
+ \dot B_0=\dot R_{\rm cyc},\quad
+ \dot B_{k+1}=\dot G_{\rm cyc}\,B_k+G_{\rm cyc}\dot B_k,\quad B_k=G_{\rm cyc}^kR_{\rm cyc},
  \quad
  \dot T_i=\sum_j(\dot a_{ij} B_{2j+\epsilon_i}
                          +a_{ij}\dot B_{2j+\epsilon_i}).
@@ -2564,9 +2564,9 @@ using the desired residual closure or the minor of order 84.
 Use the ordered aggregate values of (F2) at the above rational
 anchor. For the normal witness, the 64 rational entries in
 \texttt{spectral/normal\_solution.txt} are the 32 even entries
-of \(\dot{R_{\rm cyc}}\) and 32 odd entries of \(\dot U\) for
+of \(\dot R_{\rm cyc}\) and 32 odd entries of \(\dot U\) for
 \(U=G_{\rm cyc}R_{\rm cyc}\). Use their negatives for the complementary aggregate.
-Compute \(\dot{G_{\rm cyc}}=(\dot U-G_{\rm cyc}\dot{R_{\rm cyc}})R_{\rm cyc}^{-1}\) and the power
+Compute \(\dot G_{\rm cyc}=(\dot U-G_{\rm cyc}\dot R_{\rm cyc})R_{\rm cyc}^{-1}\) and the power
 derivatives in (F2). For every remaining slice of each grade,
 choose the eight coefficient derivatives of the two aggregates
 by solving the eight-row system whose columns are their four
