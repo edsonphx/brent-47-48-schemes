@@ -10,6 +10,16 @@ This paper studies the ordered Brent schemes for 4×4 matrix multiplication.
 
 The manuscript gives the binary lifting obstruction (including ramified lifts), the rational DPS48 all-orders argument, and the integral local-coordinate corollary. The characteristic-zero result is computer-assisted; the large coefficient tables and exact arithmetic checks accompany the proof. The full formalization and external review are not complete.
 
+## Exact result at DPS48
+
+**The unrestricted local Krull dimension at the original ordered rational DPS48 point is exactly 151, not an interval.** The [main theorem in Section 6 of the manuscript](paper.tex#L338-L460) (`thm:exact-dps48`, with the dimension transfer at the end of that section) proves smoothness over Q. The exact all-orders argument identifies the completed local ring with a normalized core and 142 free formal parameters. A strict inclusion of irreducible aggregate image closures gives core dimension at least 9, matching its tangent dimension of 9. Ordered finite étale recovery transfers the result, giving 142 + 9 = 151. This is a computer-assisted algebraic proof, not a numerical estimate or an inference from a finite jet.
+
+The preliminary bound 143 ≤ local dimension ≤ 151 in the rational-family section is superseded by this theorem. The four restricted twelve-summand loci have local dimension 25, and the four symmetry-saturated surface closures have dimension 143; these are separate results, not bounds on what has been proved for the unrestricted germ. Smoothness implies a unique local irreducible component of dimension 151 through the marked point. The theorem does not claim a global description of that component or rule out every possible rank-reducing degeneration on its global boundary.
+
+The [integral corollary](paper.tex#L1250-L1312) (`cor:dps48-integral`) identifies the completed integral local ring at the reduction modulo 3 with Z₃[[x₁, …, x₁₅₁]] (Krull dimension 152), and the special-fiber completion with F₃[[x₁, …, x₁₅₁]] (dimension 151). These exact mathematical conclusions are distinct from the status of proof-assistant formalization and external review.
+
+For the current results, use the manuscript and certificates at this Git revision rather than treating older archived research notes or an earlier Zenodo version as the current theorem statement.
+
 ## Paper
 
 [Standalone LaTeX manuscript](paper.tex) — all proofs and mathematical appendices in one file. Build with:
